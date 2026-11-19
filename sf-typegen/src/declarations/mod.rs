@@ -1,0 +1,42 @@
+//! Generation of the `busbar-sf-types` sources from TypeScript declaration files.
+//!
+//! The input is a set of [`DeclarationSources`]: npm packages, each a [`DeclarationSource`]
+//! with a [`PackageName`] and the files it provides. [`DeclarationSources::generate`] parses
+//! every file, resolves each name a declaration uses by TypeScript's own rule (the file's own
+//! declaration, else its `import`, else a global declaration), merges the members of
+//! intersection bases into the struct that names them, and writes the generated modules into
+//! an [`OutputCrate`].
+//!
+//! Its [`Generation`] says what it wrote and what it could not type: every field that stays
+//! `serde_json::Value` is an [`UnresolvedField`] with an [`UnresolvedReason`]; the Cargo
+//! `[features]` table comes back as [`Generation::features`]; and the facts the generated
+//! crate exposes as static descriptors come back as [`TypeDescriptor`]s and
+//! [`ModuleDescriptor`]s.
+
+mod declared_records;
+mod descriptor;
+mod emit;
+mod features;
+mod generation;
+mod manifest;
+mod model;
+pub(crate) mod naming;
+mod output;
+mod overlays;
+mod placement;
+mod report;
+mod resolution;
+mod source;
+mod sources;
+mod typescript;
+
+pub use descriptor::{
+    FieldDescriptor, FieldTarget, ModuleDescriptor, Multiplicity, ParseTypePathError, Presence,
+    ScalarKind, TypeDescriptor, TypeKind, TypePath,
+};
+pub use emit::HAND_WRITTEN_MODULES;
+pub use generation::{Generation, GenerationError, MAX_MERGED_FEATURE_NAME_LEN};
+pub use output::OutputCrate;
+pub use report::{SharedRustName, UnresolvedField, UnresolvedReason};
+pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
+pub use sources::{DeclarationSources, DuplicatePackageError};

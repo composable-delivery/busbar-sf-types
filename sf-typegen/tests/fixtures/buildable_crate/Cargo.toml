@@ -1,0 +1,21 @@
+[package]
+name = "buildable-fixture-types"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+schemars = { version = "1.2", optional = true, features = ["derive"] }
+quick-xml = { version = "0.39.0", features = ["serialize"] }
+jiff = { version = "1.0.1", features = ["serde"] }
+thiserror = "2.0.18"
+
+[features]
+default = ["common"]
+schemars = ["dep:schemars"]
+sobject-exemplar = []
+common = []

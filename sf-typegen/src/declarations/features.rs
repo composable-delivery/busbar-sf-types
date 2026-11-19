@@ -1,0 +1,102 @@
+//! The Cargo `[features]` table of the generated crate, by the rules on
+//! [`Generation::features`](super::Generation::features).
+
+use super::model::{Body, Model, Target};
+use super::{GenerationError, MAX_MERGED_FEATURE_NAME_LEN};
+use petgraph::algo::tarjan_scc;
+use petgraph::graph::{DiGraph, NodeIndex};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// The feature every module feature enables.
+pub(super) const COMMON: &str = "common";
+/// The feature that enables every module feature.
+pub(super) const FULL: &str = "full";
+
+/// The features of a generation.
+#[derive(Debug)]
+pub(super) struct Features {
+    /// Each category feature's feature after merging.
+    pub merged: BTreeMap<String, String>,
+    /// The `[features]` entries the generator owns.
+    pub table: BTreeMap<String, BTreeSet<String>>,
+}
+
+impl Features {
+    /// Computes the table: a feature per module category, the features of a cycle merged
+    /// into one named by its sorted members.
+    pub fn of(model: &Model) -> Result<Self, GenerationError> {
+        let mut graph: DiGraph<String, ()> = DiGraph::new();
+        let mut nodes: BTreeMap<String, NodeIndex> = BTreeMap::new();
+        let mut node = |graph: &mut DiGraph<String, ()>, name: &str| {
+            *nodes
+                .entry(name.to_owned())
+                .or_insert_with(|| graph.add_node(name.to_owned()))
+        };
+        for t in &model.types {
+            node(&mut graph, &t.feature);
+        }
+        let mut edges = BTreeSet::new();
+        for t in &model.types {
+            let mut targets: Vec<usize> = t.bases.clone();
+            if let Body::Struct(fields) = &t.body {
+                targets.extend(fields.iter().filter_map(|f| match f.target {
+                    Target::Type(id) => Some(id),
+                    _ => None,
+                }));
+            }
+            for target in targets {
+                if let Some(other) = model.types.get(target) {
+                    if other.feature != t.feature {
+                        edges.insert((t.feature.clone(), other.feature.clone()));
+                    }
+                }
+            }
+        }
+        for (from, to) in &edges {
+            let a = node(&mut graph, from);
+            let b = node(&mut graph, to);
+            graph.add_edge(a, b, ());
+        }
+        let mut merged = BTreeMap::new();
+        for component in tarjan_scc(&graph) {
+            let mut members: Vec<String> = component.iter().map(|n| graph[*n].clone()).collect();
+            members.sort();
+            let name = members.join("+");
+            if members.len() > 1 && name.len() > MAX_MERGED_FEATURE_NAME_LEN {
+                return Err(GenerationError::MergedFeatureNameTooLong { name, members });
+            }
+            for member in members {
+                merged.insert(member, name.clone());
+            }
+        }
+        let mut table: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        let finals: BTreeSet<String> = merged.values().cloned().collect();
+        for name in &finals {
+            let entry = table.entry(name.clone()).or_default();
+            if name != COMMON {
+                entry.insert(COMMON.to_owned());
+            }
+        }
+        for (from, to) in &edges {
+            let (Some(from), Some(to)) = (merged.get(from), merged.get(to)) else {
+                continue;
+            };
+            if from != to {
+                table.entry(from.clone()).or_default().insert(to.clone());
+            }
+        }
+        for (member, name) in &merged {
+            if member != name {
+                table.insert(member.clone(), BTreeSet::from([name.clone()]));
+            }
+        }
+        table.entry(COMMON.to_owned()).or_default();
+        table.insert(FULL.to_owned(), finals);
+        Ok(Self { merged, table })
+    }
+
+    /// The feature after merging of the category feature `feature`.
+    pub fn of_category<'f>(&'f self, feature: &'f str) -> &'f str {
+        self.merged.get(feature).map_or(feature, String::as_str)
+    }
+}

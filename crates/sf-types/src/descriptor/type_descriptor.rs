@@ -1,0 +1,268 @@
+//! [`TypeDescriptor`] and [`TypeKind`].
+
+use super::{FieldDescriptor, TypeRef};
+use serde::Serialize;
+
+/// The description of one generated type: its names, kind, module, feature, bases and fields.
+///
+/// A descriptor is reached from the type through [`Described::DESCRIPTOR`](super::Described)
+/// or from a Salesforce name through [`Catalog::types_named`](super::Catalog::types_named).
+/// Descriptors are `static` data. The generated ones are this crate's; a test or a dependent
+/// crate describes a type of its own with [`new`](Self::new) and the `with_` methods, as the
+/// sObject descriptors are built.
+///
+/// The [`fields`](Self::fields) are every field of the generated struct, in declaration order,
+/// including those merged in from the [`bases`](Self::bases): a type written in TypeScript as
+/// `Metadata & { ... }` has `Metadata`'s `fullName` as its first field. An enum has no fields.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct TypeDescriptor {
+    pub(crate) rust_name: &'static str,
+    pub(crate) salesforce_name: Option<&'static str>,
+    pub(crate) kind: TypeKind,
+    pub(crate) module: &'static str,
+    pub(crate) feature: &'static str,
+    pub(crate) bases: &'static [TypeRef],
+    pub(crate) fields: &'static [FieldDescriptor],
+}
+
+/// Builds a descriptor in a `const` or `static`.
+///
+/// [`new`](Self::new) takes the facts every type has; [`bases`](Self::bases) and
+/// [`fields`](Self::fields) start empty and have a `with_` each.
+///
+/// # Examples
+///
+/// This compiles as a separate crate, as a test's mock of a metadata type does:
+///
+/// ```
+/// use busbar_sf_types::descriptor::{
+///     Described, FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind,
+///     TypeDescriptor, TypeKind,
+/// };
+///
+/// struct Widget;
+///
+/// static FIELDS: [FieldDescriptor; 1] = [FieldDescriptor::new(
+///     "full_name",
+///     "fullName",
+///     Presence::Optional,
+///     Multiplicity::One,
+///     FieldTarget::Scalar(ScalarKind::String),
+/// )];
+/// static WIDGET_DESCRIPTOR: TypeDescriptor = TypeDescriptor::new(
+///     "Widget",
+///     Some("Widget"),
+///     TypeKind::MetadataComponent,
+///     "tests::widget",
+///     "widget",
+/// )
+/// .with_fields(&FIELDS);
+///
+/// impl Described for Widget {
+///     const DESCRIPTOR: &'static TypeDescriptor = &WIDGET_DESCRIPTOR;
+/// }
+///
+/// assert_eq!(Widget::DESCRIPTOR.salesforce_name(), Some("Widget"));
+/// assert!(Widget::DESCRIPTOR.field("fullName").is_some());
+/// ```
+impl TypeDescriptor {
+    /// Returns the descriptor of the Rust type `rust_name` (Salesforce name
+    /// `salesforce_name`) of `kind`, in `module` behind `feature`, with no base and no
+    /// field.
+    #[must_use]
+    pub const fn new(
+        rust_name: &'static str,
+        salesforce_name: Option<&'static str>,
+        kind: TypeKind,
+        module: &'static str,
+        feature: &'static str,
+    ) -> Self {
+        Self {
+            rust_name,
+            salesforce_name,
+            kind,
+            module,
+            feature,
+            bases: &[],
+            fields: &[],
+        }
+    }
+
+    /// Sets [`bases`](Self::bases).
+    #[must_use]
+    pub const fn with_bases(self, bases: &'static [TypeRef]) -> Self {
+        Self { bases, ..self }
+    }
+
+    /// Sets [`fields`](Self::fields).
+    #[must_use]
+    pub const fn with_fields(self, fields: &'static [FieldDescriptor]) -> Self {
+        Self { fields, ..self }
+    }
+}
+
+impl TypeDescriptor {
+    /// Returns the name of the Rust type, such as `ApexTrigger`.
+    #[must_use]
+    pub const fn rust_name(&self) -> &'static str {
+        self.rust_name
+    }
+
+    /// Returns the name Salesforce gives the type, such as `ApexTrigger` or `FlowStart`.
+    ///
+    /// This is the name the TypeScript declaration uses, which is the Metadata API or Tooling
+    /// API type name. It is `None` for a struct generated from an inline object type written
+    /// inside another declaration, which Salesforce does not name.
+    #[must_use]
+    pub const fn salesforce_name(&self) -> Option<&'static str> {
+        self.salesforce_name
+    }
+
+    /// Returns what kind of Salesforce type this is.
+    #[must_use]
+    pub const fn kind(&self) -> TypeKind {
+        self.kind
+    }
+
+    /// Returns the path, inside the crate, of the module that defines the type, such as
+    /// `metadata::apex`.
+    ///
+    /// The module's [`ModuleDescriptor`](super::ModuleDescriptor) is
+    /// [`Catalog::module`](super::Catalog::module) of this path. The module is chosen by
+    /// which components use the type and can change between releases; the
+    /// [`salesforce_name`](Self::salesforce_name) and the crate-root re-export do not.
+    #[must_use]
+    pub const fn module(&self) -> &'static str {
+        self.module
+    }
+
+    /// Returns the name of the Cargo feature that compiles the type in, such as `apex`.
+    ///
+    /// This is the feature the module's items are gated on. When several modules refer to
+    /// each other in a cycle they share one feature, and the old feature name of each module
+    /// remains in the `[features]` table as a feature that enables the shared one; see
+    /// [`FeatureDescriptor`](super::FeatureDescriptor).
+    #[must_use]
+    pub const fn feature(&self) -> &'static str {
+        self.feature
+    }
+
+    /// Returns the types this type directly extends, in the order its declaration names them.
+    ///
+    /// These are the named operands of a TypeScript intersection (`Base & { ... }`) or the
+    /// types of an `interface ... extends` clause. The whole chain is reached by following
+    /// each base's own `bases`; [`extends`](Self::extends) does that.
+    #[must_use]
+    pub const fn bases(&self) -> &'static [TypeRef] {
+        self.bases
+    }
+
+    /// Returns every field of the type, in declaration order, the bases' fields first.
+    #[must_use]
+    pub const fn fields(&self) -> &'static [FieldDescriptor] {
+        self.fields
+    }
+
+    /// Returns the field whose name on the wire (in JSON and in Metadata API XML) is
+    /// `wire_name`, such as `fullName`.
+    #[must_use]
+    pub fn field(&self, wire_name: &str) -> Option<&'static FieldDescriptor> {
+        self.fields
+            .iter()
+            .find(|field| field.wire_name() == wire_name)
+    }
+
+    /// Returns whether `ancestor` is one of this type's bases, directly or through the bases'
+    /// own bases.
+    ///
+    /// A type does not extend itself.
+    #[must_use]
+    pub fn extends(&self, ancestor: &TypeDescriptor) -> bool {
+        self.bases.iter().any(|base| {
+            let base = base.get();
+            (base.module == ancestor.module && base.rust_name == ancestor.rust_name)
+                || base.extends(ancestor)
+        })
+    }
+
+    /// Returns the descriptors of the types this type's fields hold, one per field that holds
+    /// a generated type, in field order.
+    ///
+    /// These are the containment edges from this type; a type held by two fields appears
+    /// twice.
+    pub fn field_types(&self) -> impl Iterator<Item = &'static TypeDescriptor> {
+        self.fields.iter().filter_map(FieldDescriptor::target_type)
+    }
+}
+
+/// What kind of Salesforce type a generated type is.
+///
+/// The generator decides the kind from the TypeScript declarations: a struct is a metadata
+/// component when its chain of bases reaches the declaration named `Metadata`, unless the
+/// generator's list of abstract metadata bases names it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum TypeKind {
+    /// A Metadata API component, deployed and retrieved on its own and named by its
+    /// `fullName`: a struct whose bases reach `Metadata`, that is not an abstract base, and
+    /// that is not a [`Settings`](Self::Settings) type. It implements
+    /// [`component::MetadataType`](crate::component::MetadataType).
+    ///
+    /// A component may have subtypes: `MutingPermissionSet` extends `PermissionSet`, and
+    /// `DashboardFolder`, declared as `type DashboardFolder = Folder`, extends `Folder`; each
+    /// is a component. Each subtype holds the component's fields, merged in, and names it in
+    /// its [`bases`](TypeDescriptor::bases); the types that extend a component are the
+    /// descriptors of the [`Catalog`](super::Catalog) whose
+    /// [`extends`](TypeDescriptor::extends) is true for it.
+    MetadataComponent,
+    /// A Metadata API component that holds one area of org settings, such as
+    /// `SecuritySettings`: a metadata component whose name ends in `Settings`, extended or
+    /// not.
+    Settings,
+    /// An abstract base: a type Salesforce declares only so that other metadata types can
+    /// extend it, such as `Metadata`, `MetadataWithContent`, `RoleOrTerritory` or
+    /// `SharingBaseRule`. Nothing of that type alone is deployed or retrieved, so it does not
+    /// implement [`component::MetadataType`](crate::component::MetadataType); its fields are
+    /// merged into the types that extend it. Being extended does not make a type a base: the
+    /// generator lists the abstract bases by name.
+    MetadataBase,
+    /// A struct that appears only inside other types, such as `FlowStart` inside `Flow`: its
+    /// bases do not reach `Metadata`, and it has no name of its own in a deployment.
+    NestedValue,
+    /// An enum generated from a union of string literals, such as `FieldType`.
+    Enum,
+    /// A JSON record of a Tooling API object or a packaging request, such as `Package2`,
+    /// declared by the `@salesforce/packaging` package, whether or not another record extends
+    /// it.
+    ToolingRecord,
+    /// A lookup table over other types, such as `ApiSchemaTypes`, which has one field for
+    /// each type of `@salesforce/types`, typed by that type. No Salesforce API sends or
+    /// receives it; software that walks every type of the [`Catalog`](super::Catalog), such as
+    /// a schema generator, skips it. It lives in a module of its own, behind a feature that
+    /// enables every feature its fields need.
+    Index,
+}
+
+impl TypeKind {
+    /// Returns whether a type of this kind is a Metadata API component, one that a
+    /// `package.xml` can name: [`MetadataComponent`](Self::MetadataComponent) and
+    /// [`Settings`](Self::Settings).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use busbar_sf_types::descriptor::TypeKind;
+    ///
+    /// assert!(TypeKind::MetadataComponent.is_metadata_component());
+    /// assert!(TypeKind::Settings.is_metadata_component());
+    /// assert!(!TypeKind::NestedValue.is_metadata_component());
+    /// assert!(!TypeKind::MetadataBase.is_metadata_component());
+    /// ```
+    #[must_use]
+    pub const fn is_metadata_component(self) -> bool {
+        matches!(self, Self::MetadataComponent | Self::Settings)
+    }
+}

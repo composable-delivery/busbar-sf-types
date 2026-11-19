@@ -16,11 +16,50 @@ serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 schemars = { version = "1.2", optional = true, features = ["derive"] }
 quick-xml = { version = "0.39.0", features = ["serialize"] }
+jiff = { version = "1.0.1", features = ["serde"] }
+# record_id::ParseRecordIdError and ParseKeyPrefixError
+thiserror.workspace = true
+secrecy = { version = "0.10.3", optional = true, features = ["serde"] }
+# values::TextPattern, behind `text-pattern`: the one grammar of a pattern and a FromStr.
+regex = { version = "1.13.2", optional = true, default-features = false, features = ["std", "unicode-gencat"] }
+# values::Origin, behind `origin`.
+url = { version = "2.5.8", optional = true }
+http = { version = "1.5.0", optional = true }
+
+[dev-dependencies]
+jsonschema = { version = "0.61.2", default-features = false }
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+static_assertions = "1.1.0"
 
 [[bin]]
 name = "schema-gen"
 path = "src/bin/schema_gen.rs"
 required-features = ["schemars"]
+
+[[example]]
+name = "test_empty_vec"
+required-features = ["apex"]
+
+[[example]]
+name = "xml_demo"
+required-features = ["settings"]
+
+[[test]]
+name = "xml_complex_test"
+required-features = ["settings"]
+
+[[test]]
+name = "xml_metadata_test"
+required-features = ["apex"]
+
+[[test]]
+name = "xml_test"
+required-features = ["settings"]
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+required-features = ["objects", "permissions", "flows", "apex"]
 
 [features]
 default = ["common"]
@@ -32,15 +71,20 @@ schemars = ["dep:schemars"]
 # Common enums used across multiple metadata types
 common = []
 
+# values: the checked Salesforce values that a pattern states (Username, OrgName)
+text-pattern = ["dep:regex"]
+# values::Origin, an org's or login server's HTTPS origin
+origin = ["text-pattern", "dep:url", "dep:http"]
+
 # =============================================================================
 # By domain - fine-grained feature flags
 # =============================================================================
 
 # Org settings types (~227 types) for org context capture and scratch org definitions
-settings = ["common"]
+settings = ["businessrules", "common"]
 
 # Custom objects, fields, and related schema types
-objects = ["common"]
+objects = ["common", "picklists"]
 
 # Page layouts and UI configuration
 layouts = ["common"]
@@ -52,10 +96,10 @@ permissions = ["common"]
 flows = ["common"]
 
 # Apex classes, triggers, and components
-apex = ["common"]
+apex = ["common", "packaging"]
 
 # Lightning Web Components and Aura bundles
-lwc = ["common"]
+lwc = ["common", "packaging"]
 
 # Workflow rules, approval processes, and automation
 automation = ["common"]
@@ -64,19 +108,19 @@ automation = ["common"]
 experience = ["common"]
 
 # Reports, dashboards
-reports = ["common"]
+reports = ["common", "folders"]
 
 # 1GP and 2GP package types
-packaging = ["common"]
+packaging = ["common", "dep:secrecy"]
 
 # Email templates and configuration
-email = ["common"]
+email = ["common", "folders", "packaging"]
 
 # Einstein Bots and conversational AI
 bots = ["common"]
 
 # Connected apps, external services, and integrations
-integration = ["common"]
+integration = ["common", "externalapps"]
 
 # =============================================================================
 # New categories (Phase 1 Expansion)
@@ -95,7 +139,7 @@ ai = ["common"]
 decisions = ["common"]
 
 # Data Cloud, CDP, Data Sources, Data Connections
-datacloud = ["common"]
+datacloud = ["common", "marketing"]
 
 # Service Cloud, Cases, Knowledge, Entitlements, Embedded Service
 servicecloud = ["common"]
@@ -137,7 +181,7 @@ discovery = ["common"]
 marketing = ["common"]
 
 # Search customization and configuration
-search = ["common"]
+search = ["common", "objects"]
 
 # Platform Events, Event Subscriptions, Notifications
 platformevents = ["common"]
@@ -177,7 +221,7 @@ omnichannel = ["common"]
 mobilesecurity = ["common"]
 
 # Document Templates, Content Assets, OCR
-documents = ["common"]
+documents = ["common", "folders"]
 
 # Sales Stages, Path Assistant, Stage Definitions
 stages = ["common"]
@@ -347,91 +391,28 @@ content-management = ["documents", "managedcontent", "feed"]
 # Full access
 # =============================================================================
 # All types - use sparingly, prefer specific features
-full = [
-    "settings",
-    "objects",
-    "layouts",
-    "permissions",
-    "flows",
-    "apex",
-    "lwc",
-    "automation",
-    "experience",
-    "reports",
-    "packaging",
-    "email",
-    "bots",
-    "integration",
-    "analytics",
-    "omnistudio",
-    "ai",
-    "decisions",
-    "datacloud",
-    "servicecloud",
-    "servicecatalog",
-    "messaging",
-    "loyalty",
-    "identity",
-    "scheduling",
-    "batch",
-    "quickactions",
-    "custommetadata",
-    "recordactions",
-    "externalapps",
-    "discovery",
-    "marketing",
-    "search",
-    "platformevents",
-    "useraccess",
-    "activation",
-    "industries",
-    "commerce",
-    "fieldmappings",
-    "copilot",
-    "forecasting",
-    "nba",
-    "omnichannel",
-    "mobilesecurity",
-    "documents",
-    "stages",
-    "cpq",
-    "applications",
-    "callcenter",
-    "businessrules",
-    "assessments",
-    "visualization",
-    "telemetry",
-    "navigation",
-    "transactionsecurity",
-    "invocable",
-    "channels",
-    "folders",
-    "reputation",
-    "digitalexperience",
-    "briefcase",
-    "lifesciences",
-    "translations",
-    "managedcontent",
-    "objectmappings",
-    "components",
-    "feed",
-    "codecoverage",
-    "slack",
-    "explainability",
-    "portals",
-    "picklists",
-    "relatedrecords",
-    "homepage",
-    "uiconfig",
-    "conditions",
-    "policies",
-    "features",
-    "mappings",
-    "deploy",
-    "lightning",
-    "workspace",
-    "standard",
-]
+full = ["activation", "ai", "analytics", "apex", "api_schema_types", "applications", "assessments", "automation", "batch", "bots", "briefcase", "businessrules", "callcenter", "channels", "commerce", "common", "configmanagement", "cpq", "custommetadata", "datacloud", "dataprivacy", "delegateaccess", "deploy", "digitalexperience", "discovery", "documents", "email", "experience", "externalapps", "feed", "fieldmappings", "financialservices", "flows", "folders", "forecasting", "homepage", "identity", "industries", "integration", "invocable", "layouts", "lightning", "lwc", "managedcontent", "mappings", "marketing", "messaging", "metadata_api", "mobilesecurity", "navigation", "nba", "networksecurity", "objectmappings", "objects", "omnichannel", "omnistudio", "orchestration", "packaging", "permissions", "picklists", "platformevents", "policies", "portals", "quickactions", "recordactions", "relatedrecords", "reports", "scheduling", "search", "servicecatalog", "servicecloud", "settings", "stages", "telemetry", "tenantsecurity", "transactionsecurity", "translations", "uiconfig", "uncategorized", "useraccess", "voice"]
+api_schema_types = ["activation", "ai", "analytics", "apex", "applications", "assessments", "automation", "batch", "bots", "briefcase", "businessrules", "callcenter", "channels", "commerce", "common", "configmanagement", "cpq", "custommetadata", "datacloud", "dataprivacy", "delegateaccess", "deploy", "digitalexperience", "discovery", "documents", "email", "experience", "externalapps", "feed", "fieldmappings", "financialservices", "flows", "folders", "forecasting", "homepage", "identity", "industries", "integration", "invocable", "layouts", "lightning", "lwc", "managedcontent", "mappings", "marketing", "messaging", "metadata_api", "mobilesecurity", "navigation", "nba", "networksecurity", "objectmappings", "objects", "omnichannel", "omnistudio", "orchestration", "packaging", "permissions", "picklists", "platformevents", "policies", "portals", "quickactions", "recordactions", "relatedrecords", "reports", "scheduling", "search", "servicecatalog", "servicecloud", "settings", "stages", "telemetry", "tenantsecurity", "transactionsecurity", "translations", "uiconfig", "uncategorized", "useraccess", "voice"]
+configmanagement = ["common"]
+dataprivacy = ["common"]
+delegateaccess = ["common"]
+financialservices = ["common"]
+metadata_api = ["common", "packaging"]
+networksecurity = ["common"]
+orchestration = ["common"]
+tenantsecurity = ["common"]
+uncategorized = ["common"]
+voice = ["common"]
+sobject-active-scratch-org = []
+sobject-organization = []
+sobject-permission-set = []
+sobject-permission-set-assignment = []
+sobject-scratch-org-info = ["dep:secrecy", "origin", "text-pattern"]
+sobject-user = ["text-pattern"]
+sobject-package-install-request = ["packaging"]
+sobject-subscriber-package-version = ["packaging"]
+sobject-apex-class = []
+sobject-apex-trigger = []
 
 [package.metadata.docs.rs]
 all-features = true

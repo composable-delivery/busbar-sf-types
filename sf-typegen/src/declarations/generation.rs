@@ -1,0 +1,553 @@
+//! [`DeclarationSources::generate`] and its result, [`Generation`].
+
+use super::declared_records::declared_records;
+use super::emit;
+use super::features::Features;
+use super::manifest;
+use super::model::{Model, Target, TypeId};
+use super::overlays;
+use super::resolution::Program;
+use super::{
+    DeclarationSources, FieldDescriptor, FieldTarget, ModuleDescriptor, OutputCrate,
+    SharedRustName, TypeDescriptor, TypeKind, TypePath, UnresolvedField,
+};
+use crate::sobjects::declared_record::DeclaredRecord;
+use crate::sobjects::{DescribeSObject, SObjectApi};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
+
+/// Writes `text` to `path`, creating its directory.
+fn write(path: &Path, text: &str) -> Result<(), GenerationError> {
+    let io = |source| GenerationError::Io {
+        path: path.to_path_buf(),
+        source,
+    };
+    if let Some(directory) = path.parent() {
+        std::fs::create_dir_all(directory).map_err(io)?;
+    }
+    std::fs::write(path, text).map_err(io)
+}
+
+/// The items written in place of each declared type that an object of
+/// `ListedSObject::declared_type` has, from the object's committed describe.
+fn declared_items(model: &Model) -> Result<BTreeMap<TypeId, emit::DeclaredItems>, GenerationError> {
+    let describe_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("describe");
+    let io = |error: String| GenerationError::Io {
+        path: describe_dir.clone(),
+        source: std::io::Error::other(error),
+    };
+    let (api_version, describes) =
+        crate::sobjects::committed_declared_describes().map_err(|e| io(e.to_string()))?;
+    let refs: Vec<(SObjectApi, &DescribeSObject)> = describes
+        .iter()
+        .map(|(api, describe)| (*api, describe))
+        .collect();
+    let mut items = BTreeMap::new();
+    for (id, record) in declared_records(model, &refs) {
+        let Some((api, describe)) = refs
+            .iter()
+            .find(|(_, describe)| describe.name == record.api_name)
+        else {
+            continue;
+        };
+        let (text, secret) = crate::sobjects::declared_items(*api, describe, &api_version, &record);
+        let tokens: proc_macro2::TokenStream = text
+            .parse()
+            .map_err(|e: proc_macro2::LexError| io(format!("{}: {e}", record.api_name)))?;
+        items.insert(id, emit::DeclaredItems { tokens, secret });
+    }
+    Ok(items)
+}
+
+/// The [`Generation`] of `model`.
+fn describe(model: &Model, features: &Features, files_written: Vec<PathBuf>) -> Generation {
+    let path_of = |id: usize| {
+        model.types.get(id).map(|t| TypePath {
+            module: t.module.clone(),
+            rust_name: t.rust_name.clone(),
+        })
+    };
+    let mut unresolved = Vec::new();
+    let mut modules = BTreeSet::new();
+    let mut types = Vec::new();
+    for id in emit::type_order(model) {
+        let t = &model.types[id];
+        let feature = features.of_category(&t.feature).to_owned();
+        modules.insert(ModuleDescriptor {
+            path: t.module.clone(),
+            feature: feature.clone(),
+        });
+        let owner = t
+            .salesforce_name
+            .clone()
+            .unwrap_or_else(|| t.rust_name.clone());
+        let fields = model
+            .fields(id)
+            .iter()
+            .map(|f| {
+                let target = match &f.target {
+                    Target::Type(target) => {
+                        path_of(*target).map_or(FieldTarget::Untyped, FieldTarget::Type)
+                    }
+                    Target::Scalar(kind) => FieldTarget::Scalar(*kind),
+                    Target::Untyped(reason, type_name) => {
+                        unresolved.push(UnresolvedField {
+                            owner: owner.clone(),
+                            field: f.wire_name.clone(),
+                            type_name: type_name.clone(),
+                            reason: *reason,
+                        });
+                        FieldTarget::Untyped
+                    }
+                };
+                FieldDescriptor {
+                    rust_name: f.rust_name.clone(),
+                    wire_name: f.wire_name.clone(),
+                    presence: f.presence,
+                    multiplicity: f.multiplicity,
+                    target,
+                }
+            })
+            .collect();
+        types.push(TypeDescriptor {
+            rust_name: t.rust_name.clone(),
+            salesforce_name: t.salesforce_name.clone(),
+            kind: t.kind,
+            module: t.module.clone(),
+            feature,
+            bases: t.bases.iter().filter_map(|b| path_of(*b)).collect(),
+            fields,
+        });
+    }
+    unresolved.sort_by(|a, b| (&a.owner, &a.field).cmp(&(&b.owner, &b.field)));
+    let mut uncategorized_components: Vec<String> = types
+        .iter()
+        .filter(|t| {
+            t.module == UNCATEGORIZED
+                && matches!(t.kind, TypeKind::MetadataComponent | TypeKind::Settings)
+        })
+        .map(|t| {
+            t.salesforce_name
+                .clone()
+                .unwrap_or_else(|| t.rust_name.clone())
+        })
+        .collect();
+    uncategorized_components.sort();
+    let mut modules_by_name: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    for t in &types {
+        modules_by_name
+            .entry(t.rust_name.as_str())
+            .or_default()
+            .insert(t.module.as_str());
+    }
+    let shared_rust_names = modules_by_name
+        .into_iter()
+        .filter(|(_, modules)| modules.len() > 1)
+        .map(|(rust_name, modules)| SharedRustName {
+            rust_name: rust_name.to_owned(),
+            modules: modules.into_iter().map(str::to_owned).collect(),
+        })
+        .collect();
+    Generation {
+        files_written,
+        features: features.table.clone(),
+        unresolved,
+        uncategorized_components,
+        shared_rust_names,
+        types,
+        modules: modules.into_iter().collect(),
+    }
+}
+
+/// The module, and feature, of the components that match no category.
+const UNCATEGORIZED: &str = "uncategorized";
+
+/// The longest name, in characters, a merged feature may have.
+///
+/// A component of features that refer to each other in a cycle is merged into one feature
+/// named by its members joined with `+`; a large component would give a name too long to
+/// type or publish, so the generator refuses it instead.
+pub const MAX_MERGED_FEATURE_NAME_LEN: usize = 64;
+
+/// What one generation wrote, the `[features]` table, the fields it could not type, and the
+/// facts it wrote as descriptors.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Generation {
+    /// Every file written, the manifest included when one was rewritten.
+    pub files_written: Vec<PathBuf>,
+    /// The generated crate's Cargo `[features]` table: each feature the generator owns,
+    /// mapped to the features it enables.
+    ///
+    /// The generator owns every module feature, every alias of one, and `full`; any other
+    /// entry of the manifest's table (`default`, `schemars`, an aggregate such as
+    /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
+    /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
+    /// computed name can collide with a kept entry. Types are first placed in
+    /// modules by the rule under "Placement" on [`DeclarationSources::generate`]; the entries
+    /// then follow these rules:
+    ///
+    /// 1. Each module has a feature: a category's module has the category's `feature`; the
+    ///    `uncategorized` module has `uncategorized`; the shared module `common` has `common`;
+    ///    a cross-category module (`cross_category::api_schema_types`) has the module's leaf
+    ///    name (`api_schema_types`).
+    /// 2. Feature `F` refers to feature `G` when a type in a module of `F` has a field of a
+    ///    type, or a base, in a module of `G`. After placement, a category feature refers to
+    ///    another only where a home of the one (a component or a root) reaches a home of the
+    ///    other, directly (`ApexClass`'s `packageVersions` holds `PackageVersion`, so `apex`
+    ///    refers to `packaging`) or through nested types; a cross-category feature refers to what its
+    ///    fields hold; `common` refers to nothing. Every feature other than `common` also
+    ///    refers to `common`.
+    /// 3. A module feature enables the features it refers to, by their names after any
+    ///    merging, in ascending order, itself excluded.
+    /// 4. Merging is the fallback for a cycle that survives placement: the features of one
+    ///    strongly connected component of that graph (`petgraph::algo::tarjan_scc`) with more
+    ///    than one member become one feature, named by the members' names in ascending byte
+    ///    order joined with `+` (`apex` and `flows` become `apex+flows`); every member's
+    ///    modules are gated on it; and each member's old name stays as a feature that enables
+    ///    only the merged one (`apex = ["apex+flows"]`), so no feature name disappears. A
+    ///    merged name longer than [`MAX_MERGED_FEATURE_NAME_LEN`] characters stops the
+    ///    generation with [`GenerationError::MergedFeatureNameTooLong`]. Cargo allows `+`
+    ///    after a feature name's first character, and crates.io allows only ASCII letters,
+    ///    digits, `_`, `-` and `+` (to be confirmed against the "Features" chapter of the
+    ///    Cargo reference). On today's `@salesforce/types` and `@salesforce/packaging`
+    ///    declarations the graph after placement is acyclic and nothing merges.
+    /// 5. `full` enables every module feature after merging.
+    pub features: BTreeMap<String, BTreeSet<String>>,
+    /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
+    /// field.
+    pub unresolved: Vec<UnresolvedField>,
+    /// The Salesforce name of every metadata component and settings type that matches no
+    /// category, in ascending order: the components of the `uncategorized` module, for a
+    /// maintainer to assign to a category.
+    pub uncategorized_components: Vec<String>,
+    /// Every Rust name that two or more generated types share, with their module paths, in
+    /// ascending order of name: the types the generated `lib.rs` does not re-export at the
+    /// crate root (see "Placement" on [`DeclarationSources::generate`]).
+    pub shared_rust_names: Vec<SharedRustName>,
+    /// The facts about every generated type, ordered by Salesforce name (types without one
+    /// first), then module, then Rust name: the order of the generated crate's catalog.
+    pub types: Vec<TypeDescriptor>,
+    /// Every generated module, ordered by path.
+    pub modules: Vec<ModuleDescriptor>,
+}
+
+impl DeclarationSources {
+    /// Generates the `busbar-sf-types` sources from these declarations into `output`.
+    ///
+    /// The generator parses every file of every source, resolves each referenced name as the
+    /// [`DeclarationSources`] documentation describes, and merges each intersection's named
+    /// bases into the struct (base members first, in operand order; a member declared twice
+    /// appears once, at its first position, and is optional only if every declaration makes
+    /// it optional). It places each type in a module by the rule below; writes each struct and
+    /// enum with its descriptor and trait implementations beside it, the descriptor tables,
+    /// `lib.rs` (which re-exports every type at the crate root) and the prelude; computes the
+    /// `[features]` table by the rules of [`Generation::features`]; and, when `output` names
+    /// a manifest, rewrites that table there.
+    ///
+    /// # Names
+    ///
+    /// A struct keeps its declared name; a field is its member name in snake case, with a
+    /// `#[serde(rename)]` to the member name. An enum variant is its string literal in upper
+    /// camel case: every character that cannot be in an identifier becomes `_` (parentheses
+    /// are dropped), the text is split at each `_`, and each part gets a capital first letter
+    /// and keeps the case of the rest (`delete-only` -> `DeleteOnly`, `LA_Chat` -> `LAChat`,
+    /// `ios` -> `Ios`); an empty name or one starting with a digit takes a leading `_`, and
+    /// `Self` becomes `SelfValue`. The empty literal is the variant `Empty`, and a literal with
+    /// no letter or digit is the variant `Symbol`. Each variant whose name differs from
+    /// its literal carries `#[serde(rename = "<literal>")]`, so the wire form is the literal.
+    /// A literal listed twice gives one variant. When two literals give the same name, the
+    /// first in declaration order keeps it and the next take `2`, `3`, … (`Foo`, `Foo2`). The
+    /// first variant is the `Default`.
+    ///
+    /// After placement, two types that would have the same Rust name in one module are each
+    /// moved to a child module named for the file that declares them, in snake case
+    /// (`metadata::flows::flows_b::FlowShared`); two such types from one file take their
+    /// namespaces' names as a prefix instead. The prefix is the full path of the enclosing
+    /// namespaces, outermost first, each in upper camel case, placed directly before the
+    /// type's own name with no separator (`ZzAlpha.ZzShared` -> `ZzAlphaZzShared`,
+    /// `Outer.Inner.ZzShared` -> `OuterInnerZzShared`). The split does not change features: a child
+    /// module is gated on its parent's feature.
+    ///
+    /// # Placement
+    ///
+    /// Types are placed by use, not by name: a module holds its components and the nested
+    /// types and enums only they use, so a feature compiles what its components need. Every
+    /// step works on sets and names, never on input order, so the result is deterministic.
+    /// The members of a cycle of types that are not homes have the same sets below, so they
+    /// share one module.
+    ///
+    /// 0. **Indexes.** A type named in [`INDEX_TYPES`](crate::categories::INDEX_TYPES) is an
+    ///    index (kind [`TypeKind::Index`]): it lives in `cross_category::<index in snake case>`
+    ///    behind a feature of that leaf name, which enables every feature its fields' types are
+    ///    gated on, and only `full` enables it. Every step below ignores an index: it is not in
+    ///    any walk, any *above* or *below*, or any type's set of referrers, so no type's module
+    ///    depends on whether an index mentions it.
+    /// 1. **Homes.** A metadata component, a settings type or a Tooling record is a *home*,
+    ///    and so is a *root*: a type that is not a home, that no home's walk passes through,
+    ///    and that no other such type refers to (of a cycle of such types, the member with the
+    ///    smallest Salesforce name), such as `DeployResult`. A home's *category* is the one its
+    ///    name matches, or `uncategorized`; a home lives in its category's module. The *walk*
+    ///    from a type follows its field targets and bases, passing through types that are not
+    ///    homes and stopping at, without entering, a home.
+    /// 2. **Above and below.** For a type `T` that is not a home, *above* is the set of
+    ///    categories of the homes whose walk passes through `T`, and *below* is the set of
+    ///    categories of the homes at which `T`'s own walk stops. Since roots are homes, every
+    ///    type that is neither a home nor an index has a category above.
+    /// 3. **Types with homes below.** When *below* is not empty: if *above* and *below* share
+    ///    a category, `T` lives in the module of the smallest such category; else, if *below*
+    ///    holds one category, `T` lives in its module; else `T` gets a module of its own,
+    ///    `cross_category::<T in snake case>` (for a cycle, the member with the smallest
+    ///    Salesforce name), whose feature has the same leaf name. Each category above then
+    ///    enables `T`'s feature, as a home holding a home would.
+    /// 4. **The rest.** Every other type is placed after the types that refer to it (a cycle
+    ///    as one): one module among those types, and `T` lives there; two or more, or
+    ///    `common` among them, and `T` lives in `common`.
+    ///
+    /// So `cross_category::` holds only indexes and the types of step 3 whose *below* spans
+    /// several categories, none of them above. A root holding a home of another category
+    /// makes its category's feature enable that category, as a component holding a component
+    /// does.
+    ///
+    /// On today's inputs, with the index `ApiSchemaTypes` ignored, the Metadata API requests
+    /// and results are roots of the `metadata_api` category, and live in
+    /// `metadata::metadata_api`: `DeployResult`, `AsyncResult`, `ReadResult`, `SaveResult`
+    /// and the others. What only they reach lives there too: `DeployDetails`,
+    /// `DeployMessage`, `RetrieveResult` and `FileProperties` (reached through
+    /// `DeployDetails.retrieveResult`), `RunTestsResult` and its coverage types, `Error`, and
+    /// `StatusCode`, which only these results hold. `FlowProcessType`, held by `Flow` and by
+    /// `FlowCoverageResult`, has `flows` and `metadata_api` above and lives in `common`, so
+    /// `metadata_api` does not enable `flows`. `ReadResult` holds the base `Metadata`, which
+    /// many categories reach and which lives in `common`; every feature enables `common`, so
+    /// `ReadResult` needs no module of its own. `RetrieveRequest` holds the component
+    /// `Package`, so `metadata_api` enables that component's category.
+    ///
+    /// What placement guarantees, and what tests check on any input:
+    ///
+    /// - No type in `common` has a field or a base whose type is gated by a feature other than
+    ///   `common`: a type in `common` has empty *below*, so it holds no home, and step 4 puts
+    ///   every type it holds in `common` too.
+    /// - A category feature enables another only when a home of the first, a component or a
+    ///   root, reaches a home of the second by a walk; a cross-category feature is enabled
+    ///   only by the categories above its type and enables only the categories below it,
+    ///   `common` and other cross-category features. So the module graph has a cycle only
+    ///   where homes of two categories reach each other, and then those features merge (rule
+    ///   4 of [`Generation::features`]). A root can cause a merge: the root
+    ///   `ApexResult = { obj: CustomObjectComp }` of `apex`, with
+    ///   `CustomObjectComp = Metadata & { apex: ApexComp }`, makes `apex` enable `objects`
+    ///   while `objects` enables `apex`, so the two become `apex+objects`. The committed
+    ///   crate's test asserts that today's inputs produce no merged feature.
+    /// - Only `full` enables the feature of an index.
+    /// - Adding a field to an index, or removing one, moves no type.
+    ///
+    /// For two types `P` and `Q` that are not homes and refer to each other, `P` holding an
+    /// apex component and `Q` a flows component, *below* is `{apex, flows}` for both: held
+    /// only by an objects component they share `cross_category::p`, which enables `apex` and
+    /// `flows`; held by an apex component they live in `metadata::apex`, and `apex` enables
+    /// `flows`; held by an apex and a flows component they live in `metadata::apex`, `apex`
+    /// and `flows` enable each other, and the two merge, because each category's components
+    /// reach the other's.
+    ///
+    /// A type's module therefore changes when a component of another category starts to use
+    /// it, to `common` or to a category below it. Its descriptor, found by Salesforce name,
+    /// and its re-export at the crate root do not change; a Rust name that two types share is
+    /// not re-exported and is listed in [`Generation::shared_rust_names`].
+    ///
+    /// # Errors
+    ///
+    /// Returns [`GenerationError`] for an ambiguous reference, an import or intersection base
+    /// that does not resolve, an inline object type whose generated name is taken, a merged
+    /// feature name over [`MAX_MERGED_FEATURE_NAME_LEN`] characters, an input that does not
+    /// parse, a manifest that does not parse, or a failed read or write. Nothing is written
+    /// when a reference or base does not resolve.
+    pub fn generate(&self, output: &OutputCrate) -> Result<Generation, GenerationError> {
+        let overlays = overlays::read(self.overlays())?;
+        let program = Program::read(self)?;
+        let model = Model::build(&program)?;
+        let features = Features::of(&model)?;
+        let manifest = output
+            .manifest()
+            .map(|path| manifest::read(path).map(|document| (path, document)))
+            .transpose()?;
+        let declared = declared_items(&model)?;
+        let mut files_written = Vec::new();
+        for (relative, text) in emit::files(&model, &features, &overlays, &declared) {
+            let path = output.source_dir().join(relative);
+            write(&path, &text)?;
+            files_written.push(path);
+        }
+        if let Some((path, document)) = manifest {
+            // A declared type that holds a secret makes its feature pull `secrecy`.
+            let mut table = features.table.clone();
+            for (id, items) in &declared {
+                if items.secret {
+                    if let Some(t) = model.types.get(*id) {
+                        table
+                            .entry(features.of_category(&t.feature).to_owned())
+                            .or_default()
+                            .insert("dep:secrecy".to_owned());
+                    }
+                }
+            }
+            write(path, &manifest::with_features(document, &table))?;
+            files_written.push(path.to_path_buf());
+        }
+        Ok(describe(&model, &features, files_written))
+    }
+
+    /// Returns the descriptor of every type [`generate`](Self::generate) would write and the
+    /// declared type of each object of `describes` that has one, and writes nothing.
+    pub(crate) fn declared_facts(
+        &self,
+        describes: &[(SObjectApi, &DescribeSObject)],
+    ) -> Result<(Vec<TypeDescriptor>, Vec<DeclaredRecord>), GenerationError> {
+        let program = Program::read(self)?;
+        let model = Model::build(&program)?;
+        let features = Features::of(&model)?;
+        let records = declared_records(&model, describes)
+            .into_iter()
+            .map(|(_, record)| record)
+            .collect();
+        Ok((describe(&model, &features, Vec::new()).types, records))
+    }
+
+    /// The declarations `generate_from_typescript` reads by default, under the workspace
+    /// directory `root`: `@salesforce/types`' `metadata.d.ts`, `@salesforce/packaging`'s
+    /// interfaces and `sf-typegen/declarations`.
+    pub(crate) fn of_workspace(root: &Path) -> Result<Self, GenerationError> {
+        let package = |name: &str| {
+            super::PackageName::new(name).map_err(|error| GenerationError::Io {
+                path: root.to_path_buf(),
+                source: std::io::Error::other(error.to_string()),
+            })
+        };
+        let types_root = root.join("node_modules/@salesforce/types/lib");
+        let mut sources = vec![
+            super::DeclarationSource::listed(
+                package("@salesforce/types")?,
+                &types_root,
+                [PathBuf::from("metadata.d.ts")],
+            )
+            .with_export("metadata", "metadata.d.ts"),
+            super::DeclarationSource::all_under_root(
+                package("@salesforce/packaging")?,
+                root.join("node_modules/@salesforce/packaging/lib/interfaces"),
+            ),
+        ];
+        let declarations = root.join("sf-typegen/declarations");
+        if declarations.is_dir() {
+            sources.push(super::DeclarationSource::all_under_root(
+                package("sf-typegen-declarations")?,
+                declarations,
+            ));
+        }
+        DeclarationSources::new(sources).map_err(|error| GenerationError::Io {
+            path: root.to_path_buf(),
+            source: std::io::Error::other(error.to_string()),
+        })
+    }
+}
+
+/// Why a generation stopped.
+#[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
+pub enum GenerationError {
+    /// A field names a type that two global scripts declare, and TypeScript's scoping rule
+    /// picks neither (no `import` in the referencing file and no declaration of its own).
+    #[error("{owner}.{field} names `{type_name}`, which is declared in each of {declared_in:?}")]
+    AmbiguousReference {
+        /// The type that declares the field.
+        owner: String,
+        /// The field.
+        field: String,
+        /// The ambiguous name.
+        type_name: String,
+        /// Every input file that declares the name.
+        declared_in: Vec<PathBuf>,
+    },
+    /// An intersection or `extends` clause names a base that resolves to no declaration.
+    #[error("{owner} is an intersection with `{base}`, which no input file declares")]
+    UnresolvedBase {
+        /// The intersection type.
+        owner: String,
+        /// The base it names.
+        base: String,
+    },
+    /// An `import` names a module that belongs to the inputs (a relative path, or a package
+    /// among the sources) but that no input file is, by TypeScript's file lookup.
+    #[error("{} imports `{specifier}`, which resolves to no input file", file.display())]
+    UnresolvedImport {
+        /// The importing file.
+        file: PathBuf,
+        /// The module specifier as written.
+        specifier: String,
+    },
+    /// An `import` names a declaration that the imported file neither declares nor
+    /// re-exports.
+    #[error("{} imports `{name}` from `{specifier}`, which does not export it", file.display())]
+    NotExported {
+        /// The importing file.
+        file: PathBuf,
+        /// The module specifier as written.
+        specifier: String,
+        /// The imported name.
+        name: String,
+    },
+    /// The struct generated for an inline object type would take the name of a declared type.
+    #[error("{owner}.{field} is an inline object type, and its struct name `{name}` is taken")]
+    InlineObjectNameTaken {
+        /// The type that declares the field.
+        owner: String,
+        /// The field whose type is the inline object type.
+        field: String,
+        /// The struct name, the owner's name followed by the field's name in Pascal case.
+        name: String,
+    },
+    /// The features of one strongly connected component would merge into a feature whose name
+    /// is longer than [`MAX_MERGED_FEATURE_NAME_LEN`] characters.
+    #[error(
+        "merging the features {members:?} gives the name `{name}`, longer than {MAX_MERGED_FEATURE_NAME_LEN} characters"
+    )]
+    MergedFeatureNameTooLong {
+        /// The merged name, the members joined with `+`.
+        name: String,
+        /// The member features, in ascending order.
+        members: Vec<String>,
+    },
+    /// An input file is not valid TypeScript.
+    #[error("{} is not valid TypeScript: {message}", file.display())]
+    Parse {
+        /// The input file.
+        file: PathBuf,
+        /// The parser's diagnostic.
+        message: String,
+    },
+    /// The manifest is not valid TOML.
+    #[error("{} is not valid TOML", path.display())]
+    Manifest {
+        /// The manifest.
+        path: PathBuf,
+        /// The TOML parser's error.
+        #[source]
+        source: toml_edit::TomlError,
+    },
+    /// The documentation overlays are not TOML of the form
+    /// [`DeclarationSources::with_overlays`] describes.
+    #[error("{} is not a documentation overlay file", path.display())]
+    Overlays {
+        /// The overlay file.
+        path: PathBuf,
+        /// The TOML reader's error.
+        #[source]
+        source: toml_edit::de::Error,
+    },
+    /// Reading an input or writing an output failed.
+    #[error("cannot access {}", path.display())]
+    Io {
+        /// The file or directory.
+        path: PathBuf,
+        /// The operating system's error.
+        #[source]
+        source: std::io::Error,
+    },
+}

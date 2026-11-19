@@ -1,0 +1,18 @@
+# A fixture manifest: everything but the generated [features] entries survives generation.
+[package]
+name = "fixture-types"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+serde = "1" # kept as written
+
+[features]
+# The default build
+default = ["common"]
+schemars = []   # an extra the generator does not own
+deployments = ["objects", "flows"]
+objects = ["stale"]
+
+[package.metadata.docs.rs]
+all-features = true

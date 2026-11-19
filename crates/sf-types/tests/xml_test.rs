@@ -5,12 +5,13 @@
 //! 2. Deserializes XML back to structs (roundtrip)
 //! 3. Handles the XML declaration properly
 
-use busbar_sf_types::settings::org_settings::AccountPlanSettings;
 use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::AccountPlanSettings;
 
 #[test]
 fn test_to_metadata_xml_includes_xml_declaration() {
     let settings = AccountPlanSettings {
+        full_name: None,
         enable_account_plan: Some(true),
     };
 
@@ -28,6 +29,7 @@ fn test_to_metadata_xml_includes_xml_declaration() {
 #[test]
 fn test_to_metadata_xml_includes_namespace() {
     let settings = AccountPlanSettings {
+        full_name: None,
         enable_account_plan: Some(true),
     };
 
@@ -45,6 +47,7 @@ fn test_to_metadata_xml_includes_namespace() {
 #[test]
 fn test_to_metadata_xml_uses_correct_root_element() {
     let settings = AccountPlanSettings {
+        full_name: None,
         enable_account_plan: Some(true),
     };
 
@@ -66,6 +69,7 @@ fn test_to_metadata_xml_uses_correct_root_element() {
 #[test]
 fn test_to_metadata_xml_serializes_fields() {
     let settings = AccountPlanSettings {
+        full_name: None,
         enable_account_plan: Some(true),
     };
 
@@ -111,6 +115,7 @@ fn test_from_metadata_xml_handles_false_value() {
 fn test_roundtrip_serialization() {
     // Create a struct
     let original = AccountPlanSettings {
+        full_name: None,
         enable_account_plan: Some(true),
     };
 

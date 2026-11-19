@@ -25,37 +25,7 @@ impl std::fmt::Display for XmlError {
 
 impl std::error::Error for XmlError {}
 
-/// Core trait for any Salesforce metadata type that can be deployed/retrieved.
-pub trait MetadataType: Serialize + DeserializeOwned + Send + Sync + Clone + 'static {
-    /// The Metadata API type name (e.g., "CustomObject", "ApexClass").
-    const METADATA_TYPE_NAME: &'static str;
-
-    /// The XML root element name for this type.
-    const XML_ROOT_ELEMENT: &'static str;
-
-    /// Whether this type is contained in a folder.
-    const IS_FOLDER_TYPE: bool = false;
-
-    /// Whether this type supports wildcard (*) in package.xml.
-    const SUPPORTS_WILDCARD: bool = true;
-
-    /// Get the API name (fullName) of this metadata component.
-    fn api_name(&self) -> Option<&str>;
-
-    /// Get the folder path if this is a folder-based type.
-    fn folder_path(&self) -> Option<&str> {
-        None
-    }
-
-    /// Get the full path for package.xml.
-    fn full_name(&self) -> Option<String> {
-        match (self.folder_path(), self.api_name()) {
-            (Some(folder), Some(name)) => Some(format!("{}/{}", folder, name)),
-            (None, Some(name)) => Some(name.to_string()),
-            _ => None,
-        }
-    }
-}
+pub use crate::component::MetadataType;
 
 /// Trait for types that support JSON serialization for scratch org definitions.
 pub trait JsonSerializable: Serialize + DeserializeOwned + Send + Sync + Clone + 'static {
@@ -87,16 +57,7 @@ pub trait XmlSerializable: MetadataType {
         // Serialize the struct to XML string using quick-xml
         let xml = quick_xml::se::to_string(self).map_err(|e| XmlError::Serialize(e.to_string()))?;
 
-        // Inject namespace into the root tag
-        // Match the opening root tag specifically: <TagName> or <TagName />
-        // This regex ensures we only match the first occurrence of the opening tag
-        let root_pattern = format!(
-            r"^(<{}\s*/?>|<{}\s+[^>]*>)",
-            Self::XML_ROOT_ELEMENT,
-            Self::XML_ROOT_ELEMENT
-        );
-
-        // For safety, we'll use a more precise approach:
+        // Inject namespace into the root tag:
         // Find the first occurrence of "<{XML_ROOT_ELEMENT}" that's followed by either '>' or whitespace
         let search_pattern = format!("<{}", Self::XML_ROOT_ELEMENT);
         if let Some(pos) = xml.find(&search_pattern) {
@@ -151,25 +112,8 @@ impl<T: MetadataType> XmlSerializable for T {}
 /// Trait for types that represent package components.
 pub trait PackageComponent: MetadataType {
     fn package_member(&self) -> Option<String> {
-        self.full_name()
+        self.api_name().map(str::to_owned)
     }
 }
 
 impl<T: MetadataType> PackageComponent for T {}
-
-/// Extension trait to help with generic api_name retrieval.
-pub trait ToApiName {
-    fn to_api_name(&self) -> Option<&str>;
-}
-
-impl ToApiName for String {
-    fn to_api_name(&self) -> Option<&str> {
-        Some(self.as_str())
-    }
-}
-
-impl ToApiName for Option<String> {
-    fn to_api_name(&self) -> Option<&str> {
-        self.as_deref()
-    }
-}
