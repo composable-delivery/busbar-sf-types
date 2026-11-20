@@ -1,34 +1,30 @@
 //! [`RecordField::Record`] and [`RecordField::object`] on every committed field enum, each
 //! behind its object's feature.
 
-use busbar_sf_types::sobjects::{Record, RecordField, SObjectDescriptor};
-
-/// `F`'s object is its record's descriptor, and the record's field enum is `F`.
-fn check<F: RecordField>(api_name: &str) {
-    let object: &SObjectDescriptor = F::object();
-    assert_eq!(object.api_name, api_name);
-    assert!(std::ptr::eq(object, <F::Record as Record>::DESCRIPTOR));
-    assert!(<F::Record as Record>::FIELDS == F::ALL);
-    for field in F::ALL {
-        assert!(object
-            .fields
-            .iter()
-            .any(|f| std::ptr::eq(f, field.descriptor())));
-    }
-}
-
 macro_rules! record_field {
     ($feature:literal, $test:ident, $module:ident, $record:ident, $field:ident) => {
         #[cfg(feature = $feature)]
         #[test]
         fn $test() {
             use busbar_sf_types::sobjects::$module::{$field, $record};
+            use busbar_sf_types::sobjects::{Record, RecordField, SObjectDescriptor};
             // The associated type is the full record itself, by type.
             fn same(record: <$field as RecordField>::Record) -> $record {
                 record
             }
             let _ = same;
-            check::<$field>(stringify!($record));
+            // The field enum's object is its record's descriptor, and the record's field
+            // enum is the field enum.
+            let object: &SObjectDescriptor = <$field as RecordField>::object();
+            assert_eq!(object.api_name, stringify!($record));
+            assert!(std::ptr::eq(object, <$record as Record>::DESCRIPTOR));
+            assert!(<$record as Record>::FIELDS == <$field as RecordField>::ALL);
+            for field in <$field as RecordField>::ALL {
+                assert!(object
+                    .fields
+                    .iter()
+                    .any(|f| std::ptr::eq(f, field.descriptor())));
+            }
         }
     };
 }

@@ -1,0 +1,193 @@
+//! Parsing a metadata document into the component type that a string names.
+//!
+//! [`XmlSerializable::from_metadata_xml`] needs the Rust type at compile time. When only the
+//! type's name is known, as text, [`parse_component`] parses the document into the generated
+//! type of that name and returns it as a [`DynComponent`].
+//!
+//! This module is behind the `dyn-component` Cargo feature, because it instantiates a
+//! deserializer for every enabled component type. A name is looked up among the types whose
+//! own feature is enabled; the name of a type whose feature is off is [`UnknownType`] like any
+//! other unknown name.
+//!
+//! [`UnknownType`]: ParseComponentError::UnknownType
+//!
+//! # Examples
+//!
+//! ```
+//! # #[cfg(feature = "apex")] {
+//! use busbar_sf_types::dyn_component::parse_component;
+//! use busbar_sf_types::metadata::apex::ApexClass;
+//!
+//! let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+//!     <apiVersion>66.0</apiVersion>
+//!     <status>Active</status>
+//! </ApexClass>"#;
+//!
+//! let component = parse_component("ApexClass", xml)?;
+//! assert_eq!(component.descriptor().salesforce_name(), Some("ApexClass"));
+//! let class = component.as_any().downcast_ref::<ApexClass>().expect("an ApexClass");
+//! assert_eq!(class.api_version, 66.0);
+//! # }
+//! # Ok::<(), busbar_sf_types::dyn_component::ParseComponentError>(())
+//! ```
+//!
+//! [`XmlSerializable::from_metadata_xml`]: crate::traits::XmlSerializable::from_metadata_xml
+
+#[path = "dyn_component_parser.rs"]
+mod parser;
+
+use crate::component::MetadataType;
+use crate::descriptor::{
+    catalog, undeclared_elements, Described, TypeDescriptor, UndeclaredElement,
+};
+use crate::traits::{XmlError, XmlSerializable};
+use std::any::Any;
+use std::fmt;
+
+/// A function that parses a document into one component type; the generated table holds one
+/// for each enabled type.
+type Parser = fn(&str) -> Result<Box<dyn DynComponent>, XmlError>;
+
+/// A metadata component whose type is known only at run time.
+///
+/// Every [`MetadataType`] implements it, and [`parse_component`] returns one. The concrete
+/// value is recovered with [`as_any`](Self::as_any) or [`into_any`](Self::into_any) and a
+/// downcast to the generated type.
+pub trait DynComponent: Any + Send + Sync {
+    /// Returns the descriptor of the component's type.
+    fn descriptor(&self) -> &'static TypeDescriptor;
+
+    /// Returns the component's `fullName`, as [`MetadataType::api_name`] does.
+    fn api_name(&self) -> Option<&str>;
+
+    /// Serializes the component to Metadata API XML, as
+    /// [`XmlSerializable::to_metadata_xml`] does.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`XmlError::Serialize`] when the component cannot be serialized.
+    fn to_metadata_xml(&self) -> Result<String, XmlError>;
+
+    /// Returns the component as [`Any`], for a downcast to its generated type by reference.
+    fn as_any(&self) -> &dyn Any;
+
+    /// Returns the boxed component as [`Any`], for a downcast to its generated type by value.
+    fn into_any(self: Box<Self>) -> Box<dyn Any>;
+}
+
+impl<T: MetadataType> DynComponent for T {
+    fn descriptor(&self) -> &'static TypeDescriptor {
+        <T as Described>::DESCRIPTOR
+    }
+
+    fn api_name(&self) -> Option<&str> {
+        MetadataType::api_name(self)
+    }
+
+    fn to_metadata_xml(&self) -> Result<String, XmlError> {
+        XmlSerializable::to_metadata_xml(self)
+    }
+
+    fn as_any(&self) -> &dyn Any {
+        self
+    }
+
+    fn into_any(self: Box<Self>) -> Box<dyn Any> {
+        self
+    }
+}
+
+/// The reason a document was not parsed into the component type named for it.
+///
+/// A message names the type or the element paths and holds no document text beyond what
+/// [`XmlError`] holds.
+#[derive(Debug)]
+#[non_exhaustive]
+pub enum ParseComponentError {
+    /// No enabled component type has this name.
+    UnknownType,
+    /// The document is not valid for the type.
+    Xml(XmlError),
+    /// The document holds elements the type does not declare. Only
+    /// [`parse_component_strict`] returns it.
+    Undeclared(Vec<UndeclaredElement>),
+}
+
+impl fmt::Display for ParseComponentError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::UnknownType => f.write_str("no metadata component type has this name"),
+            Self::Xml(error) => error.fmt(f),
+            Self::Undeclared(elements) => {
+                f.write_str("the document holds elements the type does not declare: ")?;
+                for (index, element) in elements.iter().enumerate() {
+                    if index > 0 {
+                        f.write_str(", ")?;
+                    }
+                    f.write_str(element.path())?;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+impl std::error::Error for ParseComponentError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Xml(error) => Some(error),
+            Self::UnknownType | Self::Undeclared(_) => None,
+        }
+    }
+}
+
+impl From<XmlError> for ParseComponentError {
+    fn from(error: XmlError) -> Self {
+        Self::Xml(error)
+    }
+}
+
+/// Parses the metadata document `xml` into the generated type whose Salesforce name is
+/// `type_name`, such as `ApexClass` or `AccountSettings`.
+///
+/// This is [`XmlSerializable::from_metadata_xml`] for the named type: an element the type does
+/// not declare is ignored. [`parse_component_strict`] reports such an element instead.
+///
+/// # Errors
+///
+/// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
+/// and [`ParseComponentError::Xml`] when the document is not valid for the type.
+pub fn parse_component(
+    type_name: &str,
+    xml: &str,
+) -> Result<Box<dyn DynComponent>, ParseComponentError> {
+    let parse = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    Ok(parse(xml)?)
+}
+
+/// Parses the metadata document `xml` into the generated type whose Salesforce name is
+/// `type_name`, after checking that the document declares nothing the type lacks.
+///
+/// The check is [`undeclared_elements`] with the type's descriptor; the document is parsed
+/// only when it finds nothing.
+///
+/// # Errors
+///
+/// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
+/// [`ParseComponentError::Undeclared`] when the document holds an element the type does not
+/// declare, and [`ParseComponentError::Xml`] when the document is not valid for the type.
+pub fn parse_component_strict(
+    type_name: &str,
+    xml: &str,
+) -> Result<Box<dyn DynComponent>, ParseComponentError> {
+    let parse = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    let descriptor = catalog()
+        .types_named(type_name)
+        .find(|descriptor| descriptor.kind().is_metadata_component())
+        .ok_or(ParseComponentError::UnknownType)?;
+    let undeclared = undeclared_elements(descriptor, xml)?;
+    if !undeclared.is_empty() {
+        return Err(ParseComponentError::Undeclared(undeclared));
+    }
+    Ok(parse(xml)?)
+}

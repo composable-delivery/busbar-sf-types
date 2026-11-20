@@ -1,0 +1,154 @@
+//! `parse_component` and `parse_component_strict` against inline metadata documents, with
+//! every feature enabled.
+
+use busbar_sf_types::dyn_component::{
+    parse_component, parse_component_strict, DynComponent, ParseComponentError,
+};
+use busbar_sf_types::metadata::apex::ApexClass;
+use busbar_sf_types::settings::org_settings::AccountSettings;
+
+const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
+
+fn apex_class(extra: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<ApexClass xmlns="{NAMESPACE}">
+    <apiVersion>66.0</apiVersion>
+    <status>Active</status>{extra}
+</ApexClass>"#
+    )
+}
+
+/// The error of a call that must fail.
+fn error(result: Result<Box<dyn DynComponent>, ParseComponentError>) -> ParseComponentError {
+    match result {
+        Ok(component) => panic!("parsed a {:?}", component.descriptor().salesforce_name()),
+        Err(error) => error,
+    }
+}
+
+#[test]
+fn a_type_named_by_a_string_parses_into_its_generated_type() {
+    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    assert_eq!(component.descriptor().salesforce_name(), Some("ApexClass"));
+    let class = component
+        .as_any()
+        .downcast_ref::<ApexClass>()
+        .expect("an ApexClass");
+    assert_eq!(class.api_version, 66.0);
+}
+
+#[test]
+fn a_settings_type_parses_by_name() {
+    let xml = format!(
+        r#"<AccountSettings xmlns="{NAMESPACE}">
+    <enableAccountDiscovery>true</enableAccountDiscovery>
+</AccountSettings>"#
+    );
+    let component = parse_component("AccountSettings", &xml).expect("a valid document");
+    assert_eq!(
+        component.descriptor().salesforce_name(),
+        Some("AccountSettings")
+    );
+    let settings = component
+        .as_any()
+        .downcast_ref::<AccountSettings>()
+        .expect("an AccountSettings");
+    assert_eq!(settings.enable_account_discovery, Some(true));
+}
+
+#[test]
+fn an_unknown_type_name_is_unknown_type() {
+    for parse in [parse_component, parse_component_strict] {
+        assert!(matches!(
+            error(parse("NoSuchType", &apex_class(""))),
+            ParseComponentError::UnknownType
+        ));
+    }
+}
+
+#[test]
+fn a_document_that_is_not_xml_is_an_xml_error() {
+    assert!(matches!(
+        error(parse_component("ApexClass", "this is not xml")),
+        ParseComponentError::Xml(_)
+    ));
+}
+
+#[test]
+fn an_invalid_enum_value_is_an_xml_error() {
+    let xml = apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>");
+    assert!(matches!(
+        error(parse_component("ApexClass", &xml)),
+        ParseComponentError::Xml(_)
+    ));
+}
+
+#[test]
+fn an_unknown_element_is_ignored_by_parse_component_and_reported_by_the_strict_one() {
+    let xml = apex_class("\n    <notAField>x</notAField>");
+    parse_component("ApexClass", &xml).expect("an unknown element is ignored");
+    match error(parse_component_strict("ApexClass", &xml)) {
+        ParseComponentError::Undeclared(elements) => {
+            let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
+            assert_eq!(paths, ["ApexClass/notAField"]);
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn the_strict_parser_parses_a_document_that_declares_only_known_elements() {
+    let component = parse_component_strict("ApexClass", &apex_class("")).expect("a valid document");
+    assert!(component.as_any().is::<ApexClass>());
+}
+
+#[test]
+fn the_strict_parser_reports_a_document_that_is_not_xml_as_an_xml_error() {
+    assert!(matches!(
+        error(parse_component_strict("ApexClass", "this is not xml")),
+        ParseComponentError::Xml(_)
+    ));
+}
+
+#[test]
+fn a_serialized_component_parses_again_to_an_equal_value() {
+    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    let xml = component.to_metadata_xml().expect("serializes");
+    let again = parse_component("ApexClass", &xml).expect("the serialized document parses");
+    let (first, second) = (
+        component.as_any().downcast_ref::<ApexClass>(),
+        again.as_any().downcast_ref::<ApexClass>(),
+    );
+    assert!(first.is_some());
+    assert_eq!(first, second);
+}
+
+#[test]
+fn a_boxed_component_downcasts_by_value() {
+    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    let class = component
+        .into_any()
+        .downcast::<ApexClass>()
+        .expect("an ApexClass");
+    assert_eq!(class.api_version, 66.0);
+}
+
+#[test]
+fn the_api_name_is_the_documents_full_name() {
+    let xml = apex_class("\n    <fullName>MyClass</fullName>");
+    let component = parse_component("ApexClass", &xml).expect("a valid document");
+    assert_eq!(component.api_name(), Some("MyClass"));
+}
+
+#[test]
+fn every_message_names_a_type_or_element_paths() {
+    let strict = error(parse_component_strict(
+        "ApexClass",
+        &apex_class("\n    <notAField>x</notAField>"),
+    ));
+    assert!(strict.to_string().contains("ApexClass/notAField"));
+    assert!(!error(parse_component("NoSuchType", ""))
+        .to_string()
+        .is_empty());
+}

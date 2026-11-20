@@ -34,11 +34,20 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "date_or_timestamp",
     "described_objects",
     "descriptor",
+    "dyn_component",
     "record_id",
     "sobjects",
     "traits",
     "values",
 ];
+
+/// The names in [`HAND_WRITTEN_MODULES`] whose `pub mod` the generated `lib.rs` gates on a
+/// Cargo feature, each with the feature.
+const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[("dyn_component", "dyn-component")];
+
+/// The file the generator writes beside the hand-written `dyn_component.rs`, which declares it
+/// as its child module `parser`.
+const DYN_COMPONENT_PARSER: &str = "dyn_component_parser.rs";
 
 /// The order of [`Generation::types`](super::Generation::types) and of the catalog: by
 /// Salesforce name, then module, then Rust name.
@@ -176,7 +185,53 @@ impl<'m> Emitter<'m> {
             PathBuf::from("schema_registry.rs"),
             render(self.schema_registry()),
         );
+        files.insert(
+            PathBuf::from(DYN_COMPONENT_PARSER),
+            render(self.dyn_component_parser()),
+        );
         files
+    }
+
+    /// The table behind `dyn_component::parse_component`: one arm for each metadata component
+    /// and settings type, by Salesforce name, each under the type's feature.
+    fn dyn_component_parser(&self) -> TokenStream {
+        let arms = type_order(self.model)
+            .into_iter()
+            .filter(|id| {
+                matches!(
+                    self.model.types[*id].kind,
+                    TypeKind::MetadataComponent | TypeKind::Settings
+                )
+            })
+            .map(|id| {
+                let t = &self.model.types[id];
+                let name = t
+                    .salesforce_name
+                    .clone()
+                    .unwrap_or_else(|| t.rust_name.clone());
+                let feature = self.feature(t);
+                let path = self.type_path(id, "");
+                quote! {
+                    #[cfg(feature = #feature)]
+                    #name => Some(|xml| {
+                        <#path as crate::traits::XmlSerializable>::from_metadata_xml(xml)
+                            .map(|component| Box::new(component) as Box<dyn super::DynComponent>)
+                    }),
+                }
+            });
+        quote! {
+            #![doc = #GENERATED]
+            #![doc = ""]
+            #![doc = " The parser of each metadata component type, by Salesforce name."]
+            /// The function that parses a document into the component type named `type_name`,
+            /// or `None` when no enabled type has that name.
+            pub(super) fn parser(type_name: &str) -> Option<super::Parser> {
+                match type_name {
+                    #(#arms)*
+                    _ => None,
+                }
+            }
+        }
     }
 
     fn module_doc(&self, module: &str) -> String {
@@ -650,8 +705,14 @@ impl<'m> Emitter<'m> {
 
 fn lib_rs(children: TokenStream) -> TokenStream {
     let hand_written = HAND_WRITTEN_MODULES.iter().map(|name| {
-        let name = ident(name);
-        quote! { pub mod #name; }
+        let module = ident(name);
+        match GATED_HAND_WRITTEN_MODULES
+            .iter()
+            .find(|(gated, _)| gated == name)
+        {
+            Some((_, feature)) => quote! { #[cfg(feature = #feature)] pub mod #module; },
+            None => quote! { pub mod #module; },
+        }
     });
     quote! {
         #![doc = #GENERATED]

@@ -4,6 +4,7 @@
 
 mod cross_category;
 mod descriptors;
+mod dyn_component_parser;
 mod features;
 pub(crate) mod generated_crate;
 mod hand_written;

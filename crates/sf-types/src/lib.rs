@@ -13,6 +13,8 @@ pub mod date_or_timestamp;
 pub mod described_objects;
 pub mod descriptor;
 mod descriptor_table;
+#[cfg(feature = "dyn-component")]
+pub mod dyn_component;
 /// The `metadata` modules.
 pub mod metadata;
 /// The `packaging` modules.
