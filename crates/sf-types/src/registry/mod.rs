@@ -10,10 +10,19 @@
 //! | Lookup | Function | The registry's index |
 //! |---|---|---|
 //! | by name | [`type_named`] | `types`, and each parent's `children.types` |
+//! | by id | [`type_with_id`] | the keys of `types`, and of each parent's `children.types` |
 //! | by file suffix | [`type_with_suffix`] | `suffixes`, then each parent's `children.suffixes` |
 //! | by directory | [`types_in`] | the `directoryName` of each type |
 //! | by required directory | [`strict_directory`] | `strictDirectoryNames` |
 //! | child to parent | [`parent_of`] | `childTypes` |
+//!
+//! A link between types, [`folder_type`](RegisteredType::folder_type),
+//! [`folder_content_type`](RegisteredType::folder_content_type) or
+//! [`alias_for`](RegisteredType::alias_for), holds an id; [`RegisteredType::folder`],
+//! [`RegisteredType::folder_content`] and [`RegisteredType::alias`] follow it.
+//!
+//! [`child_components`] finds the child components inside the XML document of a parent
+//! component, such as the fields of a custom object.
 //!
 //! The registry names strategies for finding and converting a type's files: [`Adapter`],
 //! [`Transformer`], [`Decomposition`] and [`Recomposition`]. They are names. This module does
@@ -43,10 +52,16 @@
 //!
 //! [source-deploy-retrieve]: https://github.com/forcedotcom/source-deploy-retrieve
 
+mod children;
 mod registered_type;
 mod strategy;
 mod table;
 
+use std::sync::OnceLock;
+
+pub use children::{
+    child_components, ChildComponent, CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN,
+};
 pub use registered_type::RegisteredType;
 pub use strategy::{Adapter, Decomposition, Recomposition, Transformer};
 
@@ -72,6 +87,30 @@ pub fn type_named(name: &str) -> Option<&'static RegisteredType> {
         .iter()
         .flat_map(|parent| parent.children().iter())
         .find(|child| child.name() == name)
+}
+
+/// Returns the type whose [id](RegisteredType::id) is `id`, such as `apexclass` or the child
+/// type `customfield`.
+///
+/// The id is matched exactly. Ids are unique across the top-level types and the child types.
+#[must_use]
+pub fn type_with_id(id: &str) -> Option<&'static RegisteredType> {
+    let index = by_id();
+    let found = index.binary_search_by(|entry| entry.id().cmp(id)).ok()?;
+    Some(index[found])
+}
+
+/// Every top-level type and child type, sorted by id; built on first use.
+fn by_id() -> &'static [&'static RegisteredType] {
+    static INDEX: OnceLock<Box<[&'static RegisteredType]>> = OnceLock::new();
+    INDEX.get_or_init(|| {
+        let mut all: Vec<&'static RegisteredType> = types()
+            .iter()
+            .flat_map(|parent| std::iter::once(parent).chain(parent.children()))
+            .collect();
+        all.sort_by_key(|entry| entry.id());
+        all.into_boxed_slice()
+    })
 }
 
 /// Returns the type that the registry's suffix index gives for `suffix`, such as `ApexClass`

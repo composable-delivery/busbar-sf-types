@@ -1,9 +1,36 @@
 //! The registry of metadata types and its lookups.
 
 use busbar_sf_types::registry::{
-    parent_of, strict_directory, type_named, type_with_suffix, types, types_in, Adapter,
-    Decomposition, RegisteredType, Transformer, SOURCE_COMMIT,
+    child_components, parent_of, strict_directory, type_named, type_with_id, type_with_suffix,
+    types, types_in, Adapter, ChildComponent, Decomposition, RegisteredType, Transformer,
+    CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN, SOURCE_COMMIT,
 };
+use busbar_sf_types::traits::XmlError;
+
+/// Every top-level type and every child type.
+fn every_type() -> impl Iterator<Item = &'static RegisteredType> {
+    types()
+        .iter()
+        .flat_map(|parent| std::iter::once(parent).chain(parent.children()))
+}
+
+fn registered(name: &str) -> &'static RegisteredType {
+    type_named(name).unwrap_or_else(|| panic!("{name} is registered"))
+}
+
+/// The type and name of each child, in order.
+fn summary(children: &[ChildComponent]) -> Vec<(&'static str, &str)> {
+    children
+        .iter()
+        .map(|child| (child.metadata_type().name(), child.name()))
+        .collect()
+}
+
+fn message(error: XmlError) -> String {
+    match error {
+        XmlError::Deserialize(text) | XmlError::Serialize(text) => text,
+    }
+}
 
 #[test]
 fn apex_class_lives_in_classes_and_matches_its_content_file() {
@@ -130,4 +157,346 @@ fn types_are_sorted_with_unique_names() {
 #[test]
 fn an_unknown_name_is_none() {
     assert!(type_named("NoSuchType").is_none());
+}
+
+#[test]
+fn every_type_is_found_by_its_id() {
+    for entry in every_type() {
+        let found = type_with_id(entry.id()).unwrap_or_else(|| panic!("{}", entry.id()));
+        assert_eq!(found, entry, "the id {}", entry.id());
+    }
+}
+
+#[test]
+fn a_child_type_is_found_by_id_and_an_unknown_id_is_none() {
+    assert_eq!(
+        type_with_id("customfield").map(RegisteredType::name),
+        Some("CustomField")
+    );
+    assert_eq!(
+        type_with_id("apexclass").map(RegisteredType::name),
+        Some("ApexClass")
+    );
+    assert!(type_with_id("no-such-id").is_none());
+    assert!(type_with_id("").is_none());
+    assert!(
+        type_with_id("ApexClass").is_none(),
+        "an id is matched in its own case"
+    );
+}
+
+#[test]
+fn every_link_between_types_resolves() {
+    let (mut folders, mut contents, mut aliases) = (0, 0, 0);
+    for entry in every_type() {
+        if let Some(id) = entry.folder_type() {
+            folders += 1;
+            assert_eq!(entry.folder().map(RegisteredType::id), Some(id));
+        }
+        if let Some(id) = entry.folder_content_type() {
+            contents += 1;
+            assert_eq!(entry.folder_content().map(RegisteredType::id), Some(id));
+        }
+        if let Some(id) = entry.alias_for() {
+            aliases += 1;
+            assert_eq!(entry.alias().map(RegisteredType::id), Some(id));
+        }
+    }
+    assert!(folders > 0 && contents > 0 && aliases > 0);
+    assert!(registered("ApexClass").folder().is_none());
+    assert!(registered("ApexClass").folder_content().is_none());
+    assert!(registered("ApexClass").alias().is_none());
+}
+
+#[test]
+fn links_name_the_types_they_point_to() {
+    assert_eq!(
+        registered("Report").folder().map(RegisteredType::name),
+        Some("ReportFolder")
+    );
+    assert_eq!(
+        registered("ReportFolder")
+            .folder_content()
+            .map(RegisteredType::name),
+        Some("Report")
+    );
+    assert_eq!(
+        registered("EmailTemplateFolder")
+            .alias()
+            .map(RegisteredType::name),
+        Some("EmailFolder")
+    );
+}
+
+#[test]
+fn the_child_types_of_a_parent_have_distinct_element_names() {
+    for parent in types() {
+        let mut names: Vec<&str> = parent
+            .children()
+            .iter()
+            .map(|child| {
+                child
+                    .xml_element_name()
+                    .unwrap_or_else(|| child.directory_name())
+            })
+            .collect();
+        names.sort_unstable();
+        assert!(
+            names.windows(2).all(|pair| pair[0] != pair[1]),
+            "{}: {names:?}",
+            parent.name()
+        );
+    }
+}
+
+#[test]
+fn a_custom_object_holds_fields_list_views_and_validation_rules() {
+    let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Thing</label>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+    </fields>
+    <listViews>
+        <fullName>All</fullName>
+    </listViews>
+    <fields>
+        <fullName>Size__c</fullName>
+    </fields>
+    <validationRules>
+        <fullName>Needs_Size</fullName>
+        <active>true</active>
+    </validationRules>
+</CustomObject>"#;
+    let children =
+        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+    assert_eq!(
+        summary(&children),
+        [
+            ("CustomField", "Status__c"),
+            ("ListView", "All"),
+            ("CustomField", "Size__c"),
+            ("ValidationRule", "Needs_Size"),
+        ]
+    );
+    assert_eq!(children[0].metadata_type(), registered("CustomField"));
+}
+
+#[test]
+fn a_workflow_holds_alerts_and_rules() {
+    let xml = r#"<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts><fullName>Notify</fullName></alerts>
+    <rules><fullName>Big_Deal</fullName><active>true</active></rules>
+</Workflow>"#;
+    let children = child_components(registered("Workflow"), xml).expect("a well-formed document");
+    assert_eq!(
+        summary(&children),
+        [("WorkflowAlert", "Notify"), ("WorkflowRule", "Big_Deal")]
+    );
+}
+
+#[test]
+fn custom_labels_hold_labels() {
+    let xml = r#"<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels><fullName>Hello</fullName><value>Hi</value></labels>
+    <labels><fullName>Bye</fullName><value>Ciao</value></labels>
+</CustomLabels>"#;
+    let children =
+        child_components(registered("CustomLabels"), xml).expect("a well-formed document");
+    assert_eq!(
+        summary(&children),
+        [("CustomLabel", "Hello"), ("CustomLabel", "Bye")]
+    );
+}
+
+#[test]
+fn a_child_type_with_its_own_identifying_element_is_named_by_it() {
+    let xml = r#"<CustomObjectTranslation>
+    <fields><label>Ignored</label><name>Status__c</name></fields>
+</CustomObjectTranslation>"#;
+    let parent = registered("CustomObjectTranslation");
+    let children = child_components(parent, xml).expect("a well-formed document");
+    assert_eq!(
+        summary(&children),
+        [("CustomFieldTranslation", "Status__c")]
+    );
+    assert!(!children[0].metadata_type().is_addressable());
+}
+
+#[test]
+fn an_element_nested_below_the_root_children_is_not_a_child() {
+    let xml = r#"<CustomObject>
+    <wrapper><fields><fullName>Deep__c</fullName></fields></wrapper>
+    <fields><other><fields><fullName>Inner</fullName></fields></other><fullName>Top__c</fullName></fields>
+</CustomObject>"#;
+    let children =
+        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+    assert_eq!(summary(&children), [("CustomField", "Top__c")]);
+}
+
+#[test]
+fn an_identifying_element_must_be_a_direct_child() {
+    let xml = "<CustomObject><fields><inner><fullName>X</fullName></inner></fields></CustomObject>";
+    let error = child_components(registered("CustomObject"), xml).expect_err("no fullName");
+    assert!(message(error).contains("CustomField"));
+}
+
+#[test]
+fn a_child_without_its_identifying_element_is_an_error_that_quotes_nothing() {
+    const MARKER: &str = "SECRET-MARKER-7f3a";
+    let documents = [
+        format!("<CustomObject><fields><label>{MARKER}</label></fields></CustomObject>"),
+        format!("<CustomObject><fields><fullName>   </fullName><label>{MARKER}</label></fields></CustomObject>"),
+        format!("<CustomObject><fields><fullName/><label>{MARKER}</label></fields></CustomObject>"),
+        format!("<CustomObject><fields/><{MARKER}>x</{MARKER}></CustomObject>"),
+        format!("<CustomObject><fields {MARKER}=\"{MARKER}\"></fields></CustomObject>"),
+    ];
+    for xml in &documents {
+        let error = child_components(registered("CustomObject"), xml).expect_err(xml);
+        assert!(matches!(error, XmlError::Deserialize(_)), "{xml}");
+        let text = message(error);
+        assert!(text.contains("CustomField"), "{text}");
+        assert!(!text.contains(MARKER), "{text}");
+    }
+}
+
+#[test]
+fn only_the_first_identifying_element_counts() {
+    let xml = "<CustomObject><fields><fullName>One</fullName><fullName>Two</fullName></fields></CustomObject>";
+    let children =
+        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+    assert_eq!(summary(&children), [("CustomField", "One")]);
+}
+
+#[test]
+fn a_namespaced_root_and_prefixed_elements_are_matched_by_local_name() {
+    let xml = r#"<md:CustomObject xmlns:md="http://soap.sforce.com/2006/04/metadata">
+    <md:fields><md:fullName>Status__c</md:fullName></md:fields>
+    <x:listViews xmlns:x="urn:other"><x:fullName>All</x:fullName></x:listViews>
+</md:CustomObject>"#;
+    let children =
+        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+    assert_eq!(
+        summary(&children),
+        [("CustomField", "Status__c"), ("ListView", "All")]
+    );
+}
+
+#[test]
+fn the_root_element_name_is_not_checked() {
+    let xml = "<Anything><fields><fullName>A</fullName></fields></Anything>";
+    let children =
+        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+    assert_eq!(summary(&children), [("CustomField", "A")]);
+}
+
+#[test]
+fn a_document_without_matching_elements_has_no_children() {
+    let xml = "<CustomObject><label>Thing</label></CustomObject>";
+    let children =
+        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+    assert!(children.is_empty());
+}
+
+#[test]
+fn a_name_is_unescaped_and_trimmed() {
+    let xml = "<CustomObject>
+    <fields><fullName>  A &amp; B &lt;&#67;&#x44;&gt;
+    </fullName></fields>
+    <fields><fullName><![CDATA[ C & D ]]></fullName></fields>
+    <fields><fullName>a<!-- note -->b</fullName></fields>
+</CustomObject>";
+    let children =
+        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+    assert_eq!(
+        summary(&children),
+        [
+            ("CustomField", "A & B <CD>"),
+            ("CustomField", "C & D"),
+            ("CustomField", "ab"),
+        ]
+    );
+}
+
+#[test]
+fn an_unknown_entity_is_an_error_that_quotes_nothing() {
+    let xml = "<CustomObject><fields><fullName>A&secret;B</fullName></fields></CustomObject>";
+    let error = child_components(registered("CustomObject"), xml).expect_err("unknown entity");
+    assert!(!message(error).contains("secret"));
+}
+
+#[test]
+fn a_parent_without_child_types_returns_nothing_for_any_input() {
+    let class = registered("ApexClass");
+    assert!(class.children().is_empty());
+    for xml in ["", "<<<", "<a><b></a>", "<ApexClass><fields>", "text only"] {
+        let children = child_components(class, xml).expect(xml);
+        assert!(children.is_empty(), "{xml}");
+    }
+}
+
+#[test]
+fn a_malformed_document_is_an_error_with_a_fixed_message() {
+    const MARKER: &str = "SECRET-MARKER-7f3a";
+    let parent = registered("CustomObject");
+    let documents = [
+        String::new(),
+        "just text".to_owned(),
+        format!("<CustomObject><fields><fullName>{MARKER}</fullName>"),
+        format!("<CustomObject><{MARKER}></CustomObject>"),
+        format!("<CustomObject></{MARKER}>"),
+        format!("</{MARKER}>"),
+        format!("<CustomObject/><{MARKER}/>"),
+        format!("<CustomObject><fields><fullName>{MARKER}</fullName></fields></CustomObject><{MARKER}/>"),
+    ];
+    for xml in &documents {
+        let error = child_components(parent, xml).expect_err(xml);
+        assert!(matches!(error, XmlError::Deserialize(_)), "{xml}");
+        assert!(!message(error).contains(MARKER), "{xml}");
+    }
+}
+
+/// A document of `depth` nested elements, the innermost empty.
+fn nested(depth: usize) -> String {
+    format!("{}{}", "<a>".repeat(depth), "</a>".repeat(depth))
+}
+
+#[test]
+fn the_depth_limit_is_inclusive() {
+    let parent = registered("CustomObject");
+    let at_limit = child_components(parent, &nested(CHILDREN_MAX_DEPTH));
+    assert!(at_limit.expect("at the limit").is_empty());
+    let error = child_components(parent, &nested(CHILDREN_MAX_DEPTH + 1)).expect_err("past it");
+    assert!(message(error).contains(&CHILDREN_MAX_DEPTH.to_string()));
+}
+
+#[test]
+fn the_name_limit_is_inclusive() {
+    let parent = registered("CustomObject");
+    let document = |name: &str| format!("<o><fields><fullName>{name}</fullName></fields></o>");
+    let at_limit = "x".repeat(CHILDREN_MAX_NAME_LEN);
+    let children = child_components(parent, &document(&at_limit)).expect("at the limit");
+    assert_eq!(children[0].name(), at_limit);
+    let padded = format!("  {at_limit}  ");
+    let children = child_components(parent, &document(&padded)).expect("whitespace is trimmed");
+    assert_eq!(children[0].name(), at_limit);
+    let past = "x".repeat(CHILDREN_MAX_NAME_LEN + 1);
+    let error = child_components(parent, &document(&past)).expect_err("past the limit");
+    let text = message(error);
+    assert!(text.contains(&CHILDREN_MAX_NAME_LEN.to_string()), "{text}");
+    assert!(!text.contains(&past));
+    let split = format!("{}&amp;{}", "x".repeat(CHILDREN_MAX_NAME_LEN - 1), "y");
+    assert!(child_components(parent, &document(&split)).is_err());
+}
+
+#[test]
+fn the_child_limit_is_inclusive() {
+    let parent = registered("CustomObject");
+    let field = "<fields><fullName>a</fullName></fields>";
+    let document = |count: usize| format!("<o>{}</o>", field.repeat(count));
+    let children = child_components(parent, &document(CHILDREN_MAX)).expect("at the limit");
+    assert_eq!(children.len(), CHILDREN_MAX);
+    let error = child_components(parent, &document(CHILDREN_MAX + 1)).expect_err("past the limit");
+    assert!(message(error).contains(&CHILDREN_MAX.to_string()));
 }

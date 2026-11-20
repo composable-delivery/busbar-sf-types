@@ -347,6 +347,24 @@ impl RegisteredType {
         self.recomposition
     }
 
+    /// Returns the type that [`folder_type`](Self::folder_type) names.
+    #[must_use]
+    pub fn folder(&self) -> Option<&'static RegisteredType> {
+        super::type_with_id(self.folder_type?)
+    }
+
+    /// Returns the type that [`folder_content_type`](Self::folder_content_type) names.
+    #[must_use]
+    pub fn folder_content(&self) -> Option<&'static RegisteredType> {
+        super::type_with_id(self.folder_content_type?)
+    }
+
+    /// Returns the type that [`alias_for`](Self::alias_for) names.
+    #[must_use]
+    pub fn alias(&self) -> Option<&'static RegisteredType> {
+        super::type_with_id(self.alias_for?)
+    }
+
     /// Returns the descriptor of the generated type of this name, when the crate has one.
     ///
     /// The type must be a [metadata component](crate::descriptor::TypeKind::is_metadata_component)
