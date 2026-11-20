@@ -23,6 +23,7 @@ mod field_descriptor;
 mod module_descriptor;
 mod type_descriptor;
 mod type_ref;
+mod undeclared;
 
 pub use catalog::{catalog, Catalog};
 pub use described::Described;
@@ -31,3 +32,4 @@ pub use field_descriptor::{FieldDescriptor, FieldTarget, Multiplicity, Presence,
 pub use module_descriptor::ModuleDescriptor;
 pub use type_descriptor::{TypeDescriptor, TypeKind};
 pub use type_ref::TypeRef;
+pub use undeclared::{undeclared_elements, UndeclaredElement};
