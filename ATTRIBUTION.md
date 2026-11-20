@@ -20,6 +20,16 @@ The table of metadata types in the `registry` module is generated from a file of
 - **Original License**: Apache-2.0
 - **Copyright**: Salesforce, Inc.
 
+## Test Fixtures
+
+The tests and benchmarks of `busbar-sf-types` parse metadata documents copied from two public repositories into `crates/sf-types/tests/fixtures/`:
+
+- **Directories**: `npsp/` and `source-deploy-retrieve/`
+- **Contents**: each holds only the files that are metadata documents, copied unchanged, with the project's licence file and a `SOURCE` file naming the repository and commit
+- **source-deploy-retrieve**: [forcedotcom/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve), Apache-2.0, Copyright Salesforce, Inc.
+- **NPSP**: [SalesforceFoundation/NPSP](https://github.com/SalesforceFoundation/NPSP), BSD-3-Clause, Copyright (c) 2015 Salesforce.org
+- **Packaging**: the fixtures are not part of the published crate
+
 ## Codegen Tooling
 
 The Rust code generation infrastructure is provided by:
