@@ -42,12 +42,16 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "sobjects",
     "traits",
     "values",
+    "xsi_value",
 ];
 
 /// The names in [`HAND_WRITTEN_MODULES`] whose `pub mod` the generated `lib.rs` gates on a
 /// Cargo feature, each with the feature.
-const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] =
-    &[("dyn_component", "dyn-component"), ("registry", "registry")];
+const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[
+    ("dyn_component", "dyn-component"),
+    ("registry", "registry"),
+    ("xsi_value", "custommetadata"),
+];
 
 /// The file the generator writes beside the hand-written `dyn_component.rs`, which declares it
 /// as its child module `parser`.
@@ -97,6 +101,39 @@ struct Emitter<'m> {
     documents: &'m BTreeMap<TypeId, Document>,
     statics: Vec<String>,
     modules: BTreeMap<String, Vec<TypeId>>,
+    /// The types that hold a [`ScalarKind::XsiValue`] field, directly or through the fields of
+    /// other types.
+    xsi_holders: BTreeSet<TypeId>,
+}
+
+/// Whether `field` is one `XsiValue`, which the XML reader would read as `None` for an element
+/// with `xsi:nil="true"` unless `crate::xsi_value::some` reads it.
+fn holds_one_xsi_value(field: &Field) -> bool {
+    field.multiplicity == Multiplicity::One
+        && !field.boxed
+        && field.target == Target::Scalar(ScalarKind::XsiValue)
+}
+
+/// The types of `model` that can hold an `XsiValue`: a struct with a field of that kind, or
+/// with a field of a type that can hold one.
+pub(super) fn xsi_holders(model: &Model) -> BTreeSet<TypeId> {
+    let mut holders = BTreeSet::new();
+    loop {
+        let before = holders.len();
+        for id in 0..model.types.len() {
+            let holds = model.fields(id).iter().any(|f| match f.target {
+                Target::Scalar(ScalarKind::XsiValue) => true,
+                Target::Type(target) => holders.contains(&target),
+                Target::Scalar(_) | Target::Untyped(..) => false,
+            });
+            if holds {
+                holders.insert(id);
+            }
+        }
+        if holders.len() == before {
+            return holders;
+        }
+    }
 }
 
 impl<'m> Emitter<'m> {
@@ -139,6 +176,7 @@ impl<'m> Emitter<'m> {
             documents,
             statics,
             modules,
+            xsi_holders: xsi_holders(model),
         }
     }
 
@@ -331,6 +369,7 @@ impl<'m> Emitter<'m> {
             Target::Scalar(ScalarKind::DateOrTimestamp) => {
                 quote! { crate::date_or_timestamp::DateOrTimestamp }
             }
+            Target::Scalar(ScalarKind::XsiValue) => quote! { crate::xsi_value::XsiValue },
             Target::Untyped(..) => quote! { serde_json::Value },
         };
         if field.boxed {
@@ -357,7 +396,9 @@ impl<'m> Emitter<'m> {
         match &field.target {
             Target::Scalar(ScalarKind::Boolean | ScalarKind::Number) => true,
             Target::Type(_) => self.is_generated_enum(field),
-            Target::Scalar(ScalarKind::String | ScalarKind::DateOrTimestamp)
+            Target::Scalar(
+                ScalarKind::String | ScalarKind::DateOrTimestamp | ScalarKind::XsiValue,
+            )
             | Target::Untyped(..) => false,
         }
     }
@@ -444,6 +485,9 @@ impl<'m> Emitter<'m> {
                         Presence::Required if self.enum_list_reader(f).is_some() => {
                             let reader = self.enum_list_reader(f);
                             quote! { #[serde(rename = #wire, default, deserialize_with = #reader)] }
+                        }
+                        Presence::Optional if holds_one_xsi_value(f) => {
+                            quote! { #[serde(rename = #wire, default, deserialize_with = "crate::xsi_value::some", skip_serializing_if = "Option::is_none")] }
                         }
                         Presence::Optional if self.empty_is_absent(f) => {
                             quote! { #[serde(rename = #wire, default, deserialize_with = "crate::empty_element::none_if_empty", skip_serializing_if = "Option::is_none")] }
@@ -552,6 +596,9 @@ impl<'m> Emitter<'m> {
             .clone()
             .unwrap_or_else(|| t.rust_name.clone());
         let mut tokens = TokenStream::new();
+        let xsi = self.xsi_holders.contains(&id).then(|| {
+            quote! { const DECLARES_XSI_NAMESPACES: bool = true; }
+        });
         let read = |wire: &str| {
             self.model
                 .fields(id)
@@ -570,6 +617,7 @@ impl<'m> Emitter<'m> {
             tokens.extend(quote! {
                 impl crate::component::MetadataType for #name {
                     const METADATA_TYPE_NAME: &'static str = #salesforce_name;
+                    #xsi
                     fn api_name(&self) -> Option<&str> { #api_name }
                 }
             });
@@ -600,6 +648,7 @@ impl<'m> Emitter<'m> {
             tokens.extend(quote! {
                 impl crate::component::MetadataType for #name {
                     const METADATA_TYPE_NAME: &'static str = #document_name;
+                    #xsi
                     fn api_name(&self) -> Option<&str> { #api_name }
                 }
             });
@@ -839,6 +888,7 @@ fn scalar_variant(kind: ScalarKind) -> &'static str {
         ScalarKind::Boolean => "Boolean",
         ScalarKind::Number => "Number",
         ScalarKind::DateOrTimestamp => "DateOrTimestamp",
+        ScalarKind::XsiValue => "XsiValue",
     }
 }
 

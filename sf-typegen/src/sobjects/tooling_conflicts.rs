@@ -100,6 +100,7 @@ fn declared_rust_type(member: &FieldDescriptor) -> String {
         FieldTarget::Scalar(ScalarKind::Boolean) => "bool".to_owned(),
         FieldTarget::Scalar(ScalarKind::Number) => "f64".to_owned(),
         FieldTarget::Scalar(ScalarKind::DateOrTimestamp) => "DateOrTimestamp".to_owned(),
+        FieldTarget::Scalar(ScalarKind::XsiValue) => "XsiValue".to_owned(),
         FieldTarget::Untyped => "serde_json::Value".to_owned(),
     };
     match member.multiplicity {

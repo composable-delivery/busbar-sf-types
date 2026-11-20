@@ -524,6 +524,7 @@ impl crate::descriptor::Described for CustomMetadata {
 }
 impl crate::component::MetadataType for CustomMetadata {
     const METADATA_TYPE_NAME: &'static str = "CustomMetadata";
+    const DECLARES_XSI_NAMESPACES: bool = true;
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -533,8 +534,13 @@ impl crate::component::MetadataType for CustomMetadata {
 pub struct CustomMetadataValue {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<serde_json::Value>,
+    #[serde(
+        rename = "value",
+        default,
+        deserialize_with = "crate::xsi_value::some",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub value: Option<crate::xsi_value::XsiValue>,
 }
 /// The descriptor of [`CustomMetadataValue`].
 pub(crate) static CUSTOM_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -560,7 +566,9 @@ pub(crate) static CUSTOM_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "value",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Untyped,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::XsiValue,
+                ),
             },
         ],
     };

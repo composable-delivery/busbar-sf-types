@@ -19,3 +19,4 @@ mod references;
 mod registry_documents;
 mod stability;
 mod uncategorized;
+mod xsi_values;

@@ -139,9 +139,12 @@ fn member_equality(model: &Model, member: &Field) -> Equality {
             Some(Body::Struct(_)) => Equality::PartialEqOnly,
             None => Equality::EqOnly,
         },
-        Target::Scalar(ScalarKind::String | ScalarKind::Boolean | ScalarKind::DateOrTimestamp) => {
-            Equality::EqAndHash
-        }
+        Target::Scalar(
+            ScalarKind::String
+            | ScalarKind::Boolean
+            | ScalarKind::DateOrTimestamp
+            | ScalarKind::XsiValue,
+        ) => Equality::EqAndHash,
         Target::Scalar(ScalarKind::Number) => Equality::PartialEqOnly,
         Target::Untyped(..) => Equality::EqOnly,
     }
@@ -170,6 +173,7 @@ fn member_type(model: &Model, member: &Field) -> String {
         Target::Scalar(ScalarKind::DateOrTimestamp) => {
             "crate::date_or_timestamp::DateOrTimestamp".to_owned()
         }
+        Target::Scalar(ScalarKind::XsiValue) => "crate::xsi_value::XsiValue".to_owned(),
         Target::Untyped(..) => "serde_json::Value".to_owned(),
     };
     if member.boxed {

@@ -37,6 +37,7 @@ pub use descriptor::{
 };
 pub use emit::HAND_WRITTEN_MODULES;
 pub use generation::{Generation, GenerationError, MAX_MERGED_FEATURE_NAME_LEN};
+pub use model::XSI_VALUE_FIELDS;
 pub use output::OutputCrate;
 pub use report::{
     DocumentType, SharedRustName, UnparsedChild, UnparsedReason, UnresolvedField, UnresolvedReason,

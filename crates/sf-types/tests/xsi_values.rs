@@ -1,0 +1,239 @@
+//! A value that states its XML Schema type is read and written with the same `xsi:type`
+//! attribute, `xsi:nil` attribute and text, and a document that can hold one declares the `xsi`
+//! and `xsd` namespaces on its root element.
+
+use busbar_sf_types::metadata::apex::ApexClass;
+use busbar_sf_types::metadata::custommetadata::CustomMetadata;
+use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::xsi_value::XsiValue;
+
+const METADATA: &str = "http://soap.sforce.com/2006/04/metadata";
+const XSI: &str = "http://www.w3.org/2001/XMLSchema-instance";
+const XSD: &str = "http://www.w3.org/2001/XMLSchema";
+
+/// A record whose single value is the element `value`, with the namespaces Salesforce declares.
+fn record(value: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="{METADATA}" xmlns:xsi="{XSI}" xmlns:xsd="{XSD}">
+    <label>Label</label>
+    <values>
+        <field>Field__c</field>
+        {value}
+    </values>
+</CustomMetadata>"#
+    )
+}
+
+fn parse(value: &str) -> XsiValue {
+    let mut parsed = CustomMetadata::from_metadata_xml(&record(value))
+        .unwrap_or_else(|error| panic!("{value}: {error}"));
+    assert_eq!(parsed.values.len(), 1, "{value}");
+    parsed
+        .values
+        .remove(0)
+        .value
+        .unwrap_or_else(|| panic!("{value}: no value"))
+}
+
+/// Parses `value`, writes the record, and returns the written text.
+fn written(value: &str) -> String {
+    CustomMetadata::from_metadata_xml(&record(value))
+        .unwrap_or_else(|error| panic!("{value}: {error}"))
+        .to_metadata_xml()
+        .unwrap_or_else(|error| panic!("{value}: {error}"))
+}
+
+/// Asserts that `value` is written as the same element, and that the written document reads
+/// back as the same record.
+fn assert_round_trips(value: &str) {
+    let xml = written(value);
+    assert!(xml.contains(value), "{value} is not in {xml}");
+    assert_eq!(
+        CustomMetadata::from_metadata_xml(&xml).expect("the written document reads back"),
+        CustomMetadata::from_metadata_xml(&record(value)).expect("parses"),
+        "{value}"
+    );
+}
+
+#[test]
+fn a_string_round_trips() {
+    let value = r#"<value xsi:type="xsd:string">Default_Field_Mapping_Set</value>"#;
+    let parsed = parse(value);
+    assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:string"));
+    assert_eq!(parsed.text.as_deref(), Some("Default_Field_Mapping_Set"));
+    assert_eq!(parsed.xsi_nil, None);
+    assert_eq!(parsed.as_str(), Some("Default_Field_Mapping_Set"));
+    assert_round_trips(value);
+}
+
+#[test]
+fn a_boolean_round_trips() {
+    let value = r#"<value xsi:type="xsd:boolean">false</value>"#;
+    let parsed = parse(value);
+    assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:boolean"));
+    assert_eq!(parsed.text.as_deref(), Some("false"));
+    assert_eq!(parsed.as_bool(), Some(false));
+    assert_eq!(parsed.as_str(), None);
+    assert_round_trips(value);
+    assert_round_trips(r#"<value xsi:type="xsd:boolean">true</value>"#);
+}
+
+#[test]
+fn an_int_round_trips() {
+    let value = r#"<value xsi:type="xsd:int">42</value>"#;
+    let parsed = parse(value);
+    assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:int"));
+    assert_eq!(parsed.as_i32(), Some(42));
+    assert_round_trips(value);
+}
+
+#[test]
+fn a_double_round_trips_with_its_text_as_written() {
+    let value = r#"<value xsi:type="xsd:double">10.0</value>"#;
+    let parsed = parse(value);
+    assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:double"));
+    assert_eq!(parsed.text.as_deref(), Some("10.0"));
+    assert_eq!(parsed.as_f64(), Some(10.0));
+    assert_round_trips(value);
+}
+
+#[test]
+fn a_date_round_trips() {
+    let value = r#"<value xsi:type="xsd:date">2024-01-15</value>"#;
+    let parsed = parse(value);
+    assert_eq!(parsed.as_date(), Some(jiff::civil::date(2024, 1, 15)));
+    assert_round_trips(value);
+}
+
+#[test]
+fn a_date_time_round_trips() {
+    let value = r#"<value xsi:type="xsd:dateTime">2024-01-15T10:30:00.000Z</value>"#;
+    let parsed = parse(value);
+    assert_eq!(
+        parsed.as_timestamp(),
+        Some("2024-01-15T10:30:00Z".parse().expect("a timestamp"))
+    );
+    assert_round_trips(value);
+}
+
+#[test]
+fn a_nil_value_keeps_its_attribute() {
+    let value = r#"<value xsi:nil="true"/>"#;
+    let parsed = parse(value);
+    assert_eq!(parsed.xsi_nil.as_deref(), Some("true"));
+    assert_eq!(parsed.xsi_type, None);
+    assert_eq!(parsed.text, None);
+    assert!(parsed.is_nil());
+    assert_round_trips(value);
+}
+
+#[test]
+fn a_value_that_states_no_type_has_no_typed_reading() {
+    let value = "<value>plain</value>";
+    let parsed = parse(value);
+    assert_eq!(parsed.xsi_type, None);
+    assert_eq!(parsed.text.as_deref(), Some("plain"));
+    assert_eq!(parsed.as_str(), None);
+    assert_eq!(parsed.as_bool(), None);
+    assert_round_trips(value);
+}
+
+#[test]
+fn a_typed_reading_is_none_when_the_text_is_not_of_the_type() {
+    let parsed = parse(r#"<value xsi:type="xsd:int">abc</value>"#);
+    assert_eq!(parsed.as_i32(), None);
+    assert_eq!(parsed.text.as_deref(), Some("abc"));
+}
+
+#[test]
+fn an_empty_string_has_no_text_and_is_written_as_an_empty_element() {
+    let parsed = parse(r#"<value xsi:type="xsd:string"></value>"#);
+    assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:string"));
+    assert_eq!(parsed.text, None);
+    assert_eq!(parsed.as_str(), Some(""));
+
+    let xml = written(r#"<value xsi:type="xsd:string"></value>"#);
+    assert!(
+        xml.contains(r#"<value xsi:type="xsd:string"/>"#),
+        "unexpected {xml}"
+    );
+    assert_eq!(
+        CustomMetadata::from_metadata_xml(&xml).expect("reads back"),
+        CustomMetadata::from_metadata_xml(&record(r#"<value xsi:type="xsd:string"></value>"#))
+            .expect("parses")
+    );
+}
+
+#[test]
+fn a_written_record_declares_the_namespaces_after_the_metadata_namespace() {
+    let xml = written(r#"<value xsi:type="xsd:boolean">false</value>"#);
+    let root =
+        format!(r#"<CustomMetadata xmlns="{METADATA}" xmlns:xsi="{XSI}" xmlns:xsd="{XSD}">"#);
+    assert!(xml.contains(&root), "unexpected root in {xml}");
+}
+
+#[test]
+fn a_written_record_without_values_declares_the_namespaces() {
+    let xml = CustomMetadata::default().to_metadata_xml().expect("writes");
+    assert!(
+        xml.contains(&format!(
+            r#"xmlns="{METADATA}" xmlns:xsi="{XSI}" xmlns:xsd="{XSD}""#
+        )),
+        "unexpected {xml}"
+    );
+}
+
+#[test]
+fn a_type_that_cannot_hold_a_value_is_written_with_the_metadata_namespace_only() {
+    let class = ApexClass {
+        full_name: Some("Greeter".to_owned()),
+        ..ApexClass::default()
+    };
+    let xml = class.to_metadata_xml().expect("writes");
+    assert!(
+        xml.starts_with(&format!(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ApexClass xmlns=\"{METADATA}\">"
+        )),
+        "unexpected {xml}"
+    );
+    assert!(!xml.contains("xmlns:"), "unexpected {xml}");
+}
+
+#[test]
+fn json_keeps_both_attributes_and_the_text() {
+    let value = XsiValue {
+        xsi_type: Some("xsd:boolean".to_owned()),
+        xsi_nil: Some("false".to_owned()),
+        text: Some("false".to_owned()),
+    };
+    let json = serde_json::to_value(&value).expect("serializes");
+    assert_eq!(
+        json,
+        serde_json::json!({
+            "@xsi:type": "xsd:boolean",
+            "@xsi:nil": "false",
+            "$text": "false"
+        })
+    );
+    assert_eq!(
+        serde_json::from_value::<XsiValue>(json).expect("deserializes"),
+        value
+    );
+}
+
+#[test]
+fn json_of_a_whole_record_round_trips() {
+    let empty =
+        CustomMetadata::from_metadata_xml(&record(r#"<value xsi:type="xsd:string"></value>"#))
+            .expect("parses");
+    let json = serde_json::to_string(&empty).expect("serializes");
+    let back: CustomMetadata = serde_json::from_str(&json).expect("deserializes");
+    assert_eq!(back, empty);
+
+    let nil =
+        CustomMetadata::from_metadata_xml(&record(r#"<value xsi:nil="true"/>"#)).expect("parses");
+    let back: CustomMetadata =
+        serde_json::from_str(&serde_json::to_string(&nil).expect("serializes")).expect("reads");
+    assert_eq!(back, nil);
+}

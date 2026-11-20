@@ -34,6 +34,8 @@ pub mod traits;
 /// Types that match no category.
 pub mod uncategorized;
 pub mod values;
+#[cfg(feature = "custommetadata")]
+pub mod xsi_value;
 #[cfg(feature = "common")]
 pub use common::AccessMethod;
 #[cfg(feature = "common")]

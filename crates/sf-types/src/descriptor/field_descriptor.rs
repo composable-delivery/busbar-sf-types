@@ -152,4 +152,7 @@ pub enum ScalarKind {
     /// A calendar date or a timestamp (the JavaScript `Date`, Rust
     /// [`DateOrTimestamp`](crate::date_or_timestamp::DateOrTimestamp)).
     DateOrTimestamp,
+    /// An element that states its XML Schema type through `xsi:type` or `xsi:nil` (Rust
+    /// `XsiValue`, in the module `xsi_value` behind the `custommetadata` feature).
+    XsiValue,
 }

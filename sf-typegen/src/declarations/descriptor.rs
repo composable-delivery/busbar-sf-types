@@ -129,6 +129,10 @@ pub enum ScalarKind {
     /// The JavaScript `Date`, written as the generated crate's `DateOrTimestamp`, which holds
     /// either a calendar date or a timestamp, because the declaration does not say which.
     DateOrTimestamp,
+    /// An element that states its XML Schema type, written as the generated crate's
+    /// `XsiValue`. A field is this kind only when [`XSI_VALUE_FIELDS`](crate::declarations::XSI_VALUE_FIELDS)
+    /// names it.
+    XsiValue,
 }
 
 /// The path of a generated type inside the generated crate: its module and its Rust name.

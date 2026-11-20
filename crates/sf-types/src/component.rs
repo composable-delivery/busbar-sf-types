@@ -21,6 +21,14 @@ pub trait MetadataType:
     /// The name of the root element of the component's XML document.
     const XML_ROOT_ELEMENT: &'static str = Self::METADATA_TYPE_NAME;
 
+    /// Whether the type can hold an `XsiValue` (module `xsi_value`, behind the
+    /// `custommetadata` feature), directly or through its fields.
+    ///
+    /// The generated implementation sets it to `true` for such a type. A written document of
+    /// that type declares the `xsi` and `xsd` namespaces on its root element, which the
+    /// `xsi:type` and `xsi:nil` attributes of its values need.
+    const DECLARES_XSI_NAMESPACES: bool = false;
+
     /// Whether components of this type are stored in folders.
     const IS_FOLDER_TYPE: bool = false;
 

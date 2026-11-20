@@ -55,8 +55,8 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[
 /// `(corpus, [same leaves in the same order, same leaves in another order, leaves differ,
 /// write failed, unreadable])` for the documents that parse strictly.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [2502, 5688, 1423, 0, 0]),
-    ("npsp-mdapi", [597, 111, 65, 0, 0]),
+    ("npsp-source", [2544, 5688, 1381, 0, 0]),
+    ("npsp-mdapi", [652, 111, 10, 0, 0]),
     ("sdr", [427, 30, 109, 0, 0]),
 ];
 
@@ -65,7 +65,6 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("npsp-mdapi", "ApexClass", 5),
     ("npsp-mdapi", "ApexPage", 1),
     ("npsp-mdapi", "CompanySettings", 1),
-    ("npsp-mdapi", "CustomMetadata", 55),
     ("npsp-mdapi", "CustomObject", 1),
     ("npsp-mdapi", "PermissionSet", 1),
     ("npsp-mdapi", "StandardValueSet", 1),
@@ -75,7 +74,6 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("npsp-source", "ApexTrigger", 26),
     ("npsp-source", "AuraDefinitionBundle", 53),
     ("npsp-source", "CustomFieldTranslation", 1),
-    ("npsp-source", "CustomMetadata", 42),
     ("npsp-source", "CustomObjectTranslation", 56),
     ("npsp-source", "LightningComponentBundle", 112),
     ("sdr", "ApexClass", 33),

@@ -18,6 +18,7 @@ const CASES: &[&str] = &[
     "dates",
     "inline_object",
     "untyped_members",
+    "xsi_values",
 ];
 
 fn path(text: &str) -> TypePath {
@@ -327,6 +328,7 @@ fn presence_multiplicity_and_target_agree_with_the_written_field_types() {
                         assert_eq!(format!("crate::{target}"), *written, "{at}");
                     }
                     (FieldTarget::Scalar(ScalarKind::DateOrTimestamp), Shape::DateOrTimestamp)
+                    | (FieldTarget::Scalar(ScalarKind::XsiValue), Shape::XsiValue)
                     | (FieldTarget::Untyped, Shape::Value) => {}
                     (FieldTarget::Scalar(ScalarKind::String), Shape::Primitive(p)) => {
                         assert_eq!(p, "String", "{at}");

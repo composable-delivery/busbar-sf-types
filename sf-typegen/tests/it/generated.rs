@@ -28,6 +28,8 @@ pub enum Shape {
     Primitive(String),
     /// `crate::date_or_timestamp::DateOrTimestamp`.
     DateOrTimestamp,
+    /// `crate::xsi_value::XsiValue`.
+    XsiValue,
     /// `serde_json::Value`.
     Value,
     /// `Option<_>`.
@@ -784,6 +786,32 @@ impl Generated {
         }
     }
 
+    /// Whether the `MetadataType` implementation of `type_name` sets
+    /// `DECLARES_XSI_NAMESPACES` to `true`; a type whose implementation does not set it
+    /// takes the trait's default, `false`.
+    pub fn declares_xsi_namespaces(&self, type_name: &str) -> bool {
+        let found: Vec<&syn::ItemImpl> = trait_impls(&self.modules, "MetadataType")
+            .into_iter()
+            .filter(|(name, _)| name == type_name)
+            .map(|(_, imp)| imp)
+            .collect();
+        let [imp] = found.as_slice() else {
+            panic!(
+                "{} MetadataType implementations for {type_name}",
+                found.len()
+            );
+        };
+        imp.items.iter().any(|item| match item {
+            syn::ImplItem::Const(c) if c.ident == "DECLARES_XSI_NAMESPACES" => {
+                matches!(
+                    &c.expr,
+                    Expr::Lit(syn::ExprLit { lit: syn::Lit::Bool(b), .. }) if b.value
+                )
+            }
+            _ => false,
+        })
+    }
+
     /// The features `feature` enables, itself included, following the generated table.
     pub fn feature_closure(&self, feature: &str) -> BTreeSet<String> {
         let mut closure = BTreeSet::new();
@@ -933,6 +961,7 @@ fn resolve(modules: &BTreeMap<String, File>, module: &str, ty: &Type) -> Shape {
             _ => Shape::Unresolved(written),
         },
         ([single], _) if PRIMITIVES.contains(&single.as_str()) => Shape::Primitive(single.clone()),
+        ([.., m, t], _) if m == "xsi_value" && t == "XsiValue" => Shape::XsiValue,
         ([single], _) if single == "DateOrTimestamp" => Shape::DateOrTimestamp,
         ([.., m, t], _) if m == "date_or_timestamp" && t == "DateOrTimestamp" => {
             Shape::DateOrTimestamp

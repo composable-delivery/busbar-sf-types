@@ -28,6 +28,12 @@ impl std::error::Error for XmlError {}
 
 pub use crate::component::MetadataType;
 
+/// The namespace that the `xsi` prefix of `xsi:type` and `xsi:nil` stands for.
+const XSI_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema-instance";
+
+/// The namespace that the `xsd` prefix of a type such as `xsd:boolean` stands for.
+const XSD_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema";
+
 /// Trait for types that support JSON serialization for scratch org definitions.
 pub trait JsonSerializable: Serialize + DeserializeOwned + Send + Sync + Clone + 'static {
     fn to_scratch_def_json(&self) -> Result<serde_json::Value, serde_json::Error> {
@@ -73,14 +79,19 @@ pub trait XmlSerializable: MetadataType {
                 let is_self_closing = opening_tag.ends_with("/>");
 
                 // Create replacement with namespace
+                let namespaces = if Self::DECLARES_XSI_NAMESPACES {
+                    format!(" xmlns:xsi=\"{XSI_NAMESPACE}\" xmlns:xsd=\"{XSD_NAMESPACE}\"")
+                } else {
+                    String::new()
+                };
                 let replacement = if is_self_closing {
                     format!(
-                        "<{} xmlns=\"http://soap.sforce.com/2006/04/metadata\"/>",
+                        "<{} xmlns=\"http://soap.sforce.com/2006/04/metadata\"{namespaces}/>",
                         Self::XML_ROOT_ELEMENT
                     )
                 } else {
                     format!(
-                        "<{} xmlns=\"http://soap.sforce.com/2006/04/metadata\">",
+                        "<{} xmlns=\"http://soap.sforce.com/2006/04/metadata\"{namespaces}>",
                         Self::XML_ROOT_ELEMENT
                     )
                 };

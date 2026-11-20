@@ -26,6 +26,19 @@ pub(super) const SCRATCH_DEF_MODULE: &str = "settings::scratch_def";
 /// The scratch-org settings container's name.
 pub(super) const SCRATCH_ORG_SETTINGS: &str = "ScratchOrgSettings";
 
+/// The fields declared `any` that the generator writes as the generated crate's `XsiValue`,
+/// each as the TypeScript name of the type that declares it and the field's name.
+///
+/// The declarations give such a field no more than `any`, but the Metadata API writes its
+/// element with an `xsi:type` or `xsi:nil` attribute, which `serde_json::Value` does not hold
+/// as written. A field in this table whose declared type is not `any` is not changed. Every
+/// document type that holds such a field, directly or through other fields, declares the
+/// `xsi` and `xsd` namespaces on its root element when it is written.
+///
+/// The generated crate compiles the `xsi_value` module only with the `custommetadata`
+/// feature, so every owner here belongs to that category.
+pub const XSI_VALUE_FIELDS: &[(&str, &str)] = &[("CustomMetadataValue", "value")];
+
 /// Every generated type.
 #[derive(Debug)]
 pub(super) struct Model {
@@ -448,7 +461,17 @@ impl<'p> Builder<'p> {
                 id: owner,
                 member: member.name.clone(),
             };
-            let (resolved, nullable) = self.resolve(decl, &member.ty, &context, 0)?;
+            let (mut resolved, nullable) = self.resolve(decl, &member.ty, &context, 0)?;
+            let owner_name = self.types[owner].salesforce_name.as_deref();
+            if matches!(
+                resolved,
+                Resolved::One(Target::Untyped(UnresolvedReason::Any, _))
+            ) && XSI_VALUE_FIELDS
+                .iter()
+                .any(|(name, field)| Some(*name) == owner_name && *field == member.name)
+            {
+                resolved = Resolved::One(Target::Scalar(ScalarKind::XsiValue));
+            }
             let (multiplicity, target) = match resolved {
                 Resolved::One(t) => (Multiplicity::One, t),
                 Resolved::List(t) => (Multiplicity::List, t),
