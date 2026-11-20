@@ -32,6 +32,7 @@ const GENERATED: &str =
 pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "component",
     "date_or_timestamp",
+    "described_objects",
     "descriptor",
     "record_id",
     "sobjects",

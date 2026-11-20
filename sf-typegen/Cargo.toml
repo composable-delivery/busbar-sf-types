@@ -22,6 +22,9 @@ serde_json.workspace = true
 # Rewrites only the [features] table of the generated crate's manifest
 toml_edit = { version = "0.25.19", features = ["serde"] }
 
+# Reads the committed `describeMetadata` result (the same version the library uses)
+quick-xml = "0.39.0"
+
 # TypeScript AST parsing - using oxc
 oxc_parser = "0.134.0"
 oxc_ast = "0.134.0"

@@ -57,6 +57,10 @@ name = "xml_test"
 required-features = ["settings"]
 
 [[test]]
+name = "described_objects_full"
+required-features = ["full"]
+
+[[test]]
 name = "it"
 path = "tests/it/main.rs"
 required-features = ["objects", "permissions", "flows", "apex"]

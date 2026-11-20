@@ -10,6 +10,7 @@ pub mod component;
 /// One module for each type whose contents span categories.
 pub mod cross_category;
 pub mod date_or_timestamp;
+pub mod described_objects;
 pub mod descriptor;
 mod descriptor_table;
 /// The `metadata` modules.
