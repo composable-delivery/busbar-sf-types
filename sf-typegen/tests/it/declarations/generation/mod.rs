@@ -2,6 +2,7 @@
 //! the types written and where placement puts them, their descriptors, the feature table, the
 //! re-exports and the manifest.
 
+mod additions;
 mod cross_category;
 mod descriptors;
 mod dyn_component_parser;

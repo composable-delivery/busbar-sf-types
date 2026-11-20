@@ -25,8 +25,8 @@ const DEFAULT_OUT: &str = "sf-typegen/schema/wsdl-additions.json";
 ///     [--declarations <metadata.d.ts>] [--out <file>]
 /// ```
 ///
-/// Each `--wsdl` names a WSDL file and the label recorded for it; when the files overlap, the
-/// first one given takes precedence. `--declarations` is the `metadata.d.ts` of
+/// Each `--wsdl` names a WSDL file and the label recorded for it; the declarations of the files
+/// are united, and where two files declare an element differently the first one given is kept. `--declarations` is the `metadata.d.ts` of
 /// `@salesforce/types` (default `node_modules/@salesforce/types/lib/metadata.d.ts`) and `--out`
 /// the additions file (default `sf-typegen/schema/wsdl-additions.json`). The command writes the
 /// file and prints the count of each section and each disagreement it did not write.

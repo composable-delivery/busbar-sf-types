@@ -151,6 +151,423 @@ pub(crate) static ACTION_OVERRIDE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ActionOverrideType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_OVERRIDE_TYPE_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AdvAcctFcstAggregationType {
+    #[default]
+    SUM,
+    MINIMUM,
+    MAXIMUM,
+    AVERAGE,
+}
+/// The descriptor of [`AdvAcctFcstAggregationType`].
+pub(crate) static ADV_ACCT_FCST_AGGREGATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AdvAcctFcstAggregationType",
+        salesforce_name: Some("AdvAcctFcstAggregationType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AdvAcctFcstAggregationType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ADV_ACCT_FCST_AGGREGATION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AdvAcctFcstComputationMethod {
+    #[default]
+    #[serde(rename = "DATA_PROCESSING_ENGINE_DEFINITION")]
+    DATAPROCESSINGENGINEDEFINITION,
+    CUSTOM,
+    FORMULA,
+}
+/// The descriptor of [`AdvAcctFcstComputationMethod`].
+pub(crate) static ADV_ACCT_FCST_COMPUTATION_METHOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AdvAcctFcstComputationMethod",
+        salesforce_name: Some("AdvAcctFcstComputationMethod"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AdvAcctFcstComputationMethod {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ADV_ACCT_FCST_COMPUTATION_METHOD_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AdvAcctFcstMeasureType {
+    #[default]
+    QUANTITY,
+    REVENUE,
+}
+/// The descriptor of [`AdvAcctFcstMeasureType`].
+pub(crate) static ADV_ACCT_FCST_MEASURE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AdvAcctFcstMeasureType",
+        salesforce_name: Some("AdvAcctFcstMeasureType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AdvAcctFcstMeasureType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ADV_ACCT_FCST_MEASURE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AdvAcctForecastMeasureDef {
+    #[serde(rename = "advAcctForecastMeasureDefName", default)]
+    pub adv_acct_forecast_measure_def_name: String,
+    #[serde(
+        rename = "aggregationType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aggregation_type: Option<AdvAcctFcstAggregationType>,
+    #[serde(
+        rename = "computationMethod",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub computation_method: Option<AdvAcctFcstComputationMethod>,
+    #[serde(rename = "forecastDataMeasureName", default)]
+    pub forecast_data_measure_name: String,
+    #[serde(rename = "forecastMeasureName", default)]
+    pub forecast_measure_name: String,
+    #[serde(rename = "forecastMeasureType", default)]
+    pub forecast_measure_type: AdvAcctFcstMeasureType,
+    #[serde(
+        rename = "isAdjustmentTracked",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_adjustment_tracked: Option<bool>,
+}
+/// The descriptor of [`AdvAcctForecastMeasureDef`].
+pub(crate) static ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AdvAcctForecastMeasureDef",
+        salesforce_name: Some("AdvAcctForecastMeasureDef"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "adv_acct_forecast_measure_def_name",
+                wire_name: "advAcctForecastMeasureDefName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "aggregation_type",
+                wire_name: "aggregationType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ADV_ACCT_FCST_AGGREGATION_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "computation_method",
+                wire_name: "computationMethod",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ADV_ACCT_FCST_COMPUTATION_METHOD_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "forecast_data_measure_name",
+                wire_name: "forecastDataMeasureName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "forecast_measure_name",
+                wire_name: "forecastMeasureName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "forecast_measure_type",
+                wire_name: "forecastMeasureType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ADV_ACCT_FCST_MEASURE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_adjustment_tracked",
+                wire_name: "isAdjustmentTracked",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AdvAcctForecastMeasureDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AdvAcctFrcstDisplayGroup {
+    #[serde(rename = "advAcctFrcstDisplayGroupName", default)]
+    pub adv_acct_frcst_display_group_name: String,
+    #[serde(
+        rename = "displayGroupItems",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_group_items: Option<Vec<AdvAcctFrcstDplyGroupItem>>,
+    #[serde(
+        rename = "displayGroupType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_group_type: Option<AdvAcctFrcstDisplayGroupType>,
+    #[serde(
+        rename = "isDefault",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_default: Option<bool>,
+    #[serde(
+        rename = "userProfileName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_name: Option<String>,
+}
+/// The descriptor of [`AdvAcctFrcstDisplayGroup`].
+pub(crate) static ADV_ACCT_FRCST_DISPLAY_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AdvAcctFrcstDisplayGroup",
+        salesforce_name: Some("AdvAcctFrcstDisplayGroup"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "adv_acct_frcst_display_group_name",
+                wire_name: "advAcctFrcstDisplayGroupName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_group_items",
+                wire_name: "displayGroupItems",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ADV_ACCT_FRCST_DPLY_GROUP_ITEM_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_group_type",
+                wire_name: "displayGroupType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ADV_ACCT_FRCST_DISPLAY_GROUP_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_default",
+                wire_name: "isDefault",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "user_profile_name",
+                wire_name: "userProfileName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AdvAcctFrcstDisplayGroup {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ADV_ACCT_FRCST_DISPLAY_GROUP_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AdvAcctFrcstDisplayGroupType {
+    #[default]
+    MEASURE,
+}
+/// The descriptor of [`AdvAcctFrcstDisplayGroupType`].
+pub(crate) static ADV_ACCT_FRCST_DISPLAY_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AdvAcctFrcstDisplayGroupType",
+        salesforce_name: Some("AdvAcctFrcstDisplayGroupType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AdvAcctFrcstDisplayGroupType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ADV_ACCT_FRCST_DISPLAY_GROUP_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AdvAcctFrcstDplyGroupItem {
+    #[serde(rename = "advAcctFrcstDplyGroupItemName", default)]
+    pub adv_acct_frcst_dply_group_item_name: String,
+    #[serde(rename = "displayOrder", default)]
+    pub display_order: f64,
+    #[serde(
+        rename = "measureReferenceName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub measure_reference_name: Option<String>,
+}
+/// The descriptor of [`AdvAcctFrcstDplyGroupItem`].
+pub(crate) static ADV_ACCT_FRCST_DPLY_GROUP_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AdvAcctFrcstDplyGroupItem",
+        salesforce_name: Some("AdvAcctFrcstDplyGroupItem"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "adv_acct_frcst_dply_group_item_name",
+                wire_name: "advAcctFrcstDplyGroupItemName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_order",
+                wire_name: "displayOrder",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "measure_reference_name",
+                wire_name: "measureReferenceName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AdvAcctFrcstDplyGroupItem {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ADV_ACCT_FRCST_DPLY_GROUP_ITEM_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AppDomainUsageType {
+    #[default]
+    ExplainabilityService,
+}
+/// The descriptor of [`AppDomainUsageType`].
+pub(crate) static APP_DOMAIN_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AppDomainUsageType",
+        salesforce_name: Some("AppDomainUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AppDomainUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &APP_DOMAIN_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ApplicationSourceType {
+    #[default]
+    #[serde(rename = "REPLY_RECOMMENDATION")]
+    REPLYRECOMMENDATION,
+    #[serde(rename = "ARTICLE_RECOMMENDATION")]
+    ARTICLERECOMMENDATION,
+    #[serde(rename = "UTTERANCE_RECOMMENDATION")]
+    UTTERANCERECOMMENDATION,
+    FAQ,
+    #[serde(rename = "EAR_FOR_CONVERSATION")]
+    EARFORCONVERSATION,
+    #[serde(rename = "USE_CASE_EXPLORER")]
+    USECASEEXPLORER,
+    #[serde(rename = "EAR_FOR_VOICE")]
+    EARFORVOICE,
+    #[serde(rename = "COPILOT_UTTERANCE_ANALYSIS")]
+    COPILOTUTTERANCEANALYSIS,
+    #[serde(rename = "COPILOT_UTTERANCE_ANALYSIS_AGGREGATION")]
+    COPILOTUTTERANCEANALYSISAGGREGATION,
+    #[serde(rename = "COPILOT_UTTERANCE_ANALYSIS_PROCESSING")]
+    COPILOTUTTERANCEANALYSISPROCESSING,
+    #[serde(rename = "AGENTFORCE_INTERACTION_EXPLORER_MOMENT_GENERATION")]
+    AGENTFORCEINTERACTIONEXPLORERMOMENTGENERATION,
+    #[serde(rename = "AGENTFORCE_INTERACTION_EXPLORER_CLUSTERING")]
+    AGENTFORCEINTERACTIONEXPLORERCLUSTERING,
+}
+/// The descriptor of [`ApplicationSourceType`].
+pub(crate) static APPLICATION_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ApplicationSourceType",
+        salesforce_name: Some("ApplicationSourceType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ApplicationSourceType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &APPLICATION_SOURCE_TYPE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotDialog {
@@ -2604,6 +3021,246 @@ impl crate::descriptor::Described for ConversationVariableVisibilityType {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum CurrencyIsoCode {
+    #[default]
+    ADP,
+    AED,
+    AFA,
+    AFN,
+    ALL,
+    AMD,
+    ANG,
+    AOA,
+    ARS,
+    ATS,
+    AUD,
+    XAV,
+    AWG,
+    AZM,
+    AZN,
+    BAM,
+    BBD,
+    BDT,
+    BEF,
+    BGL,
+    BGN,
+    BHD,
+    BIF,
+    BMD,
+    BND,
+    BOB,
+    BOV,
+    BRB,
+    BRL,
+    BSD,
+    BTN,
+    BWP,
+    BYB,
+    BYN,
+    BYR,
+    BZD,
+    CAD,
+    CDF,
+    CHF,
+    CLF,
+    CLP,
+    CNH,
+    CNY,
+    COP,
+    CRC,
+    CSD,
+    CUC,
+    CUP,
+    CVE,
+    CYP,
+    CZK,
+    DEM,
+    DJF,
+    DKK,
+    DOP,
+    DZD,
+    ECS,
+    EEK,
+    EGP,
+    ERN,
+    ESP,
+    ETB,
+    EUR,
+    FIM,
+    FJD,
+    FKP,
+    XFL,
+    FRF,
+    GBP,
+    GBT,
+    GEL,
+    GHC,
+    GHS,
+    GIP,
+    GMD,
+    GNF,
+    GRD,
+    GTQ,
+    GWP,
+    GYD,
+    HKD,
+    HNL,
+    HRD,
+    HRK,
+    HTG,
+    HUF,
+    IDR,
+    IEP,
+    ILS,
+    INR,
+    IQD,
+    IRR,
+    ISK,
+    ITL,
+    JMD,
+    JOD,
+    JPY,
+    KES,
+    KGS,
+    KHR,
+    KMF,
+    KPW,
+    KRW,
+    KWD,
+    KYD,
+    KZT,
+    LAK,
+    LBP,
+    LKR,
+    LRD,
+    LSL,
+    LTL,
+    LUF,
+    LVL,
+    LYD,
+    MAD,
+    XMA,
+    MDL,
+    MGA,
+    MGF,
+    MKD,
+    MMK,
+    MNT,
+    MOP,
+    MRO,
+    MRU,
+    MTL,
+    MUR,
+    MVR,
+    MWK,
+    MXN,
+    MXV,
+    MYR,
+    MZM,
+    MZN,
+    NAD,
+    NGN,
+    NIO,
+    NLG,
+    NOK,
+    NPR,
+    NZD,
+    OMR,
+    PAB,
+    XPA,
+    PEN,
+    PGK,
+    PHP,
+    PKR,
+    PLN,
+    PTE,
+    PYG,
+    QAR,
+    RMB,
+    ROL,
+    RON,
+    RSD,
+    RUB,
+    RUR,
+    RWF,
+    SAR,
+    SBD,
+    SCR,
+    SDD,
+    SDG,
+    SEK,
+    SGD,
+    SHP,
+    SIT,
+    SKK,
+    SLE,
+    SLL,
+    XSO,
+    SOS,
+    SRD,
+    SRG,
+    SSP,
+    STD,
+    STN,
+    SUR,
+    SVC,
+    SYP,
+    SZL,
+    THB,
+    TJR,
+    TJS,
+    TMM,
+    TMT,
+    TND,
+    TOP,
+    TPE,
+    TRL,
+    TRY,
+    TTD,
+    TWD,
+    TZS,
+    UAH,
+    UGX,
+    USD,
+    UYU,
+    UZS,
+    VEB,
+    VEF,
+    VES,
+    VND,
+    VUV,
+    WST,
+    XAF,
+    XCD,
+    XCG,
+    XOF,
+    XPF,
+    YER,
+    YUM,
+    ZAR,
+    ZMK,
+    ZMW,
+    ZWD,
+    ZWG,
+    ZWL,
+    ZIG,
+}
+/// The descriptor of [`CurrencyIsoCode`].
+pub(crate) static CURRENCY_ISO_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CurrencyIsoCode",
+        salesforce_name: Some("CurrencyIsoCode"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for CurrencyIsoCode {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CURRENCY_ISO_CODE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum DataConnectionStatus {
     #[default]
     Connected,
@@ -3767,6 +4424,14 @@ pub enum EmbeddedServiceLabelKey {
     EMContainerBasePrechatMidSessionDescription,
     #[serde(rename = "EM_Container_Base_SessionEndedFooter")]
     EMContainerBaseSessionEndedFooter,
+    #[serde(rename = "EM_Container_Base_InputFooterCloseVoiceChat")]
+    EMContainerBaseInputFooterCloseVoiceChat,
+    #[serde(rename = "EM_Container_Base_InputFooterMaximizeChat")]
+    EMContainerBaseInputFooterMaximizeChat,
+    #[serde(rename = "EM_Container_Base_InputFooterVoiceHideCaptions")]
+    EMContainerBaseInputFooterVoiceHideCaptions,
+    #[serde(rename = "EM_Container_Base_InputFooterVoiceShowCaptions")]
+    EMContainerBaseInputFooterVoiceShowCaptions,
 }
 /// The descriptor of [`EmbeddedServiceLabelKey`].
 pub(crate) static EMBEDDED_SERVICE_LABEL_KEY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3907,6 +4572,49 @@ pub(crate) static ENFORCEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
     };
 impl crate::descriptor::Described for EnforcementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENFORCEMENT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ExpsSetProcessType {
+    #[default]
+    Bre,
+    TransactionJournal,
+    DefaultPricing,
+    RecordAlert,
+    WarrantyClaim,
+    ProductQualification,
+    ProductCategoryQualification,
+    FinancialServicesCloud,
+    DefaultRating,
+    PricingDiscovery,
+    RatingDiscovery,
+    PlanCostCalculation,
+    Timesheet,
+    FulfillmentCondition,
+    ItServiceManagement,
+    InsuranceClaimProcessing,
+    Program,
+    RevenueStandardTax,
+    CatalogQualification,
+    CommandCenterAlerts,
+    CommandCenterMetric,
+    CommandCenterRootCause,
+    ReferralAssignment,
+}
+/// The descriptor of [`ExpsSetProcessType`].
+pub(crate) static EXPS_SET_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ExpsSetProcessType",
+        salesforce_name: Some("ExpsSetProcessType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ExpsSetProcessType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &EXPS_SET_PROCESS_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -8161,6 +8869,196 @@ pub enum InvocableActionType {
     GetApprovalStatus,
     #[serde(rename = "hxlTransformAction")]
     HxlTransformAction,
+    #[serde(rename = "axlValidateWidgetTree")]
+    AxlValidateWidgetTree,
+    #[serde(rename = "b2cEinsteinRecsAction")]
+    B2cEinsteinRecsAction,
+    #[serde(rename = "buildCarrierAssessmentRequest")]
+    BuildCarrierAssessmentRequest,
+    #[serde(rename = "cdpPublishBatchDmoActivation")]
+    CdpPublishBatchDmoActivation,
+    #[serde(rename = "checkExtCredAuthStatus")]
+    CheckExtCredAuthStatus,
+    #[serde(rename = "checkOrgReadiness")]
+    CheckOrgReadiness,
+    #[serde(rename = "createAccountBasedBuyerGroup")]
+    CreateAccountBasedBuyerGroup,
+    #[serde(rename = "createDataObject")]
+    CreateDataObject,
+    #[serde(rename = "createDcSegmentsFromTemplates")]
+    CreateDcSegmentsFromTemplates,
+    #[serde(rename = "createHouseholdSoftCredits")]
+    CreateHouseholdSoftCredits,
+    #[serde(rename = "createHouseholdsForPersonAcct")]
+    CreateHouseholdsForPersonAcct,
+    #[serde(rename = "createMarket")]
+    CreateMarket,
+    #[serde(rename = "createMerchandisingRule")]
+    CreateMerchandisingRule,
+    #[serde(rename = "createOrEditDashboard")]
+    CreateOrEditDashboard,
+    #[serde(rename = "createScale360AlertConfig")]
+    CreateScale360AlertConfig,
+    #[serde(rename = "createScale360TenantAlertCfg")]
+    CreateScale360TenantAlertCfg,
+    #[serde(rename = "createScale360TenantRca")]
+    CreateScale360TenantRca,
+    #[serde(rename = "deleteSemanticDataObject")]
+    DeleteSemanticDataObject,
+    #[serde(rename = "deleteSemanticModel")]
+    DeleteSemanticModel,
+    #[serde(rename = "deleteSemanticRelationship")]
+    DeleteSemanticRelationship,
+    #[serde(rename = "deleteWorkspace")]
+    DeleteWorkspace,
+    #[serde(rename = "deleteWorkspaceAsset")]
+    DeleteWorkspaceAsset,
+    #[serde(rename = "fetchStdmSession")]
+    FetchStdmSession,
+    #[serde(rename = "generateActionableRecommendations")]
+    GenerateActionableRecommendations,
+    #[serde(rename = "generateDealRecap")]
+    GenerateDealRecap,
+    #[serde(rename = "getAgentHomeContext")]
+    GetAgentHomeContext,
+    #[serde(rename = "getAvailableOpenShifts")]
+    GetAvailableOpenShifts,
+    #[serde(rename = "getBelief")]
+    GetBelief,
+    #[serde(rename = "getBuyerGroupDetails")]
+    GetBuyerGroupDetails,
+    #[serde(rename = "getBuyerGroupDraft")]
+    GetBuyerGroupDraft,
+    #[serde(rename = "getCommerceDcSegmentTemplates")]
+    GetCommerceDcSegmentTemplates,
+    #[serde(rename = "getExperienceAppMcpMetadata")]
+    GetExperienceAppMcpMetadata,
+    #[serde(rename = "getMarketLocaleRequirements")]
+    GetMarketLocaleRequirements,
+    #[serde(rename = "getMarketOptions")]
+    GetMarketOptions,
+    #[serde(rename = "getMeetingEmailHistory")]
+    GetMeetingEmailHistory,
+    #[serde(rename = "getNormalizedSwarmConversation")]
+    GetNormalizedSwarmConversation,
+    #[serde(rename = "getObservation")]
+    GetObservation,
+    #[serde(rename = "getProactiveInsight")]
+    GetProactiveInsight,
+    #[serde(rename = "getScale360AlertConfig")]
+    GetScale360AlertConfig,
+    #[serde(rename = "getScale360TenantAlert")]
+    GetScale360TenantAlert,
+    #[serde(rename = "getScale360TenantAlertConfig")]
+    GetScale360TenantAlertConfig,
+    #[serde(rename = "getScale360TenantMetrics")]
+    GetScale360TenantMetrics,
+    #[serde(rename = "getScale360TenantRca")]
+    GetScale360TenantRca,
+    #[serde(rename = "getScale360TenantThresholdRec")]
+    GetScale360TenantThresholdRec,
+    #[serde(rename = "getScale360TenantThresholdSim")]
+    GetScale360TenantThresholdSim,
+    #[serde(rename = "getScale360ThresholdRec")]
+    GetScale360ThresholdRec,
+    #[serde(rename = "getScale360ThresholdSim")]
+    GetScale360ThresholdSim,
+    #[serde(rename = "getSpiffTicket")]
+    GetSpiffTicket,
+    #[serde(rename = "getUserRecordLayout")]
+    GetUserRecordLayout,
+    #[serde(rename = "getVoiceCallerIds")]
+    GetVoiceCallerIds,
+    #[serde(rename = "hybridSearchTableauNextAssets")]
+    HybridSearchTableauNextAssets,
+    #[serde(rename = "importExternalInsurancePolicy")]
+    ImportExternalInsurancePolicy,
+    #[serde(rename = "linkCrmMessagingSubscriber")]
+    LinkCrmMessagingSubscriber,
+    #[serde(rename = "listAiSkills")]
+    ListAiSkills,
+    #[serde(rename = "listConversationSessionAssets")]
+    ListConversationSessionAssets,
+    #[serde(rename = "listScale360AlertCfgChangelogs")]
+    ListScale360AlertCfgChangelogs,
+    #[serde(rename = "listScale360AlertConfigs")]
+    ListScale360AlertConfigs,
+    #[serde(rename = "listScale360TenantAlertCfgLogs")]
+    ListScale360TenantAlertCfgLogs,
+    #[serde(rename = "listScale360TenantAlertConfigs")]
+    ListScale360TenantAlertConfigs,
+    #[serde(rename = "listScale360TenantAlertDefs")]
+    ListScale360TenantAlertDefs,
+    #[serde(rename = "listScale360TenantAlerts")]
+    ListScale360TenantAlerts,
+    #[serde(rename = "listScale360TenantRca")]
+    ListScale360TenantRca,
+    #[serde(rename = "listSpiffTickets")]
+    ListSpiffTickets,
+    #[serde(rename = "loadAiSkill")]
+    LoadAiSkill,
+    #[serde(rename = "msTeamsActivityNotification")]
+    MsTeamsActivityNotification,
+    #[serde(rename = "navigateToCatalogAudit")]
+    NavigateToCatalogAudit,
+    #[serde(rename = "produceQuinStreetQuotes")]
+    ProduceQuinStreetQuotes,
+    #[serde(rename = "publishPromotion")]
+    PublishPromotion,
+    #[serde(rename = "queryMarketingAudience")]
+    QueryMarketingAudience,
+    #[serde(rename = "rcmPrepareMlrDvs")]
+    RcmPrepareMlrDvs,
+    #[serde(rename = "recommendWinBackPromotion")]
+    RecommendWinBackPromotion,
+    #[serde(rename = "reviewMerchandisingInsight")]
+    ReviewMerchandisingInsight,
+    #[serde(rename = "runOnSession")]
+    RunOnSession,
+    #[serde(rename = "runScorer")]
+    RunScorer,
+    #[serde(rename = "saveCarrierAssessmentResponses")]
+    SaveCarrierAssessmentResponses,
+    #[serde(rename = "scheduleHmHlthcrVst")]
+    ScheduleHmHlthcrVst,
+    #[serde(rename = "searchUnifiedDigitalContent")]
+    SearchUnifiedDigitalContent,
+    #[serde(rename = "sendItsmTeamsNotification")]
+    SendItsmTeamsNotification,
+    #[serde(rename = "sendMobileAppInboxMessage")]
+    SendMobileAppInboxMessage,
+    #[serde(rename = "trgrOnGameAssignmentEngmt")]
+    TrgrOnGameAssignmentEngmt,
+    #[serde(rename = "trgrOnLoyPgmMbrStsChgSbms")]
+    TrgrOnLoyPgmMbrStsChgSbms,
+    #[serde(rename = "trgrOnLoyaltyMbrTierChangeSbms")]
+    TrgrOnLoyaltyMbrTierChangeSbms,
+    #[serde(rename = "trgrOnLtyPgmBadgeStsChg")]
+    TrgrOnLtyPgmBadgeStsChg,
+    #[serde(rename = "trgrOnTxnJrnlStsChgSbms")]
+    TrgrOnTxnJrnlStsChgSbms,
+    #[serde(rename = "unlinkCrmMessagingSubscriber")]
+    UnlinkCrmMessagingSubscriber,
+    #[serde(rename = "updateBuyerGroupDetails")]
+    UpdateBuyerGroupDetails,
+    #[serde(rename = "updateMerchandisingRule")]
+    UpdateMerchandisingRule,
+    #[serde(rename = "updateScale360AlertConfig")]
+    UpdateScale360AlertConfig,
+    #[serde(rename = "updateScale360TenantAlertCfg")]
+    UpdateScale360TenantAlertCfg,
+    #[serde(rename = "updateSemanticCalcDimension")]
+    UpdateSemanticCalcDimension,
+    #[serde(rename = "updateSemanticCalcMeasure")]
+    UpdateSemanticCalcMeasure,
+    #[serde(rename = "updateSemanticDataObject")]
+    UpdateSemanticDataObject,
+    #[serde(rename = "updateSemanticModel")]
+    UpdateSemanticModel,
+    #[serde(rename = "updateSemanticRelationship")]
+    UpdateSemanticRelationship,
+    #[serde(rename = "updateWorkspace")]
+    UpdateWorkspace,
 }
 /// The descriptor of [`InvocableActionType`].
 pub(crate) static INVOCABLE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8695,6 +9593,7 @@ pub enum MessageType {
     MsCopilot,
     GoogleChat,
     Slack,
+    ExternalVoice,
 }
 /// The descriptor of [`MessageType`].
 pub(crate) static MESSAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9482,6 +10381,29 @@ pub(crate) static OBJECT_MAPPING_FIELD_DESCRIPTOR: crate::descriptor::TypeDescri
     };
 impl crate::descriptor::Described for ObjectMappingField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_MAPPING_FIELD_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PeriodTypes {
+    #[default]
+    Month,
+    Quarter,
+    Week,
+    Year,
+}
+/// The descriptor of [`PeriodTypes`].
+pub(crate) static PERIOD_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PeriodTypes",
+        salesforce_name: Some("PeriodTypes"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "common",
+        feature: "common",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PeriodTypes {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PERIOD_TYPES_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

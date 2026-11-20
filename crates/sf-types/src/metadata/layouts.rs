@@ -633,6 +633,7 @@ pub enum FeedLayoutFilterType {
     #[default]
     AllUpdates,
     FeedItemType,
+    Custom,
 }
 /// The descriptor of [`FeedLayoutFilterType`].
 pub(crate) static FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -490,6 +490,98 @@ impl crate::component::MetadataType for MobileApplicationDetail {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MobileSecurityAssignment {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "connectedApplication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connected_application: Option<String>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "profile", default, skip_serializing_if = "Option::is_none")]
+    pub profile: Option<String>,
+}
+/// The descriptor of [`MobileSecurityAssignment`].
+pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MobileSecurityAssignment",
+        salesforce_name: Some("MobileSecurityAssignment"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::mobilesecurity",
+        feature: "mobilesecurity",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "connected_application",
+                wire_name: "connectedApplication",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "profile",
+                wire_name: "profile",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MobileSecurityAssignment {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MobileSecurityAssignment {
+    const METADATA_TYPE_NAME: &'static str = "MobileSecurityAssignment";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum MobileSecurityCertPinType {

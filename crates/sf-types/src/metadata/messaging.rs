@@ -2312,6 +2312,7 @@ pub enum ConversationMessageLayoutVariant {
     FullCatalog,
     SuggestionsText,
     SuggestionsMedia,
+    Facebook,
 }
 /// The descriptor of [`ConversationMessageLayoutVariant`].
 pub(crate) static CONVERSATION_MESSAGE_LAYOUT_VARIANT_DESCRIPTOR:
@@ -5195,6 +5196,7 @@ pub enum MessagingChannelType {
     SipVoice,
     Email,
     Rcs,
+    ExternalVoice,
 }
 /// The descriptor of [`MessagingChannelType`].
 pub(crate) static MESSAGING_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

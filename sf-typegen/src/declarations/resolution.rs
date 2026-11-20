@@ -4,6 +4,7 @@
 //! [`DeclarationSources`](super::DeclarationSources): the file's own declaration (innermost
 //! namespace first), then its `import`, then a global script's declaration.
 
+use super::additions;
 use super::typescript::{parse_file, Definition, Import, ParsedFile, ReExport, Scope};
 use super::{DeclarationSources, GenerationError, PackageName, SourceFiles};
 use std::collections::{BTreeMap, BTreeSet};
@@ -104,6 +105,9 @@ pub(super) struct InputFile {
     pub path: PathBuf,
     /// Its contents.
     pub parsed: ParsedFile,
+    /// The declarations of other files that names in this file are bound to without an
+    /// `import`: consulted after the file's own declarations and its imports.
+    pub bound: BTreeMap<String, DeclarationId>,
 }
 
 /// A source's root, name and exports, as resolution needs them.
@@ -121,6 +125,9 @@ pub(super) struct Program {
     pub files: Vec<InputFile>,
     by_path: BTreeMap<PathBuf, FileId>,
     roots: Vec<SourceRoot>,
+    /// The added enumerations left out because a declaration gives their name to an alias of a
+    /// scalar.
+    pub skipped_enums: Vec<String>,
 }
 
 impl Program {
@@ -153,6 +160,7 @@ impl Program {
                 parse_file(&path).map(|parsed| InputFile {
                     path: path.clone(),
                     parsed,
+                    bound: BTreeMap::new(),
                 })
             })
             .collect::<Result<Vec<_>, _>>()?;
@@ -161,11 +169,36 @@ impl Program {
             .enumerate()
             .map(|(id, file)| (file.path.clone(), id))
             .collect();
-        Ok(Self {
+        let mut program = Self {
             files,
             by_path,
             roots,
-        })
+            skipped_enums: Vec::new(),
+        };
+        if let Some(additions) = sources.additions() {
+            program.skipped_enums = additions::merge(&mut program, additions)?;
+        }
+        Ok(program)
+    }
+
+    /// Every top-level declaration of a type, in any file, named `name`.
+    pub fn top_level(&self, name: &str) -> Vec<DeclarationId> {
+        self.files
+            .iter()
+            .enumerate()
+            .filter(|(_, file)| {
+                file.parsed.scope.declarations.get(name).is_some_and(|d| {
+                    matches!(
+                        d.definition,
+                        Definition::Interface { .. } | Definition::Alias { .. }
+                    )
+                })
+            })
+            .map(|(file, _)| DeclarationId {
+                file,
+                path: vec![name.to_owned()],
+            })
+            .collect()
     }
 
     /// The definition a declaration id names.
@@ -259,6 +292,9 @@ impl Program {
             let bound = self.import(file, import, visiting);
             visiting.remove(&(file, name.to_owned()));
             return bound;
+        }
+        if let Some(id) = input.bound.get(name) {
+            return Ok(Binding::Declaration(id.clone()));
         }
         let globals: Vec<FileId> = self
             .files

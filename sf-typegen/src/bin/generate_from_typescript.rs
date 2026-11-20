@@ -11,6 +11,9 @@
 //!   --overlays <file>        documentation overlays (default sf-typegen/overlays.toml)
 //!   --registry <dir>         the source-deploy-retrieve registry, whose child types make
 //!                            document types (default sf-typegen/registry/source-deploy-retrieve)
+//!   --additions <file>       the types, elements and enumeration values that the declarations
+//!                            lack, merged into them (default sf-typegen/schema/wsdl-additions.json;
+//!                            used when the file exists)
 //!   --output-dir <dir>       generated sources (default crates/sf-types/src)
 //!   --manifest <file>        the manifest whose [features] table is rewritten
 //!                            (default crates/sf-types/Cargo.toml)
@@ -32,6 +35,7 @@ use sf_typegen::declarations::{
 };
 use sf_typegen::graph::{RelationshipType, TypeGraph};
 use sf_typegen::registry::read_registry;
+use sf_typegen::schema_additions::SchemaAdditions;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -43,6 +47,7 @@ struct Options {
     declarations: PathBuf,
     overlays: PathBuf,
     registry: PathBuf,
+    additions: PathBuf,
     output_dir: PathBuf,
     manifest: PathBuf,
     graph: PathBuf,
@@ -57,6 +62,7 @@ impl Options {
             declarations: PathBuf::from("sf-typegen/declarations"),
             overlays: PathBuf::from("sf-typegen/overlays.toml"),
             registry: PathBuf::from("sf-typegen/registry/source-deploy-retrieve"),
+            additions: PathBuf::from("sf-typegen/schema/wsdl-additions.json"),
             output_dir: PathBuf::from("crates/sf-types/src"),
             manifest: PathBuf::from("crates/sf-types/Cargo.toml"),
             graph: PathBuf::from("assets/type-graph.json"),
@@ -81,6 +87,7 @@ impl Options {
                 "--declarations" => options.declarations = value,
                 "--overlays" => options.overlays = value,
                 "--registry" => options.registry = value,
+                "--additions" => options.additions = value,
                 "--output-dir" => options.output_dir = value,
                 "--manifest" => options.manifest = value,
                 "--graph" => options.graph = value,
@@ -125,6 +132,17 @@ fn main() -> Result<()> {
     }
     if options.registry.is_dir() {
         sources = sources.with_registry(read_registry(&options.registry)?.file);
+    }
+    if options.additions.is_file() {
+        let text = std::fs::read_to_string(&options.additions)
+            .with_context(|| format!("reading {}", options.additions.display()))?;
+        let additions = SchemaAdditions::from_json(&text).with_context(|| {
+            format!(
+                "{} is not a schema additions file",
+                options.additions.display()
+            )
+        })?;
+        sources = sources.with_additions(additions);
     }
     let output = OutputCrate::new(&options.output_dir).with_manifest(&options.manifest);
     let generation = sources.generate(&output)?;
@@ -199,6 +217,11 @@ fn summarize(generation: &Generation) {
             child.name, child.parent, child.reason
         );
     }
+    println!(
+        "{} added enumerations skipped, their names being declared scalar aliases: {:?}",
+        generation.skipped_enums.len(),
+        generation.skipped_enums
+    );
     let merged: Vec<&String> = generation
         .features
         .keys()

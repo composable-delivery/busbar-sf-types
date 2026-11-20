@@ -11,6 +11,10 @@ pub(super) fn parser(
         "AIApplication" => Some(super::entry::<crate::metadata::ai::AIApplication>()),
         #[cfg(feature = "ai")]
         "AIApplicationConfig" => Some(super::entry::<crate::metadata::ai::AIApplicationConfig>()),
+        #[cfg(feature = "uncategorized")]
+        "AIGeneratedDescriptionEnrichment" => Some(super::entry::<
+            crate::uncategorized::AIGeneratedDescriptionEnrichment,
+        >()),
         #[cfg(feature = "settings")]
         "AIReplyRecommendationsSettings" => Some(super::entry::<
             crate::settings::org_settings::AIReplyRecommendationsSettings,
@@ -27,6 +31,10 @@ pub(super) fn parser(
         "AIUsecaseDefinition" => Some(super::entry::<crate::metadata::ai::AIUsecaseDefinition>()),
         #[cfg(feature = "ai")]
         "AIWorksheetTemplate" => Some(super::entry::<crate::metadata::ai::AIWorksheetTemplate>()),
+        #[cfg(feature = "settings")]
+        "AccountForecastSettings" => Some(super::entry::<
+            crate::settings::org_settings::AccountForecastSettings,
+        >()),
         #[cfg(feature = "settings")]
         "AccountIntelligenceSettings" => Some(super::entry::<
             crate::settings::org_settings::AccountIntelligenceSettings,
@@ -49,9 +57,17 @@ pub(super) fn parser(
         "AccountingFieldMapping" => Some(super::entry::<
             crate::metadata::fieldmappings::AccountingFieldMapping,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "AccountingModelConfig" => {
+            Some(super::entry::<crate::uncategorized::AccountingModelConfig>())
+        }
         #[cfg(feature = "settings")]
         "AccountingSettings" => Some(super::entry::<
             crate::settings::org_settings::AccountingSettings,
+        >()),
+        #[cfg(feature = "settings")]
+        "AcctMgrTargetSettings" => Some(super::entry::<
+            crate::settings::org_settings::AcctMgrTargetSettings,
         >()),
         #[cfg(feature = "quickactions")]
         "ActionLauncherItemDef" => Some(super::entry::<
@@ -83,6 +99,8 @@ pub(super) fn parser(
         "ActivationPlatformField" => Some(super::entry::<
             crate::metadata::activation::ActivationPlatformField,
         >()),
+        #[cfg(feature = "activation")]
+        "ActivationTarget" => Some(super::entry::<crate::metadata::activation::ActivationTarget>()),
         #[cfg(feature = "settings")]
         "ActivitiesSettings" => Some(super::entry::<
             crate::settings::org_settings::ActivitiesSettings,
@@ -112,6 +130,18 @@ pub(super) fn parser(
         #[cfg(feature = "settings")]
         "AdminSuccessSettings" => Some(super::entry::<
             crate::settings::org_settings::AdminSuccessSettings,
+        >()),
+        #[cfg(feature = "forecasting")]
+        "AdvAccountForecastSet" => Some(super::entry::<
+            crate::metadata::forecasting::AdvAccountForecastSet,
+        >()),
+        #[cfg(feature = "forecasting")]
+        "AdvAcctForecastDimSource" => Some(super::entry::<
+            crate::metadata::forecasting::AdvAcctForecastDimSource,
+        >()),
+        #[cfg(feature = "forecasting")]
+        "AdvAcctForecastPeriodGroup" => Some(super::entry::<
+            crate::metadata::forecasting::AdvAcctForecastPeriodGroup,
         >()),
         #[cfg(feature = "settings")]
         "AgentPlatformSettings" => Some(super::entry::<
@@ -144,6 +174,10 @@ pub(super) fn parser(
         #[cfg(feature = "settings")]
         "Ai4mSettings" => Some(super::entry::<crate::settings::org_settings::Ai4mSettings>()),
         #[cfg(feature = "ai")]
+        "AiAgentBundleAssignment" => {
+            Some(super::entry::<crate::metadata::ai::AiAgentBundleAssignment>())
+        }
+        #[cfg(feature = "ai")]
         "AiAgentDefinition" => Some(super::entry::<crate::metadata::ai::AiAgentDefinition>()),
         #[cfg(feature = "ai")]
         "AiAgentDefinitionPlanner" => {
@@ -155,6 +189,14 @@ pub(super) fn parser(
         }
         #[cfg(feature = "ai")]
         "AiAuthoringBundle" => Some(super::entry::<crate::metadata::ai::AiAuthoringBundle>()),
+        #[cfg(feature = "ai")]
+        "AiBundle" => Some(super::entry::<crate::metadata::ai::AiBundle>()),
+        #[cfg(feature = "ai")]
+        "AiBundleVersion" => Some(super::entry::<crate::metadata::ai::AiBundleVersion>()),
+        #[cfg(feature = "ai")]
+        "AiEvaluationDefinition" => {
+            Some(super::entry::<crate::metadata::ai::AiEvaluationDefinition>())
+        }
         #[cfg(feature = "ai")]
         "AiPlannerVoiceAvatarDef" => {
             Some(super::entry::<crate::metadata::ai::AiPlannerVoiceAvatarDef>())
@@ -171,6 +213,8 @@ pub(super) fn parser(
         "AiSurfaceInput" => Some(super::entry::<crate::metadata::ai::AiSurfaceInput>()),
         #[cfg(feature = "ai")]
         "AiSurfaceInstruction" => Some(super::entry::<crate::metadata::ai::AiSurfaceInstruction>()),
+        #[cfg(feature = "ai")]
+        "AiTestingDefinition" => Some(super::entry::<crate::metadata::ai::AiTestingDefinition>()),
         #[cfg(feature = "analytics")]
         "AnalyticSnapshot" => Some(super::entry::<crate::metadata::analytics::AnalyticSnapshot>()),
         #[cfg(feature = "analytics")]
@@ -245,6 +289,18 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "applications")]
         "AppMenu" => Some(super::entry::<crate::metadata::applications::AppMenu>()),
+        #[cfg(feature = "settings")]
+        "AppStudioSettings" => Some(super::entry::<
+            crate::settings::org_settings::AppStudioSettings,
+        >()),
+        #[cfg(feature = "applications")]
+        "ApplicationRecordTypeConfig" => Some(super::entry::<
+            crate::metadata::applications::ApplicationRecordTypeConfig,
+        >()),
+        #[cfg(feature = "applications")]
+        "ApplicationSubtypeDefinition" => Some(super::entry::<
+            crate::metadata::applications::ApplicationSubtypeDefinition,
+        >()),
         #[cfg(feature = "scheduling")]
         "AppointmentAssignmentPolicy" => Some(super::entry::<
             crate::metadata::scheduling::AppointmentAssignmentPolicy,
@@ -303,12 +359,26 @@ pub(super) fn parser(
         "AutomatorConfigSettings" => Some(super::entry::<
             crate::settings::org_settings::AutomatorConfigSettings,
         >()),
+        #[cfg(feature = "batch")]
+        "BatchCalcJobDefinition" => {
+            Some(super::entry::<crate::metadata::batch::BatchCalcJobDefinition>())
+        }
+        #[cfg(feature = "batch")]
+        "BatchProcessJobDefinition" => Some(super::entry::<
+            crate::metadata::batch::BatchProcessJobDefinition,
+        >()),
+        #[cfg(feature = "loyalty")]
+        "BenefitAction" => Some(super::entry::<crate::metadata::loyalty::BenefitAction>()),
         #[cfg(feature = "settings")]
         "BillingSettings" => Some(super::entry::<crate::settings::org_settings::BillingSettings>()),
         #[cfg(feature = "networksecurity")]
         "BlacklistedConsumer" => Some(super::entry::<
             crate::metadata::networksecurity::BlacklistedConsumer,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "BldgEnrgyIntensityCnfg" => {
+            Some(super::entry::<crate::uncategorized::BldgEnrgyIntensityCnfg>())
+        }
         #[cfg(feature = "settings")]
         "BlockchainSettings" => Some(super::entry::<
             crate::settings::org_settings::BlockchainSettings,
@@ -355,6 +425,10 @@ pub(super) fn parser(
         "BusinessProcessGroup" => Some(super::entry::<
             crate::metadata::businessrules::BusinessProcessGroup,
         >()),
+        #[cfg(feature = "businessrules")]
+        "BusinessProcessTypeDefinition" => Some(super::entry::<
+            crate::metadata::businessrules::BusinessProcessTypeDefinition,
+        >()),
         #[cfg(feature = "settings")]
         "BusinessValueMetricsSettings" => Some(super::entry::<
             crate::settings::org_settings::BusinessValueMetricsSettings,
@@ -363,6 +437,8 @@ pub(super) fn parser(
         "CMSConnectSource" => Some(super::entry::<
             crate::metadata::managedcontent::CMSConnectSource,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "CalculatedInsight" => Some(super::entry::<crate::uncategorized::CalculatedInsight>()),
         #[cfg(feature = "callcenter")]
         "CallCenter" => Some(super::entry::<crate::metadata::callcenter::CallCenter>()),
         #[cfg(feature = "callcenter")]
@@ -451,10 +527,22 @@ pub(super) fn parser(
         "ChatterSettings" => Some(super::entry::<crate::settings::org_settings::ChatterSettings>()),
         #[cfg(feature = "servicecloud")]
         "ChoiceList" => Some(super::entry::<crate::metadata::servicecloud::ChoiceList>()),
+        #[cfg(feature = "uncategorized")]
+        "ClaimCoverageProdtProcDef" => Some(super::entry::<
+            crate::uncategorized::ClaimCoverageProdtProcDef,
+        >()),
+        #[cfg(feature = "settings")]
+        "ClaimFinancialSettings" => Some(super::entry::<
+            crate::settings::org_settings::ClaimFinancialSettings,
+        >()),
         #[cfg(feature = "settings")]
         "ClaimMgmtFoundationEnabledSettings" => Some(super::entry::<
             crate::settings::org_settings::ClaimMgmtFoundationEnabledSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "ClauseCatgConfiguration" => {
+            Some(super::entry::<crate::uncategorized::ClauseCatgConfiguration>())
+        }
         #[cfg(feature = "automation")]
         "CleanDataService" => Some(super::entry::<crate::metadata::automation::CleanDataService>()),
         #[cfg(feature = "industries")]
@@ -510,6 +598,10 @@ pub(super) fn parser(
             crate::metadata::configmanagement::CnfgItemTypeRelationDef,
         >()),
         #[cfg(feature = "configmanagement")]
+        "CnfgItmAstSyncRule" => Some(super::entry::<
+            crate::metadata::configmanagement::CnfgItmAstSyncRule,
+        >()),
+        #[cfg(feature = "configmanagement")]
         "CnfgItmTypAttrSrcRcnRule" => Some(super::entry::<
             crate::metadata::configmanagement::CnfgItmTypAttrSrcRcnRule,
         >()),
@@ -528,6 +620,10 @@ pub(super) fn parser(
         #[cfg(feature = "configmanagement")]
         "CnfgItmTypSrcRcnRule" => Some(super::entry::<
             crate::metadata::configmanagement::CnfgItmTypSrcRcnRule,
+        >()),
+        #[cfg(feature = "configmanagement")]
+        "CnfgMgmtAssetStsQual" => Some(super::entry::<
+            crate::metadata::configmanagement::CnfgMgmtAssetStsQual,
         >()),
         #[cfg(feature = "configmanagement")]
         "CnfgMgmtDataBndl" => Some(super::entry::<
@@ -561,6 +657,8 @@ pub(super) fn parser(
         "CollectionsDashboardSettings" => Some(super::entry::<
             crate::settings::org_settings::CollectionsDashboardSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "CommBlockOutTime" => Some(super::entry::<crate::uncategorized::CommBlockOutTime>()),
         #[cfg(feature = "uncategorized")]
         "CommandAction" => Some(super::entry::<crate::uncategorized::CommandAction>()),
         #[cfg(feature = "settings")]
@@ -601,12 +699,18 @@ pub(super) fn parser(
         "CompactLayout" => Some(super::entry::<crate::metadata::objects::CompactLayout>()),
         #[cfg(feature = "settings")]
         "CompanySettings" => Some(super::entry::<crate::settings::org_settings::CompanySettings>()),
+        #[cfg(feature = "uncategorized")]
+        "ComputeApp" => Some(super::entry::<crate::uncategorized::ComputeApp>()),
         #[cfg(feature = "integration")]
         "ConnectedApp" => Some(super::entry::<crate::metadata::integration::ConnectedApp>()),
         #[cfg(feature = "settings")]
         "ConnectedAppSettings" => Some(super::entry::<
             crate::settings::org_settings::ConnectedAppSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "ConsentPreferenceFormDef" => {
+            Some(super::entry::<crate::uncategorized::ConsentPreferenceFormDef>())
+        }
         #[cfg(feature = "dataprivacy")]
         "ConsentTemplate" => Some(super::entry::<crate::metadata::dataprivacy::ConsentTemplate>()),
         #[cfg(feature = "uncategorized")]
@@ -624,6 +728,14 @@ pub(super) fn parser(
         #[cfg(feature = "documents")]
         "ContentWorkspacePermission" => Some(super::entry::<
             crate::metadata::documents::ContentWorkspacePermission,
+        >()),
+        #[cfg(feature = "activation")]
+        "ContextDefinition" => {
+            Some(super::entry::<crate::metadata::activation::ContextDefinition>())
+        }
+        #[cfg(feature = "activation")]
+        "ContextMappingConfig" => Some(super::entry::<
+            crate::metadata::activation::ContextMappingConfig,
         >()),
         #[cfg(feature = "settings")]
         "ContractSettings" => Some(super::entry::<
@@ -744,9 +856,15 @@ pub(super) fn parser(
             crate::settings::org_settings::CustomerDataPlatformSettings,
         >()),
         #[cfg(feature = "settings")]
+        "CustomerIntelligenceSettings" => Some(super::entry::<
+            crate::settings::org_settings::CustomerIntelligenceSettings,
+        >()),
+        #[cfg(feature = "settings")]
         "CustomizablePropensityScoringSettings" => Some(super::entry::<
             crate::settings::org_settings::CustomizablePropensityScoringSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "D360" => Some(super::entry::<crate::uncategorized::D360>()),
         #[cfg(feature = "settings")]
         "DCOpportunityScoringSettings" => Some(super::entry::<
             crate::settings::org_settings::DCOpportunityScoringSettings,
@@ -755,6 +873,10 @@ pub(super) fn parser(
         "Dashboard" => Some(super::entry::<crate::metadata::reports::Dashboard>()),
         #[cfg(feature = "reports")]
         "DashboardFolder" => Some(super::entry::<crate::metadata::reports::DashboardFolder>()),
+        #[cfg(feature = "datacloud")]
+        "DataAction" => Some(super::entry::<crate::metadata::datacloud::DataAction>()),
+        #[cfg(feature = "datacloud")]
+        "DataActionTarget" => Some(super::entry::<crate::metadata::datacloud::DataActionTarget>()),
         #[cfg(feature = "datacloud")]
         "DataCalcInsightTemplate" => Some(super::entry::<
             crate::metadata::datacloud::DataCalcInsightTemplate,
@@ -795,6 +917,8 @@ pub(super) fn parser(
         "DataDotComSettings" => Some(super::entry::<
             crate::settings::org_settings::DataDotComSettings,
         >()),
+        #[cfg(feature = "datacloud")]
+        "DataGraph" => Some(super::entry::<crate::metadata::datacloud::DataGraph>()),
         #[cfg(feature = "settings")]
         "DataImportManagementSettings" => Some(super::entry::<
             crate::settings::org_settings::DataImportManagementSettings,
@@ -808,6 +932,8 @@ pub(super) fn parser(
             crate::metadata::datacloud::DataKitObjectTemplate,
         >()),
         #[cfg(feature = "datacloud")]
+        "DataLakeObject" => Some(super::entry::<crate::metadata::datacloud::DataLakeObject>()),
+        #[cfg(feature = "datacloud")]
         "DataMapperDefinition" => Some(super::entry::<
             crate::metadata::datacloud::DataMapperDefinition,
         >()),
@@ -817,6 +943,8 @@ pub(super) fn parser(
         "DataMaskSettings" => Some(super::entry::<
             crate::settings::org_settings::DataMaskSettings,
         >()),
+        #[cfg(feature = "datacloud")]
+        "DataModelObject" => Some(super::entry::<crate::metadata::datacloud::DataModelObject>()),
         #[cfg(feature = "datacloud")]
         "DataObjectBuildOrgTemplate" => Some(super::entry::<
             crate::metadata::datacloud::DataObjectBuildOrgTemplate,
@@ -850,6 +978,8 @@ pub(super) fn parser(
             crate::metadata::datacloud::DataSrcDataModelFieldMap,
         >()),
         #[cfg(feature = "datacloud")]
+        "DataStreamBundle" => Some(super::entry::<crate::metadata::datacloud::DataStreamBundle>()),
+        #[cfg(feature = "datacloud")]
         "DataStreamDefinition" => Some(super::entry::<
             crate::metadata::datacloud::DataStreamDefinition,
         >()),
@@ -858,11 +988,27 @@ pub(super) fn parser(
             Some(super::entry::<crate::metadata::datacloud::DataStreamTemplate>())
         }
         #[cfg(feature = "datacloud")]
+        "DataTransform" => Some(super::entry::<crate::metadata::datacloud::DataTransform>()),
+        #[cfg(feature = "datacloud")]
         "DataWeaveResource" => {
             Some(super::entry::<crate::metadata::datacloud::DataWeaveResource>())
         }
         #[cfg(feature = "apex")]
         "DebugLevel" => Some(super::entry::<crate::metadata::apex::DebugLevel>()),
+        #[cfg(feature = "decisions")]
+        "DecisionMatrixDefinition" => Some(super::entry::<
+            crate::metadata::decisions::DecisionMatrixDefinition,
+        >()),
+        #[cfg(feature = "decisions")]
+        "DecisionMatrixDefinitionVersion" => Some(super::entry::<
+            crate::metadata::decisions::DecisionMatrixDefinitionVersion,
+        >()),
+        #[cfg(feature = "decisions")]
+        "DecisionTable" => Some(super::entry::<crate::metadata::decisions::DecisionTable>()),
+        #[cfg(feature = "decisions")]
+        "DecisionTableDatasetLink" => Some(super::entry::<
+            crate::metadata::decisions::DecisionTableDatasetLink,
+        >()),
         #[cfg(feature = "delegateaccess")]
         "DelegateAccessDataSet" => Some(super::entry::<
             crate::metadata::delegateaccess::DelegateAccessDataSet,
@@ -903,10 +1049,24 @@ pub(super) fn parser(
         "DigitalExperienceBundle" => Some(super::entry::<
             crate::metadata::digitalexperience::DigitalExperienceBundle,
         >()),
+        #[cfg(feature = "digitalexperience")]
+        "DigitalExperienceConfig" => Some(super::entry::<
+            crate::metadata::digitalexperience::DigitalExperienceConfig,
+        >()),
         #[cfg(feature = "settings")]
         "DigitalWalletSettings" => Some(super::entry::<
             crate::settings::org_settings::DigitalWalletSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "DisclosureDefinition" => {
+            Some(super::entry::<crate::uncategorized::DisclosureDefinition>())
+        }
+        #[cfg(feature = "uncategorized")]
+        "DisclosureDefinitionVersion" => Some(super::entry::<
+            crate::uncategorized::DisclosureDefinitionVersion,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "DisclosureType" => Some(super::entry::<crate::uncategorized::DisclosureType>()),
         #[cfg(feature = "settings")]
         "DiscoSettings" => Some(super::entry::<crate::settings::org_settings::DiscoSettings>()),
         #[cfg(feature = "discovery")]
@@ -942,6 +1102,12 @@ pub(super) fn parser(
         #[cfg(feature = "documents")]
         "DocumentFolder" => Some(super::entry::<crate::metadata::documents::DocumentFolder>()),
         #[cfg(feature = "documents")]
+        "DocumentGenerationSetting" => Some(super::entry::<
+            crate::metadata::documents::DocumentGenerationSetting,
+        >()),
+        #[cfg(feature = "documents")]
+        "DocumentTemplate" => Some(super::entry::<crate::metadata::documents::DocumentTemplate>()),
+        #[cfg(feature = "documents")]
         "DocumentType" => Some(super::entry::<crate::metadata::documents::DocumentType>()),
         #[cfg(feature = "settings")]
         "DripFeedConfigSettings" => Some(super::entry::<
@@ -973,6 +1139,12 @@ pub(super) fn parser(
         }
         #[cfg(feature = "settings")]
         "EACSettings" => Some(super::entry::<crate::settings::org_settings::EACSettings>()),
+        #[cfg(feature = "uncategorized")]
+        "ESignatureConfig" => Some(super::entry::<crate::uncategorized::ESignatureConfig>()),
+        #[cfg(feature = "uncategorized")]
+        "ESignatureEnvelopeConfig" => {
+            Some(super::entry::<crate::uncategorized::ESignatureEnvelopeConfig>())
+        }
         #[cfg(feature = "settings")]
         "EasyFreemiumSettings" => Some(super::entry::<
             crate::settings::org_settings::EasyFreemiumSettings,
@@ -1083,6 +1255,22 @@ pub(super) fn parser(
         "EmployeeUserSettings" => Some(super::entry::<
             crate::settings::org_settings::EmployeeUserSettings,
         >()),
+        #[cfg(feature = "activation")]
+        "EnablementCompetencyDef" => Some(super::entry::<
+            crate::metadata::activation::EnablementCompetencyDef,
+        >()),
+        #[cfg(feature = "activation")]
+        "EnablementMeasureDefinition" => Some(super::entry::<
+            crate::metadata::activation::EnablementMeasureDefinition,
+        >()),
+        #[cfg(feature = "activation")]
+        "EnablementProgramDefinition" => Some(super::entry::<
+            crate::metadata::activation::EnablementProgramDefinition,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "EnblProgramTaskSubCategory" => Some(super::entry::<
+            crate::uncategorized::EnblProgramTaskSubCategory,
+        >()),
         #[cfg(feature = "settings")]
         "EncryptionKeySettings" => Some(super::entry::<
             crate::settings::org_settings::EncryptionKeySettings,
@@ -1094,6 +1282,10 @@ pub(super) fn parser(
         #[cfg(feature = "settings")]
         "EnhancedNotesSettings" => Some(super::entry::<
             crate::settings::org_settings::EnhancedNotesSettings,
+        >()),
+        #[cfg(feature = "settings")]
+        "EnhancedServiceWFMSettings" => Some(super::entry::<
+            crate::settings::org_settings::EnhancedServiceWFMSettings,
         >()),
         #[cfg(feature = "settings")]
         "EnterpriseApiSettings" => Some(super::entry::<
@@ -1149,6 +1341,34 @@ pub(super) fn parser(
         "ExperiencePropertyTypeBundle" => Some(super::entry::<
             crate::metadata::experience::ExperiencePropertyTypeBundle,
         >()),
+        #[cfg(feature = "explainability")]
+        "ExplainabilityActionDefinition" => Some(super::entry::<
+            crate::metadata::explainability::ExplainabilityActionDefinition,
+        >()),
+        #[cfg(feature = "explainability")]
+        "ExplainabilityActionVersion" => Some(super::entry::<
+            crate::metadata::explainability::ExplainabilityActionVersion,
+        >()),
+        #[cfg(feature = "explainability")]
+        "ExplainabilityMsgTemplate" => Some(super::entry::<
+            crate::metadata::explainability::ExplainabilityMsgTemplate,
+        >()),
+        #[cfg(feature = "decisions")]
+        "ExpressionSetDefinition" => Some(super::entry::<
+            crate::metadata::decisions::ExpressionSetDefinition,
+        >()),
+        #[cfg(feature = "decisions")]
+        "ExpressionSetDefinitionVersion" => Some(super::entry::<
+            crate::metadata::decisions::ExpressionSetDefinitionVersion,
+        >()),
+        #[cfg(feature = "decisions")]
+        "ExpressionSetMessageToken" => Some(super::entry::<
+            crate::metadata::decisions::ExpressionSetMessageToken,
+        >()),
+        #[cfg(feature = "decisions")]
+        "ExpressionSetObjectAlias" => Some(super::entry::<
+            crate::metadata::decisions::ExpressionSetObjectAlias,
+        >()),
         #[cfg(feature = "messaging")]
         "ExtConvParticipantIntegDef" => Some(super::entry::<
             crate::metadata::messaging::ExtConvParticipantIntegDef,
@@ -1161,6 +1381,8 @@ pub(super) fn parser(
         "ExtDataTranObjectTemplate" => Some(super::entry::<
             crate::metadata::datacloud::ExtDataTranObjectTemplate,
         >()),
+        #[cfg(feature = "externalapps")]
+        "ExternalAIModel" => Some(super::entry::<crate::metadata::externalapps::ExternalAIModel>()),
         #[cfg(feature = "externalapps")]
         "ExternalAuthIdentityProvider" => Some(super::entry::<
             crate::metadata::externalapps::ExternalAuthIdentityProvider,
@@ -1200,6 +1422,10 @@ pub(super) fn parser(
         #[cfg(feature = "integration")]
         "ExternalServiceRegistration" => Some(super::entry::<
             crate::metadata::integration::ExternalServiceRegistration,
+        >()),
+        #[cfg(feature = "externalapps")]
+        "ExternalStoragePrvdConfig" => Some(super::entry::<
+            crate::metadata::externalapps::ExternalStoragePrvdConfig,
         >()),
         #[cfg(feature = "settings")]
         "ExtlClntAppCanvasSettings" => Some(super::entry::<
@@ -1284,6 +1510,10 @@ pub(super) fn parser(
             crate::metadata::financialservices::FinancialAppUiConfig,
         >()),
         #[cfg(feature = "financialservices")]
+        "FinancialClientComponentConfig" => Some(super::entry::<
+            crate::metadata::financialservices::FinancialClientComponentConfig,
+        >()),
+        #[cfg(feature = "financialservices")]
         "FinancialEvaluationDef" => Some(super::entry::<
             crate::metadata::financialservices::FinancialEvaluationDef,
         >()),
@@ -1343,6 +1573,10 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "settings")]
         "FormulaSettings" => Some(super::entry::<crate::settings::org_settings::FormulaSettings>()),
+        #[cfg(feature = "uncategorized")]
+        "FuelType" => Some(super::entry::<crate::uncategorized::FuelType>()),
+        #[cfg(feature = "uncategorized")]
+        "FuelTypeSustnUom" => Some(super::entry::<crate::uncategorized::FuelTypeSustnUom>()),
         #[cfg(feature = "stages")]
         "FulfillmentStepType" => {
             Some(super::entry::<crate::metadata::stages::FulfillmentStepType>())
@@ -1357,6 +1591,8 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "ai")]
         "GenAiFunction" => Some(super::entry::<crate::metadata::ai::GenAiFunction>()),
+        #[cfg(feature = "ai")]
+        "GenAiPlannerBundle" => Some(super::entry::<crate::metadata::ai::GenAiPlannerBundle>()),
         #[cfg(feature = "ai")]
         "GenAiPlugin" => Some(super::entry::<crate::metadata::ai::GenAiPlugin>()),
         #[cfg(feature = "ai")]
@@ -1381,6 +1617,24 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "settings")]
         "GeocodeSettings" => Some(super::entry::<crate::settings::org_settings::GeocodeSettings>()),
+        #[cfg(feature = "uncategorized")]
+        "GlobalConsentDefinition" => {
+            Some(super::entry::<crate::uncategorized::GlobalConsentDefinition>())
+        }
+        #[cfg(feature = "uncategorized")]
+        "GlobalConsentExtendedAttribute" => Some(super::entry::<
+            crate::uncategorized::GlobalConsentExtendedAttribute,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "GlobalConsentManagementLayout" => Some(super::entry::<
+            crate::uncategorized::GlobalConsentManagementLayout,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "GlobalConsentPurpose" => {
+            Some(super::entry::<crate::uncategorized::GlobalConsentPurpose>())
+        }
+        #[cfg(feature = "uncategorized")]
+        "GlobalConsentStatus" => Some(super::entry::<crate::uncategorized::GlobalConsentStatus>()),
         #[cfg(feature = "objects")]
         "GlobalValueSet" => Some(super::entry::<crate::metadata::objects::GlobalValueSet>()),
         #[cfg(feature = "objects")]
@@ -1415,12 +1669,18 @@ pub(super) fn parser(
         "IPAddressRange" => Some(super::entry::<
             crate::metadata::networksecurity::IPAddressRange,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "Icon" => Some(super::entry::<crate::uncategorized::Icon>()),
         #[cfg(feature = "settings")]
         "IdeasSettings" => Some(super::entry::<crate::settings::org_settings::IdeasSettings>()),
         #[cfg(feature = "settings")]
         "IdentityProviderSettings" => Some(super::entry::<
             crate::settings::org_settings::IdentityProviderSettings,
         >()),
+        #[cfg(feature = "identity")]
+        "IdentityResolution" => {
+            Some(super::entry::<crate::metadata::identity::IdentityResolution>())
+        }
         #[cfg(feature = "identity")]
         "IdentityRsolDataSyncDef" => Some(super::entry::<
             crate::metadata::identity::IdentityRsolDataSyncDef,
@@ -1572,6 +1832,10 @@ pub(super) fn parser(
             crate::metadata::industries::InsPlcyCoverageSpecConfig,
         >()),
         #[cfg(feature = "industries")]
+        "InsPlcyLimitConsumptionRule" => Some(super::entry::<
+            crate::metadata::industries::InsPlcyLimitConsumptionRule,
+        >()),
+        #[cfg(feature = "industries")]
         "InsPlcyLineOfBusConfig" => Some(super::entry::<
             crate::metadata::industries::InsPlcyLineOfBusConfig,
         >()),
@@ -1609,6 +1873,10 @@ pub(super) fn parser(
         "IntegrationProcdDefinition" => Some(super::entry::<
             crate::metadata::omnistudio::IntegrationProcdDefinition,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "IntegrationProviderDef" => {
+            Some(super::entry::<crate::uncategorized::IntegrationProviderDef>())
+        }
         #[cfg(feature = "settings")]
         "InterestTaggingSettings" => Some(super::entry::<
             crate::settings::org_settings::InterestTaggingSettings,
@@ -1691,6 +1959,8 @@ pub(super) fn parser(
         "LearningAchievementConfig" => Some(super::entry::<
             crate::uncategorized::LearningAchievementConfig,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "LearningItemType" => Some(super::entry::<crate::uncategorized::LearningItemType>()),
         #[cfg(feature = "email")]
         "Letterhead" => Some(super::entry::<crate::metadata::email::Letterhead>()),
         #[cfg(feature = "uncategorized")]
@@ -1698,6 +1968,14 @@ pub(super) fn parser(
         #[cfg(feature = "settings")]
         "LicensingSettings" => Some(super::entry::<
             crate::settings::org_settings::LicensingSettings,
+        >()),
+        #[cfg(feature = "lifesciences")]
+        "LifeSciConfigCategory" => Some(super::entry::<
+            crate::metadata::lifesciences::LifeSciConfigCategory,
+        >()),
+        #[cfg(feature = "lifesciences")]
+        "LifeSciConfigRecord" => Some(super::entry::<
+            crate::metadata::lifesciences::LifeSciConfigRecord,
         >()),
         #[cfg(feature = "lightning")]
         "LightningBolt" => Some(super::entry::<crate::metadata::lightning::LightningBolt>()),
@@ -1751,8 +2029,14 @@ pub(super) fn parser(
         "LiveMessageSettings" => Some(super::entry::<
             crate::settings::org_settings::LiveMessageSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "LocationUse" => Some(super::entry::<crate::uncategorized::LocationUse>()),
         #[cfg(feature = "settings")]
         "LogicSettings" => Some(super::entry::<crate::settings::org_settings::LogicSettings>()),
+        #[cfg(feature = "loyalty")]
+        "LoyaltyProgramSetup" => {
+            Some(super::entry::<crate::metadata::loyalty::LoyaltyProgramSetup>())
+        }
         #[cfg(feature = "settings")]
         "MCETransformationsSettings" => Some(super::entry::<
             crate::settings::org_settings::MCETransformationsSettings,
@@ -1769,6 +2053,8 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "settings")]
         "MacroSettings" => Some(super::entry::<crate::settings::org_settings::MacroSettings>()),
+        #[cfg(feature = "uncategorized")]
+        "MailAppOwaWhitelist" => Some(super::entry::<crate::uncategorized::MailAppOwaWhitelist>()),
         #[cfg(feature = "settings")]
         "MailMergeSettings" => Some(super::entry::<
             crate::settings::org_settings::MailMergeSettings,
@@ -1794,8 +2080,22 @@ pub(super) fn parser(
             crate::settings::org_settings::MapsAndLocationSettings,
         >()),
         #[cfg(feature = "marketing")]
+        "MarketSegment" => Some(super::entry::<crate::metadata::marketing::MarketSegment>()),
+        #[cfg(feature = "marketing")]
+        "MarketSegmentActivation" => Some(super::entry::<
+            crate::metadata::marketing::MarketSegmentActivation,
+        >()),
+        #[cfg(feature = "marketing")]
         "MarketSegmentDefinition" => Some(super::entry::<
             crate::metadata::marketing::MarketSegmentDefinition,
+        >()),
+        #[cfg(feature = "marketing")]
+        "MarketingAppExtActivity" => Some(super::entry::<
+            crate::metadata::marketing::MarketingAppExtActivity,
+        >()),
+        #[cfg(feature = "marketing")]
+        "MarketingAppExtension" => Some(super::entry::<
+            crate::metadata::marketing::MarketingAppExtension,
         >()),
         #[cfg(feature = "marketing")]
         "MarketingHierarchyGroupDef" => Some(super::entry::<
@@ -1845,12 +2145,20 @@ pub(super) fn parser(
         "MessagingMobileAppChannelButtonSet" => Some(super::entry::<
             crate::metadata::messaging::MessagingMobileAppChannelButtonSet,
         >()),
+        #[cfg(feature = "industries")]
+        "MfgProgramTemplate" => Some(super::entry::<
+            crate::metadata::industries::MfgProgramTemplate,
+        >()),
         #[cfg(feature = "settings")]
         "MfgServiceConsoleSettings" => Some(super::entry::<
             crate::settings::org_settings::MfgServiceConsoleSettings,
         >()),
         #[cfg(feature = "servicecloud")]
         "MilestoneType" => Some(super::entry::<crate::metadata::servicecloud::MilestoneType>()),
+        #[cfg(feature = "settings")]
+        "MissionforceLogisticsSettings" => Some(super::entry::<
+            crate::settings::org_settings::MissionforceLogisticsSettings,
+        >()),
         #[cfg(feature = "settings")]
         "MissionforceSettings" => Some(super::entry::<
             crate::settings::org_settings::MissionforceSettings,
@@ -1908,6 +2216,10 @@ pub(super) fn parser(
             crate::metadata::mobilesecurity::MobileApplicationDetail,
         >()),
         #[cfg(feature = "mobilesecurity")]
+        "MobileSecurityAssignment" => Some(super::entry::<
+            crate::metadata::mobilesecurity::MobileSecurityAssignment,
+        >()),
+        #[cfg(feature = "mobilesecurity")]
         "MobileSecurityPolicy" => Some(super::entry::<
             crate::metadata::mobilesecurity::MobileSecurityPolicy,
         >()),
@@ -1949,6 +2261,10 @@ pub(super) fn parser(
         "NotificationsSettings" => Some(super::entry::<
             crate::settings::org_settings::NotificationsSettings,
         >()),
+        #[cfg(feature = "platformevents")]
+        "NtfcnDefinition" => Some(super::entry::<
+            crate::metadata::platformevents::NtfcnDefinition,
+        >()),
         #[cfg(feature = "identity")]
         "OauthCustomScope" => Some(super::entry::<crate::metadata::identity::OauthCustomScope>()),
         #[cfg(feature = "settings")]
@@ -1958,6 +2274,18 @@ pub(super) fn parser(
         #[cfg(feature = "identity")]
         "OauthTokenExchangeHandler" => Some(super::entry::<
             crate::metadata::identity::OauthTokenExchangeHandler,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "ObjIntegProviderDefMapping" => Some(super::entry::<
+            crate::uncategorized::ObjIntegProviderDefMapping,
+        >()),
+        #[cfg(feature = "objectmappings")]
+        "ObjectFieldValueMapping" => Some(super::entry::<
+            crate::metadata::objectmappings::ObjectFieldValueMapping,
+        >()),
+        #[cfg(feature = "objectmappings")]
+        "ObjectHierarchyRelationship" => Some(super::entry::<
+            crate::metadata::objectmappings::ObjectHierarchyRelationship,
         >()),
         #[cfg(feature = "settings")]
         "ObjectLinkingSettings" => Some(super::entry::<
@@ -1996,6 +2324,14 @@ pub(super) fn parser(
             crate::metadata::omnistudio::OmniIntegrationProcedure,
         >()),
         #[cfg(feature = "omnistudio")]
+        "OmniInteractionAccessConfig" => Some(super::entry::<
+            crate::metadata::omnistudio::OmniInteractionAccessConfig,
+        >()),
+        #[cfg(feature = "omnistudio")]
+        "OmniInteractionConfig" => Some(super::entry::<
+            crate::metadata::omnistudio::OmniInteractionConfig,
+        >()),
+        #[cfg(feature = "omnistudio")]
         "OmniScript" => Some(super::entry::<crate::metadata::omnistudio::OmniScript>()),
         #[cfg(feature = "settings")]
         "OmniStudioSettings" => Some(super::entry::<
@@ -2018,6 +2354,10 @@ pub(super) fn parser(
         #[cfg(feature = "omnistudio")]
         "OmniscriptDefinition" => Some(super::entry::<
             crate::metadata::omnistudio::OmniscriptDefinition,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "OnboardingDataObjectGroup" => Some(super::entry::<
+            crate::uncategorized::OnboardingDataObjectGroup,
         >()),
         #[cfg(feature = "settings")]
         "OnlineSalesSettings" => Some(super::entry::<
@@ -2191,6 +2531,12 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "cpq")]
         "PriceRule" => Some(super::entry::<crate::metadata::cpq::PriceRule>()),
+        #[cfg(feature = "cpq")]
+        "PricingActionParameters" => {
+            Some(super::entry::<crate::metadata::cpq::PricingActionParameters>())
+        }
+        #[cfg(feature = "cpq")]
+        "PricingRecipe" => Some(super::entry::<crate::metadata::cpq::PricingRecipe>()),
         #[cfg(feature = "settings")]
         "PrivacyAgentSettings" => Some(super::entry::<
             crate::settings::org_settings::PrivacyAgentSettings,
@@ -2203,6 +2549,14 @@ pub(super) fn parser(
         "PrivacySettings" => Some(super::entry::<crate::settings::org_settings::PrivacySettings>()),
         #[cfg(feature = "settings")]
         "PrmCoreSettings" => Some(super::entry::<crate::settings::org_settings::PrmCoreSettings>()),
+        #[cfg(feature = "uncategorized")]
+        "ProcedureOutputResolution" => Some(super::entry::<
+            crate::uncategorized::ProcedureOutputResolution,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "ProcedurePlanDefinition" => {
+            Some(super::entry::<crate::uncategorized::ProcedurePlanDefinition>())
+        }
         #[cfg(feature = "flows")]
         "ProcessFlowMigration" => {
             Some(super::entry::<crate::metadata::flows::ProcessFlowMigration>())
@@ -2227,6 +2581,10 @@ pub(super) fn parser(
         "ProductDiscoverySettings" => Some(super::entry::<
             crate::settings::org_settings::ProductDiscoverySettings,
         >()),
+        #[cfg(feature = "commerce")]
+        "ProductFamilyUsage" => {
+            Some(super::entry::<crate::metadata::commerce::ProductFamilyUsage>())
+        }
         #[cfg(feature = "settings")]
         "ProductSettings" => Some(super::entry::<crate::settings::org_settings::ProductSettings>()),
         #[cfg(feature = "commerce")]
@@ -2314,6 +2672,10 @@ pub(super) fn parser(
             crate::metadata::recordactions::RecordActionDeployment,
         >()),
         #[cfg(feature = "recordactions")]
+        "RecordAggregationDefinition" => Some(super::entry::<
+            crate::metadata::recordactions::RecordAggregationDefinition,
+        >()),
+        #[cfg(feature = "recordactions")]
         "RecordAlertCategory" => Some(super::entry::<
             crate::metadata::recordactions::RecordAlertCategory,
         >()),
@@ -2324,6 +2686,10 @@ pub(super) fn parser(
         #[cfg(feature = "recordactions")]
         "RecordAlertTemplate" => Some(super::entry::<
             crate::metadata::recordactions::RecordAlertTemplate,
+        >()),
+        #[cfg(feature = "settings")]
+        "RecordCompanionSettings" => Some(super::entry::<
+            crate::settings::org_settings::RecordCompanionSettings,
         >()),
         #[cfg(feature = "settings")]
         "RecordPageSettings" => Some(super::entry::<
@@ -2353,10 +2719,36 @@ pub(super) fn parser(
         "ReferralMarketingSettings" => Some(super::entry::<
             crate::settings::org_settings::ReferralMarketingSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "ReferralReceiverConfiguration" => Some(super::entry::<
+            crate::uncategorized::ReferralReceiverConfiguration,
+        >()),
         #[cfg(feature = "integration")]
         "RegisteredExternalService" => Some(super::entry::<
             crate::metadata::integration::RegisteredExternalService,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntActnDef" => Some(super::entry::<crate::uncategorized::RegltCntntActnDef>()),
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntActnTgtDef" => {
+            Some(super::entry::<crate::uncategorized::RegltCntntActnTgtDef>())
+        }
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntPolicyDef" => Some(super::entry::<crate::uncategorized::RegltCntntPolicyDef>()),
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntProcDef" => Some(super::entry::<crate::uncategorized::RegltCntntProcDef>()),
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntProcStsDef" => {
+            Some(super::entry::<crate::uncategorized::RegltCntntProcStsDef>())
+        }
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntRoleDef" => Some(super::entry::<crate::uncategorized::RegltCntntRoleDef>()),
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntStsDef" => Some(super::entry::<crate::uncategorized::RegltCntntStsDef>()),
+        #[cfg(feature = "uncategorized")]
+        "RegltCntntTypeRoleDef" => {
+            Some(super::entry::<crate::uncategorized::RegltCntntTypeRoleDef>())
+        }
         #[cfg(feature = "relatedrecords")]
         "RelatedRecordAccessDef" => Some(super::entry::<
             crate::metadata::relatedrecords::RelatedRecordAccessDef,
@@ -2391,6 +2783,10 @@ pub(super) fn parser(
         "RetailExecutionSettings" => Some(super::entry::<
             crate::settings::org_settings::RetailExecutionSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "RetrievalSummaryDefinition" => Some(super::entry::<
+            crate::uncategorized::RetrievalSummaryDefinition,
+        >()),
         #[cfg(feature = "settings")]
         "RevenueManagementSettings" => Some(super::entry::<
             crate::settings::org_settings::RevenueManagementSettings,
@@ -2404,6 +2800,10 @@ pub(super) fn parser(
         #[cfg(feature = "businessrules")]
         "RuleLibraryDefinition" => Some(super::entry::<
             crate::metadata::businessrules::RuleLibraryDefinition,
+        >()),
+        #[cfg(feature = "settings")]
+        "SalesAgreementSettings" => Some(super::entry::<
+            crate::settings::org_settings::SalesAgreementSettings,
         >()),
         #[cfg(feature = "settings")]
         "SalesBotsSettings" => Some(super::entry::<
@@ -2437,6 +2837,8 @@ pub(super) fn parser(
         "SchedulingObjective" => Some(super::entry::<
             crate::metadata::scheduling::SchedulingObjective,
         >()),
+        #[cfg(feature = "scheduling")]
+        "SchedulingPolicy" => Some(super::entry::<crate::metadata::scheduling::SchedulingPolicy>()),
         #[cfg(feature = "settings")]
         "SchedulingRecipeSettings" => Some(super::entry::<
             crate::settings::org_settings::SchedulingRecipeSettings,
@@ -2453,6 +2855,8 @@ pub(super) fn parser(
         "Scontrol" => Some(super::entry::<crate::metadata::apex::Scontrol>()),
         #[cfg(feature = "uncategorized")]
         "ScopedAccess" => Some(super::entry::<crate::uncategorized::ScopedAccess>()),
+        #[cfg(feature = "uncategorized")]
+        "ScoreCategory" => Some(super::entry::<crate::uncategorized::ScoreCategory>()),
         #[cfg(feature = "search")]
         "SearchCriteriaConfiguration" => Some(super::entry::<
             crate::metadata::search::SearchCriteriaConfiguration,
@@ -2465,8 +2869,16 @@ pub(super) fn parser(
         "SearchOrgWideObjectConfig" => Some(super::entry::<
             crate::metadata::search::SearchOrgWideObjectConfig,
         >()),
+        #[cfg(feature = "search")]
+        "SearchResultActionConfig" => Some(super::entry::<
+            crate::metadata::search::SearchResultActionConfig,
+        >()),
         #[cfg(feature = "settings")]
         "SearchSettings" => Some(super::entry::<crate::settings::org_settings::SearchSettings>()),
+        #[cfg(feature = "search")]
+        "SearchableObjDataSyncInfo" => Some(super::entry::<
+            crate::metadata::search::SearchableObjDataSyncInfo,
+        >()),
         #[cfg(feature = "callcenter")]
         "SecondaryTelephonyProvider" => Some(super::entry::<
             crate::metadata::callcenter::SecondaryTelephonyProvider,
@@ -2491,6 +2903,10 @@ pub(super) fn parser(
         "SecuritySignalWorkspace" => {
             Some(super::entry::<crate::uncategorized::SecuritySignalWorkspace>())
         }
+        #[cfg(feature = "settings")]
+        "SelfServiceSettings" => Some(super::entry::<
+            crate::settings::org_settings::SelfServiceSettings,
+        >()),
         #[cfg(feature = "experience")]
         "SelfSvcPortalTopic" => Some(super::entry::<
             crate::metadata::experience::SelfSvcPortalTopic,
@@ -2579,6 +2995,10 @@ pub(super) fn parser(
         "ServicePresenceStatus" => Some(super::entry::<
             crate::metadata::servicecatalog::ServicePresenceStatus,
         >()),
+        #[cfg(feature = "servicecatalog")]
+        "ServiceProcess" => Some(super::entry::<
+            crate::metadata::servicecatalog::ServiceProcess,
+        >()),
         #[cfg(feature = "settings")]
         "ServiceProcessSettings" => Some(super::entry::<
             crate::settings::org_settings::ServiceProcessSettings,
@@ -2586,6 +3006,10 @@ pub(super) fn parser(
         #[cfg(feature = "settings")]
         "ServiceRepAssistantSettings" => Some(super::entry::<
             crate::settings::org_settings::ServiceRepAssistantSettings,
+        >()),
+        #[cfg(feature = "servicecatalog")]
+        "ServiceScheduleConfig" => Some(super::entry::<
+            crate::metadata::servicecatalog::ServiceScheduleConfig,
         >()),
         #[cfg(feature = "settings")]
         "ServiceSetupAssistantSettings" => Some(super::entry::<
@@ -2641,6 +3065,18 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "settings")]
         "SpiffSettings" => Some(super::entry::<crate::settings::org_settings::SpiffSettings>()),
+        #[cfg(feature = "uncategorized")]
+        "SrvcMgmtCollabAppFldDef" => {
+            Some(super::entry::<crate::uncategorized::SrvcMgmtCollabAppFldDef>())
+        }
+        #[cfg(feature = "uncategorized")]
+        "SrvcMgmtCollabAppObjDef" => {
+            Some(super::entry::<crate::uncategorized::SrvcMgmtCollabAppObjDef>())
+        }
+        #[cfg(feature = "uncategorized")]
+        "SrvcMgmtObjCollabAppCnfg" => {
+            Some(super::entry::<crate::uncategorized::SrvcMgmtObjCollabAppCnfg>())
+        }
         #[cfg(feature = "objects")]
         "StandardValue" => Some(super::entry::<crate::metadata::objects::StandardValue>()),
         #[cfg(feature = "objects")]
@@ -2659,6 +3095,10 @@ pub(super) fn parser(
         "StatisticalDealInsightsSettings" => Some(super::entry::<
             crate::settings::org_settings::StatisticalDealInsightsSettings,
         >()),
+        #[cfg(feature = "uncategorized")]
+        "StnryAssetEnvSrcCnfg" => {
+            Some(super::entry::<crate::uncategorized::StnryAssetEnvSrcCnfg>())
+        }
         #[cfg(feature = "settings")]
         "StockRotationSettings" => Some(super::entry::<
             crate::settings::org_settings::StockRotationSettings,
@@ -2673,6 +3113,10 @@ pub(super) fn parser(
         >()),
         #[cfg(feature = "settings")]
         "SurveySettings" => Some(super::entry::<crate::settings::org_settings::SurveySettings>()),
+        #[cfg(feature = "uncategorized")]
+        "SustainabilityUom" => Some(super::entry::<crate::uncategorized::SustainabilityUom>()),
+        #[cfg(feature = "uncategorized")]
+        "SustnUomConversion" => Some(super::entry::<crate::uncategorized::SustnUomConversion>()),
         #[cfg(feature = "servicecatalog")]
         "SvcCatalogCategory" => Some(super::entry::<
             crate::metadata::servicecatalog::SvcCatalogCategory,
@@ -2860,8 +3304,16 @@ pub(super) fn parser(
         #[cfg(feature = "objects")]
         "ValidationRule" => Some(super::entry::<crate::metadata::objects::ValidationRule>()),
         #[cfg(feature = "industries")]
+        "VehicleAssetEmssnSrcCnfg" => Some(super::entry::<
+            crate::metadata::industries::VehicleAssetEmssnSrcCnfg,
+        >()),
+        #[cfg(feature = "industries")]
         "VirtualVisitConfig" => Some(super::entry::<
             crate::metadata::industries::VirtualVisitConfig,
+        >()),
+        #[cfg(feature = "uncategorized")]
+        "VoceEngmtMediaLblObjAsgnt" => Some(super::entry::<
+            crate::uncategorized::VoceEngmtMediaLblObjAsgnt,
         >()),
         #[cfg(feature = "voice")]
         "VoiceEngagementMediaFile" => Some(super::entry::<
@@ -2881,6 +3333,10 @@ pub(super) fn parser(
         "VoiceWorkflowDefinition" => Some(super::entry::<
             crate::metadata::voice::VoiceWorkflowDefinition,
         >()),
+        #[cfg(feature = "voice")]
+        "VoiceWorkflowVersion" => {
+            Some(super::entry::<crate::metadata::voice::VoiceWorkflowVersion>())
+        }
         #[cfg(feature = "settings")]
         "WarrantyLifecycleMgmtSettings" => Some(super::entry::<
             crate::settings::org_settings::WarrantyLifecycleMgmtSettings,
@@ -2964,6 +3420,10 @@ pub(super) fn parser(
         #[cfg(feature = "settings")]
         "WorkforceEngagementSettings" => Some(super::entry::<
             crate::settings::org_settings::WorkforceEngagementSettings,
+        >()),
+        #[cfg(feature = "settings")]
+        "WorkforceManagementSettings" => Some(super::entry::<
+            crate::settings::org_settings::WorkforceManagementSettings,
         >()),
         #[cfg(feature = "settings")]
         "WorkforceSchedulingSettings" => Some(super::entry::<

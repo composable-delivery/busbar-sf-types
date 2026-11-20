@@ -1228,6 +1228,13 @@ pub struct AnalyticsDashboard {
     pub widgets: Vec<AnalyticsDashboardWidget>,
     #[serde(rename = "workspaceAssetRelationships", default)]
     pub workspace_asset_relationships: Vec<AnalyticsWorkspaceAsset>,
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub r#type: Option<AnalyticsDashboardType>,
 }
 /// The descriptor of [`AnalyticsDashboard`].
 pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1376,6 +1383,15 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR,
                 )),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR,
+                )),
+            },
         ],
     };
 impl crate::descriptor::Described for AnalyticsDashboard {
@@ -1427,6 +1443,8 @@ pub struct AnalyticsDashboardLayout {
         skip_serializing_if = "Option::is_none"
     )]
     pub version: Option<f64>,
+    #[serde(rename = "minWidth", default, skip_serializing_if = "Option::is_none")]
+    pub min_width: Option<String>,
 }
 /// The descriptor of [`AnalyticsDashboardLayout`].
 pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1528,6 +1546,15 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Number,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "min_width",
+                wire_name: "minWidth",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for AnalyticsDashboardLayout {
@@ -1602,6 +1629,28 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
 impl crate::descriptor::Described for AnalyticsDashboardPage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AnalyticsDashboardType {
+    #[default]
+    Classic,
+    DataApp,
+}
+/// The descriptor of [`AnalyticsDashboardType`].
+pub(crate) static ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AnalyticsDashboardType",
+        salesforce_name: Some("AnalyticsDashboardType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::analytics",
+        feature: "analytics",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AnalyticsDashboardType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

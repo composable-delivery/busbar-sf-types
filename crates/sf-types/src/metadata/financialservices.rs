@@ -350,6 +350,13 @@ pub struct FinancialAppUiTabCpntConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<f64>,
+    #[serde(
+        rename = "isVisible",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_visible: Option<bool>,
 }
 /// The descriptor of [`FinancialAppUiTabCpntConfig`].
 pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -388,11 +395,112 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Number,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_visible",
+                wire_name: "isVisible",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for FinancialAppUiTabCpntConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct FinancialClientComponentConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "componentProperties",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub component_properties: Option<String>,
+    #[serde(rename = "componentType", default)]
+    pub component_type: FinancialAppComponentType,
+    #[serde(
+        rename = "isDefault",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_default: Option<bool>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`FinancialClientComponentConfig`].
+pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "FinancialClientComponentConfig",
+        salesforce_name: Some("FinancialClientComponentConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::financialservices",
+        feature: "financialservices",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "component_properties",
+                wire_name: "componentProperties",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "component_type",
+                wire_name: "componentType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_default",
+                wire_name: "isDefault",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for FinancialClientComponentConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for FinancialClientComponentConfig {
+    const METADATA_TYPE_NAME: &'static str = "FinancialClientComponentConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

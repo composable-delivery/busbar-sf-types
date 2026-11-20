@@ -1722,6 +1722,262 @@ impl crate::descriptor::Described for SchedulingParameterKey {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SchedulingPolicy {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "dailyOptimization",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub daily_optimization: Option<bool>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "schedulingCategory", default)]
+    pub scheduling_category: SchedulingCategory,
+    #[serde(
+        rename = "schedulingPolicyObjectives",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduling_policy_objectives: Option<Vec<SchedulingPolicyObjective>>,
+    #[serde(
+        rename = "schedulingPolicyRules",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduling_policy_rules: Option<Vec<SchedulingPolicyRule>>,
+}
+/// The descriptor of [`SchedulingPolicy`].
+pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SchedulingPolicy",
+        salesforce_name: Some("SchedulingPolicy"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::scheduling",
+        feature: "scheduling",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "daily_optimization",
+                wire_name: "dailyOptimization",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_category",
+                wire_name: "schedulingCategory",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SCHEDULING_CATEGORY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_policy_objectives",
+                wire_name: "schedulingPolicyObjectives",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_policy_rules",
+                wire_name: "schedulingPolicyRules",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SCHEDULING_POLICY_RULE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SchedulingPolicy {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_POLICY_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SchedulingPolicy {
+    const METADATA_TYPE_NAME: &'static str = "SchedulingPolicy";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SchedulingPolicyObjective {
+    #[serde(rename = "schedulingObjective", default)]
+    pub scheduling_objective: String,
+    #[serde(
+        rename = "schedulingScope",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduling_scope: Option<String>,
+    #[serde(rename = "weight", default)]
+    pub weight: f64,
+}
+/// The descriptor of [`SchedulingPolicyObjective`].
+pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SchedulingPolicyObjective",
+        salesforce_name: Some("SchedulingPolicyObjective"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::scheduling",
+        feature: "scheduling",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_objective",
+                wire_name: "schedulingObjective",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_scope",
+                wire_name: "schedulingScope",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "weight",
+                wire_name: "weight",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SchedulingPolicyObjective {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SchedulingPolicyRule {
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(rename = "schedulingRule", default)]
+    pub scheduling_rule: String,
+    #[serde(
+        rename = "schedulingScope",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduling_scope: Option<String>,
+}
+/// The descriptor of [`SchedulingPolicyRule`].
+pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SchedulingPolicyRule",
+        salesforce_name: Some("SchedulingPolicyRule"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::scheduling",
+        feature: "scheduling",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_rule",
+                wire_name: "schedulingRule",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_scope",
+                wire_name: "schedulingScope",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SchedulingPolicyRule {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SCHEDULING_POLICY_RULE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2737,6 +2993,13 @@ pub struct TimeSheetTemplate {
     pub work_week_end_day: DaysOfWeek,
     #[serde(rename = "workWeekStartDay", default)]
     pub work_week_start_day: DaysOfWeek,
+    #[serde(
+        rename = "isDuplicatePreventionEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_duplicate_prevention_enabled: Option<bool>,
 }
 /// The descriptor of [`TimeSheetTemplate`].
 pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2830,6 +3093,15 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DAYS_OF_WEEK_DESCRIPTOR,
                 )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_duplicate_prevention_enabled",
+                wire_name: "isDuplicatePreventionEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
             },
         ],
     };

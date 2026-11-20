@@ -3699,6 +3699,10 @@ pub enum ExtendedErrorCode {
     WORKFLOWRULENOTDEACTIVATED,
     #[serde(rename = "WORKFLOW_TRIGGERTYPE_INVALID_VALUE")]
     WORKFLOWTRIGGERTYPEINVALIDVALUE,
+    #[serde(rename = "DMO_FLOW_MISSING_DATA_GRAPH")]
+    DMOFLOWMISSINGDATAGRAPH,
+    #[serde(rename = "HSDB_INDEX_UNSUPPORTED")]
+    HSDBINDEXUNSUPPORTED,
 }
 /// The descriptor of [`ExtendedErrorCode`].
 pub(crate) static EXTENDED_ERROR_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6364,6 +6368,8 @@ pub enum StatusCode {
     XCLEANDJMATCHUNKNOWNERROR,
     #[serde(rename = "XCLEAN_UNEXPECTED_ERROR")]
     XCLEANUNEXPECTEDERROR,
+    #[serde(rename = "SELF_RESCHEDULING_ASYNC_PATH")]
+    SELFRESCHEDULINGASYNCPATH,
 }
 /// The descriptor of [`StatusCode`].
 pub(crate) static STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

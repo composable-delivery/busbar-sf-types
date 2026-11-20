@@ -976,6 +976,203 @@ impl crate::descriptor::Described for AppWorkspaceConfig {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ApplicationObjectName {
+    #[default]
+    BusinessLicenseApplication,
+    IndividualApplication,
+}
+/// The descriptor of [`ApplicationObjectName`].
+pub(crate) static APPLICATION_OBJECT_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ApplicationObjectName",
+        salesforce_name: Some("ApplicationObjectName"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::applications",
+        feature: "applications",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ApplicationObjectName {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &APPLICATION_OBJECT_NAME_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ApplicationRecordTypeConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "applicationObjectName", default)]
+    pub application_object_name: ApplicationObjectName,
+    #[serde(rename = "applicationUsageType", default)]
+    pub application_usage_type: ApplicationUsageType,
+    #[serde(rename = "recordTypeName", default)]
+    pub record_type_name: String,
+}
+/// The descriptor of [`ApplicationRecordTypeConfig`].
+pub(crate) static APPLICATION_RECORD_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ApplicationRecordTypeConfig",
+        salesforce_name: Some("ApplicationRecordTypeConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::applications",
+        feature: "applications",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "application_object_name",
+                wire_name: "applicationObjectName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &APPLICATION_OBJECT_NAME_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "application_usage_type",
+                wire_name: "applicationUsageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &APPLICATION_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_type_name",
+                wire_name: "recordTypeName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ApplicationRecordTypeConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &APPLICATION_RECORD_TYPE_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ApplicationRecordTypeConfig {
+    const METADATA_TYPE_NAME: &'static str = "ApplicationRecordTypeConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ApplicationSubtypeDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "applicationUsageType", default)]
+    pub application_usage_type: crate::common::AppDomainUsageType,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`ApplicationSubtypeDefinition`].
+pub(crate) static APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ApplicationSubtypeDefinition",
+        salesforce_name: Some("ApplicationSubtypeDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::applications",
+        feature: "applications",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "application_usage_type",
+                wire_name: "applicationUsageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::APP_DOMAIN_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ApplicationSubtypeDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ApplicationSubtypeDefinition {
+    const METADATA_TYPE_NAME: &'static str = "ApplicationSubtypeDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ApplicationUsageType {
+    #[default]
+    LPI,
+    ERM,
+    HC,
+    EDU,
+    BA,
+    CCM,
+    Grantmaking,
+}
+/// The descriptor of [`ApplicationUsageType`].
+pub(crate) static APPLICATION_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ApplicationUsageType",
+        salesforce_name: Some("ApplicationUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::applications",
+        feature: "applications",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ApplicationUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &APPLICATION_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum AppointmentEndpointName {
     #[default]
     #[serde(rename = "FIND_SLOTS")]

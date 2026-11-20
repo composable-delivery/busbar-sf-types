@@ -578,6 +578,12 @@ pub struct FlexcardDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub styling_configuration: Option<String>,
+    #[serde(
+        rename = "propertySetConfigRaw",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub property_set_config_raw: Option<String>,
 }
 /// The descriptor of [`FlexcardDefinition`].
 pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -729,6 +735,15 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
             crate::descriptor::FieldDescriptor {
                 rust_name: "styling_configuration",
                 wire_name: "stylingConfiguration",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "property_set_config_raw",
+                wire_name: "propertySetConfigRaw",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -1969,6 +1984,12 @@ pub struct IntegrationProcdDefElmnt {
     pub sequence_number: Option<f64>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+    #[serde(
+        rename = "propertySetConfigRaw",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub property_set_config_raw: Option<String>,
 }
 /// The descriptor of [`IntegrationProcdDefElmnt`].
 pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2056,6 +2077,15 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 rust_name: "r#type",
                 wire_name: "type",
                 presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "property_set_config_raw",
+                wire_name: "propertySetConfigRaw",
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
@@ -2166,6 +2196,12 @@ pub struct IntegrationProcdDefinition {
     pub sub_type: String,
     #[serde(rename = "type", default)]
     pub r#type: String,
+    #[serde(
+        rename = "propertySetConfigRaw",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub property_set_config_raw: Option<String>,
 }
 /// The descriptor of [`IntegrationProcdDefinition`].
 pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2354,6 +2390,15 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 rust_name: "r#type",
                 wire_name: "type",
                 presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "property_set_config_raw",
+                wire_name: "propertySetConfigRaw",
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
@@ -5994,6 +6039,257 @@ impl crate::descriptor::Described for OmniIntegrationProcedure {
 }
 impl crate::component::MetadataType for OmniIntegrationProcedure {
     const METADATA_TYPE_NAME: &'static str = "OmniIntegrationProcedure";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct OmniInteractionAccessConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "configName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub config_name: Option<String>,
+    #[serde(rename = "isAsyncCardCachingEnabled", default)]
+    pub is_async_card_caching_enabled: bool,
+    #[serde(rename = "isCardApexRemoteDisabled", default)]
+    pub is_card_apex_remote_disabled: bool,
+    #[serde(rename = "isCardCacheDisabled", default)]
+    pub is_card_cache_disabled: bool,
+    #[serde(rename = "isCardDataTfrmDisabled", default)]
+    pub is_card_data_tfrm_disabled: bool,
+    #[serde(rename = "isCardIntegrationProcDisabled", default)]
+    pub is_card_integration_proc_disabled: bool,
+    #[serde(rename = "isCardRestApiDisabled", default)]
+    pub is_card_rest_api_disabled: bool,
+    #[serde(rename = "isCardSoqlDisabled", default)]
+    pub is_card_soql_disabled: bool,
+    #[serde(rename = "isCardSoslDisabled", default)]
+    pub is_card_sosl_disabled: bool,
+    #[serde(rename = "isCardStreamingApiDisabled", default)]
+    pub is_card_streaming_api_disabled: bool,
+    #[serde(rename = "isDataTfrmEncrpFieldsDisabled", default)]
+    pub is_data_tfrm_encrp_fields_disabled: bool,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "setupOwner",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub setup_owner: Option<String>,
+}
+/// The descriptor of [`OmniInteractionAccessConfig`].
+pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OmniInteractionAccessConfig",
+        salesforce_name: Some("OmniInteractionAccessConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::omnistudio",
+        feature: "omnistudio",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "config_name",
+                wire_name: "configName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_async_card_caching_enabled",
+                wire_name: "isAsyncCardCachingEnabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_apex_remote_disabled",
+                wire_name: "isCardApexRemoteDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_cache_disabled",
+                wire_name: "isCardCacheDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_data_tfrm_disabled",
+                wire_name: "isCardDataTfrmDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_integration_proc_disabled",
+                wire_name: "isCardIntegrationProcDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_rest_api_disabled",
+                wire_name: "isCardRestApiDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_soql_disabled",
+                wire_name: "isCardSoqlDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_sosl_disabled",
+                wire_name: "isCardSoslDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_card_streaming_api_disabled",
+                wire_name: "isCardStreamingApiDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_data_tfrm_encrp_fields_disabled",
+                wire_name: "isDataTfrmEncrpFieldsDisabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "setup_owner",
+                wire_name: "setupOwner",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for OmniInteractionAccessConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for OmniInteractionAccessConfig {
+    const METADATA_TYPE_NAME: &'static str = "OmniInteractionAccessConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct OmniInteractionConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "value", default)]
+    pub value: String,
+}
+/// The descriptor of [`OmniInteractionConfig`].
+pub(crate) static OMNI_INTERACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OmniInteractionConfig",
+        salesforce_name: Some("OmniInteractionConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::omnistudio",
+        feature: "omnistudio",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for OmniInteractionConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &OMNI_INTERACTION_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for OmniInteractionConfig {
+    const METADATA_TYPE_NAME: &'static str = "OmniInteractionConfig";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -11637,6 +11933,12 @@ pub struct OmniscriptDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_type: Option<OmniscriptUsageType>,
+    #[serde(
+        rename = "propertySetConfigRaw",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub property_set_config_raw: Option<String>,
 }
 /// The descriptor of [`OmniscriptDefinition`].
 pub(crate) static OMNISCRIPT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11794,6 +12096,15 @@ pub(crate) static OMNISCRIPT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                     &OMNISCRIPT_USAGE_TYPE_DESCRIPTOR,
                 )),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "property_set_config_raw",
+                wire_name: "propertySetConfigRaw",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for OmniscriptDefinition {
@@ -11878,6 +12189,12 @@ pub struct OmniscriptDefinitionElement {
     pub sequence_number: Option<f64>,
     #[serde(rename = "type", default)]
     pub r#type: OmniscriptElementType,
+    #[serde(
+        rename = "propertySetConfigRaw",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub property_set_config_raw: Option<String>,
 }
 /// The descriptor of [`OmniscriptDefinitionElement`].
 pub(crate) static OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11996,6 +12313,15 @@ pub(crate) static OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR,
                 )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "property_set_config_raw",
+                wire_name: "propertySetConfigRaw",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
             },
         ],
     };

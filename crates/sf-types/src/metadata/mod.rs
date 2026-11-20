@@ -58,6 +58,9 @@ pub mod datacloud;
 #[cfg(feature = "dataprivacy")]
 /// Privacy configuration, consent templates, sensitive-data rules.
 pub mod dataprivacy;
+#[cfg(feature = "decisions")]
+/// Decision Tables, Expression Sets, Business Rules.
+pub mod decisions;
 #[cfg(feature = "delegateaccess")]
 /// Delegated access definitions, data sets and delegate groups.
 pub mod delegateaccess;
@@ -79,6 +82,9 @@ pub mod email;
 #[cfg(feature = "experience")]
 /// Experience Cloud, communities, and networks.
 pub mod experience;
+#[cfg(feature = "explainability")]
+/// AI Explainability, Message Templates.
+pub mod explainability;
 #[cfg(feature = "externalapps")]
 /// External Client Apps, Mobile Apps, Canvas Apps.
 pub mod externalapps;
@@ -118,9 +124,15 @@ pub mod invocable;
 #[cfg(feature = "layouts")]
 /// Page layouts and UI configuration.
 pub mod layouts;
+#[cfg(feature = "lifesciences")]
+/// Life Sciences Cloud, Clinical, Healthcare.
+pub mod lifesciences;
 #[cfg(feature = "lightning")]
 /// Lightning Bolt, Lightning Framework Types.
 pub mod lightning;
+#[cfg(feature = "loyalty")]
+/// Loyalty Cloud, Programs, Benefits, Vouchers.
+pub mod loyalty;
 #[cfg(feature = "lwc")]
 /// Lightning Web Components and Aura bundles.
 pub mod lwc;

@@ -3,6 +3,41 @@
 //! Types that match no category.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AIGeneratedDescriptionEnrichment {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`AIGeneratedDescriptionEnrichment`].
+pub(crate) static AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "AIGeneratedDescriptionEnrichment",
+    salesforce_name: Some("AIGeneratedDescriptionEnrichment"),
+    kind: crate::descriptor::TypeKind::MetadataComponent,
+    module: "uncategorized",
+    feature: "uncategorized",
+    bases: &[crate::descriptor::TypeRef::new(
+        &crate::common::METADATA_DESCRIPTOR,
+    )],
+    fields: &[crate::descriptor::FieldDescriptor {
+        rust_name: "full_name",
+        wire_name: "fullName",
+        presence: crate::descriptor::Presence::Optional,
+        multiplicity: crate::descriptor::Multiplicity::One,
+        target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+    }],
+};
+impl crate::descriptor::Described for AIGeneratedDescriptionEnrichment {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AIGeneratedDescriptionEnrichment {
+    const METADATA_TYPE_NAME: &'static str = "AIGeneratedDescriptionEnrichment";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountPlanObjMeasCalcCond {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
@@ -188,6 +223,271 @@ impl crate::component::MetadataType for AccountPlanObjMeasCalcDef {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AccountingModelConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "accountingType", default)]
+    pub accounting_type: AccountingType,
+    #[serde(
+        rename = "defaultAccrualAccountCode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_accrual_account_code: Option<String>,
+    #[serde(
+        rename = "defaultWriteOffAccountCode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_write_off_account_code: Option<String>,
+    #[serde(rename = "earliestCreatedDate", default)]
+    pub earliest_created_date: String,
+    #[serde(
+        rename = "expectedCashFlowGrouping",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_cash_flow_grouping: Option<ExpectedCashFlowGrouping>,
+    #[serde(
+        rename = "financeBook",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub finance_book: Option<String>,
+    #[serde(rename = "internalMappingDetails", default)]
+    pub internal_mapping_details: String,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(
+        rename = "isGroupedByFundAccount",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_grouped_by_fund_account: Option<bool>,
+    #[serde(rename = "isUsed", default)]
+    pub is_used: bool,
+    #[serde(
+        rename = "jobFilterCriteria",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub job_filter_criteria: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "paidCashFlowGrouping",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub paid_cash_flow_grouping: Option<PaidCashFlowGrouping>,
+    #[serde(
+        rename = "recordTypeFilter",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_type_filter: Option<String>,
+    #[serde(
+        rename = "runOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub run_order: Option<f64>,
+}
+/// The descriptor of [`AccountingModelConfig`].
+pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AccountingModelConfig",
+        salesforce_name: Some("AccountingModelConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "accounting_type",
+                wire_name: "accountingType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ACCOUNTING_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_accrual_account_code",
+                wire_name: "defaultAccrualAccountCode",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_write_off_account_code",
+                wire_name: "defaultWriteOffAccountCode",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "earliest_created_date",
+                wire_name: "earliestCreatedDate",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expected_cash_flow_grouping",
+                wire_name: "expectedCashFlowGrouping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "finance_book",
+                wire_name: "financeBook",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "internal_mapping_details",
+                wire_name: "internalMappingDetails",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_grouped_by_fund_account",
+                wire_name: "isGroupedByFundAccount",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_used",
+                wire_name: "isUsed",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "job_filter_criteria",
+                wire_name: "jobFilterCriteria",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "paid_cash_flow_grouping",
+                wire_name: "paidCashFlowGrouping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PAID_CASH_FLOW_GROUPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_type_filter",
+                wire_name: "recordTypeFilter",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "run_order",
+                wire_name: "runOrder",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AccountingModelConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ACCOUNTING_MODEL_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AccountingModelConfig {
+    const METADATA_TYPE_NAME: &'static str = "AccountingModelConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AccountingType {
+    #[default]
+    Revenue,
+    Expense,
+}
+/// The descriptor of [`AccountingType`].
+pub(crate) static ACCOUNTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AccountingType",
+        salesforce_name: Some("AccountingType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AccountingType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCOUNTING_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1155,6 +1455,52 @@ impl crate::descriptor::Described for ApiNamedQueryParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &API_NAMED_QUERY_PARAMETER_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AttrDataType {
+    #[default]
+    String,
+    Integer,
+    Double,
+    Date,
+    DateTime,
+    Percentage,
+    Boolean,
+}
+/// The descriptor of [`AttrDataType`].
+pub(crate) static ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AttrDataType",
+        salesforce_name: Some("AttrDataType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AttrDataType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ATTR_DATA_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AuthoringMode {
+    #[default]
+    OmniScriptForm,
+}
+/// The descriptor of [`AuthoringMode`].
+pub(crate) static AUTHORING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AuthoringMode",
+        salesforce_name: Some("AuthoringMode"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AuthoringMode {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUTHORING_MODE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AutomationPipeline {
@@ -1203,6 +1549,8 @@ pub struct AutomationPipeline {
     pub summary: Option<String>,
     #[serde(rename = "triggerType", default)]
     pub trigger_type: AutomationPipelineTrigType,
+    #[serde(rename = "spec", default)]
+    pub spec: String,
 }
 /// The descriptor of [`AutomationPipeline`].
 pub(crate) static AUTOMATION_PIPELINE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1324,6 +1672,15 @@ pub(crate) static AUTOMATION_PIPELINE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR,
                 )),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "spec",
+                wire_name: "spec",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for AutomationPipeline {
@@ -1380,6 +1737,89 @@ pub(crate) static AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR: crate::descriptor::T
 impl crate::descriptor::Described for AutomationPipelineTrigType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct BldgEnrgyIntensityCnfg {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "buildingEnergyIntensityType", default)]
+    pub building_energy_intensity_type: BuildingEnergyIntensityType,
+    #[serde(rename = "recordType", default)]
+    pub record_type: String,
+}
+/// The descriptor of [`BldgEnrgyIntensityCnfg`].
+pub(crate) static BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "BldgEnrgyIntensityCnfg",
+        salesforce_name: Some("BldgEnrgyIntensityCnfg"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "building_energy_intensity_type",
+                wire_name: "buildingEnergyIntensityType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_type",
+                wire_name: "recordType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for BldgEnrgyIntensityCnfg {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for BldgEnrgyIntensityCnfg {
+    const METADATA_TYPE_NAME: &'static str = "BldgEnrgyIntensityCnfg";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum BuildingEnergyIntensityType {
+    #[default]
+    BuildingEnergyIntensity,
+    RegionalBuildingEnergyIntensity,
+}
+/// The descriptor of [`BuildingEnergyIntensityType`].
+pub(crate) static BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "BuildingEnergyIntensityType",
+        salesforce_name: Some("BuildingEnergyIntensityType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for BuildingEnergyIntensityType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -2045,6 +2485,61 @@ impl crate::descriptor::Described for BundleVersionCreateOptionsPolling {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BUNDLE_VERSION_CREATE_OPTIONS_POLLING_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum CCRDType {
+    #[default]
+    Loss,
+    Expense,
+}
+/// The descriptor of [`CCRDType`].
+pub(crate) static CCRD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CCRDType",
+        salesforce_name: Some("CCRDType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for CCRDType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CCRD_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct CalculatedInsight {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`CalculatedInsight`].
+pub(crate) static CALCULATED_INSIGHT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CalculatedInsight",
+        salesforce_name: Some("CalculatedInsight"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for CalculatedInsight {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALCULATED_INSIGHT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for CalculatedInsight {
+    const METADATA_TYPE_NAME: &'static str = "CalculatedInsight";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Certificate {
@@ -2182,6 +2677,452 @@ impl crate::component::MetadataType for Certificate {
 impl crate::component::WithContent for Certificate {
     fn content(&self) -> Option<&str> {
         self.content.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ClaimCoverageProdtProcDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "active", default)]
+    pub active: bool,
+    #[serde(
+        rename = "calcAdjustmentDef",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calc_adjustment_def: Option<String>,
+    #[serde(rename = "claimPaymentType", default)]
+    pub claim_payment_type: CCRDType,
+    #[serde(
+        rename = "displayFieldSet",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_field_set: Option<String>,
+    #[serde(
+        rename = "limitProcessingDef",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub limit_processing_def: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "policyCoverageProdt", default)]
+    pub policy_coverage_prodt: String,
+}
+/// The descriptor of [`ClaimCoverageProdtProcDef`].
+pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ClaimCoverageProdtProcDef",
+        salesforce_name: Some("ClaimCoverageProdtProcDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "active",
+                wire_name: "active",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "calc_adjustment_def",
+                wire_name: "calcAdjustmentDef",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "claim_payment_type",
+                wire_name: "claimPaymentType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CCRD_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_field_set",
+                wire_name: "displayFieldSet",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "limit_processing_def",
+                wire_name: "limitProcessingDef",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "policy_coverage_prodt",
+                wire_name: "policyCoverageProdt",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ClaimCoverageProdtProcDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ClaimCoverageProdtProcDef {
+    const METADATA_TYPE_NAME: &'static str = "ClaimCoverageProdtProcDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ClauseCatgConfiguration {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "usageType", default)]
+    pub usage_type: ClmCategoryUsageType,
+}
+/// The descriptor of [`ClauseCatgConfiguration`].
+pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ClauseCatgConfiguration",
+        salesforce_name: Some("ClauseCatgConfiguration"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ClauseCatgConfiguration {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CLAUSE_CATG_CONFIGURATION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ClauseCatgConfiguration {
+    const METADATA_TYPE_NAME: &'static str = "ClauseCatgConfiguration";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ClmCategoryUsageType {
+    #[default]
+    DisclosureCategory,
+    ContractClauseCategory,
+}
+/// The descriptor of [`ClmCategoryUsageType`].
+pub(crate) static CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ClmCategoryUsageType",
+        salesforce_name: Some("ClmCategoryUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ClmCategoryUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum CollabAppObjCollabAppType {
+    #[default]
+    Teams,
+    Slack,
+}
+/// The descriptor of [`CollabAppObjCollabAppType`].
+pub(crate) static COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CollabAppObjCollabAppType",
+        salesforce_name: Some("CollabAppObjCollabAppType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for CollabAppObjCollabAppType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum CollabAppObjTargetApplication {
+    #[default]
+    SalesforceITDesk,
+    SalesforceITService,
+}
+/// The descriptor of [`CollabAppObjTargetApplication`].
+pub(crate) static COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CollabAppObjTargetApplication",
+        salesforce_name: Some("CollabAppObjTargetApplication"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for CollabAppObjTargetApplication {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct CommBlockOutTime {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "blockoutEndTime", default)]
+    pub blockout_end_time: String,
+    #[serde(rename = "blockoutName", default)]
+    pub blockout_name: String,
+    #[serde(rename = "blockoutStartTime", default)]
+    pub blockout_start_time: String,
+    #[serde(
+        rename = "communicationSubscription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub communication_subscription: Option<String>,
+    #[serde(rename = "engagementChannelType", default)]
+    pub engagement_channel_type: String,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "messagePurpose",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_purpose: Option<String>,
+    #[serde(
+        rename = "timeZoneSidKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_zone_sid_key: Option<String>,
+    #[serde(rename = "timezoneCalculationMethod", default)]
+    pub timezone_calculation_method: String,
+}
+/// The descriptor of [`CommBlockOutTime`].
+pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CommBlockOutTime",
+        salesforce_name: Some("CommBlockOutTime"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "blockout_end_time",
+                wire_name: "blockoutEndTime",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "blockout_name",
+                wire_name: "blockoutName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "blockout_start_time",
+                wire_name: "blockoutStartTime",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "communication_subscription",
+                wire_name: "communicationSubscription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "engagement_channel_type",
+                wire_name: "engagementChannelType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "message_purpose",
+                wire_name: "messagePurpose",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "time_zone_sid_key",
+                wire_name: "timeZoneSidKey",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "timezone_calculation_method",
+                wire_name: "timezoneCalculationMethod",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for CommBlockOutTime {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMM_BLOCK_OUT_TIME_DESCRIPTOR;
+}
+impl crate::component::MetadataType for CommBlockOutTime {
+    const METADATA_TYPE_NAME: &'static str = "CommBlockOutTime";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
     }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
@@ -2461,6 +3402,1204 @@ impl crate::descriptor::Described for CommandActionResponse {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ComputeApp {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`ComputeApp`].
+pub(crate) static COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ComputeApp",
+        salesforce_name: Some("ComputeApp"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ComputeApp {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPUTE_APP_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ComputeApp {
+    const METADATA_TYPE_NAME: &'static str = "ComputeApp";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConfigGroup {
+    #[default]
+    AnchorTabSetting,
+    EnvelopeObjectLimits,
+    CalloutConfigurationSetup,
+    Envelope,
+    #[serde(rename = "eSignVendorAccount")]
+    ESignVendorAccount,
+    CustomClassSetting,
+}
+/// The descriptor of [`ConfigGroup`].
+pub(crate) static CONFIG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConfigGroup",
+        salesforce_name: Some("ConfigGroup"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConfigGroup {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONFIG_GROUP_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConfigType {
+    #[default]
+    AnchorString,
+    SignerRoles,
+    SyncFileSizeLimit,
+    CalloutTimeout,
+    EnvelopesLastPollDate,
+    CalloutNamedCredential,
+    #[serde(rename = "eSignVendorAccountId")]
+    ESignVendorAccountId,
+    RecipientsCustomClass,
+    DocumentsCustomClass,
+}
+/// The descriptor of [`ConfigType`].
+pub(crate) static CONFIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConfigType",
+        salesforce_name: Some("ConfigType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConfigType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONFIG_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefCstmzFormDef {
+    #[serde(
+        rename = "captureContactPointType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capture_contact_point_type: Option<ContactPointType>,
+    #[serde(
+        rename = "consentCaptureSource",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consent_capture_source: Option<String>,
+    #[serde(
+        rename = "effectiveToDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_date: Option<String>,
+    #[serde(
+        rename = "effectiveToDateTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_date_time: Option<String>,
+    #[serde(
+        rename = "effectiveToType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_type: Option<PrefCenterFormEffectiveType>,
+    #[serde(
+        rename = "effectiveToUnit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_unit: Option<PrefCenterFormEffectiveUnit>,
+    #[serde(
+        rename = "effectiveToValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_value: Option<f64>,
+    #[serde(
+        rename = "formDescription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_description: Option<String>,
+    #[serde(
+        rename = "formInputType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_input_type: Option<FormInputType>,
+    #[serde(rename = "formTitle", default, skip_serializing_if = "Option::is_none")]
+    pub form_title: Option<String>,
+    #[serde(rename = "imageUrl", default, skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<String>,
+    #[serde(
+        rename = "inputOptInLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub input_opt_in_label: Option<String>,
+    #[serde(
+        rename = "inputOptOutLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub input_opt_out_label: Option<String>,
+    #[serde(
+        rename = "isUnsubscribeRenderedTop",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_unsubscribe_rendered_top: Option<bool>,
+    #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<ConsentPrefCstmzFormItem>>,
+    #[serde(
+        rename = "recordNameValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_name_value: Option<String>,
+    #[serde(
+        rename = "submitButtonLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub submit_button_label: Option<String>,
+    #[serde(
+        rename = "unsubscribeActionType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_action_type: Option<UnsubscribeActionType>,
+    #[serde(
+        rename = "unsubscribeInputType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_input_type: Option<UnsubscribeInputType>,
+    #[serde(
+        rename = "unsubscribeSectionDescription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_section_description: Option<String>,
+    #[serde(
+        rename = "unsubscribeSectionSubmitLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_section_submit_label: Option<String>,
+    #[serde(
+        rename = "unsubscribeSectionTitle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_section_title: Option<String>,
+}
+/// The descriptor of [`ConsentPrefCstmzFormDef`].
+pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefCstmzFormDef",
+        salesforce_name: Some("ConsentPrefCstmzFormDef"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "capture_contact_point_type",
+                wire_name: "captureContactPointType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONTACT_POINT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "consent_capture_source",
+                wire_name: "consentCaptureSource",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_date",
+                wire_name: "effectiveToDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_date_time",
+                wire_name: "effectiveToDateTime",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_type",
+                wire_name: "effectiveToType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_unit",
+                wire_name: "effectiveToUnit",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_value",
+                wire_name: "effectiveToValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_description",
+                wire_name: "formDescription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_input_type",
+                wire_name: "formInputType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FORM_INPUT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_title",
+                wire_name: "formTitle",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "image_url",
+                wire_name: "imageUrl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "input_opt_in_label",
+                wire_name: "inputOptInLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "input_opt_out_label",
+                wire_name: "inputOptOutLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_unsubscribe_rendered_top",
+                wire_name: "isUnsubscribeRenderedTop",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "items",
+                wire_name: "items",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_name_value",
+                wire_name: "recordNameValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "submit_button_label",
+                wire_name: "submitButtonLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_action_type",
+                wire_name: "unsubscribeActionType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_input_type",
+                wire_name: "unsubscribeInputType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_section_description",
+                wire_name: "unsubscribeSectionDescription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_section_submit_label",
+                wire_name: "unsubscribeSectionSubmitLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_section_title",
+                wire_name: "unsubscribeSectionTitle",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPrefCstmzFormDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefCstmzFormItem {
+    #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
+    pub item: Option<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: ConsentPrefCstmzFormItemType,
+    #[serde(rename = "value", default)]
+    pub value: String,
+}
+/// The descriptor of [`ConsentPrefCstmzFormItem`].
+pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefCstmzFormItem",
+        salesforce_name: Some("ConsentPrefCstmzFormItem"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "item",
+                wire_name: "item",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPrefCstmzFormItem {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConsentPrefCstmzFormItemType {
+    #[default]
+    #[serde(rename = "title")]
+    Title,
+    #[serde(rename = "description")]
+    Description,
+    #[serde(rename = "label_override")]
+    LabelOverride,
+    #[serde(rename = "display_order")]
+    DisplayOrder,
+    #[serde(rename = "pk_format")]
+    PkFormat,
+    #[serde(rename = "name_override")]
+    NameOverride,
+}
+/// The descriptor of [`ConsentPrefCstmzFormItemType`].
+pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefCstmzFormItemType",
+        salesforce_name: Some("ConsentPrefCstmzFormItemType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConsentPrefCstmzFormItemType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefFormAllowedDmn {
+    #[serde(rename = "urlPattern", default)]
+    pub url_pattern: String,
+}
+/// The descriptor of [`ConsentPrefFormAllowedDmn`].
+pub(crate) static CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefFormAllowedDmn",
+        salesforce_name: Some("ConsentPrefFormAllowedDmn"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "url_pattern",
+            wire_name: "urlPattern",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for ConsentPrefFormAllowedDmn {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefFormCmpntAttr {
+    #[serde(rename = "attributeKey", default)]
+    pub attribute_key: String,
+    #[serde(rename = "attributeValue", default)]
+    pub attribute_value: String,
+}
+/// The descriptor of [`ConsentPrefFormCmpntAttr`].
+pub(crate) static CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefFormCmpntAttr",
+        salesforce_name: Some("ConsentPrefFormCmpntAttr"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attribute_key",
+                wire_name: "attributeKey",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attribute_value",
+                wire_name: "attributeValue",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPrefFormCmpntAttr {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConsentPrefFormCmpntType {
+    #[default]
+    RadioGroup,
+    CheckboxGroup,
+    TextInput,
+    Button,
+    Picklist,
+    Heading,
+    Subheading,
+    Description,
+    Toggle,
+    Radio,
+    Text,
+    Image,
+    UnsubscribePanel,
+    UnsubscribeCheckbox,
+}
+/// The descriptor of [`ConsentPrefFormCmpntType`].
+pub(crate) static CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefFormCmpntType",
+        salesforce_name: Some("ConsentPrefFormCmpntType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConsentPrefFormCmpntType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormCmpnt {
+    #[serde(
+        rename = "attributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attributes: Option<Vec<ConsentPrefFormCmpntAttr>>,
+    #[serde(
+        rename = "configJson",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub config_json: Option<String>,
+    #[serde(
+        rename = "formIdentifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_identifier: Option<String>,
+    #[serde(rename = "index", default)]
+    pub index: f64,
+    #[serde(
+        rename = "readOnly",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub read_only: Option<bool>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: ConsentPrefFormCmpntType,
+}
+/// The descriptor of [`ConsentPreferenceFormCmpnt`].
+pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormCmpnt",
+        salesforce_name: Some("ConsentPreferenceFormCmpnt"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attributes",
+                wire_name: "attributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "config_json",
+                wire_name: "configJson",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_identifier",
+                wire_name: "formIdentifier",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "index",
+                wire_name: "index",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "read_only",
+                wire_name: "readOnly",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "title",
+                wire_name: "title",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormCmpnt {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "allowedDomains",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allowed_domains: Option<Vec<ConsentPrefFormAllowedDmn>>,
+    #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
+    pub country: Option<String>,
+    #[serde(
+        rename = "defaultVariant",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_variant: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "formType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_type: Option<ConsentPreferenceFormType>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[serde(
+        rename = "parentFormDef",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_form_def: Option<String>,
+    #[serde(rename = "region", default, skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(
+        rename = "relatedConsentTemplate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_consent_template: Option<String>,
+    #[serde(rename = "versions", default, skip_serializing_if = "Option::is_none")]
+    pub versions: Option<Vec<ConsentPreferenceFormVer>>,
+}
+/// The descriptor of [`ConsentPreferenceFormDef`].
+pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormDef",
+        salesforce_name: Some("ConsentPreferenceFormDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "allowed_domains",
+                wire_name: "allowedDomains",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "country",
+                wire_name: "country",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_variant",
+                wire_name: "defaultVariant",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_type",
+                wire_name: "formType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "locale",
+                wire_name: "locale",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_form_def",
+                wire_name: "parentFormDef",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "region",
+                wire_name: "region",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_consent_template",
+                wire_name: "relatedConsentTemplate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "versions",
+                wire_name: "versions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ConsentPreferenceFormDef {
+    const METADATA_TYPE_NAME: &'static str = "ConsentPreferenceFormDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormSect {
+    #[serde(
+        rename = "attributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attributes: Option<Vec<ConsentPrefFormCmpntAttr>>,
+    #[serde(
+        rename = "components",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub components: Option<Vec<ConsentPreferenceFormCmpnt>>,
+    #[serde(rename = "displayText", default)]
+    pub display_text: String,
+    #[serde(rename = "index", default)]
+    pub index: f64,
+}
+/// The descriptor of [`ConsentPreferenceFormSect`].
+pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormSect",
+        salesforce_name: Some("ConsentPreferenceFormSect"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attributes",
+                wire_name: "attributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "components",
+                wire_name: "components",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_text",
+                wire_name: "displayText",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "index",
+                wire_name: "index",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormSect {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConsentPreferenceFormType {
+    #[default]
+    #[serde(rename = "user-defined")]
+    UserDefined,
+    #[serde(rename = "auto-generated")]
+    AutoGenerated,
+    #[serde(rename = "form-group")]
+    FormGroup,
+}
+/// The descriptor of [`ConsentPreferenceFormType`].
+pub(crate) static CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormType",
+        salesforce_name: Some("ConsentPreferenceFormType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormVer {
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active: Option<bool>,
+    #[serde(
+        rename = "apexFormHandler",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub apex_form_handler: Option<String>,
+    #[serde(
+        rename = "customizations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customizations: Option<Vec<ConsentPrefCstmzFormDef>>,
+    #[serde(
+        rename = "errorMessage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub error_message: Option<String>,
+    #[serde(
+        rename = "formSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_settings: Option<String>,
+    #[serde(
+        rename = "permissionSet",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permission_set: Option<String>,
+    #[serde(rename = "sections", default, skip_serializing_if = "Option::is_none")]
+    pub sections: Option<Vec<ConsentPreferenceFormSect>>,
+    #[serde(
+        rename = "successMessage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub success_message: Option<String>,
+    #[serde(rename = "version", default)]
+    pub version: f64,
+}
+/// The descriptor of [`ConsentPreferenceFormVer`].
+pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormVer",
+        salesforce_name: Some("ConsentPreferenceFormVer"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "active",
+                wire_name: "active",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "apex_form_handler",
+                wire_name: "apexFormHandler",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "customizations",
+                wire_name: "customizations",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "error_message",
+                wire_name: "errorMessage",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_settings",
+                wire_name: "formSettings",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "permission_set",
+                wire_name: "permissionSet",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sections",
+                wire_name: "sections",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "success_message",
+                wire_name: "successMessage",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "version",
+                wire_name: "version",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormVer {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConstraintOptDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2664,6 +4803,32 @@ impl crate::descriptor::Described for ConstraintOptSolverType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ContactPointType {
+    #[default]
+    Email,
+    Phone,
+    Web,
+    Social,
+    MailingAddress,
+    InPerson,
+    Video,
+}
+/// The descriptor of [`ContactPointType`].
+pub(crate) static CONTACT_POINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ContactPointType",
+        salesforce_name: Some("ContactPointType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ContactPointType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTACT_POINT_TYPE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CourseWaitlistConfig {
@@ -2811,6 +4976,62 @@ pub(crate) static COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR: crate::descriptor::Typ
 impl crate::descriptor::Described for CourseWaitlistConfigType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct D360 {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`D360`].
+pub(crate) static D_360_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "D360",
+        salesforce_name: Some("D360"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for D360 {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &D_360_DESCRIPTOR;
+}
+impl crate::component::MetadataType for D360 {
+    const METADATA_TYPE_NAME: &'static str = "D360";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum DefinitionType {
+    #[default]
+    Apex,
+    LowCode,
+    Java,
+}
+/// The descriptor of [`DefinitionType`].
+pub(crate) static DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DefinitionType",
+        salesforce_name: Some("DefinitionType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for DefinitionType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEFINITION_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -3139,6 +5360,430 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR: crate::descript
 impl crate::descriptor::Described for DgtAssetMgmtPrvdLghtCpntType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DisclosureDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "disclosureType", default)]
+    pub disclosure_type: String,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`DisclosureDefinition`].
+pub(crate) static DISCLOSURE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DisclosureDefinition",
+        salesforce_name: Some("DisclosureDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "disclosure_type",
+                wire_name: "disclosureType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for DisclosureDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DISCLOSURE_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DisclosureDefinition {
+    const METADATA_TYPE_NAME: &'static str = "DisclosureDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DisclosureDefinitionVersion {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "authoringMode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authoring_mode: Option<AuthoringMode>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "disclosureDefCurrVer",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disclosure_def_curr_ver: Option<String>,
+    #[serde(rename = "disclosureDefinition", default)]
+    pub disclosure_definition: String,
+    #[serde(
+        rename = "documentTemplateGlobalKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_template_global_key: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(
+        rename = "isCurrentVersion",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_current_version: Option<bool>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "omniScriptCnfgApiName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub omni_script_cnfg_api_name: Option<String>,
+    #[serde(
+        rename = "omniScriptConfiguration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub omni_script_configuration: Option<String>,
+    #[serde(rename = "versionNumber", default)]
+    pub version_number: String,
+}
+/// The descriptor of [`DisclosureDefinitionVersion`].
+pub(crate) static DISCLOSURE_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DisclosureDefinitionVersion",
+        salesforce_name: Some("DisclosureDefinitionVersion"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_mode",
+                wire_name: "authoringMode",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AUTHORING_MODE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "disclosure_def_curr_ver",
+                wire_name: "disclosureDefCurrVer",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "disclosure_definition",
+                wire_name: "disclosureDefinition",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "document_template_global_key",
+                wire_name: "documentTemplateGlobalKey",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_current_version",
+                wire_name: "isCurrentVersion",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "omni_script_cnfg_api_name",
+                wire_name: "omniScriptCnfgApiName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "omni_script_configuration",
+                wire_name: "omniScriptConfiguration",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "version_number",
+                wire_name: "versionNumber",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for DisclosureDefinitionVersion {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DISCLOSURE_DEFINITION_VERSION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DisclosureDefinitionVersion {
+    const METADATA_TYPE_NAME: &'static str = "DisclosureDefinitionVersion";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DisclosureType {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "disclosureBodyLogo",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disclosure_body_logo: Option<String>,
+    #[serde(
+        rename = "disclosureBodyUrl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disclosure_body_url: Option<String>,
+    #[serde(rename = "disclosureCategory", default)]
+    pub disclosure_category: String,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`DisclosureType`].
+pub(crate) static DISCLOSURE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DisclosureType",
+        salesforce_name: Some("DisclosureType"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "disclosure_body_logo",
+                wire_name: "disclosureBodyLogo",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "disclosure_body_url",
+                wire_name: "disclosureBodyUrl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "disclosure_category",
+                wire_name: "disclosureCategory",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for DisclosureType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCLOSURE_TYPE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DisclosureType {
+    const METADATA_TYPE_NAME: &'static str = "DisclosureType";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -4826,6 +7471,327 @@ impl crate::descriptor::Described for DynamicUiCardVersion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ESignatureConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "configType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub config_type: Option<ConfigType>,
+    #[serde(
+        rename = "configValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub config_value: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "groupType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_type: Option<ConfigGroup>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "vendor", default)]
+    pub vendor: Vendor,
+}
+/// The descriptor of [`ESignatureConfig`].
+pub(crate) static E_SIGNATURE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ESignatureConfig",
+        salesforce_name: Some("ESignatureConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "config_type",
+                wire_name: "configType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONFIG_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "config_value",
+                wire_name: "configValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "group_type",
+                wire_name: "groupType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONFIG_GROUP_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "vendor",
+                wire_name: "vendor",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &VENDOR_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ESignatureConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &E_SIGNATURE_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ESignatureConfig {
+    const METADATA_TYPE_NAME: &'static str = "ESignatureConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ESignatureEnvelopeConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "expirationPeriod",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expiration_period: Option<f64>,
+    #[serde(
+        rename = "expirationWarningPeriod",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expiration_warning_period: Option<f64>,
+    #[serde(
+        rename = "firstReminderPeriod",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub first_reminder_period: Option<f64>,
+    #[serde(
+        rename = "isExpirationEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_expiration_enabled: Option<bool>,
+    #[serde(
+        rename = "isReminderEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_reminder_enabled: Option<bool>,
+    #[serde(
+        rename = "isVendorDefaultNtfcnEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_vendor_default_ntfcn_enabled: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "reminderIntervalPeriod",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reminder_interval_period: Option<f64>,
+    #[serde(rename = "targetObjectName", default)]
+    pub target_object_name: String,
+    #[serde(rename = "vendor", default)]
+    pub vendor: Vendor,
+    #[serde(
+        rename = "vendorAccountIdentifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vendor_account_identifier: Option<String>,
+}
+/// The descriptor of [`ESignatureEnvelopeConfig`].
+pub(crate) static E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ESignatureEnvelopeConfig",
+        salesforce_name: Some("ESignatureEnvelopeConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expiration_period",
+                wire_name: "expirationPeriod",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expiration_warning_period",
+                wire_name: "expirationWarningPeriod",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "first_reminder_period",
+                wire_name: "firstReminderPeriod",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_expiration_enabled",
+                wire_name: "isExpirationEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_reminder_enabled",
+                wire_name: "isReminderEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_vendor_default_ntfcn_enabled",
+                wire_name: "isVendorDefaultNtfcnEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reminder_interval_period",
+                wire_name: "reminderIntervalPeriod",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_object_name",
+                wire_name: "targetObjectName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "vendor",
+                wire_name: "vendor",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &VENDOR_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "vendor_account_identifier",
+                wire_name: "vendorAccountIdentifier",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ESignatureEnvelopeConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ESignatureEnvelopeConfig {
+    const METADATA_TYPE_NAME: &'static str = "ESignatureEnvelopeConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EclairGeoData {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5211,6 +8177,89 @@ impl crate::component::MetadataType for EmployeeDataSyncProfile {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct EnblProgramTaskSubCategory {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(rename = "icon", default)]
+    pub icon: String,
+    #[serde(rename = "learningItemType", default)]
+    pub learning_item_type: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`EnblProgramTaskSubCategory`].
+pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "EnblProgramTaskSubCategory",
+        salesforce_name: Some("EnblProgramTaskSubCategory"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "icon",
+                wire_name: "icon",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "learning_item_type",
+                wire_name: "learningItemType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for EnblProgramTaskSubCategory {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR;
+}
+impl crate::component::MetadataType for EnblProgramTaskSubCategory {
+    const METADATA_TYPE_NAME: &'static str = "EnblProgramTaskSubCategory";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EngmtChannelTypeConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5292,6 +8341,774 @@ impl crate::component::MetadataType for EngmtChannelTypeConfig {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ExpectedCashFlowGrouping {
+    #[default]
+    GroupByFundAccount,
+    GroupByFundAndDueDate,
+}
+/// The descriptor of [`ExpectedCashFlowGrouping`].
+pub(crate) static EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ExpectedCashFlowGrouping",
+        salesforce_name: Some("ExpectedCashFlowGrouping"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ExpectedCashFlowGrouping {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ExtendedAttributeType {
+    #[default]
+    #[serde(rename = "additionalPartitionId")]
+    AdditionalPartitionId,
+    #[serde(rename = "additionalConsentParameters")]
+    AdditionalConsentParameters,
+    #[serde(rename = "additionalConsentOptions")]
+    AdditionalConsentOptions,
+}
+/// The descriptor of [`ExtendedAttributeType`].
+pub(crate) static EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ExtendedAttributeType",
+        salesforce_name: Some("ExtendedAttributeType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ExtendedAttributeType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ExtendedFieldType {
+    #[default]
+    Picklist,
+    Text,
+    Number,
+    DateTime,
+    Checkbox,
+}
+/// The descriptor of [`ExtendedFieldType`].
+pub(crate) static EXTENDED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ExtendedFieldType",
+        salesforce_name: Some("ExtendedFieldType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ExtendedFieldType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENDED_FIELD_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum FormInputType {
+    #[default]
+    #[serde(rename = "checkboxgroup")]
+    Checkboxgroup,
+    #[serde(rename = "radio")]
+    Radio,
+    #[serde(rename = "radiogroup")]
+    Radiogroup,
+    #[serde(rename = "toggle")]
+    Toggle,
+}
+/// The descriptor of [`FormInputType`].
+pub(crate) static FORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "FormInputType",
+        salesforce_name: Some("FormInputType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for FormInputType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORM_INPUT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct FuelType {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(
+        rename = "isStationaryAssetFuel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_stationary_asset_fuel: Option<bool>,
+    #[serde(
+        rename = "isVehicleAssetFuel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_vehicle_asset_fuel: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`FuelType`].
+pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "FuelType",
+        salesforce_name: Some("FuelType"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_stationary_asset_fuel",
+                wire_name: "isStationaryAssetFuel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_vehicle_asset_fuel",
+                wire_name: "isVehicleAssetFuel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for FuelType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FUEL_TYPE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for FuelType {
+    const METADATA_TYPE_NAME: &'static str = "FuelType";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct FuelTypeSustnUom {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "fuelType", default)]
+    pub fuel_type: String,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(
+        rename = "masterLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_label: Option<String>,
+    #[serde(rename = "unitOfMeasure", default)]
+    pub unit_of_measure: String,
+}
+/// The descriptor of [`FuelTypeSustnUom`].
+pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "FuelTypeSustnUom",
+        salesforce_name: Some("FuelTypeSustnUom"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "fuel_type",
+                wire_name: "fuelType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unit_of_measure",
+                wire_name: "unitOfMeasure",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for FuelTypeSustnUom {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FUEL_TYPE_SUSTN_UOM_DESCRIPTOR;
+}
+impl crate::component::MetadataType for FuelTypeSustnUom {
+    const METADATA_TYPE_NAME: &'static str = "FuelTypeSustnUom";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum GlblConsentMgmtConsentType {
+    #[default]
+    Action,
+    Communication,
+}
+/// The descriptor of [`GlblConsentMgmtConsentType`].
+pub(crate) static GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GlblConsentMgmtConsentType",
+        salesforce_name: Some("GlblConsentMgmtConsentType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for GlblConsentMgmtConsentType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GlobalConsentDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(
+        rename = "keyAttributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_attributes: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`GlobalConsentDefinition`].
+pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GlobalConsentDefinition",
+        salesforce_name: Some("GlobalConsentDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "key_attributes",
+                wire_name: "keyAttributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for GlobalConsentDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &GLOBAL_CONSENT_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for GlobalConsentDefinition {
+    const METADATA_TYPE_NAME: &'static str = "GlobalConsentDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GlobalConsentExtendedAttribute {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "attributeType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attribute_type: Option<ExtendedAttributeType>,
+    #[serde(
+        rename = "fieldType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub field_type: Option<ExtendedFieldType>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "picklistValues",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub picklist_values: Option<String>,
+}
+/// The descriptor of [`GlobalConsentExtendedAttribute`].
+pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GlobalConsentExtendedAttribute",
+        salesforce_name: Some("GlobalConsentExtendedAttribute"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attribute_type",
+                wire_name: "attributeType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_type",
+                wire_name: "fieldType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &EXTENDED_FIELD_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "picklist_values",
+                wire_name: "picklistValues",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for GlobalConsentExtendedAttribute {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for GlobalConsentExtendedAttribute {
+    const METADATA_TYPE_NAME: &'static str = "GlobalConsentExtendedAttribute";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GlobalConsentManagementLayout {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "consentType", default)]
+    pub consent_type: GlblConsentMgmtConsentType,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "layout", default, skip_serializing_if = "Option::is_none")]
+    pub layout: Option<String>,
+}
+/// The descriptor of [`GlobalConsentManagementLayout`].
+pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GlobalConsentManagementLayout",
+        salesforce_name: Some("GlobalConsentManagementLayout"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "consent_type",
+                wire_name: "consentType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "layout",
+                wire_name: "layout",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for GlobalConsentManagementLayout {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for GlobalConsentManagementLayout {
+    const METADATA_TYPE_NAME: &'static str = "GlobalConsentManagementLayout";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GlobalConsentPurpose {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "consentType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consent_type: Option<GlblConsentMgmtConsentType>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`GlobalConsentPurpose`].
+pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GlobalConsentPurpose",
+        salesforce_name: Some("GlobalConsentPurpose"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "consent_type",
+                wire_name: "consentType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for GlobalConsentPurpose {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &GLOBAL_CONSENT_PURPOSE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for GlobalConsentPurpose {
+    const METADATA_TYPE_NAME: &'static str = "GlobalConsentPurpose";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GlobalConsentStatus {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`GlobalConsentStatus`].
+pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GlobalConsentStatus",
+        salesforce_name: Some("GlobalConsentStatus"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for GlobalConsentStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &GLOBAL_CONSENT_STATUS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for GlobalConsentStatus {
+    const METADATA_TYPE_NAME: &'static str = "GlobalConsentStatus";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IPackageVersion1GP {}
@@ -5327,6 +9144,566 @@ pub(crate) static I_PACKAGE_VERSION_2_GP_DESCRIPTOR: crate::descriptor::TypeDesc
 impl crate::descriptor::Described for IPackageVersion2GP {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &I_PACKAGE_VERSION_2_GP_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct Icon {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "image", default)]
+    pub image: String,
+    #[serde(rename = "key", default)]
+    pub key: String,
+    #[serde(rename = "usageType", default)]
+    pub usage_type: IconUsageType,
+}
+/// The descriptor of [`Icon`].
+pub(crate) static ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "Icon",
+        salesforce_name: Some("Icon"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "image",
+                wire_name: "image",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "key",
+                wire_name: "key",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ICON_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for Icon {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ICON_DESCRIPTOR;
+}
+impl crate::component::MetadataType for Icon {
+    const METADATA_TYPE_NAME: &'static str = "Icon";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum IconUsageType {
+    #[default]
+    PersonLifeEvent,
+    InsurancePolicy,
+    BusinessMilestone,
+    Interaction,
+    AssetMilestone,
+    FinancialAccountMilestone,
+    CollectionPlanMilestone,
+}
+/// The descriptor of [`IconUsageType`].
+pub(crate) static ICON_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "IconUsageType",
+        salesforce_name: Some("IconUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for IconUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ICON_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct IntegrationProviderAttr {
+    #[serde(rename = "dataType", default)]
+    pub data_type: AttrDataType,
+    #[serde(
+        rename = "dateTimeValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_time_value: Option<String>,
+    #[serde(rename = "dateValue", default, skip_serializing_if = "Option::is_none")]
+    pub date_value: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(
+        rename = "doubleValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub double_value: Option<f64>,
+    #[serde(
+        rename = "integerValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub integer_value: Option<f64>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "percentageValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub percentage_value: Option<f64>,
+    #[serde(rename = "required", default)]
+    pub required: bool,
+    #[serde(
+        rename = "stringValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub string_value: Option<String>,
+    #[serde(
+        rename = "trueOrFalseValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub true_or_false_value: Option<bool>,
+}
+/// The descriptor of [`IntegrationProviderAttr`].
+pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "IntegrationProviderAttr",
+        salesforce_name: Some("IntegrationProviderAttr"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "data_type",
+                wire_name: "dataType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ATTR_DATA_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "date_time_value",
+                wire_name: "dateTimeValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "date_value",
+                wire_name: "dateValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "double_value",
+                wire_name: "doubleValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "integer_value",
+                wire_name: "integerValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "percentage_value",
+                wire_name: "percentageValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "required",
+                wire_name: "required",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "string_value",
+                wire_name: "stringValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "true_or_false_value",
+                wire_name: "trueOrFalseValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for IntegrationProviderAttr {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &INTEGRATION_PROVIDER_ATTR_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct IntegrationProviderDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active: Option<bool>,
+    #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
+    pub apex_class: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(
+        rename = "externalServiceOperationName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_service_operation_name: Option<String>,
+    #[serde(
+        rename = "externalServiceRegistration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_service_registration: Option<String>,
+    #[serde(
+        rename = "fileBasedApexClass",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub file_based_apex_class: Option<String>,
+    #[serde(
+        rename = "fileBasedExternalService",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub file_based_external_service: Option<String>,
+    #[serde(
+        rename = "fileBasedInputDataProcessor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub file_based_input_data_processor: Option<String>,
+    #[serde(
+        rename = "fileBasedOmniUiCard",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub file_based_omni_ui_card: Option<String>,
+    #[serde(
+        rename = "fileBasedOutputDataProcessor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub file_based_output_data_processor: Option<String>,
+    #[serde(
+        rename = "inputDataProcessor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub input_data_processor: Option<String>,
+    #[serde(
+        rename = "integrationProviderAttributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub integration_provider_attributes: Option<Vec<IntegrationProviderAttr>>,
+    #[serde(
+        rename = "javaClassName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub java_class_name: Option<String>,
+    #[serde(
+        rename = "outputDataProcessor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub output_data_processor: Option<String>,
+    #[serde(rename = "providerLabel", default)]
+    pub provider_label: String,
+    #[serde(rename = "type", default)]
+    pub r#type: DefinitionType,
+}
+/// The descriptor of [`IntegrationProviderDef`].
+pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "IntegrationProviderDef",
+        salesforce_name: Some("IntegrationProviderDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "active",
+                wire_name: "active",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "apex_class",
+                wire_name: "apexClass",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "external_service_operation_name",
+                wire_name: "externalServiceOperationName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "external_service_registration",
+                wire_name: "externalServiceRegistration",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "file_based_apex_class",
+                wire_name: "fileBasedApexClass",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "file_based_external_service",
+                wire_name: "fileBasedExternalService",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "file_based_input_data_processor",
+                wire_name: "fileBasedInputDataProcessor",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "file_based_omni_ui_card",
+                wire_name: "fileBasedOmniUiCard",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "file_based_output_data_processor",
+                wire_name: "fileBasedOutputDataProcessor",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "input_data_processor",
+                wire_name: "inputDataProcessor",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "integration_provider_attributes",
+                wire_name: "integrationProviderAttributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &INTEGRATION_PROVIDER_ATTR_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "java_class_name",
+                wire_name: "javaClassName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "output_data_processor",
+                wire_name: "outputDataProcessor",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "provider_label",
+                wire_name: "providerLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &DEFINITION_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for IntegrationProviderDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &INTEGRATION_PROVIDER_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for IntegrationProviderDef {
+    const METADATA_TYPE_NAME: &'static str = "IntegrationProviderDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -5467,6 +9844,140 @@ pub(crate) static LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeD
 impl crate::descriptor::Described for LearningAchievementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct LearningItemType {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "apexEvaluationHandler",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub apex_evaluation_handler: Option<String>,
+    #[serde(
+        rename = "apexSerializerDeserializer",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub apex_serializer_deserializer: Option<String>,
+    #[serde(rename = "customField", default)]
+    pub custom_field: String,
+    #[serde(rename = "customObject", default)]
+    pub custom_object: String,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(rename = "icon", default)]
+    pub icon: String,
+    #[serde(rename = "lightningComponentDefinition", default)]
+    pub lightning_component_definition: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`LearningItemType`].
+pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "LearningItemType",
+        salesforce_name: Some("LearningItemType"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "apex_evaluation_handler",
+                wire_name: "apexEvaluationHandler",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "apex_serializer_deserializer",
+                wire_name: "apexSerializerDeserializer",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "custom_field",
+                wire_name: "customField",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "custom_object",
+                wire_name: "customObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "icon",
+                wire_name: "icon",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "lightning_component_definition",
+                wire_name: "lightningComponentDefinition",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for LearningItemType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LEARNING_ITEM_TYPE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for LearningItemType {
+    const METADATA_TYPE_NAME: &'static str = "LearningItemType";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -5684,6 +10195,109 @@ impl crate::descriptor::Described for LicensedCustomPermissions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct LocationUse {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "isBookable",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_bookable: Option<bool>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "locationType", default)]
+    pub location_type: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "use", default, skip_serializing_if = "Option::is_none")]
+    pub r#use: Option<String>,
+}
+/// The descriptor of [`LocationUse`].
+pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "LocationUse",
+        salesforce_name: Some("LocationUse"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_bookable",
+                wire_name: "isBookable",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "location_type",
+                wire_name: "locationType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#use",
+                wire_name: "use",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for LocationUse {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOCATION_USE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for LocationUse {
+    const METADATA_TYPE_NAME: &'static str = "LocationUse";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum LogType {
@@ -5832,6 +10446,67 @@ pub(crate) static MD_FOLDER_FOR_ARTIFACT_OPTIONS_DESCRIPTOR: crate::descriptor::
 impl crate::descriptor::Described for MDFolderForArtifactOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MD_FOLDER_FOR_ARTIFACT_OPTIONS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MailAppOwaWhitelist {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "domain", default)]
+    pub domain: String,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`MailAppOwaWhitelist`].
+pub(crate) static MAIL_APP_OWA_WHITELIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MailAppOwaWhitelist",
+        salesforce_name: Some("MailAppOwaWhitelist"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "domain",
+                wire_name: "domain",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MailAppOwaWhitelist {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MAIL_APP_OWA_WHITELIST_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MailAppOwaWhitelist {
+    const METADATA_TYPE_NAME: &'static str = "MailAppOwaWhitelist";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -6060,6 +10735,638 @@ pub(crate) static METADATA_PACKAGE_VERSION_RELEASE_STATE_DESCRIPTOR:
 impl crate::descriptor::Described for MetadataPackageVersionReleaseState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &METADATA_PACKAGE_VERSION_RELEASE_STATE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ObjIntegProviderDefMapping {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "changeEventType", default)]
+    pub change_event_type: serde_json::Value,
+    #[serde(
+        rename = "fieldApiName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub field_api_name: Option<String>,
+    #[serde(rename = "integrationProviderDef", default)]
+    pub integration_provider_def: String,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "objectApiName", default)]
+    pub object_api_name: String,
+    #[serde(
+        rename = "relatedFieldName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_field_name: Option<String>,
+}
+/// The descriptor of [`ObjIntegProviderDefMapping`].
+pub(crate) static OBJ_INTEG_PROVIDER_DEF_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ObjIntegProviderDefMapping",
+        salesforce_name: Some("ObjIntegProviderDefMapping"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "change_event_type",
+                wire_name: "changeEventType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Untyped,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_api_name",
+                wire_name: "fieldApiName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "integration_provider_def",
+                wire_name: "integrationProviderDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_api_name",
+                wire_name: "objectApiName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_field_name",
+                wire_name: "relatedFieldName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ObjIntegProviderDefMapping {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &OBJ_INTEG_PROVIDER_DEF_MAPPING_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ObjIntegProviderDefMapping {
+    const METADATA_TYPE_NAME: &'static str = "ObjIntegProviderDefMapping";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum OnboardingDataObjBusContext {
+    #[default]
+    #[serde(rename = "KYC_VALIDITY")]
+    KYCVALIDITY,
+    DVC,
+}
+/// The descriptor of [`OnboardingDataObjBusContext`].
+pub(crate) static ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObjBusContext",
+        salesforce_name: Some("OnboardingDataObjBusContext"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for OnboardingDataObjBusContext {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum OnboardingDataObjGrpCompType {
+    #[default]
+    StandardMinimumValidity,
+    Formula,
+}
+/// The descriptor of [`OnboardingDataObjGrpCompType`].
+pub(crate) static ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObjGrpCompType",
+        salesforce_name: Some("OnboardingDataObjGrpCompType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for OnboardingDataObjGrpCompType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum OnboardingDataObjGrpUsageType {
+    #[default]
+    ValidityPeriod,
+    DocumentValidation,
+    QualityChecks,
+}
+/// The descriptor of [`OnboardingDataObjGrpUsageType`].
+pub(crate) static ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObjGrpUsageType",
+        salesforce_name: Some("OnboardingDataObjGrpUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for OnboardingDataObjGrpUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct OnboardingDataObjGrpVer {
+    #[serde(
+        rename = "computationSource",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub computation_source: Option<String>,
+    #[serde(
+        rename = "computationType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub computation_type: Option<OnboardingDataObjGrpCompType>,
+    #[serde(
+        rename = "objectDetail",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_detail: Option<Vec<OnboardingDataObject>>,
+    #[serde(
+        rename = "onbrdDataObjGrpDocCatgMap",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub onbrd_data_obj_grp_doc_catg_map: Option<Vec<OnbrdDataObjGrpDocCatgMap>>,
+    #[serde(rename = "status", default)]
+    pub status: OnboardingDataObjVerGrpStatus,
+}
+/// The descriptor of [`OnboardingDataObjGrpVer`].
+pub(crate) static ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObjGrpVer",
+        salesforce_name: Some("OnboardingDataObjGrpVer"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "computation_source",
+                wire_name: "computationSource",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "computation_type",
+                wire_name: "computationType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_detail",
+                wire_name: "objectDetail",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBOARDING_DATA_OBJECT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "onbrd_data_obj_grp_doc_catg_map",
+                wire_name: "onbrdDataObjGrpDocCatgMap",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBRD_DATA_OBJ_GRP_DOC_CATG_MAP_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for OnboardingDataObjGrpVer {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum OnboardingDataObjVerGrpStatus {
+    #[default]
+    Active,
+    Inactive,
+}
+/// The descriptor of [`OnboardingDataObjVerGrpStatus`].
+pub(crate) static ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObjVerGrpStatus",
+        salesforce_name: Some("OnboardingDataObjVerGrpStatus"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for OnboardingDataObjVerGrpStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct OnboardingDataObject {
+    #[serde(rename = "businessContext", default)]
+    pub business_context: OnboardingDataObjBusContext,
+    #[serde(
+        rename = "fieldDetail",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub field_detail: Option<Vec<OnboardingDataObjectField>>,
+    #[serde(rename = "name", default)]
+    pub name: String,
+    #[serde(
+        rename = "partyProfileDataObjectValidityDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub party_profile_data_object_validity_definition: Option<String>,
+    #[serde(
+        rename = "pathToRoot",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub path_to_root: Option<String>,
+    #[serde(
+        rename = "relatedObjectRole",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_object_role: Option<RelatedOnboardingDataObjRole>,
+    #[serde(
+        rename = "relatedOnboardingDataObjRecord",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_onboarding_data_obj_record: Option<String>,
+    #[serde(
+        rename = "targetObjectRelationshipField",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_object_relationship_field: Option<String>,
+}
+/// The descriptor of [`OnboardingDataObject`].
+pub(crate) static ONBOARDING_DATA_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObject",
+        salesforce_name: Some("OnboardingDataObject"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "business_context",
+                wire_name: "businessContext",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_detail",
+                wire_name: "fieldDetail",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBOARDING_DATA_OBJECT_FIELD_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "party_profile_data_object_validity_definition",
+                wire_name: "partyProfileDataObjectValidityDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "path_to_root",
+                wire_name: "pathToRoot",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_object_role",
+                wire_name: "relatedObjectRole",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RELATED_ONBOARDING_DATA_OBJ_ROLE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_onboarding_data_obj_record",
+                wire_name: "relatedOnboardingDataObjRecord",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_object_relationship_field",
+                wire_name: "targetObjectRelationshipField",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for OnboardingDataObject {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJECT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct OnboardingDataObjectField {
+    #[serde(rename = "name", default)]
+    pub name: String,
+}
+/// The descriptor of [`OnboardingDataObjectField`].
+pub(crate) static ONBOARDING_DATA_OBJECT_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObjectField",
+        salesforce_name: Some("OnboardingDataObjectField"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "name",
+            wire_name: "name",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for OnboardingDataObjectField {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJECT_FIELD_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct OnboardingDataObjectGroup {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "usageType", default)]
+    pub usage_type: OnboardingDataObjGrpUsageType,
+    #[serde(
+        rename = "versionDetail",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub version_detail: Option<Vec<OnboardingDataObjGrpVer>>,
+}
+/// The descriptor of [`OnboardingDataObjectGroup`].
+pub(crate) static ONBOARDING_DATA_OBJECT_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnboardingDataObjectGroup",
+        salesforce_name: Some("OnboardingDataObjectGroup"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "version_detail",
+                wire_name: "versionDetail",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for OnboardingDataObjectGroup {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBOARDING_DATA_OBJECT_GROUP_DESCRIPTOR;
+}
+impl crate::component::MetadataType for OnboardingDataObjectGroup {
+    const METADATA_TYPE_NAME: &'static str = "OnboardingDataObjectGroup";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct OnbrdDataObjGrpDocCatgMap {
+    #[serde(
+        rename = "documentCategory",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_category: Option<String>,
+    #[serde(
+        rename = "documentType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_type: Option<String>,
+}
+/// The descriptor of [`OnbrdDataObjGrpDocCatgMap`].
+pub(crate) static ONBRD_DATA_OBJ_GRP_DOC_CATG_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "OnbrdDataObjGrpDocCatgMap",
+        salesforce_name: Some("OnbrdDataObjGrpDocCatgMap"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "document_category",
+                wire_name: "documentCategory",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "document_type",
+                wire_name: "documentType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for OnbrdDataObjGrpDocCatgMap {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ONBRD_DATA_OBJ_GRP_DOC_CATG_MAP_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PaidCashFlowGrouping {
+    #[default]
+    GroupBySummary,
+    GroupByFundAccount,
+}
+/// The descriptor of [`PaidCashFlowGrouping`].
+pub(crate) static PAID_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PaidCashFlowGrouping",
+        salesforce_name: Some("PaidCashFlowGrouping"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PaidCashFlowGrouping {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PAID_CASH_FLOW_GROUPING_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -6625,6 +11932,945 @@ impl crate::component::MetadataType for PostTemplate {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PrefCenterFormEffectiveType {
+    #[default]
+    #[serde(rename = "relative")]
+    Relative,
+    #[serde(rename = "datetime")]
+    Datetime,
+}
+/// The descriptor of [`PrefCenterFormEffectiveType`].
+pub(crate) static PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PrefCenterFormEffectiveType",
+        salesforce_name: Some("PrefCenterFormEffectiveType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PrefCenterFormEffectiveType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PrefCenterFormEffectiveUnit {
+    #[default]
+    #[serde(rename = "days")]
+    Days,
+    #[serde(rename = "weeks")]
+    Weeks,
+    #[serde(rename = "months")]
+    Months,
+    #[serde(rename = "years")]
+    Years,
+}
+/// The descriptor of [`PrefCenterFormEffectiveUnit`].
+pub(crate) static PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PrefCenterFormEffectiveUnit",
+        salesforce_name: Some("PrefCenterFormEffectiveUnit"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PrefCenterFormEffectiveUnit {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ProcedureOutputResolution {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(rename = "formula", default)]
+    pub formula: String,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(
+        rename = "isInternal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_internal: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "pricingElement", default)]
+    pub pricing_element: String,
+}
+/// The descriptor of [`ProcedureOutputResolution`].
+pub(crate) static PROCEDURE_OUTPUT_RESOLUTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProcedureOutputResolution",
+        salesforce_name: Some("ProcedureOutputResolution"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "formula",
+                wire_name: "formula",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_internal",
+                wire_name: "isInternal",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "pricing_element",
+                wire_name: "pricingElement",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ProcedureOutputResolution {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PROCEDURE_OUTPUT_RESOLUTION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ProcedureOutputResolution {
+    const METADATA_TYPE_NAME: &'static str = "ProcedureOutputResolution";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ProcedurePlanCriterion {
+    #[serde(
+        rename = "actualValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub actual_value: Option<String>,
+    #[serde(rename = "dataType", default)]
+    pub data_type: String,
+    #[serde(
+        rename = "decisionTableParameter",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub decision_table_parameter: Option<String>,
+    #[serde(rename = "fieldPath", default)]
+    pub field_path: String,
+    #[serde(rename = "objectField", default)]
+    pub object_field: String,
+    #[serde(rename = "operator", default)]
+    pub operator: String,
+    #[serde(
+        rename = "procedurePlanOption",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub procedure_plan_option: Option<String>,
+    #[serde(rename = "sequence", default)]
+    pub sequence: f64,
+}
+/// The descriptor of [`ProcedurePlanCriterion`].
+pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProcedurePlanCriterion",
+        salesforce_name: Some("ProcedurePlanCriterion"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "actual_value",
+                wire_name: "actualValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "data_type",
+                wire_name: "dataType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "decision_table_parameter",
+                wire_name: "decisionTableParameter",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_path",
+                wire_name: "fieldPath",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_field",
+                wire_name: "objectField",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "operator",
+                wire_name: "operator",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_option",
+                wire_name: "procedurePlanOption",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sequence",
+                wire_name: "sequence",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ProcedurePlanCriterion {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PROCEDURE_PLAN_CRITERION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ProcedurePlanDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "primaryObject",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_object: Option<String>,
+    #[serde(
+        rename = "procedurePlanDefinitionVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub procedure_plan_definition_version: Option<Vec<ProcedurePlanDefinitionVersion>>,
+    #[serde(rename = "processType", default)]
+    pub process_type: String,
+}
+/// The descriptor of [`ProcedurePlanDefinition`].
+pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProcedurePlanDefinition",
+        salesforce_name: Some("ProcedurePlanDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "primary_object",
+                wire_name: "primaryObject",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_definition_version",
+                wire_name: "procedurePlanDefinitionVersion",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "process_type",
+                wire_name: "processType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ProcedurePlanDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PROCEDURE_PLAN_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ProcedurePlanDefinition {
+    const METADATA_TYPE_NAME: &'static str = "ProcedurePlanDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ProcedurePlanDefinitionVersion {
+    #[serde(rename = "contextDefinition", default)]
+    pub context_definition: String,
+    #[serde(
+        rename = "defaultReadContextMapping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_read_context_mapping: Option<String>,
+    #[serde(
+        rename = "defaultSaveContextMapping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_save_context_mapping: Option<String>,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(rename = "effectiveFrom", default)]
+    pub effective_from: String,
+    #[serde(
+        rename = "effectiveTo",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to: Option<String>,
+    #[serde(
+        rename = "inheritedFrom",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inherited_from: Option<String>,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "procedurePlanDefinition", default)]
+    pub procedure_plan_definition: String,
+    #[serde(
+        rename = "procedurePlanSection",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub procedure_plan_section: Option<Vec<ProcedurePlanSection>>,
+    #[serde(rename = "rank", default)]
+    pub rank: f64,
+}
+/// The descriptor of [`ProcedurePlanDefinitionVersion`].
+pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProcedurePlanDefinitionVersion",
+        salesforce_name: Some("ProcedurePlanDefinitionVersion"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "context_definition",
+                wire_name: "contextDefinition",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_read_context_mapping",
+                wire_name: "defaultReadContextMapping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_save_context_mapping",
+                wire_name: "defaultSaveContextMapping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_from",
+                wire_name: "effectiveFrom",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to",
+                wire_name: "effectiveTo",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "inherited_from",
+                wire_name: "inheritedFrom",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_definition",
+                wire_name: "procedurePlanDefinition",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_section",
+                wire_name: "procedurePlanSection",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PROCEDURE_PLAN_SECTION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "rank",
+                wire_name: "rank",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ProcedurePlanDefinitionVersion {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ProcedurePlanOption {
+    #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
+    pub apex_class: Option<String>,
+    #[serde(
+        rename = "apexClassName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub apex_class_name: Option<String>,
+    #[serde(
+        rename = "criteriaLogic",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub criteria_logic: Option<String>,
+    #[serde(
+        rename = "ctxDefinitionOutputField",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ctx_definition_output_field: Option<String>,
+    #[serde(
+        rename = "ctxMappingOutputField",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ctx_mapping_output_field: Option<String>,
+    #[serde(
+        rename = "decisionTable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub decision_table: Option<String>,
+    #[serde(
+        rename = "expressionSetApiName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expression_set_api_name: Option<String>,
+    #[serde(
+        rename = "expressionSetDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expression_set_definition: Option<String>,
+    #[serde(
+        rename = "expressionSetLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expression_set_label: Option<String>,
+    #[serde(
+        rename = "expressionSetOutputField",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expression_set_output_field: Option<String>,
+    #[serde(
+        rename = "primaryObject",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_object: Option<String>,
+    #[serde(rename = "priority", default)]
+    pub priority: f64,
+    #[serde(
+        rename = "procedurePlanCriterion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub procedure_plan_criterion: Option<Vec<ProcedurePlanCriterion>>,
+    #[serde(
+        rename = "procedurePlanSection",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub procedure_plan_section: Option<String>,
+    #[serde(
+        rename = "readContextMapping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub read_context_mapping: Option<String>,
+    #[serde(
+        rename = "saveContextMapping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub save_context_mapping: Option<String>,
+}
+/// The descriptor of [`ProcedurePlanOption`].
+pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProcedurePlanOption",
+        salesforce_name: Some("ProcedurePlanOption"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "apex_class",
+                wire_name: "apexClass",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "apex_class_name",
+                wire_name: "apexClassName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "criteria_logic",
+                wire_name: "criteriaLogic",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ctx_definition_output_field",
+                wire_name: "ctxDefinitionOutputField",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ctx_mapping_output_field",
+                wire_name: "ctxMappingOutputField",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "decision_table",
+                wire_name: "decisionTable",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expression_set_api_name",
+                wire_name: "expressionSetApiName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expression_set_definition",
+                wire_name: "expressionSetDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expression_set_label",
+                wire_name: "expressionSetLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expression_set_output_field",
+                wire_name: "expressionSetOutputField",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "primary_object",
+                wire_name: "primaryObject",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "priority",
+                wire_name: "priority",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_criterion",
+                wire_name: "procedurePlanCriterion",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PROCEDURE_PLAN_CRITERION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_section",
+                wire_name: "procedurePlanSection",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "read_context_mapping",
+                wire_name: "readContextMapping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "save_context_mapping",
+                wire_name: "saveContextMapping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ProcedurePlanOption {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PROCEDURE_PLAN_OPTION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ProcedurePlanSection {
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "isInherited", default)]
+    pub is_inherited: bool,
+    #[serde(rename = "phase", default, skip_serializing_if = "Option::is_none")]
+    pub phase: Option<String>,
+    #[serde(
+        rename = "procedurePlanOption",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub procedure_plan_option: Option<Vec<ProcedurePlanOption>>,
+    #[serde(rename = "procedurePlanVersion", default)]
+    pub procedure_plan_version: String,
+    #[serde(rename = "resolutionType", default)]
+    pub resolution_type: String,
+    #[serde(rename = "sectionType", default)]
+    pub section_type: String,
+    #[serde(rename = "sequence", default)]
+    pub sequence: f64,
+    #[serde(rename = "subSectionType", default)]
+    pub sub_section_type: String,
+}
+/// The descriptor of [`ProcedurePlanSection`].
+pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProcedurePlanSection",
+        salesforce_name: Some("ProcedurePlanSection"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_inherited",
+                wire_name: "isInherited",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "phase",
+                wire_name: "phase",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_option",
+                wire_name: "procedurePlanOption",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PROCEDURE_PLAN_OPTION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "procedure_plan_version",
+                wire_name: "procedurePlanVersion",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "resolution_type",
+                wire_name: "resolutionType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "section_type",
+                wire_name: "sectionType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sequence",
+                wire_name: "sequence",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sub_section_type",
+                wire_name: "subSectionType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ProcedurePlanSection {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PROCEDURE_PLAN_SECTION_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProviderSampleLimitTemplate {
@@ -7001,6 +13247,29 @@ impl crate::component::MetadataType for RecLifecyclCompanDef {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ReferenceWorkflowType {
+    #[default]
+    IVR,
+    #[serde(rename = "VOICE_INTEGRATION")]
+    VOICEINTEGRATION,
+}
+/// The descriptor of [`ReferenceWorkflowType`].
+pub(crate) static REFERENCE_WORKFLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ReferenceWorkflowType",
+        salesforce_name: Some("ReferenceWorkflowType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ReferenceWorkflowType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REFERENCE_WORKFLOW_TYPE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReferencedDashboard {
@@ -7309,6 +13578,837 @@ impl crate::component::MetadataType for ReferralMarketingConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ReferralReceiverConfiguration {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "omniscriptDefinition", default)]
+    pub omniscript_definition: String,
+}
+/// The descriptor of [`ReferralReceiverConfiguration`].
+pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ReferralReceiverConfiguration",
+        salesforce_name: Some("ReferralReceiverConfiguration"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "omniscript_definition",
+                wire_name: "omniscriptDefinition",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ReferralReceiverConfiguration {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ReferralReceiverConfiguration {
+    const METADATA_TYPE_NAME: &'static str = "ReferralReceiverConfiguration";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntActnDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sort_order: Option<f64>,
+}
+/// The descriptor of [`RegltCntntActnDef`].
+pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntActnDef",
+        salesforce_name: Some("RegltCntntActnDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sort_order",
+                wire_name: "sortOrder",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntActnDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_ACTN_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntActnDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntActnDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntActnTgtDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "accessLevel", default)]
+    pub access_level: String,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "parentObjectFieldName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_object_field_name: Option<String>,
+    #[serde(rename = "regltCntntActnDef", default)]
+    pub reglt_cntnt_actn_def: String,
+    #[serde(rename = "targetObjectApiName", default)]
+    pub target_object_api_name: String,
+}
+/// The descriptor of [`RegltCntntActnTgtDef`].
+pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntActnTgtDef",
+        salesforce_name: Some("RegltCntntActnTgtDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "access_level",
+                wire_name: "accessLevel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_object_field_name",
+                wire_name: "parentObjectFieldName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_actn_def",
+                wire_name: "regltCntntActnDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_object_api_name",
+                wire_name: "targetObjectApiName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntActnTgtDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntActnTgtDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntActnTgtDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntPolicyDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "regltCntntActnDef", default)]
+    pub reglt_cntnt_actn_def: String,
+    #[serde(rename = "regltCntntProcStsDef", default)]
+    pub reglt_cntnt_proc_sts_def: String,
+    #[serde(rename = "regltCntntRoleDef", default)]
+    pub reglt_cntnt_role_def: String,
+}
+/// The descriptor of [`RegltCntntPolicyDef`].
+pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntPolicyDef",
+        salesforce_name: Some("RegltCntntPolicyDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_actn_def",
+                wire_name: "regltCntntActnDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_proc_sts_def",
+                wire_name: "regltCntntProcStsDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_role_def",
+                wire_name: "regltCntntRoleDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntPolicyDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REGLT_CNTNT_POLICY_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntPolicyDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntPolicyDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntProcDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`RegltCntntProcDef`].
+pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntProcDef",
+        salesforce_name: Some("RegltCntntProcDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntProcDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_PROC_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntProcDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntProcDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntProcStsDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "processStage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub process_stage: Option<String>,
+    #[serde(rename = "regltCntntProcDef", default)]
+    pub reglt_cntnt_proc_def: String,
+    #[serde(rename = "regltCntntStsDef", default)]
+    pub reglt_cntnt_sts_def: String,
+    #[serde(rename = "sortOrder", default)]
+    pub sort_order: f64,
+}
+/// The descriptor of [`RegltCntntProcStsDef`].
+pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntProcStsDef",
+        salesforce_name: Some("RegltCntntProcStsDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "process_stage",
+                wire_name: "processStage",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_proc_def",
+                wire_name: "regltCntntProcDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_sts_def",
+                wire_name: "regltCntntStsDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sort_order",
+                wire_name: "sortOrder",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntProcStsDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntProcStsDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntProcStsDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntRoleDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "roleType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub role_type: Option<RegltCntntRoleType>,
+    #[serde(
+        rename = "sourceSystemIdentifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_system_identifier: Option<String>,
+    #[serde(
+        rename = "sourceSystemName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_system_name: Option<String>,
+}
+/// The descriptor of [`RegltCntntRoleDef`].
+pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntRoleDef",
+        salesforce_name: Some("RegltCntntRoleDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "role_type",
+                wire_name: "roleType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &REGLT_CNTNT_ROLE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "source_system_identifier",
+                wire_name: "sourceSystemIdentifier",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "source_system_name",
+                wire_name: "sourceSystemName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntRoleDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_ROLE_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntRoleDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntRoleDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum RegltCntntRoleType {
+    #[default]
+    Owner,
+}
+/// The descriptor of [`RegltCntntRoleType`].
+pub(crate) static REGLT_CNTNT_ROLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntRoleType",
+        salesforce_name: Some("RegltCntntRoleType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for RegltCntntRoleType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REGLT_CNTNT_ROLE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntStsDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`RegltCntntStsDef`].
+pub(crate) static REGLT_CNTNT_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntStsDef",
+        salesforce_name: Some("RegltCntntStsDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntStsDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_STS_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntStsDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntStsDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RegltCntntTypeRoleDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "regltCntntRoleDef", default)]
+    pub reglt_cntnt_role_def: String,
+    #[serde(rename = "regltCntntTypeDef", default)]
+    pub reglt_cntnt_type_def: String,
+}
+/// The descriptor of [`RegltCntntTypeRoleDef`].
+pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RegltCntntTypeRoleDef",
+        salesforce_name: Some("RegltCntntTypeRoleDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_role_def",
+                wire_name: "regltCntntRoleDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reglt_cntnt_type_def",
+                wire_name: "regltCntntTypeDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RegltCntntTypeRoleDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RegltCntntTypeRoleDef {
+    const METADATA_TYPE_NAME: &'static str = "RegltCntntTypeRoleDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum RelatedOnboardingDataObjRole {
+    #[default]
+    Parent,
+    Child,
+}
+/// The descriptor of [`RelatedOnboardingDataObjRole`].
+pub(crate) static RELATED_ONBOARDING_DATA_OBJ_ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RelatedOnboardingDataObjRole",
+        salesforce_name: Some("RelatedOnboardingDataObjRole"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for RelatedOnboardingDataObjRole {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RELATED_ONBOARDING_DATA_OBJ_ROLE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelationshipGraphDefVersion {
     #[serde(rename = "graphDefinition", default)]
     pub graph_definition: String,
@@ -7428,6 +14528,196 @@ impl crate::descriptor::Described for RelationshipGraphDefinition {
 }
 impl crate::component::MetadataType for RelationshipGraphDefinition {
     const METADATA_TYPE_NAME: &'static str = "RelationshipGraphDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RetrievalSummaryDefField {
+    #[serde(rename = "field", default)]
+    pub field: String,
+    #[serde(rename = "sequenceNumber", default)]
+    pub sequence_number: f64,
+}
+/// The descriptor of [`RetrievalSummaryDefField`].
+pub(crate) static RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RetrievalSummaryDefField",
+        salesforce_name: Some("RetrievalSummaryDefField"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field",
+                wire_name: "field",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sequence_number",
+                wire_name: "sequenceNumber",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RetrievalSummaryDefField {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RetrievalSummaryDefObject {
+    #[serde(rename = "recordAggregationDefinition", default)]
+    pub record_aggregation_definition: String,
+    #[serde(
+        rename = "retrievalSummaryDefFields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retrieval_summary_def_fields: Option<Vec<RetrievalSummaryDefField>>,
+    #[serde(rename = "sequenceNumber", default)]
+    pub sequence_number: f64,
+}
+/// The descriptor of [`RetrievalSummaryDefObject`].
+pub(crate) static RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RetrievalSummaryDefObject",
+        salesforce_name: Some("RetrievalSummaryDefObject"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_aggregation_definition",
+                wire_name: "recordAggregationDefinition",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "retrieval_summary_def_fields",
+                wire_name: "retrievalSummaryDefFields",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sequence_number",
+                wire_name: "sequenceNumber",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RetrievalSummaryDefObject {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RetrievalSummaryDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "retrievalSummaryDefFields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retrieval_summary_def_fields: Option<Vec<RetrievalSummaryDefField>>,
+    #[serde(
+        rename = "retrievalSummaryDefObjects",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retrieval_summary_def_objects: Option<Vec<RetrievalSummaryDefObject>>,
+    #[serde(rename = "rootObject", default)]
+    pub root_object: String,
+}
+/// The descriptor of [`RetrievalSummaryDefinition`].
+pub(crate) static RETRIEVAL_SUMMARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RetrievalSummaryDefinition",
+        salesforce_name: Some("RetrievalSummaryDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "retrieval_summary_def_fields",
+                wire_name: "retrievalSummaryDefFields",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "retrieval_summary_def_objects",
+                wire_name: "retrievalSummaryDefObjects",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "root_object",
+                wire_name: "rootObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RetrievalSummaryDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RETRIEVAL_SUMMARY_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RetrievalSummaryDefinition {
+    const METADATA_TYPE_NAME: &'static str = "RetrievalSummaryDefinition";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -7606,6 +14896,272 @@ pub(crate) static SCOPED_ACCESS_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
     };
 impl crate::descriptor::Described for ScopedAccessRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCOPED_ACCESS_RULE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ScoreCategory {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "categoryName", default)]
+    pub category_name: String,
+    #[serde(rename = "description", default)]
+    pub description: String,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(rename = "iconUrl", default)]
+    pub icon_url: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "parentCategoryId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_category_id: Option<String>,
+    #[serde(
+        rename = "scoreCategoryCalcInsights",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub score_category_calc_insights: Option<Vec<ScoreCategoryCalcInsight>>,
+    #[serde(
+        rename = "scoreRangeClassifications",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub score_range_classifications: Option<Vec<ScoreRangeClassification>>,
+}
+/// The descriptor of [`ScoreCategory`].
+pub(crate) static SCORE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ScoreCategory",
+        salesforce_name: Some("ScoreCategory"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "category_name",
+                wire_name: "categoryName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "icon_url",
+                wire_name: "iconUrl",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_category_id",
+                wire_name: "parentCategoryId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "score_category_calc_insights",
+                wire_name: "scoreCategoryCalcInsights",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "score_range_classifications",
+                wire_name: "scoreRangeClassifications",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SCORE_RANGE_CLASSIFICATION_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ScoreCategory {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCORE_CATEGORY_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ScoreCategory {
+    const METADATA_TYPE_NAME: &'static str = "ScoreCategory";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ScoreCategoryCalcInsight {
+    #[serde(rename = "insightDateFieldName", default)]
+    pub insight_date_field_name: String,
+    #[serde(rename = "insightName", default)]
+    pub insight_name: String,
+    #[serde(rename = "insightScoreFieldName", default)]
+    pub insight_score_field_name: String,
+    #[serde(rename = "insightSubjectFieldName", default)]
+    pub insight_subject_field_name: String,
+}
+/// The descriptor of [`ScoreCategoryCalcInsight`].
+pub(crate) static SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ScoreCategoryCalcInsight",
+        salesforce_name: Some("ScoreCategoryCalcInsight"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "insight_date_field_name",
+                wire_name: "insightDateFieldName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "insight_name",
+                wire_name: "insightName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "insight_score_field_name",
+                wire_name: "insightScoreFieldName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "insight_subject_field_name",
+                wire_name: "insightSubjectFieldName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ScoreCategoryCalcInsight {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ScoreRangeClassification {
+    #[serde(rename = "classificationName", default)]
+    pub classification_name: String,
+    #[serde(rename = "colorHexadecimalCode", default)]
+    pub color_hexadecimal_code: String,
+    #[serde(rename = "rangeEndValue", default)]
+    pub range_end_value: f64,
+    #[serde(rename = "rangeStartValue", default)]
+    pub range_start_value: f64,
+}
+/// The descriptor of [`ScoreRangeClassification`].
+pub(crate) static SCORE_RANGE_CLASSIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ScoreRangeClassification",
+        salesforce_name: Some("ScoreRangeClassification"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "classification_name",
+                wire_name: "classificationName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "color_hexadecimal_code",
+                wire_name: "colorHexadecimalCode",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "range_end_value",
+                wire_name: "rangeEndValue",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "range_start_value",
+                wire_name: "rangeStartValue",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ScoreRangeClassification {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SCORE_RANGE_CLASSIFICATION_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -7852,6 +15408,755 @@ impl crate::descriptor::Described for SecuritySignalWorkspace {
 }
 impl crate::component::MetadataType for SecuritySignalWorkspace {
     const METADATA_TYPE_NAME: &'static str = "SecuritySignalWorkspace";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SrvcMgmtCollabAppChannelType {
+    #[default]
+    Teams,
+}
+/// The descriptor of [`SrvcMgmtCollabAppChannelType`].
+pub(crate) static SRVC_MGMT_COLLAB_APP_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SrvcMgmtCollabAppChannelType",
+        salesforce_name: Some("SrvcMgmtCollabAppChannelType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SrvcMgmtCollabAppChannelType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SRVC_MGMT_COLLAB_APP_CHANNEL_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SrvcMgmtCollabAppFldDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "displayOrder", default)]
+    pub display_order: f64,
+    #[serde(rename = "fieldApiName", default)]
+    pub field_api_name: String,
+    #[serde(rename = "fieldLabel", default)]
+    pub field_label: String,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "srvcMgmtCollabAppObjDef", default)]
+    pub srvc_mgmt_collab_app_obj_def: String,
+}
+/// The descriptor of [`SrvcMgmtCollabAppFldDef`].
+pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SrvcMgmtCollabAppFldDef",
+        salesforce_name: Some("SrvcMgmtCollabAppFldDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_order",
+                wire_name: "displayOrder",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_api_name",
+                wire_name: "fieldApiName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_label",
+                wire_name: "fieldLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "srvc_mgmt_collab_app_obj_def",
+                wire_name: "srvcMgmtCollabAppObjDef",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SrvcMgmtCollabAppFldDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SrvcMgmtCollabAppFldDef {
+    const METADATA_TYPE_NAME: &'static str = "SrvcMgmtCollabAppFldDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SrvcMgmtCollabAppObjDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "collaborationChannel", default)]
+    pub collaboration_channel: CollabAppObjCollabAppType,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "objectApiName", default)]
+    pub object_api_name: String,
+    #[serde(rename = "tabName", default)]
+    pub tab_name: String,
+    #[serde(rename = "targetApplication", default)]
+    pub target_application: CollabAppObjTargetApplication,
+}
+/// The descriptor of [`SrvcMgmtCollabAppObjDef`].
+pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SrvcMgmtCollabAppObjDef",
+        salesforce_name: Some("SrvcMgmtCollabAppObjDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "collaboration_channel",
+                wire_name: "collaborationChannel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_api_name",
+                wire_name: "objectApiName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "tab_name",
+                wire_name: "tabName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_application",
+                wire_name: "targetApplication",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SrvcMgmtCollabAppObjDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SrvcMgmtCollabAppObjDef {
+    const METADATA_TYPE_NAME: &'static str = "SrvcMgmtCollabAppObjDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SrvcMgmtCollabAppRefObjType {
+    #[default]
+    Incident,
+    Problem,
+    ChangeRequest,
+    Release,
+    Case,
+    Knowledge,
+    ServiceRequest,
+}
+/// The descriptor of [`SrvcMgmtCollabAppRefObjType`].
+pub(crate) static SRVC_MGMT_COLLAB_APP_REF_OBJ_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SrvcMgmtCollabAppRefObjType",
+        salesforce_name: Some("SrvcMgmtCollabAppRefObjType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SrvcMgmtCollabAppRefObjType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SRVC_MGMT_COLLAB_APP_REF_OBJ_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SrvcMgmtObjCollabAppCnfg {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "collabApplication", default)]
+    pub collab_application: SrvcMgmtCollabAppChannelType,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "refObjRecPageLayout",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ref_obj_rec_page_layout: Option<String>,
+    #[serde(
+        rename = "refObjRecordType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ref_obj_record_type: Option<String>,
+    #[serde(rename = "referenceObject", default)]
+    pub reference_object: SrvcMgmtCollabAppRefObjType,
+    #[serde(rename = "targetApplication", default)]
+    pub target_application: String,
+}
+/// The descriptor of [`SrvcMgmtObjCollabAppCnfg`].
+pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SrvcMgmtObjCollabAppCnfg",
+        salesforce_name: Some("SrvcMgmtObjCollabAppCnfg"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "collab_application",
+                wire_name: "collabApplication",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SRVC_MGMT_COLLAB_APP_CHANNEL_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ref_obj_rec_page_layout",
+                wire_name: "refObjRecPageLayout",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ref_obj_record_type",
+                wire_name: "refObjRecordType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_object",
+                wire_name: "referenceObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SRVC_MGMT_COLLAB_APP_REF_OBJ_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_application",
+                wire_name: "targetApplication",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SrvcMgmtObjCollabAppCnfg {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SrvcMgmtObjCollabAppCnfg {
+    const METADATA_TYPE_NAME: &'static str = "SrvcMgmtObjCollabAppCnfg";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum StationaryAssetType {
+    #[default]
+    CommercialBuilding,
+    DataCenter,
+}
+/// The descriptor of [`StationaryAssetType`].
+pub(crate) static STATIONARY_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "StationaryAssetType",
+        salesforce_name: Some("StationaryAssetType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for StationaryAssetType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &STATIONARY_ASSET_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct StnryAssetEnvSrcCnfg {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "recordType", default)]
+    pub record_type: String,
+    #[serde(rename = "stationaryAssetType", default)]
+    pub stationary_asset_type: StationaryAssetType,
+}
+/// The descriptor of [`StnryAssetEnvSrcCnfg`].
+pub(crate) static STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "StnryAssetEnvSrcCnfg",
+        salesforce_name: Some("StnryAssetEnvSrcCnfg"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_type",
+                wire_name: "recordType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "stationary_asset_type",
+                wire_name: "stationaryAssetType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &STATIONARY_ASSET_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for StnryAssetEnvSrcCnfg {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for StnryAssetEnvSrcCnfg {
+    const METADATA_TYPE_NAME: &'static str = "StnryAssetEnvSrcCnfg";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SustainabilityUom {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isProductUom",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_product_uom: Option<bool>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(
+        rename = "isStationaryAssetUom",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_stationary_asset_uom: Option<bool>,
+    #[serde(
+        rename = "isVehicleAssetUom",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_vehicle_asset_uom: Option<bool>,
+    #[serde(
+        rename = "isWasteUom",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_waste_uom: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "unitType", default)]
+    pub unit_type: UnitType,
+}
+/// The descriptor of [`SustainabilityUom`].
+pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SustainabilityUom",
+        salesforce_name: Some("SustainabilityUom"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_product_uom",
+                wire_name: "isProductUom",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_stationary_asset_uom",
+                wire_name: "isStationaryAssetUom",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_vehicle_asset_uom",
+                wire_name: "isVehicleAssetUom",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_waste_uom",
+                wire_name: "isWasteUom",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unit_type",
+                wire_name: "unitType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &UNIT_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SustainabilityUom {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUSTAINABILITY_UOM_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SustainabilityUom {
+    const METADATA_TYPE_NAME: &'static str = "SustainabilityUom";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SustnUomConversion {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "conversionFactor", default)]
+    pub conversion_factor: f64,
+    #[serde(rename = "fuelType", default, skip_serializing_if = "Option::is_none")]
+    pub fuel_type: Option<String>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(
+        rename = "masterLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_label: Option<String>,
+    #[serde(rename = "sourceUom", default)]
+    pub source_uom: String,
+    #[serde(rename = "targetUom", default)]
+    pub target_uom: String,
+    #[serde(rename = "uomsKey", default, skip_serializing_if = "Option::is_none")]
+    pub uoms_key: Option<String>,
+}
+/// The descriptor of [`SustnUomConversion`].
+pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SustnUomConversion",
+        salesforce_name: Some("SustnUomConversion"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "conversion_factor",
+                wire_name: "conversionFactor",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "fuel_type",
+                wire_name: "fuelType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "source_uom",
+                wire_name: "sourceUom",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_uom",
+                wire_name: "targetUom",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "uoms_key",
+                wire_name: "uomsKey",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SustnUomConversion {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUSTN_UOM_CONVERSION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SustnUomConversion {
+    const METADATA_TYPE_NAME: &'static str = "SustnUomConversion";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -8227,6 +16532,227 @@ impl crate::descriptor::Described for TimelineObjectDefinition {
 }
 impl crate::component::MetadataType for TimelineObjectDefinition {
     const METADATA_TYPE_NAME: &'static str = "TimelineObjectDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum UnitType {
+    #[default]
+    Volume,
+    Weight,
+    Energy,
+    Other,
+}
+/// The descriptor of [`UnitType`].
+pub(crate) static UNIT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "UnitType",
+        salesforce_name: Some("UnitType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for UnitType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UNIT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum UnsubscribeActionType {
+    #[default]
+    #[serde(rename = "default")]
+    Default,
+    #[serde(rename = "event")]
+    Event,
+}
+/// The descriptor of [`UnsubscribeActionType`].
+pub(crate) static UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "UnsubscribeActionType",
+        salesforce_name: Some("UnsubscribeActionType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for UnsubscribeActionType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum UnsubscribeInputType {
+    #[default]
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "panel_with_button")]
+    PanelWithButton,
+    #[serde(rename = "checkbox")]
+    Checkbox,
+}
+/// The descriptor of [`UnsubscribeInputType`].
+pub(crate) static UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "UnsubscribeInputType",
+        salesforce_name: Some("UnsubscribeInputType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for UnsubscribeInputType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum Vendor {
+    #[default]
+    DocuSign,
+}
+/// The descriptor of [`Vendor`].
+pub(crate) static VENDOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "Vendor",
+        salesforce_name: Some("Vendor"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for Vendor {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VENDOR_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct VoceEngmtMediaLblObjAsgnt {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "referenceObject",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_object: Option<String>,
+    #[serde(
+        rename = "referencePageUrl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_page_url: Option<String>,
+    #[serde(
+        rename = "referenceWorkflowName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_workflow_name: Option<String>,
+    #[serde(rename = "referenceWorkflowType", default)]
+    pub reference_workflow_type: ReferenceWorkflowType,
+    #[serde(rename = "voiceEngagementMediaUsage", default)]
+    pub voice_engagement_media_usage: String,
+}
+/// The descriptor of [`VoceEngmtMediaLblObjAsgnt`].
+pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "VoceEngmtMediaLblObjAsgnt",
+        salesforce_name: Some("VoceEngmtMediaLblObjAsgnt"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "uncategorized",
+        feature: "uncategorized",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "id",
+                wire_name: "id",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_object",
+                wire_name: "referenceObject",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_page_url",
+                wire_name: "referencePageUrl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_workflow_name",
+                wire_name: "referenceWorkflowName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_workflow_type",
+                wire_name: "referenceWorkflowType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &REFERENCE_WORKFLOW_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "voice_engagement_media_usage",
+                wire_name: "voiceEngagementMediaUsage",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for VoceEngmtMediaLblObjAsgnt {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for VoceEngmtMediaLblObjAsgnt {
+    const METADATA_TYPE_NAME: &'static str = "VoceEngmtMediaLblObjAsgnt";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }

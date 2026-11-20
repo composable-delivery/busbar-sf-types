@@ -8,7 +8,7 @@
 //! |---|---|---|
 //! | 1. read the declarations | [`DeclaredSchema`](crate::declarations::DeclaredSchema) | the structs, fields and enums the generator writes |
 //! | 2. read each WSDL | [`Wsdl`] | its named complex types, its enumerations, its API version |
-//! | 3. unite the WSDL files | [`WsdlUnion`] | one set of declarations; a name declared differently is listed |
+//! | 3. unite the WSDL files | [`WsdlUnion`] | one set of declarations, each type's elements and each enumeration's values merged across files; an element declared differently is listed |
 //! | 4. compare | [`Comparison`] | the [`SchemaAdditions`] and the [`Disagreement`]s |
 //! | 5. write | [`SchemaAdditionsCommand`] | the JSON of [`SchemaAdditions`] |
 //!
@@ -24,4 +24,4 @@ mod wsdl;
 pub use additions::{AddedType, Element, NumericKind, SchemaAdditions, Source, XSD_SCALARS};
 pub use command::{SchemaAdditionsCommand, SchemaAdditionsError};
 pub use comparison::{Comparison, Disagreement};
-pub use wsdl::{DeclarationKind, Redeclared, Wsdl, WsdlReadError, WsdlType, WsdlUnion};
+pub use wsdl::{Redeclared, Wsdl, WsdlReadError, WsdlType, WsdlUnion};

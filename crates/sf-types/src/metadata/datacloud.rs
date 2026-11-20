@@ -169,6 +169,74 @@ impl crate::descriptor::Described for DMItemFilterOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DataAction {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`DataAction`].
+pub(crate) static DATA_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DataAction",
+        salesforce_name: Some("DataAction"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::datacloud",
+        feature: "datacloud",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for DataAction {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_ACTION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DataAction {
+    const METADATA_TYPE_NAME: &'static str = "DataAction";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DataActionTarget {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`DataActionTarget`].
+pub(crate) static DATA_ACTION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DataActionTarget",
+        salesforce_name: Some("DataActionTarget"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::datacloud",
+        feature: "datacloud",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for DataActionTarget {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_ACTION_TARGET_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DataActionTarget {
+    const METADATA_TYPE_NAME: &'static str = "DataActionTarget";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataCalcInsightTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -232,6 +300,29 @@ pub struct DataCalcInsightTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
+    #[serde(rename = "dialect", default, skip_serializing_if = "Option::is_none")]
+    pub dialect: Option<String>,
+    #[serde(
+        rename = "originalBuilderExpression",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub original_builder_expression: Option<String>,
+    #[serde(
+        rename = "originalExpression",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub original_expression: Option<String>,
+    #[serde(rename = "tokenMap", default, skip_serializing_if = "Option::is_none")]
+    pub token_map: Option<String>,
+    #[serde(
+        rename = "tokenizationVersion",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tokenization_version: Option<f64>,
 }
 /// The descriptor of [`DataCalcInsightTemplate`].
 pub(crate) static DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -383,6 +474,51 @@ pub(crate) static DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_version",
                 wire_name: "templateVersion",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "dialect",
+                wire_name: "dialect",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "original_builder_expression",
+                wire_name: "originalBuilderExpression",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "original_expression",
+                wire_name: "originalExpression",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "token_map",
+                wire_name: "tokenMap",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "tokenization_version",
+                wire_name: "tokenizationVersion",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -1877,6 +2013,40 @@ impl crate::component::MetadataType for DataConnectorS3 {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DataGraph {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`DataGraph`].
+pub(crate) static DATA_GRAPH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DataGraph",
+        salesforce_name: Some("DataGraph"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::datacloud",
+        feature: "datacloud",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for DataGraph {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_GRAPH_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DataGraph {
+    const METADATA_TYPE_NAME: &'static str = "DataGraph";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum DataImportDataExtractMethods {
@@ -2220,6 +2390,40 @@ impl crate::descriptor::Described for DataKitObjectTemplate {
 }
 impl crate::component::MetadataType for DataKitObjectTemplate {
     const METADATA_TYPE_NAME: &'static str = "DataKitObjectTemplate";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DataLakeObject {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`DataLakeObject`].
+pub(crate) static DATA_LAKE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DataLakeObject",
+        salesforce_name: Some("DataLakeObject"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::datacloud",
+        feature: "datacloud",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for DataLakeObject {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_LAKE_OBJECT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DataLakeObject {
+    const METADATA_TYPE_NAME: &'static str = "DataLakeObject";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -3483,6 +3687,10 @@ pub enum DataMaskLocale {
     TrTR,
     #[serde(rename = "uk_UA")]
     UkUA,
+    #[serde(rename = "th_TH")]
+    ThTH,
+    #[serde(rename = "zh_TW")]
+    ZhTW,
 }
 /// The descriptor of [`DataMaskLocale`].
 pub(crate) static DATA_MASK_LOCALE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3780,6 +3988,40 @@ pub(crate) static DATA_MASK_RUN_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDes
 impl crate::descriptor::Described for DataMaskRunFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DATA_MASK_RUN_FREQUENCY_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DataModelObject {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`DataModelObject`].
+pub(crate) static DATA_MODEL_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DataModelObject",
+        salesforce_name: Some("DataModelObject"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::datacloud",
+        feature: "datacloud",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for DataModelObject {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MODEL_OBJECT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DataModelObject {
+    const METADATA_TYPE_NAME: &'static str = "DataModelObject";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -4617,6 +4859,13 @@ pub struct DataSourceField {
     pub usage_tag: Option<crate::common::UsageTag>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: f64,
+    #[serde(
+        rename = "isKeyQualifierFromSource",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_key_qualifier_from_source: Option<bool>,
 }
 /// The descriptor of [`DataSourceField`].
 pub(crate) static DATA_SOURCE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4817,6 +5066,15 @@ pub(crate) static DATA_SOURCE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_key_qualifier_from_source",
+                wire_name: "isKeyQualifierFromSource",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
                 ),
             },
         ],
@@ -5327,6 +5585,40 @@ impl crate::descriptor::Described for DataSrcDataModelFieldMap {
 }
 impl crate::component::MetadataType for DataSrcDataModelFieldMap {
     const METADATA_TYPE_NAME: &'static str = "DataSrcDataModelFieldMap";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DataStreamBundle {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`DataStreamBundle`].
+pub(crate) static DATA_STREAM_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DataStreamBundle",
+        salesforce_name: Some("DataStreamBundle"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::datacloud",
+        feature: "datacloud",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for DataStreamBundle {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_STREAM_BUNDLE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DataStreamBundle {
+    const METADATA_TYPE_NAME: &'static str = "DataStreamBundle";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -5928,6 +6220,40 @@ impl crate::descriptor::Described for DataStreamTemplate {
 }
 impl crate::component::MetadataType for DataStreamTemplate {
     const METADATA_TYPE_NAME: &'static str = "DataStreamTemplate";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DataTransform {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`DataTransform`].
+pub(crate) static DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DataTransform",
+        salesforce_name: Some("DataTransform"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::datacloud",
+        feature: "datacloud",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for DataTransform {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_TRANSFORM_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DataTransform {
+    const METADATA_TYPE_NAME: &'static str = "DataTransform";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }

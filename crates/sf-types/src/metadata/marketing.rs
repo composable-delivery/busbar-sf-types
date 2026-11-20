@@ -34,6 +34,8 @@ pub struct Audience {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default_audience: Option<bool>,
+    #[serde(rename = "targets", default, skip_serializing_if = "Option::is_none")]
+    pub targets: Option<PersonalizationTargetInfos>,
 }
 /// The descriptor of [`Audience`].
 pub(crate) static AUDIENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -118,6 +120,15 @@ pub(crate) static AUDIENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "targets",
+                wire_name: "targets",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PERSONALIZATION_TARGET_INFOS_DESCRIPTOR,
+                )),
             },
         ],
     };
@@ -614,6 +625,75 @@ impl crate::descriptor::Described for FormulaFilterType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MarketSegment {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`MarketSegment`].
+pub(crate) static MARKET_SEGMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MarketSegment",
+        salesforce_name: Some("MarketSegment"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::marketing",
+        feature: "marketing",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for MarketSegment {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MARKET_SEGMENT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MarketSegment {
+    const METADATA_TYPE_NAME: &'static str = "MarketSegment";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MarketSegmentActivation {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`MarketSegmentActivation`].
+pub(crate) static MARKET_SEGMENT_ACTIVATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MarketSegmentActivation",
+        salesforce_name: Some("MarketSegmentActivation"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::marketing",
+        feature: "marketing",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for MarketSegmentActivation {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MARKET_SEGMENT_ACTIVATION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MarketSegmentActivation {
+    const METADATA_TYPE_NAME: &'static str = "MarketSegmentActivation";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketSegmentDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -754,6 +834,381 @@ pub(crate) static MARKET_SEGMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
     };
 impl crate::descriptor::Described for MarketSegmentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MARKET_SEGMENT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MarketingAppExtAction {
+    #[serde(rename = "actionName", default)]
+    pub action_name: String,
+    #[serde(
+        rename = "actionParams",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub action_params: Option<String>,
+    #[serde(
+        rename = "actionSchema",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub action_schema: Option<String>,
+    #[serde(rename = "actionSelector", default)]
+    pub action_selector: String,
+    #[serde(rename = "apiName", default)]
+    pub api_name: String,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(rename = "marketingAppExtension", default)]
+    pub marketing_app_extension: String,
+}
+/// The descriptor of [`MarketingAppExtAction`].
+pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MarketingAppExtAction",
+        salesforce_name: Some("MarketingAppExtAction"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::marketing",
+        feature: "marketing",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_name",
+                wire_name: "actionName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_params",
+                wire_name: "actionParams",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_schema",
+                wire_name: "actionSchema",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_selector",
+                wire_name: "actionSelector",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "api_name",
+                wire_name: "apiName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "marketing_app_extension",
+                wire_name: "marketingAppExtension",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MarketingAppExtAction {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MARKETING_APP_EXT_ACTION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MarketingAppExtActivity {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "endpointUrl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub endpoint_url: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "marketingAppExtension", default)]
+    pub marketing_app_extension: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`MarketingAppExtActivity`].
+pub(crate) static MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MarketingAppExtActivity",
+        salesforce_name: Some("MarketingAppExtActivity"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::marketing",
+        feature: "marketing",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "endpoint_url",
+                wire_name: "endpointUrl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "marketing_app_extension",
+                wire_name: "marketingAppExtension",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MarketingAppExtActivity {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MarketingAppExtActivity {
+    const METADATA_TYPE_NAME: &'static str = "MarketingAppExtActivity";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MarketingAppExtension {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(
+        rename = "marketingAppExtActions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub marketing_app_ext_actions: Option<Vec<MarketingAppExtAction>>,
+    #[serde(
+        rename = "marketingAppExtActivities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub marketing_app_ext_activities: Option<Vec<MarketingAppExtActivity>>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`MarketingAppExtension`].
+pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MarketingAppExtension",
+        salesforce_name: Some("MarketingAppExtension"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::marketing",
+        feature: "marketing",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "marketing_app_ext_actions",
+                wire_name: "marketingAppExtActions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &MARKETING_APP_EXT_ACTION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "marketing_app_ext_activities",
+                wire_name: "marketingAppExtActivities",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MarketingAppExtension {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MARKETING_APP_EXTENSION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MarketingAppExtension {
+    const METADATA_TYPE_NAME: &'static str = "MarketingAppExtension";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -962,6 +1417,12 @@ pub struct MarketingHierarchyNodeDef {
     pub label: String,
     #[serde(rename = "sequence", default)]
     pub sequence: f64,
+    #[serde(
+        rename = "associatedObjectType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub associated_object_type: Option<String>,
 }
 /// The descriptor of [`MarketingHierarchyNodeDef`].
 pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1018,6 +1479,15 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "associated_object_type",
+                wire_name: "associatedObjectType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
                 ),
             },
         ],
@@ -2051,4 +2521,102 @@ pub(crate) static MKT_HIERARCHY_GROUP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::
 impl crate::descriptor::Described for MktHierarchyGroupUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_HIERARCHY_GROUP_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct PersonalizationTargetInfo {
+    #[serde(rename = "groupName", default)]
+    pub group_name: String,
+    #[serde(
+        rename = "priority",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub priority: Option<f64>,
+    #[serde(rename = "targetType", default)]
+    pub target_type: String,
+    #[serde(rename = "targetValue", default)]
+    pub target_value: String,
+}
+/// The descriptor of [`PersonalizationTargetInfo`].
+pub(crate) static PERSONALIZATION_TARGET_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PersonalizationTargetInfo",
+        salesforce_name: Some("PersonalizationTargetInfo"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::marketing",
+        feature: "marketing",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "group_name",
+                wire_name: "groupName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "priority",
+                wire_name: "priority",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_type",
+                wire_name: "targetType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_value",
+                wire_name: "targetValue",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for PersonalizationTargetInfo {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PERSONALIZATION_TARGET_INFO_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct PersonalizationTargetInfos {
+    #[serde(rename = "target", default, skip_serializing_if = "Option::is_none")]
+    pub target: Option<Vec<PersonalizationTargetInfo>>,
+}
+/// The descriptor of [`PersonalizationTargetInfos`].
+pub(crate) static PERSONALIZATION_TARGET_INFOS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PersonalizationTargetInfos",
+        salesforce_name: Some("PersonalizationTargetInfos"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::marketing",
+        feature: "marketing",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "target",
+            wire_name: "target",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::List,
+            target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                &PERSONALIZATION_TARGET_INFO_DESCRIPTOR,
+            )),
+        }],
+    };
+impl crate::descriptor::Described for PersonalizationTargetInfos {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PERSONALIZATION_TARGET_INFOS_DESCRIPTOR;
 }

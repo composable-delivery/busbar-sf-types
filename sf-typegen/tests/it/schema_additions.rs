@@ -5,8 +5,8 @@
 use crate::generated::{fixture, package, sources};
 use sf_typegen::declarations::{DeclarationSource, DeclaredSchema};
 use sf_typegen::schema_additions::{
-    Comparison, DeclarationKind, Disagreement, Element, NumericKind, Redeclared, SchemaAdditions,
-    Source, Wsdl, WsdlReadError, WsdlUnion,
+    Comparison, Disagreement, Element, NumericKind, Redeclared, SchemaAdditions, Source, Wsdl,
+    WsdlReadError, WsdlUnion,
 };
 use std::path::PathBuf;
 
@@ -183,34 +183,120 @@ fn the_union_of_two_files_holds_what_each_declares() {
     );
 }
 
-#[test]
-fn a_name_declared_differently_in_two_files_is_reported_and_the_first_file_wins() {
-    let comparison = both();
-    assert!(comparison
-        .disagreements
-        .contains(&Disagreement::Redeclared(Redeclared {
-            name: "Gadget".to_owned(),
-            kind: DeclarationKind::ComplexType,
-            kept: FIRST.to_owned(),
-            dropped: SECOND.to_owned(),
-        })));
-    let gadget = &comparison.additions.types["Gadget"];
-    assert!(gadget.elements.iter().any(|e| e.name == "blob"));
-    assert!(!gadget.elements.iter().any(|e| e.name == "extra"));
-    let redeclared = comparison
-        .disagreements
-        .iter()
-        .filter(|d| matches!(d, Disagreement::Redeclared(_)))
-        .count();
-    assert_eq!(redeclared, 1, "Mode is declared the same in both files");
+const THIRD: &str = "third file";
+
+fn names(elements: &[Element]) -> Vec<&str> {
+    elements.iter().map(|e| e.name.as_str()).collect()
 }
 
 #[test]
-fn the_precedence_follows_the_order_the_files_are_given() {
+fn a_type_declared_in_two_files_has_the_elements_of_both_the_first_files_first() {
+    let comparison = both();
+    let gadget = &comparison.additions.types["Gadget"];
+    assert_eq!(
+        names(&gadget.elements),
+        ["blob", "made", "model", "price", "widgets", "extra"],
+        "the first file's elements in its order, then the one only the second file has"
+    );
+    assert!(
+        !comparison
+            .disagreements
+            .iter()
+            .any(|d| matches!(d, Disagreement::Redeclared(_))),
+        "the second file's Gadget is a subset in everything but one element, which agrees: {:?}",
+        comparison.disagreements
+    );
+}
+
+#[test]
+fn the_order_the_files_are_given_decides_the_order_of_the_elements() {
     let comparison = compare(&[("second.wsdl", SECOND), ("first.wsdl", FIRST)]);
     let gadget = &comparison.additions.types["Gadget"];
-    assert!(gadget.elements.iter().any(|e| e.name == "extra"));
-    assert!(!gadget.elements.iter().any(|e| e.name == "blob"));
+    assert_eq!(
+        names(&gadget.elements),
+        ["extra", "model", "blob", "made", "price", "widgets"]
+    );
+}
+
+#[test]
+fn an_enumeration_declared_in_several_files_has_the_values_of_all_the_first_files_first() {
+    let additions = compare(&[
+        ("first.wsdl", FIRST),
+        ("second.wsdl", SECOND),
+        ("third.wsdl", THIRD),
+    ])
+    .additions;
+    assert_eq!(
+        additions.enums.get("Mode"),
+        Some(&strings(&["Slow", "Fast", "Medium"]))
+    );
+}
+
+#[test]
+fn an_element_with_a_different_type_or_cardinality_in_two_files_is_reported_and_the_first_kept() {
+    let comparison = compare(&[("first.wsdl", FIRST), ("third.wsdl", THIRD)]);
+    let redeclared: Vec<&Redeclared> = comparison
+        .disagreements
+        .iter()
+        .filter_map(|d| match d {
+            Disagreement::Redeclared(redeclared) => Some(redeclared),
+            _ => None,
+        })
+        .collect();
+    let difference = |element: &str| Redeclared {
+        name: "Gadget".to_owned(),
+        element: Some(element.to_owned()),
+        kept: FIRST.to_owned(),
+        dropped: THIRD.to_owned(),
+    };
+    assert_eq!(
+        redeclared,
+        [&difference("model"), &difference("price")],
+        "model is string then int, price one value then a list"
+    );
+    let gadget = &comparison.additions.types["Gadget"];
+    let model = gadget.elements.iter().find(|e| e.name == "model");
+    assert_eq!(model, Some(&element("model", "string", false, false)));
+    assert_eq!(
+        names(&gadget.elements),
+        ["blob", "made", "model", "price", "widgets", "prices", "zeta"]
+    );
+    assert!(comparison
+        .to_string()
+        .contains("Gadget.model: \"third file\" declares it differently"));
+}
+
+#[test]
+fn a_simple_type_without_enumeration_values_is_written_as_the_type_it_restricts() {
+    let additions = compare_one("simple_types.wsdl", "simple types").additions;
+    let holder = &additions.types["Holder"];
+    assert_eq!(
+        holder.elements,
+        [
+            element("chain", "string", true, false),
+            element("count", "int", true, false),
+            element("ghost", "Ghost", true, true),
+            element("ident", "string", false, false),
+            element("scope", "string", true, false),
+        ],
+        "ID, Scope and the chain Chained are string, Count is int"
+    );
+    for simple in ["ID", "Scope", "Chained", "Count"] {
+        assert!(!additions.enums.contains_key(simple), "{simple}");
+        assert!(!additions.types.contains_key(simple), "{simple}");
+    }
+}
+
+#[test]
+fn a_type_name_no_file_declares_is_listed_as_undeclared_and_kept_on_its_element() {
+    let comparison = compare_one("simple_types.wsdl", "simple types");
+    assert_eq!(comparison.additions.undeclared, ["Ghost"]);
+    assert!(comparison.to_string().contains("undeclared: 1 (Ghost)"));
+    assert!(both().additions.undeclared.is_empty());
+}
+
+fn compare_one(file: &str, label: &str) -> Comparison {
+    compare(&[(file, label)])
 }
 
 #[test]

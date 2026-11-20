@@ -476,3 +476,134 @@ impl crate::component::MetadataType for VoiceWorkflowDefinition {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct VoiceWorkflowVersion {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "metadataJson", default)]
+    pub metadata_json: String,
+    #[serde(rename = "metadataSchemaVersion", default)]
+    pub metadata_schema_version: String,
+    #[serde(rename = "processType", default)]
+    pub process_type: String,
+    #[serde(rename = "runInMode", default, skip_serializing_if = "Option::is_none")]
+    pub run_in_mode: Option<String>,
+    #[serde(rename = "status", default)]
+    pub status: String,
+    #[serde(rename = "versionNumber", default)]
+    pub version_number: f64,
+}
+/// The descriptor of [`VoiceWorkflowVersion`].
+pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "VoiceWorkflowVersion",
+        salesforce_name: Some("VoiceWorkflowVersion"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::voice",
+        feature: "voice",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "metadata_json",
+                wire_name: "metadataJson",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "metadata_schema_version",
+                wire_name: "metadataSchemaVersion",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "process_type",
+                wire_name: "processType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "run_in_mode",
+                wire_name: "runInMode",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "version_number",
+                wire_name: "versionNumber",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for VoiceWorkflowVersion {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &VOICE_WORKFLOW_VERSION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for VoiceWorkflowVersion {
+    const METADATA_TYPE_NAME: &'static str = "VoiceWorkflowVersion";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}

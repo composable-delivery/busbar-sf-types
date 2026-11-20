@@ -69,6 +69,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::ai::AI_FILTER_OPERATION_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_FILTER_UNIT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_PREDICTION_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -120,6 +122,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "common")]
     &crate::common::ACCESS_METHOD_DESCRIPTOR,
     #[cfg(feature = "settings")]
+    &crate::settings::org_settings::ACCOUNT_FORECAST_FORMULA_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
     &crate::settings::org_settings::ACCOUNT_INTELLIGENCE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR,
@@ -135,8 +141,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::permissions::ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "fieldmappings")]
     &crate::metadata::fieldmappings::ACCOUNTING_FIELD_MAPPING_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ACCOUNTING_MODEL_CONFIG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::ACCOUNTING_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ACCOUNTING_TYPE_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "cpq")]
     &crate::metadata::cpq::ACCUMULATE_RESULT_COND_INPUT_TYPE_DESCRIPTOR,
     #[cfg(feature = "cpq")]
@@ -163,6 +175,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::quickactions::ACTION_LINK_TYPE_DESCRIPTOR,
     #[cfg(feature = "quickactions")]
     &crate::metadata::quickactions::ACTION_LINK_USER_VISIBILITY_DESCRIPTOR,
+    #[cfg(feature = "explainability")]
+    &crate::metadata::explainability::ACTION_LOG_SCHEMA_TYPE_DESCRIPTOR,
     #[cfg(feature = "common")]
     &crate::common::ACTION_OVERRIDE_DESCRIPTOR,
     #[cfg(feature = "common")]
@@ -227,10 +241,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::activation::ACTIVATION_PLATFORM_REFRESH_MODE_DESCRIPTOR,
     #[cfg(feature = "activation")]
     &crate::metadata::activation::ACTIVATION_PLATFORM_TYPE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ACTIVATION_TARGET_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::ACTIVITIES_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::ACTUALS_CALCULATION_MODE_DESCRIPTOR,
     #[cfg(feature = "activation")]
     &crate::metadata::activation::ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR,
     #[cfg(feature = "activation")]
@@ -245,6 +263,40 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::ADJUSTMENTS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::ADMIN_SUCCESS_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACC_FORECAST_SET_STATUS_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::ADV_ACCT_FCST_AGGREGATION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCT_FCST_CALC_FREQUENCY_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::ADV_ACCT_FCST_COMPUTATION_METHOD_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCT_FCST_FORMULA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::ADV_ACCT_FCST_MEASURE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCT_FORECAST_DIM_SOURCE_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::ADV_ACCT_FRCST_DISPLAY_GROUP_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::ADV_ACCT_FRCST_DISPLAY_GROUP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::ADV_ACCT_FRCST_DPLY_GROUP_ITEM_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AGENT_BILLING_MODE_DESCRIPTOR,
     #[cfg(feature = "servicecloud")]
@@ -280,6 +332,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::AI_4_M_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR,
+    #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_AGENT_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR,
@@ -291,8 +345,26 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::ai::AI_AGENT_RECORD_ACCESS_LEVEL_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_AUTHORING_BUNDLE_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_BUNDLE_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_BUNDLE_VERSION_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_EVALUATION_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_EVALUATION_EXPECTATION_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_EVALUATION_TEST_CASE_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR,
     #[cfg(feature = "ai")]
@@ -308,6 +380,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR,
     #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_SCORER_DESCRIPTOR,
+    #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_SURFACE_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_SURFACE_INPUT_DESCRIPTOR,
@@ -315,6 +389,18 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::ai::AI_SURFACE_INSTRUCTION_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_TEST_CASE_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_TEST_CASE_INPUT_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::AI_TESTING_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "lightning")]
     &crate::metadata::lightning::ALLOWED_DOMAINS_DESCRIPTOR,
     #[cfg(feature = "analytics")]
@@ -347,6 +433,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::analytics::ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR,
     #[cfg(feature = "analytics")]
     &crate::metadata::analytics::ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR,
+    #[cfg(feature = "analytics")]
+    &crate::metadata::analytics::ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR,
     #[cfg(feature = "analytics")]
     &crate::metadata::analytics::ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR,
     #[cfg(feature = "analytics")]
@@ -441,6 +529,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::applications::APP_BRAND_DESCRIPTOR,
     #[cfg(feature = "applications")]
     &crate::metadata::applications::APP_COMPONENT_LIST_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::APP_DOMAIN_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::APP_EXPERIENCE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "applications")]
@@ -459,12 +549,22 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::applications::APP_PROFILE_ACTION_OVERRIDE_DESCRIPTOR,
     #[cfg(feature = "platformevents")]
     &crate::metadata::platformevents::APP_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::APP_STUDIO_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "applications")]
     &crate::metadata::applications::APP_WORKSPACE_CONFIG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::APPLE_PUSH_ENVIRONMENT_TYPE_DESCRIPTOR,
-    #[cfg(feature = "servicecatalog")]
-    &crate::metadata::servicecatalog::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "applications")]
+    &crate::metadata::applications::APPLICATION_OBJECT_NAME_DESCRIPTOR,
+    #[cfg(feature = "applications")]
+    &crate::metadata::applications::APPLICATION_RECORD_TYPE_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "applications")]
+    &crate::metadata::applications::APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "applications")]
+    &crate::metadata::applications::APPLICATION_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
     &crate::metadata::scheduling::APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -537,6 +637,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::metadata_api::ASYNC_RESULT_DESCRIPTOR,
     #[cfg(feature = "email")]
     &crate::metadata::email::ATTACHMENT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ATTR_DATA_TYPE_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::ATTRIBUTE_MAPPING_TYPE_DESCRIPTOR,
     #[cfg(feature = "ai")]
@@ -573,6 +675,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::identity::AUTH_PROVIDER_TYPE_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::AUTHENTICATION_PROTOCOL_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::AUTHORING_MODE_DESCRIPTOR,
     #[cfg(feature = "messaging")]
     &crate::metadata::messaging::AUTO_RESPONSE_CONTENT_TYPE_DESCRIPTOR,
     #[cfg(feature = "automation")]
@@ -595,8 +699,136 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::externalapps::AVAILABILITY_STATUS_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::AVATAR_REPLICA_KEY_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_ABSTRACT_METADATA_VALUE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_ACTIVITY_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_CSV_DELIMITER_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_DEF_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FILE_SOURCE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FILTER_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FILTER_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FORECAST_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_HIER_PATH_AGGR_FUNC_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_PARAMETER_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_PARAMETER_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_SOURCE_JOIN_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_STEP_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_SUBTYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_TRANSFORM_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_UNION_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_CALC_PROCESS_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_DATA_SOURCE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::BATCH_INPUT_SOURCE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::BENEFIT_ACTION_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::BENEFIT_ACTION_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::BENEFIT_ACTION_PARAMETER_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
     &crate::metadata::scheduling::BG_GEO_LOCATION_ACCURACY_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -605,6 +837,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::networksecurity::BLACKLISTED_CONSUMER_DESCRIPTOR,
     #[cfg(feature = "automation")]
     &crate::metadata::automation::BLANK_VALUE_BEHAVIOR_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::BLOCKCHAIN_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "bots")]
@@ -705,6 +939,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::briefcase::BRIEFCASE_RULE_FILTER_DESCRIPTOR,
     #[cfg(feature = "briefcase")]
     &crate::metadata::briefcase::BRIEFCASE_RULE_RELATIONSHIP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::BUNDLE_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
@@ -723,6 +961,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::BUSINESS_HOURS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "automation")]
     &crate::metadata::automation::BUSINESS_HOURS_SOURCE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR,
     #[cfg(feature = "objects")]
     &crate::metadata::objects::BUSINESS_PROCESS_DESCRIPTOR,
     #[cfg(feature = "businessrules")]
@@ -731,12 +971,16 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::businessrules::BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR,
     #[cfg(feature = "businessrules")]
     &crate::metadata::businessrules::BUSINESS_PROCESS_GROUP_DESCRIPTOR,
+    #[cfg(feature = "businessrules")]
+    &crate::metadata::businessrules::BUSINESS_PROCESS_TYPE_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::BUSINESS_VALUE_METRICS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "callcenter")]
     &crate::metadata::callcenter::BYOC_COUNTRY_CODE_DESCRIPTOR,
     #[cfg(feature = "callcenter")]
     &crate::metadata::callcenter::BYOC_TRUSTED_AGGREGATOR_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CCRD_TYPE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::CDP_ENTITY_OFF_CORE_SYNC_STATUS_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
@@ -759,10 +1003,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::managedcontent::CMS_CONNECTION_STATUS_DESCRIPTOR,
     #[cfg(feature = "managedcontent")]
     &crate::metadata::managedcontent::CMS_SOURCE_CONNECTION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CALCULATED_INSIGHT_DESCRIPTOR,
     #[cfg(feature = "common")]
     &crate::common::CALCULATED_INSIGHT_CREATION_TYPE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::CALCULATED_INSIGHT_DEFINITION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::CALCULATION_FREQUENCY_DESCRIPTOR,
     #[cfg(feature = "callcenter")]
     &crate::metadata::callcenter::CALL_CENTER_DESCRIPTOR,
     #[cfg(feature = "callcenter")]
@@ -889,10 +1137,16 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::servicecloud::CHOICE_LIST_DESCRIPTOR,
     #[cfg(feature = "servicecloud")]
     &crate::metadata::servicecloud::CHOICE_LIST_VALUE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "fieldmappings")]
     &crate::metadata::fieldmappings::CLASSIFICATION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CLAUSE_CATG_CONFIGURATION_DESCRIPTOR,
     #[cfg(feature = "automation")]
     &crate::metadata::automation::CLEAN_DATA_SERVICE_DESCRIPTOR,
     #[cfg(feature = "automation")]
@@ -903,6 +1157,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::channels::CLI_STATUS_DESCRIPTOR,
     #[cfg(feature = "messaging")]
     &crate::metadata::messaging::CLIENT_AUTH_MODE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "industries")]
     &crate::metadata::industries::CMSN_STMT_LINE_ITEM_CONFIG_DESCRIPTOR,
     #[cfg(feature = "industries")]
@@ -917,6 +1173,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::configmanagement::CNFG_COMPLIANCE_RULE_STATUS_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
     &crate::metadata::configmanagement::CNFG_ITEM_ATTR_DEF_DESCRIPTOR,
+    #[cfg(feature = "configmanagement")]
+    &crate::metadata::configmanagement::CNFG_ITEM_ATTR_DEF_MATCHING_TYPE_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
     &crate::metadata::configmanagement::CNFG_ITEM_ATTR_PCKLST_VAL_DEF_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
@@ -938,6 +1196,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "configmanagement")]
     &crate::metadata::configmanagement::CNFG_ITEM_TYPE_RELATION_DEF_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
+    &crate::metadata::configmanagement::CNFG_ITM_AST_SYNC_RULE_DESCRIPTOR,
+    #[cfg(feature = "configmanagement")]
     &crate::metadata::configmanagement::CNFG_ITM_OBJ_SOURCE_OF_TRUTH_TYPE_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
     &crate::metadata::configmanagement::CNFG_ITM_SYNC_OBJECT_TYPE_DESCRIPTOR,
@@ -951,6 +1211,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::configmanagement::CNFG_ITM_TYP_DEF_CMPL_CRIT_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
     &crate::metadata::configmanagement::CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR,
+    #[cfg(feature = "configmanagement")]
+    &crate::metadata::configmanagement::CNFG_MGMT_ASSET_STS_QUAL_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
     &crate::metadata::configmanagement::CNFG_MGMT_DATA_BNDL_DESCRIPTOR,
     #[cfg(feature = "configmanagement")]
@@ -989,8 +1251,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::channels::CODE_STATUS_DESCRIPTOR,
     #[cfg(feature = "channels")]
     &crate::metadata::channels::CODE_SUB_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::COMM_BLOCK_OUT_TIME_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::COMMAND_ACTION_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
@@ -1063,6 +1331,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::recordactions::COMPONENT_NAME_DESCRIPTOR,
     #[cfg(feature = "lightning")]
     &crate::metadata::lightning::COMPONENTS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::COMPUTE_APP_DESCRIPTOR,
     #[cfg(feature = "cpq")]
     &crate::metadata::cpq::CONDITION_AGGREGATION_FUNCTION_DESCRIPTOR,
     #[cfg(feature = "cpq")]
@@ -1073,6 +1343,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::cpq::CONDITION_LOGIC_DESCRIPTOR,
     #[cfg(feature = "cpq")]
     &crate::metadata::cpq::CONDITION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONFIG_GROUP_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONFIG_TYPE_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::CONNECTED_APP_DESCRIPTOR,
     #[cfg(feature = "integration")]
@@ -1103,6 +1377,28 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::platformevents::CONNECTED_APP_TYPE_DESCRIPTOR,
     #[cfg(feature = "messaging")]
     &crate::metadata::messaging::CONSENT_OWNER_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR,
     #[cfg(feature = "dataprivacy")]
     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_DESCRIPTOR,
     #[cfg(feature = "dataprivacy")]
@@ -1131,6 +1427,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::callcenter::CONTACT_CENTER_CHANNEL_DESCRIPTOR,
     #[cfg(feature = "dataprivacy")]
     &crate::metadata::dataprivacy::CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::CONTACT_POINT_TYPE_DESCRIPTOR,
     #[cfg(feature = "layouts")]
     &crate::metadata::layouts::CONTAINER_DESCRIPTOR,
     #[cfg(feature = "documents")]
@@ -1157,10 +1455,50 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::documents::CONTENT_WORKSPACE_DESCRIPTOR,
     #[cfg(feature = "documents")]
     &crate::metadata::documents::CONTENT_WORKSPACE_PERMISSION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_ATTR_HYDRATION_DETAIL_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_ATTRIBUTE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_ATTRIBUTE_FIELD_TYPE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_ATTRIBUTE_MAPPING_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_DEFINITION_FILTER_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_DEFINITION_REFERENCE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_DEFINITION_TFRM_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_DEFINITION_VERSION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_MAPPING_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_MAPPING_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_MAPPING_CONFIG_USAGE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_MAPPING_INTENT_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_MAPPING_INTENT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_NODE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_NODE_ATTR_DICTIONARY_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_NODE_MAPPING_DESCRIPTOR,
     #[cfg(feature = "businessrules")]
     &crate::metadata::businessrules::CONTEXT_RULE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_TAG_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CONTEXT_TFRM_SOURCE_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::CONTRACT_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "bots")]
@@ -1345,10 +1683,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::integration::CSP_TRUSTED_SITE_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::CSP_TRUSTED_SITE_CONTEXT_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::CTX_ATTR_HYDRATION_CTX_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::CURRENCY_DESCRIPTOR,
-    #[cfg(feature = "reports")]
-    &crate::metadata::reports::CURRENCY_ISO_CODE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::CURRENCY_CONVERSION_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::CURRENCY_ISO_CODE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::CURRENCY_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -1430,13 +1772,25 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::CUSTOMER_DATA_PLATFORM_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
+    &crate::settings::org_settings::CUSTOMER_INTELLIGENCE_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
     &crate::settings::org_settings::CUSTOMIZABLE_PROPENSITY_SCORING_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::D_360_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::DC_OPPORTUNITY_SCORING_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DM_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DM_ITEM_FILTER_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DT_PARAMETER_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DT_ROW_LEVEL_OVERRIDE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DT_SOURCE_CRITERIA_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DT_SOURCE_CRITERIA_VALUE_TYPE_DESCRIPTOR,
     #[cfg(feature = "reports")]
     &crate::metadata::reports::DASHBOARD_DESCRIPTOR,
     #[cfg(feature = "reports")]
@@ -1488,6 +1842,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "reports")]
     &crate::metadata::reports::DASHBOARD_TYPE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
+    &crate::metadata::datacloud::DATA_ACTION_DESCRIPTOR,
+    #[cfg(feature = "datacloud")]
+    &crate::metadata::datacloud::DATA_ACTION_TARGET_DESCRIPTOR,
+    #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_CATEGORY_DESCRIPTOR,
@@ -1534,6 +1892,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::DATA_DOT_COM_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
+    &crate::metadata::datacloud::DATA_GRAPH_DESCRIPTOR,
+    #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_IMPORT_DATA_EXTRACT_METHODS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::DATA_IMPORT_MANAGEMENT_SETTINGS_DESCRIPTOR,
@@ -1545,6 +1905,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::datacloud::DATA_KIT_OBJECT_DEPENDENCY_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_KIT_OBJECT_TEMPLATE_DESCRIPTOR,
+    #[cfg(feature = "datacloud")]
+    &crate::metadata::datacloud::DATA_LAKE_OBJECT_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_MAPPER_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
@@ -1566,6 +1928,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::DATA_MASK_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
+    &crate::metadata::datacloud::DATA_MODEL_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_OBJECT_BUILD_ORG_TEMPLATE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_OBJECT_SEARCH_INDEX_CONF_DESCRIPTOR,
@@ -1585,12 +1949,18 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::datacloud::DATA_SOURCE_OBJECT_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_SOURCE_TENANT_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::DATA_SOURCE_TYPE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_SRC_DATA_MODEL_FIELD_MAP_DESCRIPTOR,
+    #[cfg(feature = "datacloud")]
+    &crate::metadata::datacloud::DATA_STREAM_BUNDLE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_STREAM_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_STREAM_TEMPLATE_DESCRIPTOR,
+    #[cfg(feature = "datacloud")]
+    &crate::metadata::datacloud::DATA_TRANSFORM_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::DATA_WEAVE_RESOURCE_DESCRIPTOR,
     #[cfg(feature = "analytics")]
@@ -1601,10 +1971,64 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::scheduling::DAYS_OF_WEEK_DESCRIPTOR,
     #[cfg(feature = "apex")]
     &crate::metadata::apex::DEBUG_LEVEL_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_MATRIX_COLUMN_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_MATRIX_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_MATRIX_DEF_STATUS_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_MATRIX_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_MATRIX_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_COLLECT_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_CONDITION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_DATA_SOURCE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_DATASET_LINK_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_DOWNLOAD_STATUS_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_EXECUTION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_HIT_POLICY_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_PARAMETER_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_PARAMETER_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_REFRESH_STATUS_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_SORT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TABLE_UPLOAD_STATUS_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR,
     #[cfg(feature = "applications")]
     &crate::metadata::applications::DEFAULT_SHORTCUT_DESCRIPTOR,
     #[cfg(feature = "common")]
     &crate::common::DEFINITION_CREATION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::DEFINITION_TYPE_DESCRIPTOR,
     #[cfg(feature = "delegateaccess")]
     &crate::metadata::delegateaccess::DELEGATE_ACCESS_DATA_SET_DESCRIPTOR,
     #[cfg(feature = "delegateaccess")]
@@ -1680,6 +2104,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "digitalexperience")]
     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR,
     #[cfg(feature = "digitalexperience")]
+    &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "digitalexperience")]
     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR,
     #[cfg(feature = "digitalexperience")]
     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR,
@@ -1689,6 +2115,12 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::DIGITAL_WALLET_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::DISCLOSURE_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::DISCLOSURE_DEFINITION_VERSION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::DISCLOSURE_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::DISCO_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "discovery")]
@@ -1745,6 +2177,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::discovery::DISCOVERY_STORY_DESCRIPTOR,
     #[cfg(feature = "discovery")]
     &crate::metadata::discovery::DISCOVERY_STORY_OUTCOME_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR,
     #[cfg(feature = "documents")]
     &crate::metadata::documents::DOC_EXTRACT_DEF_FLDR_TYPE_DESCRIPTOR,
     #[cfg(feature = "documents")]
@@ -1780,9 +2214,23 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "documents")]
     &crate::metadata::documents::DOCUMENT_FOLDER_DESCRIPTOR,
     #[cfg(feature = "documents")]
+    &crate::metadata::documents::DOCUMENT_GENERATION_MECHANISM_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::DOCUMENT_GENERATION_SETTING_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::DOCUMENT_TEMPLATE_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::DOCUMENT_TEMPLATE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::DOCUMENT_TEMPLATE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::DOCUMENT_TEMPLATE_USAGE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "documents")]
     &crate::metadata::documents::DOCUMENT_TYPE_DESCRIPTOR,
     #[cfg(feature = "lightning")]
     &crate::metadata::lightning::DOMAIN_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
@@ -1849,6 +2297,12 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::DYNAMIC_UI_CARD_VERSION_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EAC_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "explainability")]
+    &crate::metadata::explainability::EAS_APP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::E_SIGNATURE_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EASY_FREEMIUM_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -1927,6 +2381,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::servicecloud::EMBEDDED_SERVICE_BRANDING_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EMBEDDED_SERVICE_CHANNEL_TYPE_DESCRIPTOR,
+    #[cfg(feature = "servicecloud")]
+    &crate::metadata::servicecloud::EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR,
     #[cfg(feature = "servicecloud")]
     &crate::metadata::servicecloud::EMBEDDED_SERVICE_CLIENT_VERSION_DESCRIPTOR,
     #[cfg(feature = "servicecloud")]
@@ -2007,6 +2463,46 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::invocable::EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EMPLOYEE_USER_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_AGGREGATION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_FILTER_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_CMS_CONTENT_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_CUSTOM_CONTENT_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_EXTERNAL_CONTENT_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENBL_COMPOSITE_MILESTONE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::ENBL_PROGRAM_MEASURE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR,
     #[cfg(feature = "common")]
     &crate::common::ENCODING_DESCRIPTOR,
     #[cfg(feature = "objects")]
@@ -2025,6 +2521,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::ENHANCED_NOTES_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::ENHANCED_SERVICE_WFM_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::ENRICHED_FIELD_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -2057,6 +2555,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::servicecloud::ESW_INVITATION_CONDITION_OPERATOR_DESCRIPTOR,
     #[cfg(feature = "servicecloud")]
     &crate::metadata::servicecloud::ESW_INVITATION_CONDITION_RESOURCE_DESCRIPTOR,
+    #[cfg(feature = "explainability")]
+    &crate::metadata::explainability::EVALUATION_RESULT_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::EVALUATION_SCOPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EVENT_LOG_OBJECT_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -2077,10 +2579,16 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::EVF_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EVIDENCE_MGMT_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "batch")]
+    &crate::metadata::batch::EXECUTION_PLATFORM_TYPE_DESCRIPTOR,
     #[cfg(feature = "businessrules")]
     &crate::metadata::businessrules::EXECUTION_TYPE_DESCRIPTOR,
     #[cfg(feature = "businessrules")]
     &crate::metadata::businessrules::EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR,
     #[cfg(feature = "experience")]
     &crate::metadata::experience::EXPERIENCE_BUNDLE_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -2099,10 +2607,84 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::experience::EXPERIENCE_RESOURCES_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EXPIRATION_DESCRIPTOR,
+    #[cfg(feature = "explainability")]
+    &crate::metadata::explainability::EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "explainability")]
+    &crate::metadata::explainability::EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR,
+    #[cfg(feature = "explainability")]
+    &crate::metadata::explainability::EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_AGGREGATION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_CUSTOM_ELEMENT_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_MESSAGE_TOKEN_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_STEP_DESCRIPTOR,
+    #[cfg(feature = "explainability")]
+    &crate::metadata::explainability::EXPRESSION_SET_STEP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_SUB_EXPRESSION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_VARIABLE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::EXPRESSION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_EXECUTION_MODE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_EXECUTION_SCALE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_INTERFACE_SOURCE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::EXPS_SET_PROCESS_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_STATUS_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_STEP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_USAGE_SUBTYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_VALUE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::EXPS_SET_VARIABLE_TYPE_DESCRIPTOR,
     #[cfg(feature = "messaging")]
     &crate::metadata::messaging::EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR,
     #[cfg(feature = "messaging")]
@@ -2111,12 +2693,18 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::datacloud::EXT_DATA_TRAN_FIELD_TEMPLATE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::EXT_DATA_TRAN_OBJECT_TEMPLATE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
     &crate::metadata::metadata_api::EXTENDED_ERROR_CODE_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
     &crate::metadata::metadata_api::EXTENDED_ERROR_DETAILS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::EXTENDED_FIELD_TYPE_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::EXTENSION_POINT_NAME_DESCRIPTOR,
+    #[cfg(feature = "externalapps")]
+    &crate::metadata::externalapps::EXTERNAL_AI_MODEL_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::EXTERNAL_APP_ID_TOKEN_CONFIG_DESCRIPTOR,
     #[cfg(feature = "externalapps")]
@@ -2157,6 +2745,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::externalapps::EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR,
     #[cfg(feature = "externalapps")]
     &crate::metadata::externalapps::EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "externalapps")]
+    &crate::metadata::externalapps::EXTERNAL_MODEL_STATUS_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::EXTERNAL_PRINCIPAL_TYPE_DESCRIPTOR,
     #[cfg(feature = "integration")]
@@ -2165,6 +2755,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::integration::EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR,
+    #[cfg(feature = "externalapps")]
+    &crate::metadata::externalapps::EXTERNAL_STORAGE_PRVD_CONFIG_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
     &crate::metadata::omnistudio::EXTERNAL_TRACKING_VENDOR_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -2325,6 +2917,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::financialservices::FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR,
     #[cfg(feature = "financialservices")]
     &crate::metadata::financialservices::FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "financialservices")]
+    &crate::metadata::financialservices::FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR,
     #[cfg(feature = "financialservices")]
     &crate::metadata::financialservices::FINANCIAL_EVALUATION_DEF_DESCRIPTOR,
     #[cfg(feature = "financialservices")]
@@ -2732,6 +3326,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "common")]
     &crate::common::FORECAST_CATEGORIES_DESCRIPTOR,
     #[cfg(feature = "settings")]
+    &crate::settings::org_settings::FORECAST_FREQUENCY_DESCRIPTOR,
+    #[cfg(feature = "forecasting")]
+    &crate::metadata::forecasting::FORECAST_PERIOD_GROUP_STATUS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
     &crate::settings::org_settings::FORECAST_RANGE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::FORECASTING_CATEGORY_MAPPING_DESCRIPTOR,
@@ -2771,12 +3369,20 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::forecasting::FORECASTING_TYPE_SOURCE_DESCRIPTOR,
     #[cfg(feature = "common")]
     &crate::common::FORM_FACTOR_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::FORM_INPUT_TYPE_DESCRIPTOR,
     #[cfg(feature = "uiconfig")]
     &crate::metadata::uiconfig::FORMAT_TYPE_DESCRIPTOR,
     #[cfg(feature = "marketing")]
     &crate::metadata::marketing::FORMULA_FILTER_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::FORMULA_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::FORMULA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::FUEL_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::FUEL_TYPE_SUSTN_UOM_DESCRIPTOR,
     #[cfg(feature = "stages")]
     &crate::metadata::stages::FULFILLMENT_STEP_TYPE_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
@@ -2799,6 +3405,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::ai::GEN_AI_PLANNER_ATTR_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR,
+    #[cfg(feature = "ai")]
+    &crate::metadata::ai::GEN_AI_PLANNER_BUNDLE_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
     #[cfg(feature = "ai")]
@@ -2827,12 +3435,26 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::GENERAL_CONFIG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::GENERAL_CONFIG_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::GENERATION_MECHANISM_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::GENERATIVE_CAMPAIGNS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
     &crate::metadata::scheduling::GEO_LOCATION_ACCURACY_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::GEOCODE_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::GLOBAL_CONSENT_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::GLOBAL_CONSENT_PURPOSE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::GLOBAL_CONSENT_STATUS_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR,
     #[cfg(feature = "objects")]
@@ -2877,6 +3499,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::I_PACKAGE_VERSION_1_GP_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::I_PACKAGE_VERSION_2_GP_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ICON_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ICON_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "experience")]
     &crate::metadata::experience::IDEA_REPUTATION_LEVEL_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -2891,6 +3517,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::externalapps::IDENTITY_PROVIDER_AUTH_PROTOCOL_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::IDENTITY_PROVIDER_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "identity")]
+    &crate::metadata::identity::IDENTITY_RESOLUTION_DESCRIPTOR,
     #[cfg(feature = "identity")]
     &crate::metadata::identity::IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR,
     #[cfg(feature = "identity")]
@@ -2998,6 +3626,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "industries")]
     &crate::metadata::industries::INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR,
     #[cfg(feature = "industries")]
+    &crate::metadata::industries::INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR,
+    #[cfg(feature = "industries")]
     &crate::metadata::industries::INS_PLCY_LINE_OF_BUS_CONFIG_DESCRIPTOR,
     #[cfg(feature = "industries")]
     &crate::metadata::industries::INS_POLICY_LIFECYCLE_CONFIG_DESCRIPTOR,
@@ -3045,6 +3675,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::omnistudio::INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
     &crate::metadata::omnistudio::INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::INTEGRATION_PROVIDER_ATTR_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::INTEGRATION_PROVIDER_DEF_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::INTEREST_TAGGING_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
@@ -3167,6 +3801,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::LEARNING_ITEM_TYPE_DESCRIPTOR,
     #[cfg(feature = "email")]
     &crate::metadata::email::LETTERHEAD_DESCRIPTOR,
     #[cfg(feature = "email")]
@@ -3183,8 +3819,24 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::LICENSING_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_ASSIGNMENT_LEVEL_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_CATEGORY_TYPE_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_CONFIG_ASSIGNMENT_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_CONFIG_CATEGORY_TYPE_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_CONFIG_FIELD_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR,
+    #[cfg(feature = "lifesciences")]
+    &crate::metadata::lifesciences::LIFE_SCI_CONFIG_RECORD_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR,
     #[cfg(feature = "lightning")]
@@ -3259,6 +3911,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::bots::LOCAL_ML_DOMAIN_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
     &crate::metadata::datacloud::LOCALIZED_VALUE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::LOCATION_USE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::LOCKOUT_INTERVAL_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
@@ -3281,6 +3935,48 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::objects::LOOKUP_FILTER_TRANSLATION_DESCRIPTOR,
     #[cfg(feature = "automation")]
     &crate::metadata::automation::LOOKUP_VALUE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PGM_PROC_STATUS_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR,
+    #[cfg(feature = "loyalty")]
+    &crate::metadata::loyalty::LOYALTY_PROGRAM_SETUP_DESCRIPTOR,
     #[cfg(feature = "lwc")]
     &crate::metadata::lwc::LWC_RESOURCE_DESCRIPTOR,
     #[cfg(feature = "lwc")]
@@ -3313,6 +4009,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::ai::ML_RELATION_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::MACRO_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::MAIL_APP_OWA_WHITELIST_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::MAIL_MERGE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
@@ -3341,12 +4039,24 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::fieldmappings::MAPPING_BEHAVIOR_TYPE_DESCRIPTOR,
     #[cfg(feature = "automation")]
     &crate::metadata::automation::MAPPING_OPERATION_DESCRIPTOR,
+    #[cfg(feature = "objectmappings")]
+    &crate::metadata::objectmappings::MAPPING_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::MAPS_AND_LOCATION_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "marketing")]
+    &crate::metadata::marketing::MARKET_SEGMENT_DESCRIPTOR,
+    #[cfg(feature = "marketing")]
+    &crate::metadata::marketing::MARKET_SEGMENT_ACTIVATION_DESCRIPTOR,
     #[cfg(feature = "marketing")]
     &crate::metadata::marketing::MARKET_SEGMENT_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "marketing")]
     &crate::metadata::marketing::MARKET_SEGMENT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "marketing")]
+    &crate::metadata::marketing::MARKETING_APP_EXT_ACTION_DESCRIPTOR,
+    #[cfg(feature = "marketing")]
+    &crate::metadata::marketing::MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR,
+    #[cfg(feature = "marketing")]
+    &crate::metadata::marketing::MARKETING_APP_EXTENSION_DESCRIPTOR,
     #[cfg(feature = "marketing")]
     &crate::metadata::marketing::MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR,
     #[cfg(feature = "marketing")]
@@ -3449,6 +4159,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::METADATA_PACKAGE_VERSION_DESCRIPTOR,
     #[cfg(feature = "common")]
     &crate::common::METADATA_WITH_CONTENT_DESCRIPTOR,
+    #[cfg(feature = "industries")]
+    &crate::metadata::industries::MFG_PROGRAM_TEMPLATE_DESCRIPTOR,
+    #[cfg(feature = "industries")]
+    &crate::metadata::industries::MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR,
+    #[cfg(feature = "industries")]
+    &crate::metadata::industries::MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "industries")]
+    &crate::metadata::industries::MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "servicecloud")]
@@ -3463,6 +4181,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::servicecloud::MILESTONE_TYPE_RECURRENCE_TYPE_DESCRIPTOR,
     #[cfg(feature = "layouts")]
     &crate::metadata::layouts::MINI_LAYOUT_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::MISSIONFORCE_LOGISTICS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::MISSIONFORCE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "marketing")]
@@ -3543,6 +4263,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::mobilesecurity::MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR,
     #[cfg(feature = "mobilesecurity")]
     &crate::metadata::mobilesecurity::MOBILE_APPLICATION_DETAIL_DESCRIPTOR,
+    #[cfg(feature = "mobilesecurity")]
+    &crate::metadata::mobilesecurity::MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR,
     #[cfg(feature = "mobilesecurity")]
     &crate::metadata::mobilesecurity::MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR,
     #[cfg(feature = "mobilesecurity")]
@@ -3647,6 +4369,20 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::automation::NOTIFICATION_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::NOTIFICATIONS_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "platformevents")]
+    &crate::metadata::platformevents::NTFCN_CHANNEL_ACTION_DEF_DESCRIPTOR,
+    #[cfg(feature = "platformevents")]
+    &crate::metadata::platformevents::NTFCN_CHANNEL_CONT_DESCRIPTOR,
+    #[cfg(feature = "platformevents")]
+    &crate::metadata::platformevents::NTFCN_CHANNEL_DEF_DESCRIPTOR,
+    #[cfg(feature = "platformevents")]
+    &crate::metadata::platformevents::NTFCN_CHANNEL_REC_DESCRIPTOR,
+    #[cfg(feature = "platformevents")]
+    &crate::metadata::platformevents::NTFCN_CONDITION_DESCRIPTOR,
+    #[cfg(feature = "platformevents")]
+    &crate::metadata::platformevents::NTFCN_CRITERIA_DESCRIPTOR,
+    #[cfg(feature = "platformevents")]
+    &crate::metadata::platformevents::NTFCN_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "activation")]
     &crate::metadata::activation::O_AUTH_PROVIDER_TYPE_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
@@ -3661,10 +4397,20 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::identity::OAUTH_TOKEN_EXCH_HANDLER_APP_DESCRIPTOR,
     #[cfg(feature = "identity")]
     &crate::metadata::identity::OAUTH_TOKEN_EXCHANGE_HANDLER_DESCRIPTOR,
+    #[cfg(feature = "objectmappings")]
+    &crate::metadata::objectmappings::OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "objectmappings")]
+    &crate::metadata::objectmappings::OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::OBJ_INTEG_PROVIDER_DEF_MAPPING_DESCRIPTOR,
     #[cfg(feature = "relatedrecords")]
     &crate::metadata::relatedrecords::OBJECT_ACCESS_LEVEL_DESCRIPTOR,
+    #[cfg(feature = "objectmappings")]
+    &crate::metadata::objectmappings::OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR,
     #[cfg(feature = "reports")]
     &crate::metadata::reports::OBJECT_FILTER_OPERATOR_DESCRIPTOR,
+    #[cfg(feature = "objectmappings")]
+    &crate::metadata::objectmappings::OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::OBJECT_LINKING_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "common")]
@@ -3715,6 +4461,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::omnistudio::OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
     &crate::metadata::omnistudio::OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR,
+    #[cfg(feature = "omnistudio")]
+    &crate::metadata::omnistudio::OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "omnistudio")]
+    &crate::metadata::omnistudio::OMNI_INTERACTION_CONFIG_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
     &crate::metadata::omnistudio::OMNI_PROCESS_ELEMENT_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
@@ -3771,6 +4521,24 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::omnistudio::OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
     &crate::metadata::omnistudio::OMNISCRIPT_USAGE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJECT_FIELD_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBOARDING_DATA_OBJECT_GROUP_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::ONBRD_DATA_OBJ_GRP_DOC_CATG_MAP_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::ONLINE_SALES_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -3911,6 +4679,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::homepage::PAGE_COMPONENT_WIDTH_DESCRIPTOR,
     #[cfg(feature = "bots")]
     &crate::metadata::bots::PAGE_CONTEXT_VARIABLE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PAID_CASH_FLOW_GROUPING_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::PARDOT_EINSTEIN_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -3939,8 +4709,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::PAYMENTS_SHARING_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR,
-    #[cfg(feature = "settings")]
-    &crate::settings::org_settings::PERIOD_TYPES_DESCRIPTOR,
+    #[cfg(feature = "common")]
+    &crate::common::PERIOD_TYPES_DESCRIPTOR,
     #[cfg(feature = "permissions")]
     &crate::metadata::permissions::PERMISSION_SET_DESCRIPTOR,
     #[cfg(feature = "permissions")]
@@ -3993,6 +4763,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::externalapps::PERMITTED_USERS_POLICY_TYPE_DESCRIPTOR,
     #[cfg(feature = "portals")]
     &crate::metadata::portals::PERSON_ACCOUNT_OWNER_POWER_USER_DESCRIPTOR,
+    #[cfg(feature = "marketing")]
+    &crate::metadata::marketing::PERSONALIZATION_TARGET_INFO_DESCRIPTOR,
+    #[cfg(feature = "marketing")]
+    &crate::metadata::marketing::PERSONALIZATION_TARGET_INFOS_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
     &crate::metadata::metadata_api::PICKLIST_ENTRY_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -4077,6 +4851,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::externalapps::POLICY_ACTION_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
     &crate::metadata::scheduling::POLICY_APPLICABLE_DURATION_DESCRIPTOR,
+    #[cfg(feature = "industries")]
+    &crate::metadata::industries::POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR,
     #[cfg(feature = "policies")]
     &crate::metadata::policies::POLICY_RULE_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "policies")]
@@ -4099,6 +4875,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::PREDICTION_BUILDER_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::PREDICTION_PLATFORM_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR,
     #[cfg(feature = "omnichannel")]
     &crate::metadata::omnichannel::PRESENCE_CONFIG_ASSIGNMENTS_DESCRIPTOR,
     #[cfg(feature = "omnichannel")]
@@ -4109,6 +4889,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::omnichannel::PRESENCE_DECLINE_REASON_DESCRIPTOR,
     #[cfg(feature = "omnichannel")]
     &crate::metadata::omnichannel::PRESENCE_USER_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::PREVIEW_TYPE_DESCRIPTOR,
     #[cfg(feature = "cpq")]
     &crate::metadata::cpq::PRICE_RULE_DESCRIPTOR,
     #[cfg(feature = "cpq")]
@@ -4121,6 +4903,16 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::cpq::PRICE_RULE_CONDITION_FILTER_DESCRIPTOR,
     #[cfg(feature = "cpq")]
     &crate::metadata::cpq::PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR,
+    #[cfg(feature = "cpq")]
+    &crate::metadata::cpq::PRICING_ACTION_PARAMETERS_DESCRIPTOR,
+    #[cfg(feature = "cpq")]
+    &crate::metadata::cpq::PRICING_ELEMENT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "cpq")]
+    &crate::metadata::cpq::PRICING_PROCEDURE_OUTPUT_MAP_DESCRIPTOR,
+    #[cfg(feature = "cpq")]
+    &crate::metadata::cpq::PRICING_RECIPE_DESCRIPTOR,
+    #[cfg(feature = "cpq")]
+    &crate::metadata::cpq::PRICING_RECIPE_TABLE_MAPPING_DESCRIPTOR,
     #[cfg(feature = "commerce")]
     &crate::metadata::commerce::PRICING_STRATEGY_DESCRIPTOR,
     #[cfg(feature = "layouts")]
@@ -4137,6 +4929,18 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::PRIVACY_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::PRM_CORE_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PROCEDURE_OUTPUT_RESOLUTION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PROCEDURE_PLAN_CRITERION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PROCEDURE_PLAN_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PROCEDURE_PLAN_OPTION_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::PROCEDURE_PLAN_SECTION_DESCRIPTOR,
     #[cfg(feature = "flows")]
     &crate::metadata::flows::PROCESS_FLOW_MIGRATION_DESCRIPTOR,
     #[cfg(feature = "automation")]
@@ -4153,6 +4957,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::PRODUCT_DISCOVERY_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "commerce")]
+    &crate::metadata::commerce::PRODUCT_FAMILY_USAGE_DESCRIPTOR,
+    #[cfg(feature = "commerce")]
+    &crate::metadata::commerce::PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "commerce")]
     &crate::metadata::commerce::PRODUCT_GROUPING_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -4215,6 +5023,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::permissions::PROFILE_TAB_VISIBILITY_DESCRIPTOR,
     #[cfg(feature = "permissions")]
     &crate::metadata::permissions::PROFILE_USER_PERMISSION_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::PROGRAM_EXT_CONTENT_DEF_PROVIDER_DESCRIPTOR,
+    #[cfg(feature = "activation")]
+    &crate::metadata::activation::PROGRAM_TASK_DEF_CATEGORY_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::PROMPT_DESCRIPTOR,
     #[cfg(feature = "ai")]
@@ -4267,6 +5079,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::applications::PUSH_NOTIFICATION_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::PUSH_SERVICE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "configmanagement")]
+    &crate::metadata::configmanagement::QUALIFIER_TYPE_DESCRIPTOR,
+    #[cfg(feature = "configmanagement")]
+    &crate::metadata::configmanagement::QUALIFIER_VALUE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::QUALITY_MANAGEMENT_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -4374,6 +5190,18 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "recordactions")]
     &crate::metadata::recordactions::RECORD_ACTION_TYPE_DESCRIPTOR,
     #[cfg(feature = "recordactions")]
+    &crate::metadata::recordactions::RECORD_AGGREGATION_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "recordactions")]
+    &crate::metadata::recordactions::RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "recordactions")]
+    &crate::metadata::recordactions::RECORD_AGGREGATION_DEFINITION_STATUS_DESCRIPTOR,
+    #[cfg(feature = "recordactions")]
+    &crate::metadata::recordactions::RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR,
+    #[cfg(feature = "recordactions")]
+    &crate::metadata::recordactions::RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "recordactions")]
+    &crate::metadata::recordactions::RECORD_AGGREGATION_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "recordactions")]
     &crate::metadata::recordactions::RECORD_ALERT_CATEGORY_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR,
@@ -4385,6 +5213,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::recordactions::RECORD_ALERT_TEMPLATE_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::RECORD_COMPANION_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "automation")]
     &crate::metadata::automation::RECORD_EDITABILITY_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -4402,6 +5232,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "networksecurity")]
     &crate::metadata::networksecurity::REDIRECT_WHITELIST_URL_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REFERENCE_WORKFLOW_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
     &crate::uncategorized::REFERENCED_DASHBOARD_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR,
@@ -4411,6 +5243,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::REFERRAL_MARKETING_CONFIG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::REFERRAL_MARKETING_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR,
     #[cfg(feature = "externalapps")]
     &crate::metadata::externalapps::REFRESH_TOKEN_POLICY_TYPE_DESCRIPTOR,
     #[cfg(feature = "omnistudio")]
@@ -4419,6 +5253,24 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::integration::REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR,
     #[cfg(feature = "integration")]
     &crate::metadata::integration::REGISTRY_PROVIDER_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_ACTN_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_POLICY_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_PROC_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_ROLE_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_ROLE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_STS_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR,
     #[cfg(feature = "channels")]
     &crate::metadata::channels::REGULATORY_STATUS_DESCRIPTOR,
     #[cfg(feature = "layouts")]
@@ -4429,6 +5281,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::layouts::RELATED_LIST_DESCRIPTOR,
     #[cfg(feature = "layouts")]
     &crate::metadata::layouts::RELATED_LIST_ITEM_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::RELATED_ONBOARDING_DATA_OBJ_ROLE_DESCRIPTOR,
     #[cfg(feature = "relatedrecords")]
     &crate::metadata::relatedrecords::RELATED_RECORD_ACCESS_DEF_DESCRIPTOR,
     #[cfg(feature = "relatedrecords")]
@@ -4559,6 +5413,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::experience::REPUTATION_POINTS_RULE_DESCRIPTOR,
     #[cfg(feature = "experience")]
     &crate::metadata::experience::REPUTATION_POINTS_RULES_DESCRIPTOR,
+    #[cfg(feature = "decisions")]
+    &crate::metadata::decisions::RESOURCE_INITIALIZATION_TYPE_DESCRIPTOR,
     #[cfg(feature = "policies")]
     &crate::metadata::policies::RESOURCE_TRANSFORM_DESCRIPTOR,
     #[cfg(feature = "ai")]
@@ -4567,6 +5423,12 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::permissions::RESTRICTION_RULE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::RETAIL_EXECUTION_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::RETRIEVAL_SUMMARY_DEFINITION_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
     &crate::metadata::metadata_api::RETRIEVE_MESSAGE_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
@@ -4622,6 +5484,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "apex")]
     &crate::metadata::apex::S_CONTROL_CONTENT_SOURCE_DESCRIPTOR,
     #[cfg(feature = "settings")]
+    &crate::settings::org_settings::SALES_AGREEMENT_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
     &crate::settings::org_settings::SALES_BOTS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SALES_CLOUD_SURFACES_SETTINGS_DESCRIPTOR,
@@ -4667,6 +5531,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::experience::SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
     &crate::metadata::scheduling::SCHEDULING_CATEGORY_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SCHEDULING_MODE_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
     &crate::metadata::scheduling::SCHEDULING_OBJECTIVE_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
@@ -4675,6 +5541,12 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::scheduling::SCHEDULING_OBJECTIVE_TYPE_DESCRIPTOR,
     #[cfg(feature = "scheduling")]
     &crate::metadata::scheduling::SCHEDULING_PARAMETER_KEY_DESCRIPTOR,
+    #[cfg(feature = "scheduling")]
+    &crate::metadata::scheduling::SCHEDULING_POLICY_DESCRIPTOR,
+    #[cfg(feature = "scheduling")]
+    &crate::metadata::scheduling::SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR,
+    #[cfg(feature = "scheduling")]
+    &crate::metadata::scheduling::SCHEDULING_POLICY_RULE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SCHEDULING_RECIPE_SETTING_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -4697,6 +5569,12 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::SCOPED_ACCESS_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::SCOPED_ACCESS_RULE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SCORE_CATEGORY_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SCORE_RANGE_CLASSIFICATION_DESCRIPTOR,
     #[cfg(feature = "externalapps")]
     &crate::metadata::externalapps::SCREEN_LOCK_TIMEOUT_DESCRIPTOR,
     #[cfg(feature = "search")]
@@ -4725,10 +5603,20 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::search::SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR,
     #[cfg(feature = "search")]
     &crate::metadata::search::SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "search")]
+    &crate::metadata::search::SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "search")]
+    &crate::metadata::search::SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR,
+    #[cfg(feature = "search")]
+    &crate::metadata::search::SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "search")]
+    &crate::metadata::search::SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SEARCH_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SEARCH_SETTINGS_BY_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "search")]
+    &crate::metadata::search::SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR,
     #[cfg(feature = "callcenter")]
     &crate::metadata::callcenter::SECONDARY_TELEPHONY_PROVIDER_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -4745,6 +5633,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::SECURITY_SIGNAL_STATUS_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::SECURITY_SIGNAL_WORKSPACE_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::SELF_SERVICE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "experience")]
     &crate::metadata::experience::SELF_SVC_PORTAL_TOPIC_DESCRIPTOR,
     #[cfg(feature = "experience")]
@@ -4817,14 +5707,24 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "servicecatalog")]
     &crate::metadata::servicecatalog::SERVICE_PRESENCE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SERVICE_PROCESS_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR,
     #[cfg(feature = "translations")]
     &crate::metadata::translations::SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SERVICE_PROCESS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SERVICE_REP_ASSISTANT_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SERVICE_SCHEDULE_CONFIG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SERVICE_SETUP_ASSISTANT_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "common")]
@@ -4869,6 +5769,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::layouts::SIDEBAR_COMPONENT_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SINGLE_SIGN_ON_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "digitalexperience")]
+    &crate::metadata::digitalexperience::SITE_DESCRIPTOR,
     #[cfg(feature = "experience")]
     &crate::metadata::experience::SITE_CLICKJACK_PROTECTION_LEVEL_DESCRIPTOR,
     #[cfg(feature = "experience")]
@@ -4913,6 +5815,16 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::SOURCE_TRACKING_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SPIFF_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SRVC_MGMT_COLLAB_APP_CHANNEL_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SRVC_MGMT_COLLAB_APP_REF_OBJ_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR,
     #[cfg(feature = "objects")]
     &crate::metadata::objects::STANDARD_FIELD_TRANSLATION_DESCRIPTOR,
     #[cfg(feature = "objects")]
@@ -4931,6 +5843,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::apex::STATIC_RESOURCE_DESCRIPTOR,
     #[cfg(feature = "apex")]
     &crate::metadata::apex::STATIC_RESOURCE_CACHE_CONTROL_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::STATIONARY_ASSET_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::STATISTICAL_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
@@ -4947,6 +5861,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::automation::STEP_REJECT_BEHAVIOR_TYPE_DESCRIPTOR,
     #[cfg(feature = "tenantsecurity")]
     &crate::metadata::tenantsecurity::STEP_STANDARD_ACTION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::STOCK_ROTATION_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "datacloud")]
@@ -5049,6 +5965,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::businessrules::SURVEY_QUESTION_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SURVEY_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SUSTAINABILITY_UOM_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::SUSTN_UOM_CONVERSION_DESCRIPTOR,
     #[cfg(feature = "servicecatalog")]
     &crate::metadata::servicecatalog::SVC_CATALOG_CATEGORY_DESCRIPTOR,
     #[cfg(feature = "servicecatalog")]
@@ -5059,6 +5979,16 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::servicecatalog::SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR,
     #[cfg(feature = "servicecatalog")]
     &crate::metadata::servicecatalog::SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SVC_CATALOG_ITEM_ATTR_DATA_TYPE_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SVC_CATALOG_ITEM_DEPENDENCY_TYPE_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SVC_CATALOG_ITEM_USAGE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SVC_CTLG_ITEM_ATTR_ATTRIBUTE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "servicecatalog")]
+    &crate::metadata::servicecatalog::SVC_CTLG_ITEM_DPND_PROC_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SYNCHRONIZE_SETTING_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -5083,10 +6013,16 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::TAG_SET_DESCRIPTOR,
     #[cfg(feature = "cpq")]
     &crate::metadata::cpq::TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::TARGET_TOKEN_ITEM_OBJECT_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::TARGET_TOKEN_OBJECT_DESCRIPTOR,
     #[cfg(feature = "lwc")]
     &crate::metadata::lwc::TARGETS_DESCRIPTOR,
     #[cfg(feature = "commerce")]
     &crate::metadata::commerce::TAX_LOCALE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "settings")]
+    &crate::settings::org_settings::TEAM_MEMBER_HIERARCHY_TYPE_DESCRIPTOR,
     #[cfg(feature = "telemetry")]
     &crate::metadata::telemetry::TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR,
     #[cfg(feature = "telemetry")]
@@ -5161,6 +6097,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::TOKEN_MAPPING_METHOD_TYPE_DESCRIPTOR,
+    #[cfg(feature = "documents")]
+    &crate::metadata::documents::TOKEN_MAPPING_TYPE_DESCRIPTOR,
     #[cfg(feature = "managedcontent")]
     &crate::metadata::managedcontent::TOPICS_FOR_OBJECTS_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -5225,6 +6165,12 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::UI_WIDGET_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::UNIT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::UNTRUSTED_REDIRECT_ENUM_DESCRIPTOR,
     #[cfg(feature = "ai")]
@@ -5269,6 +6215,12 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::objects::VALUE_TRANSLATION_DESCRIPTOR,
     #[cfg(feature = "metadata_api")]
     &crate::metadata::metadata_api::VALUE_TYPE_FIELD_DESCRIPTOR,
+    #[cfg(feature = "industries")]
+    &crate::metadata::industries::VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR,
+    #[cfg(feature = "industries")]
+    &crate::metadata::industries::VEHICLE_ASSET_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::VENDOR_DESCRIPTOR,
     #[cfg(feature = "callcenter")]
     &crate::metadata::callcenter::VENDOR_CALL_CENTER_STATUS_MAP_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -5291,6 +6243,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::analytics::VISUALIZATION_FIELD_ROLE_TYPE_DESCRIPTOR,
     #[cfg(feature = "analytics")]
     &crate::metadata::analytics::VISUALIZATION_FIELD_TYPE_DESCRIPTOR,
+    #[cfg(feature = "uncategorized")]
+    &crate::uncategorized::VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR,
     #[cfg(feature = "voice")]
     &crate::metadata::voice::VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR,
     #[cfg(feature = "voice")]
@@ -5301,6 +6255,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::VOICE_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "voice")]
     &crate::metadata::voice::VOICE_WORKFLOW_DEFINITION_DESCRIPTOR,
+    #[cfg(feature = "voice")]
+    &crate::metadata::voice::VOICE_WORKFLOW_VERSION_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "analytics")]
@@ -5428,6 +6384,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
+    &crate::settings::org_settings::WORKFORCE_MANAGEMENT_SETTINGS_DESCRIPTOR,
+    #[cfg(feature = "settings")]
     &crate::settings::org_settings::WORKFORCE_SCHEDULING_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "applications")]
     &crate::metadata::applications::WORKSPACE_MAPPING_DESCRIPTOR,
@@ -5521,6 +6479,10 @@ pub(crate) static MODULES: &[crate::descriptor::ModuleDescriptor] = &[
         feature: "dataprivacy",
     },
     crate::descriptor::ModuleDescriptor {
+        path: "metadata::decisions",
+        feature: "decisions",
+    },
+    crate::descriptor::ModuleDescriptor {
         path: "metadata::delegateaccess",
         feature: "delegateaccess",
     },
@@ -5547,6 +6509,10 @@ pub(crate) static MODULES: &[crate::descriptor::ModuleDescriptor] = &[
     crate::descriptor::ModuleDescriptor {
         path: "metadata::experience",
         feature: "experience",
+    },
+    crate::descriptor::ModuleDescriptor {
+        path: "metadata::explainability",
+        feature: "explainability",
     },
     crate::descriptor::ModuleDescriptor {
         path: "metadata::externalapps",
@@ -5601,8 +6567,16 @@ pub(crate) static MODULES: &[crate::descriptor::ModuleDescriptor] = &[
         feature: "layouts",
     },
     crate::descriptor::ModuleDescriptor {
+        path: "metadata::lifesciences",
+        feature: "lifesciences",
+    },
+    crate::descriptor::ModuleDescriptor {
         path: "metadata::lightning",
         feature: "lightning",
+    },
+    crate::descriptor::ModuleDescriptor {
+        path: "metadata::loyalty",
+        feature: "loyalty",
     },
     crate::descriptor::ModuleDescriptor {
         path: "metadata::lwc",
@@ -5935,7 +6909,7 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
     },
     crate::descriptor::FeatureDescriptor {
         name: "cpq",
-        enables: &["common"],
+        enables: &["common", "decisions"],
         enabled: cfg!(feature = "cpq"),
     },
     crate::descriptor::FeatureDescriptor {
@@ -5952,6 +6926,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         name: "dataprivacy",
         enables: &["common"],
         enabled: cfg!(feature = "dataprivacy"),
+    },
+    crate::descriptor::FeatureDescriptor {
+        name: "decisions",
+        enables: &["common"],
+        enabled: cfg!(feature = "decisions"),
     },
     crate::descriptor::FeatureDescriptor {
         name: "delegateaccess",
@@ -5987,6 +6966,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         name: "experience",
         enables: &["common"],
         enabled: cfg!(feature = "experience"),
+    },
+    crate::descriptor::FeatureDescriptor {
+        name: "explainability",
+        enables: &["common"],
+        enabled: cfg!(feature = "explainability"),
     },
     crate::descriptor::FeatureDescriptor {
         name: "externalapps",
@@ -6047,6 +7031,7 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
             "custommetadata",
             "datacloud",
             "dataprivacy",
+            "decisions",
             "delegateaccess",
             "deploy",
             "digitalexperience",
@@ -6054,6 +7039,7 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
             "documents",
             "email",
             "experience",
+            "explainability",
             "externalapps",
             "feed",
             "fieldmappings",
@@ -6067,7 +7053,9 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
             "integration",
             "invocable",
             "layouts",
+            "lifesciences",
             "lightning",
+            "loyalty",
             "lwc",
             "managedcontent",
             "mappings",
@@ -6141,9 +7129,19 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         enabled: cfg!(feature = "layouts"),
     },
     crate::descriptor::FeatureDescriptor {
+        name: "lifesciences",
+        enables: &["common"],
+        enabled: cfg!(feature = "lifesciences"),
+    },
+    crate::descriptor::FeatureDescriptor {
         name: "lightning",
         enables: &["common"],
         enabled: cfg!(feature = "lightning"),
+    },
+    crate::descriptor::FeatureDescriptor {
+        name: "loyalty",
+        enables: &["common"],
+        enabled: cfg!(feature = "loyalty"),
     },
     crate::descriptor::FeatureDescriptor {
         name: "lwc",

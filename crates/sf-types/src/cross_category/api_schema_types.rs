@@ -1160,7 +1160,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ForecastingDateType", default)]
     pub forecasting_date_type: crate::settings::org_settings::ForecastingDateType,
     #[serde(rename = "PeriodTypes", default)]
-    pub period_types: crate::settings::org_settings::PeriodTypes,
+    pub period_types: crate::common::PeriodTypes,
     #[serde(rename = "PlannerFunctionInvocableTargetType", default)]
     pub planner_function_invocable_target_type:
         crate::metadata::ai::PlannerFunctionInvocableTargetType,
@@ -1574,7 +1574,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ObjectFilterOperator", default)]
     pub object_filter_operator: crate::metadata::reports::ObjectFilterOperator,
     #[serde(rename = "CurrencyIsoCode", default)]
-    pub currency_iso_code: crate::metadata::reports::CurrencyIsoCode,
+    pub currency_iso_code: crate::common::CurrencyIsoCode,
     #[serde(rename = "DataCategoryFilterOperation", default)]
     pub data_category_filter_operation: crate::metadata::reports::DataCategoryFilterOperation,
     #[serde(rename = "ReportFormat", default)]
@@ -1643,7 +1643,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SecuritySignalStatus", default)]
     pub security_signal_status: crate::uncategorized::SecuritySignalStatus,
     #[serde(rename = "ApplicationSourceType", default)]
-    pub application_source_type: crate::metadata::servicecatalog::ApplicationSourceType,
+    pub application_source_type: crate::common::ApplicationSourceType,
     #[serde(rename = "ServiceAISetupDefStatus", default)]
     pub service_ai_setup_def_status: crate::metadata::servicecatalog::ServiceAISetupDefStatus,
     #[serde(rename = "ServiceAISetupFieldType", default)]
@@ -11567,9 +11567,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
-                crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PERIOD_TYPES_DESCRIPTOR,
-                ),
+                crate::descriptor::TypeRef::new(&crate::common::PERIOD_TYPES_DESCRIPTOR),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -13730,7 +13728,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::reports::CURRENCY_ISO_CODE_DESCRIPTOR,
+                    &crate::common::CURRENCY_ISO_CODE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14091,7 +14089,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::common::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },

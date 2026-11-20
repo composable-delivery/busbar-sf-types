@@ -136,6 +136,381 @@ impl crate::descriptor::Described for FieldSourceTargetMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FIELD_SOURCE_TARGET_MAP_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum MappingUsageType {
+    #[default]
+    ConvertToSalesAgreement,
+    EligibleProgramRebateType,
+    MapJournalToMemberAggregate,
+    TransformationMapping,
+    CLMFieldMapping,
+}
+/// The descriptor of [`MappingUsageType`].
+pub(crate) static MAPPING_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MappingUsageType",
+        salesforce_name: Some("MappingUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::objectmappings",
+        feature: "objectmappings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for MappingUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAPPING_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ObjFldValMapUsageType {
+    #[default]
+    RiskManagement,
+}
+/// The descriptor of [`ObjFldValMapUsageType`].
+pub(crate) static OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ObjFldValMapUsageType",
+        salesforce_name: Some("ObjFldValMapUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::objectmappings",
+        feature: "objectmappings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ObjFldValMapUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ObjHierarchyMappingType {
+    #[default]
+    ParentToParent,
+    ParentToChild,
+    ChildToChild,
+    Support,
+}
+/// The descriptor of [`ObjHierarchyMappingType`].
+pub(crate) static OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ObjHierarchyMappingType",
+        salesforce_name: Some("ObjHierarchyMappingType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::objectmappings",
+        feature: "objectmappings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ObjHierarchyMappingType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ObjectFieldValueMapping {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "objectField", default)]
+    pub object_field: String,
+    #[serde(rename = "objectName", default)]
+    pub object_name: String,
+    #[serde(rename = "usageType", default)]
+    pub usage_type: ObjFldValMapUsageType,
+    #[serde(rename = "value", default)]
+    pub value: f64,
+}
+/// The descriptor of [`ObjectFieldValueMapping`].
+pub(crate) static OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ObjectFieldValueMapping",
+        salesforce_name: Some("ObjectFieldValueMapping"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::objectmappings",
+        feature: "objectmappings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_field",
+                wire_name: "objectField",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_name",
+                wire_name: "objectName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ObjectFieldValueMapping {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ObjectFieldValueMapping {
+    const METADATA_TYPE_NAME: &'static str = "ObjectFieldValueMapping";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ObjectHierarchyRelationship {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "childObjectMapping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub child_object_mapping: Option<crate::common::ObjectMapping>,
+    #[serde(
+        rename = "childObjectMappingId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub child_object_mapping_id: Option<String>,
+    #[serde(
+        rename = "inputObjRecordsGrpFieldName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub input_obj_records_grp_field_name: Option<String>,
+    #[serde(
+        rename = "mappingType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mapping_type: Option<ObjHierarchyMappingType>,
+    #[serde(
+        rename = "masterLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_label: Option<String>,
+    #[serde(
+        rename = "outputPntRelationshipFieldName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub output_pnt_relationship_field_name: Option<String>,
+    #[serde(rename = "parentObjectMapping", default)]
+    pub parent_object_mapping: crate::common::ObjectMapping,
+    #[serde(
+        rename = "parentObjectMappingId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_object_mapping_id: Option<String>,
+    #[serde(
+        rename = "parentRecord",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_record: Option<String>,
+    #[serde(
+        rename = "parentRelationshipFieldName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_relationship_field_name: Option<String>,
+    #[serde(
+        rename = "sourceReferenceRelaFieldName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_reference_rela_field_name: Option<String>,
+    #[serde(rename = "usageType", default)]
+    pub usage_type: MappingUsageType,
+}
+/// The descriptor of [`ObjectHierarchyRelationship`].
+pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ObjectHierarchyRelationship",
+        salesforce_name: Some("ObjectHierarchyRelationship"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::objectmappings",
+        feature: "objectmappings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "child_object_mapping",
+                wire_name: "childObjectMapping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::OBJECT_MAPPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "child_object_mapping_id",
+                wire_name: "childObjectMappingId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "input_obj_records_grp_field_name",
+                wire_name: "inputObjRecordsGrpFieldName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "mapping_type",
+                wire_name: "mappingType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "output_pnt_relationship_field_name",
+                wire_name: "outputPntRelationshipFieldName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_object_mapping",
+                wire_name: "parentObjectMapping",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::OBJECT_MAPPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_object_mapping_id",
+                wire_name: "parentObjectMappingId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_record",
+                wire_name: "parentRecord",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_relationship_field_name",
+                wire_name: "parentRelationshipFieldName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "source_reference_rela_field_name",
+                wire_name: "sourceReferenceRelaFieldName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &MAPPING_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ObjectHierarchyRelationship {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ObjectHierarchyRelationship {
+    const METADATA_TYPE_NAME: &'static str = "ObjectHierarchyRelationship";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectSourceTargetMap {

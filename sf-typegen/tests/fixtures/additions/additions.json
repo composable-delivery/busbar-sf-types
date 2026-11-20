@@ -1,0 +1,42 @@
+{
+  "sources": [],
+  "types": {
+    "ZzGadget": {
+      "base": "Metadata",
+      "elements": [
+        { "name": "size", "type": "int", "optional": false, "list": false },
+        { "name": "parts", "type": "ZzPart", "optional": true, "list": true },
+        { "name": "mode", "type": "ZzMode", "optional": true, "list": false },
+        { "name": "ghost", "type": "ZzGhost", "optional": true, "list": false },
+        { "name": "kind", "type": "ZzKind", "optional": true, "list": false },
+        { "name": "any", "type": "anyType", "optional": true, "list": false }
+      ]
+    },
+    "ZzPart": {
+      "elements": [
+        { "name": "note", "type": "string", "optional": true, "list": false }
+      ]
+    },
+    "ZzToolSettings": {
+      "base": "Metadata",
+      "elements": []
+    }
+  },
+  "elements": {
+    "ZzWidget": [
+      { "name": "tags", "type": "string", "optional": true, "list": true },
+      { "name": "weight", "type": "double", "optional": false, "list": false },
+      { "name": "owner", "type": "ZzPart", "optional": false, "list": false },
+      { "name": "note", "type": "string", "optional": true, "list": false }
+    ]
+  },
+  "enums": {
+    "ZzKind": ["A", "B"],
+    "ZzMode": ["Fast", "Slow"]
+  },
+  "enum_values": {
+    "ZzStatus": ["Pending", "Open"]
+  },
+  "numbers": {},
+  "undeclared": ["ZzGhost"]
+}

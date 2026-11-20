@@ -3,49 +3,6 @@
 //! Service Catalog items and configurations.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum ApplicationSourceType {
-    #[default]
-    #[serde(rename = "REPLY_RECOMMENDATION")]
-    REPLYRECOMMENDATION,
-    #[serde(rename = "ARTICLE_RECOMMENDATION")]
-    ARTICLERECOMMENDATION,
-    #[serde(rename = "UTTERANCE_RECOMMENDATION")]
-    UTTERANCERECOMMENDATION,
-    FAQ,
-    #[serde(rename = "EAR_FOR_CONVERSATION")]
-    EARFORCONVERSATION,
-    #[serde(rename = "USE_CASE_EXPLORER")]
-    USECASEEXPLORER,
-    #[serde(rename = "EAR_FOR_VOICE")]
-    EARFORVOICE,
-    #[serde(rename = "COPILOT_UTTERANCE_ANALYSIS")]
-    COPILOTUTTERANCEANALYSIS,
-    #[serde(rename = "COPILOT_UTTERANCE_ANALYSIS_AGGREGATION")]
-    COPILOTUTTERANCEANALYSISAGGREGATION,
-    #[serde(rename = "COPILOT_UTTERANCE_ANALYSIS_PROCESSING")]
-    COPILOTUTTERANCEANALYSISPROCESSING,
-    #[serde(rename = "AGENTFORCE_INTERACTION_EXPLORER_MOMENT_GENERATION")]
-    AGENTFORCEINTERACTIONEXPLORERMOMENTGENERATION,
-    #[serde(rename = "AGENTFORCE_INTERACTION_EXPLORER_CLUSTERING")]
-    AGENTFORCEINTERACTIONEXPLORERCLUSTERING,
-}
-/// The descriptor of [`ApplicationSourceType`].
-pub(crate) static APPLICATION_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "ApplicationSourceType",
-        salesforce_name: Some("ApplicationSourceType"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::servicecatalog",
-        feature: "servicecatalog",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for ApplicationSourceType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &APPLICATION_SOURCE_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum CapacityModel {
     #[default]
     #[serde(rename = "TAB_BASED")]
@@ -117,6 +74,28 @@ pub(crate) static CRITERION_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescript
     };
 impl crate::descriptor::Described for CriterionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CRITERION_OPERATOR_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum DistanceMeasurementUnit {
+    #[default]
+    Miles,
+    Kilometers,
+}
+/// The descriptor of [`DistanceMeasurementUnit`].
+pub(crate) static DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DistanceMeasurementUnit",
+        salesforce_name: Some("DistanceMeasurementUnit"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for DistanceMeasurementUnit {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -420,6 +399,28 @@ impl crate::descriptor::Described for PropertyDisplayType {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SchedulingMode {
+    #[default]
+    Sliding,
+    Reshuffle,
+    Normal,
+}
+/// The descriptor of [`SchedulingMode`].
+pub(crate) static SCHEDULING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SchedulingMode",
+        salesforce_name: Some("SchedulingMode"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SchedulingMode {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_MODE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum ServiceAISetupDefStatus {
     #[default]
     #[serde(rename = "FIELDS_SELECTED")]
@@ -458,7 +459,7 @@ pub struct ServiceAISetupDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "appSourceType", default)]
-    pub app_source_type: ApplicationSourceType,
+    pub app_source_type: crate::common::ApplicationSourceType,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "setupStatus", default)]
@@ -497,7 +498,7 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &APPLICATION_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::common::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -1150,6 +1151,680 @@ impl crate::component::MetadataType for ServicePresenceStatus {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ServiceProcess {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "processLabel", default)]
+    pub process_label: String,
+    #[serde(
+        rename = "serviceProcessAttributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_process_attributes: Option<Vec<ServiceProcessAttribute>>,
+    #[serde(
+        rename = "serviceProcessDependencies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_process_dependencies: Option<Vec<ServiceProcessDependency>>,
+    #[serde(
+        rename = "serviceProcessItemGroups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_process_item_groups: Option<Vec<ServiceProcessItemGroup>>,
+    #[serde(
+        rename = "shortDescription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub short_description: Option<String>,
+    #[serde(
+        rename = "shouldHideEmptyAttributes",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub should_hide_empty_attributes: Option<bool>,
+    #[serde(rename = "usageType", default)]
+    pub usage_type: SvcCatalogItemUsageType,
+}
+/// The descriptor of [`ServiceProcess`].
+pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ServiceProcess",
+        salesforce_name: Some("ServiceProcess"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "process_label",
+                wire_name: "processLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "service_process_attributes",
+                wire_name: "serviceProcessAttributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "service_process_dependencies",
+                wire_name: "serviceProcessDependencies",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "service_process_item_groups",
+                wire_name: "serviceProcessItemGroups",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "short_description",
+                wire_name: "shortDescription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "should_hide_empty_attributes",
+                wire_name: "shouldHideEmptyAttributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SVC_CATALOG_ITEM_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ServiceProcess {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SERVICE_PROCESS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ServiceProcess {
+    const METADATA_TYPE_NAME: &'static str = "ServiceProcess";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ServiceProcessAttribute {
+    #[serde(
+        rename = "attributeType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attribute_type: Option<SvcCtlgItemAttrAttributeType>,
+    #[serde(
+        rename = "baseObjectApiName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub base_object_api_name: Option<String>,
+    #[serde(
+        rename = "dataType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_type: Option<SvcCatalogItemAttrDataType>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(
+        rename = "fieldIdentifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub field_identifier: Option<String>,
+    #[serde(rename = "groupApiName", default)]
+    pub group_api_name: String,
+    #[serde(
+        rename = "inputVariableValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub input_variable_value: Option<String>,
+    #[serde(
+        rename = "isAttrValueDerivAtRuntime",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_attr_value_deriv_at_runtime: Option<bool>,
+    #[serde(
+        rename = "isRequired",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_required: Option<bool>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "parentAttribute",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_attribute: Option<String>,
+    #[serde(
+        rename = "referenceObjectApiName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_object_api_name: Option<String>,
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sort_order: Option<f64>,
+}
+/// The descriptor of [`ServiceProcessAttribute`].
+pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ServiceProcessAttribute",
+        salesforce_name: Some("ServiceProcessAttribute"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attribute_type",
+                wire_name: "attributeType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SVC_CTLG_ITEM_ATTR_ATTRIBUTE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "base_object_api_name",
+                wire_name: "baseObjectApiName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "data_type",
+                wire_name: "dataType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SVC_CATALOG_ITEM_ATTR_DATA_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_identifier",
+                wire_name: "fieldIdentifier",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "group_api_name",
+                wire_name: "groupApiName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "input_variable_value",
+                wire_name: "inputVariableValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_attr_value_deriv_at_runtime",
+                wire_name: "isAttrValueDerivAtRuntime",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_required",
+                wire_name: "isRequired",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_attribute",
+                wire_name: "parentAttribute",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_object_api_name",
+                wire_name: "referenceObjectApiName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sort_order",
+                wire_name: "sortOrder",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ServiceProcessAttribute {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ServiceProcessDependency {
+    #[serde(rename = "dependencyReference", default)]
+    pub dependency_reference: String,
+    #[serde(
+        rename = "processStepName",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub process_step_name: Option<SvcCtlgItemDpndProcType>,
+    #[serde(rename = "type", default)]
+    pub r#type: SvcCatalogItemDependencyType,
+}
+/// The descriptor of [`ServiceProcessDependency`].
+pub(crate) static SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ServiceProcessDependency",
+        salesforce_name: Some("ServiceProcessDependency"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "dependency_reference",
+                wire_name: "dependencyReference",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "process_step_name",
+                wire_name: "processStepName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SVC_CTLG_ITEM_DPND_PROC_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SVC_CATALOG_ITEM_DEPENDENCY_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ServiceProcessDependency {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ServiceProcessItemGroup {
+    #[serde(rename = "apiName", default)]
+    pub api_name: String,
+    #[serde(rename = "groupName", default)]
+    pub group_name: String,
+    #[serde(rename = "sortOrder", default)]
+    pub sort_order: f64,
+}
+/// The descriptor of [`ServiceProcessItemGroup`].
+pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ServiceProcessItemGroup",
+        salesforce_name: Some("ServiceProcessItemGroup"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "api_name",
+                wire_name: "apiName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "group_name",
+                wire_name: "groupName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sort_order",
+                wire_name: "sortOrder",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ServiceProcessItemGroup {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ServiceScheduleConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "areOnlyApprovedAbsnConsidered",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub are_only_approved_absn_considered: Option<bool>,
+    #[serde(
+        rename = "defaultAerialTravelSpeed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_aerial_travel_speed: Option<f64>,
+    #[serde(rename = "distanceMeasurementUnit", default)]
+    pub distance_measurement_unit: DistanceMeasurementUnit,
+    #[serde(
+        rename = "isCmplxWrkSldngByTerrEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_cmplx_wrk_sldng_by_terr_enabled: Option<bool>,
+    #[serde(
+        rename = "isIndvRsrcCrewSchdConsidered",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_indv_rsrc_crew_schd_considered: Option<bool>,
+    #[serde(
+        rename = "isSvcRsrcCrewsSkillAgg",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_svc_rsrc_crews_skill_agg: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "maxDaysForSchedulingHorizon",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_days_for_scheduling_horizon: Option<f64>,
+    #[serde(
+        rename = "schedulingMode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduling_mode: Option<SchedulingMode>,
+    #[serde(
+        rename = "travelTimeBuffer",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub travel_time_buffer: Option<f64>,
+}
+/// The descriptor of [`ServiceScheduleConfig`].
+pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ServiceScheduleConfig",
+        salesforce_name: Some("ServiceScheduleConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "are_only_approved_absn_considered",
+                wire_name: "areOnlyApprovedAbsnConsidered",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_aerial_travel_speed",
+                wire_name: "defaultAerialTravelSpeed",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "distance_measurement_unit",
+                wire_name: "distanceMeasurementUnit",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_cmplx_wrk_sldng_by_terr_enabled",
+                wire_name: "isCmplxWrkSldngByTerrEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_indv_rsrc_crew_schd_considered",
+                wire_name: "isIndvRsrcCrewSchdConsidered",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_svc_rsrc_crews_skill_agg",
+                wire_name: "isSvcRsrcCrewsSkillAgg",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "max_days_for_scheduling_horizon",
+                wire_name: "maxDaysForSchedulingHorizon",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scheduling_mode",
+                wire_name: "schedulingMode",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SCHEDULING_MODE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "travel_time_buffer",
+                wire_name: "travelTimeBuffer",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ServiceScheduleConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SERVICE_SCHEDULE_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ServiceScheduleConfig {
+    const METADATA_TYPE_NAME: &'static str = "ServiceScheduleConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum StatusFieldMappingType {
@@ -1723,4 +2398,149 @@ impl crate::component::MetadataType for SvcCatalogFulfillmentFlow {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SvcCatalogItemAttrDataType {
+    #[default]
+    Attachment,
+    Checkbox,
+    Currency,
+    Date,
+    Datetime,
+    DisplayText,
+    Email,
+    IPAddress,
+    Integer,
+    Lookup,
+    ListOfBoolean,
+    ListOfDouble,
+    ListOfInteger,
+    ListOfMaps,
+    ListOfString,
+    ListOfAttachment,
+    MultilineText,
+    Map,
+    Number,
+    NumericScale,
+    Picklist,
+    MultiSelectPicklist,
+    RadioButton,
+    Percentage,
+    Password,
+    Queue,
+    SingleCheckbox,
+    SinglelineText,
+    Text,
+    Toggle,
+    Url,
+}
+/// The descriptor of [`SvcCatalogItemAttrDataType`].
+pub(crate) static SVC_CATALOG_ITEM_ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SvcCatalogItemAttrDataType",
+        salesforce_name: Some("SvcCatalogItemAttrDataType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SvcCatalogItemAttrDataType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SVC_CATALOG_ITEM_ATTR_DATA_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SvcCatalogItemDependencyType {
+    #[default]
+    PreprocessorApexClass,
+    FlowDefinition,
+    IntegrationProviderDef,
+    OmniScriptConfig,
+}
+/// The descriptor of [`SvcCatalogItemDependencyType`].
+pub(crate) static SVC_CATALOG_ITEM_DEPENDENCY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SvcCatalogItemDependencyType",
+        salesforce_name: Some("SvcCatalogItemDependencyType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SvcCatalogItemDependencyType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SVC_CATALOG_ITEM_DEPENDENCY_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SvcCatalogItemUsageType {
+    #[default]
+    Employee,
+    CustomerService,
+    Industry,
+    FinancialServices,
+}
+/// The descriptor of [`SvcCatalogItemUsageType`].
+pub(crate) static SVC_CATALOG_ITEM_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SvcCatalogItemUsageType",
+        salesforce_name: Some("SvcCatalogItemUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SvcCatalogItemUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SVC_CATALOG_ITEM_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SvcCtlgItemAttrAttributeType {
+    #[default]
+    Base,
+    Extended,
+}
+/// The descriptor of [`SvcCtlgItemAttrAttributeType`].
+pub(crate) static SVC_CTLG_ITEM_ATTR_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SvcCtlgItemAttrAttributeType",
+        salesforce_name: Some("SvcCtlgItemAttrAttributeType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SvcCtlgItemAttrAttributeType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SVC_CTLG_ITEM_ATTR_ATTRIBUTE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SvcCtlgItemDpndProcType {
+    #[default]
+    RequestForm,
+    FulfillmentFlow,
+    IntegrationDefinition,
+    Preprocessor,
+}
+/// The descriptor of [`SvcCtlgItemDpndProcType`].
+pub(crate) static SVC_CTLG_ITEM_DPND_PROC_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SvcCtlgItemDpndProcType",
+        salesforce_name: Some("SvcCtlgItemDpndProcType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecatalog",
+        feature: "servicecatalog",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SvcCtlgItemDpndProcType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SVC_CTLG_ITEM_DPND_PROC_TYPE_DESCRIPTOR;
 }

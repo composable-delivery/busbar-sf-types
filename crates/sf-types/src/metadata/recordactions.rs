@@ -757,6 +757,402 @@ impl crate::descriptor::Described for RecordActionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RecordAggregationDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "aggregateFromObject", default)]
+    pub aggregate_from_object: String,
+    #[serde(rename = "aggregateToObject", default)]
+    pub aggregate_to_object: String,
+    #[serde(rename = "aggregationType", default)]
+    pub aggregation_type: RecordAggregationDefinitionAggregationType,
+    #[serde(
+        rename = "batchProcessingDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub batch_processing_definition: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "displayName", default)]
+    pub display_name: String,
+    #[serde(
+        rename = "onDemandProcDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub on_demand_proc_definition: Option<String>,
+    #[serde(
+        rename = "recordAggregationObject",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_aggregation_object: Option<Vec<RecordAggregationObject>>,
+    #[serde(rename = "status", default)]
+    pub status: RecordAggregationDefinitionStatus,
+}
+/// The descriptor of [`RecordAggregationDefinition`].
+pub(crate) static RECORD_AGGREGATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RecordAggregationDefinition",
+        salesforce_name: Some("RecordAggregationDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::recordactions",
+        feature: "recordactions",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "aggregate_from_object",
+                wire_name: "aggregateFromObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "aggregate_to_object",
+                wire_name: "aggregateToObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "aggregation_type",
+                wire_name: "aggregationType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "batch_processing_definition",
+                wire_name: "batchProcessingDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_name",
+                wire_name: "displayName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "on_demand_proc_definition",
+                wire_name: "onDemandProcDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_aggregation_object",
+                wire_name: "recordAggregationObject",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RECORD_AGGREGATION_OBJECT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RECORD_AGGREGATION_DEFINITION_STATUS_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RecordAggregationDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RECORD_AGGREGATION_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RecordAggregationDefinition {
+    const METADATA_TYPE_NAME: &'static str = "RecordAggregationDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum RecordAggregationDefinitionAggregationType {
+    #[default]
+    Record,
+}
+/// The descriptor of [`RecordAggregationDefinitionAggregationType`].
+pub(crate) static RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "RecordAggregationDefinitionAggregationType",
+    salesforce_name: Some("RecordAggregationDefinitionAggregationType"),
+    kind: crate::descriptor::TypeKind::Enum,
+    module: "metadata::recordactions",
+    feature: "recordactions",
+    bases: &[],
+    fields: &[],
+};
+impl crate::descriptor::Described for RecordAggregationDefinitionAggregationType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum RecordAggregationDefinitionStatus {
+    #[default]
+    Draft,
+    Active,
+    Inactive,
+}
+/// The descriptor of [`RecordAggregationDefinitionStatus`].
+pub(crate) static RECORD_AGGREGATION_DEFINITION_STATUS_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "RecordAggregationDefinitionStatus",
+    salesforce_name: Some("RecordAggregationDefinitionStatus"),
+    kind: crate::descriptor::TypeKind::Enum,
+    module: "metadata::recordactions",
+    feature: "recordactions",
+    bases: &[],
+    fields: &[],
+};
+impl crate::descriptor::Described for RecordAggregationDefinitionStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RECORD_AGGREGATION_DEFINITION_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RecordAggregationJoinCondition {
+    #[serde(rename = "joinField", default)]
+    pub join_field: String,
+    #[serde(rename = "navigationSequenceNumber", default)]
+    pub navigation_sequence_number: f64,
+    #[serde(rename = "relatedJoinField", default)]
+    pub related_join_field: String,
+    #[serde(rename = "relatedRecordAggregationObject", default)]
+    pub related_record_aggregation_object: String,
+    #[serde(rename = "type", default)]
+    pub r#type: RecordAggregationJoinConditionType,
+}
+/// The descriptor of [`RecordAggregationJoinCondition`].
+pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RecordAggregationJoinCondition",
+        salesforce_name: Some("RecordAggregationJoinCondition"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::recordactions",
+        feature: "recordactions",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "join_field",
+                wire_name: "joinField",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "navigation_sequence_number",
+                wire_name: "navigationSequenceNumber",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_join_field",
+                wire_name: "relatedJoinField",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_record_aggregation_object",
+                wire_name: "relatedRecordAggregationObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RecordAggregationJoinCondition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum RecordAggregationJoinConditionType {
+    #[default]
+    AggregateTo,
+    Intermediate,
+    AggregateFrom,
+}
+/// The descriptor of [`RecordAggregationJoinConditionType`].
+pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "RecordAggregationJoinConditionType",
+    salesforce_name: Some("RecordAggregationJoinConditionType"),
+    kind: crate::descriptor::TypeKind::Enum,
+    module: "metadata::recordactions",
+    feature: "recordactions",
+    bases: &[],
+    fields: &[],
+};
+impl crate::descriptor::Described for RecordAggregationJoinConditionType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RecordAggregationObject {
+    #[serde(rename = "associatedObject", default)]
+    pub associated_object: String,
+    #[serde(
+        rename = "developerName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub developer_name: Option<String>,
+    #[serde(
+        rename = "filterLogic",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub filter_logic: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "recordAggregationJoinCondition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_aggregation_join_condition: Option<Vec<RecordAggregationJoinCondition>>,
+    #[serde(
+        rename = "recordAggregationObjectFilter",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_aggregation_object_filter: Option<serde_json::Value>,
+}
+/// The descriptor of [`RecordAggregationObject`].
+pub(crate) static RECORD_AGGREGATION_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RecordAggregationObject",
+        salesforce_name: Some("RecordAggregationObject"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::recordactions",
+        feature: "recordactions",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "associated_object",
+                wire_name: "associatedObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "filter_logic",
+                wire_name: "filterLogic",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_aggregation_join_condition",
+                wire_name: "recordAggregationJoinCondition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_aggregation_object_filter",
+                wire_name: "recordAggregationObjectFilter",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Untyped,
+            },
+        ],
+    };
+impl crate::descriptor::Described for RecordAggregationObject {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RECORD_AGGREGATION_OBJECT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordAlertCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

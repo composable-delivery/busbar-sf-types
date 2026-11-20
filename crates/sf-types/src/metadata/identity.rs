@@ -584,6 +584,40 @@ impl crate::descriptor::Described for AuthProviderType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct IdentityResolution {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`IdentityResolution`].
+pub(crate) static IDENTITY_RESOLUTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "IdentityResolution",
+        salesforce_name: Some("IdentityResolution"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::identity",
+        feature: "identity",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "full_name",
+            wire_name: "fullName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for IdentityResolution {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &IDENTITY_RESOLUTION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for IdentityResolution {
+    const METADATA_TYPE_NAME: &'static str = "IdentityResolution";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityRsolDataSyncDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

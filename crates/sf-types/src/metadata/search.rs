@@ -851,6 +851,431 @@ impl crate::component::MetadataType for SearchOrgWideObjectConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SearchResultActionConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "actionReference", default)]
+    pub action_reference: String,
+    #[serde(rename = "actionScope", default)]
+    pub action_scope: SearchResultActionScope,
+    #[serde(rename = "actionType", default)]
+    pub action_type: SearchResultActionType,
+    #[serde(
+        rename = "actionVisibility",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub action_visibility: Option<SearchResultActionVisibility>,
+    #[serde(
+        rename = "agentConfirmationMessage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub agent_confirmation_message: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "isAiAction",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_ai_action: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`SearchResultActionConfig`].
+pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SearchResultActionConfig",
+        salesforce_name: Some("SearchResultActionConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::search",
+        feature: "search",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_reference",
+                wire_name: "actionReference",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_scope",
+                wire_name: "actionScope",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_type",
+                wire_name: "actionType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_visibility",
+                wire_name: "actionVisibility",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "agent_confirmation_message",
+                wire_name: "agentConfirmationMessage",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_ai_action",
+                wire_name: "isAiAction",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SearchResultActionConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SearchResultActionConfig {
+    const METADATA_TYPE_NAME: &'static str = "SearchResultActionConfig";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SearchResultActionScope {
+    #[default]
+    Global,
+    Inline,
+}
+/// The descriptor of [`SearchResultActionScope`].
+pub(crate) static SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SearchResultActionScope",
+        salesforce_name: Some("SearchResultActionScope"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::search",
+        feature: "search",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SearchResultActionScope {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SearchResultActionType {
+    #[default]
+    FlowDefinition,
+    OmniScript,
+    LightningWebComponent,
+}
+/// The descriptor of [`SearchResultActionType`].
+pub(crate) static SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SearchResultActionType",
+        salesforce_name: Some("SearchResultActionType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::search",
+        feature: "search",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SearchResultActionType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum SearchResultActionVisibility {
+    #[default]
+    InternalUsers,
+    InternalAndPartnerUsers,
+    InternalPartnerAndGuestUsers,
+}
+/// The descriptor of [`SearchResultActionVisibility`].
+pub(crate) static SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SearchResultActionVisibility",
+        salesforce_name: Some("SearchResultActionVisibility"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::search",
+        feature: "search",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for SearchResultActionVisibility {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SearchableObjDataSyncInfo {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "dataSyncActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_sync_active: Option<bool>,
+    #[serde(
+        rename = "dataSyncJob",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_sync_job: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "displayFieldSet",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_field_set: Option<crate::metadata::objects::FieldSet>,
+    #[serde(
+        rename = "lastDataSyncRunDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_data_sync_run_date: Option<String>,
+    #[serde(
+        rename = "lookupMappings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lookup_mappings: Option<crate::common::ObjectMapping>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "parsingFieldSet",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parsing_field_set: Option<crate::metadata::objects::FieldSet>,
+    #[serde(
+        rename = "picklistMappings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub picklist_mappings: Option<Vec<crate::common::ObjectMapping>>,
+    #[serde(
+        rename = "scheduleFrequencyInHours",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub schedule_frequency_in_hours: Option<String>,
+    #[serde(rename = "searchableObject", default)]
+    pub searchable_object: String,
+    #[serde(
+        rename = "typeAheadMappings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub type_ahead_mappings: Option<Vec<crate::common::ObjectMapping>>,
+}
+/// The descriptor of [`SearchableObjDataSyncInfo`].
+pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SearchableObjDataSyncInfo",
+        salesforce_name: Some("SearchableObjDataSyncInfo"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::search",
+        feature: "search",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "data_sync_active",
+                wire_name: "dataSyncActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "data_sync_job",
+                wire_name: "dataSyncJob",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_field_set",
+                wire_name: "displayFieldSet",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "last_data_sync_run_date",
+                wire_name: "lastDataSyncRunDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "lookup_mappings",
+                wire_name: "lookupMappings",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::OBJECT_MAPPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parsing_field_set",
+                wire_name: "parsingFieldSet",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "picklist_mappings",
+                wire_name: "picklistMappings",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::OBJECT_MAPPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "schedule_frequency_in_hours",
+                wire_name: "scheduleFrequencyInHours",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "searchable_object",
+                wire_name: "searchableObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "type_ahead_mappings",
+                wire_name: "typeAheadMappings",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::OBJECT_MAPPING_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SearchableObjDataSyncInfo {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SearchableObjDataSyncInfo {
+    const METADATA_TYPE_NAME: &'static str = "SearchableObjDataSyncInfo";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SynonymDictionary {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

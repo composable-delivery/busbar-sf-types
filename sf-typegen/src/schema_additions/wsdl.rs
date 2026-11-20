@@ -28,6 +28,9 @@ pub struct Wsdl {
     pub types: BTreeMap<String, WsdlType>,
     /// Each simple type that lists enumeration values, by name, with the values in WSDL order.
     pub enums: BTreeMap<String, Vec<String>>,
+    /// Each simple type that lists no enumeration values and restricts another type, by name,
+    /// with the name of the type it restricts (`string` for a restriction of `xsd:string`).
+    pub simple_types: BTreeMap<String, String>,
 }
 
 /// Why a WSDL file was refused.
@@ -114,6 +117,7 @@ impl Wsdl {
             },
             types: parser.types,
             enums: parser.enums,
+            simple_types: parser.simple_types,
         })
     }
 }
@@ -128,6 +132,7 @@ enum Current {
     },
     Enum {
         name: String,
+        base: Option<String>,
         values: Vec<String>,
     },
 }
@@ -142,6 +147,7 @@ struct Parser {
     api_version: Option<String>,
     types: BTreeMap<String, WsdlType>,
     enums: BTreeMap<String, Vec<String>>,
+    simple_types: BTreeMap<String, String>,
 }
 
 impl Parser {
@@ -169,8 +175,14 @@ impl Parser {
                     if let Some(name) = attribute(start, "name")? {
                         self.current = Some(Current::Enum {
                             name,
+                            base: None,
                             values: Vec::new(),
                         });
+                    }
+                }
+                "restriction" => {
+                    if let Some(Current::Enum { base, .. }) = &mut self.current {
+                        *base = attribute(start, "base")?.map(|base| local_part(&base));
                     }
                 }
                 "extension" => {
@@ -220,9 +232,11 @@ impl Parser {
                 elements.sort();
                 self.types.insert(name, WsdlType { base, elements });
             }
-            ("simpleType", Some(Current::Enum { name, values })) => {
+            ("simpleType", Some(Current::Enum { name, base, values })) => {
                 if !values.is_empty() {
                     self.enums.insert(name, values);
+                } else if let Some(base) = base {
+                    self.simple_types.insert(name, base);
                 }
             }
             (_, current) => self.current = current,
@@ -300,32 +314,32 @@ fn api_version_of(location: &str) -> Option<String> {
     (digits(major) && digits(minor)).then(|| last.to_owned())
 }
 
-/// Which kind of declaration two WSDL files declare differently.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum DeclarationKind {
-    /// A named complex type.
-    ComplexType,
-    /// An enumeration.
-    Enumeration,
-}
-
-/// A name that two WSDL files declare differently.
+/// A complex type that two WSDL files declare differently.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Redeclared {
-    /// The declared name.
+    /// The name of the complex type.
     pub name: String,
-    /// What the name declares.
-    pub kind: DeclarationKind,
-    /// The label of the file whose declaration is kept.
+    /// The element that has a different type or cardinality in the two files, or `None` when
+    /// the type has a different base.
+    pub element: Option<String>,
+    /// The label of the first file that declares the type, whose declaration is kept.
     pub kept: String,
-    /// The label of the file whose declaration differs and is dropped.
+    /// The label of the later file whose declaration differs and is dropped.
     pub dropped: String,
 }
 
 /// The union of several WSDL files.
 ///
-/// A name declared in more than one file keeps the declaration of the file given first. When a
-/// later file declares it differently, the name is listed in [`redeclared`](Self::redeclared).
+/// A complex type declared in more than one file has the elements of the first file in its
+/// order, then, in the order of each later file, every element that only that file has; an
+/// enumeration has its values the same way. Where two files declare the same element with a
+/// different type or cardinality, or the same type with a different base, the first file's
+/// declaration is kept and the difference is listed in [`redeclared`](Self::redeclared). An
+/// element optional in any file is optional.
+///
+/// An element whose type is a simple type that lists no enumeration values takes the type that
+/// simple type restricts (`string` for a restriction of `xsd:string`), followed through
+/// further such simple types.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct WsdlUnion {
     /// The files, sorted by label.
@@ -334,46 +348,71 @@ pub struct WsdlUnion {
     pub types: BTreeMap<String, WsdlType>,
     /// Each enumeration, by name.
     pub enums: BTreeMap<String, Vec<String>>,
-    /// The names declared differently by two files, sorted.
+    /// The differences between files, sorted.
     pub redeclared: Vec<Redeclared>,
 }
 
 impl WsdlUnion {
-    /// Returns the union of `wsdls`, the first file taking precedence.
+    /// Returns the union of `wsdls`, the first file first.
     #[must_use]
     pub fn of(wsdls: Vec<Wsdl>) -> Self {
+        let mut simple_types: BTreeMap<String, String> = BTreeMap::new();
+        for wsdl in &wsdls {
+            for (name, base) in &wsdl.simple_types {
+                simple_types
+                    .entry(name.clone())
+                    .or_insert_with(|| base.clone());
+            }
+        }
         let mut union = Self::default();
-        let mut owners: BTreeMap<(DeclarationKind, String), String> = BTreeMap::new();
+        let mut owners: BTreeMap<String, String> = BTreeMap::new();
         for wsdl in wsdls {
             let label = wsdl.source.label.clone();
-            for (name, declared) in wsdl.types {
-                let key = (DeclarationKind::ComplexType, name.clone());
-                match union.types.get(&name) {
+            for (name, mut declared) in wsdl.types {
+                for element in &mut declared.elements {
+                    element.type_name = restricted_type(&element.type_name, &simple_types);
+                }
+                match union.types.get_mut(&name) {
                     None => {
-                        owners.insert(key, label.clone());
+                        owners.insert(name.clone(), label.clone());
                         union.types.insert(name, declared);
                     }
-                    Some(kept) if *kept != declared => {
-                        union
-                            .redeclared
-                            .push(redeclared(name, &key, &owners, &label));
+                    Some(kept) => {
+                        let kept_label = owners.get(&name).cloned().unwrap_or_default();
+                        let difference = |element: Option<String>| Redeclared {
+                            name: name.clone(),
+                            element,
+                            kept: kept_label.clone(),
+                            dropped: label.clone(),
+                        };
+                        if kept.base != declared.base {
+                            union.redeclared.push(difference(None));
+                        }
+                        for element in declared.elements {
+                            match kept.elements.iter_mut().find(|e| e.name == element.name) {
+                                None => kept.elements.push(element),
+                                Some(held) => {
+                                    if held.type_name != element.type_name
+                                        || held.list != element.list
+                                    {
+                                        union
+                                            .redeclared
+                                            .push(difference(Some(element.name.clone())));
+                                    } else {
+                                        held.optional |= element.optional;
+                                    }
+                                }
+                            }
+                        }
                     }
-                    Some(_) => {}
                 }
             }
-            for (name, declared) in wsdl.enums {
-                let key = (DeclarationKind::Enumeration, name.clone());
-                match union.enums.get(&name) {
-                    None => {
-                        owners.insert(key, label.clone());
-                        union.enums.insert(name, declared);
+            for (name, values) in wsdl.enums {
+                let held = union.enums.entry(name).or_default();
+                for value in values {
+                    if !held.contains(&value) {
+                        held.push(value);
                     }
-                    Some(kept) if *kept != declared => {
-                        union
-                            .redeclared
-                            .push(redeclared(name, &key, &owners, &label));
-                    }
-                    Some(_) => {}
                 }
             }
             union.sources.push(wsdl.source);
@@ -384,16 +423,16 @@ impl WsdlUnion {
     }
 }
 
-fn redeclared(
-    name: String,
-    key: &(DeclarationKind, String),
-    owners: &BTreeMap<(DeclarationKind, String), String>,
-    dropped: &str,
-) -> Redeclared {
-    Redeclared {
-        name,
-        kind: key.0,
-        kept: owners.get(key).cloned().unwrap_or_default(),
-        dropped: dropped.to_owned(),
+/// The type that `name` stands for when it is a simple type without enumeration values: the
+/// type it restricts, followed to the end of the chain.
+fn restricted_type(name: &str, simple_types: &BTreeMap<String, String>) -> String {
+    let mut name = name;
+    // A chain that loops is a malformed schema; stop where it closes.
+    for _ in 0..=simple_types.len() {
+        match simple_types.get(name) {
+            Some(base) => name = base,
+            None => break,
+        }
     }
+    name.to_owned()
 }

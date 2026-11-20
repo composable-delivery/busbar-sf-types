@@ -25,9 +25,9 @@ pub const XSD_SCALARS: &[&str] = &[
 
 /// What Metadata API WSDL files declare and the TypeScript declarations lack.
 ///
-/// The JSON of this type is the additions file. Every map is a [`BTreeMap`] and every list is
-/// sorted, except the values of an enumeration in [`enums`](Self::enums), which keep the order
-/// of the WSDL, so the same inputs give the same bytes.
+/// The JSON of this type is the additions file. Every map is a [`BTreeMap`], and every list is
+/// sorted except the values of an enumeration in [`enums`](Self::enums) and the elements of a
+/// type, which keep the order of the WSDL files, so the same inputs give the same bytes.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SchemaAdditions {
     /// The WSDL files read, sorted by label.
@@ -43,6 +43,11 @@ pub struct SchemaAdditions {
     /// For each element the declarations have as `number`, its numeric kind, by type name and
     /// element name.
     pub numbers: BTreeMap<String, BTreeMap<String, NumericKind>>,
+    /// Every type name that an element in [`types`](Self::types) or
+    /// [`elements`](Self::elements) has as its type, and that no WSDL file read declares, in
+    /// ascending order. The element is written with that name.
+    #[serde(default)]
+    pub undeclared: Vec<String>,
 }
 
 /// One WSDL file that was read.
@@ -61,7 +66,8 @@ pub struct AddedType {
     /// The type it extends, if any.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub base: Option<String>,
-    /// Its own elements, sorted by name.
+    /// Its own elements: those of the first WSDL file that declares the type in its order,
+    /// then those only a later file declares.
     pub elements: Vec<Element>,
 }
 

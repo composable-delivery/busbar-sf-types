@@ -6027,6 +6027,8 @@ pub enum SiteType {
     #[default]
     Siteforce,
     Visualforce,
+    ChatterNetwork,
+    ChatterNetworkPicasso,
 }
 /// The descriptor of [`SiteType`].
 pub(crate) static SITE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

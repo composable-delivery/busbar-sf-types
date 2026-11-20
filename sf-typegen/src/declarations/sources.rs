@@ -2,6 +2,7 @@
 
 use super::{DeclarationSource, PackageName};
 use crate::registry::RegistryFile;
+use crate::schema_additions::SchemaAdditions;
 
 /// The packages one generation reads, at most one per [`PackageName`].
 ///
@@ -58,6 +59,7 @@ pub struct DeclarationSources {
     sources: Vec<DeclarationSource>,
     overlays: Option<std::path::PathBuf>,
     registry: Option<RegistryFile>,
+    additions: Option<SchemaAdditions>,
 }
 
 impl DeclarationSources {
@@ -82,7 +84,56 @@ impl DeclarationSources {
             sources,
             overlays: None,
             registry: None,
+            additions: None,
         })
+    }
+
+    /// The same set, with the types, elements, enumerations and enumeration values of
+    /// `additions` merged into the declarations before anything is generated.
+    ///
+    /// The merge happens once, on the parsed declarations, so everything the generator derives
+    /// from a declaration it derives from an addition in the same way:
+    ///
+    /// - Each entry of [`SchemaAdditions::types`] is declared as an interface: its
+    ///   [`base`](crate::schema_additions::AddedType::base) is its `extends` clause, so a type
+    ///   whose bases reach `Metadata` is a metadata component or a settings type, and a type
+    ///   with no base is a nested value type. Its kind, module and feature follow from its name
+    ///   and its bases by the rules of [`generate`](Self::generate).
+    /// - Each entry of [`SchemaAdditions::elements`] is appended to the members of the declared
+    ///   type of that name, after the members it has. An element is optional when its
+    ///   [`optional`](crate::schema_additions::Element::optional) is set and an array when its
+    ///   [`list`](crate::schema_additions::Element::list) is set.
+    /// - Each entry of [`SchemaAdditions::enums`] is declared as a union of string literals, in
+    ///   the order of the values, except an enumeration whose name a declaration gives to an
+    ///   alias of a scalar (`type PlanUsageType = string`): that one is skipped, listed in
+    ///   [`Generation::skipped_enums`](super::Generation::skipped_enums), and a field typed
+    ///   with its name is typed as the alias is.
+    /// - Each entry of [`SchemaAdditions::enum_values`] is appended to the union of the declared
+    ///   enumeration of that name.
+    ///
+    /// An element's type is read as follows: `boolean` is `boolean`; `int`, `long` and
+    /// `double` are `number`, the type a declared numeric field has; `string`, `anyURI`,
+    /// `base64Binary`, `date`, `dateTime` and `time` are `string`; `anyType`, and a name listed
+    /// in [`SchemaAdditions::undeclared`], are `any`; any other name is a reference to the
+    /// declared or added type or enumeration of that name. [`SchemaAdditions::numbers`] is not
+    /// read.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::Additions`] when an addition
+    /// does not apply: an XML Schema scalar with no mapping above, a name that nothing
+    /// declares, or a name given to two declarations. See
+    /// [`AdditionsError`](super::AdditionsError).
+    #[must_use]
+    pub fn with_additions(mut self, additions: SchemaAdditions) -> Self {
+        self.additions = Some(additions);
+        self
+    }
+
+    /// Returns the additions, if the set has them.
+    #[must_use]
+    pub fn additions(&self) -> Option<&SchemaAdditions> {
+        self.additions.as_ref()
     }
 
     /// The same set, with the metadata registry of Salesforce's source-deploy-retrieve library,

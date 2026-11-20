@@ -2036,6 +2036,839 @@ impl crate::component::MetadataType for DocumentFolder {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum DocumentGenerationMechanism {
+    #[default]
+    ClientSide,
+    ServerSide,
+}
+/// The descriptor of [`DocumentGenerationMechanism`].
+pub(crate) static DOCUMENT_GENERATION_MECHANISM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DocumentGenerationMechanism",
+        salesforce_name: Some("DocumentGenerationMechanism"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for DocumentGenerationMechanism {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DOCUMENT_GENERATION_MECHANISM_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DocumentGenerationSetting {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "batchDocGnrnPctLimitPerHour",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub batch_doc_gnrn_pct_limit_per_hour: Option<f64>,
+    #[serde(rename = "documentTemplateLibraryName", default)]
+    pub document_template_library_name: String,
+    #[serde(
+        rename = "generationMechanism",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub generation_mechanism: Option<GenerationMechanism>,
+    #[serde(
+        rename = "guestAccessNamedCredential",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub guest_access_named_credential: Option<String>,
+    #[serde(
+        rename = "inProgDocGenRqstTmot",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub in_prog_doc_gen_rqst_tmot: Option<f64>,
+    #[serde(
+        rename = "isBatchDocGnrnEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_batch_doc_gnrn_enabled: Option<bool>,
+    #[serde(
+        rename = "isInProgRqstTmotEnab",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_in_prog_rqst_tmot_enab: Option<bool>,
+    #[serde(
+        rename = "isServerSideDocGenEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_server_side_doc_gen_enabled: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "previewType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preview_type: Option<PreviewType>,
+}
+/// The descriptor of [`DocumentGenerationSetting`].
+pub(crate) static DOCUMENT_GENERATION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DocumentGenerationSetting",
+        salesforce_name: Some("DocumentGenerationSetting"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "batch_doc_gnrn_pct_limit_per_hour",
+                wire_name: "batchDocGnrnPctLimitPerHour",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "document_template_library_name",
+                wire_name: "documentTemplateLibraryName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "generation_mechanism",
+                wire_name: "generationMechanism",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GENERATION_MECHANISM_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "guest_access_named_credential",
+                wire_name: "guestAccessNamedCredential",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "in_prog_doc_gen_rqst_tmot",
+                wire_name: "inProgDocGenRqstTmot",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_batch_doc_gnrn_enabled",
+                wire_name: "isBatchDocGnrnEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_in_prog_rqst_tmot_enab",
+                wire_name: "isInProgRqstTmotEnab",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_server_side_doc_gen_enabled",
+                wire_name: "isServerSideDocGenEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "preview_type",
+                wire_name: "previewType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PREVIEW_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for DocumentGenerationSetting {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DOCUMENT_GENERATION_SETTING_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DocumentGenerationSetting {
+    const METADATA_TYPE_NAME: &'static str = "DocumentGenerationSetting";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DocumentTemplate {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(
+        rename = "contextDefinitionName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub context_definition_name: Option<String>,
+    #[serde(
+        rename = "contextFilterName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub context_filter_name: Option<String>,
+    #[serde(
+        rename = "contextMappingName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub context_mapping_name: Option<String>,
+    #[serde(
+        rename = "contextTransformationName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub context_transformation_name: Option<String>,
+    #[serde(
+        rename = "customClassName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_class_name: Option<String>,
+    #[serde(
+        rename = "defaultFontStyle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_font_style: Option<String>,
+    #[serde(
+        rename = "docTempTokens",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub doc_temp_tokens: Option<String>,
+    #[serde(
+        rename = "documentConversionResourceName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_conversion_resource_name: Option<String>,
+    #[serde(
+        rename = "documentGenerationMechanism",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_generation_mechanism: Option<DocumentGenerationMechanism>,
+    #[serde(
+        rename = "extractOmniDataTransformName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub extract_omni_data_transform_name: Option<String>,
+    #[serde(
+        rename = "fileExtension",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub file_extension: Option<String>,
+    #[serde(
+        rename = "hasBatchableSection",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_batchable_section: Option<bool>,
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_active: Option<bool>,
+    #[serde(
+        rename = "isSectionProcessed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_section_processed: Option<bool>,
+    #[serde(
+        rename = "lastEmbeddedTmplSectionKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_embedded_tmpl_section_key: Option<String>,
+    #[serde(
+        rename = "mapperOmniDataTransformName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mapper_omni_data_transform_name: Option<String>,
+    #[serde(
+        rename = "masterLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_label: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "namespace", default, skip_serializing_if = "Option::is_none")]
+    pub namespace: Option<String>,
+    #[serde(
+        rename = "sectionHeaderFontStyle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub section_header_font_style: Option<String>,
+    #[serde(
+        rename = "sectionHeaderFontStyleValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub section_header_font_style_value: Option<String>,
+    #[serde(
+        rename = "shouldDisplayUnmappedToken",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub should_display_unmapped_token: Option<bool>,
+    #[serde(
+        rename = "shouldExtractEmbeddedTmplToken",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub should_extract_embedded_tmpl_token: Option<bool>,
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub status: Option<DocumentTemplateStatus>,
+    #[serde(
+        rename = "targetTokenItemObject",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_token_item_object: Option<TargetTokenItemObject>,
+    #[serde(
+        rename = "targetTokenObject",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_token_object: Option<TargetTokenObject>,
+    #[serde(rename = "tokenList", default, skip_serializing_if = "Option::is_none")]
+    pub token_list: Option<String>,
+    #[serde(
+        rename = "tokenMappingMethodType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub token_mapping_method_type: Option<TokenMappingMethodType>,
+    #[serde(rename = "tokenMappingType", default)]
+    pub token_mapping_type: TokenMappingType,
+    #[serde(rename = "type", default)]
+    pub r#type: DocumentTemplateType,
+    #[serde(
+        rename = "uniqueName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unique_name: Option<String>,
+    #[serde(
+        rename = "usageType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub usage_type: Option<DocumentTemplateUsageType>,
+    #[serde(
+        rename = "versionNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub version_number: Option<String>,
+    #[serde(
+        rename = "xmlRelationshipMetadata",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub xml_relationship_metadata: Option<String>,
+}
+/// The descriptor of [`DocumentTemplate`].
+pub(crate) static DOCUMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DocumentTemplate",
+        salesforce_name: Some("DocumentTemplate"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_WITH_CONTENT_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "content",
+                wire_name: "content",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "context_definition_name",
+                wire_name: "contextDefinitionName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "context_filter_name",
+                wire_name: "contextFilterName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "context_mapping_name",
+                wire_name: "contextMappingName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "context_transformation_name",
+                wire_name: "contextTransformationName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "custom_class_name",
+                wire_name: "customClassName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_font_style",
+                wire_name: "defaultFontStyle",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "doc_temp_tokens",
+                wire_name: "docTempTokens",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "document_conversion_resource_name",
+                wire_name: "documentConversionResourceName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "document_generation_mechanism",
+                wire_name: "documentGenerationMechanism",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &DOCUMENT_GENERATION_MECHANISM_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "extract_omni_data_transform_name",
+                wire_name: "extractOmniDataTransformName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "file_extension",
+                wire_name: "fileExtension",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "has_batchable_section",
+                wire_name: "hasBatchableSection",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_section_processed",
+                wire_name: "isSectionProcessed",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "last_embedded_tmpl_section_key",
+                wire_name: "lastEmbeddedTmplSectionKey",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "mapper_omni_data_transform_name",
+                wire_name: "mapperOmniDataTransformName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "namespace",
+                wire_name: "namespace",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "section_header_font_style",
+                wire_name: "sectionHeaderFontStyle",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "section_header_font_style_value",
+                wire_name: "sectionHeaderFontStyleValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "should_display_unmapped_token",
+                wire_name: "shouldDisplayUnmappedToken",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "should_extract_embedded_tmpl_token",
+                wire_name: "shouldExtractEmbeddedTmplToken",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "status",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &DOCUMENT_TEMPLATE_STATUS_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_token_item_object",
+                wire_name: "targetTokenItemObject",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TARGET_TOKEN_ITEM_OBJECT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_token_object",
+                wire_name: "targetTokenObject",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TARGET_TOKEN_OBJECT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "token_list",
+                wire_name: "tokenList",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "token_mapping_method_type",
+                wire_name: "tokenMappingMethodType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TOKEN_MAPPING_METHOD_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "token_mapping_type",
+                wire_name: "tokenMappingType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TOKEN_MAPPING_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &DOCUMENT_TEMPLATE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unique_name",
+                wire_name: "uniqueName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &DOCUMENT_TEMPLATE_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "version_number",
+                wire_name: "versionNumber",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "xml_relationship_metadata",
+                wire_name: "xmlRelationshipMetadata",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for DocumentTemplate {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOCUMENT_TEMPLATE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DocumentTemplate {
+    const METADATA_TYPE_NAME: &'static str = "DocumentTemplate";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::component::WithContent for DocumentTemplate {
+    fn content(&self) -> Option<&str> {
+        self.content.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum DocumentTemplateStatus {
+    #[default]
+    Draft,
+    Active,
+    Archived,
+}
+/// The descriptor of [`DocumentTemplateStatus`].
+pub(crate) static DOCUMENT_TEMPLATE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DocumentTemplateStatus",
+        salesforce_name: Some("DocumentTemplateStatus"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for DocumentTemplateStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DOCUMENT_TEMPLATE_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum DocumentTemplateType {
+    #[default]
+    Web,
+    MicrosoftWord,
+    MicrosoftPowerpoint,
+}
+/// The descriptor of [`DocumentTemplateType`].
+pub(crate) static DOCUMENT_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DocumentTemplateType",
+        salesforce_name: Some("DocumentTemplateType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for DocumentTemplateType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DOCUMENT_TEMPLATE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum DocumentTemplateUsageType {
+    #[default]
+    #[serde(rename = "Contract_Lifecycle_Management")]
+    ContractLifecycleManagement,
+}
+/// The descriptor of [`DocumentTemplateUsageType`].
+pub(crate) static DOCUMENT_TEMPLATE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DocumentTemplateUsageType",
+        salesforce_name: Some("DocumentTemplateUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for DocumentTemplateUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &DOCUMENT_TEMPLATE_USAGE_TYPE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentType {
@@ -2157,6 +2990,141 @@ impl crate::component::MetadataType for DocumentType {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum GenerationMechanism {
+    #[default]
+    ClientSide,
+    ServerSide,
+}
+/// The descriptor of [`GenerationMechanism`].
+pub(crate) static GENERATION_MECHANISM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GenerationMechanism",
+        salesforce_name: Some("GenerationMechanism"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for GenerationMechanism {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GENERATION_MECHANISM_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PreviewType {
+    #[default]
+    PDF,
+    Thumbnail,
+}
+/// The descriptor of [`PreviewType`].
+pub(crate) static PREVIEW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PreviewType",
+        salesforce_name: Some("PreviewType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PreviewType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PREVIEW_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum TargetTokenItemObject {
+    #[default]
+    #[serde(rename = "OPPORTUNITY_LINE_ITEM")]
+    OPPORTUNITYLINEITEM,
+    #[serde(rename = "ORDER_LINE_ITEM")]
+    ORDERLINEITEM,
+    #[serde(rename = "QUOTE_LINE_ITEM")]
+    QUOTELINEITEM,
+}
+/// The descriptor of [`TargetTokenItemObject`].
+pub(crate) static TARGET_TOKEN_ITEM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TargetTokenItemObject",
+        salesforce_name: Some("TargetTokenItemObject"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for TargetTokenItemObject {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &TARGET_TOKEN_ITEM_OBJECT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum TargetTokenObject {
+    #[default]
+    CONTRACT,
+    OPPORTUNITY,
+    ORDER,
+    QUOTE,
+}
+/// The descriptor of [`TargetTokenObject`].
+pub(crate) static TARGET_TOKEN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TargetTokenObject",
+        salesforce_name: Some("TargetTokenObject"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for TargetTokenObject {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_TOKEN_OBJECT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum TokenMappingMethodType {
+    #[default]
+    OmniDataTransform,
+    CustomClass,
+    ContextService,
+}
+/// The descriptor of [`TokenMappingMethodType`].
+pub(crate) static TOKEN_MAPPING_METHOD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TokenMappingMethodType",
+        salesforce_name: Some("TokenMappingMethodType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for TokenMappingMethodType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &TOKEN_MAPPING_METHOD_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum TokenMappingType {
+    #[default]
+    JSON,
+    SalesforceObject,
+}
+/// The descriptor of [`TokenMappingType`].
+pub(crate) static TOKEN_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TokenMappingType",
+        salesforce_name: Some("TokenMappingType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::documents",
+        feature: "documents",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for TokenMappingType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TOKEN_MAPPING_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

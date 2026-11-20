@@ -462,16 +462,15 @@ fn always_compiled_files(src: &Path) -> Vec<PathBuf> {
 /// vocabulary and `record_id`. This gate counts every line of every file reached from
 /// `lib.rs` through modules not gated on a feature, the generated `lib.rs`, `prelude.rs`,
 /// `descriptor_table.rs` and module roots included, and measured
-/// [`MEASURED_NO_FEATURE_LINES`] on 2026-11-18, with the exemplar; the ceiling is that measure
-/// and 10 percent (16,749), room for the generated `sobjects/mod.rs` and `object_table.rs`
+/// [`MEASURED_NO_FEATURE_LINES`], with the exemplar; the ceiling is that measure
+/// and 10 percent (20,505), room for the generated `sobjects/mod.rs` and `object_table.rs`
 /// of 10 objects and no more.
 const NO_FEATURE_LINE_CEILING: usize = MEASURED_NO_FEATURE_LINES * 11 / 10;
 
-/// The lines this gate counted with no feature on, before records were generated: 14,721,
-/// and 506 the always-compiled vocabulary of round 14 added (`values::DurationDays`,
-/// `values::Features`, `sobjects::picklist` and `sobjects::relationship`, net of what they
-/// replaced), re-measured 2026-11-18.
-const MEASURED_NO_FEATURE_LINES: usize = 15_227;
+/// The lines this gate counts with no feature on: 18,641, of which the generated `lib.rs`
+/// (a re-export for each type) and `descriptor_table.rs` (a catalog entry for each type) are
+/// the part that grows with the number of types.
+const MEASURED_NO_FEATURE_LINES: usize = 18_641;
 
 #[test]
 fn with_no_feature_on_the_crate_stays_under_its_line_ceiling() {

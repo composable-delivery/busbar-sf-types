@@ -20,12 +20,50 @@ digraph TypeDependencies {
     "ActivationPlatformRefreshFrequency";
     "ActivationPlatformRefreshMode";
     "ActivationPlatformType";
+    "ActivationTarget";
     "ActvPfrmDataConnectorS3";
     "ActvPlatformAdncIdentifier";
     "ActvPlatformFieldValue";
     "ActvPlatformOAuthConnector";
+    "ContextAttrHydrationDetail";
+    "ContextAttribute";
+    "ContextAttributeDataType";
+    "ContextAttributeFieldType";
+    "ContextAttributeMapping";
+    "ContextDefinition";
+    "ContextDefinitionFilter";
+    "ContextDefinitionReference";
+    "ContextDefinitionTfrm";
     "ContextDefinitionTranslation";
+    "ContextDefinitionVersion";
+    "ContextMapping";
+    "ContextMappingConfig";
+    "ContextMappingConfigUsageType";
+    "ContextMappingIntent";
+    "ContextMappingIntentType";
+    "ContextNode";
+    "ContextNodeAttrDictionary";
+    "ContextNodeMapping";
     "ContextRuleStatus";
+    "ContextTag";
+    "ContextTfrmSourceType";
+    "EnablementAggregationType";
+    "EnablementCompetencyDef";
+    "EnablementFilterOperator";
+    "EnablementMeasureDefinition";
+    "EnablementMeasureFilterDefinition";
+    "EnablementMeasureRelatedObjectDefinition";
+    "EnablementMeasureSourceObjectDefinition";
+    "EnablementProgramDefinition";
+    "EnablementProgramSection";
+    "EnablementProgramTask";
+    "EnablementProgramTaskCmsContent";
+    "EnablementProgramTaskCustomContent";
+    "EnablementProgramTaskExercise";
+    "EnablementProgramTaskExternalContent";
+    "EnablementProgramTaskFeedbackContent";
+    "EnablementProgramTaskMilestone";
+    "EnablementProgramTaskMilestoneMeasure";
   }
 
   subgraph cluster_1 {
@@ -36,13 +74,23 @@ digraph TypeDependencies {
     "AIScoringModelDefinition";
     "AIUsecaseDefinition";
     "AIWorksheetTemplate";
+    "AiAgentBundleAssignment";
     "AiAgentDefinition";
     "AiAgentDefinitionFieldLevelRecordAccess";
     "AiAgentDefinitionPlanner";
     "AiAgentDefinitionVersion";
     "AiAgentRecordAccessLevel";
     "AiAuthoringBundle";
+    "AiBundle";
+    "AiBundleVersion";
     "AiCoachAgentScnrDefTranslation";
+    "AiEvalCopilotTestCaseCntxtVar";
+    "AiEvalCopilotTestCaseConv";
+    "AiEvaluationAgentTestCaseInput";
+    "AiEvaluationDefinition";
+    "AiEvaluationExpectation";
+    "AiEvaluationTestCase";
+    "AiEvaluationTestCaseCritParam";
     "AiPlannerSurfOtbdRouteDef";
     "AiPlannerSurfaceDef";
     "AiPlannerVoiceAvatarDef";
@@ -50,16 +98,24 @@ digraph TypeDependencies {
     "AiPluginUtteranceDef";
     "AiResponseFormat";
     "AiResponseFormatIstr";
+    "AiScorer";
     "AiSurface";
     "AiSurfaceInput";
     "AiSurfaceInstruction";
     "AiSurfaceResponseFormat";
+    "AiTestCase";
+    "AiTestCaseContextVar";
+    "AiTestCaseConvHistory";
+    "AiTestCaseInput";
+    "AiTestCasePromptInput";
+    "AiTestingDefinition";
     "GenAiAgentVariableType";
     "GenAiBotToneType";
     "GenAiFunction";
     "GenAiLocalPlugin";
     "GenAiPlannerAttr";
     "GenAiPlannerAttrMapping";
+    "GenAiPlannerBundle";
     "GenAiPlannerFunctionDef";
     "GenAiPlannerRuleExprAsgn";
     "GenAiPlannerRuleExprCondition";
@@ -123,6 +179,7 @@ digraph TypeDependencies {
     "AnalyticsDashboard";
     "AnalyticsDashboardLayout";
     "AnalyticsDashboardPage";
+    "AnalyticsDashboardType";
     "AnalyticsDashboardWidget";
     "AnalyticsDatasetDefinition";
     "AnalyticsDynamicTokenType";
@@ -190,6 +247,7 @@ digraph TypeDependencies {
     "AppActionOverride";
     "AppBrand";
     "AppComponentList";
+    "AppDomainUsageType";
     "AppFrameworkApp";
     "AppFrameworkInstalledAsset";
     "AppFrameworkTemplateBundle";
@@ -199,7 +257,11 @@ digraph TypeDependencies {
     "AppProfileActionOverride";
     "AppWorkspaceConfig";
     "ApplePushEnvironmentType";
+    "ApplicationObjectName";
+    "ApplicationRecordTypeConfig";
     "ApplicationSourceType";
+    "ApplicationSubtypeDefinition";
+    "ApplicationUsageType";
     "Approver";
     "ApptAssistantRadiusUnit";
     "ApptBookingConfig";
@@ -260,7 +322,67 @@ digraph TypeDependencies {
   subgraph cluster_7 {
     label="batch";
     "AsyncRequestState";
+    "BatchCalcJobAbstractMetadataValue";
+    "BatchCalcJobActivity";
+    "BatchCalcJobActivityType";
+    "BatchCalcJobAggregate";
+    "BatchCalcJobAggregateField";
+    "BatchCalcJobAggregateFunction";
+    "BatchCalcJobAtomicWriteback";
+    "BatchCalcJobAtomicWritebackRelationship";
+    "BatchCalcJobCSVDelimiter";
+    "BatchCalcJobCustomNode";
+    "BatchCalcJobCustomNodeParameter";
+    "BatchCalcJobDataType";
+    "BatchCalcJobDatasource";
+    "BatchCalcJobDatasourceField";
+    "BatchCalcJobDatasourceType";
+    "BatchCalcJobDefRunMode";
+    "BatchCalcJobDefType";
+    "BatchCalcJobDefinition";
+    "BatchCalcJobFileSource";
+    "BatchCalcJobFilter";
+    "BatchCalcJobFilterCriteria";
+    "BatchCalcJobFilterOperator";
+    "BatchCalcJobForecast";
+    "BatchCalcJobFrcstAccuracy";
+    "BatchCalcJobFrcstGrpFld";
+    "BatchCalcJobFrcstModel";
+    "BatchCalcJobFrcstPeriodType";
+    "BatchCalcJobFrcstSeasonality";
+    "BatchCalcJobHierPathAggrFunc";
+    "BatchCalcJobHierarchyPath";
+    "BatchCalcJobHierarchyPathAggregateField";
+    "BatchCalcJobJoinKey";
+    "BatchCalcJobJoinResultField";
+    "BatchCalcJobOrderByField";
+    "BatchCalcJobOrderType";
+    "BatchCalcJobParameter";
+    "BatchCalcJobParameterDataType";
+    "BatchCalcJobSourceJoin";
+    "BatchCalcJobSourceJoinType";
+    "BatchCalcJobStep";
+    "BatchCalcJobStepProcNode";
+    "BatchCalcJobSubtype";
+    "BatchCalcJobTransform";
+    "BatchCalcJobTransformAddedField";
+    "BatchCalcJobTransformDroppedField";
+    "BatchCalcJobTransformType";
+    "BatchCalcJobUnion";
+    "BatchCalcJobWbJsonStructType";
+    "BatchCalcJobWbTargetObjCateg";
+    "BatchCalcJobWritebackKeyType";
+    "BatchCalcJobWritebackMapping";
+    "BatchCalcJobWritebackObject";
+    "BatchCalcJobWritebackOpn";
+    "BatchCalcJobWritebackType";
+    "BatchCalcProcessType";
+    "BatchDataSource";
+    "BatchDataSourceOrderField";
+    "BatchDataSrcFilterCriteria";
     "BatchInputSourceType";
+    "BatchJobDefinitionStatus";
+    "BatchProcessJobDefinition";
     "Queue";
     "QueueMembers";
     "QueueRoutingConfig";
@@ -325,9 +447,11 @@ digraph TypeDependencies {
     label="business_rules";
     "BusinessHoursEntry";
     "BusinessHoursSourceType";
+    "BusinessKnowledgeModel";
     "BusinessProcessDefinition";
     "BusinessProcessFeedback";
     "BusinessProcessGroup";
+    "BusinessProcessTypeDefinition";
     "RuleConsumer";
     "RuleDefinition";
     "RuleEntry";
@@ -387,6 +511,8 @@ digraph TypeDependencies {
     "ProductAttrDisplayConfig";
     "ProductAttributeSet";
     "ProductAttributeSetItem";
+    "ProductFamilyUsage";
+    "ProductFamilyUsageType";
     "ProductGrouping";
     "ProductSpecificationRecType";
     "ProductSpecificationType";
@@ -477,6 +603,7 @@ digraph TypeDependencies {
     "CnfgComplianceRuleLogic";
     "CnfgComplianceRuleStatus";
     "CnfgItemAttrDef";
+    "CnfgItemAttrDefMatchingType";
     "CnfgItemAttrPcklstValDef";
     "CnfgItemAttrPicklistDef";
     "CnfgItemAttrSetAttr";
@@ -487,6 +614,7 @@ digraph TypeDependencies {
     "CnfgItemTypeIdentFieldMap";
     "CnfgItemTypeIdentRule";
     "CnfgItemTypeRelationDef";
+    "CnfgItmAstSyncRule";
     "CnfgItmObjSourceOfTruthType";
     "CnfgItmSyncObjectType";
     "CnfgItmTypAttrSrcRcnRule";
@@ -494,6 +622,7 @@ digraph TypeDependencies {
     "CnfgItmTypCmplCrit";
     "CnfgItmTypDefCmplCrit";
     "CnfgItmTypSrcRcnRule";
+    "CnfgMgmtAssetStsQual";
     "CnfgMgmtDataBndl";
     "CnfgMgmtDataBndlNonBaseType";
     "CnfgMgmtDataBndlType";
@@ -513,6 +642,11 @@ digraph TypeDependencies {
     "PriceRuleCondition";
     "PriceRuleConditionFilter";
     "PriceRuleExecutionStage";
+    "PricingActionParameters";
+    "PricingElementType";
+    "PricingProcedureOutputMap";
+    "PricingRecipe";
+    "PricingRecipeTableMapping";
     "PricingStrategy";
   }
 
@@ -542,6 +676,8 @@ digraph TypeDependencies {
 
   subgraph cluster_22 {
     label="data_cloud";
+    "DataAction";
+    "DataActionTarget";
     "DataCalcInsightTemplate";
     "DataCategory";
     "DataCategoryFilterOperation";
@@ -564,11 +700,13 @@ digraph TypeDependencies {
     "DataConnectorS3";
     "DataConnectorTranslation";
     "DataConnectorType";
+    "DataGraph";
     "DataImportDataExtractMethods";
     "DataImportRefreshFrequency";
     "DataImportRefreshMode";
     "DataKitObjectDependency";
     "DataKitObjectTemplate";
+    "DataLakeObject";
     "DataMapperDefinition";
     "DataMapperDefinitionItem";
     "DataMapperInputType";
@@ -578,6 +716,7 @@ digraph TypeDependencies {
     "DataMaskPolicy";
     "DataMaskPolicyType";
     "DataMaskRunFrequency";
+    "DataModelObject";
     "DataObjectBuildOrgTemplate";
     "DataObjectSearchIndexConf";
     "DataObjectType";
@@ -588,9 +727,12 @@ digraph TypeDependencies {
     "DataSourceField";
     "DataSourceObject";
     "DataSourceTenant";
+    "DataSourceType";
     "DataSrcDataModelFieldMap";
+    "DataStreamBundle";
     "DataStreamDefinition";
     "DataStreamTemplate";
+    "DataTransform";
     "DataWeaveResource";
     "DatatableDataType";
     "ExtDataTranFieldTemplate";
@@ -616,7 +758,67 @@ digraph TypeDependencies {
     label="decision_tables";
     "CalculatedInsightCreationType";
     "CalculatedInsightDefinitionType";
+    "CalculationFrequency";
+    "DecisionMatrixColumnType";
+    "DecisionMatrixDataType";
+    "DecisionMatrixDefStatus";
+    "DecisionMatrixDefinition";
+    "DecisionMatrixDefinitionVersion";
+    "DecisionMatrixDefinitionVersionColumn";
+    "DecisionMatrixType";
+    "DecisionTable";
+    "DecisionTableCollectOperator";
+    "DecisionTableConditionType";
+    "DecisionTableDataSourceType";
+    "DecisionTableDatasetLink";
+    "DecisionTableDownloadStatus";
+    "DecisionTableExecutionType";
+    "DecisionTableFileImportVersion";
+    "DecisionTableHitPolicy";
+    "DecisionTableOperator";
+    "DecisionTableParameter";
+    "DecisionTableParameterType";
+    "DecisionTableRefreshStatus";
+    "DecisionTableSortType";
+    "DecisionTableSourceCriteria";
+    "DecisionTableStatus";
+    "DecisionTableType";
+    "DecisionTableUploadStatus";
+    "DecisionTblDatasetParameter";
+    "ExpressionSetAdvancedCondition";
+    "ExpressionSetAggregation";
+    "ExpressionSetAssignment";
+    "ExpressionSetConditionCriteria";
+    "ExpressionSetConditionExpression";
+    "ExpressionSetCustomElement";
+    "ExpressionSetDecisionTable";
+    "ExpressionSetDefinition";
+    "ExpressionSetDefinitionVersion";
+    "ExpressionSetElementParameter";
+    "ExpressionSetMessageToken";
+    "ExpressionSetObjectAlias";
+    "ExpressionSetObjectAliasField";
+    "ExpressionSetStep";
+    "ExpressionSetStepType";
+    "ExpressionSetSubExpression";
+    "ExpressionSetVariable";
+    "ExpressionSetVariableField";
     "ExpressionType";
+    "ExpsSetAggregationFunction";
+    "ExpsSetConditionOperator";
+    "ExpsSetDataType";
+    "ExpsSetExecutionMode";
+    "ExpsSetExecutionScale";
+    "ExpsSetInterfaceSourceType";
+    "ExpsSetObjectDataType";
+    "ExpsSetProcessType";
+    "ExpsSetStatus";
+    "ExpsSetStepType";
+    "ExpsSetType";
+    "ExpsSetUsageSubtype";
+    "ExpsSetValueType";
+    "ExpsSetVariableLookupType";
+    "ExpsSetVariableType";
   }
 
   subgraph cluster_25 {
@@ -643,6 +845,7 @@ digraph TypeDependencies {
     label="digital_experience";
     "DigitalExperience";
     "DigitalExperienceBundle";
+    "DigitalExperienceConfig";
     "DigitalExperienceFolderShare";
     "DigitalExperienceFolderShares";
     "DigitalExperienceModule";
@@ -703,6 +906,12 @@ digraph TypeDependencies {
     "DocumentExtractionDefVer";
     "DocumentExtrctDefProcFldr";
     "DocumentFolder";
+    "DocumentGenerationMechanism";
+    "DocumentGenerationSetting";
+    "DocumentTemplate";
+    "DocumentTemplateStatus";
+    "DocumentTemplateType";
+    "DocumentTemplateUsageType";
     "DocumentType";
   }
 
@@ -767,6 +976,7 @@ digraph TypeDependencies {
     "NetworkTabSet";
     "NetworkUserType";
     "SelfSvcPortalTopic";
+    "Site";
     "SiteClickjackProtectionLevel";
     "SiteDotCom";
     "SiteIframeWhiteListUrl";
@@ -779,12 +989,17 @@ digraph TypeDependencies {
 
   subgraph cluster_32 {
     label="explainability";
+    "ExplainabilityActionDefinition";
+    "ExplainabilityActionVersion";
+    "ExplainabilityMessageTemplateTokenMapping";
+    "ExplainabilityMsgTemplate";
     "ExplainabilityMsgTemplateFieldTranslation";
   }
 
   subgraph cluster_33 {
     label="external_apps";
     "CanvasMetadata";
+    "ExternalAIModel";
     "ExternalAppIdTokenConfig";
     "ExternalAuthIdentityProvider";
     "ExternalAuthIdentityProviderParameter";
@@ -802,7 +1017,9 @@ digraph TypeDependencies {
     "ExternalDataSrcDescriptor";
     "ExternalDataTranField";
     "ExternalDataTranObject";
+    "ExternalModelStatus";
     "ExternalPrincipalType";
+    "ExternalStoragePrvdConfig";
     "ExternalTrackingVendor";
     "ExtlClntAppAndroidPushConfig";
     "ExtlClntAppApplePushConfig";
@@ -861,6 +1078,7 @@ digraph TypeDependencies {
     "FieldSrcTrgtRelationship";
     "FieldSrcTrgtRelationshipOwner";
     "FieldValue";
+    "ResourceInitializationType";
     "ResourceTransform";
   }
 
@@ -874,6 +1092,7 @@ digraph TypeDependencies {
     "FinancialAppUiConfig";
     "FinancialAppUiTabConfig";
     "FinancialAppUiTabCpntConfig";
+    "FinancialClientComponentConfig";
     "FinancialEvaluationDef";
     "FinancialPortfolioUiConfig";
   }
@@ -1076,6 +1295,23 @@ digraph TypeDependencies {
 
   subgraph cluster_40 {
     label="forecasting";
+    "AdvAccForecastSetStatus";
+    "AdvAccountForecastFormula";
+    "AdvAccountForecastPeriod";
+    "AdvAccountForecastSet";
+    "AdvAcctFcstAggregationType";
+    "AdvAcctFcstCalcFrequency";
+    "AdvAcctFcstComputationMethod";
+    "AdvAcctFcstFormulaType";
+    "AdvAcctFcstMeasureType";
+    "AdvAcctForecastAdjPeriod";
+    "AdvAcctForecastDimSource";
+    "AdvAcctForecastDimension";
+    "AdvAcctForecastMeasureDef";
+    "AdvAcctForecastPeriodGroup";
+    "AdvAcctFrcstDisplayGroup";
+    "AdvAcctFrcstDisplayGroupType";
+    "AdvAcctFrcstDplyGroupItem";
     "ForecastingCategoryMapping";
     "ForecastingDateType";
     "ForecastingFilter";
@@ -1101,8 +1337,10 @@ digraph TypeDependencies {
     "AuthProvider";
     "AuthProviderType";
     "AuthenticationProtocol";
+    "AuthoringMode";
     "IdentityProviderAuthFlow";
     "IdentityProviderAuthProtocol";
+    "IdentityResolution";
     "IdentityRsolDataSyncDef";
     "IdentityVerificationDataSourceType";
     "IdentityVerificationFieldTranslation";
@@ -1153,6 +1391,7 @@ digraph TypeDependencies {
     "HealthInsSyncMode";
     "InsBillingConfig";
     "InsPlcyCoverageSpecConfig";
+    "InsPlcyLimitConsumptionRule";
     "InsPlcyLineOfBusConfig";
     "InsPolicyLifecycleConfig";
     "InsPolicyLifecycleProcess";
@@ -1161,6 +1400,12 @@ digraph TypeDependencies {
     "InsRatePlanCmsnConfigCalcType";
     "InsRatePlanTypeConfig";
     "InstallValidationStatus";
+    "MfgProgramTemplate";
+    "MfgProgramTemplateItem";
+    "MfgProgramTemplateStatus";
+    "MfgProgramTransformationType";
+    "VehicleAssetEmssnSrcCnfg";
+    "VehicleAssetType";
     "VirtualVisitConfig";
   }
 
@@ -1237,7 +1482,15 @@ digraph TypeDependencies {
 
   subgraph cluster_47 {
     label="life_sciences";
+    "LifeSciAssignmentLevel";
+    "LifeSciCategoryType";
+    "LifeSciConfigAssignment";
+    "LifeSciConfigCategory";
     "LifeSciConfigCategoryTranslation";
+    "LifeSciConfigCategoryType";
+    "LifeSciConfigFieldDataType";
+    "LifeSciConfigFieldValue";
+    "LifeSciConfigRecord";
     "LifeSciConfigRecordTranslation";
   }
 
@@ -1254,6 +1507,35 @@ digraph TypeDependencies {
   }
 
   subgraph cluster_49 {
+    label="loyalty";
+    "BenefitAction";
+    "BenefitActionDataType";
+    "BenefitActionParameter";
+    "BenefitActionParameterValue";
+    "LoyaltyPgmProcActParamOper";
+    "LoyaltyPgmProcActParamType";
+    "LoyaltyPgmProcActionType";
+    "LoyaltyPgmProcCondOperator";
+    "LoyaltyPgmProcCondType";
+    "LoyaltyPgmProcCrudActType";
+    "LoyaltyPgmProcExecutionType";
+    "LoyaltyPgmProcParmDataType";
+    "LoyaltyPgmProcParmType";
+    "LoyaltyPgmProcRuleStatus";
+    "LoyaltyPgmProcRuleType";
+    "LoyaltyPgmProcStatus";
+    "LoyaltyProgramProcess";
+    "LoyaltyProgramProcessAction";
+    "LoyaltyProgramProcessActionParameter";
+    "LoyaltyProgramProcessCondition";
+    "LoyaltyProgramProcessConditionFilterCriteria";
+    "LoyaltyProgramProcessParameter";
+    "LoyaltyProgramProcessRule";
+    "LoyaltyProgramProcessRuleStepMapping";
+    "LoyaltyProgramSetup";
+  }
+
+  subgraph cluster_50 {
     label="lwc";
     "AuraBundleType";
     "AuraDefinition";
@@ -1265,7 +1547,7 @@ digraph TypeDependencies {
     "LightningOnboardingConfig";
   }
 
-  subgraph cluster_50 {
+  subgraph cluster_51 {
     label="managed_content";
     "CMSConnectSource";
     "ManagedContentNodeType";
@@ -1277,15 +1559,16 @@ digraph TypeDependencies {
     "TopicsForObjects";
   }
 
-  subgraph cluster_51 {
+  subgraph cluster_52 {
     label="mappings";
     "MappingAlertType";
     "MappingBehaviorType";
     "MappingOperation";
+    "MappingUsageType";
     "StaticDynamicValMapping";
   }
 
-  subgraph cluster_52 {
+  subgraph cluster_53 {
     label="marketing";
     "Audience";
     "AudienceCriteria";
@@ -1295,8 +1578,13 @@ digraph TypeDependencies {
     "AudienceCriterionOperator";
     "AudienceCriterionType";
     "CampaignInfluenceModel";
+    "MarketSegment";
+    "MarketSegmentActivation";
     "MarketSegmentDefinition";
     "MarketSegmentType";
+    "MarketingAppExtAction";
+    "MarketingAppExtActivity";
+    "MarketingAppExtension";
     "MarketingHierarchyGroupDef";
     "MarketingHierarchyGroupNodeDef";
     "MarketingHierarchyNodeDef";
@@ -1322,7 +1610,7 @@ digraph TypeDependencies {
     "MktHierarchyGroupUsageType";
   }
 
-  subgraph cluster_53 {
+  subgraph cluster_54 {
     label="messaging";
     "ChatterAnswersReputationLevel";
     "ChatterExtension";
@@ -1425,7 +1713,7 @@ digraph TypeDependencies {
     "MessagingSessionHandlerType";
   }
 
-  subgraph cluster_54 {
+  subgraph cluster_55 {
     label="metadata_api";
     "AsyncResult";
     "CancelDeployResult";
@@ -1442,11 +1730,12 @@ digraph TypeDependencies {
     "UpsertResult";
   }
 
-  subgraph cluster_55 {
+  subgraph cluster_56 {
     label="mobile_security";
     "MobSecurityCertPinConfig";
     "MobileAppNewsflashTopic";
     "MobileApplicationDetail";
+    "MobileSecurityAssignment";
     "MobileSecurityCertPinType";
     "MobileSecurityMobilePlatform";
     "MobileSecurityPolicy";
@@ -1455,7 +1744,7 @@ digraph TypeDependencies {
     "MobileSecurityPolicyType";
   }
 
-  subgraph cluster_56 {
+  subgraph cluster_57 {
     label="navigation";
     "NavigationLinkSet";
     "NavigationMenu";
@@ -1464,7 +1753,7 @@ digraph TypeDependencies {
     "NavigationSubMenu";
   }
 
-  subgraph cluster_57 {
+  subgraph cluster_58 {
     label="nba";
     "RecommendationAudience";
     "RecommendationAudienceDetail";
@@ -1496,7 +1785,7 @@ digraph TypeDependencies {
     "StrategyReactionType";
   }
 
-  subgraph cluster_58 {
+  subgraph cluster_59 {
     label="network_security";
     "BlacklistedConsumer";
     "CorsWhitelistOrigin";
@@ -1507,10 +1796,12 @@ digraph TypeDependencies {
     "RedirectWhitelistUrl";
   }
 
-  subgraph cluster_59 {
+  subgraph cluster_60 {
     label="object_mappings";
     "ObjectAccessLevel";
+    "ObjectFieldValueMapping";
     "ObjectFilterOperator";
+    "ObjectHierarchyRelationship";
     "ObjectMapping";
     "ObjectMappingField";
     "ObjectMappingItem";
@@ -1525,7 +1816,7 @@ digraph TypeDependencies {
     "ObjectiveParameterKey";
   }
 
-  subgraph cluster_60 {
+  subgraph cluster_61 {
     label="objects";
     "ActionOverride";
     "ActionOverrideType";
@@ -1560,7 +1851,7 @@ digraph TypeDependencies {
     "WebLink";
   }
 
-  subgraph cluster_61 {
+  subgraph cluster_62 {
     label="omnichannel";
     "PresenceConfigAssignments";
     "PresenceConfigProfileAssignments";
@@ -1574,7 +1865,7 @@ digraph TypeDependencies {
     "SkillUserAssignments";
   }
 
-  subgraph cluster_62 {
+  subgraph cluster_63 {
     label="omnistudio";
     "FlexcardDefinition";
     "FlexiPage";
@@ -1602,6 +1893,8 @@ digraph TypeDependencies {
     "OmniExtTrackingDef";
     "OmniExtTrackingEventDef";
     "OmniIntegrationProcedure";
+    "OmniInteractionAccessConfig";
+    "OmniInteractionConfig";
     "OmniProcessElement";
     "OmniProcessType";
     "OmniScript";
@@ -1631,7 +1924,7 @@ digraph TypeDependencies {
     "OmniscriptUsageType";
   }
 
-  subgraph cluster_63 {
+  subgraph cluster_64 {
     label="orchestration";
     "Orchestration";
     "OrchestrationContext";
@@ -1640,7 +1933,7 @@ digraph TypeDependencies {
     "OrchestrationPlanCtxMapping";
   }
 
-  subgraph cluster_64 {
+  subgraph cluster_65 {
     label="packaging";
     "InstalledPackage";
     "InstalledPackageBundleVersion";
@@ -1727,7 +2020,7 @@ digraph TypeDependencies {
     "SubscriberPackageVersionUninstallRequestStatus";
   }
 
-  subgraph cluster_65 {
+  subgraph cluster_66 {
     label="permissions";
     "AccountRelationshipShareRule";
     "MutingPermissionSet";
@@ -1795,14 +2088,14 @@ digraph TypeDependencies {
     "SharingTerritoryRule";
   }
 
-  subgraph cluster_66 {
+  subgraph cluster_67 {
     label="picklists";
     "PicklistEntry";
     "PicklistValue";
     "PicklistValueTranslation";
   }
 
-  subgraph cluster_67 {
+  subgraph cluster_68 {
     label="platform_events";
     "EventLogObject";
     "EventRelayAdminState";
@@ -1817,6 +2110,13 @@ digraph TypeDependencies {
     "NotificationTriggerType";
     "NotificationTypeConfig";
     "NotificationUsageType";
+    "NtfcnChannelActionDef";
+    "NtfcnChannelCont";
+    "NtfcnChannelDef";
+    "NtfcnChannelRec";
+    "NtfcnCondition";
+    "NtfcnCriteria";
+    "NtfcnDefinition";
     "PlatformActionGroupCategory";
     "PlatformActionListContext";
     "PlatformActionType";
@@ -1831,15 +2131,16 @@ digraph TypeDependencies {
     "PlatformEventsMigrationStatus";
   }
 
-  subgraph cluster_68 {
+  subgraph cluster_69 {
     label="policies";
     "PolicyAction";
     "PolicyApplicableDuration";
+    "PolicyLimitConsumptionMode";
     "PolicyRuleDefinition";
     "PolicyRuleDefinitionSet";
   }
 
-  subgraph cluster_69 {
+  subgraph cluster_70 {
     label="portals";
     "PersonAccountOwnerPowerUser";
     "Portal";
@@ -1848,7 +2149,7 @@ digraph TypeDependencies {
     "PortalType";
   }
 
-  subgraph cluster_70 {
+  subgraph cluster_71 {
     label="quick_actions";
     "ActionLauncherItemDef";
     "ActionLinkExecutionsAllowed";
@@ -1873,7 +2174,7 @@ digraph TypeDependencies {
     "QuickActionType";
   }
 
-  subgraph cluster_71 {
+  subgraph cluster_72 {
     label="record_actions";
     "RecAlrtDataSrcExpSetDef";
     "RecordActionDefaultItem";
@@ -1883,6 +2184,12 @@ digraph TypeDependencies {
     "RecordActionRecommendation";
     "RecordActionSelectableItem";
     "RecordActionType";
+    "RecordAggregationDefinition";
+    "RecordAggregationDefinitionAggregationType";
+    "RecordAggregationDefinitionStatus";
+    "RecordAggregationJoinCondition";
+    "RecordAggregationJoinConditionType";
+    "RecordAggregationObject";
     "RecordAlertCategory";
     "RecordAlertCategoryTranslation";
     "RecordAlertDataSource";
@@ -1896,10 +2203,11 @@ digraph TypeDependencies {
     "RecordTypeTranslation";
   }
 
-  subgraph cluster_72 {
+  subgraph cluster_73 {
     label="related_records";
     "RelatedContent";
     "RelatedContentItem";
+    "RelatedOnboardingDataObjRole";
     "RelatedRecordAccessDef";
     "RelatedRecordAccessDefShareTo";
     "RelatedRecordAccessDefStatus";
@@ -1908,7 +2216,7 @@ digraph TypeDependencies {
     "RelatedRecordAssocCriteria";
   }
 
-  subgraph cluster_73 {
+  subgraph cluster_74 {
     label="reports";
     "Dashboard";
     "DashboardComponent";
@@ -1983,7 +2291,7 @@ digraph TypeDependencies {
     "ReportTypeTranslation";
   }
 
-  subgraph cluster_74 {
+  subgraph cluster_75 {
     label="reputation";
     "ReputationBranding";
     "ReputationLevel";
@@ -1993,7 +2301,7 @@ digraph TypeDependencies {
     "ReputationPointsRules";
   }
 
-  subgraph cluster_75 {
+  subgraph cluster_76 {
     label="scheduling";
     "AppointmentAssignmentPolicy";
     "AppointmentEndpointName";
@@ -2001,10 +2309,14 @@ digraph TypeDependencies {
     "FieldServiceMobileConfig";
     "FieldServiceMobileExtension";
     "SchedulingCategory";
+    "SchedulingMode";
     "SchedulingObjective";
     "SchedulingObjectiveParameter";
     "SchedulingObjectiveType";
     "SchedulingParameterKey";
+    "SchedulingPolicy";
+    "SchedulingPolicyObjective";
+    "SchedulingPolicyRule";
     "SchedulingRecipeSetting";
     "SchedulingRule";
     "SchedulingRuleParameter";
@@ -2022,7 +2334,7 @@ digraph TypeDependencies {
     "TimeSheetTemplate";
   }
 
-  subgraph cluster_76 {
+  subgraph cluster_77 {
     label="search";
     "SearchCriteriaConfiguration";
     "SearchCriteriaConfigurationConfigurationType";
@@ -2036,11 +2348,16 @@ digraph TypeDependencies {
     "SearchCustomizationRuleValue";
     "SearchOrgWideFieldConfig";
     "SearchOrgWideObjectConfig";
+    "SearchResultActionConfig";
+    "SearchResultActionScope";
+    "SearchResultActionType";
+    "SearchResultActionVisibility";
     "SearchSettingsByObject";
+    "SearchableObjDataSyncInfo";
     "SynonymDictionary";
   }
 
-  subgraph cluster_77 {
+  subgraph cluster_78 {
     label="service_catalog";
     "GenOpAgentConfig";
     "GenOpPlanEligibilityConfig";
@@ -2055,16 +2372,26 @@ digraph TypeDependencies {
     "ServiceCloudConsoleConfig";
     "ServiceLegalStatus";
     "ServicePresenceStatus";
+    "ServiceProcess";
+    "ServiceProcessAttribute";
     "ServiceProcessAttributeTranslation";
+    "ServiceProcessDependency";
+    "ServiceProcessItemGroup";
     "ServiceProcessItemGroupTranslation";
+    "ServiceScheduleConfig";
     "SvcCatalogCategory";
     "SvcCatalogFilterCondition";
     "SvcCatalogFilterCriteria";
     "SvcCatalogFulfillFlowItem";
     "SvcCatalogFulfillmentFlow";
+    "SvcCatalogItemAttrDataType";
+    "SvcCatalogItemDependencyType";
+    "SvcCatalogItemUsageType";
+    "SvcCtlgItemAttrAttributeType";
+    "SvcCtlgItemDpndProcType";
   }
 
-  subgraph cluster_78 {
+  subgraph cluster_79 {
     label="service_cloud";
     "CaseSubjectOption";
     "CaseSubjectParticle";
@@ -2075,6 +2402,7 @@ digraph TypeDependencies {
     "EmbeddedServiceAuthMethod";
     "EmbeddedServiceBranding";
     "EmbeddedServiceChannelType";
+    "EmbeddedServiceChatFabDisplay";
     "EmbeddedServiceClientVersion";
     "EmbeddedServiceComponentBundleType";
     "EmbeddedServiceConfig";
@@ -2135,14 +2463,16 @@ digraph TypeDependencies {
     "ServiceMgmtKnwlgArtclConfig";
   }
 
-  subgraph cluster_79 {
+  subgraph cluster_80 {
     label="settings";
     "AIReplyRecommendationsSettings";
+    "AccountForecastSettings";
     "AccountIntelligenceSettings";
     "AccountPlanSettings";
     "AccountSettings";
     "AccountSharingRuleSettings";
     "AccountingSettings";
+    "AcctMgrTargetSettings";
     "ActionsSettings";
     "ActivitiesSettings";
     "AddressSettings";
@@ -2161,6 +2491,7 @@ digraph TypeDependencies {
     "AppAnalyticsSettings";
     "AppExperienceSettings";
     "AppSettings";
+    "AppStudioSettings";
     "AppointmentBookingSettings";
     "AssociationEngineSettings";
     "AutomatedContactsSettings";
@@ -2179,6 +2510,7 @@ digraph TypeDependencies {
     "ChatterAnswersSettings";
     "ChatterEmailsMDSettings";
     "ChatterSettings";
+    "ClaimFinancialSettings";
     "ClaimMgmtFoundationEnabledSettings";
     "CodeBuilderSettings";
     "CollectionsDashboardSettings";
@@ -2196,6 +2528,7 @@ digraph TypeDependencies {
     "CustomAddressFieldSettings";
     "CustomPreferencePageSettings";
     "CustomerDataPlatformSettings";
+    "CustomerIntelligenceSettings";
     "CustomizablePropensityScoringSettings";
     "DCOpportunityScoringSettings";
     "DashboardMobileSettings";
@@ -2237,6 +2570,7 @@ digraph TypeDependencies {
     "EmployeeUserSettings";
     "EncryptionKeySettings";
     "EnhancedNotesSettings";
+    "EnhancedServiceWFMSettings";
     "EnterpriseApiSettings";
     "EntitlementSettings";
     "EssentialsSettings";
@@ -2350,6 +2684,7 @@ digraph TypeDependencies {
     "MediaAgentSettings";
     "MeetingsSettings";
     "MfgServiceConsoleSettings";
+    "MissionforceLogisticsSettings";
     "MissionforceSettings";
     "MktPlanningOpsSettings";
     "MobileSettings";
@@ -2404,6 +2739,7 @@ digraph TypeDependencies {
     "RealTimeEventSettings";
     "RebateAndAccrualMgmtAdvncdSettings";
     "RecommendationBuilderSettings";
+    "RecordCompanionSettings";
     "RecordPageSettings";
     "ReferralManagementSettings";
     "ReferralMarketingSettings";
@@ -2411,6 +2747,7 @@ digraph TypeDependencies {
     "RetailExecutionSettings";
     "RevenueManagementSettings";
     "RiskMgmtSettings";
+    "SalesAgreementSettings";
     "SalesBotsSettings";
     "SalesCloudSurfacesSettings";
     "SalesDealAgentSettings";
@@ -2425,6 +2762,7 @@ digraph TypeDependencies {
     "SecurityAgentSettings";
     "SecurityHubSettings";
     "SecuritySettings";
+    "SelfServiceSettings";
     "SequenceServiceSettings";
     "ServiceAIRecommendationsSettings";
     "ServiceCatalogSettings";
@@ -2480,10 +2818,11 @@ digraph TypeDependencies {
     "WebToXSettings";
     "WorkDotComSettings";
     "WorkforceEngagementSettings";
+    "WorkforceManagementSettings";
     "WorkforceSchedulingSettings";
   }
 
-  subgraph cluster_80 {
+  subgraph cluster_81 {
     label="stages";
     "FulfillmentStepType";
     "MeetingPlaybookDefinition";
@@ -2491,7 +2830,7 @@ digraph TypeDependencies {
     "PathAssistantStep";
   }
 
-  subgraph cluster_81 {
+  subgraph cluster_82 {
     label="telemetry";
     "TelemetryActionDefStep";
     "TelemetryActionDefinition";
@@ -2502,7 +2841,7 @@ digraph TypeDependencies {
     "TelemetryDefinitionVersion";
   }
 
-  subgraph cluster_82 {
+  subgraph cluster_83 {
     label="tenant_security";
     "TenantSecurityPlaybookDef";
     "TenantSecurityPlaybookDefStep";
@@ -2511,7 +2850,7 @@ digraph TypeDependencies {
     "TenantSecurityStepDefVer";
   }
 
-  subgraph cluster_83 {
+  subgraph cluster_84 {
     label="transaction_security";
     "TransactionSecurityAction";
     "TransactionSecurityEventName";
@@ -2519,14 +2858,14 @@ digraph TypeDependencies {
     "TransactionSecurityPolicy";
   }
 
-  subgraph cluster_84 {
+  subgraph cluster_85 {
     label="translations";
     "StandardFieldTranslation";
     "TranslationAspect";
     "Translations";
   }
 
-  subgraph cluster_85 {
+  subgraph cluster_86 {
     label="ui_config";
     "UIBundle";
     "UIObjectRelationConfig";
@@ -2540,13 +2879,14 @@ digraph TypeDependencies {
     "UiType";
   }
 
-  subgraph cluster_86 {
+  subgraph cluster_87 {
     label="uncategorized";
     "AIApplicationStatus";
     "AIApplicationType";
     "AIFeatureExtractor";
     "AIFilterOperation";
     "AIFilterUnit";
+    "AIGeneratedDescriptionEnrichment";
     "AIPredictionType";
     "AIScoringMode";
     "AIScoringModelDefVersionMode";
@@ -2566,12 +2906,16 @@ digraph TypeDependencies {
     "AccelerationEnabled";
     "AccessMapping";
     "AccessMethod";
+    "AccountForecastFormula";
     "AccountPlanObjMeasCalcCond";
     "AccountPlanObjMeasCalcDef";
+    "AccountingModelConfig";
+    "AccountingType";
     "AccumulateResultCondInputType";
     "AccumulateResultOperator";
     "ActionForNoRecordFound";
     "ActionForSingleRecordFound";
+    "ActionLogSchemaType";
     "ActionSubtype";
     "ActionableListDatasetColumn";
     "ActionableListKPIAggType";
@@ -2580,6 +2924,7 @@ digraph TypeDependencies {
     "ActionableListSourceType";
     "ActionableListType";
     "ActnblListKeyPrfmIndDef";
+    "ActualsCalculationMode";
     "AgentBillingMode";
     "AgentConfigAssignments";
     "AgentConfigButtons";
@@ -2611,6 +2956,7 @@ digraph TypeDependencies {
     "AssociationStatusType";
     "AssociationType";
     "Attachment";
+    "AttrDataType";
     "AttributeMappingType";
     "AttributeType";
     "Attributes";
@@ -2623,7 +2969,10 @@ digraph TypeDependencies {
     "AvatarReplicaKeyType";
     "BgGeoLocationAccuracy";
     "BlankValueBehavior";
+    "BldgEnrgyIntensityCnfg";
     "BrandingSetProperty";
+    "BtchCalcJobFrcstAggrFld";
+    "BuildingEnergyIntensityType";
     "Bundle";
     "BundleCreateOptions";
     "BundleInstallOptions";
@@ -2635,6 +2984,7 @@ digraph TypeDependencies {
     "BundleVersionCreateOptionsPolling";
     "ByocCountryCode";
     "ByocTrustedAggregator";
+    "CCRDType";
     "CDPEntityOffCoreSyncStatus";
     "CIAttributeDataType";
     "CMSConnectAsset";
@@ -2645,6 +2995,7 @@ digraph TypeDependencies {
     "CMSConnectionSourceType";
     "CMSConnectionStatus";
     "CMSSourceConnectionType";
+    "CalculatedInsight";
     "CanvasLocationOptions";
     "CanvasOptions";
     "Capabilities";
@@ -2658,18 +3009,38 @@ digraph TypeDependencies {
     "ChartColorPalettes";
     "ChartSummary";
     "ChoiceListValue";
+    "ClaimCoverageProdtProcDef";
     "ClassificationType";
+    "ClauseCatgConfiguration";
     "CleanRule";
     "CleanRuleStatus";
     "CliStatus";
     "ClientAuthMode";
+    "ClmCategoryUsageType";
+    "CollabAppObjCollabAppType";
+    "CollabAppObjTargetApplication";
+    "CommBlockOutTime";
     "CommandAction";
     "CommandActionIntent";
     "CommandActionParam";
     "CommandActionResponse";
     "CommunicationChannelLineType";
     "Complexity";
+    "ComputeApp";
+    "ConfigGroup";
+    "ConfigType";
     "ConsentOwner";
+    "ConsentPrefCstmzFormDef";
+    "ConsentPrefCstmzFormItem";
+    "ConsentPrefCstmzFormItemType";
+    "ConsentPrefFormAllowedDmn";
+    "ConsentPrefFormCmpntAttr";
+    "ConsentPrefFormCmpntType";
+    "ConsentPreferenceFormCmpnt";
+    "ConsentPreferenceFormDef";
+    "ConsentPreferenceFormSect";
+    "ConsentPreferenceFormType";
+    "ConsentPreferenceFormVer";
     "ConsentTemplateBasicFilter";
     "ConsentTemplateContactPointFilter";
     "ConsentTemplateFilterGroup";
@@ -2683,6 +3054,7 @@ digraph TypeDependencies {
     "ConstraintOptSolverType";
     "ContactCenterChannel";
     "ContactPointEntityType";
+    "ContactPointType";
     "Container";
     "CountriesAndStates";
     "Country";
@@ -2695,16 +3067,24 @@ digraph TypeDependencies {
     "CriteriaSetting";
     "CriterionOperator";
     "CspTrustedSiteContext";
+    "CtxAttrHydrationCtx";
     "Currency";
+    "CurrencyConversion";
     "CurrencyIsoCode";
     "CustomApplicationTranslation";
     "CustomHelpMenuItem";
     "CustomShortcut";
+    "D360";
     "DMItemFilterDataType";
     "DMItemFilterOperator";
+    "DTParameterDataType";
+    "DTRowLevelOverrideType";
+    "DTSourceCriteriaOperator";
+    "DTSourceCriteriaValueType";
     "DaysOfWeek";
     "DefaultShortcut";
     "DefinitionCreationType";
+    "DefinitionType";
     "DelegateAccsDataSetObjAccessLevel";
     "DelegateAccsDataSetObjFieldType";
     "DependencyGraphData";
@@ -2718,12 +3098,17 @@ digraph TypeDependencies {
     "DgtAssetMgmtPrvdLghtCpnt";
     "DgtAssetMgmtPrvdLghtCpntType";
     "Dictionary";
+    "DisclosureDefinition";
+    "DisclosureDefinitionVersion";
+    "DisclosureType";
+    "DistanceMeasurementUnit";
     "DocExtractDefFldrType";
     "DocExtractReqStepType";
     "DocProcDefinitionType";
     "DocProcDefinitionVer";
     "DocProcDefinitionVerStatus";
     "Domain";
+    "DpeToRecipeTranslateAbstractMetadataValue";
     "DsarPolicy";
     "DupeActionType";
     "DupeSecurityOptionType";
@@ -2750,6 +3135,9 @@ digraph TypeDependencies {
     "DynamicUiCardType";
     "DynamicUiCardVariable";
     "DynamicUiCardVersion";
+    "EASAppType";
+    "ESignatureConfig";
+    "ESignatureEnvelopeConfig";
     "EclairGeoData";
     "EclairMap";
     "EdgeRoutingOption";
@@ -2760,6 +3148,9 @@ digraph TypeDependencies {
     "EmployeeDataSyncProfile";
     "EmployeeUseCaseMethod";
     "EmployeeUseCaseStatus";
+    "EnblCompositeMilestoneType";
+    "EnblProgramMeasureStatus";
+    "EnblProgramTaskSubCategory";
     "EncryptionScheme";
     "EndUserIdleAction";
     "EnforcementType";
@@ -2770,12 +3161,19 @@ digraph TypeDependencies {
     "EscalationStartTimeType";
     "EswInvitationConditionOperator";
     "EswInvitationConditionResource";
+    "EvaluationResult";
+    "EvaluationScope";
+    "ExecutionPlatformObjectType";
+    "ExecutionPlatformType";
     "ExecutionType";
     "ExpFeedbackCollType";
+    "ExpectedCashFlowGrouping";
     "Expiration";
     "ExtConvParticipantIntegDefStatus";
+    "ExtendedAttributeType";
     "ExtendedErrorCode";
     "ExtendedErrorDetails";
+    "ExtendedFieldType";
     "ExtensionPointName";
     "ExtractorType";
     "FileDownloadBehavior";
@@ -2787,20 +3185,35 @@ digraph TypeDependencies {
     "FlexcardPropertySetConfig";
     "FlexcardStatePropertySetConfig";
     "FlexcardType";
+    "ForecastFrequency";
+    "ForecastPeriodGroupStatus";
     "FormFactor";
+    "FormInputType";
     "FormatType";
     "FormulaFilterType";
+    "FormulaType";
+    "FuelType";
+    "FuelTypeSustnUom";
     "FullRefreshIntervalDays";
     "GatewayType";
     "GenOpFeature";
     "GeneralConfig";
+    "GenerationMechanism";
     "GeoLocationAccuracy";
+    "GlblConsentMgmtConsentType";
+    "GlobalConsentDefinition";
+    "GlobalConsentExtendedAttribute";
+    "GlobalConsentManagementLayout";
+    "GlobalConsentPurpose";
+    "GlobalConsentStatus";
     "Holiday";
     "IFrameWhitelistContext";
     "IPAddressFeature";
     "IPAddressUsageScope";
     "IPackageVersion1GP";
     "IPackageVersion2GP";
+    "Icon";
+    "IconUsageType";
     "IdeaReputationLevel";
     "IdempotencySupportStatus";
     "IdentificationRuleAttributePurpose";
@@ -2814,6 +3227,8 @@ digraph TypeDependencies {
     "IntegrationDataProcessorType";
     "IntegrationDataStatus";
     "IntegrationProcdDefElmnt";
+    "IntegrationProviderAttr";
+    "IntegrationProviderDef";
     "InvalidMergeActionType";
     "IpRange";
     "ItemActionType";
@@ -2825,6 +3240,7 @@ digraph TypeDependencies {
     "Keyword";
     "LearningAchievementConfig";
     "LearningAchievementType";
+    "LearningItemType";
     "LicenseDefinition";
     "LicensedCustomPermissions";
     "LightningOutAppRuntimeType";
@@ -2833,6 +3249,7 @@ digraph TypeDependencies {
     "ListViewFilter";
     "LocalMlDomain";
     "LocalizedValue";
+    "LocationUse";
     "LockoutInterval";
     "LogCategory";
     "LogCategoryLevel";
@@ -2851,6 +3268,7 @@ digraph TypeDependencies {
     "MLPredictionDefinitionStatus";
     "MLRecommendationDefinitionStatus";
     "MLRelationType";
+    "MailAppOwaWhitelist";
     "MapExpression";
     "MappedFieldType";
     "MatchingMethod";
@@ -2886,6 +3304,18 @@ digraph TypeDependencies {
     "NextOwnerType";
     "OAuthProviderType";
     "ODTItemFilterDataType";
+    "ObjFldValMapUsageType";
+    "ObjHierarchyMappingType";
+    "ObjIntegProviderDefMapping";
+    "OnboardingDataObjBusContext";
+    "OnboardingDataObjGrpCompType";
+    "OnboardingDataObjGrpUsageType";
+    "OnboardingDataObjGrpVer";
+    "OnboardingDataObjVerGrpStatus";
+    "OnboardingDataObject";
+    "OnboardingDataObjectField";
+    "OnboardingDataObjectGroup";
+    "OnbrdDataObjGrpDocCatgMap";
     "OpportunityListFieldsLabelMapping";
     "OptimizationSetting";
     "OrgDomainProdSuffix";
@@ -2897,11 +3327,14 @@ digraph TypeDependencies {
     "PageComponentType";
     "PageComponentWidth";
     "PageContextVariable";
+    "PaidCashFlowGrouping";
     "ParticipantRole";
     "ParticipantRoleAccessLevel";
     "PasswordPolicies";
     "PeriodTypes";
     "PermittedUsersPolicyType";
+    "PersonalizationTargetInfo";
+    "PersonalizationTargetInfos";
     "PinnedAction";
     "PipelineInspMetricConfigTranslation";
     "PipelineInspectionMetric";
@@ -2917,15 +3350,28 @@ digraph TypeDependencies {
     "PlaybookDefVersionStatus";
     "PluginType";
     "PostTemplate";
+    "PrefCenterFormEffectiveType";
+    "PrefCenterFormEffectiveUnit";
+    "PreviewType";
     "PrimaryTabComponents";
     "PrincipalAuthenticationLevel";
+    "ProcedureOutputResolution";
+    "ProcedurePlanCriterion";
+    "ProcedurePlanDefinition";
+    "ProcedurePlanDefinitionVersion";
+    "ProcedurePlanOption";
+    "ProcedurePlanSection";
     "ProcessSubmitterType";
+    "ProgramExtContentDefProvider";
+    "ProgramTaskDefCategory";
     "PropertyDisplayType";
     "ProviderSampleLimitTemplate";
     "ProviderSearchObjectMapping";
     "PsldComponentAccess";
     "PushNotification";
     "PushServiceType";
+    "QualifierType";
+    "QualifierValue";
     "QuestionRestriction";
     "RRADJctObjFilterLogic";
     "RRADSourceObjFilterLogic";
@@ -2937,17 +3383,31 @@ digraph TypeDependencies {
     "RealTimeEvent";
     "RecLifecyclCompanCpblDef";
     "RecLifecyclCompanDef";
+    "ReferenceWorkflowType";
     "ReferencedDashboard";
     "ReferralIntakeConfiguration";
     "ReferralMarketingConfig";
+    "ReferralReceiverConfiguration";
     "RefreshTokenPolicyType";
     "RegionFlagStatus";
     "RegistryProviderType";
+    "RegltCntntActnDef";
+    "RegltCntntActnTgtDef";
+    "RegltCntntPolicyDef";
+    "RegltCntntProcDef";
+    "RegltCntntProcStsDef";
+    "RegltCntntRoleDef";
+    "RegltCntntRoleType";
+    "RegltCntntStsDef";
+    "RegltCntntTypeRoleDef";
     "RegulatoryStatus";
     "RelationshipCardinality";
     "RelationshipGraphDefVersion";
     "RelationshipGraphDefinition";
     "ResponseFormatInvocableActionType";
+    "RetrievalSummaryDefField";
+    "RetrievalSummaryDefObject";
+    "RetrievalSummaryDefinition";
     "RetrieveMessage";
     "RoleAndSubordinates";
     "RoleAndSubordinatesInternal";
@@ -2967,6 +3427,9 @@ digraph TypeDependencies {
     "ScontrolTranslation";
     "ScopedAccess";
     "ScopedAccessRule";
+    "ScoreCategory";
+    "ScoreCategoryCalcInsight";
+    "ScoreRangeClassification";
     "ScreenLockTimeout";
     "SecurityCustomBaseline";
     "SecuritySignalSourceDef";
@@ -2984,8 +3447,14 @@ digraph TypeDependencies {
     "SoFieldMapping";
     "SourceCountryCode";
     "SourceSystemFieldRole";
+    "SrvcMgmtCollabAppChannelType";
+    "SrvcMgmtCollabAppFldDef";
+    "SrvcMgmtCollabAppObjDef";
+    "SrvcMgmtCollabAppRefObjType";
+    "SrvcMgmtObjCollabAppCnfg";
     "State";
     "StaticResourceCacheControl";
+    "StationaryAssetType";
     "StatusCode";
     "StatusFieldMappingType";
     "StepCriteriaNotMetType";
@@ -2993,6 +3462,7 @@ digraph TypeDependencies {
     "StepDefType";
     "StepRejectBehaviorType";
     "StepStandardActionType";
+    "StnryAssetEnvSrcCnfg";
     "StorageType";
     "StreamType";
     "StreamingAppDataConnectorType";
@@ -3003,6 +3473,8 @@ digraph TypeDependencies {
     "SupportedChannel";
     "SurfaceType";
     "SurveyQuestionType";
+    "SustainabilityUom";
+    "SustnUomConversion";
     "SynchronizeSetting";
     "SynonymGroup";
     "Tag";
@@ -3010,8 +3482,11 @@ digraph TypeDependencies {
     "TagProperty";
     "TagSet";
     "TargetEntityMatchType";
+    "TargetTokenItemObject";
+    "TargetTokenObject";
     "Targets";
     "TaxLocaleType";
+    "TeamMemberHierarchyType";
     "TelActnDefStepAttrDataType";
     "Template";
     "TestLevel";
@@ -3021,11 +3496,16 @@ digraph TypeDependencies {
     "TimelineObjectDefinition";
     "TimelineObjectDefinitionTranslation";
     "TlsClientAuthCertParamType";
+    "TokenMappingMethodType";
+    "TokenMappingType";
     "TriggerConfiguration";
     "TrunkType";
     "TxnSecurityPolicyType";
     "TypeOfAction";
     "UIObjectRelationFieldConfig";
+    "UnitType";
+    "UnsubscribeActionType";
+    "UnsubscribeInputType";
     "UntrustedRedirectEnum";
     "UpdateMode";
     "UploadStatus";
@@ -3034,12 +3514,14 @@ digraph TypeDependencies {
     "ValidationRuleTranslation";
     "ValueTranslation";
     "ValueTypeField";
+    "Vendor";
     "VendorCallCenterStatusMap";
     "VfInlineScriptInjection";
     "VirtualVisitComprehendServiceType";
     "VirtualVisitUsageType";
     "VirtualVisitVisitRegion";
     "VisibleOrRequired";
+    "VoceEngmtMediaLblObjAsgnt";
     "WebLinkTranslation";
     "WeightedSourceCategory";
     "WelcomeRecommendation";
@@ -3049,7 +3531,7 @@ digraph TypeDependencies {
     "WsPermType";
   }
 
-  subgraph cluster_87 {
+  subgraph cluster_88 {
     label="user_access";
     "UserAuthCertificate";
     "UserCriteria";
@@ -3059,7 +3541,7 @@ digraph TypeDependencies {
     "Users";
   }
 
-  subgraph cluster_88 {
+  subgraph cluster_89 {
     label="visualization";
     "VisualizationFieldDisplayCategoryType";
     "VisualizationFieldFunctionType";
@@ -3067,15 +3549,16 @@ digraph TypeDependencies {
     "VisualizationFieldType";
   }
 
-  subgraph cluster_89 {
+  subgraph cluster_90 {
     label="voice";
     "VoiceEngagementMediaFile";
     "VoiceEngagementMediaUsage";
     "VoiceEngmtMediaFileAsgnt";
     "VoiceWorkflowDefinition";
+    "VoiceWorkflowVersion";
   }
 
-  subgraph cluster_90 {
+  subgraph cluster_91 {
     label="workspace";
     "TabLimitConfig";
     "WorkspaceMapping";
@@ -3083,10 +3566,12 @@ digraph TypeDependencies {
 
   "PackagePushRequestReportResultPackageVersion" -> "PackagePushRequestReportResultPackageVersionMetadataPackage" [label="contains"];
   "ScratchOrgSettings" -> "AIReplyRecommendationsSettings" [label="contains"];
+  "ScratchOrgSettings" -> "AccountForecastSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountIntelligenceSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountPlanSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountingSettings" [label="contains"];
+  "ScratchOrgSettings" -> "AcctMgrTargetSettings" [label="contains"];
   "ScratchOrgSettings" -> "ActionsSettings" [label="contains"];
   "ScratchOrgSettings" -> "ActivitiesSettings" [label="contains"];
   "ScratchOrgSettings" -> "AddressSettings" [label="contains"];
@@ -3103,6 +3588,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "ApexSettings" [label="contains"];
   "ScratchOrgSettings" -> "AppAnalyticsSettings" [label="contains"];
   "ScratchOrgSettings" -> "AppExperienceSettings" [label="contains"];
+  "ScratchOrgSettings" -> "AppStudioSettings" [label="contains"];
   "ScratchOrgSettings" -> "AppointmentBookingSettings" [label="contains"];
   "ScratchOrgSettings" -> "AssociationEngineSettings" [label="contains"];
   "ScratchOrgSettings" -> "AutomatedContactsSettings" [label="contains"];
@@ -3121,6 +3607,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "ChatterAnswersSettings" [label="contains"];
   "ScratchOrgSettings" -> "ChatterEmailsMDSettings" [label="contains"];
   "ScratchOrgSettings" -> "ChatterSettings" [label="contains"];
+  "ScratchOrgSettings" -> "ClaimFinancialSettings" [label="contains"];
   "ScratchOrgSettings" -> "ClaimMgmtFoundationEnabledSettings" [label="contains"];
   "ScratchOrgSettings" -> "CodeBuilderSettings" [label="contains"];
   "ScratchOrgSettings" -> "CollectionsDashboardSettings" [label="contains"];
@@ -3138,6 +3625,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "CustomAddressFieldSettings" [label="contains"];
   "ScratchOrgSettings" -> "CustomPreferencePageSettings" [label="contains"];
   "ScratchOrgSettings" -> "CustomerDataPlatformSettings" [label="contains"];
+  "ScratchOrgSettings" -> "CustomerIntelligenceSettings" [label="contains"];
   "ScratchOrgSettings" -> "CustomizablePropensityScoringSettings" [label="contains"];
   "ScratchOrgSettings" -> "DCOpportunityScoringSettings" [label="contains"];
   "ScratchOrgSettings" -> "DataDotComSettings" [label="contains"];
@@ -3176,6 +3664,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "EmployeeUserSettings" [label="contains"];
   "ScratchOrgSettings" -> "EncryptionKeySettings" [label="contains"];
   "ScratchOrgSettings" -> "EnhancedNotesSettings" [label="contains"];
+  "ScratchOrgSettings" -> "EnhancedServiceWFMSettings" [label="contains"];
   "ScratchOrgSettings" -> "EnterpriseApiSettings" [label="contains"];
   "ScratchOrgSettings" -> "EntitlementSettings" [label="contains"];
   "ScratchOrgSettings" -> "EssentialsSettings" [label="contains"];
@@ -3271,6 +3760,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "MediaAgentSettings" [label="contains"];
   "ScratchOrgSettings" -> "MeetingsSettings" [label="contains"];
   "ScratchOrgSettings" -> "MfgServiceConsoleSettings" [label="contains"];
+  "ScratchOrgSettings" -> "MissionforceLogisticsSettings" [label="contains"];
   "ScratchOrgSettings" -> "MissionforceSettings" [label="contains"];
   "ScratchOrgSettings" -> "MktPlanningOpsSettings" [label="contains"];
   "ScratchOrgSettings" -> "MobileSettings" [label="contains"];
@@ -3320,6 +3810,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "RealTimeEventSettings" [label="contains"];
   "ScratchOrgSettings" -> "RebateAndAccrualMgmtAdvncdSettings" [label="contains"];
   "ScratchOrgSettings" -> "RecommendationBuilderSettings" [label="contains"];
+  "ScratchOrgSettings" -> "RecordCompanionSettings" [label="contains"];
   "ScratchOrgSettings" -> "RecordPageSettings" [label="contains"];
   "ScratchOrgSettings" -> "ReferralManagementSettings" [label="contains"];
   "ScratchOrgSettings" -> "ReferralMarketingSettings" [label="contains"];
@@ -3327,6 +3818,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "RetailExecutionSettings" [label="contains"];
   "ScratchOrgSettings" -> "RevenueManagementSettings" [label="contains"];
   "ScratchOrgSettings" -> "RiskMgmtSettings" [label="contains"];
+  "ScratchOrgSettings" -> "SalesAgreementSettings" [label="contains"];
   "ScratchOrgSettings" -> "SalesBotsSettings" [label="contains"];
   "ScratchOrgSettings" -> "SalesCloudSurfacesSettings" [label="contains"];
   "ScratchOrgSettings" -> "SalesDealAgentSettings" [label="contains"];
@@ -3340,6 +3832,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "SecurityAgentSettings" [label="contains"];
   "ScratchOrgSettings" -> "SecurityHubSettings" [label="contains"];
   "ScratchOrgSettings" -> "SecuritySettings" [label="contains"];
+  "ScratchOrgSettings" -> "SelfServiceSettings" [label="contains"];
   "ScratchOrgSettings" -> "SequenceServiceSettings" [label="contains"];
   "ScratchOrgSettings" -> "ServiceAIRecommendationsSettings" [label="contains"];
   "ScratchOrgSettings" -> "ServiceCatalogSettings" [label="contains"];
@@ -3390,6 +3883,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "WebToXSettings" [label="contains"];
   "ScratchOrgSettings" -> "WorkDotComSettings" [label="contains"];
   "ScratchOrgSettings" -> "WorkforceEngagementSettings" [label="contains"];
+  "ScratchOrgSettings" -> "WorkforceManagementSettings" [label="contains"];
   "ScratchOrgSettings" -> "WorkforceSchedulingSettings" [label="contains"];
   "AIApplication" -> "Metadata" [label="extends"];
   "AIApplication" -> "AIApplicationStatus" [label="contains"];
@@ -3399,6 +3893,7 @@ digraph TypeDependencies {
   "AIFeatureExtractor" -> "BatchInputSourceType" [label="contains"];
   "AIFeatureExtractor" -> "ExtractorType" [label="contains"];
   "AIFeatureExtractor" -> "FeatureInputType" [label="contains"];
+  "AIGeneratedDescriptionEnrichment" -> "Metadata" [label="extends"];
   "AIReplyRecommendationsSettings" -> "Metadata" [label="extends"];
   "AIScoringModelDefVersion" -> "Metadata" [label="extends"];
   "AIScoringModelDefVersion" -> "AIScoringStep" [label="contains"];
@@ -3420,6 +3915,12 @@ digraph TypeDependencies {
   "AIWorksheetTemplate" -> "AIWorksheetTemplateSource" [label="contains"];
   "AIWorksheetTemplate" -> "UpdateMode" [label="contains"];
   "AIWorksheetTemplateColumn" -> "AIWorksheetColumnType" [label="contains"];
+  "AccountForecastFormula" -> "FormulaType" [label="contains"];
+  "AccountForecastSettings" -> "Metadata" [label="extends"];
+  "AccountForecastSettings" -> "AccountForecastFormula" [label="contains"];
+  "AccountForecastSettings" -> "CalculationFrequency" [label="contains"];
+  "AccountForecastSettings" -> "ForecastFrequency" [label="contains"];
+  "AccountForecastSettings" -> "ObjectMapping" [label="contains"];
   "AccountIntelligenceSettings" -> "Metadata" [label="extends"];
   "AccountPlanObjMeasCalcDef" -> "Metadata" [label="extends"];
   "AccountPlanObjMeasCalcDef" -> "AccountPlanObjMeasCalcCond" [label="contains"];
@@ -3428,7 +3929,14 @@ digraph TypeDependencies {
   "AccountSettings" -> "Metadata" [label="extends"];
   "AccountingFieldMapping" -> "Metadata" [label="extends"];
   "AccountingFieldMapping" -> "MappingBehaviorType" [label="contains"];
+  "AccountingModelConfig" -> "Metadata" [label="extends"];
+  "AccountingModelConfig" -> "AccountingType" [label="contains"];
+  "AccountingModelConfig" -> "ExpectedCashFlowGrouping" [label="contains"];
+  "AccountingModelConfig" -> "PaidCashFlowGrouping" [label="contains"];
   "AccountingSettings" -> "Metadata" [label="extends"];
+  "AcctMgrTargetSettings" -> "Metadata" [label="extends"];
+  "AcctMgrTargetSettings" -> "PeriodTypes" [label="contains"];
+  "AcctMgrTargetSettings" -> "TeamMemberHierarchyType" [label="contains"];
   "ActionLauncherItemDef" -> "Metadata" [label="extends"];
   "ActionLauncherItemDef" -> "ItemActionType" [label="contains"];
   "ActionLauncherItemDef" -> "ItemCategory" [label="contains"];
@@ -3468,6 +3976,7 @@ digraph TypeDependencies {
   "ActivationPlatformActvAttr" -> "Metadata" [label="extends"];
   "ActivationPlatformField" -> "Metadata" [label="extends"];
   "ActivationPlatformField" -> "ActivationPlatformFieldDataType" [label="contains"];
+  "ActivationTarget" -> "Metadata" [label="extends"];
   "ActivitiesSettings" -> "Metadata" [label="extends"];
   "ActnblListKeyPrfmIndDef" -> "Metadata" [label="extends"];
   "ActnblListKeyPrfmIndDef" -> "ActionableListKPIAggType" [label="contains"];
@@ -3482,6 +3991,26 @@ digraph TypeDependencies {
   "AddressSettings" -> "Metadata" [label="extends"];
   "AddressSettings" -> "CountriesAndStates" [label="contains"];
   "AdminSuccessSettings" -> "Metadata" [label="extends"];
+  "AdvAccountForecastFormula" -> "AdvAcctFcstFormulaType" [label="contains"];
+  "AdvAccountForecastPeriod" -> "PeriodTypes" [label="contains"];
+  "AdvAccountForecastSet" -> "Metadata" [label="extends"];
+  "AdvAccountForecastSet" -> "AdvAcctFcstCalcFrequency" [label="contains"];
+  "AdvAccountForecastSet" -> "AdvAcctForecastDimension" [label="contains"];
+  "AdvAccountForecastSet" -> "AdvAcctFrcstDisplayGroup" [label="contains"];
+  "AdvAccountForecastSet" -> "AdvAcctForecastAdjPeriod" [label="contains"];
+  "AdvAccountForecastSet" -> "AdvAccountForecastFormula" [label="contains"];
+  "AdvAccountForecastSet" -> "AdvAcctForecastMeasureDef" [label="contains"];
+  "AdvAccountForecastSet" -> "AdvAccForecastSetStatus" [label="contains"];
+  "AdvAcctForecastAdjPeriod" -> "PeriodTypes" [label="contains"];
+  "AdvAcctForecastDimSource" -> "Metadata" [label="extends"];
+  "AdvAcctForecastMeasureDef" -> "AdvAcctFcstAggregationType" [label="contains"];
+  "AdvAcctForecastMeasureDef" -> "AdvAcctFcstComputationMethod" [label="contains"];
+  "AdvAcctForecastMeasureDef" -> "AdvAcctFcstMeasureType" [label="contains"];
+  "AdvAcctForecastPeriodGroup" -> "Metadata" [label="extends"];
+  "AdvAcctForecastPeriodGroup" -> "AdvAccountForecastPeriod" [label="contains"];
+  "AdvAcctForecastPeriodGroup" -> "ForecastPeriodGroupStatus" [label="contains"];
+  "AdvAcctFrcstDisplayGroup" -> "AdvAcctFrcstDplyGroupItem" [label="contains"];
+  "AdvAcctFrcstDisplayGroup" -> "AdvAcctFrcstDisplayGroupType" [label="contains"];
   "AgentConfigAssignments" -> "AgentConfigProfileAssignments" [label="contains"];
   "AgentConfigAssignments" -> "AgentConfigUserAssignments" [label="contains"];
   "AgentPlatformSettings" -> "Metadata" [label="extends"];
@@ -3494,6 +4023,7 @@ digraph TypeDependencies {
   "AgenticCtxtDecorDefinition" -> "AgenticContextDecoratorType" [label="contains"];
   "AgenticCtxtDecorDefinition" -> "AgenticCtxtDecorDefinitionStatus" [label="contains"];
   "Ai4mSettings" -> "Metadata" [label="extends"];
+  "AiAgentBundleAssignment" -> "Metadata" [label="extends"];
   "AiAgentDefinition" -> "Metadata" [label="extends"];
   "AiAgentDefinition" -> "ConversationContextVariable" [label="contains"];
   "AiAgentDefinition" -> "BotType" [label="contains"];
@@ -3515,6 +4045,15 @@ digraph TypeDependencies {
   "AiAgentDefinitionVersion" -> "BotStatusCode" [label="contains"];
   "AiAgentDefinitionVersion" -> "GenAiBotToneType" [label="contains"];
   "AiAuthoringBundle" -> "Metadata" [label="extends"];
+  "AiBundle" -> "Metadata" [label="extends"];
+  "AiBundleVersion" -> "Metadata" [label="extends"];
+  "AiEvaluationAgentTestCaseInput" -> "AiEvalCopilotTestCaseCntxtVar" [label="contains"];
+  "AiEvaluationAgentTestCaseInput" -> "AiEvalCopilotTestCaseConv" [label="contains"];
+  "AiEvaluationDefinition" -> "Metadata" [label="extends"];
+  "AiEvaluationDefinition" -> "AiEvaluationTestCase" [label="contains"];
+  "AiEvaluationExpectation" -> "AiEvaluationTestCaseCritParam" [label="contains"];
+  "AiEvaluationTestCase" -> "AiEvaluationExpectation" [label="contains"];
+  "AiEvaluationTestCase" -> "AiEvaluationAgentTestCaseInput" [label="contains"];
   "AiPlannerSurfOtbdRouteDef" -> "OutboundRouteType" [label="contains"];
   "AiPlannerSurfaceDef" -> "AiPlannerSurfOtbdRouteDef" [label="contains"];
   "AiPlannerSurfaceDef" -> "SurfaceType" [label="contains"];
@@ -3534,6 +4073,13 @@ digraph TypeDependencies {
   "AiSurfaceInput" -> "Metadata" [label="extends"];
   "AiSurfaceInput" -> "ConversationDataType" [label="contains"];
   "AiSurfaceInstruction" -> "Metadata" [label="extends"];
+  "AiTestCase" -> "AiTestCaseInput" [label="contains"];
+  "AiTestCase" -> "AiScorer" [label="contains"];
+  "AiTestCaseInput" -> "AiTestCaseContextVar" [label="contains"];
+  "AiTestCaseInput" -> "AiTestCaseConvHistory" [label="contains"];
+  "AiTestCaseInput" -> "AiTestCasePromptInput" [label="contains"];
+  "AiTestingDefinition" -> "Metadata" [label="extends"];
+  "AiTestingDefinition" -> "AiTestCase" [label="contains"];
   "AllowedDomains" -> "Domain" [label="contains"];
   "AnalyticSnapshot" -> "Metadata" [label="extends"];
   "AnalyticSnapshot" -> "AnalyticSnapshotMapping" [label="contains"];
@@ -3548,6 +4094,7 @@ digraph TypeDependencies {
   "AnalyticsDashboard" -> "AnalyticsDashboardLayout" [label="contains"];
   "AnalyticsDashboard" -> "AnalyticsDashboardWidget" [label="contains"];
   "AnalyticsDashboard" -> "AnalyticsWorkspaceAsset" [label="contains"];
+  "AnalyticsDashboard" -> "AnalyticsDashboardType" [label="contains"];
   "AnalyticsDashboardLayout" -> "AnalyticsDashboardPage" [label="contains"];
   "AnalyticsDashboardPage" -> "AnalyticsDashPageWidget" [label="contains"];
   "AnalyticsDashboardWidget" -> "AnalyticsButtonWidgetDef" [label="contains"];
@@ -6217,7 +6764,13 @@ digraph TypeDependencies {
   "AppProfileActionOverride" -> "FormFactor" [label="contains"];
   "AppProfileActionOverride" -> "ActionOverrideType" [label="contains"];
   "AppSettings" -> "ConnectedAppType" [label="contains"];
+  "AppStudioSettings" -> "Metadata" [label="extends"];
   "AppWorkspaceConfig" -> "WorkspaceMapping" [label="contains"];
+  "ApplicationRecordTypeConfig" -> "Metadata" [label="extends"];
+  "ApplicationRecordTypeConfig" -> "ApplicationObjectName" [label="contains"];
+  "ApplicationRecordTypeConfig" -> "ApplicationUsageType" [label="contains"];
+  "ApplicationSubtypeDefinition" -> "Metadata" [label="extends"];
+  "ApplicationSubtypeDefinition" -> "AppDomainUsageType" [label="contains"];
   "AppointmentAssignmentPolicy" -> "Metadata" [label="extends"];
   "AppointmentAssignmentPolicy" -> "PolicyApplicableDuration" [label="contains"];
   "AppointmentAssignmentPolicy" -> "AssignmentPolicyType" [label="contains"];
@@ -6263,6 +6816,7 @@ digraph TypeDependencies {
   "Audience" -> "Metadata" [label="extends"];
   "Audience" -> "AudienceCriteria" [label="contains"];
   "Audience" -> "FormulaFilterType" [label="contains"];
+  "Audience" -> "PersonalizationTargetInfos" [label="contains"];
   "AudienceCriteria" -> "AudienceCriterion" [label="contains"];
   "AudienceCriterion" -> "AudienceCriteriaValue" [label="contains"];
   "AudienceCriterion" -> "AudienceCriterionOperator" [label="contains"];
@@ -6286,8 +6840,95 @@ digraph TypeDependencies {
   "AutomationPipeline" -> "AutomationPipelineTrigType" [label="contains"];
   "AutomatorConfigSettings" -> "Metadata" [label="extends"];
   "AutomatorConfigSettings" -> "AutomatorConfig" [label="contains"];
+  "BatchCalcJobAbstractMetadataValue" -> "DpeToRecipeTranslateAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobActivity" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobActivity" -> "BatchCalcJobActivityType" [label="contains"];
+  "BatchCalcJobAggregate" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobAggregate" -> "BatchCalcJobAggregateField" [label="contains"];
+  "BatchCalcJobAggregateField" -> "BatchCalcJobAggregateFunction" [label="contains"];
+  "BatchCalcJobAtomicWriteback" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobAtomicWriteback" -> "BatchCalcJobAtomicWritebackRelationship" [label="contains"];
+  "BatchCalcJobCustomNode" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobCustomNode" -> "BatchCalcJobCustomNodeParameter" [label="contains"];
+  "BatchCalcJobDatasource" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobDatasource" -> "BatchCalcJobCSVDelimiter" [label="contains"];
+  "BatchCalcJobDatasource" -> "BatchCalcJobDatasourceField" [label="contains"];
+  "BatchCalcJobDatasource" -> "BatchCalcJobFileSource" [label="contains"];
+  "BatchCalcJobDatasource" -> "BatchCalcJobSubtype" [label="contains"];
+  "BatchCalcJobDatasource" -> "BatchCalcJobDatasourceType" [label="contains"];
+  "BatchCalcJobDatasourceField" -> "BatchCalcJobDataType" [label="contains"];
+  "BatchCalcJobDefinition" -> "Metadata" [label="extends"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobActivity" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobAggregate" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobUnion" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobAtomicWriteback" [label="contains"];
+  "BatchCalcJobDefinition" -> "CurrencyConversion" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobCustomNode" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobDatasource" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobDefRunMode" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobDefType" [label="contains"];
+  "BatchCalcJobDefinition" -> "ExecutionPlatformObjectType" [label="contains"];
+  "BatchCalcJobDefinition" -> "ExecutionPlatformType" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobFilter" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobForecast" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobHierarchyPath" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobSourceJoin" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobParameter" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcProcessType" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchJobDefinitionStatus" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobStep" [label="contains"];
+  "BatchCalcJobDefinition" -> "CurrencyIsoCode" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobTransform" [label="contains"];
+  "BatchCalcJobDefinition" -> "BatchCalcJobWritebackObject" [label="contains"];
+  "BatchCalcJobFilter" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobFilter" -> "BatchCalcJobFilterCriteria" [label="contains"];
+  "BatchCalcJobFilterCriteria" -> "BatchCalcJobFilterOperator" [label="contains"];
+  "BatchCalcJobForecast" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobForecast" -> "BatchCalcJobFrcstAccuracy" [label="contains"];
+  "BatchCalcJobForecast" -> "BtchCalcJobFrcstAggrFld" [label="contains"];
+  "BatchCalcJobForecast" -> "BatchCalcJobFrcstModel" [label="contains"];
+  "BatchCalcJobForecast" -> "BatchCalcJobFrcstPeriodType" [label="contains"];
+  "BatchCalcJobForecast" -> "BatchCalcJobFrcstGrpFld" [label="contains"];
+  "BatchCalcJobForecast" -> "BatchCalcJobFrcstSeasonality" [label="contains"];
+  "BatchCalcJobHierarchyPath" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobHierarchyPath" -> "BatchCalcJobHierarchyPathAggregateField" [label="contains"];
+  "BatchCalcJobHierarchyPathAggregateField" -> "BatchCalcJobHierPathAggrFunc" [label="contains"];
+  "BatchCalcJobOrderByField" -> "BatchCalcJobOrderType" [label="contains"];
+  "BatchCalcJobParameter" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobParameter" -> "BatchCalcJobParameterDataType" [label="contains"];
+  "BatchCalcJobSourceJoin" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobSourceJoin" -> "BatchCalcJobJoinResultField" [label="contains"];
+  "BatchCalcJobSourceJoin" -> "BatchCalcJobJoinKey" [label="contains"];
+  "BatchCalcJobSourceJoin" -> "BatchCalcJobSourceJoinType" [label="contains"];
+  "BatchCalcJobStep" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobStep" -> "BatchCalcJobStepProcNode" [label="contains"];
+  "BatchCalcJobTransform" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobTransform" -> "BatchCalcJobTransformDroppedField" [label="contains"];
+  "BatchCalcJobTransform" -> "BatchCalcJobTransformAddedField" [label="contains"];
+  "BatchCalcJobTransform" -> "BatchCalcJobOrderByField" [label="contains"];
+  "BatchCalcJobTransform" -> "BatchCalcJobTransformType" [label="contains"];
+  "BatchCalcJobTransformAddedField" -> "BatchCalcJobDataType" [label="contains"];
+  "BatchCalcJobUnion" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobWritebackMapping" -> "BatchCalcJobWritebackKeyType" [label="contains"];
+  "BatchCalcJobWritebackObject" -> "BatchCalcJobAbstractMetadataValue" [label="extends"];
+  "BatchCalcJobWritebackObject" -> "BatchCalcJobWritebackMapping" [label="contains"];
+  "BatchCalcJobWritebackObject" -> "BatchCalcJobWbJsonStructType" [label="contains"];
+  "BatchCalcJobWritebackObject" -> "BatchCalcJobWritebackOpn" [label="contains"];
+  "BatchCalcJobWritebackObject" -> "BatchCalcJobWritebackType" [label="contains"];
+  "BatchCalcJobWritebackObject" -> "BatchCalcJobWbTargetObjCateg" [label="contains"];
+  "BatchDataSource" -> "DataSourceType" [label="contains"];
+  "BatchDataSource" -> "BatchDataSrcFilterCriteria" [label="contains"];
+  "BatchDataSource" -> "BatchDataSourceOrderField" [label="contains"];
+  "BatchProcessJobDefinition" -> "Metadata" [label="extends"];
+  "BatchProcessJobDefinition" -> "BatchDataSource" [label="contains"];
+  "BenefitAction" -> "Metadata" [label="extends"];
+  "BenefitAction" -> "BenefitActionParameter" [label="contains"];
+  "BenefitActionParameter" -> "BenefitActionDataType" [label="contains"];
+  "BenefitActionParameter" -> "BenefitActionParameterValue" [label="contains"];
   "BillingSettings" -> "Metadata" [label="extends"];
   "BlacklistedConsumer" -> "Metadata" [label="extends"];
+  "BldgEnrgyIntensityCnfg" -> "Metadata" [label="extends"];
+  "BldgEnrgyIntensityCnfg" -> "BuildingEnergyIntensityType" [label="contains"];
   "BlockchainSettings" -> "Metadata" [label="extends"];
   "Bot" -> "Metadata" [label="extends"];
   "Bot" -> "LocalMlDomain" [label="contains"];
@@ -6385,6 +7026,7 @@ digraph TypeDependencies {
   "BriefcaseRule" -> "BriefcaseRule" [label="contains"];
   "BriefcaseRule" -> "BriefcaseRuleRelationshipType" [label="contains"];
   "BriefcaseRuleFilter" -> "BriefcaseFilterOperator" [label="contains"];
+  "BtchCalcJobFrcstAggrFld" -> "BatchCalcJobAggregateFunction" [label="contains"];
   "BundleInstallOptions" -> "BundleInstallOptionsPolling" [label="contains"];
   "BundleUninstallOptions" -> "BundleUninstallOptionsPolling" [label="contains"];
   "BundleVersion" -> "Bundle" [label="contains"];
@@ -6400,6 +7042,8 @@ digraph TypeDependencies {
   "BusinessProcessGroup" -> "Metadata" [label="extends"];
   "BusinessProcessGroup" -> "BusinessProcessDefinition" [label="contains"];
   "BusinessProcessGroup" -> "SurveyQuestionType" [label="contains"];
+  "BusinessProcessTypeDefinition" -> "Metadata" [label="extends"];
+  "BusinessProcessTypeDefinition" -> "AppDomainUsageType" [label="contains"];
   "BusinessValueMetricsSettings" -> "Metadata" [label="extends"];
   "CMSConnectResourceType" -> "CMSConnectResourceDefinition" [label="contains"];
   "CMSConnectSource" -> "Metadata" [label="extends"];
@@ -6410,6 +7054,7 @@ digraph TypeDependencies {
   "CMSConnectSource" -> "CMSSourceConnectionType" [label="contains"];
   "CMSConnectSource" -> "CMSConnectionStatus" [label="contains"];
   "CMSConnectSource" -> "CMSConnectionSourceType" [label="contains"];
+  "CalculatedInsight" -> "Metadata" [label="extends"];
   "CallCenter" -> "Metadata" [label="extends"];
   "CallCenter" -> "ContactCenterChannel" [label="contains"];
   "CallCenter" -> "CallCenterSection" [label="contains"];
@@ -6466,7 +7111,12 @@ digraph TypeDependencies {
   "ChoiceList" -> "Metadata" [label="extends"];
   "ChoiceList" -> "ChoiceListValue" [label="contains"];
   "ChoiceListValue" -> "EmbeddedServiceCustomLabel" [label="contains"];
+  "ClaimCoverageProdtProcDef" -> "Metadata" [label="extends"];
+  "ClaimCoverageProdtProcDef" -> "CCRDType" [label="contains"];
+  "ClaimFinancialSettings" -> "Metadata" [label="extends"];
   "ClaimMgmtFoundationEnabledSettings" -> "Metadata" [label="extends"];
+  "ClauseCatgConfiguration" -> "Metadata" [label="extends"];
+  "ClauseCatgConfiguration" -> "ClmCategoryUsageType" [label="contains"];
   "CleanDataService" -> "Metadata" [label="extends"];
   "CleanDataService" -> "CleanRule" [label="contains"];
   "CleanRule" -> "FieldMapping" [label="contains"];
@@ -6475,6 +7125,7 @@ digraph TypeDependencies {
   "CmsnStmtLineItemTypConfig" -> "Metadata" [label="extends"];
   "CnfgItemAttrDef" -> "Metadata" [label="extends"];
   "CnfgItemAttrDef" -> "CIAttributeDataType" [label="contains"];
+  "CnfgItemAttrDef" -> "CnfgItemAttrDefMatchingType" [label="contains"];
   "CnfgItemAttrPcklstValDef" -> "Metadata" [label="extends"];
   "CnfgItemAttrPicklistDef" -> "Metadata" [label="extends"];
   "CnfgItemAttrSetAttr" -> "Metadata" [label="extends"];
@@ -6487,6 +7138,7 @@ digraph TypeDependencies {
   "CnfgItemTypeIdentFieldMap" -> "IdentificationRuleAttributePurpose" [label="contains"];
   "CnfgItemTypeIdentRule" -> "Metadata" [label="extends"];
   "CnfgItemTypeRelationDef" -> "Metadata" [label="extends"];
+  "CnfgItmAstSyncRule" -> "Metadata" [label="extends"];
   "CnfgItmTypAttrSrcRcnRule" -> "Metadata" [label="extends"];
   "CnfgItmTypCmplCond" -> "Metadata" [label="extends"];
   "CnfgItmTypCmplCond" -> "CnfgComplianceCondType" [label="contains"];
@@ -6496,6 +7148,9 @@ digraph TypeDependencies {
   "CnfgItmTypCmplCrit" -> "CnfgComplianceRuleStatus" [label="contains"];
   "CnfgItmTypDefCmplCrit" -> "Metadata" [label="extends"];
   "CnfgItmTypSrcRcnRule" -> "Metadata" [label="extends"];
+  "CnfgMgmtAssetStsQual" -> "Metadata" [label="extends"];
+  "CnfgMgmtAssetStsQual" -> "QualifierType" [label="contains"];
+  "CnfgMgmtAssetStsQual" -> "QualifierValue" [label="contains"];
   "CnfgMgmtDataBndl" -> "Metadata" [label="extends"];
   "CnfgMgmtDataBndl" -> "CnfgMgmtDataBndlType" [label="contains"];
   "CnfgMgmtDataBndl" -> "CnfgMgmtDataBndlNonBaseType" [label="contains"];
@@ -6510,6 +7165,7 @@ digraph TypeDependencies {
   "CodeBuilderSettings" -> "Metadata" [label="extends"];
   "CodeCoverageResult" -> "CodeLocation" [label="contains"];
   "CollectionsDashboardSettings" -> "Metadata" [label="extends"];
+  "CommBlockOutTime" -> "Metadata" [label="extends"];
   "CommandAction" -> "Metadata" [label="extends"];
   "CommandAction" -> "CommandActionIntent" [label="contains"];
   "CommandAction" -> "CommandActionParam" [label="contains"];
@@ -6560,6 +7216,7 @@ digraph TypeDependencies {
   "ComponentInstancePropertyList" -> "ComponentInstancePropertyListItem" [label="contains"];
   "ComponentInstancePropertyListItem" -> "UiFormulaRule" [label="contains"];
   "Components" -> "Component" [label="contains"];
+  "ComputeApp" -> "Metadata" [label="extends"];
   "ConnectedApp" -> "Metadata" [label="extends"];
   "ConnectedApp" -> "ConnectedAppAttribute" [label="contains"];
   "ConnectedApp" -> "CanvasMetadata" [label="contains"];
@@ -6585,6 +7242,24 @@ digraph TypeDependencies {
   "ConnectedAppSamlConfig" -> "SamlSigningAlgoType" [label="contains"];
   "ConnectedAppSamlConfig" -> "SamlSubjectType" [label="contains"];
   "ConnectedAppSettings" -> "Metadata" [label="extends"];
+  "ConsentPrefCstmzFormDef" -> "ContactPointType" [label="contains"];
+  "ConsentPrefCstmzFormDef" -> "PrefCenterFormEffectiveType" [label="contains"];
+  "ConsentPrefCstmzFormDef" -> "PrefCenterFormEffectiveUnit" [label="contains"];
+  "ConsentPrefCstmzFormDef" -> "FormInputType" [label="contains"];
+  "ConsentPrefCstmzFormDef" -> "ConsentPrefCstmzFormItem" [label="contains"];
+  "ConsentPrefCstmzFormDef" -> "UnsubscribeActionType" [label="contains"];
+  "ConsentPrefCstmzFormDef" -> "UnsubscribeInputType" [label="contains"];
+  "ConsentPrefCstmzFormItem" -> "ConsentPrefCstmzFormItemType" [label="contains"];
+  "ConsentPreferenceFormCmpnt" -> "ConsentPrefFormCmpntAttr" [label="contains"];
+  "ConsentPreferenceFormCmpnt" -> "ConsentPrefFormCmpntType" [label="contains"];
+  "ConsentPreferenceFormDef" -> "Metadata" [label="extends"];
+  "ConsentPreferenceFormDef" -> "ConsentPrefFormAllowedDmn" [label="contains"];
+  "ConsentPreferenceFormDef" -> "ConsentPreferenceFormType" [label="contains"];
+  "ConsentPreferenceFormDef" -> "ConsentPreferenceFormVer" [label="contains"];
+  "ConsentPreferenceFormSect" -> "ConsentPrefFormCmpntAttr" [label="contains"];
+  "ConsentPreferenceFormSect" -> "ConsentPreferenceFormCmpnt" [label="contains"];
+  "ConsentPreferenceFormVer" -> "ConsentPrefCstmzFormDef" [label="contains"];
+  "ConsentPreferenceFormVer" -> "ConsentPreferenceFormSect" [label="contains"];
   "ConsentTemplate" -> "Metadata" [label="extends"];
   "ConsentTemplate" -> "ConsentTemplateFilterGroup" [label="contains"];
   "ConsentTemplate" -> "ConsentTemplateObjectFieldFilter" [label="contains"];
@@ -6612,6 +7287,30 @@ digraph TypeDependencies {
   "ContentWorkspace" -> "Metadata" [label="extends"];
   "ContentWorkspacePermission" -> "Metadata" [label="extends"];
   "ContentWorkspacePermission" -> "WsPermType" [label="contains"];
+  "ContextAttrHydrationDetail" -> "ContextAttrHydrationDetail" [label="contains"];
+  "ContextAttribute" -> "ContextTag" [label="contains"];
+  "ContextAttribute" -> "ContextAttributeDataType" [label="contains"];
+  "ContextAttribute" -> "ContextAttributeFieldType" [label="contains"];
+  "ContextAttributeMapping" -> "ContextAttrHydrationDetail" [label="contains"];
+  "ContextAttributeMapping" -> "CtxAttrHydrationCtx" [label="contains"];
+  "ContextDefinition" -> "Metadata" [label="extends"];
+  "ContextDefinition" -> "ContextDefinitionReference" [label="contains"];
+  "ContextDefinition" -> "ContextDefinitionVersion" [label="contains"];
+  "ContextDefinitionTfrm" -> "ContextTfrmSourceType" [label="contains"];
+  "ContextDefinitionVersion" -> "ContextDefinitionFilter" [label="contains"];
+  "ContextDefinitionVersion" -> "ContextDefinitionTfrm" [label="contains"];
+  "ContextDefinitionVersion" -> "ContextMapping" [label="contains"];
+  "ContextDefinitionVersion" -> "ContextNode" [label="contains"];
+  "ContextMapping" -> "ContextMappingIntent" [label="contains"];
+  "ContextMapping" -> "ContextNodeMapping" [label="contains"];
+  "ContextMappingConfig" -> "Metadata" [label="extends"];
+  "ContextMappingConfig" -> "ContextMappingConfigUsageType" [label="contains"];
+  "ContextMappingIntent" -> "ContextMappingIntentType" [label="contains"];
+  "ContextNode" -> "ContextAttribute" [label="contains"];
+  "ContextNode" -> "ContextNodeAttrDictionary" [label="contains"];
+  "ContextNode" -> "ContextTag" [label="contains"];
+  "ContextNodeMapping" -> "ContextAttributeMapping" [label="contains"];
+  "ContextNodeMapping" -> "ContextNodeAttrDictionary" [label="contains"];
   "ContractSettings" -> "Metadata" [label="extends"];
   "ConvIntelligenceSignalRule" -> "Metadata" [label="extends"];
   "ConvIntelligenceSignalRule" -> "ConvIntelligenceActionType" [label="contains"];
@@ -6820,7 +7519,9 @@ digraph TypeDependencies {
   "CustomTab" -> "Encoding" [label="contains"];
   "CustomValue" -> "Metadata" [label="extends"];
   "CustomerDataPlatformSettings" -> "Metadata" [label="extends"];
+  "CustomerIntelligenceSettings" -> "Metadata" [label="extends"];
   "CustomizablePropensityScoringSettings" -> "Metadata" [label="extends"];
+  "D360" -> "Metadata" [label="extends"];
   "DCOpportunityScoringSettings" -> "Metadata" [label="extends"];
   "Dashboard" -> "Metadata" [label="extends"];
   "Dashboard" -> "ChartBackgroundDirection" [label="contains"];
@@ -6859,6 +7560,8 @@ digraph TypeDependencies {
   "DashboardGridLayout" -> "DashboardGridComponent" [label="contains"];
   "DashboardTableColumn" -> "ReportSummaryType" [label="contains"];
   "DashboardTableColumn" -> "DashboardComponentFilter" [label="contains"];
+  "DataAction" -> "Metadata" [label="extends"];
+  "DataActionTarget" -> "Metadata" [label="extends"];
   "DataCalcInsightTemplate" -> "Metadata" [label="extends"];
   "DataCalcInsightTemplate" -> "CalculatedInsightCreationType" [label="contains"];
   "DataCalcInsightTemplate" -> "CalculatedInsightDefinitionType" [label="contains"];
@@ -6890,9 +7593,11 @@ digraph TypeDependencies {
   "DataConnectorTranslation" -> "DataConnectorAttributeTranslation" [label="contains"];
   "DataConnectorTranslation" -> "DataConnectorErrorTranslation" [label="contains"];
   "DataDotComSettings" -> "Metadata" [label="extends"];
+  "DataGraph" -> "Metadata" [label="extends"];
   "DataImportManagementSettings" -> "Metadata" [label="extends"];
   "DataKitObjectDependency" -> "Metadata" [label="extends"];
   "DataKitObjectTemplate" -> "Metadata" [label="extends"];
+  "DataLakeObject" -> "Metadata" [label="extends"];
   "DataMapperDefinition" -> "Metadata" [label="extends"];
   "DataMapperDefinition" -> "DataMapperDefinitionItem" [label="contains"];
   "DataMapperDefinition" -> "DataMapperInputType" [label="contains"];
@@ -6905,6 +7610,7 @@ digraph TypeDependencies {
   "DataMaskPolicy" -> "DataMaskPolicyType" [label="contains"];
   "DataMaskPolicy" -> "DataMaskRunFrequency" [label="contains"];
   "DataMaskSettings" -> "Metadata" [label="extends"];
+  "DataModelObject" -> "Metadata" [label="extends"];
   "DataObjectBuildOrgTemplate" -> "Metadata" [label="extends"];
   "DataObjectSearchIndexConf" -> "Metadata" [label="extends"];
   "DataPackageKitDefinition" -> "Metadata" [label="extends"];
@@ -6921,6 +7627,7 @@ digraph TypeDependencies {
   "DataSourceObject" -> "StorageType" [label="contains"];
   "DataSourceTenant" -> "Metadata" [label="extends"];
   "DataSrcDataModelFieldMap" -> "Metadata" [label="extends"];
+  "DataStreamBundle" -> "Metadata" [label="extends"];
   "DataStreamDefinition" -> "Metadata" [label="extends"];
   "DataStreamDefinition" -> "DefinitionCreationType" [label="contains"];
   "DataStreamDefinition" -> "DataImportDataExtractMethods" [label="contains"];
@@ -6932,9 +7639,46 @@ digraph TypeDependencies {
   "DataStreamTemplate" -> "DataImportRefreshMode" [label="contains"];
   "DataStreamTemplate" -> "StreamType" [label="contains"];
   "DataStreamTemplate" -> "StreamingAppDataConnectorType" [label="contains"];
+  "DataTransform" -> "Metadata" [label="extends"];
   "DataWeaveResource" -> "MetadataWithContent" [label="extends"];
   "DebugLevel" -> "Metadata" [label="extends"];
   "DebugLevel" -> "ApexLogLevel" [label="contains"];
+  "DecisionMatrixDefinition" -> "Metadata" [label="extends"];
+  "DecisionMatrixDefinition" -> "ExpsSetProcessType" [label="contains"];
+  "DecisionMatrixDefinition" -> "DecisionMatrixType" [label="contains"];
+  "DecisionMatrixDefinition" -> "DecisionMatrixDefinitionVersion" [label="contains"];
+  "DecisionMatrixDefinitionVersion" -> "Metadata" [label="extends"];
+  "DecisionMatrixDefinitionVersion" -> "DecisionMatrixDefinitionVersionColumn" [label="contains"];
+  "DecisionMatrixDefinitionVersion" -> "DecisionMatrixDefStatus" [label="contains"];
+  "DecisionMatrixDefinitionVersionColumn" -> "DecisionMatrixColumnType" [label="contains"];
+  "DecisionMatrixDefinitionVersionColumn" -> "DecisionMatrixDataType" [label="contains"];
+  "DecisionTable" -> "Metadata" [label="extends"];
+  "DecisionTable" -> "DecisionTableCollectOperator" [label="contains"];
+  "DecisionTable" -> "DecisionTableConditionType" [label="contains"];
+  "DecisionTable" -> "DecisionTableDataSourceType" [label="contains"];
+  "DecisionTable" -> "DecisionTableFileImportVersion" [label="contains"];
+  "DecisionTable" -> "DecisionTableParameter" [label="contains"];
+  "DecisionTable" -> "DecisionTableSourceCriteria" [label="contains"];
+  "DecisionTable" -> "DecisionTableDownloadStatus" [label="contains"];
+  "DecisionTable" -> "DTRowLevelOverrideType" [label="contains"];
+  "DecisionTable" -> "DecisionTableExecutionType" [label="contains"];
+  "DecisionTable" -> "DecisionTableHitPolicy" [label="contains"];
+  "DecisionTable" -> "DecisionTableRefreshStatus" [label="contains"];
+  "DecisionTable" -> "DecisionTableStatus" [label="contains"];
+  "DecisionTable" -> "DecisionTableType" [label="contains"];
+  "DecisionTable" -> "DecisionTableUploadStatus" [label="contains"];
+  "DecisionTable" -> "ExpsSetProcessType" [label="contains"];
+  "DecisionTableDatasetLink" -> "Metadata" [label="extends"];
+  "DecisionTableDatasetLink" -> "DecisionTblDatasetParameter" [label="contains"];
+  "DecisionTableFileImportVersion" -> "DecisionTableRefreshStatus" [label="contains"];
+  "DecisionTableFileImportVersion" -> "DecisionTableUploadStatus" [label="contains"];
+  "DecisionTableFileImportVersion" -> "DecisionTableStatus" [label="contains"];
+  "DecisionTableParameter" -> "DTParameterDataType" [label="contains"];
+  "DecisionTableParameter" -> "DecisionTableOperator" [label="contains"];
+  "DecisionTableParameter" -> "DecisionTableSortType" [label="contains"];
+  "DecisionTableParameter" -> "DecisionTableParameterType" [label="contains"];
+  "DecisionTableSourceCriteria" -> "DTSourceCriteriaOperator" [label="contains"];
+  "DecisionTableSourceCriteria" -> "DTSourceCriteriaValueType" [label="contains"];
   "DelegateAccessDataSet" -> "Metadata" [label="extends"];
   "DelegateAccessDef" -> "Metadata" [label="extends"];
   "DelegateAccessDef" -> "DelegateAccessDefStatus" [label="contains"];
@@ -6970,11 +7714,17 @@ digraph TypeDependencies {
   "DigitalExperienceBundle" -> "DigitalExperienceFolderShares" [label="contains"];
   "DigitalExperienceBundle" -> "DigitalExperienceModuleCollection" [label="contains"];
   "DigitalExperienceBundle" -> "DigitalExperience" [label="contains"];
+  "DigitalExperienceConfig" -> "Metadata" [label="extends"];
+  "DigitalExperienceConfig" -> "Site" [label="contains"];
   "DigitalExperienceFolderShare" -> "SharedWith" [label="contains"];
   "DigitalExperienceFolderShares" -> "DigitalExperienceFolderShare" [label="contains"];
   "DigitalExperienceModule" -> "ManagedContentSpaceModuleStatusEnum" [label="contains"];
   "DigitalExperienceModuleCollection" -> "DigitalExperienceModule" [label="contains"];
   "DigitalWalletSettings" -> "Metadata" [label="extends"];
+  "DisclosureDefinition" -> "Metadata" [label="extends"];
+  "DisclosureDefinitionVersion" -> "Metadata" [label="extends"];
+  "DisclosureDefinitionVersion" -> "AuthoringMode" [label="contains"];
+  "DisclosureType" -> "Metadata" [label="extends"];
   "DiscoSettings" -> "Metadata" [label="extends"];
   "DiscoveryAIModel" -> "MetadataWithContent" [label="extends"];
   "DiscoveryAIModel" -> "DiscoveryAlgorithmType" [label="contains"];
@@ -7027,6 +7777,18 @@ digraph TypeDependencies {
   "DocumentFolder" -> "FolderShare" [label="contains"];
   "DocumentFolder" -> "PublicFolderAccess" [label="contains"];
   "DocumentFolder" -> "SharedTo" [label="contains"];
+  "DocumentGenerationSetting" -> "Metadata" [label="extends"];
+  "DocumentGenerationSetting" -> "GenerationMechanism" [label="contains"];
+  "DocumentGenerationSetting" -> "PreviewType" [label="contains"];
+  "DocumentTemplate" -> "MetadataWithContent" [label="extends"];
+  "DocumentTemplate" -> "DocumentGenerationMechanism" [label="contains"];
+  "DocumentTemplate" -> "DocumentTemplateStatus" [label="contains"];
+  "DocumentTemplate" -> "TargetTokenItemObject" [label="contains"];
+  "DocumentTemplate" -> "TargetTokenObject" [label="contains"];
+  "DocumentTemplate" -> "TokenMappingMethodType" [label="contains"];
+  "DocumentTemplate" -> "TokenMappingType" [label="contains"];
+  "DocumentTemplate" -> "DocumentTemplateType" [label="contains"];
+  "DocumentTemplate" -> "DocumentTemplateUsageType" [label="contains"];
   "DocumentType" -> "Metadata" [label="extends"];
   "DripFeedConfigSettings" -> "Metadata" [label="extends"];
   "DsarPolicy" -> "Metadata" [label="extends"];
@@ -7069,6 +7831,12 @@ digraph TypeDependencies {
   "DynamicUiCardVersion" -> "DynamicUiCardSelectableMode" [label="contains"];
   "DynamicUiCardVersion" -> "DynamicUiCardType" [label="contains"];
   "EACSettings" -> "Metadata" [label="extends"];
+  "ESignatureConfig" -> "Metadata" [label="extends"];
+  "ESignatureConfig" -> "ConfigType" [label="contains"];
+  "ESignatureConfig" -> "ConfigGroup" [label="contains"];
+  "ESignatureConfig" -> "Vendor" [label="contains"];
+  "ESignatureEnvelopeConfig" -> "Metadata" [label="extends"];
+  "ESignatureEnvelopeConfig" -> "Vendor" [label="contains"];
   "EasyFreemiumSettings" -> "Metadata" [label="extends"];
   "EasySuitesInvoicingSettings" -> "Metadata" [label="extends"];
   "EclairGeoData" -> "MetadataWithContent" [label="extends"];
@@ -7153,6 +7921,7 @@ digraph TypeDependencies {
   "EmbeddedServiceMenuSettings" -> "EmbeddedServiceCustomization" [label="contains"];
   "EmbeddedServiceMenuSettings" -> "EmbeddedServiceMenuItem" [label="contains"];
   "EmbeddedServiceMessagingChannel" -> "EmbdMsgChannelInvitationCondition" [label="contains"];
+  "EmbeddedServiceMessagingChannel" -> "EmbeddedServiceChatFabDisplay" [label="contains"];
   "EmbeddedServiceQuickAction" -> "EmbeddedServiceQuickActionType" [label="contains"];
   "EmbeddedServiceResource" -> "EmbeddedServiceResourceType" [label="contains"];
   "EmergencySettings" -> "Metadata" [label="extends"];
@@ -7163,9 +7932,35 @@ digraph TypeDependencies {
   "EmployeeDataSyncProfile" -> "EmployeeDataSyncField" [label="contains"];
   "EmployeeFieldAccessSettings" -> "Metadata" [label="extends"];
   "EmployeeUserSettings" -> "Metadata" [label="extends"];
+  "EnablementCompetencyDef" -> "Metadata" [label="extends"];
+  "EnablementCompetencyDef" -> "EvaluationScope" [label="contains"];
+  "EnablementMeasureDefinition" -> "Metadata" [label="extends"];
+  "EnablementMeasureDefinition" -> "EnablementMeasureSourceObjectDefinition" [label="contains"];
+  "EnablementMeasureDefinition" -> "EnblProgramMeasureStatus" [label="contains"];
+  "EnablementMeasureFilterDefinition" -> "EnablementFilterOperator" [label="contains"];
+  "EnablementMeasureRelatedObjectDefinition" -> "EnablementMeasureFilterDefinition" [label="contains"];
+  "EnablementMeasureSourceObjectDefinition" -> "EnablementAggregationType" [label="contains"];
+  "EnablementMeasureSourceObjectDefinition" -> "EnablementMeasureFilterDefinition" [label="contains"];
+  "EnablementMeasureSourceObjectDefinition" -> "EnablementMeasureRelatedObjectDefinition" [label="contains"];
+  "EnablementProgramDefinition" -> "Metadata" [label="extends"];
+  "EnablementProgramDefinition" -> "EnablementProgramSection" [label="contains"];
+  "EnablementProgramDefinition" -> "EnablementProgramTask" [label="contains"];
+  "EnablementProgramSection" -> "EnablementProgramTask" [label="contains"];
+  "EnablementProgramTask" -> "EnablementProgramTaskExercise" [label="contains"];
+  "EnablementProgramTask" -> "EnablementProgramTaskMilestone" [label="contains"];
+  "EnablementProgramTask" -> "ProgramTaskDefCategory" [label="contains"];
+  "EnablementProgramTaskExercise" -> "EnablementProgramTaskCmsContent" [label="contains"];
+  "EnablementProgramTaskExercise" -> "EnablementProgramTaskCustomContent" [label="contains"];
+  "EnablementProgramTaskExercise" -> "EnablementProgramTaskExternalContent" [label="contains"];
+  "EnablementProgramTaskExercise" -> "EnablementProgramTaskFeedbackContent" [label="contains"];
+  "EnablementProgramTaskExternalContent" -> "ProgramExtContentDefProvider" [label="contains"];
+  "EnablementProgramTaskMilestone" -> "EnblCompositeMilestoneType" [label="contains"];
+  "EnablementProgramTaskMilestone" -> "EnablementProgramTaskMilestoneMeasure" [label="contains"];
+  "EnblProgramTaskSubCategory" -> "Metadata" [label="extends"];
   "EncryptionKeySettings" -> "Metadata" [label="extends"];
   "EngmtChannelTypeConfig" -> "Metadata" [label="extends"];
   "EnhancedNotesSettings" -> "Metadata" [label="extends"];
+  "EnhancedServiceWFMSettings" -> "Metadata" [label="extends"];
   "EnterpriseApiSettings" -> "Metadata" [label="extends"];
   "EntitlementProcess" -> "Metadata" [label="extends"];
   "EntitlementProcess" -> "EntitlementRule" [label="contains"];
@@ -7206,6 +8001,60 @@ digraph TypeDependencies {
   "ExperiencePropertyTypeBundle" -> "Metadata" [label="extends"];
   "ExperiencePropertyTypeBundle" -> "ExperiencePropertyTypeBundleResource" [label="contains"];
   "ExperienceResources" -> "ExperienceResource" [label="contains"];
+  "ExplainabilityActionDefinition" -> "Metadata" [label="extends"];
+  "ExplainabilityActionDefinition" -> "ActionLogSchemaType" [label="contains"];
+  "ExplainabilityActionDefinition" -> "EASAppType" [label="contains"];
+  "ExplainabilityActionVersion" -> "Metadata" [label="extends"];
+  "ExplainabilityMsgTemplate" -> "Metadata" [label="extends"];
+  "ExplainabilityMsgTemplate" -> "EvaluationResult" [label="contains"];
+  "ExplainabilityMsgTemplate" -> "ExpressionSetStepType" [label="contains"];
+  "ExplainabilityMsgTemplate" -> "ExpsSetProcessType" [label="contains"];
+  "ExpressionSetAdvancedCondition" -> "ExpressionSetConditionCriteria" [label="contains"];
+  "ExpressionSetAggregation" -> "ExpsSetAggregationFunction" [label="contains"];
+  "ExpressionSetConditionCriteria" -> "ExpsSetConditionOperator" [label="contains"];
+  "ExpressionSetConditionCriteria" -> "ExpsSetValueType" [label="contains"];
+  "ExpressionSetCustomElement" -> "ExpressionSetElementParameter" [label="contains"];
+  "ExpressionSetDecisionTable" -> "ExpressionSetElementParameter" [label="contains"];
+  "ExpressionSetDefinition" -> "Metadata" [label="extends"];
+  "ExpressionSetDefinition" -> "ExpsSetExecutionMode" [label="contains"];
+  "ExpressionSetDefinition" -> "ExpsSetExecutionScale" [label="contains"];
+  "ExpressionSetDefinition" -> "ExpsSetInterfaceSourceType" [label="contains"];
+  "ExpressionSetDefinition" -> "ExpsSetProcessType" [label="contains"];
+  "ExpressionSetDefinition" -> "ResourceInitializationType" [label="contains"];
+  "ExpressionSetDefinition" -> "ExpsSetType" [label="contains"];
+  "ExpressionSetDefinition" -> "ExpsSetUsageSubtype" [label="contains"];
+  "ExpressionSetDefinition" -> "ExpressionSetDefinitionVersion" [label="contains"];
+  "ExpressionSetDefinitionVersion" -> "Metadata" [label="extends"];
+  "ExpressionSetDefinitionVersion" -> "ExpsSetInterfaceSourceType" [label="contains"];
+  "ExpressionSetDefinitionVersion" -> "ExpsSetProcessType" [label="contains"];
+  "ExpressionSetDefinitionVersion" -> "ExpsSetStatus" [label="contains"];
+  "ExpressionSetDefinitionVersion" -> "ExpressionSetStep" [label="contains"];
+  "ExpressionSetDefinitionVersion" -> "ExpressionSetVariable" [label="contains"];
+  "ExpressionSetElementParameter" -> "ExpsSetValueType" [label="contains"];
+  "ExpressionSetMessageToken" -> "Metadata" [label="extends"];
+  "ExpressionSetObjectAlias" -> "Metadata" [label="extends"];
+  "ExpressionSetObjectAlias" -> "ExpsSetObjectDataType" [label="contains"];
+  "ExpressionSetObjectAlias" -> "ExpressionSetObjectAliasField" [label="contains"];
+  "ExpressionSetObjectAlias" -> "ExpsSetProcessType" [label="contains"];
+  "ExpressionSetObjectAliasField" -> "ExpsSetDataType" [label="contains"];
+  "ExpressionSetStep" -> "BusinessKnowledgeModel" [label="contains"];
+  "ExpressionSetStep" -> "ExpressionSetAdvancedCondition" [label="contains"];
+  "ExpressionSetStep" -> "ExpressionSetAggregation" [label="contains"];
+  "ExpressionSetStep" -> "ExpressionSetAssignment" [label="contains"];
+  "ExpressionSetStep" -> "ExpressionSetConditionExpression" [label="contains"];
+  "ExpressionSetStep" -> "ExpressionSetCustomElement" [label="contains"];
+  "ExpressionSetStep" -> "ExpressionSetDecisionTable" [label="contains"];
+  "ExpressionSetStep" -> "ExplainabilityMessageTemplateTokenMapping" [label="contains"];
+  "ExpressionSetStep" -> "ExpsSetStepType" [label="contains"];
+  "ExpressionSetStep" -> "ExpressionSetSubExpression" [label="contains"];
+  "ExpressionSetSubExpression" -> "ExpressionSetElementParameter" [label="contains"];
+  "ExpressionSetVariable" -> "ExpsSetDataType" [label="contains"];
+  "ExpressionSetVariable" -> "ExpressionSetVariableField" [label="contains"];
+  "ExpressionSetVariable" -> "ExpsSetVariableLookupType" [label="contains"];
+  "ExpressionSetVariable" -> "ExpsSetVariableType" [label="contains"];
+  "ExpressionSetVariableField" -> "ExpsSetDataType" [label="contains"];
+  "ExpressionSetVariableField" -> "ExpressionSetVariableField" [label="contains"];
+  "ExpressionSetVariableField" -> "ExpsSetVariableLookupType" [label="contains"];
   "ExtConvParticipantIntegDef" -> "Metadata" [label="extends"];
   "ExtConvParticipantIntegDef" -> "BotProvider" [label="contains"];
   "ExtConvParticipantIntegDef" -> "ChannelMode" [label="contains"];
@@ -7215,6 +8064,9 @@ digraph TypeDependencies {
   "ExtDataTranObjectTemplate" -> "Metadata" [label="extends"];
   "ExtDataTranObjectTemplate" -> "ExtDataTranFieldTemplate" [label="contains"];
   "ExtendedErrorDetails" -> "ExtendedErrorCode" [label="contains"];
+  "ExternalAIModel" -> "Metadata" [label="extends"];
+  "ExternalAIModel" -> "ApplicationSourceType" [label="contains"];
+  "ExternalAIModel" -> "ExternalModelStatus" [label="contains"];
   "ExternalAuthIdentityProvider" -> "Metadata" [label="extends"];
   "ExternalAuthIdentityProvider" -> "IdentityProviderAuthFlow" [label="contains"];
   "ExternalAuthIdentityProvider" -> "IdentityProviderAuthProtocol" [label="contains"];
@@ -7251,6 +8103,7 @@ digraph TypeDependencies {
   "ExternalServiceRegistration" -> "Metadata" [label="extends"];
   "ExternalServiceRegistration" -> "ExternalServiceOperation" [label="contains"];
   "ExternalServiceRegistration" -> "ExternalServiceRegistrationProviderType" [label="contains"];
+  "ExternalStoragePrvdConfig" -> "Metadata" [label="extends"];
   "ExtlClntAppApplePushConfig" -> "ApplePushEnvironmentType" [label="contains"];
   "ExtlClntAppCanvasSettings" -> "Metadata" [label="extends"];
   "ExtlClntAppCanvasSettings" -> "AccessMethod" [label="contains"];
@@ -7342,6 +8195,8 @@ digraph TypeDependencies {
   "FinancialAppUiTabConfig" -> "FinancialAppTabLevel" [label="contains"];
   "FinancialAppUiTabConfig" -> "FinancialAppTabType" [label="contains"];
   "FinancialAppUiTabCpntConfig" -> "FinancialAppComponentType" [label="contains"];
+  "FinancialClientComponentConfig" -> "Metadata" [label="extends"];
+  "FinancialClientComponentConfig" -> "FinancialAppComponentType" [label="contains"];
   "FinancialEvaluationDef" -> "Metadata" [label="extends"];
   "FinancialPortfolioUiConfig" -> "Metadata" [label="extends"];
   "FlexcardDefinition" -> "Metadata" [label="extends"];
@@ -7918,6 +8773,8 @@ digraph TypeDependencies {
   "ForecastingTypeSettings" -> "OpportunityListFieldsUnselectedSettings" [label="contains"];
   "ForecastingTypeSource" -> "Metadata" [label="extends"];
   "FormulaSettings" -> "Metadata" [label="extends"];
+  "FuelType" -> "Metadata" [label="extends"];
+  "FuelTypeSustnUom" -> "Metadata" [label="extends"];
   "FulfillmentStepType" -> "Metadata" [label="extends"];
   "GRCIntelligenceUddSettings" -> "Metadata" [label="extends"];
   "GatewayProviderPaymentMethodType" -> "Metadata" [label="extends"];
@@ -7931,6 +8788,16 @@ digraph TypeDependencies {
   "GenAiPlannerAttr" -> "PlannerAttrMappingType" [label="contains"];
   "GenAiPlannerAttrMapping" -> "AttributeType" [label="contains"];
   "GenAiPlannerAttrMapping" -> "AttributeMappingType" [label="contains"];
+  "GenAiPlannerBundle" -> "Metadata" [label="extends"];
+  "GenAiPlannerBundle" -> "GenAiPlannerAttrMapping" [label="contains"];
+  "GenAiPlannerBundle" -> "GenAiPlannerFunctionDef" [label="contains"];
+  "GenAiPlannerBundle" -> "GenAiPlugin" [label="contains"];
+  "GenAiPlannerBundle" -> "GenAiFunction" [label="contains"];
+  "GenAiPlannerBundle" -> "AiPlannerSurfaceDef" [label="contains"];
+  "GenAiPlannerBundle" -> "PlannerType" [label="contains"];
+  "GenAiPlannerBundle" -> "GenAiPlannerRuleExprAsgn" [label="contains"];
+  "GenAiPlannerBundle" -> "GenAiPlannerRuleExprDef" [label="contains"];
+  "GenAiPlannerBundle" -> "AiPlannerVoiceDef" [label="contains"];
   "GenAiPlannerFunctionDef" -> "GenAiLocalPlugin" [label="contains"];
   "GenAiPlannerRuleExprCondition" -> "GenAiAgentVariableType" [label="contains"];
   "GenAiPlannerRuleExprDef" -> "GenAiPlannerRuleExprCondition" [label="contains"];
@@ -7949,6 +8816,15 @@ digraph TypeDependencies {
   "GeneralConfigSettings" -> "GeneralConfig" [label="contains"];
   "GenerativeCampaignsSettings" -> "Metadata" [label="extends"];
   "GeocodeSettings" -> "Metadata" [label="extends"];
+  "GlobalConsentDefinition" -> "Metadata" [label="extends"];
+  "GlobalConsentExtendedAttribute" -> "Metadata" [label="extends"];
+  "GlobalConsentExtendedAttribute" -> "ExtendedAttributeType" [label="contains"];
+  "GlobalConsentExtendedAttribute" -> "ExtendedFieldType" [label="contains"];
+  "GlobalConsentManagementLayout" -> "Metadata" [label="extends"];
+  "GlobalConsentManagementLayout" -> "GlblConsentMgmtConsentType" [label="contains"];
+  "GlobalConsentPurpose" -> "Metadata" [label="extends"];
+  "GlobalConsentPurpose" -> "GlblConsentMgmtConsentType" [label="contains"];
+  "GlobalConsentStatus" -> "Metadata" [label="extends"];
   "GlobalValueSet" -> "Metadata" [label="extends"];
   "GlobalValueSet" -> "CustomValue" [label="contains"];
   "GlobalValueSetTranslation" -> "Metadata" [label="extends"];
@@ -7970,8 +8846,11 @@ digraph TypeDependencies {
   "IPAddressRange" -> "Metadata" [label="extends"];
   "IPAddressRange" -> "IPAddressFeature" [label="contains"];
   "IPAddressRange" -> "IPAddressUsageScope" [label="contains"];
+  "Icon" -> "Metadata" [label="extends"];
+  "Icon" -> "IconUsageType" [label="contains"];
   "IdeasSettings" -> "Metadata" [label="extends"];
   "IdentityProviderSettings" -> "Metadata" [label="extends"];
+  "IdentityResolution" -> "Metadata" [label="extends"];
   "IdentityRsolDataSyncDef" -> "Metadata" [label="extends"];
   "IdentityRsolDataSyncDef" -> "IntegrationDataObjectType" [label="contains"];
   "IdentityRsolDataSyncDef" -> "IntegrationDataProcessorType" [label="contains"];
@@ -8033,6 +8912,8 @@ digraph TypeDependencies {
   "InsBillingConfig" -> "Metadata" [label="extends"];
   "InsBillingConfig" -> "RecordSourceType" [label="contains"];
   "InsPlcyCoverageSpecConfig" -> "Metadata" [label="extends"];
+  "InsPlcyLimitConsumptionRule" -> "Metadata" [label="extends"];
+  "InsPlcyLimitConsumptionRule" -> "PolicyLimitConsumptionMode" [label="contains"];
   "InsPlcyLineOfBusConfig" -> "Metadata" [label="extends"];
   "InsPolicyLifecycleConfig" -> "Metadata" [label="extends"];
   "InsPolicyLifecycleConfig" -> "InsPolicyLifecycleProcess" [label="contains"];
@@ -8052,6 +8933,10 @@ digraph TypeDependencies {
   "IntegrationProcdDefinition" -> "IntegrationProcdDefElmnt" [label="contains"];
   "IntegrationProcdDefinition" -> "IntegrationProcedurePropertySetConfig" [label="contains"];
   "IntegrationProcedureElementPropertySetConfig" -> "IntegrationProcedurePropertySetConfig" [label="contains"];
+  "IntegrationProviderAttr" -> "AttrDataType" [label="contains"];
+  "IntegrationProviderDef" -> "Metadata" [label="extends"];
+  "IntegrationProviderDef" -> "IntegrationProviderAttr" [label="contains"];
+  "IntegrationProviderDef" -> "DefinitionType" [label="contains"];
   "InterestTaggingSettings" -> "Metadata" [label="extends"];
   "InternalDataConnector" -> "Metadata" [label="extends"];
   "InternalDataConnector" -> "DataConnectionStatus" [label="contains"];
@@ -8120,6 +9005,7 @@ digraph TypeDependencies {
   "LeadScoreSettings" -> "Metadata" [label="extends"];
   "LearningAchievementConfig" -> "Metadata" [label="extends"];
   "LearningAchievementConfig" -> "LearningAchievementType" [label="contains"];
+  "LearningItemType" -> "Metadata" [label="extends"];
   "Letterhead" -> "Metadata" [label="extends"];
   "Letterhead" -> "LetterheadLine" [label="contains"];
   "Letterhead" -> "LetterheadHeaderFooter" [label="contains"];
@@ -8128,6 +9014,14 @@ digraph TypeDependencies {
   "LicenseDefinition" -> "Metadata" [label="extends"];
   "LicenseDefinition" -> "LicensedCustomPermissions" [label="contains"];
   "LicensingSettings" -> "Metadata" [label="extends"];
+  "LifeSciConfigAssignment" -> "LifeSciAssignmentLevel" [label="contains"];
+  "LifeSciConfigCategory" -> "Metadata" [label="extends"];
+  "LifeSciConfigCategory" -> "LifeSciConfigCategoryType" [label="contains"];
+  "LifeSciConfigCategory" -> "LifeSciCategoryType" [label="contains"];
+  "LifeSciConfigFieldValue" -> "LifeSciConfigFieldDataType" [label="contains"];
+  "LifeSciConfigRecord" -> "Metadata" [label="extends"];
+  "LifeSciConfigRecord" -> "LifeSciConfigAssignment" [label="contains"];
+  "LifeSciConfigRecord" -> "LifeSciConfigFieldValue" [label="contains"];
   "LightningBolt" -> "Metadata" [label="extends"];
   "LightningBolt" -> "LightningBoltCategory" [label="contains"];
   "LightningBolt" -> "LightningBoltFeatures" [label="contains"];
@@ -8180,12 +9074,35 @@ digraph TypeDependencies {
   "LocalMlDomain" -> "MlIntent" [label="contains"];
   "LocalMlDomain" -> "MlSlotClass" [label="contains"];
   "LocalizedValue" -> "TranslationAspect" [label="contains"];
+  "LocationUse" -> "Metadata" [label="extends"];
   "LogInfo" -> "LogCategory" [label="contains"];
   "LogInfo" -> "LogCategoryLevel" [label="contains"];
   "LogicSettings" -> "Metadata" [label="extends"];
   "LoginFlow" -> "LoginFlowType" [label="contains"];
   "LoginFlow" -> "UiLoginFlowType" [label="contains"];
   "LookupFilter" -> "FilterItem" [label="contains"];
+  "LoyaltyProgramProcess" -> "LoyaltyPgmProcExecutionType" [label="contains"];
+  "LoyaltyProgramProcess" -> "LoyaltyProgramProcessParameter" [label="contains"];
+  "LoyaltyProgramProcess" -> "LoyaltyProgramProcessRule" [label="contains"];
+  "LoyaltyProgramProcess" -> "LoyaltyPgmProcStatus" [label="contains"];
+  "LoyaltyProgramProcessAction" -> "LoyaltyProgramProcessActionParameter" [label="contains"];
+  "LoyaltyProgramProcessAction" -> "LoyaltyPgmProcActionType" [label="contains"];
+  "LoyaltyProgramProcessAction" -> "LoyaltyPgmProcCrudActType" [label="contains"];
+  "LoyaltyProgramProcessActionParameter" -> "LoyaltyPgmProcActParamOper" [label="contains"];
+  "LoyaltyProgramProcessActionParameter" -> "LoyaltyPgmProcActParamType" [label="contains"];
+  "LoyaltyProgramProcessCondition" -> "LoyaltyProgramProcessConditionFilterCriteria" [label="contains"];
+  "LoyaltyProgramProcessCondition" -> "LoyaltyPgmProcRuleType" [label="contains"];
+  "LoyaltyProgramProcessConditionFilterCriteria" -> "LoyaltyPgmProcCondOperator" [label="contains"];
+  "LoyaltyProgramProcessConditionFilterCriteria" -> "LoyaltyPgmProcCondType" [label="contains"];
+  "LoyaltyProgramProcessParameter" -> "LoyaltyProgramProcessCondition" [label="contains"];
+  "LoyaltyProgramProcessParameter" -> "LoyaltyPgmProcParmDataType" [label="contains"];
+  "LoyaltyProgramProcessParameter" -> "LoyaltyPgmProcParmType" [label="contains"];
+  "LoyaltyProgramProcessRule" -> "LoyaltyProgramProcessAction" [label="contains"];
+  "LoyaltyProgramProcessRule" -> "LoyaltyProgramProcessCondition" [label="contains"];
+  "LoyaltyProgramProcessRule" -> "LoyaltyPgmProcRuleStatus" [label="contains"];
+  "LoyaltyProgramProcessRule" -> "LoyaltyProgramProcessRuleStepMapping" [label="contains"];
+  "LoyaltyProgramSetup" -> "Metadata" [label="extends"];
+  "LoyaltyProgramSetup" -> "LoyaltyProgramProcess" [label="contains"];
   "LwcResources" -> "LwcResource" [label="contains"];
   "MCETransformationsSettings" -> "Metadata" [label="extends"];
   "MLDataDefinition" -> "Metadata" [label="extends"];
@@ -8207,6 +9124,7 @@ digraph TypeDependencies {
   "MLRecommendationDefinition" -> "MLFilter" [label="contains"];
   "MLRecommendationDefinition" -> "MLRecommendationDefinitionStatus" [label="contains"];
   "MacroSettings" -> "Metadata" [label="extends"];
+  "MailAppOwaWhitelist" -> "Metadata" [label="extends"];
   "MailMergeSettings" -> "Metadata" [label="extends"];
   "ManagedContentNodeType" -> "MCNodeType" [label="contains"];
   "ManagedContentType" -> "Metadata" [label="extends"];
@@ -8219,8 +9137,14 @@ digraph TypeDependencies {
   "ManagedTopics" -> "ManagedTopic" [label="contains"];
   "MapReportSettings" -> "Metadata" [label="extends"];
   "MapsAndLocationSettings" -> "Metadata" [label="extends"];
+  "MarketSegment" -> "Metadata" [label="extends"];
+  "MarketSegmentActivation" -> "Metadata" [label="extends"];
   "MarketSegmentDefinition" -> "Metadata" [label="extends"];
   "MarketSegmentDefinition" -> "MarketSegmentType" [label="contains"];
+  "MarketingAppExtActivity" -> "Metadata" [label="extends"];
+  "MarketingAppExtension" -> "Metadata" [label="extends"];
+  "MarketingAppExtension" -> "MarketingAppExtAction" [label="contains"];
+  "MarketingAppExtension" -> "MarketingAppExtActivity" [label="contains"];
   "MarketingHierarchyGroupDef" -> "Metadata" [label="extends"];
   "MarketingHierarchyGroupDef" -> "MktHierarchyGroupUsageType" [label="contains"];
   "MarketingHierarchyGroupNodeDef" -> "Metadata" [label="extends"];
@@ -8275,12 +9199,17 @@ digraph TypeDependencies {
   "MetadataPackage" -> "MetadataPackagePackageCategory" [label="contains"];
   "MetadataPackageVersion" -> "MetadataPackageVersionReleaseState" [label="contains"];
   "MetadataWithContent" -> "Metadata" [label="extends"];
+  "MfgProgramTemplate" -> "Metadata" [label="extends"];
+  "MfgProgramTemplate" -> "MfgProgramTemplateItem" [label="contains"];
+  "MfgProgramTemplate" -> "MfgProgramTemplateStatus" [label="contains"];
+  "MfgProgramTemplateItem" -> "MfgProgramTransformationType" [label="contains"];
   "MfgServiceConsoleSettings" -> "Metadata" [label="extends"];
   "MilestoneCompletionCriteria" -> "FilterItem" [label="contains"];
   "MilestonePauseCriteria" -> "FilterItem" [label="contains"];
   "MilestoneType" -> "Metadata" [label="extends"];
   "MilestoneType" -> "MilestoneTypeRecurrenceType" [label="contains"];
   "MiniLayout" -> "RelatedListItem" [label="contains"];
+  "MissionforceLogisticsSettings" -> "Metadata" [label="extends"];
   "MissionforceSettings" -> "Metadata" [label="extends"];
   "MktCalcInsightObjectDef" -> "Metadata" [label="extends"];
   "MktCalcInsightObjectDef" -> "CalculatedInsightCreationType" [label="contains"];
@@ -8334,6 +9263,7 @@ digraph TypeDependencies {
   "MobileAppNewsflashTopic" -> "Metadata" [label="extends"];
   "MobileApplicationDetail" -> "Metadata" [label="extends"];
   "MobileApplicationDetail" -> "DevicePlatformType" [label="contains"];
+  "MobileSecurityAssignment" -> "Metadata" [label="extends"];
   "MobileSecurityPolicy" -> "Metadata" [label="extends"];
   "MobileSecurityPolicy" -> "MobileSecurityMobilePlatform" [label="contains"];
   "MobileSecurityPolicy" -> "MobileSecurityPolicyRuleValueType" [label="contains"];
@@ -8410,11 +9340,25 @@ digraph TypeDependencies {
   "NotificationTypeSettings" -> "AppSettings" [label="contains"];
   "NotificationTypeSettings" -> "NotificationChannels" [label="contains"];
   "NotificationsSettings" -> "Metadata" [label="extends"];
+  "NtfcnChannelDef" -> "NtfcnChannelActionDef" [label="contains"];
+  "NtfcnChannelDef" -> "NtfcnChannelCont" [label="contains"];
+  "NtfcnChannelDef" -> "NtfcnChannelRec" [label="contains"];
+  "NtfcnCriteria" -> "NtfcnCondition" [label="contains"];
+  "NtfcnDefinition" -> "Metadata" [label="extends"];
+  "NtfcnDefinition" -> "NtfcnCriteria" [label="contains"];
+  "NtfcnDefinition" -> "NtfcnChannelDef" [label="contains"];
   "OauthCustomScope" -> "Metadata" [label="extends"];
   "OauthCustomScope" -> "OauthCustomScopeApp" [label="contains"];
   "OauthOidcSettings" -> "Metadata" [label="extends"];
   "OauthTokenExchangeHandler" -> "Metadata" [label="extends"];
   "OauthTokenExchangeHandler" -> "OauthTokenExchHandlerApp" [label="contains"];
+  "ObjIntegProviderDefMapping" -> "Metadata" [label="extends"];
+  "ObjectFieldValueMapping" -> "Metadata" [label="extends"];
+  "ObjectFieldValueMapping" -> "ObjFldValMapUsageType" [label="contains"];
+  "ObjectHierarchyRelationship" -> "Metadata" [label="extends"];
+  "ObjectHierarchyRelationship" -> "ObjectMapping" [label="contains"];
+  "ObjectHierarchyRelationship" -> "ObjHierarchyMappingType" [label="contains"];
+  "ObjectHierarchyRelationship" -> "MappingUsageType" [label="contains"];
   "ObjectLinkingSettings" -> "Metadata" [label="extends"];
   "ObjectMapping" -> "ObjectMappingField" [label="contains"];
   "ObjectMappingItem" -> "ObjectMapping" [label="contains"];
@@ -8442,6 +9386,8 @@ digraph TypeDependencies {
   "OmniIntegrationProcedure" -> "Metadata" [label="extends"];
   "OmniIntegrationProcedure" -> "OmniProcessElement" [label="contains"];
   "OmniIntegrationProcedure" -> "OmniProcessType" [label="contains"];
+  "OmniInteractionAccessConfig" -> "Metadata" [label="extends"];
+  "OmniInteractionConfig" -> "Metadata" [label="extends"];
   "OmniProcessElement" -> "OmniProcessElement" [label="contains"];
   "OmniScript" -> "Metadata" [label="extends"];
   "OmniScript" -> "AssessmentDefinitionMetadata" [label="contains"];
@@ -8476,6 +9422,16 @@ digraph TypeDependencies {
   "OmniscriptDefinition" -> "OmniscriptUsageType" [label="contains"];
   "OmniscriptDefinitionElement" -> "OmniscriptElementType" [label="contains"];
   "OmniscriptDefinitionElement" -> "OmniScriptElementPropertySetConfig" [label="contains"];
+  "OnboardingDataObjGrpVer" -> "OnboardingDataObjGrpCompType" [label="contains"];
+  "OnboardingDataObjGrpVer" -> "OnboardingDataObject" [label="contains"];
+  "OnboardingDataObjGrpVer" -> "OnbrdDataObjGrpDocCatgMap" [label="contains"];
+  "OnboardingDataObjGrpVer" -> "OnboardingDataObjVerGrpStatus" [label="contains"];
+  "OnboardingDataObject" -> "OnboardingDataObjBusContext" [label="contains"];
+  "OnboardingDataObject" -> "OnboardingDataObjectField" [label="contains"];
+  "OnboardingDataObject" -> "RelatedOnboardingDataObjRole" [label="contains"];
+  "OnboardingDataObjectGroup" -> "Metadata" [label="extends"];
+  "OnboardingDataObjectGroup" -> "OnboardingDataObjGrpUsageType" [label="contains"];
+  "OnboardingDataObjectGroup" -> "OnboardingDataObjGrpVer" [label="contains"];
   "OnlineSalesSettings" -> "Metadata" [label="extends"];
   "OpportunityScoreSettings" -> "Metadata" [label="extends"];
   "OpportunitySettings" -> "Metadata" [label="extends"];
@@ -8571,6 +9527,7 @@ digraph TypeDependencies {
   "PermissionSetLicenseDefinition" -> "PermissionSetLicenseDefinitionCustomPermission" [label="contains"];
   "PermissionSetTabSetting" -> "PermissionSetTabVisibility" [label="contains"];
   "PersonAccountOwnerPowerUser" -> "Metadata" [label="extends"];
+  "PersonalizationTargetInfos" -> "PersonalizationTargetInfo" [label="contains"];
   "PicklistSettings" -> "Metadata" [label="extends"];
   "PicklistValue" -> "Metadata" [label="extends"];
   "PicklistValue" -> "ForecastCategories" [label="contains"];
@@ -8635,12 +9592,25 @@ digraph TypeDependencies {
   "PriceRuleCondition" -> "ConditionType" [label="contains"];
   "PriceRuleConditionFilter" -> "ConditionFilterInputValueType" [label="contains"];
   "PriceRuleConditionFilter" -> "ConditionFilterOperator" [label="contains"];
+  "PricingActionParameters" -> "Metadata" [label="extends"];
+  "PricingProcedureOutputMap" -> "PricingElementType" [label="contains"];
+  "PricingRecipe" -> "Metadata" [label="extends"];
+  "PricingRecipe" -> "ExpressionSetDefinition" [label="contains"];
+  "PricingRecipe" -> "PricingRecipeTableMapping" [label="contains"];
+  "PricingRecipeTableMapping" -> "Metadata" [label="contains"];
+  "PricingRecipeTableMapping" -> "PricingProcedureOutputMap" [label="contains"];
   "PrimaryTabComponents" -> "Container" [label="contains"];
   "PrivacyAgentSettings" -> "Metadata" [label="extends"];
   "PrivacyOrgConfig" -> "Metadata" [label="extends"];
   "PrivacyOrgConfig" -> "PrivacyOrgConfigType" [label="contains"];
   "PrivacySettings" -> "Metadata" [label="extends"];
   "PrmCoreSettings" -> "Metadata" [label="extends"];
+  "ProcedureOutputResolution" -> "Metadata" [label="extends"];
+  "ProcedurePlanDefinition" -> "Metadata" [label="extends"];
+  "ProcedurePlanDefinition" -> "ProcedurePlanDefinitionVersion" [label="contains"];
+  "ProcedurePlanDefinitionVersion" -> "ProcedurePlanSection" [label="contains"];
+  "ProcedurePlanOption" -> "ProcedurePlanCriterion" [label="contains"];
+  "ProcedurePlanSection" -> "ProcedurePlanOption" [label="contains"];
   "ProcessFlowMigration" -> "Metadata" [label="extends"];
   "ProductAttrDisplayConfig" -> "Metadata" [label="extends"];
   "ProductAttributeSet" -> "Metadata" [label="extends"];
@@ -8648,6 +9618,8 @@ digraph TypeDependencies {
   "ProductCatalogManagementSettings" -> "Metadata" [label="extends"];
   "ProductConfiguratorSettings" -> "Metadata" [label="extends"];
   "ProductDiscoverySettings" -> "Metadata" [label="extends"];
+  "ProductFamilyUsage" -> "Metadata" [label="extends"];
+  "ProductFamilyUsage" -> "ProductFamilyUsageType" [label="contains"];
   "ProductSettings" -> "Metadata" [label="extends"];
   "ProductSpecificationRecType" -> "Metadata" [label="extends"];
   "ProductSpecificationType" -> "Metadata" [label="extends"];
@@ -8766,10 +9738,17 @@ digraph TypeDependencies {
   "RecordActionDeploymentChannel" -> "ChannelSource" [label="contains"];
   "RecordActionDeploymentChannel" -> "RecordActionDefaultItem" [label="contains"];
   "RecordActionSelectableItem" -> "RecordActionType" [label="contains"];
+  "RecordAggregationDefinition" -> "Metadata" [label="extends"];
+  "RecordAggregationDefinition" -> "RecordAggregationDefinitionAggregationType" [label="contains"];
+  "RecordAggregationDefinition" -> "RecordAggregationObject" [label="contains"];
+  "RecordAggregationDefinition" -> "RecordAggregationDefinitionStatus" [label="contains"];
+  "RecordAggregationJoinCondition" -> "RecordAggregationJoinConditionType" [label="contains"];
+  "RecordAggregationObject" -> "RecordAggregationJoinCondition" [label="contains"];
   "RecordAlertCategory" -> "Metadata" [label="extends"];
   "RecordAlertDataSource" -> "Metadata" [label="extends"];
   "RecordAlertDataSource" -> "RecordAlertDataSourceType" [label="contains"];
   "RecordAlertTemplate" -> "Metadata" [label="extends"];
+  "RecordCompanionSettings" -> "Metadata" [label="extends"];
   "RecordPageSettings" -> "Metadata" [label="extends"];
   "RecordType" -> "Metadata" [label="extends"];
   "RecordType" -> "RecordTypePicklistValue" [label="contains"];
@@ -8780,9 +9759,19 @@ digraph TypeDependencies {
   "ReferralManagementSettings" -> "Metadata" [label="extends"];
   "ReferralMarketingConfig" -> "Metadata" [label="extends"];
   "ReferralMarketingSettings" -> "Metadata" [label="extends"];
+  "ReferralReceiverConfiguration" -> "Metadata" [label="extends"];
   "RegisteredExternalService" -> "Metadata" [label="extends"];
   "RegisteredExternalService" -> "ExtensionPointName" [label="contains"];
   "RegisteredExternalService" -> "RegistryProviderType" [label="contains"];
+  "RegltCntntActnDef" -> "Metadata" [label="extends"];
+  "RegltCntntActnTgtDef" -> "Metadata" [label="extends"];
+  "RegltCntntPolicyDef" -> "Metadata" [label="extends"];
+  "RegltCntntProcDef" -> "Metadata" [label="extends"];
+  "RegltCntntProcStsDef" -> "Metadata" [label="extends"];
+  "RegltCntntRoleDef" -> "Metadata" [label="extends"];
+  "RegltCntntRoleDef" -> "RegltCntntRoleType" [label="contains"];
+  "RegltCntntStsDef" -> "Metadata" [label="extends"];
+  "RegltCntntTypeRoleDef" -> "Metadata" [label="extends"];
   "RelatedContent" -> "RelatedContentItem" [label="contains"];
   "RelatedContentItem" -> "LayoutItem" [label="contains"];
   "RelatedListItem" -> "SortOrder" [label="contains"];
@@ -8878,6 +9867,10 @@ digraph TypeDependencies {
   "RestrictionRule" -> "Metadata" [label="extends"];
   "RestrictionRule" -> "EnforcementType" [label="contains"];
   "RetailExecutionSettings" -> "Metadata" [label="extends"];
+  "RetrievalSummaryDefObject" -> "RetrievalSummaryDefField" [label="contains"];
+  "RetrievalSummaryDefinition" -> "Metadata" [label="extends"];
+  "RetrievalSummaryDefinition" -> "RetrievalSummaryDefField" [label="contains"];
+  "RetrievalSummaryDefinition" -> "RetrievalSummaryDefObject" [label="contains"];
   "RetrieveRequest" -> "Package" [label="contains"];
   "RetrieveResult" -> "StatusCode" [label="contains"];
   "RetrieveResult" -> "FileProperties" [label="contains"];
@@ -8905,6 +9898,11 @@ digraph TypeDependencies {
   "RunTestsResult" -> "FlowCoverageResult" [label="contains"];
   "RunTestsResult" -> "FlowCoverageWarning" [label="contains"];
   "RunTestsResult" -> "RunTestSuccess" [label="contains"];
+  "SalesAgreementSettings" -> "Metadata" [label="extends"];
+  "SalesAgreementSettings" -> "ActualsCalculationMode" [label="contains"];
+  "SalesAgreementSettings" -> "AdvAcctFrcstDisplayGroup" [label="contains"];
+  "SalesAgreementSettings" -> "AdvAcctForecastMeasureDef" [label="contains"];
+  "SalesAgreementSettings" -> "ObjectMapping" [label="contains"];
   "SalesBotsSettings" -> "Metadata" [label="extends"];
   "SalesCloudSurfacesSettings" -> "Metadata" [label="extends"];
   "SalesDealAgentSettings" -> "Metadata" [label="extends"];
@@ -8925,6 +9923,10 @@ digraph TypeDependencies {
   "SchedulingObjective" -> "SchedulingObjectiveParameter" [label="contains"];
   "SchedulingObjective" -> "SchedulingObjectiveType" [label="contains"];
   "SchedulingObjectiveParameter" -> "ObjectiveParameterKey" [label="contains"];
+  "SchedulingPolicy" -> "Metadata" [label="extends"];
+  "SchedulingPolicy" -> "SchedulingCategory" [label="contains"];
+  "SchedulingPolicy" -> "SchedulingPolicyObjective" [label="contains"];
+  "SchedulingPolicy" -> "SchedulingPolicyRule" [label="contains"];
   "SchedulingRecipeSettings" -> "Metadata" [label="extends"];
   "SchedulingRecipeSettings" -> "SchedulingRecipeSetting" [label="contains"];
   "SchedulingRule" -> "Metadata" [label="extends"];
@@ -8939,6 +9941,9 @@ digraph TypeDependencies {
   "Scontrol" -> "Encoding" [label="contains"];
   "ScopedAccess" -> "Metadata" [label="extends"];
   "ScopedAccess" -> "ScopedAccessRule" [label="contains"];
+  "ScoreCategory" -> "Metadata" [label="extends"];
+  "ScoreCategory" -> "ScoreCategoryCalcInsight" [label="contains"];
+  "ScoreCategory" -> "ScoreRangeClassification" [label="contains"];
   "SearchCriteriaConfiguration" -> "Metadata" [label="extends"];
   "SearchCriteriaConfiguration" -> "FieldSet" [label="contains"];
   "SearchCriteriaConfiguration" -> "SearchCriteriaConfigurationConfigurationType" [label="contains"];
@@ -8952,9 +9957,16 @@ digraph TypeDependencies {
   "SearchCustomizationRule" -> "SearchCustomizationRuleValue" [label="contains"];
   "SearchOrgWideObjectConfig" -> "Metadata" [label="extends"];
   "SearchOrgWideObjectConfig" -> "SearchOrgWideFieldConfig" [label="contains"];
+  "SearchResultActionConfig" -> "Metadata" [label="extends"];
+  "SearchResultActionConfig" -> "SearchResultActionScope" [label="contains"];
+  "SearchResultActionConfig" -> "SearchResultActionType" [label="contains"];
+  "SearchResultActionConfig" -> "SearchResultActionVisibility" [label="contains"];
   "SearchSettings" -> "Metadata" [label="extends"];
   "SearchSettings" -> "SearchSettingsByObject" [label="contains"];
   "SearchSettingsByObject" -> "ObjectSearchSetting" [label="contains"];
+  "SearchableObjDataSyncInfo" -> "Metadata" [label="extends"];
+  "SearchableObjDataSyncInfo" -> "FieldSet" [label="contains"];
+  "SearchableObjDataSyncInfo" -> "ObjectMapping" [label="contains"];
   "SecondaryTelephonyProvider" -> "Metadata" [label="extends"];
   "SecurityAgentSettings" -> "Metadata" [label="extends"];
   "SecurityCustomBaseline" -> "Metadata" [label="extends"];
@@ -8967,6 +9979,7 @@ digraph TypeDependencies {
   "SecuritySignalSourceDef" -> "SecuritySignalStatus" [label="contains"];
   "SecuritySignalWorkspace" -> "Metadata" [label="extends"];
   "SecuritySignalWorkspace" -> "SecuritySignalSourceDef" [label="contains"];
+  "SelfServiceSettings" -> "Metadata" [label="extends"];
   "SelfSvcPortalTopic" -> "Metadata" [label="extends"];
   "SelfSvcPortalTopic" -> "SelfSvcPortalTopicItem" [label="contains"];
   "SelfSvcPortalTopic" -> "SelfSvcPortalTopicProfile" [label="contains"];
@@ -9007,8 +10020,20 @@ digraph TypeDependencies {
   "ServiceMgmtKnwlgArtclConfigSettings" -> "Metadata" [label="extends"];
   "ServicePresenceStatus" -> "Metadata" [label="extends"];
   "ServicePresenceStatus" -> "ServiceChannelStatus" [label="contains"];
+  "ServiceProcess" -> "Metadata" [label="extends"];
+  "ServiceProcess" -> "ServiceProcessAttribute" [label="contains"];
+  "ServiceProcess" -> "ServiceProcessDependency" [label="contains"];
+  "ServiceProcess" -> "ServiceProcessItemGroup" [label="contains"];
+  "ServiceProcess" -> "SvcCatalogItemUsageType" [label="contains"];
+  "ServiceProcessAttribute" -> "SvcCtlgItemAttrAttributeType" [label="contains"];
+  "ServiceProcessAttribute" -> "SvcCatalogItemAttrDataType" [label="contains"];
+  "ServiceProcessDependency" -> "SvcCtlgItemDpndProcType" [label="contains"];
+  "ServiceProcessDependency" -> "SvcCatalogItemDependencyType" [label="contains"];
   "ServiceProcessSettings" -> "Metadata" [label="extends"];
   "ServiceRepAssistantSettings" -> "Metadata" [label="extends"];
+  "ServiceScheduleConfig" -> "Metadata" [label="extends"];
+  "ServiceScheduleConfig" -> "DistanceMeasurementUnit" [label="contains"];
+  "ServiceScheduleConfig" -> "SchedulingMode" [label="contains"];
   "ServiceSetupAssistantSettings" -> "Metadata" [label="extends"];
   "SessionSettings" -> "SessionTimeout" [label="contains"];
   "SessionSettings" -> "UntrustedRedirectEnum" [label="contains"];
@@ -9057,6 +10082,13 @@ digraph TypeDependencies {
   "SocialCustomerServiceSettings" -> "CaseSubjectOption" [label="contains"];
   "SourceTrackingSettings" -> "Metadata" [label="extends"];
   "SpiffSettings" -> "Metadata" [label="extends"];
+  "SrvcMgmtCollabAppFldDef" -> "Metadata" [label="extends"];
+  "SrvcMgmtCollabAppObjDef" -> "Metadata" [label="extends"];
+  "SrvcMgmtCollabAppObjDef" -> "CollabAppObjCollabAppType" [label="contains"];
+  "SrvcMgmtCollabAppObjDef" -> "CollabAppObjTargetApplication" [label="contains"];
+  "SrvcMgmtObjCollabAppCnfg" -> "Metadata" [label="extends"];
+  "SrvcMgmtObjCollabAppCnfg" -> "SrvcMgmtCollabAppChannelType" [label="contains"];
+  "SrvcMgmtObjCollabAppCnfg" -> "SrvcMgmtCollabAppRefObjType" [label="contains"];
   "StandardValue" -> "CustomValue" [label="extends"];
   "StandardValue" -> "ForecastCategories" [label="contains"];
   "StandardValueSet" -> "Metadata" [label="extends"];
@@ -9067,6 +10099,8 @@ digraph TypeDependencies {
   "StaticResource" -> "MetadataWithContent" [label="extends"];
   "StaticResource" -> "StaticResourceCacheControl" [label="contains"];
   "StatisticalDealInsightsSettings" -> "Metadata" [label="extends"];
+  "StnryAssetEnvSrcCnfg" -> "Metadata" [label="extends"];
+  "StnryAssetEnvSrcCnfg" -> "StationaryAssetType" [label="contains"];
   "StockRotationSettings" -> "Metadata" [label="extends"];
   "StrategyAction" -> "StrategyActionArg" [label="contains"];
   "StrategyAction" -> "InvocableActionType" [label="contains"];
@@ -9113,6 +10147,9 @@ digraph TypeDependencies {
   "SummaryLayout" -> "SummaryLayoutItem" [label="contains"];
   "SummaryLayout" -> "SummaryLayoutStyle" [label="contains"];
   "SurveySettings" -> "Metadata" [label="extends"];
+  "SustainabilityUom" -> "Metadata" [label="extends"];
+  "SustainabilityUom" -> "UnitType" [label="contains"];
+  "SustnUomConversion" -> "Metadata" [label="extends"];
   "SvcCatalogCategory" -> "Metadata" [label="extends"];
   "SvcCatalogFilterCondition" -> "CriterionOperator" [label="contains"];
   "SvcCatalogFilterCriteria" -> "Metadata" [label="extends"];
@@ -9255,10 +10292,14 @@ digraph TypeDependencies {
   "ValueSetValuesDefinition" -> "CustomValue" [label="contains"];
   "ValueTypeField" -> "ValueTypeField" [label="contains"];
   "ValueTypeField" -> "PicklistEntry" [label="contains"];
+  "VehicleAssetEmssnSrcCnfg" -> "Metadata" [label="extends"];
+  "VehicleAssetEmssnSrcCnfg" -> "VehicleAssetType" [label="contains"];
   "VirtualVisitConfig" -> "Metadata" [label="extends"];
   "VirtualVisitConfig" -> "VirtualVisitComprehendServiceType" [label="contains"];
   "VirtualVisitConfig" -> "VirtualVisitUsageType" [label="contains"];
   "VirtualVisitConfig" -> "VirtualVisitVisitRegion" [label="contains"];
+  "VoceEngmtMediaLblObjAsgnt" -> "Metadata" [label="extends"];
+  "VoceEngmtMediaLblObjAsgnt" -> "ReferenceWorkflowType" [label="contains"];
   "VoiceEngagementMediaFile" -> "Metadata" [label="extends"];
   "VoiceEngagementMediaFile" -> "UploadStatus" [label="contains"];
   "VoiceEngagementMediaUsage" -> "Metadata" [label="extends"];
@@ -9266,6 +10307,7 @@ digraph TypeDependencies {
   "VoiceEngmtMediaFileAsgnt" -> "AssignmentType" [label="contains"];
   "VoiceSettings" -> "Metadata" [label="extends"];
   "VoiceWorkflowDefinition" -> "Metadata" [label="extends"];
+  "VoiceWorkflowVersion" -> "Metadata" [label="extends"];
   "WarrantyLifecycleMgmtSettings" -> "Metadata" [label="extends"];
   "WaveAnalyticAssetCollection" -> "Metadata" [label="extends"];
   "WaveAnalyticAssetCollection" -> "WaveAnalyticAssetCollectionItem" [label="contains"];
@@ -9363,6 +10405,7 @@ digraph TypeDependencies {
   "WorkflowTimeTrigger" -> "WorkflowActionReference" [label="contains"];
   "WorkflowTimeTrigger" -> "WorkflowTimeUnits" [label="contains"];
   "WorkforceEngagementSettings" -> "Metadata" [label="extends"];
+  "WorkforceManagementSettings" -> "Metadata" [label="extends"];
   "WorkforceSchedulingSettings" -> "Metadata" [label="extends"];
   "CustomField" -> "CustomObject" [label="lookup_relationship"];
 }

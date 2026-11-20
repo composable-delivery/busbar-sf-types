@@ -263,6 +263,648 @@ impl crate::descriptor::Described for NotificationTypeSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct NtfcnChannelActionDef {
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "notificationActionName", default)]
+    pub notification_action_name: String,
+    #[serde(
+        rename = "targetReference",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_reference: Option<String>,
+    #[serde(
+        rename = "targetType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_type: Option<String>,
+}
+/// The descriptor of [`NtfcnChannelActionDef`].
+pub(crate) static NTFCN_CHANNEL_ACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "NtfcnChannelActionDef",
+        salesforce_name: Some("NtfcnChannelActionDef"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::platformevents",
+        feature: "platformevents",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "notification_action_name",
+                wire_name: "notificationActionName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_reference",
+                wire_name: "targetReference",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_type",
+                wire_name: "targetType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for NtfcnChannelActionDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &NTFCN_CHANNEL_ACTION_DEF_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct NtfcnChannelCont {
+    #[serde(
+        rename = "emailTemplate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub email_template: Option<String>,
+    #[serde(
+        rename = "messageBody",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_body: Option<String>,
+    #[serde(
+        rename = "messageTitle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_title: Option<String>,
+    #[serde(
+        rename = "senderEmailAddress",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sender_email_address: Option<String>,
+}
+/// The descriptor of [`NtfcnChannelCont`].
+pub(crate) static NTFCN_CHANNEL_CONT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "NtfcnChannelCont",
+        salesforce_name: Some("NtfcnChannelCont"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::platformevents",
+        feature: "platformevents",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "email_template",
+                wire_name: "emailTemplate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "message_body",
+                wire_name: "messageBody",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "message_title",
+                wire_name: "messageTitle",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sender_email_address",
+                wire_name: "senderEmailAddress",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for NtfcnChannelCont {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CHANNEL_CONT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct NtfcnChannelDef {
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active: Option<bool>,
+    #[serde(rename = "channelType", default)]
+    pub channel_type: String,
+    #[serde(
+        rename = "ntfcnChannelActionDefs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ntfcn_channel_action_defs: Option<Vec<NtfcnChannelActionDef>>,
+    #[serde(
+        rename = "ntfcnChannelConts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ntfcn_channel_conts: Option<Vec<NtfcnChannelCont>>,
+    #[serde(
+        rename = "ntfcnChannelRecs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ntfcn_channel_recs: Option<Vec<NtfcnChannelRec>>,
+}
+/// The descriptor of [`NtfcnChannelDef`].
+pub(crate) static NTFCN_CHANNEL_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "NtfcnChannelDef",
+        salesforce_name: Some("NtfcnChannelDef"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::platformevents",
+        feature: "platformevents",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "active",
+                wire_name: "active",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "channel_type",
+                wire_name: "channelType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ntfcn_channel_action_defs",
+                wire_name: "ntfcnChannelActionDefs",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &NTFCN_CHANNEL_ACTION_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ntfcn_channel_conts",
+                wire_name: "ntfcnChannelConts",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &NTFCN_CHANNEL_CONT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ntfcn_channel_recs",
+                wire_name: "ntfcnChannelRecs",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &NTFCN_CHANNEL_REC_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for NtfcnChannelDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CHANNEL_DEF_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct NtfcnChannelRec {
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active: Option<bool>,
+    #[serde(rename = "recipient", default)]
+    pub recipient: String,
+    #[serde(rename = "recipientType", default)]
+    pub recipient_type: String,
+    #[serde(
+        rename = "targetIdentifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_identifier: Option<String>,
+    #[serde(
+        rename = "teamIdentifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub team_identifier: Option<String>,
+}
+/// The descriptor of [`NtfcnChannelRec`].
+pub(crate) static NTFCN_CHANNEL_REC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "NtfcnChannelRec",
+        salesforce_name: Some("NtfcnChannelRec"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::platformevents",
+        feature: "platformevents",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "active",
+                wire_name: "active",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "recipient",
+                wire_name: "recipient",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "recipient_type",
+                wire_name: "recipientType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_identifier",
+                wire_name: "targetIdentifier",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "team_identifier",
+                wire_name: "teamIdentifier",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for NtfcnChannelRec {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CHANNEL_REC_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct NtfcnCondition {
+    #[serde(rename = "fieldName", default)]
+    pub field_name: String,
+    #[serde(rename = "operator", default)]
+    pub operator: String,
+    #[serde(rename = "sequenceNumber", default)]
+    pub sequence_number: f64,
+    #[serde(rename = "value", default)]
+    pub value: String,
+}
+/// The descriptor of [`NtfcnCondition`].
+pub(crate) static NTFCN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "NtfcnCondition",
+        salesforce_name: Some("NtfcnCondition"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::platformevents",
+        feature: "platformevents",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "field_name",
+                wire_name: "fieldName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "operator",
+                wire_name: "operator",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sequence_number",
+                wire_name: "sequenceNumber",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for NtfcnCondition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CONDITION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct NtfcnCriteria {
+    #[serde(rename = "condition", default, skip_serializing_if = "Option::is_none")]
+    pub condition: Option<Vec<NtfcnCondition>>,
+    #[serde(
+        rename = "criteriaName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub criteria_name: Option<String>,
+    #[serde(
+        rename = "customExpression",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_expression: Option<String>,
+    #[serde(rename = "expressionType", default)]
+    pub expression_type: String,
+}
+/// The descriptor of [`NtfcnCriteria`].
+pub(crate) static NTFCN_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "NtfcnCriteria",
+        salesforce_name: Some("NtfcnCriteria"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::platformevents",
+        feature: "platformevents",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "condition",
+                wire_name: "condition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &NTFCN_CONDITION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "criteria_name",
+                wire_name: "criteriaName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "custom_expression",
+                wire_name: "customExpression",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expression_type",
+                wire_name: "expressionType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for NtfcnCriteria {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CRITERIA_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct NtfcnDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "notificationCriteria",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub notification_criteria: Option<Vec<NtfcnCriteria>>,
+    #[serde(rename = "notificationType", default)]
+    pub notification_type: String,
+    #[serde(
+        rename = "ntfcnChannelDefs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ntfcn_channel_defs: Option<Vec<NtfcnChannelDef>>,
+    #[serde(
+        rename = "refObjectApiName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ref_object_api_name: Option<String>,
+    #[serde(rename = "referenceObject", default)]
+    pub reference_object: String,
+    #[serde(
+        rename = "relatedObjectApiRef",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_object_api_ref: Option<String>,
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "triggerEventType", default)]
+    pub trigger_event_type: String,
+    #[serde(rename = "usageType", default)]
+    pub usage_type: String,
+}
+/// The descriptor of [`NtfcnDefinition`].
+pub(crate) static NTFCN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "NtfcnDefinition",
+        salesforce_name: Some("NtfcnDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::platformevents",
+        feature: "platformevents",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "notification_criteria",
+                wire_name: "notificationCriteria",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &NTFCN_CRITERIA_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "notification_type",
+                wire_name: "notificationType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ntfcn_channel_defs",
+                wire_name: "ntfcnChannelDefs",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &NTFCN_CHANNEL_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ref_object_api_name",
+                wire_name: "refObjectApiName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_object",
+                wire_name: "referenceObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_object_api_ref",
+                wire_name: "relatedObjectApiRef",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "status",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "trigger_event_type",
+                wire_name: "triggerEventType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "usage_type",
+                wire_name: "usageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for NtfcnDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for NtfcnDefinition {
+    const METADATA_TYPE_NAME: &'static str = "NtfcnDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformCachePartition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

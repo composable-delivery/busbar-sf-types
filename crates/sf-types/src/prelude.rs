@@ -45,6 +45,8 @@ pub use crate::metadata::custommetadata::*;
 pub use crate::metadata::datacloud::*;
 #[cfg(feature = "dataprivacy")]
 pub use crate::metadata::dataprivacy::*;
+#[cfg(feature = "decisions")]
+pub use crate::metadata::decisions::*;
 #[cfg(feature = "delegateaccess")]
 pub use crate::metadata::delegateaccess::*;
 #[cfg(feature = "deploy")]
@@ -59,6 +61,8 @@ pub use crate::metadata::documents::*;
 pub use crate::metadata::email::*;
 #[cfg(feature = "experience")]
 pub use crate::metadata::experience::*;
+#[cfg(feature = "explainability")]
+pub use crate::metadata::explainability::*;
 #[cfg(feature = "externalapps")]
 pub use crate::metadata::externalapps::*;
 #[cfg(feature = "feed")]
@@ -85,8 +89,12 @@ pub use crate::metadata::integration::*;
 pub use crate::metadata::invocable::*;
 #[cfg(feature = "layouts")]
 pub use crate::metadata::layouts::*;
+#[cfg(feature = "lifesciences")]
+pub use crate::metadata::lifesciences::*;
 #[cfg(feature = "lightning")]
 pub use crate::metadata::lightning::*;
+#[cfg(feature = "loyalty")]
+pub use crate::metadata::loyalty::*;
 #[cfg(feature = "lwc")]
 pub use crate::metadata::lwc::*;
 #[cfg(feature = "managedcontent")]

@@ -17,7 +17,7 @@ use tables::{
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
     ("npsp-source", 9651, 9613),
     ("npsp-mdapi", 791, 773),
-    ("sdr", 686, 566),
+    ("sdr", 686, 572),
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
@@ -38,7 +38,6 @@ const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
     ("sdr", "CustomObject", "undeclared: CustomObject/fields/displayLocationInDecimal", 2),
     ("sdr", "CustomObjectTranslation", "undeclared: CustomObjectTranslation/quickActions/quickActionParametersTranslation", 3),
     ("sdr", "CustomSite", "undeclared: CustomSite/allowGuestPaymentsApi", 15),
-    ("sdr", "DigitalExperienceConfig", "no type", 6),
     ("sdr", "FieldPermission", "no type", 66),
     ("sdr", "ObjectPermission", "no type", 4),
     ("sdr", "TabSetting", "no type", 10),
@@ -47,17 +46,15 @@ const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
 
 /// `(corpus, root element, count)` of the documents strict parsing refuses as undeclared that
 /// `parse_component` also refuses.
-const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[
-    ("npsp-source", "LightningComponentBundle", 10),
-    ("sdr", "CustomSite", 15),
-];
+const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] =
+    &[("npsp-source", "LightningComponentBundle", 10)];
 
 /// `(corpus, [same leaves in the same order, same leaves in another order, leaves differ,
 /// write failed, unreadable])` for the documents that parse strictly.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
     ("npsp-source", [2544, 5688, 1381, 0, 0]),
     ("npsp-mdapi", [652, 111, 10, 0, 0]),
-    ("sdr", [427, 30, 109, 0, 0]),
+    ("sdr", [433, 30, 109, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose leaves differ after a write.

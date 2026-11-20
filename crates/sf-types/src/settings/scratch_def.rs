@@ -12,6 +12,12 @@ pub struct ScratchOrgSettings {
     pub ai_reply_recommendations_settings:
         Option<crate::settings::org_settings::AIReplyRecommendationsSettings>,
     #[serde(
+        rename = "accountForecastSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub account_forecast_settings: Option<crate::settings::org_settings::AccountForecastSettings>,
+    #[serde(
         rename = "accountIntelligenceSettings",
         default,
         skip_serializing_if = "Option::is_none"
@@ -36,6 +42,12 @@ pub struct ScratchOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub accounting_settings: Option<crate::settings::org_settings::AccountingSettings>,
+    #[serde(
+        rename = "acctMgrTargetSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub acct_mgr_target_settings: Option<crate::settings::org_settings::AcctMgrTargetSettings>,
     #[serde(
         rename = "actionsSettings",
         default,
@@ -137,6 +149,12 @@ pub struct ScratchOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub app_experience_settings: Option<crate::settings::org_settings::AppExperienceSettings>,
+    #[serde(
+        rename = "appStudioSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub app_studio_settings: Option<crate::settings::org_settings::AppStudioSettings>,
     #[serde(
         rename = "appointmentBookingSettings",
         default,
@@ -251,6 +269,12 @@ pub struct ScratchOrgSettings {
     )]
     pub chatter_settings: Option<crate::settings::org_settings::ChatterSettings>,
     #[serde(
+        rename = "claimFinancialSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub claim_financial_settings: Option<crate::settings::org_settings::ClaimFinancialSettings>,
+    #[serde(
         rename = "claimMgmtFoundationEnabledSettings",
         default,
         skip_serializing_if = "Option::is_none"
@@ -360,6 +384,13 @@ pub struct ScratchOrgSettings {
     )]
     pub customer_data_platform_settings:
         Option<crate::settings::org_settings::CustomerDataPlatformSettings>,
+    #[serde(
+        rename = "customerIntelligenceSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customer_intelligence_settings:
+        Option<crate::settings::org_settings::CustomerIntelligenceSettings>,
     #[serde(
         rename = "customizablePropensityScoringSettings",
         default,
@@ -602,6 +633,13 @@ pub struct ScratchOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enhanced_notes_settings: Option<crate::settings::org_settings::EnhancedNotesSettings>,
+    #[serde(
+        rename = "enhancedServiceWfmSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enhanced_service_wfm_settings:
+        Option<crate::settings::org_settings::EnhancedServiceWFMSettings>,
     #[serde(
         rename = "enterpriseApiSettings",
         default,
@@ -1223,6 +1261,13 @@ pub struct ScratchOrgSettings {
     pub mfg_service_console_settings:
         Option<crate::settings::org_settings::MfgServiceConsoleSettings>,
     #[serde(
+        rename = "missionforceLogisticsSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub missionforce_logistics_settings:
+        Option<crate::settings::org_settings::MissionforceLogisticsSettings>,
+    #[serde(
         rename = "missionforceSettings",
         default,
         skip_serializing_if = "Option::is_none"
@@ -1528,6 +1573,12 @@ pub struct ScratchOrgSettings {
     pub recommendation_builder_settings:
         Option<crate::settings::org_settings::RecommendationBuilderSettings>,
     #[serde(
+        rename = "recordCompanionSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_companion_settings: Option<crate::settings::org_settings::RecordCompanionSettings>,
+    #[serde(
         rename = "recordPageSettings",
         default,
         skip_serializing_if = "Option::is_none"
@@ -1572,6 +1623,12 @@ pub struct ScratchOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub risk_mgmt_settings: Option<crate::settings::org_settings::RiskMgmtSettings>,
+    #[serde(
+        rename = "salesAgreementSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_agreement_settings: Option<crate::settings::org_settings::SalesAgreementSettings>,
     #[serde(
         rename = "salesBotsSettings",
         default,
@@ -1653,6 +1710,12 @@ pub struct ScratchOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub security_settings: Option<crate::settings::org_settings::SecuritySettings>,
+    #[serde(
+        rename = "selfServiceSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub self_service_settings: Option<crate::settings::org_settings::SelfServiceSettings>,
     #[serde(
         rename = "sequenceServiceSettings",
         default,
@@ -1975,6 +2038,13 @@ pub struct ScratchOrgSettings {
     pub workforce_engagement_settings:
         Option<crate::settings::org_settings::WorkforceEngagementSettings>,
     #[serde(
+        rename = "workforceManagementSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workforce_management_settings:
+        Option<crate::settings::org_settings::WorkforceManagementSettings>,
+    #[serde(
         rename = "workforceSchedulingSettings",
         default,
         skip_serializing_if = "Option::is_none"
@@ -1999,6 +2069,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
                     &crate::settings::org_settings::AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "account_forecast_settings",
+            wire_name: "accountForecastSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2043,6 +2124,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
                     &crate::settings::org_settings::ACCOUNTING_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "acct_mgr_target_settings",
+            wire_name: "acctMgrTargetSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2219,6 +2311,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
                     &crate::settings::org_settings::APP_EXPERIENCE_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "app_studio_settings",
+            wire_name: "appStudioSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::APP_STUDIO_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2421,6 +2524,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             ),
         },
         crate::descriptor::FieldDescriptor {
+            rust_name: "claim_financial_settings",
+            wire_name: "claimFinancialSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
             rust_name: "claim_mgmt_foundation_enabled_settings",
             wire_name: "claimMgmtFoundationEnabledSettings",
             presence: crate::descriptor::Presence::Optional,
@@ -2604,6 +2718,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
                     &crate::settings::org_settings::CUSTOMER_DATA_PLATFORM_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "customer_intelligence_settings",
+            wire_name: "customerIntelligenceSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::CUSTOMER_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3022,6 +3147,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
                     &crate::settings::org_settings::ENHANCED_NOTES_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "enhanced_service_wfm_settings",
+            wire_name: "enhancedServiceWfmSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::ENHANCED_SERVICE_WFM_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4071,6 +4207,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             ),
         },
         crate::descriptor::FieldDescriptor {
+            rust_name: "missionforce_logistics_settings",
+            wire_name: "missionforceLogisticsSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::MISSIONFORCE_LOGISTICS_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
             rust_name: "missionforce_settings",
             wire_name: "missionforceSettings",
             presence: crate::descriptor::Presence::Optional,
@@ -4610,6 +4757,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             ),
         },
         crate::descriptor::FieldDescriptor {
+            rust_name: "record_companion_settings",
+            wire_name: "recordCompanionSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::RECORD_COMPANION_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
             rust_name: "record_page_settings",
             wire_name: "recordPageSettings",
             presence: crate::descriptor::Presence::Optional,
@@ -4683,6 +4841,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
                     &crate::settings::org_settings::RISK_MGMT_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "sales_agreement_settings",
+            wire_name: "salesAgreementSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::SALES_AGREEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4826,6 +4995,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
                     &crate::settings::org_settings::SECURITY_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "self_service_settings",
+            wire_name: "selfServiceSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::SELF_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5380,6 +5560,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             ),
         },
         crate::descriptor::FieldDescriptor {
+            rust_name: "workforce_management_settings",
+            wire_name: "workforceManagementSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::settings::org_settings::WORKFORCE_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
             rust_name: "workforce_scheduling_settings",
             wire_name: "workforceSchedulingSettings",
             presence: crate::descriptor::Presence::Optional,
@@ -5412,6 +5603,12 @@ impl ScratchOrgSettings {
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
+        if let Some(value) = &self.account_forecast_settings {
+            files.push((
+                "AccountForecast".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
         if let Some(value) = &self.account_intelligence_settings {
             files.push((
                 "AccountIntelligence".to_owned(),
@@ -5433,6 +5630,12 @@ impl ScratchOrgSettings {
         if let Some(value) = &self.accounting_settings {
             files.push((
                 "Accounting".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
+        if let Some(value) = &self.acct_mgr_target_settings {
+            files.push((
+                "AcctMgrTarget".to_owned(),
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
@@ -5529,6 +5732,12 @@ impl ScratchOrgSettings {
         if let Some(value) = &self.app_experience_settings {
             files.push((
                 "AppExperience".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
+        if let Some(value) = &self.app_studio_settings {
+            files.push((
+                "AppStudio".to_owned(),
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
@@ -5640,6 +5849,12 @@ impl ScratchOrgSettings {
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
+        if let Some(value) = &self.claim_financial_settings {
+            files.push((
+                "ClaimFinancial".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
         if let Some(value) = &self.claim_mgmt_foundation_enabled_settings {
             files.push((
                 "ClaimMgmtFoundationEnabled".to_owned(),
@@ -5739,6 +5954,12 @@ impl ScratchOrgSettings {
         if let Some(value) = &self.customer_data_platform_settings {
             files.push((
                 "CustomerDataPlatform".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
+        if let Some(value) = &self.customer_intelligence_settings {
+            files.push((
+                "CustomerIntelligence".to_owned(),
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
@@ -5967,6 +6188,12 @@ impl ScratchOrgSettings {
         if let Some(value) = &self.enhanced_notes_settings {
             files.push((
                 "EnhancedNotes".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
+        if let Some(value) = &self.enhanced_service_wfm_settings {
+            files.push((
+                "EnhancedServiceWFM".to_owned(),
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
@@ -6540,6 +6767,12 @@ impl ScratchOrgSettings {
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
+        if let Some(value) = &self.missionforce_logistics_settings {
+            files.push((
+                "MissionforceLogistics".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
         if let Some(value) = &self.missionforce_settings {
             files.push((
                 "Missionforce".to_owned(),
@@ -6834,6 +7067,12 @@ impl ScratchOrgSettings {
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
+        if let Some(value) = &self.record_companion_settings {
+            files.push((
+                "RecordCompanion".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
         if let Some(value) = &self.record_page_settings {
             files.push((
                 "RecordPage".to_owned(),
@@ -6873,6 +7112,12 @@ impl ScratchOrgSettings {
         if let Some(value) = &self.risk_mgmt_settings {
             files.push((
                 "RiskMgmt".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
+        if let Some(value) = &self.sales_agreement_settings {
+            files.push((
+                "SalesAgreement".to_owned(),
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
@@ -6951,6 +7196,12 @@ impl ScratchOrgSettings {
         if let Some(value) = &self.security_settings {
             files.push((
                 "Security".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
+        if let Some(value) = &self.self_service_settings {
+            files.push((
+                "SelfService".to_owned(),
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
@@ -7254,6 +7505,12 @@ impl ScratchOrgSettings {
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
+        if let Some(value) = &self.workforce_management_settings {
+            files.push((
+                "WorkforceManagement".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
         if let Some(value) = &self.workforce_scheduling_settings {
             files.push((
                 "WorkforceScheduling".to_owned(),
@@ -7266,10 +7523,12 @@ impl ScratchOrgSettings {
     #[must_use]
     pub fn is_empty(&self) -> bool {
         self.ai_reply_recommendations_settings.is_none()
+            && self.account_forecast_settings.is_none()
             && self.account_intelligence_settings.is_none()
             && self.account_plan_settings.is_none()
             && self.account_settings.is_none()
             && self.accounting_settings.is_none()
+            && self.acct_mgr_target_settings.is_none()
             && self.actions_settings.is_none()
             && self.activities_settings.is_none()
             && self.address_settings.is_none()
@@ -7286,6 +7545,7 @@ impl ScratchOrgSettings {
             && self.apex_settings.is_none()
             && self.app_analytics_settings.is_none()
             && self.app_experience_settings.is_none()
+            && self.app_studio_settings.is_none()
             && self.appointment_booking_settings.is_none()
             && self.association_engine_settings.is_none()
             && self.automated_contacts_settings.is_none()
@@ -7304,6 +7564,7 @@ impl ScratchOrgSettings {
             && self.chatter_answers_settings.is_none()
             && self.chatter_emails_md_settings.is_none()
             && self.chatter_settings.is_none()
+            && self.claim_financial_settings.is_none()
             && self.claim_mgmt_foundation_enabled_settings.is_none()
             && self.code_builder_settings.is_none()
             && self.collections_dashboard_settings.is_none()
@@ -7321,6 +7582,7 @@ impl ScratchOrgSettings {
             && self.custom_address_field_settings.is_none()
             && self.custom_preference_page_settings.is_none()
             && self.customer_data_platform_settings.is_none()
+            && self.customer_intelligence_settings.is_none()
             && self.customizable_propensity_scoring_settings.is_none()
             && self.dc_opportunity_scoring_settings.is_none()
             && self.data_dot_com_settings.is_none()
@@ -7359,6 +7621,7 @@ impl ScratchOrgSettings {
             && self.employee_user_settings.is_none()
             && self.encryption_key_settings.is_none()
             && self.enhanced_notes_settings.is_none()
+            && self.enhanced_service_wfm_settings.is_none()
             && self.enterprise_api_settings.is_none()
             && self.entitlement_settings.is_none()
             && self.essentials_settings.is_none()
@@ -7456,6 +7719,7 @@ impl ScratchOrgSettings {
             && self.media_agent_settings.is_none()
             && self.meetings_settings.is_none()
             && self.mfg_service_console_settings.is_none()
+            && self.missionforce_logistics_settings.is_none()
             && self.missionforce_settings.is_none()
             && self.mkt_planning_ops_settings.is_none()
             && self.mobile_settings.is_none()
@@ -7505,6 +7769,7 @@ impl ScratchOrgSettings {
             && self.real_time_event_settings.is_none()
             && self.rebate_and_accrual_mgmt_advncd_settings.is_none()
             && self.recommendation_builder_settings.is_none()
+            && self.record_companion_settings.is_none()
             && self.record_page_settings.is_none()
             && self.referral_management_settings.is_none()
             && self.referral_marketing_settings.is_none()
@@ -7512,6 +7777,7 @@ impl ScratchOrgSettings {
             && self.retail_execution_settings.is_none()
             && self.revenue_management_settings.is_none()
             && self.risk_mgmt_settings.is_none()
+            && self.sales_agreement_settings.is_none()
             && self.sales_bots_settings.is_none()
             && self.sales_cloud_surfaces_settings.is_none()
             && self.sales_deal_agent_settings.is_none()
@@ -7525,6 +7791,7 @@ impl ScratchOrgSettings {
             && self.security_agent_settings.is_none()
             && self.security_hub_settings.is_none()
             && self.security_settings.is_none()
+            && self.self_service_settings.is_none()
             && self.sequence_service_settings.is_none()
             && self.service_ai_recommendations_settings.is_none()
             && self.service_catalog_settings.is_none()
@@ -7579,6 +7846,7 @@ impl ScratchOrgSettings {
             && self.web_to_x_settings.is_none()
             && self.work_dot_com_settings.is_none()
             && self.workforce_engagement_settings.is_none()
+            && self.workforce_management_settings.is_none()
             && self.workforce_scheduling_settings.is_none()
     }
 }

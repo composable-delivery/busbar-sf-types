@@ -2,15 +2,16 @@
 //! [`Disagreement`]s found while comparing.
 
 use super::additions::{AddedType, Element, NumericKind, SchemaAdditions};
-use super::wsdl::{DeclarationKind, Redeclared, WsdlUnion};
+use super::wsdl::{Redeclared, WsdlUnion};
 use crate::declarations::{DeclaredSchema, DeclaredTarget, Multiplicity, ScalarKind};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 /// A difference between the sources that is reported and not written to the additions.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Disagreement {
-    /// Two WSDL files declare a name differently; the first file's declaration is used.
+    /// Two WSDL files declare a type's base, or the same element of a type, differently; the
+    /// first file's declaration is used.
     Redeclared(Redeclared),
     /// An element both the declarations and the WSDL have, with a different type.
     ElementType {
@@ -42,9 +43,9 @@ impl Disagreement {
     #[must_use]
     pub fn kind(&self) -> &'static str {
         match self {
-            Self::Redeclared(redeclared) => match redeclared.kind {
-                DeclarationKind::ComplexType => "complex type declared differently in two files",
-                DeclarationKind::Enumeration => "enumeration declared differently in two files",
+            Self::Redeclared(redeclared) => match redeclared.element {
+                Some(_) => "element declared differently in two files",
+                None => "complex type with a different base in two files",
             },
             Self::ElementType { .. } => "element with a different type",
             Self::ElementCardinality { .. } => "element with a different cardinality",
@@ -57,14 +58,14 @@ impl fmt::Display for Disagreement {
         let one_or_list = |list: bool| if list { "a list" } else { "one value" };
         match self {
             Self::Redeclared(redeclared) => {
-                let what = match redeclared.kind {
-                    DeclarationKind::ComplexType => "type",
-                    DeclarationKind::Enumeration => "enumeration",
+                let what = match &redeclared.element {
+                    Some(element) => format!("{}.{element}", redeclared.name),
+                    None => format!("{} (base)", redeclared.name),
                 };
                 write!(
                     f,
-                    "{what} {}: {:?} declares it differently from {:?}, which is kept",
-                    redeclared.name, redeclared.dropped, redeclared.kept
+                    "{what}: {:?} declares it differently from {:?}, which is kept",
+                    redeclared.dropped, redeclared.kept
                 )
             }
             Self::ElementType {
@@ -189,11 +190,32 @@ impl Comparison {
                 }
             }
         }
+        additions.undeclared = undeclared(&additions, &union);
         Self {
             additions,
             disagreements,
         }
     }
+}
+
+/// Every type name that an element of `additions` has as its type and that `union` does not
+/// declare, in ascending order.
+fn undeclared(additions: &SchemaAdditions, union: &WsdlUnion) -> Vec<String> {
+    let elements = additions
+        .types
+        .values()
+        .flat_map(|added| &added.elements)
+        .chain(additions.elements.values().flatten());
+    elements
+        .filter(|element| {
+            !element.is_scalar()
+                && !union.types.contains_key(&element.type_name)
+                && !union.enums.contains_key(&element.type_name)
+        })
+        .map(|element| element.type_name.clone())
+        .collect::<BTreeSet<String>>()
+        .into_iter()
+        .collect()
 }
 
 /// Returns whether the declared `target` can hold what the WSDL says `element` is.
@@ -293,6 +315,12 @@ impl fmt::Display for Comparison {
             kinds.get(&NumericKind::Int).unwrap_or(&0),
             kinds.get(&NumericKind::Long).unwrap_or(&0),
             kinds.get(&NumericKind::Double).unwrap_or(&0)
+        )?;
+        writeln!(
+            f,
+            "undeclared: {} ({})",
+            additions.undeclared.len(),
+            additions.undeclared.join(", ")
         )?;
         writeln!(f, "disagreements not written: {}", self.disagreements.len())?;
         for disagreement in &self.disagreements {

@@ -1355,6 +1355,111 @@ impl crate::component::MetadataType for InsPlcyCoverageSpecConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct InsPlcyLimitConsumptionRule {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "consumptionMode", default)]
+    pub consumption_mode: PolicyLimitConsumptionMode,
+    #[serde(rename = "isEnabled", default)]
+    pub is_enabled: bool,
+    #[serde(rename = "isEnabledForAssets", default)]
+    pub is_enabled_for_assets: bool,
+    #[serde(rename = "isEnabledForParticipants", default)]
+    pub is_enabled_for_participants: bool,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "policyProduct", default)]
+    pub policy_product: String,
+}
+/// The descriptor of [`InsPlcyLimitConsumptionRule`].
+pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "InsPlcyLimitConsumptionRule",
+        salesforce_name: Some("InsPlcyLimitConsumptionRule"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "consumption_mode",
+                wire_name: "consumptionMode",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_enabled",
+                wire_name: "isEnabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_enabled_for_assets",
+                wire_name: "isEnabledForAssets",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_enabled_for_participants",
+                wire_name: "isEnabledForParticipants",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "policy_product",
+                wire_name: "policyProduct",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for InsPlcyLimitConsumptionRule {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for InsPlcyLimitConsumptionRule {
+    const METADATA_TYPE_NAME: &'static str = "InsPlcyLimitConsumptionRule";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsPlcyLineOfBusConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1863,6 +1968,290 @@ impl crate::component::MetadataType for InsRatePlanTypeConfig {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MfgProgramTemplate {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "programTemplateItems",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub program_template_items: Option<Vec<MfgProgramTemplateItem>>,
+    #[serde(rename = "programTemplateName", default)]
+    pub program_template_name: String,
+    #[serde(rename = "status", default)]
+    pub status: MfgProgramTemplateStatus,
+}
+/// The descriptor of [`MfgProgramTemplate`].
+pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MfgProgramTemplate",
+        salesforce_name: Some("MfgProgramTemplate"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "program_template_items",
+                wire_name: "programTemplateItems",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "program_template_name",
+                wire_name: "programTemplateName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MfgProgramTemplate {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MFG_PROGRAM_TEMPLATE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MfgProgramTemplate {
+    const METADATA_TYPE_NAME: &'static str = "MfgProgramTemplate";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MfgProgramTemplateItem {
+    #[serde(
+        rename = "advAccountForecastSet",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adv_account_forecast_set: Option<String>,
+    #[serde(
+        rename = "contextDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub context_definition: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "sourceContextMappingName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_context_mapping_name: Option<String>,
+    #[serde(
+        rename = "targetContextMappingName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_context_mapping_name: Option<String>,
+    #[serde(rename = "templateItemName", default)]
+    pub template_item_name: String,
+    #[serde(rename = "transformationDisplayOrder", default)]
+    pub transformation_display_order: f64,
+    #[serde(rename = "transformationType", default)]
+    pub transformation_type: MfgProgramTransformationType,
+}
+/// The descriptor of [`MfgProgramTemplateItem`].
+pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MfgProgramTemplateItem",
+        salesforce_name: Some("MfgProgramTemplateItem"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "adv_account_forecast_set",
+                wire_name: "advAccountForecastSet",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "context_definition",
+                wire_name: "contextDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "source_context_mapping_name",
+                wire_name: "sourceContextMappingName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_context_mapping_name",
+                wire_name: "targetContextMappingName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "template_item_name",
+                wire_name: "templateItemName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "transformation_display_order",
+                wire_name: "transformationDisplayOrder",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "transformation_type",
+                wire_name: "transformationType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MfgProgramTemplateItem {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum MfgProgramTemplateStatus {
+    #[default]
+    Active,
+    Inactive,
+    Draft,
+}
+/// The descriptor of [`MfgProgramTemplateStatus`].
+pub(crate) static MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MfgProgramTemplateStatus",
+        salesforce_name: Some("MfgProgramTemplateStatus"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for MfgProgramTemplateStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum MfgProgramTransformationType {
+    #[default]
+    BusinessTransformation,
+    ForecastSetRelation,
+}
+/// The descriptor of [`MfgProgramTransformationType`].
+pub(crate) static MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MfgProgramTransformationType",
+        salesforce_name: Some("MfgProgramTransformationType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for MfgProgramTransformationType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PolicyLimitConsumptionMode {
+    #[default]
+    Full,
+}
+/// The descriptor of [`PolicyLimitConsumptionMode`].
+pub(crate) static POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PolicyLimitConsumptionMode",
+        salesforce_name: Some("PolicyLimitConsumptionMode"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PolicyLimitConsumptionMode {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum ProviderSearchObjectMapping {
@@ -1930,6 +2319,88 @@ pub(crate) static SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR: crate::descriptor::TypeDe
 impl crate::descriptor::Described for SourceSystemFieldRole {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct VehicleAssetEmssnSrcCnfg {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "recordType", default)]
+    pub record_type: String,
+    #[serde(rename = "vehicleAssetType", default)]
+    pub vehicle_asset_type: VehicleAssetType,
+}
+/// The descriptor of [`VehicleAssetEmssnSrcCnfg`].
+pub(crate) static VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "VehicleAssetEmssnSrcCnfg",
+        salesforce_name: Some("VehicleAssetEmssnSrcCnfg"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_type",
+                wire_name: "recordType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "vehicle_asset_type",
+                wire_name: "vehicleAssetType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &VEHICLE_ASSET_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for VehicleAssetEmssnSrcCnfg {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for VehicleAssetEmssnSrcCnfg {
+    const METADATA_TYPE_NAME: &'static str = "VehicleAssetEmssnSrcCnfg";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum VehicleAssetType {
+    #[default]
+    FleetVehicle,
+    PrivateJet,
+}
+/// The descriptor of [`VehicleAssetType`].
+pub(crate) static VEHICLE_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "VehicleAssetType",
+        salesforce_name: Some("VehicleAssetType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::industries",
+        feature: "industries",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for VehicleAssetType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VEHICLE_ASSET_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

@@ -182,6 +182,20 @@ pub struct CnfgItemAttrDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_object: Option<String>,
+    #[serde(
+        rename = "isFilterable",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_filterable: Option<bool>,
+    #[serde(
+        rename = "matchingType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub matching_type: Option<CnfgItemAttrDefMatchingType>,
 }
 /// The descriptor of [`CnfgItemAttrDef`].
 pub(crate) static CNFG_ITEM_ATTR_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -303,6 +317,24 @@ pub(crate) static CNFG_ITEM_ATTR_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_filterable",
+                wire_name: "isFilterable",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "matching_type",
+                wire_name: "matchingType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CNFG_ITEM_ATTR_DEF_MATCHING_TYPE_DESCRIPTOR,
+                )),
+            },
         ],
     };
 impl crate::descriptor::Described for CnfgItemAttrDef {
@@ -313,6 +345,28 @@ impl crate::component::MetadataType for CnfgItemAttrDef {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum CnfgItemAttrDefMatchingType {
+    #[default]
+    EXACT,
+    FUZZY,
+}
+/// The descriptor of [`CnfgItemAttrDefMatchingType`].
+pub(crate) static CNFG_ITEM_ATTR_DEF_MATCHING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CnfgItemAttrDefMatchingType",
+        salesforce_name: Some("CnfgItemAttrDefMatchingType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::configmanagement",
+        feature: "configmanagement",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for CnfgItemAttrDefMatchingType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CNFG_ITEM_ATTR_DEF_MATCHING_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1308,6 +1362,82 @@ impl crate::component::MetadataType for CnfgItemTypeRelationDef {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct CnfgItmAstSyncRule {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "cnfgItmTypeDef",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cnfg_itm_type_def: Option<String>,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`CnfgItmAstSyncRule`].
+pub(crate) static CNFG_ITM_AST_SYNC_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CnfgItmAstSyncRule",
+        salesforce_name: Some("CnfgItmAstSyncRule"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::configmanagement",
+        feature: "configmanagement",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "cnfg_itm_type_def",
+                wire_name: "cnfgItmTypeDef",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for CnfgItmAstSyncRule {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CNFG_ITM_AST_SYNC_RULE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for CnfgItmAstSyncRule {
+    const METADATA_TYPE_NAME: &'static str = "CnfgItmAstSyncRule";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum CnfgItmObjSourceOfTruthType {
@@ -1990,6 +2120,89 @@ impl crate::descriptor::Described for CnfgItmTypSrcRcnRule {
 }
 impl crate::component::MetadataType for CnfgItmTypSrcRcnRule {
     const METADATA_TYPE_NAME: &'static str = "CnfgItmTypSrcRcnRule";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct CnfgMgmtAssetStsQual {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "assetStatusValue", default)]
+    pub asset_status_value: String,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "qualifierType", default)]
+    pub qualifier_type: QualifierType,
+    #[serde(rename = "qualifierValue", default)]
+    pub qualifier_value: QualifierValue,
+}
+/// The descriptor of [`CnfgMgmtAssetStsQual`].
+pub(crate) static CNFG_MGMT_ASSET_STS_QUAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CnfgMgmtAssetStsQual",
+        salesforce_name: Some("CnfgMgmtAssetStsQual"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::configmanagement",
+        feature: "configmanagement",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "asset_status_value",
+                wire_name: "assetStatusValue",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "qualifier_type",
+                wire_name: "qualifierType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &QUALIFIER_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "qualifier_value",
+                wire_name: "qualifierValue",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &QUALIFIER_VALUE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for CnfgMgmtAssetStsQual {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CNFG_MGMT_ASSET_STS_QUAL_DESCRIPTOR;
+}
+impl crate::component::MetadataType for CnfgMgmtAssetStsQual {
+    const METADATA_TYPE_NAME: &'static str = "CnfgMgmtAssetStsQual";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -2775,4 +2988,73 @@ pub(crate) static IDENTIFICATION_RULE_ATTRIBUTE_PURPOSE_DESCRIPTOR:
 impl crate::descriptor::Described for IdentificationRuleAttributePurpose {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTIFICATION_RULE_ATTRIBUTE_PURPOSE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum QualifierType {
+    #[default]
+    PIM,
+    LT,
+    LF,
+}
+/// The descriptor of [`QualifierType`].
+pub(crate) static QUALIFIER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "QualifierType",
+        salesforce_name: Some("QualifierType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::configmanagement",
+        feature: "configmanagement",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for QualifierType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUALIFIER_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum QualifierValue {
+    #[default]
+    QO,
+    QIT,
+    QOH,
+    QA,
+    QAL,
+    QSR,
+    QD,
+    QOHO,
+    FOS,
+    FOA,
+    FOST,
+    FOR,
+    ROS,
+    ROA,
+    ROST,
+    ROR,
+    PTS,
+    PTA,
+    PTST,
+    PTR,
+    DS,
+    DA,
+    DSV,
+    DU,
+    DC,
+    CDS,
+    CDA,
+    CDU,
+}
+/// The descriptor of [`QualifierValue`].
+pub(crate) static QUALIFIER_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "QualifierValue",
+        salesforce_name: Some("QualifierValue"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::configmanagement",
+        feature: "configmanagement",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for QualifierValue {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUALIFIER_VALUE_DESCRIPTOR;
 }

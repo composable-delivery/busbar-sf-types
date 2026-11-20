@@ -782,6 +782,76 @@ impl crate::descriptor::Described for ProductAttributeSetItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ProductFamilyUsage {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "productFamilyUsageType", default)]
+    pub product_family_usage_type: ProductFamilyUsageType,
+}
+/// The descriptor of [`ProductFamilyUsage`].
+pub(crate) static PRODUCT_FAMILY_USAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProductFamilyUsage",
+        salesforce_name: Some("ProductFamilyUsage"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::commerce",
+        feature: "commerce",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "product_family_usage_type",
+                wire_name: "productFamilyUsageType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ProductFamilyUsage {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRODUCT_FAMILY_USAGE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ProductFamilyUsage {
+    const METADATA_TYPE_NAME: &'static str = "ProductFamilyUsage";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ProductFamilyUsageType {
+    #[default]
+    AccountForecasting,
+}
+/// The descriptor of [`ProductFamilyUsageType`].
+pub(crate) static PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ProductFamilyUsageType",
+        salesforce_name: Some("ProductFamilyUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::commerce",
+        feature: "commerce",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ProductFamilyUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum ProductGrouping {

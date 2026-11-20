@@ -2797,6 +2797,9 @@ pub enum NotificationTriggerObject {
     ExternalPrvdIncdEvntStor,
     ExternalPrvdAppvlEvntStor,
     ExtPrvdSvcRqstEvntStor,
+    ChangeRequestComment,
+    ProblemComment,
+    ReleaseComment,
 }
 /// The descriptor of [`NotificationTriggerObject`].
 pub(crate) static NOTIFICATION_TRIGGER_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -72,6 +72,7 @@ pub enum StepStandardActionType {
     #[default]
     FreezeUser,
     ResetPassword,
+    TerminateActiveSessions,
 }
 /// The descriptor of [`StepStandardActionType`].
 pub(crate) static STEP_STANDARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -10030,7 +10030,7 @@
       "elements": [
         {
           "name": "processStage",
-          "type": "RCProcessStatusProcessStage",
+          "type": "string",
           "optional": true,
           "list": false
         },
@@ -10342,7 +10342,7 @@
         },
         {
           "name": "schedulingScope",
-          "type": "SchedulingScope",
+          "type": "string",
           "optional": true,
           "list": false
         },
@@ -10370,7 +10370,7 @@
         },
         {
           "name": "schedulingScope",
-          "type": "SchedulingScope",
+          "type": "string",
           "optional": true,
           "list": false
         }
@@ -13405,8 +13405,10 @@
     "ExternalDataSourceType": [
       "AmazonAthena",
       "AmazonDynamoDb",
+      "AssetAttribute",
       "CryptoTrEnvChgLogSnp",
       "DataMapperDS",
+      "Datacloud",
       "FlexCardDS",
       "GraphQl",
       "IntegrationProcdDS",
@@ -14843,5 +14845,9 @@
     "WorkflowTask": {
       "dueDateOffset": "int"
     }
-  }
+  },
+  "undeclared": [
+    "ChangeEventType",
+    "RecordAggregationObjectFilter"
+  ]
 }

@@ -69,6 +69,20 @@ pub struct AIReplyRecommendationsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_sr_post_button: Option<bool>,
+    #[serde(
+        rename = "enableMultiIntentForSR",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_multi_intent_for_sr: Option<bool>,
+    #[serde(
+        rename = "enableServiceEinsteinGPTEmailGen",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_service_einstein_gpt_email_gen: Option<bool>,
 }
 /// The descriptor of [`AIReplyRecommendationsSettings`].
 pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -172,6 +186,24 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_multi_intent_for_sr",
+                wire_name: "enableMultiIntentForSR",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_service_einstein_gpt_email_gen",
+                wire_name: "enableServiceEinsteinGPTEmailGen",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for AIReplyRecommendationsSettings {
@@ -187,6 +219,386 @@ impl crate::component::MetadataType for AIReplyRecommendationsSettings {
 impl crate::traits::JsonSerializable for AIReplyRecommendationsSettings {}
 impl crate::traits::SettingsType for AIReplyRecommendationsSettings {
     const SCRATCH_DEF_KEY: &'static str = "aiReplyRecommendationsSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AccountForecastFormula {
+    #[serde(rename = "endingPeriod", default)]
+    pub ending_period: f64,
+    #[serde(rename = "formula", default)]
+    pub formula: String,
+    #[serde(rename = "formulaType", default)]
+    pub formula_type: FormulaType,
+    #[serde(rename = "startingPeriod", default)]
+    pub starting_period: f64,
+}
+/// The descriptor of [`AccountForecastFormula`].
+pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AccountForecastFormula",
+        salesforce_name: Some("AccountForecastFormula"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ending_period",
+                wire_name: "endingPeriod",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "formula",
+                wire_name: "formula",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "formula_type",
+                wire_name: "formulaType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FORMULA_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "starting_period",
+                wire_name: "startingPeriod",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AccountForecastFormula {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ACCOUNT_FORECAST_FORMULA_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AccountForecastSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "accountFilterId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub account_filter_id: Option<String>,
+    #[serde(
+        rename = "accountForecastFormulas",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub account_forecast_formulas: Option<Vec<AccountForecastFormula>>,
+    #[serde(
+        rename = "acctPrdctPrdFrcstVolCnt",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub acct_prdct_prd_frcst_vol_cnt: Option<f64>,
+    #[serde(rename = "calculationFrequency", default)]
+    pub calculation_frequency: CalculationFrequency,
+    #[serde(rename = "displayDuration", default)]
+    pub display_duration: f64,
+    #[serde(rename = "displayedForecastMetrics", default)]
+    pub displayed_forecast_metrics: String,
+    #[serde(rename = "displayedRevenueMetrics", default)]
+    pub displayed_revenue_metrics: String,
+    #[serde(rename = "editableAtStartOfPeriod", default)]
+    pub editable_at_start_of_period: bool,
+    #[serde(rename = "editsAllowedFor", default)]
+    pub edits_allowed_for: f64,
+    #[serde(rename = "forecastFrequency", default)]
+    pub forecast_frequency: ForecastFrequency,
+    #[serde(
+        rename = "objectMapping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_mapping: Option<crate::common::ObjectMapping>,
+    #[serde(
+        rename = "opportunityItemScheduleEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub opportunity_item_schedule_enabled: Option<bool>,
+    #[serde(
+        rename = "opportunityProbabilityEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub opportunity_probability_enabled: Option<bool>,
+    #[serde(
+        rename = "primaryNotifEmailAddress",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_notif_email_address: Option<String>,
+    #[serde(
+        rename = "productFilterId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub product_filter_id: Option<String>,
+    #[serde(
+        rename = "recalculateAllFrcstCnt",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub recalculate_all_frcst_cnt: Option<f64>,
+    #[serde(
+        rename = "regenerateForecastCnt",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regenerate_forecast_cnt: Option<f64>,
+    #[serde(
+        rename = "salesAgreementFilterId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_agreement_filter_id: Option<String>,
+    #[serde(
+        rename = "secondaryNotifEmailAddress",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_notif_email_address: Option<String>,
+    #[serde(rename = "startingPeriod", default)]
+    pub starting_period: f64,
+}
+/// The descriptor of [`AccountForecastSettings`].
+pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AccountForecastSettings",
+        salesforce_name: Some("AccountForecastSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "account_filter_id",
+                wire_name: "accountFilterId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "account_forecast_formulas",
+                wire_name: "accountForecastFormulas",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ACCOUNT_FORECAST_FORMULA_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "acct_prdct_prd_frcst_vol_cnt",
+                wire_name: "acctPrdctPrdFrcstVolCnt",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "calculation_frequency",
+                wire_name: "calculationFrequency",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CALCULATION_FREQUENCY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_duration",
+                wire_name: "displayDuration",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "displayed_forecast_metrics",
+                wire_name: "displayedForecastMetrics",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "displayed_revenue_metrics",
+                wire_name: "displayedRevenueMetrics",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "editable_at_start_of_period",
+                wire_name: "editableAtStartOfPeriod",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "edits_allowed_for",
+                wire_name: "editsAllowedFor",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "forecast_frequency",
+                wire_name: "forecastFrequency",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FORECAST_FREQUENCY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_mapping",
+                wire_name: "objectMapping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::OBJECT_MAPPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "opportunity_item_schedule_enabled",
+                wire_name: "opportunityItemScheduleEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "opportunity_probability_enabled",
+                wire_name: "opportunityProbabilityEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "primary_notif_email_address",
+                wire_name: "primaryNotifEmailAddress",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "product_filter_id",
+                wire_name: "productFilterId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "recalculate_all_frcst_cnt",
+                wire_name: "recalculateAllFrcstCnt",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "regenerate_forecast_cnt",
+                wire_name: "regenerateForecastCnt",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sales_agreement_filter_id",
+                wire_name: "salesAgreementFilterId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "secondary_notif_email_address",
+                wire_name: "secondaryNotifEmailAddress",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "starting_period",
+                wire_name: "startingPeriod",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AccountForecastSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AccountForecastSettings {
+    const METADATA_TYPE_NAME: &'static str = "AccountForecastSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for AccountForecastSettings {}
+impl crate::traits::SettingsType for AccountForecastSettings {
+    const SCRATCH_DEF_KEY: &'static str = "accountForecastSettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -661,6 +1073,102 @@ impl crate::component::MetadataType for AccountingSettings {
 impl crate::traits::JsonSerializable for AccountingSettings {}
 impl crate::traits::SettingsType for AccountingSettings {
     const SCRATCH_DEF_KEY: &'static str = "accountingSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AcctMgrTargetSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "acctMgrPeriodicTargetDstrCnt",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub acct_mgr_periodic_target_dstr_cnt: Option<f64>,
+    #[serde(rename = "periodType", default)]
+    pub period_type: crate::common::PeriodTypes,
+    #[serde(
+        rename = "pricebookId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pricebook_id: Option<String>,
+    #[serde(rename = "teamMemberHierarchyType", default)]
+    pub team_member_hierarchy_type: TeamMemberHierarchyType,
+}
+/// The descriptor of [`AcctMgrTargetSettings`].
+pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AcctMgrTargetSettings",
+        salesforce_name: Some("AcctMgrTargetSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "acct_mgr_periodic_target_dstr_cnt",
+                wire_name: "acctMgrPeriodicTargetDstrCnt",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "period_type",
+                wire_name: "periodType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::PERIOD_TYPES_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "pricebook_id",
+                wire_name: "pricebookId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "team_member_hierarchy_type",
+                wire_name: "teamMemberHierarchyType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TEAM_MEMBER_HIERARCHY_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AcctMgrTargetSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AcctMgrTargetSettings {
+    const METADATA_TYPE_NAME: &'static str = "AcctMgrTargetSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for AcctMgrTargetSettings {}
+impl crate::traits::SettingsType for AcctMgrTargetSettings {
+    const SCRATCH_DEF_KEY: &'static str = "acctMgrTargetSettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1256,6 +1764,30 @@ impl crate::component::MetadataType for ActivitiesSettings {
 impl crate::traits::JsonSerializable for ActivitiesSettings {}
 impl crate::traits::SettingsType for ActivitiesSettings {
     const SCRATCH_DEF_KEY: &'static str = "activitiesSettings";
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ActualsCalculationMode {
+    #[default]
+    Manual,
+    Orders,
+    OrdersThroughContracts,
+    DataProcessingEngine,
+}
+/// The descriptor of [`ActualsCalculationMode`].
+pub(crate) static ACTUALS_CALCULATION_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ActualsCalculationMode",
+        salesforce_name: Some("ActualsCalculationMode"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ActualsCalculationMode {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ACTUALS_CALCULATION_MODE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -3050,6 +3582,13 @@ pub struct AnalyticsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub turn_on_time_zones: Option<bool>,
+    #[serde(
+        rename = "enableTableauCommandCenter",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_tableau_command_center: Option<bool>,
 }
 /// The descriptor of [`AnalyticsSettings`].
 pub(crate) static ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4440,6 +4979,15 @@ pub(crate) static ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_tableau_command_center",
+                wire_name: "enableTableauCommandCenter",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for AnalyticsSettings {
@@ -5097,6 +5645,64 @@ impl crate::component::MetadataType for AppExperienceSettings {
 impl crate::traits::JsonSerializable for AppExperienceSettings {}
 impl crate::traits::SettingsType for AppExperienceSettings {
     const SCRATCH_DEF_KEY: &'static str = "appExperienceSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AppStudioSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "enableAppStudioOptIn",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_app_studio_opt_in: Option<bool>,
+}
+/// The descriptor of [`AppStudioSettings`].
+pub(crate) static APP_STUDIO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AppStudioSettings",
+        salesforce_name: Some("AppStudioSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_app_studio_opt_in",
+                wire_name: "enableAppStudioOptIn",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AppStudioSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APP_STUDIO_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AppStudioSettings {
+    const METADATA_TYPE_NAME: &'static str = "AppStudioSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for AppStudioSettings {}
+impl crate::traits::SettingsType for AppStudioSettings {
+    const SCRATCH_DEF_KEY: &'static str = "appStudioSettings";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -7200,6 +7806,28 @@ impl crate::component::MetadataType for BusinessValueMetricsSettings {
 impl crate::traits::JsonSerializable for BusinessValueMetricsSettings {}
 impl crate::traits::SettingsType for BusinessValueMetricsSettings {
     const SCRATCH_DEF_KEY: &'static str = "businessValueMetricsSettings";
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum CalculationFrequency {
+    #[default]
+    Monthly,
+    Quarterly,
+}
+/// The descriptor of [`CalculationFrequency`].
+pub(crate) static CALCULATION_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CalculationFrequency",
+        salesforce_name: Some("CalculationFrequency"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for CalculationFrequency {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CALCULATION_FREQUENCY_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -9461,6 +10089,93 @@ impl crate::component::MetadataType for ChatterSettings {
 impl crate::traits::JsonSerializable for ChatterSettings {}
 impl crate::traits::SettingsType for ChatterSettings {
     const SCRATCH_DEF_KEY: &'static str = "chatterSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ClaimFinancialSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "claimCovPendingAuthStatus", default)]
+    pub claim_cov_pending_auth_status: String,
+    #[serde(rename = "claimPendingAuthorityStatus", default)]
+    pub claim_pending_authority_status: String,
+    #[serde(rename = "clmCovPymtDtlPendAuthSts", default)]
+    pub clm_cov_pymt_dtl_pend_auth_sts: String,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`ClaimFinancialSettings`].
+pub(crate) static CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ClaimFinancialSettings",
+        salesforce_name: Some("ClaimFinancialSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "claim_cov_pending_auth_status",
+                wire_name: "claimCovPendingAuthStatus",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "claim_pending_authority_status",
+                wire_name: "claimPendingAuthorityStatus",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "clm_cov_pymt_dtl_pend_auth_sts",
+                wire_name: "clmCovPymtDtlPendAuthSts",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ClaimFinancialSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ClaimFinancialSettings {
+    const METADATA_TYPE_NAME: &'static str = "ClaimFinancialSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for ClaimFinancialSettings {}
+impl crate::traits::SettingsType for ClaimFinancialSettings {
+    const SCRATCH_DEF_KEY: &'static str = "claimFinancialSettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -12525,6 +13240,257 @@ impl crate::traits::SettingsType for CustomerDataPlatformSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct CustomerIntelligenceSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "enableChannelEngagementSummary",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_channel_engagement_summary: Option<bool>,
+    #[serde(
+        rename = "enableCustomerEngagementSummary",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_customer_engagement_summary: Option<bool>,
+    #[serde(
+        rename = "enableDraftCaseResponse",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_draft_case_response: Option<bool>,
+    #[serde(
+        rename = "enableDraftEmail",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_draft_email: Option<bool>,
+    #[serde(
+        rename = "enableEnhanceProductDescription",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_enhance_product_description: Option<bool>,
+    #[serde(
+        rename = "enableFindSimilarCases",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_find_similar_cases: Option<bool>,
+    #[serde(
+        rename = "enableFindSimilarInteractions",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_find_similar_interactions: Option<bool>,
+    #[serde(
+        rename = "enableKnowledgeArticleCreation",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_knowledge_article_creation: Option<bool>,
+    #[serde(
+        rename = "enableProductInsightsSummary",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_product_insights_summary: Option<bool>,
+    #[serde(
+        rename = "enableRealTimeInsights",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_real_time_insights: Option<bool>,
+    #[serde(
+        rename = "enableRealTimeInsightsChat",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_real_time_insights_chat: Option<bool>,
+    #[serde(
+        rename = "enableRealTimeInsightsVoice",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_real_time_insights_voice: Option<bool>,
+    #[serde(
+        rename = "enableThemeEngagementSummary",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_theme_engagement_summary: Option<bool>,
+}
+/// The descriptor of [`CustomerIntelligenceSettings`].
+pub(crate) static CUSTOMER_INTELLIGENCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CustomerIntelligenceSettings",
+        salesforce_name: Some("CustomerIntelligenceSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_channel_engagement_summary",
+                wire_name: "enableChannelEngagementSummary",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_customer_engagement_summary",
+                wire_name: "enableCustomerEngagementSummary",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_draft_case_response",
+                wire_name: "enableDraftCaseResponse",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_draft_email",
+                wire_name: "enableDraftEmail",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_enhance_product_description",
+                wire_name: "enableEnhanceProductDescription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_find_similar_cases",
+                wire_name: "enableFindSimilarCases",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_find_similar_interactions",
+                wire_name: "enableFindSimilarInteractions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_knowledge_article_creation",
+                wire_name: "enableKnowledgeArticleCreation",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_product_insights_summary",
+                wire_name: "enableProductInsightsSummary",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_real_time_insights",
+                wire_name: "enableRealTimeInsights",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_real_time_insights_chat",
+                wire_name: "enableRealTimeInsightsChat",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_real_time_insights_voice",
+                wire_name: "enableRealTimeInsightsVoice",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_theme_engagement_summary",
+                wire_name: "enableThemeEngagementSummary",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for CustomerIntelligenceSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CUSTOMER_INTELLIGENCE_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for CustomerIntelligenceSettings {
+    const METADATA_TYPE_NAME: &'static str = "CustomerIntelligenceSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for CustomerIntelligenceSettings {}
+impl crate::traits::SettingsType for CustomerIntelligenceSettings {
+    const SCRATCH_DEF_KEY: &'static str = "customerIntelligenceSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomizablePropensityScoringSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -15011,6 +15977,8 @@ pub enum EdgeRoutingOption {
     Regional,
     #[serde(rename = "gsr")]
     Gsr,
+    #[serde(rename = "geofenceExempt")]
+    GeofenceExempt,
 }
 /// The descriptor of [`EdgeRoutingOption`].
 pub(crate) static EDGE_ROUTING_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -15758,6 +16726,20 @@ pub struct EinsteinGptSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pb_jinja_syntax_beta: Option<bool>,
+    #[serde(
+        rename = "enableAiSkillRoleHierarchy",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_ai_skill_role_hierarchy: Option<bool>,
+    #[serde(
+        rename = "enablePBPreviewStartsWith",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_pb_preview_starts_with: Option<bool>,
 }
 /// The descriptor of [`EinsteinGptSettings`].
 pub(crate) static EINSTEIN_GPT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -15891,6 +16873,24 @@ pub(crate) static EINSTEIN_GPT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_pb_jinja_syntax_beta",
                 wire_name: "enablePBJinjaSyntaxBeta",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_ai_skill_role_hierarchy",
+                wire_name: "enableAiSkillRoleHierarchy",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_pb_preview_starts_with",
+                wire_name: "enablePBPreviewStartsWith",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -18507,6 +19507,65 @@ impl crate::traits::SettingsType for EnhancedNotesSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct EnhancedServiceWFMSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "enableEnhancedServiceWFM",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_enhanced_service_wfm: Option<bool>,
+}
+/// The descriptor of [`EnhancedServiceWFMSettings`].
+pub(crate) static ENHANCED_SERVICE_WFM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "EnhancedServiceWFMSettings",
+        salesforce_name: Some("EnhancedServiceWFMSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_enhanced_service_wfm",
+                wire_name: "enableEnhancedServiceWFM",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for EnhancedServiceWFMSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ENHANCED_SERVICE_WFM_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for EnhancedServiceWFMSettings {
+    const METADATA_TYPE_NAME: &'static str = "EnhancedServiceWFMSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for EnhancedServiceWFMSettings {}
+impl crate::traits::SettingsType for EnhancedServiceWFMSettings {
+    const SCRATCH_DEF_KEY: &'static str = "enhancedServiceWfmSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnterpriseApiSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -19661,6 +20720,13 @@ pub struct ExternalClientAppSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_package_eca_oauth_from_dev_org: Option<bool>,
+    #[serde(
+        rename = "enableMigratedPackagedEcaDelete",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_migrated_packaged_eca_delete: Option<bool>,
 }
 /// The descriptor of [`ExternalClientAppSettings`].
 pub(crate) static EXTERNAL_CLIENT_APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -19704,6 +20770,15 @@ pub(crate) static EXTERNAL_CLIENT_APP_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_package_eca_oauth_from_dev_org",
                 wire_name: "enablePackageEcaOauthFromDevOrg",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_migrated_packaged_eca_delete",
+                wire_name: "enableMigratedPackagedEcaDelete",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -23065,6 +24140,27 @@ impl crate::traits::JsonSerializable for FlowSettings {}
 impl crate::traits::SettingsType for FlowSettings {
     const SCRATCH_DEF_KEY: &'static str = "flowSettings";
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ForecastFrequency {
+    #[default]
+    Monthly,
+    Quarterly,
+}
+/// The descriptor of [`ForecastFrequency`].
+pub(crate) static FORECAST_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ForecastFrequency",
+        salesforce_name: Some("ForecastFrequency"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ForecastFrequency {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORECAST_FREQUENCY_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastRangeSettings {
@@ -23073,7 +24169,7 @@ pub struct ForecastRangeSettings {
     #[serde(rename = "displaying", default)]
     pub displaying: f64,
     #[serde(rename = "periodType", default)]
-    pub period_type: PeriodTypes,
+    pub period_type: crate::common::PeriodTypes,
 }
 /// The descriptor of [`ForecastRangeSettings`].
 pub(crate) static FORECAST_RANGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -23109,7 +24205,7 @@ pub(crate) static FORECAST_RANGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &PERIOD_TYPES_DESCRIPTOR,
+                    &crate::common::PERIOD_TYPES_DESCRIPTOR,
                 )),
             },
         ],
@@ -23877,6 +24973,27 @@ impl crate::component::MetadataType for FormulaSettings {
 impl crate::traits::JsonSerializable for FormulaSettings {}
 impl crate::traits::SettingsType for FormulaSettings {
     const SCRATCH_DEF_KEY: &'static str = "formulaSettings";
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum FormulaType {
+    #[default]
+    QUANTITY,
+    REVENUE,
+}
+/// The descriptor of [`FormulaType`].
+pub(crate) static FORMULA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "FormulaType",
+        salesforce_name: Some("FormulaType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for FormulaType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORMULA_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -25969,6 +27086,41 @@ pub struct IncidentMgmtSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub notify_sender_e_2_i_err: Option<bool>,
+    #[serde(
+        rename = "enableAssetHealthOnPortal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_asset_health_on_portal: Option<bool>,
+    #[serde(
+        rename = "enableEmployeeServiceSlack",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_employee_service_slack: Option<bool>,
+    #[serde(
+        rename = "enableEmployeeServiceTeams",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_employee_service_teams: Option<bool>,
+    #[serde(
+        rename = "enableITSMFulfillerTeams",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_itsm_fulfiller_teams: Option<bool>,
+    #[serde(
+        rename = "enableITSMTeams",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_itsm_teams: Option<bool>,
 }
 /// The descriptor of [`IncidentMgmtSettings`].
 pub(crate) static INCIDENT_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -26489,6 +27641,51 @@ pub(crate) static INCIDENT_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
             crate::descriptor::FieldDescriptor {
                 rust_name: "notify_sender_e_2_i_err",
                 wire_name: "notifySenderE2IErr",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_asset_health_on_portal",
+                wire_name: "enableAssetHealthOnPortal",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_employee_service_slack",
+                wire_name: "enableEmployeeServiceSlack",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_employee_service_teams",
+                wire_name: "enableEmployeeServiceTeams",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_itsm_fulfiller_teams",
+                wire_name: "enableITSMFulfillerTeams",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_itsm_teams",
+                wire_name: "enableITSMTeams",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -27588,6 +28785,20 @@ pub struct IndustriesInsuranceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub ins_billing_ctx_tnx_mapping: Option<String>,
+    #[serde(
+        rename = "enableDIClaimsFnolCustomerAgentPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_di_claims_fnol_customer_agent_pref: Option<bool>,
+    #[serde(
+        rename = "enableInsuranceProrationExcludeEndDate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_insurance_proration_exclude_end_date: Option<bool>,
 }
 /// The descriptor of [`IndustriesInsuranceSettings`].
 pub(crate) static INDUSTRIES_INSURANCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -27725,6 +28936,24 @@ pub(crate) static INDUSTRIES_INSURANCE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_di_claims_fnol_customer_agent_pref",
+                wire_name: "enableDIClaimsFnolCustomerAgentPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_insurance_proration_exclude_end_date",
+                wire_name: "enableInsuranceProrationExcludeEndDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
                 ),
             },
         ],
@@ -33023,6 +34252,104 @@ pub struct IndustriesSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub transform_rb_lto_dpe: Option<bool>,
+    #[serde(
+        rename = "enableCompliantDataSharingForRisk",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_compliant_data_sharing_for_risk: Option<bool>,
+    #[serde(
+        rename = "enableGenericVisitFoundation",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_generic_visit_foundation: Option<bool>,
+    #[serde(
+        rename = "enableHomeHlthOpenEndedRcrVisits",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_home_hlth_open_ended_rcr_visits: Option<bool>,
+    #[serde(
+        rename = "enableHouseholdSoftCrediting",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_household_soft_crediting: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventAwarenessOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_awareness_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventCheckinOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_checkin_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventPostEventFollowupOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_post_event_followup_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventPreEventReminderOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_pre_event_reminder_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventRSVPConfirmationOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_rsvp_confirmation_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventRSVPInvitationOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_rsvp_invitation_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventRegistrationOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_registration_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventRoomChangeNotificationOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_room_change_notification_org_pref: Option<bool>,
+    #[serde(
+        rename = "enableOtbdEngmtEventWaitlistNotConfirmedOrgPref",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_otbd_engmt_event_waitlist_not_confirmed_org_pref: Option<bool>,
+    #[serde(
+        rename = "enablePrimaryHouseholdSynchronization",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_primary_household_synchronization: Option<bool>,
 }
 /// The descriptor of [`IndustriesSettings`].
 pub(crate) static INDUSTRIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -37899,6 +39226,132 @@ pub(crate) static INDUSTRIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_compliant_data_sharing_for_risk",
+                wire_name: "enableCompliantDataSharingForRisk",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_generic_visit_foundation",
+                wire_name: "enableGenericVisitFoundation",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_home_hlth_open_ended_rcr_visits",
+                wire_name: "enableHomeHlthOpenEndedRcrVisits",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_household_soft_crediting",
+                wire_name: "enableHouseholdSoftCrediting",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_awareness_org_pref",
+                wire_name: "enableOtbdEngmtEventAwarenessOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_checkin_org_pref",
+                wire_name: "enableOtbdEngmtEventCheckinOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_post_event_followup_org_pref",
+                wire_name: "enableOtbdEngmtEventPostEventFollowupOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_pre_event_reminder_org_pref",
+                wire_name: "enableOtbdEngmtEventPreEventReminderOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_rsvp_confirmation_org_pref",
+                wire_name: "enableOtbdEngmtEventRSVPConfirmationOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_rsvp_invitation_org_pref",
+                wire_name: "enableOtbdEngmtEventRSVPInvitationOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_registration_org_pref",
+                wire_name: "enableOtbdEngmtEventRegistrationOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_room_change_notification_org_pref",
+                wire_name: "enableOtbdEngmtEventRoomChangeNotificationOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_otbd_engmt_event_waitlist_not_confirmed_org_pref",
+                wire_name: "enableOtbdEngmtEventWaitlistNotConfirmedOrgPref",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_primary_household_synchronization",
+                wire_name: "enablePrimaryHouseholdSynchronization",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for IndustriesSettings {
@@ -39416,6 +40869,13 @@ pub struct KnowledgeGenerationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_knowledge_generation: Option<bool>,
+    #[serde(
+        rename = "kcWithPromptBuilderEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kc_with_prompt_builder_enabled: Option<bool>,
 }
 /// The descriptor of [`KnowledgeGenerationSettings`].
 pub(crate) static KNOWLEDGE_GENERATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -39450,6 +40910,15 @@ pub(crate) static KNOWLEDGE_GENERATION_SETTINGS_DESCRIPTOR: crate::descriptor::T
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_knowledge_generation",
                 wire_name: "enableKnowledgeGeneration",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "kc_with_prompt_builder_enabled",
+                wire_name: "kcWithPromptBuilderEnabled",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -39780,6 +41249,20 @@ pub struct KnowledgeSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub voting_enabled: Option<bool>,
+    #[serde(
+        rename = "knwlAiTranslationEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub knwl_ai_translation_enabled: Option<bool>,
+    #[serde(
+        rename = "translationApprovalEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub translation_approval_enabled: Option<bool>,
 }
 /// The descriptor of [`KnowledgeSettings`].
 pub(crate) static KNOWLEDGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -40003,6 +41486,24 @@ pub(crate) static KNOWLEDGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
             crate::descriptor::FieldDescriptor {
                 rust_name: "voting_enabled",
                 wire_name: "votingEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "knwl_ai_translation_enabled",
+                wire_name: "knwlAiTranslationEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "translation_approval_enabled",
+                wire_name: "translationApprovalEnabled",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -43486,6 +44987,65 @@ impl crate::component::MetadataType for MfgServiceConsoleSettings {
 impl crate::traits::JsonSerializable for MfgServiceConsoleSettings {}
 impl crate::traits::SettingsType for MfgServiceConsoleSettings {
     const SCRATCH_DEF_KEY: &'static str = "mfgServiceConsoleSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MissionforceLogisticsSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "scrmEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scrm_enabled: Option<bool>,
+}
+/// The descriptor of [`MissionforceLogisticsSettings`].
+pub(crate) static MISSIONFORCE_LOGISTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MissionforceLogisticsSettings",
+        salesforce_name: Some("MissionforceLogisticsSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scrm_enabled",
+                wire_name: "scrmEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MissionforceLogisticsSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MISSIONFORCE_LOGISTICS_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MissionforceLogisticsSettings {
+    const METADATA_TYPE_NAME: &'static str = "MissionforceLogisticsSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for MissionforceLogisticsSettings {}
+impl crate::traits::SettingsType for MissionforceLogisticsSettings {
+    const SCRATCH_DEF_KEY: &'static str = "missionforceLogisticsSettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -48094,29 +49654,6 @@ impl crate::traits::JsonSerializable for PaynowStarterUpgradeEnabledSettings {}
 impl crate::traits::SettingsType for PaynowStarterUpgradeEnabledSettings {
     const SCRATCH_DEF_KEY: &'static str = "paynowStarterUpgradeEnabledSettings";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum PeriodTypes {
-    #[default]
-    Month,
-    Quarter,
-    Week,
-    Year,
-}
-/// The descriptor of [`PeriodTypes`].
-pub(crate) static PERIOD_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "PeriodTypes",
-        salesforce_name: Some("PeriodTypes"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "settings::org_settings",
-        feature: "settings",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for PeriodTypes {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PERIOD_TYPES_DESCRIPTOR;
-}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PicklistSettings {
@@ -48910,6 +50447,12 @@ pub struct PrivacySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub use_uma_default_consent_recs: Option<bool>,
+    #[serde(
+        rename = "permissionSetOverride",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permission_set_override: Option<String>,
 }
 /// The descriptor of [`PrivacySettings`].
 pub(crate) static PRIVACY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -49094,6 +50637,15 @@ pub(crate) static PRIVACY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "permission_set_override",
+                wire_name: "permissionSetOverride",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for PrivacySettings {
@@ -49170,6 +50722,20 @@ pub struct PrmCoreSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_partner_whatsapp_agent: Option<bool>,
+    #[serde(
+        rename = "enableChannelManagement",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_channel_management: Option<bool>,
+    #[serde(
+        rename = "enablePartnerConnectForPartners",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_partner_connect_for_partners: Option<bool>,
 }
 /// The descriptor of [`PrmCoreSettings`].
 pub(crate) static PRM_CORE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -49258,6 +50824,24 @@ pub(crate) static PRM_CORE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_partner_whatsapp_agent",
                 wire_name: "enablePartnerWhatsappAgent",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_channel_management",
+                wire_name: "enableChannelManagement",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_partner_connect_for_partners",
+                wire_name: "enablePartnerConnectForPartners",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -50293,6 +51877,65 @@ impl crate::traits::SettingsType for RecommendationBuilderSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct RecordCompanionSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "enableRecordCompanionMgmt",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_record_companion_mgmt: Option<bool>,
+}
+/// The descriptor of [`RecordCompanionSettings`].
+pub(crate) static RECORD_COMPANION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "RecordCompanionSettings",
+        salesforce_name: Some("RecordCompanionSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_record_companion_mgmt",
+                wire_name: "enableRecordCompanionMgmt",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for RecordCompanionSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &RECORD_COMPANION_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for RecordCompanionSettings {
+    const METADATA_TYPE_NAME: &'static str = "RecordCompanionSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for RecordCompanionSettings {}
+impl crate::traits::SettingsType for RecordCompanionSettings {
+    const SCRATCH_DEF_KEY: &'static str = "recordCompanionSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordPageSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -50662,6 +52305,13 @@ pub struct RetailExecutionSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_visit_sharing: Option<bool>,
+    #[serde(
+        rename = "enableRetailExecutionFoundation",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_retail_execution_foundation: Option<bool>,
 }
 /// The descriptor of [`RetailExecutionSettings`].
 pub(crate) static RETAIL_EXECUTION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -50723,6 +52373,15 @@ pub(crate) static RETAIL_EXECUTION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_visit_sharing",
                 wire_name: "enableVisitSharing",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_retail_execution_foundation",
+                wire_name: "enableRetailExecutionFoundation",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -50953,6 +52612,13 @@ pub struct RevenueManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_org_stt_pricing: Option<bool>,
+    #[serde(
+        rename = "enableSkipRenewalOptionalChildren",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_skip_renewal_optional_children: Option<bool>,
 }
 /// The descriptor of [`RevenueManagementSettings`].
 pub(crate) static REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -51236,6 +52902,15 @@ pub(crate) static REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
             },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_skip_renewal_optional_children",
+                wire_name: "enableSkipRenewalOptionalChildren",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
         ],
     };
 impl crate::descriptor::Described for RevenueManagementSettings {
@@ -51341,6 +53016,237 @@ impl crate::component::MetadataType for RiskMgmtSettings {
 impl crate::traits::JsonSerializable for RiskMgmtSettings {}
 impl crate::traits::SettingsType for RiskMgmtSettings {
     const SCRATCH_DEF_KEY: &'static str = "riskMgmtSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SalesAgreementSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "actualsCalculationMode", default)]
+    pub actuals_calculation_mode: ActualsCalculationMode,
+    #[serde(
+        rename = "arePredfndStatusValOveride",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub are_predfnd_status_val_overide: Option<bool>,
+    #[serde(
+        rename = "decimalScale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub decimal_scale: Option<f64>,
+    #[serde(
+        rename = "displayGroups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_groups: Option<Vec<crate::common::AdvAcctFrcstDisplayGroup>>,
+    #[serde(rename = "displayedAgreementTermsMetrics", default)]
+    pub displayed_agreement_terms_metrics: String,
+    #[serde(
+        rename = "futureActCalcSchedules",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub future_act_calc_schedules: Option<f64>,
+    #[serde(rename = "isOnlyApprovalProcessUsed", default)]
+    pub is_only_approval_process_used: bool,
+    #[serde(
+        rename = "measureDefinitions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub measure_definitions: Option<Vec<crate::common::AdvAcctForecastMeasureDef>>,
+    #[serde(
+        rename = "objectMapping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_mapping: Option<crate::common::ObjectMapping>,
+    #[serde(
+        rename = "primaryNotifEmailAddress",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_notif_email_address: Option<String>,
+    #[serde(
+        rename = "renewalPeriodDayCount",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub renewal_period_day_count: Option<f64>,
+    #[serde(
+        rename = "secondaryNotifEmailAddress",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_notif_email_address: Option<String>,
+    #[serde(
+        rename = "transactionGraceDay",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub transaction_grace_day: Option<f64>,
+}
+/// The descriptor of [`SalesAgreementSettings`].
+pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SalesAgreementSettings",
+        salesforce_name: Some("SalesAgreementSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "actuals_calculation_mode",
+                wire_name: "actualsCalculationMode",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ACTUALS_CALCULATION_MODE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "are_predfnd_status_val_overide",
+                wire_name: "arePredfndStatusValOveride",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "decimal_scale",
+                wire_name: "decimalScale",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_groups",
+                wire_name: "displayGroups",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::ADV_ACCT_FRCST_DISPLAY_GROUP_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "displayed_agreement_terms_metrics",
+                wire_name: "displayedAgreementTermsMetrics",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "future_act_calc_schedules",
+                wire_name: "futureActCalcSchedules",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_only_approval_process_used",
+                wire_name: "isOnlyApprovalProcessUsed",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "measure_definitions",
+                wire_name: "measureDefinitions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "object_mapping",
+                wire_name: "objectMapping",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::OBJECT_MAPPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "primary_notif_email_address",
+                wire_name: "primaryNotifEmailAddress",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "renewal_period_day_count",
+                wire_name: "renewalPeriodDayCount",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "secondary_notif_email_address",
+                wire_name: "secondaryNotifEmailAddress",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "transaction_grace_day",
+                wire_name: "transactionGraceDay",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SalesAgreementSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SALES_AGREEMENT_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SalesAgreementSettings {
+    const METADATA_TYPE_NAME: &'static str = "SalesAgreementSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for SalesAgreementSettings {}
+impl crate::traits::SettingsType for SalesAgreementSettings {
+    const SCRATCH_DEF_KEY: &'static str = "salesAgreementSettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -51524,6 +53430,13 @@ pub struct SalesDealAgentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pipeline_management_wizard_eligible: Option<bool>,
+    #[serde(
+        rename = "enableAiGenFieldUpdateUseOwnerLocale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_ai_gen_field_update_use_owner_locale: Option<bool>,
 }
 /// The descriptor of [`SalesDealAgentSettings`].
 pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -51576,6 +53489,15 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_pipeline_management_wizard_eligible",
                 wire_name: "enablePipelineManagementWizardEligible",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_ai_gen_field_update_use_owner_locale",
+                wire_name: "enableAiGenFieldUpdateUseOwnerLocale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -53130,6 +55052,65 @@ impl crate::traits::SettingsType for SecuritySettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct SelfServiceSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "enableAgenticPortalEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_agentic_portal_enabled: Option<bool>,
+}
+/// The descriptor of [`SelfServiceSettings`].
+pub(crate) static SELF_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SelfServiceSettings",
+        salesforce_name: Some("SelfServiceSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_agentic_portal_enabled",
+                wire_name: "enableAgenticPortalEnabled",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for SelfServiceSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SELF_SERVICE_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for SelfServiceSettings {
+    const METADATA_TYPE_NAME: &'static str = "SelfServiceSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for SelfServiceSettings {}
+impl crate::traits::SettingsType for SelfServiceSettings {
+    const SCRATCH_DEF_KEY: &'static str = "selfServiceSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SequenceServiceSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -53589,6 +55570,20 @@ pub struct ServiceCloudVoiceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_cloud_voice: Option<bool>,
+    #[serde(
+        rename = "enableSCVASAContextLinking",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_scvasa_context_linking: Option<bool>,
+    #[serde(
+        rename = "enableScvAutoHangup",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_scv_auto_hangup: Option<bool>,
 }
 /// The descriptor of [`ServiceCloudVoiceSettings`].
 pub(crate) static SERVICE_CLOUD_VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -53731,6 +55726,24 @@ pub(crate) static SERVICE_CLOUD_VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_service_cloud_voice",
                 wire_name: "enableServiceCloudVoice",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_scvasa_context_linking",
+                wire_name: "enableSCVASAContextLinking",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_scv_auto_hangup",
+                wire_name: "enableScvAutoHangup",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -54127,6 +56140,20 @@ pub struct ServiceItomSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_splunk_integration: Option<bool>,
+    #[serde(
+        rename = "enableAssetCnfgItemSync",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_asset_cnfg_item_sync: Option<bool>,
+    #[serde(
+        rename = "enableAutomoxIntegration",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_automox_integration: Option<bool>,
 }
 /// The descriptor of [`ServiceItomSettings`].
 pub(crate) static SERVICE_ITOM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -54233,6 +56260,24 @@ pub(crate) static SERVICE_ITOM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_splunk_integration",
                 wire_name: "enableSplunkIntegration",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_asset_cnfg_item_sync",
+                wire_name: "enableAssetCnfgItemSync",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_automox_integration",
+                wire_name: "enableAutomoxIntegration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -55108,6 +57153,111 @@ pub struct ServiceRepAssistantSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_svc_plan_customize_vc_ground: Option<bool>,
+    #[serde(
+        rename = "enableAccountSummaryInsights",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_account_summary_insights: Option<bool>,
+    #[serde(
+        rename = "enableAnalyticsInsights",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_analytics_insights: Option<bool>,
+    #[serde(
+        rename = "enableCaseDynamicPlan",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_case_dynamic_plan: Option<bool>,
+    #[serde(
+        rename = "enableCaseDynamicPlanUpdateOnCommentChange",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_case_dynamic_plan_update_on_comment_change: Option<bool>,
+    #[serde(
+        rename = "enableCaseDynamicPlanUpdateOnFieldChange",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_case_dynamic_plan_update_on_field_change: Option<bool>,
+    #[serde(
+        rename = "enableEngagementSummaryInsights",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_engagement_summary_insights: Option<bool>,
+    #[serde(
+        rename = "enableMessagingDynamicPlan",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_messaging_dynamic_plan: Option<bool>,
+    #[serde(
+        rename = "enableSentimentsInsights",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_sentiments_insights: Option<bool>,
+    #[serde(
+        rename = "enableServiceAssistantMessaging",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_service_assistant_messaging: Option<bool>,
+    #[serde(
+        rename = "enableServiceAssistantVoice",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_service_assistant_voice: Option<bool>,
+    #[serde(
+        rename = "enableServicePlanQuickAction",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_service_plan_quick_action: Option<bool>,
+    #[serde(
+        rename = "enableSimilarCases",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_similar_cases: Option<bool>,
+    #[serde(
+        rename = "enableSkipSummaryPlanForCase",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_skip_summary_plan_for_case: Option<bool>,
+    #[serde(
+        rename = "enableSkipSummaryPlanForMS",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_skip_summary_plan_for_ms: Option<bool>,
+    #[serde(
+        rename = "enableVoiceDynamicPlan",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_voice_dynamic_plan: Option<bool>,
 }
 /// The descriptor of [`ServiceRepAssistantSettings`].
 pub(crate) static SERVICE_REP_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -55205,6 +57355,141 @@ pub(crate) static SERVICE_REP_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_svc_plan_customize_vc_ground",
                 wire_name: "enableSvcPlanCustomizeVcGround",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_account_summary_insights",
+                wire_name: "enableAccountSummaryInsights",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_analytics_insights",
+                wire_name: "enableAnalyticsInsights",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_case_dynamic_plan",
+                wire_name: "enableCaseDynamicPlan",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_case_dynamic_plan_update_on_comment_change",
+                wire_name: "enableCaseDynamicPlanUpdateOnCommentChange",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_case_dynamic_plan_update_on_field_change",
+                wire_name: "enableCaseDynamicPlanUpdateOnFieldChange",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_engagement_summary_insights",
+                wire_name: "enableEngagementSummaryInsights",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_messaging_dynamic_plan",
+                wire_name: "enableMessagingDynamicPlan",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_sentiments_insights",
+                wire_name: "enableSentimentsInsights",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_service_assistant_messaging",
+                wire_name: "enableServiceAssistantMessaging",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_service_assistant_voice",
+                wire_name: "enableServiceAssistantVoice",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_service_plan_quick_action",
+                wire_name: "enableServicePlanQuickAction",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_similar_cases",
+                wire_name: "enableSimilarCases",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_skip_summary_plan_for_case",
+                wire_name: "enableSkipSummaryPlanForCase",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_skip_summary_plan_for_ms",
+                wire_name: "enableSkipSummaryPlanForMS",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_voice_dynamic_plan",
+                wire_name: "enableVoiceDynamicPlan",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -58036,6 +60321,28 @@ impl crate::component::MetadataType for SystemNotificationSettings {
 impl crate::traits::JsonSerializable for SystemNotificationSettings {}
 impl crate::traits::SettingsType for SystemNotificationSettings {
     const SCRATCH_DEF_KEY: &'static str = "systemNotificationSettings";
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum TeamMemberHierarchyType {
+    #[default]
+    ManagerHierarchy,
+    ForecastsHierarchy,
+}
+/// The descriptor of [`TeamMemberHierarchyType`].
+pub(crate) static TEAM_MEMBER_HIERARCHY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TeamMemberHierarchyType",
+        salesforce_name: Some("TeamMemberHierarchyType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for TeamMemberHierarchyType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &TEAM_MEMBER_HIERARCHY_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -61628,6 +63935,97 @@ impl crate::component::MetadataType for WorkforceEngagementSettings {
 impl crate::traits::JsonSerializable for WorkforceEngagementSettings {}
 impl crate::traits::SettingsType for WorkforceEngagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "workforceEngagementSettings";
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct WorkforceManagementSettings {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "enableFrontlineWorkforceManagement",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_frontline_workforce_management: Option<bool>,
+    #[serde(
+        rename = "enableUnifiedWorkforceManagement",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_unified_workforce_management: Option<bool>,
+    #[serde(
+        rename = "enableWorkforceManagementNotifications",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_workforce_management_notifications: Option<bool>,
+}
+/// The descriptor of [`WorkforceManagementSettings`].
+pub(crate) static WORKFORCE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "WorkforceManagementSettings",
+        salesforce_name: Some("WorkforceManagementSettings"),
+        kind: crate::descriptor::TypeKind::Settings,
+        module: "settings::org_settings",
+        feature: "settings",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_frontline_workforce_management",
+                wire_name: "enableFrontlineWorkforceManagement",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_unified_workforce_management",
+                wire_name: "enableUnifiedWorkforceManagement",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_workforce_management_notifications",
+                wire_name: "enableWorkforceManagementNotifications",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for WorkforceManagementSettings {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &WORKFORCE_MANAGEMENT_SETTINGS_DESCRIPTOR;
+}
+impl crate::component::MetadataType for WorkforceManagementSettings {
+    const METADATA_TYPE_NAME: &'static str = "WorkforceManagementSettings";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::traits::JsonSerializable for WorkforceManagementSettings {}
+impl crate::traits::SettingsType for WorkforceManagementSettings {
+    const SCRATCH_DEF_KEY: &'static str = "workforceManagementSettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

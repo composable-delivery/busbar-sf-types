@@ -784,6 +784,29 @@ impl crate::component::MetadataType for EmbeddedServiceBranding {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum EmbeddedServiceChatFabDisplay {
+    #[default]
+    IconAndLabel,
+    IconOnly,
+    LabelOnly,
+}
+/// The descriptor of [`EmbeddedServiceChatFabDisplay`].
+pub(crate) static EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "EmbeddedServiceChatFabDisplay",
+        salesforce_name: Some("EmbeddedServiceChatFabDisplay"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::servicecloud",
+        feature: "servicecloud",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for EmbeddedServiceChatFabDisplay {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum EmbeddedServiceClientVersion {
     #[default]
     WebV1,
@@ -2177,6 +2200,20 @@ pub struct EmbeddedServiceMessagingChannel {
     pub should_show_typing_indicators: bool,
     #[serde(rename = "shouldStartNewLineOnEnter", default)]
     pub should_start_new_line_on_enter: bool,
+    #[serde(
+        rename = "fabDisplayModeForMobileWeb",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fab_display_mode_for_mobile_web: Option<EmbeddedServiceChatFabDisplay>,
+    #[serde(
+        rename = "fabDisplayModeForWeb",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fab_display_mode_for_web: Option<EmbeddedServiceChatFabDisplay>,
 }
 /// The descriptor of [`EmbeddedServiceMessagingChannel`].
 pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2331,6 +2368,24 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "fab_display_mode_for_mobile_web",
+                wire_name: "fabDisplayModeForMobileWeb",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "fab_display_mode_for_web",
+                wire_name: "fabDisplayModeForWeb",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR,
+                )),
             },
         ],
     };

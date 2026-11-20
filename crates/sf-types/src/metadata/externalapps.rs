@@ -145,6 +145,119 @@ impl crate::component::MetadataType for CanvasMetadata {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ExternalAIModel {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "applicationSourceType", default)]
+    pub application_source_type: crate::common::ApplicationSourceType,
+    #[serde(rename = "externalModelKey", default)]
+    pub external_model_key: String,
+    #[serde(rename = "externalModelStatus", default)]
+    pub external_model_status: ExternalModelStatus,
+    #[serde(rename = "name", default)]
+    pub name: String,
+    #[serde(
+        rename = "threshold",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub threshold: Option<f64>,
+    #[serde(
+        rename = "trainingJobName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_job_name: Option<String>,
+}
+/// The descriptor of [`ExternalAIModel`].
+pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ExternalAIModel",
+        salesforce_name: Some("ExternalAIModel"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::externalapps",
+        feature: "externalapps",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "application_source_type",
+                wire_name: "applicationSourceType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &crate::common::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "external_model_key",
+                wire_name: "externalModelKey",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "external_model_status",
+                wire_name: "externalModelStatus",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &EXTERNAL_MODEL_STATUS_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "threshold",
+                wire_name: "threshold",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "training_job_name",
+                wire_name: "trainingJobName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ExternalAIModel {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_AI_MODEL_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ExternalAIModel {
+    const METADATA_TYPE_NAME: &'static str = "ExternalAIModel";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalAuthIdentityProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1164,6 +1277,113 @@ impl crate::descriptor::Described for ExternalDataTranObject {
 }
 impl crate::component::MetadataType for ExternalDataTranObject {
     const METADATA_TYPE_NAME: &'static str = "ExternalDataTranObject";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ExternalModelStatus {
+    #[default]
+    ENABLED,
+    DISABLED,
+    PAUSED,
+}
+/// The descriptor of [`ExternalModelStatus`].
+pub(crate) static EXTERNAL_MODEL_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ExternalModelStatus",
+        salesforce_name: Some("ExternalModelStatus"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::externalapps",
+        feature: "externalapps",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ExternalModelStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &EXTERNAL_MODEL_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ExternalStoragePrvdConfig {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "customConfiguration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_configuration: Option<String>,
+    #[serde(
+        rename = "externalDataSource",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_data_source: Option<String>,
+    #[serde(
+        rename = "flowDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub flow_definition: Option<String>,
+}
+/// The descriptor of [`ExternalStoragePrvdConfig`].
+pub(crate) static EXTERNAL_STORAGE_PRVD_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ExternalStoragePrvdConfig",
+        salesforce_name: Some("ExternalStoragePrvdConfig"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::externalapps",
+        feature: "externalapps",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "custom_configuration",
+                wire_name: "customConfiguration",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "external_data_source",
+                wire_name: "externalDataSource",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "flow_definition",
+                wire_name: "flowDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ExternalStoragePrvdConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &EXTERNAL_STORAGE_PRVD_CONFIG_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ExternalStoragePrvdConfig {
+    const METADATA_TYPE_NAME: &'static str = "ExternalStoragePrvdConfig";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }

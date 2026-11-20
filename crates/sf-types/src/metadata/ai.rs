@@ -1743,6 +1743,94 @@ impl crate::descriptor::Described for AgentBillingMode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiAgentBundleAssignment {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "agent", default)]
+    pub agent: String,
+    #[serde(rename = "agentType", default)]
+    pub agent_type: String,
+    #[serde(rename = "bundle", default)]
+    pub bundle: String,
+    #[serde(
+        rename = "isPublic",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_public: Option<bool>,
+}
+/// The descriptor of [`AiAgentBundleAssignment`].
+pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiAgentBundleAssignment",
+        salesforce_name: Some("AiAgentBundleAssignment"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "agent",
+                wire_name: "agent",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "agent_type",
+                wire_name: "agentType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "bundle",
+                wire_name: "bundle",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_public",
+                wire_name: "isPublic",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiAgentBundleAssignment {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AiAgentBundleAssignment {
+    const METADATA_TYPE_NAME: &'static str = "AiAgentBundleAssignment";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiAgentDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2659,6 +2747,601 @@ impl crate::component::MetadataType for AiAuthoringBundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiBundle {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`AiBundle`].
+pub(crate) static AI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiBundle",
+        salesforce_name: Some("AiBundle"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiBundle {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_BUNDLE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AiBundle {
+    const METADATA_TYPE_NAME: &'static str = "AiBundle";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiBundleVersion {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+}
+/// The descriptor of [`AiBundleVersion`].
+pub(crate) static AI_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiBundleVersion",
+        salesforce_name: Some("AiBundleVersion"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiBundleVersion {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_BUNDLE_VERSION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AiBundleVersion {
+    const METADATA_TYPE_NAME: &'static str = "AiBundleVersion";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiEvalCopilotTestCaseCntxtVar {
+    #[serde(
+        rename = "variableName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variable_name: Option<String>,
+    #[serde(
+        rename = "variableValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variable_value: Option<String>,
+}
+/// The descriptor of [`AiEvalCopilotTestCaseCntxtVar`].
+pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "AiEvalCopilotTestCaseCntxtVar",
+    salesforce_name: Some("AiEvalCopilotTestCaseCntxtVar"),
+    kind: crate::descriptor::TypeKind::NestedValue,
+    module: "metadata::ai",
+    feature: "ai",
+    bases: &[],
+    fields: &[
+        crate::descriptor::FieldDescriptor {
+            rust_name: "variable_name",
+            wire_name: "variableName",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "variable_value",
+            wire_name: "variableValue",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        },
+    ],
+};
+impl crate::descriptor::Described for AiEvalCopilotTestCaseCntxtVar {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiEvalCopilotTestCaseConv {
+    #[serde(
+        rename = "index",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<f64>,
+    #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(rename = "topic", default, skip_serializing_if = "Option::is_none")]
+    pub topic: Option<String>,
+}
+/// The descriptor of [`AiEvalCopilotTestCaseConv`].
+pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiEvalCopilotTestCaseConv",
+        salesforce_name: Some("AiEvalCopilotTestCaseConv"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "index",
+                wire_name: "index",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "message",
+                wire_name: "message",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "role",
+                wire_name: "role",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "topic",
+                wire_name: "topic",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiEvalCopilotTestCaseConv {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiEvaluationAgentTestCaseInput {
+    #[serde(
+        rename = "contextVariable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub context_variable: Option<Vec<AiEvalCopilotTestCaseCntxtVar>>,
+    #[serde(
+        rename = "conversationHistory",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub conversation_history: Option<Vec<AiEvalCopilotTestCaseConv>>,
+    #[serde(rename = "utterance", default, skip_serializing_if = "Option::is_none")]
+    pub utterance: Option<String>,
+}
+/// The descriptor of [`AiEvaluationAgentTestCaseInput`].
+pub(crate) static AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "AiEvaluationAgentTestCaseInput",
+    salesforce_name: Some("AiEvaluationAgentTestCaseInput"),
+    kind: crate::descriptor::TypeKind::NestedValue,
+    module: "metadata::ai",
+    feature: "ai",
+    bases: &[],
+    fields: &[
+        crate::descriptor::FieldDescriptor {
+            rust_name: "context_variable",
+            wire_name: "contextVariable",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::List,
+            target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                &AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR,
+            )),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "conversation_history",
+            wire_name: "conversationHistory",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::List,
+            target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                &AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR,
+            )),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "utterance",
+            wire_name: "utterance",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        },
+    ],
+};
+impl crate::descriptor::Described for AiEvaluationAgentTestCaseInput {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiEvaluationDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "subjectName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_name: Option<String>,
+    #[serde(
+        rename = "subjectType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_type: Option<String>,
+    #[serde(
+        rename = "subjectVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_version: Option<String>,
+    #[serde(rename = "testCase", default, skip_serializing_if = "Option::is_none")]
+    pub test_case: Option<Vec<AiEvaluationTestCase>>,
+}
+/// The descriptor of [`AiEvaluationDefinition`].
+pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiEvaluationDefinition",
+        salesforce_name: Some("AiEvaluationDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subject_name",
+                wire_name: "subjectName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subject_type",
+                wire_name: "subjectType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subject_version",
+                wire_name: "subjectVersion",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "test_case",
+                wire_name: "testCase",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_EVALUATION_TEST_CASE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiEvaluationDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_EVALUATION_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AiEvaluationDefinition {
+    const METADATA_TYPE_NAME: &'static str = "AiEvaluationDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiEvaluationExpectation {
+    #[serde(
+        rename = "expectedValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_value: Option<String>,
+    #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "parameter", default, skip_serializing_if = "Option::is_none")]
+    pub parameter: Option<Vec<AiEvaluationTestCaseCritParam>>,
+}
+/// The descriptor of [`AiEvaluationExpectation`].
+pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiEvaluationExpectation",
+        salesforce_name: Some("AiEvaluationExpectation"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expected_value",
+                wire_name: "expectedValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parameter",
+                wire_name: "parameter",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiEvaluationExpectation {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_EVALUATION_EXPECTATION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiEvaluationTestCase {
+    #[serde(
+        rename = "expectation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expectation: Option<Vec<AiEvaluationExpectation>>,
+    #[serde(rename = "inputs", default, skip_serializing_if = "Option::is_none")]
+    pub inputs: Option<Vec<AiEvaluationAgentTestCaseInput>>,
+    #[serde(
+        rename = "number",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub number: Option<f64>,
+}
+/// The descriptor of [`AiEvaluationTestCase`].
+pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiEvaluationTestCase",
+        salesforce_name: Some("AiEvaluationTestCase"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expectation",
+                wire_name: "expectation",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_EVALUATION_EXPECTATION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "inputs",
+                wire_name: "inputs",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "number",
+                wire_name: "number",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiEvaluationTestCase {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_EVALUATION_TEST_CASE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiEvaluationTestCaseCritParam {
+    #[serde(rename = "isReference", default)]
+    pub is_reference: bool,
+    #[serde(rename = "name", default)]
+    pub name: String,
+    #[serde(rename = "value", default)]
+    pub value: String,
+}
+/// The descriptor of [`AiEvaluationTestCaseCritParam`].
+pub(crate) static AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiEvaluationTestCaseCritParam",
+        salesforce_name: Some("AiEvaluationTestCaseCritParam"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_reference",
+                wire_name: "isReference",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiEvaluationTestCaseCritParam {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiPlannerSurfOtbdRouteDef {
     #[serde(
         rename = "escalationMessage",
@@ -3477,6 +4160,77 @@ impl crate::component::MetadataType for AiResponseFormatIstr {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiScorer {
+    #[serde(
+        rename = "expectedValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_value: Option<String>,
+    #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "scorerType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scorer_type: Option<String>,
+}
+/// The descriptor of [`AiScorer`].
+pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiScorer",
+        salesforce_name: Some("AiScorer"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expected_value",
+                wire_name: "expectedValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scorer_type",
+                wire_name: "scorerType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiScorer {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SCORER_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiSurface {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3767,6 +4521,424 @@ pub(crate) static AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::Type
 impl crate::descriptor::Described for AiSurfaceResponseFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiTestCase {
+    #[serde(rename = "inputs", default, skip_serializing_if = "Option::is_none")]
+    pub inputs: Option<Vec<AiTestCaseInput>>,
+    #[serde(
+        rename = "number",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub number: Option<f64>,
+    #[serde(rename = "scorer", default, skip_serializing_if = "Option::is_none")]
+    pub scorer: Option<Vec<AiScorer>>,
+}
+/// The descriptor of [`AiTestCase`].
+pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiTestCase",
+        salesforce_name: Some("AiTestCase"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "inputs",
+                wire_name: "inputs",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_TEST_CASE_INPUT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "number",
+                wire_name: "number",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "scorer",
+                wire_name: "scorer",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_SCORER_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiTestCase {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_TEST_CASE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiTestCaseContextVar {
+    #[serde(
+        rename = "variableName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variable_name: Option<String>,
+    #[serde(
+        rename = "variableValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variable_value: Option<String>,
+}
+/// The descriptor of [`AiTestCaseContextVar`].
+pub(crate) static AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiTestCaseContextVar",
+        salesforce_name: Some("AiTestCaseContextVar"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "variable_name",
+                wire_name: "variableName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "variable_value",
+                wire_name: "variableValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiTestCaseContextVar {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiTestCaseConvHistory {
+    #[serde(
+        rename = "index",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<f64>,
+    #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(rename = "topic", default, skip_serializing_if = "Option::is_none")]
+    pub topic: Option<String>,
+}
+/// The descriptor of [`AiTestCaseConvHistory`].
+pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiTestCaseConvHistory",
+        salesforce_name: Some("AiTestCaseConvHistory"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "index",
+                wire_name: "index",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Number,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "message",
+                wire_name: "message",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "role",
+                wire_name: "role",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "topic",
+                wire_name: "topic",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiTestCaseConvHistory {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiTestCaseInput {
+    #[serde(
+        rename = "contextVariable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub context_variable: Option<Vec<AiTestCaseContextVar>>,
+    #[serde(
+        rename = "conversationHistory",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub conversation_history: Option<Vec<AiTestCaseConvHistory>>,
+    #[serde(
+        rename = "promptInput",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub prompt_input: Option<Vec<AiTestCasePromptInput>>,
+    #[serde(rename = "utterance", default, skip_serializing_if = "Option::is_none")]
+    pub utterance: Option<String>,
+}
+/// The descriptor of [`AiTestCaseInput`].
+pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiTestCaseInput",
+        salesforce_name: Some("AiTestCaseInput"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "context_variable",
+                wire_name: "contextVariable",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "conversation_history",
+                wire_name: "conversationHistory",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "prompt_input",
+                wire_name: "promptInput",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "utterance",
+                wire_name: "utterance",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiTestCaseInput {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_TEST_CASE_INPUT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiTestCasePromptInput {
+    #[serde(
+        rename = "referenceName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_name: Option<String>,
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+/// The descriptor of [`AiTestCasePromptInput`].
+pub(crate) static AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiTestCasePromptInput",
+        salesforce_name: Some("AiTestCasePromptInput"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_name",
+                wire_name: "referenceName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiTestCasePromptInput {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AiTestingDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "subjectName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_name: Option<String>,
+    #[serde(
+        rename = "subjectType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_type: Option<String>,
+    #[serde(
+        rename = "subjectVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_version: Option<String>,
+    #[serde(rename = "testCase", default, skip_serializing_if = "Option::is_none")]
+    pub test_case: Option<Vec<AiTestCase>>,
+}
+/// The descriptor of [`AiTestingDefinition`].
+pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AiTestingDefinition",
+        salesforce_name: Some("AiTestingDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "name",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subject_name",
+                wire_name: "subjectName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subject_type",
+                wire_name: "subjectType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subject_version",
+                wire_name: "subjectVersion",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "test_case",
+                wire_name: "testCase",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_TEST_CASE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AiTestingDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_TESTING_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AiTestingDefinition {
+    const METADATA_TYPE_NAME: &'static str = "AiTestingDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -4535,6 +5707,322 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
 impl crate::descriptor::Described for GenAiPlannerAttrMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GenAiPlannerBundle {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "agentGraph",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub agent_graph: Option<String>,
+    #[serde(
+        rename = "agentGraphRef",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub agent_graph_ref: Option<String>,
+    #[serde(
+        rename = "agentScript",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub agent_script: Option<String>,
+    #[serde(
+        rename = "attributeMappings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attribute_mappings: Option<Vec<GenAiPlannerAttrMapping>>,
+    #[serde(
+        rename = "botTemplate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bot_template: Option<String>,
+    #[serde(
+        rename = "capabilities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capabilities: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "genAiFunctions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gen_ai_functions: Option<Vec<GenAiPlannerFunctionDef>>,
+    #[serde(
+        rename = "genAiPlugins",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gen_ai_plugins: Option<Vec<GenAiPlannerFunctionDef>>,
+    #[serde(
+        rename = "localActionLinks",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_action_links: Option<Vec<GenAiPlannerFunctionDef>>,
+    #[serde(
+        rename = "localTopicLinks",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_topic_links: Option<Vec<GenAiPlannerFunctionDef>>,
+    #[serde(
+        rename = "localTopics",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_topics: Option<Vec<GenAiPlugin>>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "plannerActions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub planner_actions: Option<Vec<GenAiFunction>>,
+    #[serde(
+        rename = "plannerSurfaces",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub planner_surfaces: Option<Vec<AiPlannerSurfaceDef>>,
+    #[serde(rename = "plannerType", default)]
+    pub planner_type: PlannerType,
+    #[serde(
+        rename = "ruleExpressionAssignments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rule_expression_assignments: Option<Vec<GenAiPlannerRuleExprAsgn>>,
+    #[serde(
+        rename = "ruleExpressions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rule_expressions: Option<Vec<GenAiPlannerRuleExprDef>>,
+    #[serde(
+        rename = "voiceDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub voice_definition: Option<AiPlannerVoiceDef>,
+}
+/// The descriptor of [`GenAiPlannerBundle`].
+pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "GenAiPlannerBundle",
+        salesforce_name: Some("GenAiPlannerBundle"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "agent_graph",
+                wire_name: "agentGraph",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "agent_graph_ref",
+                wire_name: "agentGraphRef",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "agent_script",
+                wire_name: "agentScript",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attribute_mappings",
+                wire_name: "attributeMappings",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "bot_template",
+                wire_name: "botTemplate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "capabilities",
+                wire_name: "capabilities",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "gen_ai_functions",
+                wire_name: "genAiFunctions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "gen_ai_plugins",
+                wire_name: "genAiPlugins",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "local_action_links",
+                wire_name: "localActionLinks",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "local_topic_links",
+                wire_name: "localTopicLinks",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "local_topics",
+                wire_name: "localTopics",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLUGIN_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "planner_actions",
+                wire_name: "plannerActions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_FUNCTION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "planner_surfaces",
+                wire_name: "plannerSurfaces",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_PLANNER_SURFACE_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "planner_type",
+                wire_name: "plannerType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PLANNER_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "rule_expression_assignments",
+                wire_name: "ruleExpressionAssignments",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "rule_expressions",
+                wire_name: "ruleExpressions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "voice_definition",
+                wire_name: "voiceDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AI_PLANNER_VOICE_DEF_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for GenAiPlannerBundle {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &GEN_AI_PLANNER_BUNDLE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for GenAiPlannerBundle {
+    const METADATA_TYPE_NAME: &'static str = "GenAiPlannerBundle";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -8560,6 +10048,8 @@ pub enum SurfaceType {
     Custom,
     MsCopilot,
     AgentforceMobileSdk,
+    LightningExperience,
+    WhatsAppBusiness,
 }
 /// The descriptor of [`SurfaceType`].
 pub(crate) static SURFACE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

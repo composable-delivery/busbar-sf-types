@@ -7,6 +7,7 @@
     "AIFeatureExtractor": "uncategorized",
     "AIFilterOperation": "uncategorized",
     "AIFilterUnit": "uncategorized",
+    "AIGeneratedDescriptionEnrichment": "uncategorized",
     "AIPredictionType": "uncategorized",
     "AIReplyRecommendationsSettings": "settings",
     "AIScoringMode": "uncategorized",
@@ -32,6 +33,8 @@
     "AccelerationEnabled": "uncategorized",
     "AccessMapping": "uncategorized",
     "AccessMethod": "uncategorized",
+    "AccountForecastFormula": "uncategorized",
+    "AccountForecastSettings": "settings",
     "AccountIntelligenceSettings": "settings",
     "AccountPlanObjMeasCalcCond": "uncategorized",
     "AccountPlanObjMeasCalcDef": "uncategorized",
@@ -40,7 +43,10 @@
     "AccountSettings": "settings",
     "AccountSharingRuleSettings": "settings",
     "AccountingFieldMapping": "field_mappings",
+    "AccountingModelConfig": "uncategorized",
     "AccountingSettings": "settings",
+    "AccountingType": "uncategorized",
+    "AcctMgrTargetSettings": "settings",
     "AccumulateResultCondInputType": "uncategorized",
     "AccumulateResultOperator": "uncategorized",
     "ActionEmailRecipientTypes": "common_enums",
@@ -54,6 +60,7 @@
     "ActionLinkTemplate": "quick_actions",
     "ActionLinkType": "quick_actions",
     "ActionLinkUserVisibility": "quick_actions",
+    "ActionLogSchemaType": "uncategorized",
     "ActionOverride": "objects",
     "ActionOverrideType": "objects",
     "ActionPlanTemplate": "quick_actions",
@@ -86,8 +93,10 @@
     "ActivationPlatformRefreshFrequency": "activation",
     "ActivationPlatformRefreshMode": "activation",
     "ActivationPlatformType": "activation",
+    "ActivationTarget": "activation",
     "ActivitiesSettings": "settings",
     "ActnblListKeyPrfmIndDef": "uncategorized",
+    "ActualsCalculationMode": "uncategorized",
     "ActvPfrmDataConnectorS3": "activation",
     "ActvPlatformAdncIdentifier": "activation",
     "ActvPlatformFieldValue": "activation",
@@ -95,6 +104,23 @@
     "AddressSettings": "settings",
     "AdjustmentsSettings": "settings",
     "AdminSuccessSettings": "settings",
+    "AdvAccForecastSetStatus": "forecasting",
+    "AdvAccountForecastFormula": "forecasting",
+    "AdvAccountForecastPeriod": "forecasting",
+    "AdvAccountForecastSet": "forecasting",
+    "AdvAcctFcstAggregationType": "forecasting",
+    "AdvAcctFcstCalcFrequency": "forecasting",
+    "AdvAcctFcstComputationMethod": "forecasting",
+    "AdvAcctFcstFormulaType": "forecasting",
+    "AdvAcctFcstMeasureType": "forecasting",
+    "AdvAcctForecastAdjPeriod": "forecasting",
+    "AdvAcctForecastDimSource": "forecasting",
+    "AdvAcctForecastDimension": "forecasting",
+    "AdvAcctForecastMeasureDef": "forecasting",
+    "AdvAcctForecastPeriodGroup": "forecasting",
+    "AdvAcctFrcstDisplayGroup": "forecasting",
+    "AdvAcctFrcstDisplayGroupType": "forecasting",
+    "AdvAcctFrcstDplyGroupItem": "forecasting",
     "AgentBillingMode": "uncategorized",
     "AgentConfigAssignments": "uncategorized",
     "AgentConfigButtons": "uncategorized",
@@ -112,13 +138,23 @@
     "AgenticCtxtDecorDefinitionStatus": "uncategorized",
     "AggregatorName": "uncategorized",
     "Ai4mSettings": "settings",
+    "AiAgentBundleAssignment": "ai_ml",
     "AiAgentDefinition": "ai_ml",
     "AiAgentDefinitionFieldLevelRecordAccess": "ai_ml",
     "AiAgentDefinitionPlanner": "ai_ml",
     "AiAgentDefinitionVersion": "ai_ml",
     "AiAgentRecordAccessLevel": "ai_ml",
     "AiAuthoringBundle": "ai_ml",
+    "AiBundle": "ai_ml",
+    "AiBundleVersion": "ai_ml",
     "AiCoachAgentScnrDefTranslation": "ai_ml",
+    "AiEvalCopilotTestCaseCntxtVar": "ai_ml",
+    "AiEvalCopilotTestCaseConv": "ai_ml",
+    "AiEvaluationAgentTestCaseInput": "ai_ml",
+    "AiEvaluationDefinition": "ai_ml",
+    "AiEvaluationExpectation": "ai_ml",
+    "AiEvaluationTestCase": "ai_ml",
+    "AiEvaluationTestCaseCritParam": "ai_ml",
     "AiPlannerSurfOtbdRouteDef": "ai_ml",
     "AiPlannerSurfaceDef": "ai_ml",
     "AiPlannerVoiceAvatarDef": "ai_ml",
@@ -126,10 +162,17 @@
     "AiPluginUtteranceDef": "ai_ml",
     "AiResponseFormat": "ai_ml",
     "AiResponseFormatIstr": "ai_ml",
+    "AiScorer": "ai_ml",
     "AiSurface": "ai_ml",
     "AiSurfaceInput": "ai_ml",
     "AiSurfaceInstruction": "ai_ml",
     "AiSurfaceResponseFormat": "ai_ml",
+    "AiTestCase": "ai_ml",
+    "AiTestCaseContextVar": "ai_ml",
+    "AiTestCaseConvHistory": "ai_ml",
+    "AiTestCaseInput": "ai_ml",
+    "AiTestCasePromptInput": "ai_ml",
+    "AiTestingDefinition": "ai_ml",
     "AllowedDomains": "uncategorized",
     "AnalyticSnapshot": "analytics",
     "AnalyticSnapshotMapping": "analytics",
@@ -146,6 +189,7 @@
     "AnalyticsDashboard": "analytics",
     "AnalyticsDashboardLayout": "analytics",
     "AnalyticsDashboardPage": "analytics",
+    "AnalyticsDashboardType": "analytics",
     "AnalyticsDashboardWidget": "analytics",
     "AnalyticsDatasetDefinition": "analytics",
     "AnalyticsDynamicTokenType": "analytics",
@@ -194,6 +238,7 @@
     "AppAnalyticsSettings": "settings",
     "AppBrand": "applications",
     "AppComponentList": "applications",
+    "AppDomainUsageType": "applications",
     "AppExperienceSettings": "settings",
     "AppFrameworkApp": "applications",
     "AppFrameworkInstalledAsset": "applications",
@@ -203,9 +248,14 @@
     "AppPreferences": "applications",
     "AppProfileActionOverride": "applications",
     "AppSettings": "settings",
+    "AppStudioSettings": "settings",
     "AppWorkspaceConfig": "applications",
     "ApplePushEnvironmentType": "applications",
+    "ApplicationObjectName": "applications",
+    "ApplicationRecordTypeConfig": "applications",
     "ApplicationSourceType": "applications",
+    "ApplicationSubtypeDefinition": "applications",
+    "ApplicationUsageType": "applications",
     "AppointmentAssignmentPolicy": "scheduling",
     "AppointmentBookingSettings": "settings",
     "AppointmentEndpointName": "scheduling",
@@ -242,6 +292,7 @@
     "AsyncRequestState": "batch",
     "AsyncResult": "metadata_api",
     "Attachment": "uncategorized",
+    "AttrDataType": "uncategorized",
     "AttributeMappingType": "uncategorized",
     "AttributeType": "uncategorized",
     "Attributes": "uncategorized",
@@ -260,6 +311,7 @@
     "AuthProvider": "identity",
     "AuthProviderType": "identity",
     "AuthenticationProtocol": "identity",
+    "AuthoringMode": "identity",
     "AutoResponseContentType": "uncategorized",
     "AutoResponseRule": "automation",
     "AutoResponseRules": "automation",
@@ -271,11 +323,76 @@
     "AutomatorConfigSettings": "settings",
     "AvailabilityStatus": "uncategorized",
     "AvatarReplicaKeyType": "uncategorized",
+    "BatchCalcJobAbstractMetadataValue": "batch",
+    "BatchCalcJobActivity": "batch",
+    "BatchCalcJobActivityType": "batch",
+    "BatchCalcJobAggregate": "batch",
+    "BatchCalcJobAggregateField": "batch",
+    "BatchCalcJobAggregateFunction": "batch",
+    "BatchCalcJobAtomicWriteback": "batch",
+    "BatchCalcJobAtomicWritebackRelationship": "batch",
+    "BatchCalcJobCSVDelimiter": "batch",
+    "BatchCalcJobCustomNode": "batch",
+    "BatchCalcJobCustomNodeParameter": "batch",
+    "BatchCalcJobDataType": "batch",
+    "BatchCalcJobDatasource": "batch",
+    "BatchCalcJobDatasourceField": "batch",
+    "BatchCalcJobDatasourceType": "batch",
+    "BatchCalcJobDefRunMode": "batch",
+    "BatchCalcJobDefType": "batch",
+    "BatchCalcJobDefinition": "batch",
+    "BatchCalcJobFileSource": "batch",
+    "BatchCalcJobFilter": "batch",
+    "BatchCalcJobFilterCriteria": "batch",
+    "BatchCalcJobFilterOperator": "batch",
+    "BatchCalcJobForecast": "batch",
+    "BatchCalcJobFrcstAccuracy": "batch",
+    "BatchCalcJobFrcstGrpFld": "batch",
+    "BatchCalcJobFrcstModel": "batch",
+    "BatchCalcJobFrcstPeriodType": "batch",
+    "BatchCalcJobFrcstSeasonality": "batch",
+    "BatchCalcJobHierPathAggrFunc": "batch",
+    "BatchCalcJobHierarchyPath": "batch",
+    "BatchCalcJobHierarchyPathAggregateField": "batch",
+    "BatchCalcJobJoinKey": "batch",
+    "BatchCalcJobJoinResultField": "batch",
+    "BatchCalcJobOrderByField": "batch",
+    "BatchCalcJobOrderType": "batch",
+    "BatchCalcJobParameter": "batch",
+    "BatchCalcJobParameterDataType": "batch",
+    "BatchCalcJobSourceJoin": "batch",
+    "BatchCalcJobSourceJoinType": "batch",
+    "BatchCalcJobStep": "batch",
+    "BatchCalcJobStepProcNode": "batch",
+    "BatchCalcJobSubtype": "batch",
+    "BatchCalcJobTransform": "batch",
+    "BatchCalcJobTransformAddedField": "batch",
+    "BatchCalcJobTransformDroppedField": "batch",
+    "BatchCalcJobTransformType": "batch",
+    "BatchCalcJobUnion": "batch",
+    "BatchCalcJobWbJsonStructType": "batch",
+    "BatchCalcJobWbTargetObjCateg": "batch",
+    "BatchCalcJobWritebackKeyType": "batch",
+    "BatchCalcJobWritebackMapping": "batch",
+    "BatchCalcJobWritebackObject": "batch",
+    "BatchCalcJobWritebackOpn": "batch",
+    "BatchCalcJobWritebackType": "batch",
+    "BatchCalcProcessType": "batch",
+    "BatchDataSource": "batch",
+    "BatchDataSourceOrderField": "batch",
+    "BatchDataSrcFilterCriteria": "batch",
     "BatchInputSourceType": "batch",
+    "BatchJobDefinitionStatus": "batch",
+    "BatchProcessJobDefinition": "batch",
+    "BenefitAction": "loyalty",
+    "BenefitActionDataType": "loyalty",
+    "BenefitActionParameter": "loyalty",
+    "BenefitActionParameterValue": "loyalty",
     "BgGeoLocationAccuracy": "uncategorized",
     "BillingSettings": "settings",
     "BlacklistedConsumer": "network_security",
     "BlankValueBehavior": "uncategorized",
+    "BldgEnrgyIntensityCnfg": "uncategorized",
     "BlockchainSettings": "settings",
     "Bot": "bots",
     "BotBlock": "bots",
@@ -326,6 +443,8 @@
     "BriefcaseRule": "briefcase",
     "BriefcaseRuleFilter": "briefcase",
     "BriefcaseRuleRelationshipType": "briefcase",
+    "BtchCalcJobFrcstAggrFld": "uncategorized",
+    "BuildingEnergyIntensityType": "uncategorized",
     "Bundle": "uncategorized",
     "BundleCreateOptions": "uncategorized",
     "BundleInstallOptions": "uncategorized",
@@ -338,13 +457,16 @@
     "BusinessHoursEntry": "business_rules",
     "BusinessHoursSettings": "settings",
     "BusinessHoursSourceType": "business_rules",
+    "BusinessKnowledgeModel": "business_rules",
     "BusinessProcess": "objects",
     "BusinessProcessDefinition": "business_rules",
     "BusinessProcessFeedback": "business_rules",
     "BusinessProcessGroup": "business_rules",
+    "BusinessProcessTypeDefinition": "business_rules",
     "BusinessValueMetricsSettings": "settings",
     "ByocCountryCode": "uncategorized",
     "ByocTrustedAggregator": "uncategorized",
+    "CCRDType": "uncategorized",
     "CDPEntityOffCoreSyncStatus": "uncategorized",
     "CIAttributeDataType": "uncategorized",
     "CMSConnectAsset": "uncategorized",
@@ -356,8 +478,10 @@
     "CMSConnectionSourceType": "uncategorized",
     "CMSConnectionStatus": "uncategorized",
     "CMSSourceConnectionType": "uncategorized",
+    "CalculatedInsight": "uncategorized",
     "CalculatedInsightCreationType": "decision_tables",
     "CalculatedInsightDefinitionType": "decision_tables",
+    "CalculationFrequency": "decision_tables",
     "CallCenter": "call_center",
     "CallCenterItem": "call_center",
     "CallCenterRoutingMap": "call_center",
@@ -421,13 +545,17 @@
     "ChatterSettings": "settings",
     "ChoiceList": "service_cloud",
     "ChoiceListValue": "uncategorized",
+    "ClaimCoverageProdtProcDef": "uncategorized",
+    "ClaimFinancialSettings": "settings",
     "ClaimMgmtFoundationEnabledSettings": "settings",
     "ClassificationType": "uncategorized",
+    "ClauseCatgConfiguration": "uncategorized",
     "CleanDataService": "automation",
     "CleanRule": "uncategorized",
     "CleanRuleStatus": "uncategorized",
     "CliStatus": "uncategorized",
     "ClientAuthMode": "uncategorized",
+    "ClmCategoryUsageType": "uncategorized",
     "CmsnStmtLineItemConfig": "industries",
     "CmsnStmtLineItemTypConfig": "industries",
     "CnfgComplianceCondOperator": "config_management",
@@ -435,6 +563,7 @@
     "CnfgComplianceRuleLogic": "config_management",
     "CnfgComplianceRuleStatus": "config_management",
     "CnfgItemAttrDef": "config_management",
+    "CnfgItemAttrDefMatchingType": "config_management",
     "CnfgItemAttrPcklstValDef": "config_management",
     "CnfgItemAttrPicklistDef": "config_management",
     "CnfgItemAttrSetAttr": "config_management",
@@ -445,6 +574,7 @@
     "CnfgItemTypeIdentFieldMap": "config_management",
     "CnfgItemTypeIdentRule": "config_management",
     "CnfgItemTypeRelationDef": "config_management",
+    "CnfgItmAstSyncRule": "config_management",
     "CnfgItmObjSourceOfTruthType": "config_management",
     "CnfgItmSyncObjectType": "config_management",
     "CnfgItmTypAttrSrcRcnRule": "config_management",
@@ -452,6 +582,7 @@
     "CnfgItmTypCmplCrit": "config_management",
     "CnfgItmTypDefCmplCrit": "config_management",
     "CnfgItmTypSrcRcnRule": "config_management",
+    "CnfgMgmtAssetStsQual": "config_management",
     "CnfgMgmtDataBndl": "config_management",
     "CnfgMgmtDataBndlNonBaseType": "config_management",
     "CnfgMgmtDataBndlType": "config_management",
@@ -471,7 +602,10 @@
     "CodeProvisioningStatus": "code_coverage",
     "CodeStatus": "code_coverage",
     "CodeSubType": "code_coverage",
+    "CollabAppObjCollabAppType": "uncategorized",
+    "CollabAppObjTargetApplication": "uncategorized",
     "CollectionsDashboardSettings": "settings",
+    "CommBlockOutTime": "uncategorized",
     "CommandAction": "uncategorized",
     "CommandActionIntent": "uncategorized",
     "CommandActionParam": "uncategorized",
@@ -508,11 +642,14 @@
     "ComponentInstancePropertyTypeEnum": "common_enums",
     "ComponentName": "components",
     "Components": "components",
+    "ComputeApp": "uncategorized",
     "ConditionAggregationFunction": "conditions",
     "ConditionFilterInputValueType": "conditions",
     "ConditionFilterOperator": "conditions",
     "ConditionLogic": "conditions",
     "ConditionType": "conditions",
+    "ConfigGroup": "uncategorized",
+    "ConfigType": "uncategorized",
     "ConnectedApp": "integration",
     "ConnectedAppAttribute": "integration",
     "ConnectedAppCanvasConfig": "integration",
@@ -528,6 +665,17 @@
     "ConnectedAppSettings": "settings",
     "ConnectedAppType": "integration",
     "ConsentOwner": "uncategorized",
+    "ConsentPrefCstmzFormDef": "uncategorized",
+    "ConsentPrefCstmzFormItem": "uncategorized",
+    "ConsentPrefCstmzFormItemType": "uncategorized",
+    "ConsentPrefFormAllowedDmn": "uncategorized",
+    "ConsentPrefFormCmpntAttr": "uncategorized",
+    "ConsentPrefFormCmpntType": "uncategorized",
+    "ConsentPreferenceFormCmpnt": "uncategorized",
+    "ConsentPreferenceFormDef": "uncategorized",
+    "ConsentPreferenceFormSect": "uncategorized",
+    "ConsentPreferenceFormType": "uncategorized",
+    "ConsentPreferenceFormVer": "uncategorized",
     "ConsentTemplate": "data_privacy",
     "ConsentTemplateBasicFilter": "uncategorized",
     "ConsentTemplateContactPointFilter": "uncategorized",
@@ -542,6 +690,7 @@
     "ConstraintOptSolverType": "uncategorized",
     "ContactCenterChannel": "uncategorized",
     "ContactPointEntityType": "uncategorized",
+    "ContactPointType": "uncategorized",
     "Container": "uncategorized",
     "ContentAsset": "documents",
     "ContentAssetAccess": "documents",
@@ -555,8 +704,28 @@
     "ContentTypeBundleResource": "documents",
     "ContentWorkspace": "documents",
     "ContentWorkspacePermission": "documents",
+    "ContextAttrHydrationDetail": "activation",
+    "ContextAttribute": "activation",
+    "ContextAttributeDataType": "activation",
+    "ContextAttributeFieldType": "activation",
+    "ContextAttributeMapping": "activation",
+    "ContextDefinition": "activation",
+    "ContextDefinitionFilter": "activation",
+    "ContextDefinitionReference": "activation",
+    "ContextDefinitionTfrm": "activation",
     "ContextDefinitionTranslation": "activation",
+    "ContextDefinitionVersion": "activation",
+    "ContextMapping": "activation",
+    "ContextMappingConfig": "activation",
+    "ContextMappingConfigUsageType": "activation",
+    "ContextMappingIntent": "activation",
+    "ContextMappingIntentType": "activation",
+    "ContextNode": "activation",
+    "ContextNodeAttrDictionary": "activation",
+    "ContextNodeMapping": "activation",
     "ContextRuleStatus": "activation",
+    "ContextTag": "activation",
+    "ContextTfrmSourceType": "activation",
     "ContractSettings": "settings",
     "ConvDefBlockVersionStatus": "messaging",
     "ConvIntelligenceActionType": "messaging",
@@ -649,7 +818,9 @@
     "CriterionOperator": "uncategorized",
     "CspTrustedSite": "integration",
     "CspTrustedSiteContext": "uncategorized",
+    "CtxAttrHydrationCtx": "uncategorized",
     "Currency": "uncategorized",
+    "CurrencyConversion": "uncategorized",
     "CurrencyIsoCode": "uncategorized",
     "CurrencySettings": "settings",
     "CustomAddressFieldSettings": "settings",
@@ -691,10 +862,16 @@
     "CustomTabTranslation": "custom_metadata",
     "CustomValue": "objects",
     "CustomerDataPlatformSettings": "settings",
+    "CustomerIntelligenceSettings": "settings",
     "CustomizablePropensityScoringSettings": "settings",
+    "D360": "uncategorized",
     "DCOpportunityScoringSettings": "settings",
     "DMItemFilterDataType": "uncategorized",
     "DMItemFilterOperator": "uncategorized",
+    "DTParameterDataType": "uncategorized",
+    "DTRowLevelOverrideType": "uncategorized",
+    "DTSourceCriteriaOperator": "uncategorized",
+    "DTSourceCriteriaValueType": "uncategorized",
     "Dashboard": "reports",
     "DashboardComponent": "reports",
     "DashboardComponentColumn": "reports",
@@ -720,6 +897,8 @@
     "DashboardTableColumn": "reports",
     "DashboardTranslation": "reports",
     "DashboardType": "reports",
+    "DataAction": "data_cloud",
+    "DataActionTarget": "data_cloud",
     "DataCalcInsightTemplate": "data_cloud",
     "DataCategory": "data_cloud",
     "DataCategoryFilterOperation": "data_cloud",
@@ -743,12 +922,14 @@
     "DataConnectorTranslation": "data_cloud",
     "DataConnectorType": "data_cloud",
     "DataDotComSettings": "settings",
+    "DataGraph": "data_cloud",
     "DataImportDataExtractMethods": "data_cloud",
     "DataImportManagementSettings": "settings",
     "DataImportRefreshFrequency": "data_cloud",
     "DataImportRefreshMode": "data_cloud",
     "DataKitObjectDependency": "data_cloud",
     "DataKitObjectTemplate": "data_cloud",
+    "DataLakeObject": "data_cloud",
     "DataMapperDefinition": "data_cloud",
     "DataMapperDefinitionItem": "data_cloud",
     "DataMapperInputType": "data_cloud",
@@ -759,6 +940,7 @@
     "DataMaskPolicyType": "data_cloud",
     "DataMaskRunFrequency": "data_cloud",
     "DataMaskSettings": "settings",
+    "DataModelObject": "data_cloud",
     "DataObjectBuildOrgTemplate": "data_cloud",
     "DataObjectSearchIndexConf": "data_cloud",
     "DataObjectType": "data_cloud",
@@ -769,16 +951,46 @@
     "DataSourceField": "data_cloud",
     "DataSourceObject": "data_cloud",
     "DataSourceTenant": "data_cloud",
+    "DataSourceType": "data_cloud",
     "DataSrcDataModelFieldMap": "data_cloud",
+    "DataStreamBundle": "data_cloud",
     "DataStreamDefinition": "data_cloud",
     "DataStreamTemplate": "data_cloud",
+    "DataTransform": "data_cloud",
     "DataWeaveResource": "data_cloud",
     "DatasetColumnDataType": "analytics",
     "DatatableDataType": "data_cloud",
     "DaysOfWeek": "uncategorized",
     "DebugLevel": "apex",
+    "DecisionMatrixColumnType": "decision_tables",
+    "DecisionMatrixDataType": "decision_tables",
+    "DecisionMatrixDefStatus": "decision_tables",
+    "DecisionMatrixDefinition": "decision_tables",
+    "DecisionMatrixDefinitionVersion": "decision_tables",
+    "DecisionMatrixDefinitionVersionColumn": "decision_tables",
+    "DecisionMatrixType": "decision_tables",
+    "DecisionTable": "decision_tables",
+    "DecisionTableCollectOperator": "decision_tables",
+    "DecisionTableConditionType": "decision_tables",
+    "DecisionTableDataSourceType": "decision_tables",
+    "DecisionTableDatasetLink": "decision_tables",
+    "DecisionTableDownloadStatus": "decision_tables",
+    "DecisionTableExecutionType": "decision_tables",
+    "DecisionTableFileImportVersion": "decision_tables",
+    "DecisionTableHitPolicy": "decision_tables",
+    "DecisionTableOperator": "decision_tables",
+    "DecisionTableParameter": "decision_tables",
+    "DecisionTableParameterType": "decision_tables",
+    "DecisionTableRefreshStatus": "decision_tables",
+    "DecisionTableSortType": "decision_tables",
+    "DecisionTableSourceCriteria": "decision_tables",
+    "DecisionTableStatus": "decision_tables",
+    "DecisionTableType": "decision_tables",
+    "DecisionTableUploadStatus": "decision_tables",
+    "DecisionTblDatasetParameter": "decision_tables",
     "DefaultShortcut": "uncategorized",
     "DefinitionCreationType": "uncategorized",
+    "DefinitionType": "uncategorized",
     "DelegateAccessDataSet": "delegate_access",
     "DelegateAccessDef": "delegate_access",
     "DelegateAccessDefStatus": "delegate_access",
@@ -816,11 +1028,15 @@
     "Dictionary": "uncategorized",
     "DigitalExperience": "digital_experience",
     "DigitalExperienceBundle": "digital_experience",
+    "DigitalExperienceConfig": "digital_experience",
     "DigitalExperienceFolderShare": "digital_experience",
     "DigitalExperienceFolderShares": "digital_experience",
     "DigitalExperienceModule": "digital_experience",
     "DigitalExperienceModuleCollection": "digital_experience",
     "DigitalWalletSettings": "settings",
+    "DisclosureDefinition": "uncategorized",
+    "DisclosureDefinitionVersion": "uncategorized",
+    "DisclosureType": "uncategorized",
     "DiscoSettings": "settings",
     "DiscoveryAIModel": "discovery",
     "DiscoveryAIModelStatus": "discovery",
@@ -849,6 +1065,7 @@
     "DiscoverySettings": "settings",
     "DiscoveryStory": "discovery",
     "DiscoveryStoryOutcome": "discovery",
+    "DistanceMeasurementUnit": "uncategorized",
     "DocExtractDefFldrType": "uncategorized",
     "DocExtractReqStepType": "uncategorized",
     "DocProcDefinition": "documents",
@@ -866,8 +1083,15 @@
     "DocumentExtractionDefVer": "documents",
     "DocumentExtrctDefProcFldr": "documents",
     "DocumentFolder": "documents",
+    "DocumentGenerationMechanism": "documents",
+    "DocumentGenerationSetting": "documents",
+    "DocumentTemplate": "documents",
+    "DocumentTemplateStatus": "documents",
+    "DocumentTemplateType": "documents",
+    "DocumentTemplateUsageType": "documents",
     "DocumentType": "documents",
     "Domain": "uncategorized",
+    "DpeToRecipeTranslateAbstractMetadataValue": "uncategorized",
     "DripFeedConfigSettings": "settings",
     "DsarPolicy": "uncategorized",
     "DupeActionType": "uncategorized",
@@ -901,6 +1125,9 @@
     "DynamicUiCardVariable": "uncategorized",
     "DynamicUiCardVersion": "uncategorized",
     "EACSettings": "settings",
+    "EASAppType": "uncategorized",
+    "ESignatureConfig": "uncategorized",
+    "ESignatureEnvelopeConfig": "uncategorized",
     "EasyFreemiumSettings": "settings",
     "EasySuitesInvoicingSettings": "settings",
     "EclairGeoData": "uncategorized",
@@ -940,6 +1167,7 @@
     "EmbeddedServiceAuthMethod": "service_cloud",
     "EmbeddedServiceBranding": "service_cloud",
     "EmbeddedServiceChannelType": "service_cloud",
+    "EmbeddedServiceChatFabDisplay": "service_cloud",
     "EmbeddedServiceClientVersion": "service_cloud",
     "EmbeddedServiceComponentBundleType": "service_cloud",
     "EmbeddedServiceConfig": "service_cloud",
@@ -980,6 +1208,26 @@
     "EmployeeUseCaseMethod": "uncategorized",
     "EmployeeUseCaseStatus": "uncategorized",
     "EmployeeUserSettings": "settings",
+    "EnablementAggregationType": "activation",
+    "EnablementCompetencyDef": "activation",
+    "EnablementFilterOperator": "activation",
+    "EnablementMeasureDefinition": "activation",
+    "EnablementMeasureFilterDefinition": "activation",
+    "EnablementMeasureRelatedObjectDefinition": "activation",
+    "EnablementMeasureSourceObjectDefinition": "activation",
+    "EnablementProgramDefinition": "activation",
+    "EnablementProgramSection": "activation",
+    "EnablementProgramTask": "activation",
+    "EnablementProgramTaskCmsContent": "activation",
+    "EnablementProgramTaskCustomContent": "activation",
+    "EnablementProgramTaskExercise": "activation",
+    "EnablementProgramTaskExternalContent": "activation",
+    "EnablementProgramTaskFeedbackContent": "activation",
+    "EnablementProgramTaskMilestone": "activation",
+    "EnablementProgramTaskMilestoneMeasure": "activation",
+    "EnblCompositeMilestoneType": "uncategorized",
+    "EnblProgramMeasureStatus": "uncategorized",
+    "EnblProgramTaskSubCategory": "uncategorized",
     "Encoding": "common_enums",
     "EncryptedFieldMaskChar": "common_enums",
     "EncryptedFieldMaskType": "common_enums",
@@ -989,6 +1237,7 @@
     "EnforcementType": "uncategorized",
     "EngmtChannelTypeConfig": "uncategorized",
     "EnhancedNotesSettings": "settings",
+    "EnhancedServiceWFMSettings": "settings",
     "EnrichedField": "uncategorized",
     "EnterpriseApiSettings": "settings",
     "EntitlementProcess": "service_cloud",
@@ -1005,6 +1254,8 @@
     "EssentialsSettings": "settings",
     "EswInvitationConditionOperator": "uncategorized",
     "EswInvitationConditionResource": "uncategorized",
+    "EvaluationResult": "uncategorized",
+    "EvaluationScope": "uncategorized",
     "EventLogObject": "platform_events",
     "EventLogObjectSettings": "settings",
     "EventRelayAdminState": "platform_events",
@@ -1015,8 +1266,11 @@
     "EventSubscriptionReplayPreset": "platform_events",
     "EvfSettings": "settings",
     "EvidenceMgmtSettings": "settings",
+    "ExecutionPlatformObjectType": "uncategorized",
+    "ExecutionPlatformType": "uncategorized",
     "ExecutionType": "uncategorized",
     "ExpFeedbackCollType": "uncategorized",
+    "ExpectedCashFlowGrouping": "uncategorized",
     "ExperienceBundle": "experience",
     "ExperienceBundleSettings": "settings",
     "ExperienceContainer": "experience",
@@ -1026,15 +1280,55 @@
     "ExperienceResource": "experience",
     "ExperienceResources": "experience",
     "Expiration": "uncategorized",
+    "ExplainabilityActionDefinition": "explainability",
+    "ExplainabilityActionVersion": "explainability",
+    "ExplainabilityMessageTemplateTokenMapping": "explainability",
+    "ExplainabilityMsgTemplate": "explainability",
     "ExplainabilityMsgTemplateFieldTranslation": "explainability",
+    "ExpressionSetAdvancedCondition": "decision_tables",
+    "ExpressionSetAggregation": "decision_tables",
+    "ExpressionSetAssignment": "decision_tables",
+    "ExpressionSetConditionCriteria": "decision_tables",
+    "ExpressionSetConditionExpression": "decision_tables",
+    "ExpressionSetCustomElement": "decision_tables",
+    "ExpressionSetDecisionTable": "decision_tables",
+    "ExpressionSetDefinition": "decision_tables",
+    "ExpressionSetDefinitionVersion": "decision_tables",
+    "ExpressionSetElementParameter": "decision_tables",
+    "ExpressionSetMessageToken": "decision_tables",
+    "ExpressionSetObjectAlias": "decision_tables",
+    "ExpressionSetObjectAliasField": "decision_tables",
+    "ExpressionSetStep": "decision_tables",
+    "ExpressionSetStepType": "decision_tables",
+    "ExpressionSetSubExpression": "decision_tables",
+    "ExpressionSetVariable": "decision_tables",
+    "ExpressionSetVariableField": "decision_tables",
     "ExpressionType": "decision_tables",
+    "ExpsSetAggregationFunction": "decision_tables",
+    "ExpsSetConditionOperator": "decision_tables",
+    "ExpsSetDataType": "decision_tables",
+    "ExpsSetExecutionMode": "decision_tables",
+    "ExpsSetExecutionScale": "decision_tables",
+    "ExpsSetInterfaceSourceType": "decision_tables",
+    "ExpsSetObjectDataType": "decision_tables",
+    "ExpsSetProcessType": "decision_tables",
+    "ExpsSetStatus": "decision_tables",
+    "ExpsSetStepType": "decision_tables",
+    "ExpsSetType": "decision_tables",
+    "ExpsSetUsageSubtype": "decision_tables",
+    "ExpsSetValueType": "decision_tables",
+    "ExpsSetVariableLookupType": "decision_tables",
+    "ExpsSetVariableType": "decision_tables",
     "ExtConvParticipantIntegDef": "messaging",
     "ExtConvParticipantIntegDefStatus": "uncategorized",
     "ExtDataTranFieldTemplate": "data_cloud",
     "ExtDataTranObjectTemplate": "data_cloud",
+    "ExtendedAttributeType": "uncategorized",
     "ExtendedErrorCode": "uncategorized",
     "ExtendedErrorDetails": "uncategorized",
+    "ExtendedFieldType": "uncategorized",
     "ExtensionPointName": "uncategorized",
+    "ExternalAIModel": "external_apps",
     "ExternalAppIdTokenConfig": "external_apps",
     "ExternalAuthIdentityProvider": "external_apps",
     "ExternalAuthIdentityProviderParameter": "external_apps",
@@ -1055,10 +1349,12 @@
     "ExternalDataSrcDescriptor": "external_apps",
     "ExternalDataTranField": "external_apps",
     "ExternalDataTranObject": "external_apps",
+    "ExternalModelStatus": "external_apps",
     "ExternalPrincipalType": "external_apps",
     "ExternalServiceOperation": "integration",
     "ExternalServiceRegistration": "integration",
     "ExternalServiceRegistrationProviderType": "integration",
+    "ExternalStoragePrvdConfig": "external_apps",
     "ExternalTrackingVendor": "external_apps",
     "ExtlClntAppAndroidPushConfig": "external_apps",
     "ExtlClntAppApplePushConfig": "external_apps",
@@ -1139,6 +1435,7 @@
     "FinancialAppUiConfig": "financial_services",
     "FinancialAppUiTabConfig": "financial_services",
     "FinancialAppUiTabCpntConfig": "financial_services",
+    "FinancialClientComponentConfig": "financial_services",
     "FinancialEvaluationDef": "financial_services",
     "FinancialPortfolioUiConfig": "financial_services",
     "FindSimilarOppFilter": "uncategorized",
@@ -1342,6 +1639,8 @@
     "FolderShareAccessLevel": "folders",
     "FolderSharedToType": "folders",
     "ForecastCategories": "common_enums",
+    "ForecastFrequency": "uncategorized",
+    "ForecastPeriodGroupStatus": "uncategorized",
     "ForecastRangeSettings": "settings",
     "ForecastingCategoryMapping": "forecasting",
     "ForecastingDateType": "forecasting",
@@ -1362,9 +1661,13 @@
     "ForecastingTypeSettings": "settings",
     "ForecastingTypeSource": "forecasting",
     "FormFactor": "uncategorized",
+    "FormInputType": "uncategorized",
     "FormatType": "uncategorized",
     "FormulaFilterType": "uncategorized",
     "FormulaSettings": "settings",
+    "FormulaType": "uncategorized",
+    "FuelType": "uncategorized",
+    "FuelTypeSustnUom": "uncategorized",
     "FulfillmentStepType": "stages",
     "FullRefreshIntervalDays": "uncategorized",
     "GRCIntelligenceUddSettings": "settings",
@@ -1376,6 +1679,7 @@
     "GenAiLocalPlugin": "ai_ml",
     "GenAiPlannerAttr": "ai_ml",
     "GenAiPlannerAttrMapping": "ai_ml",
+    "GenAiPlannerBundle": "ai_ml",
     "GenAiPlannerFunctionDef": "ai_ml",
     "GenAiPlannerRuleExprAsgn": "ai_ml",
     "GenAiPlannerRuleExprCondition": "ai_ml",
@@ -1390,9 +1694,16 @@
     "Gender": "common_enums",
     "GeneralConfig": "uncategorized",
     "GeneralConfigSettings": "settings",
+    "GenerationMechanism": "uncategorized",
     "GenerativeCampaignsSettings": "settings",
     "GeoLocationAccuracy": "uncategorized",
     "GeocodeSettings": "settings",
+    "GlblConsentMgmtConsentType": "uncategorized",
+    "GlobalConsentDefinition": "uncategorized",
+    "GlobalConsentExtendedAttribute": "uncategorized",
+    "GlobalConsentManagementLayout": "uncategorized",
+    "GlobalConsentPurpose": "uncategorized",
+    "GlobalConsentStatus": "uncategorized",
     "GlobalQuickActionTranslation": "quick_actions",
     "GlobalValueSet": "objects",
     "GlobalValueSetTranslation": "objects",
@@ -1415,6 +1726,8 @@
     "IPAddressUsageScope": "uncategorized",
     "IPackageVersion1GP": "uncategorized",
     "IPackageVersion2GP": "uncategorized",
+    "Icon": "uncategorized",
+    "IconUsageType": "uncategorized",
     "IdeaReputationLevel": "uncategorized",
     "IdeasSettings": "settings",
     "IdempotencySupportStatus": "uncategorized",
@@ -1422,6 +1735,7 @@
     "IdentityProviderAuthFlow": "identity",
     "IdentityProviderAuthProtocol": "identity",
     "IdentityProviderSettings": "settings",
+    "IdentityResolution": "identity",
     "IdentityRsolDataSyncDef": "identity",
     "IdentityVerificationDataSourceType": "identity",
     "IdentityVerificationFieldTranslation": "identity",
@@ -1475,6 +1789,7 @@
     "InputValueType": "uncategorized",
     "InsBillingConfig": "industries",
     "InsPlcyCoverageSpecConfig": "industries",
+    "InsPlcyLimitConsumptionRule": "industries",
     "InsPlcyLineOfBusConfig": "industries",
     "InsPolicyLifecycleConfig": "industries",
     "InsPolicyLifecycleProcess": "industries",
@@ -1499,6 +1814,8 @@
     "IntegrationProcdDefinition": "omnistudio",
     "IntegrationProcedureElementPropertySetConfig": "omnistudio",
     "IntegrationProcedurePropertySetConfig": "omnistudio",
+    "IntegrationProviderAttr": "uncategorized",
+    "IntegrationProviderDef": "uncategorized",
     "InterestTaggingSettings": "settings",
     "InternalDataConnector": "data_cloud",
     "InvLatePymntRiskCalcSettings": "settings",
@@ -1560,6 +1877,7 @@
     "LeadScoreSettings": "settings",
     "LearningAchievementConfig": "uncategorized",
     "LearningAchievementType": "uncategorized",
+    "LearningItemType": "uncategorized",
     "Letterhead": "email",
     "LetterheadHeaderFooter": "email",
     "LetterheadHorizontalAlignment": "email",
@@ -1568,7 +1886,15 @@
     "LicenseDefinition": "uncategorized",
     "LicensedCustomPermissions": "uncategorized",
     "LicensingSettings": "settings",
+    "LifeSciAssignmentLevel": "life_sciences",
+    "LifeSciCategoryType": "life_sciences",
+    "LifeSciConfigAssignment": "life_sciences",
+    "LifeSciConfigCategory": "life_sciences",
     "LifeSciConfigCategoryTranslation": "life_sciences",
+    "LifeSciConfigCategoryType": "life_sciences",
+    "LifeSciConfigFieldDataType": "life_sciences",
+    "LifeSciConfigFieldValue": "life_sciences",
+    "LifeSciConfigRecord": "life_sciences",
     "LifeSciConfigRecordTranslation": "life_sciences",
     "LightningBolt": "lightning",
     "LightningBoltCategory": "lightning",
@@ -1606,6 +1932,7 @@
     "LiveMessageSettings": "settings",
     "LocalMlDomain": "uncategorized",
     "LocalizedValue": "uncategorized",
+    "LocationUse": "uncategorized",
     "LockoutInterval": "uncategorized",
     "LogCategory": "uncategorized",
     "LogCategoryLevel": "uncategorized",
@@ -1617,6 +1944,27 @@
     "LookupFilter": "uncategorized",
     "LookupFilterTranslation": "uncategorized",
     "LookupValueType": "uncategorized",
+    "LoyaltyPgmProcActParamOper": "loyalty",
+    "LoyaltyPgmProcActParamType": "loyalty",
+    "LoyaltyPgmProcActionType": "loyalty",
+    "LoyaltyPgmProcCondOperator": "loyalty",
+    "LoyaltyPgmProcCondType": "loyalty",
+    "LoyaltyPgmProcCrudActType": "loyalty",
+    "LoyaltyPgmProcExecutionType": "loyalty",
+    "LoyaltyPgmProcParmDataType": "loyalty",
+    "LoyaltyPgmProcParmType": "loyalty",
+    "LoyaltyPgmProcRuleStatus": "loyalty",
+    "LoyaltyPgmProcRuleType": "loyalty",
+    "LoyaltyPgmProcStatus": "loyalty",
+    "LoyaltyProgramProcess": "loyalty",
+    "LoyaltyProgramProcessAction": "loyalty",
+    "LoyaltyProgramProcessActionParameter": "loyalty",
+    "LoyaltyProgramProcessCondition": "loyalty",
+    "LoyaltyProgramProcessConditionFilterCriteria": "loyalty",
+    "LoyaltyProgramProcessParameter": "loyalty",
+    "LoyaltyProgramProcessRule": "loyalty",
+    "LoyaltyProgramProcessRuleStepMapping": "loyalty",
+    "LoyaltyProgramSetup": "loyalty",
     "LwcResource": "uncategorized",
     "LwcResources": "uncategorized",
     "MCETransformationsSettings": "settings",
@@ -1633,6 +1981,7 @@
     "MLRecommendationDefinitionStatus": "uncategorized",
     "MLRelationType": "uncategorized",
     "MacroSettings": "settings",
+    "MailAppOwaWhitelist": "uncategorized",
     "MailMergeSettings": "settings",
     "ManageableState": "common_enums",
     "ManagedContentNodeType": "managed_content",
@@ -1647,9 +1996,15 @@
     "MappingAlertType": "mappings",
     "MappingBehaviorType": "mappings",
     "MappingOperation": "mappings",
+    "MappingUsageType": "mappings",
     "MapsAndLocationSettings": "settings",
+    "MarketSegment": "marketing",
+    "MarketSegmentActivation": "marketing",
     "MarketSegmentDefinition": "marketing",
     "MarketSegmentType": "marketing",
+    "MarketingAppExtAction": "marketing",
+    "MarketingAppExtActivity": "marketing",
+    "MarketingAppExtension": "marketing",
     "MarketingHierarchyGroupDef": "marketing",
     "MarketingHierarchyGroupNodeDef": "marketing",
     "MarketingHierarchyNodeDef": "marketing",
@@ -1703,6 +2058,10 @@
     "MetadataPackageVersion": "uncategorized",
     "MetadataPackageVersionReleaseState": "uncategorized",
     "MetadataWithContent": "common_structs",
+    "MfgProgramTemplate": "industries",
+    "MfgProgramTemplateItem": "industries",
+    "MfgProgramTemplateStatus": "industries",
+    "MfgProgramTransformationType": "industries",
     "MfgServiceConsoleSettings": "settings",
     "MilestoneCompletionCriteria": "uncategorized",
     "MilestonePauseCriteria": "uncategorized",
@@ -1710,6 +2069,7 @@
     "MilestoneType": "service_cloud",
     "MilestoneTypeRecurrenceType": "uncategorized",
     "MiniLayout": "layouts",
+    "MissionforceLogisticsSettings": "settings",
     "MissionforceSettings": "settings",
     "MktCalcInsightObjectDef": "marketing",
     "MktDataConnection": "marketing",
@@ -1750,6 +2110,7 @@
     "MobSecurityCertPinConfig": "mobile_security",
     "MobileAppNewsflashTopic": "mobile_security",
     "MobileApplicationDetail": "mobile_security",
+    "MobileSecurityAssignment": "mobile_security",
     "MobileSecurityCertPinType": "mobile_security",
     "MobileSecurityMobilePlatform": "mobile_security",
     "MobileSecurityPolicy": "mobile_security",
@@ -1802,6 +2163,13 @@
     "NotificationTypeSettings": "settings",
     "NotificationUsageType": "platform_events",
     "NotificationsSettings": "settings",
+    "NtfcnChannelActionDef": "platform_events",
+    "NtfcnChannelCont": "platform_events",
+    "NtfcnChannelDef": "platform_events",
+    "NtfcnChannelRec": "platform_events",
+    "NtfcnCondition": "platform_events",
+    "NtfcnCriteria": "platform_events",
+    "NtfcnDefinition": "platform_events",
     "OAuthProviderType": "uncategorized",
     "ODTItemFilterDataType": "uncategorized",
     "OauthCustomScope": "identity",
@@ -1809,8 +2177,13 @@
     "OauthOidcSettings": "settings",
     "OauthTokenExchHandlerApp": "identity",
     "OauthTokenExchangeHandler": "identity",
+    "ObjFldValMapUsageType": "uncategorized",
+    "ObjHierarchyMappingType": "uncategorized",
+    "ObjIntegProviderDefMapping": "uncategorized",
     "ObjectAccessLevel": "object_mappings",
+    "ObjectFieldValueMapping": "object_mappings",
     "ObjectFilterOperator": "object_mappings",
+    "ObjectHierarchyRelationship": "object_mappings",
     "ObjectLinkingSettings": "settings",
     "ObjectMapping": "object_mappings",
     "ObjectMappingField": "object_mappings",
@@ -1836,6 +2209,8 @@
     "OmniExtTrackingDef": "omnistudio",
     "OmniExtTrackingEventDef": "omnistudio",
     "OmniIntegrationProcedure": "omnistudio",
+    "OmniInteractionAccessConfig": "omnistudio",
+    "OmniInteractionConfig": "omnistudio",
     "OmniProcessElement": "omnistudio",
     "OmniProcessType": "omnistudio",
     "OmniScript": "omnistudio",
@@ -1864,6 +2239,15 @@
     "OmniscriptDefinitionElement": "omnistudio",
     "OmniscriptElementType": "omnistudio",
     "OmniscriptUsageType": "omnistudio",
+    "OnboardingDataObjBusContext": "uncategorized",
+    "OnboardingDataObjGrpCompType": "uncategorized",
+    "OnboardingDataObjGrpUsageType": "uncategorized",
+    "OnboardingDataObjGrpVer": "uncategorized",
+    "OnboardingDataObjVerGrpStatus": "uncategorized",
+    "OnboardingDataObject": "uncategorized",
+    "OnboardingDataObjectField": "uncategorized",
+    "OnboardingDataObjectGroup": "uncategorized",
+    "OnbrdDataObjGrpDocCatgMap": "uncategorized",
     "OnlineSalesSettings": "settings",
     "OpportunityListFieldsLabelMapping": "uncategorized",
     "OpportunityListFieldsSelectedSettings": "settings",
@@ -1951,6 +2335,7 @@
     "PageComponentType": "uncategorized",
     "PageComponentWidth": "uncategorized",
     "PageContextVariable": "uncategorized",
+    "PaidCashFlowGrouping": "uncategorized",
     "PardotEinsteinSettings": "settings",
     "PardotSettings": "settings",
     "ParticipantRole": "uncategorized",
@@ -1992,6 +2377,8 @@
     "PermissionSetUserPermission": "permissions",
     "PermittedUsersPolicyType": "uncategorized",
     "PersonAccountOwnerPowerUser": "portals",
+    "PersonalizationTargetInfo": "uncategorized",
+    "PersonalizationTargetInfos": "uncategorized",
     "PicklistEntry": "picklists",
     "PicklistSettings": "settings",
     "PicklistValue": "picklists",
@@ -2034,6 +2421,7 @@
     "PluginType": "uncategorized",
     "PolicyAction": "policies",
     "PolicyApplicableDuration": "policies",
+    "PolicyLimitConsumptionMode": "policies",
     "PolicyRuleDefinition": "policies",
     "PolicyRuleDefinitionSet": "policies",
     "Portal": "portals",
@@ -2045,17 +2433,25 @@
     "PostTemplate": "uncategorized",
     "PredictionBuilderSettings": "settings",
     "PredictionPlatform": "ai_ml",
+    "PrefCenterFormEffectiveType": "uncategorized",
+    "PrefCenterFormEffectiveUnit": "uncategorized",
     "PresenceConfigAssignments": "omnichannel",
     "PresenceConfigProfileAssignments": "omnichannel",
     "PresenceConfigUserAssignments": "omnichannel",
     "PresenceDeclineReason": "omnichannel",
     "PresenceUserConfig": "omnichannel",
+    "PreviewType": "uncategorized",
     "PriceRule": "cpq",
     "PriceRuleAction": "cpq",
     "PriceRuleActionItem": "cpq",
     "PriceRuleCondition": "cpq",
     "PriceRuleConditionFilter": "cpq",
     "PriceRuleExecutionStage": "cpq",
+    "PricingActionParameters": "cpq",
+    "PricingElementType": "cpq",
+    "PricingProcedureOutputMap": "cpq",
+    "PricingRecipe": "cpq",
+    "PricingRecipeTableMapping": "cpq",
     "PricingStrategy": "cpq",
     "PrimaryTabComponents": "uncategorized",
     "PrincipalAuthenticationLevel": "uncategorized",
@@ -2064,6 +2460,12 @@
     "PrivacyOrgConfigType": "data_privacy",
     "PrivacySettings": "settings",
     "PrmCoreSettings": "settings",
+    "ProcedureOutputResolution": "uncategorized",
+    "ProcedurePlanCriterion": "uncategorized",
+    "ProcedurePlanDefinition": "uncategorized",
+    "ProcedurePlanDefinitionVersion": "uncategorized",
+    "ProcedurePlanOption": "uncategorized",
+    "ProcedurePlanSection": "uncategorized",
     "ProcessFlowMigration": "flows",
     "ProcessSubmitterType": "uncategorized",
     "ProductAttrDisplayConfig": "commerce",
@@ -2072,6 +2474,8 @@
     "ProductCatalogManagementSettings": "settings",
     "ProductConfiguratorSettings": "settings",
     "ProductDiscoverySettings": "settings",
+    "ProductFamilyUsage": "commerce",
+    "ProductFamilyUsageType": "commerce",
     "ProductGrouping": "commerce",
     "ProductSettings": "settings",
     "ProductSpecificationRecType": "commerce",
@@ -2103,6 +2507,8 @@
     "ProfileSessionSetting": "permissions",
     "ProfileTabVisibility": "permissions",
     "ProfileUserPermission": "permissions",
+    "ProgramExtContentDefProvider": "uncategorized",
+    "ProgramTaskDefCategory": "uncategorized",
     "Prompt": "ai_ml",
     "PromptDisplayPosition": "ai_ml",
     "PromptDisplayType": "ai_ml",
@@ -2129,6 +2535,8 @@
     "PurchaseOrderMgmtSettings": "settings",
     "PushNotification": "uncategorized",
     "PushServiceType": "uncategorized",
+    "QualifierType": "uncategorized",
+    "QualifierValue": "uncategorized",
     "QualityManagementSettings": "settings",
     "QuestionRestriction": "uncategorized",
     "Queue": "batch",
@@ -2182,12 +2590,19 @@
     "RecordActionRecommendation": "record_actions",
     "RecordActionSelectableItem": "record_actions",
     "RecordActionType": "record_actions",
+    "RecordAggregationDefinition": "record_actions",
+    "RecordAggregationDefinitionAggregationType": "record_actions",
+    "RecordAggregationDefinitionStatus": "record_actions",
+    "RecordAggregationJoinCondition": "record_actions",
+    "RecordAggregationJoinConditionType": "record_actions",
+    "RecordAggregationObject": "record_actions",
     "RecordAlertCategory": "record_actions",
     "RecordAlertCategoryTranslation": "record_actions",
     "RecordAlertDataSource": "record_actions",
     "RecordAlertDataSourceType": "record_actions",
     "RecordAlertTemplate": "record_actions",
     "RecordAlertTemplateTranslation": "record_actions",
+    "RecordCompanionSettings": "settings",
     "RecordEditabilityType": "record_actions",
     "RecordPageSettings": "settings",
     "RecordSourceType": "record_actions",
@@ -2196,20 +2611,32 @@
     "RecordTypePicklistValue": "record_actions",
     "RecordTypeTranslation": "record_actions",
     "RedirectWhitelistUrl": "network_security",
+    "ReferenceWorkflowType": "uncategorized",
     "ReferencedDashboard": "uncategorized",
     "ReferralIntakeConfiguration": "uncategorized",
     "ReferralManagementSettings": "settings",
     "ReferralMarketingConfig": "uncategorized",
     "ReferralMarketingSettings": "settings",
+    "ReferralReceiverConfiguration": "uncategorized",
     "RefreshTokenPolicyType": "uncategorized",
     "RegionFlagStatus": "uncategorized",
     "RegisteredExternalService": "integration",
     "RegistryProviderType": "uncategorized",
+    "RegltCntntActnDef": "uncategorized",
+    "RegltCntntActnTgtDef": "uncategorized",
+    "RegltCntntPolicyDef": "uncategorized",
+    "RegltCntntProcDef": "uncategorized",
+    "RegltCntntProcStsDef": "uncategorized",
+    "RegltCntntRoleDef": "uncategorized",
+    "RegltCntntRoleType": "uncategorized",
+    "RegltCntntStsDef": "uncategorized",
+    "RegltCntntTypeRoleDef": "uncategorized",
     "RegulatoryStatus": "uncategorized",
     "RelatedContent": "related_records",
     "RelatedContentItem": "related_records",
     "RelatedList": "layouts",
     "RelatedListItem": "layouts",
+    "RelatedOnboardingDataObjRole": "related_records",
     "RelatedRecordAccessDef": "related_records",
     "RelatedRecordAccessDefShareTo": "related_records",
     "RelatedRecordAccessDefStatus": "related_records",
@@ -2275,10 +2702,14 @@
     "ReputationLevels": "reputation",
     "ReputationPointsRule": "reputation",
     "ReputationPointsRules": "reputation",
+    "ResourceInitializationType": "field_mappings",
     "ResourceTransform": "field_mappings",
     "ResponseFormatInvocableActionType": "uncategorized",
     "RestrictionRule": "permissions",
     "RetailExecutionSettings": "settings",
+    "RetrievalSummaryDefField": "uncategorized",
+    "RetrievalSummaryDefObject": "uncategorized",
+    "RetrievalSummaryDefinition": "uncategorized",
     "RetrieveMessage": "uncategorized",
     "RetrieveRequest": "metadata_api",
     "RetrieveResult": "metadata_api",
@@ -2306,6 +2737,7 @@
     "RunTestsResult": "uncategorized",
     "RuntimeStatus": "uncategorized",
     "SControlContentSource": "uncategorized",
+    "SalesAgreementSettings": "settings",
     "SalesBotsSettings": "settings",
     "SalesCloudSurfacesSettings": "settings",
     "SalesDealAgentSettings": "settings",
@@ -2329,10 +2761,14 @@
     "ScheduledRecommendation": "uncategorized",
     "ScheduledRecommendationDetail": "uncategorized",
     "SchedulingCategory": "scheduling",
+    "SchedulingMode": "scheduling",
     "SchedulingObjective": "scheduling",
     "SchedulingObjectiveParameter": "scheduling",
     "SchedulingObjectiveType": "scheduling",
     "SchedulingParameterKey": "scheduling",
+    "SchedulingPolicy": "scheduling",
+    "SchedulingPolicyObjective": "scheduling",
+    "SchedulingPolicyRule": "scheduling",
     "SchedulingRecipeSetting": "scheduling",
     "SchedulingRecipeSettings": "settings",
     "SchedulingRule": "scheduling",
@@ -2344,6 +2780,9 @@
     "ScontrolTranslation": "uncategorized",
     "ScopedAccess": "uncategorized",
     "ScopedAccessRule": "uncategorized",
+    "ScoreCategory": "uncategorized",
+    "ScoreCategoryCalcInsight": "uncategorized",
+    "ScoreRangeClassification": "uncategorized",
     "ScratchOrgSettings": "settings",
     "ScreenLockTimeout": "uncategorized",
     "SearchCriteriaConfiguration": "search",
@@ -2359,8 +2798,13 @@
     "SearchLayouts": "objects",
     "SearchOrgWideFieldConfig": "search",
     "SearchOrgWideObjectConfig": "search",
+    "SearchResultActionConfig": "search",
+    "SearchResultActionScope": "search",
+    "SearchResultActionType": "search",
+    "SearchResultActionVisibility": "search",
     "SearchSettings": "settings",
     "SearchSettingsByObject": "search",
+    "SearchableObjDataSyncInfo": "search",
     "SecondaryTelephonyProvider": "call_center",
     "SecurityAgentSettings": "settings",
     "SecurityCustomBaseline": "uncategorized",
@@ -2369,6 +2813,7 @@
     "SecuritySignalSourceDef": "uncategorized",
     "SecuritySignalStatus": "uncategorized",
     "SecuritySignalWorkspace": "uncategorized",
+    "SelfServiceSettings": "settings",
     "SelfSvcPortalTopic": "experience",
     "SelfSvcPortalTopicItem": "uncategorized",
     "SelfSvcPortalTopicProfile": "uncategorized",
@@ -2405,10 +2850,15 @@
     "ServiceMgmtKnwlgArtclConfig": "service_cloud",
     "ServiceMgmtKnwlgArtclConfigSettings": "settings",
     "ServicePresenceStatus": "service_catalog",
+    "ServiceProcess": "service_catalog",
+    "ServiceProcessAttribute": "service_catalog",
     "ServiceProcessAttributeTranslation": "service_catalog",
+    "ServiceProcessDependency": "service_catalog",
+    "ServiceProcessItemGroup": "service_catalog",
     "ServiceProcessItemGroupTranslation": "service_catalog",
     "ServiceProcessSettings": "settings",
     "ServiceRepAssistantSettings": "settings",
+    "ServiceScheduleConfig": "service_catalog",
     "ServiceSetupAssistantSettings": "settings",
     "SessionSecurityLevel": "uncategorized",
     "SessionSettings": "settings",
@@ -2431,6 +2881,7 @@
     "SharingTerritoryRule": "permissions",
     "SidebarComponent": "uncategorized",
     "SingleSignOnSettings": "settings",
+    "Site": "experience",
     "SiteClickjackProtectionLevel": "experience",
     "SiteDotCom": "experience",
     "SiteIframeWhiteListUrl": "experience",
@@ -2453,6 +2904,11 @@
     "SourceSystemFieldRole": "uncategorized",
     "SourceTrackingSettings": "settings",
     "SpiffSettings": "settings",
+    "SrvcMgmtCollabAppChannelType": "uncategorized",
+    "SrvcMgmtCollabAppFldDef": "uncategorized",
+    "SrvcMgmtCollabAppObjDef": "uncategorized",
+    "SrvcMgmtCollabAppRefObjType": "uncategorized",
+    "SrvcMgmtObjCollabAppCnfg": "uncategorized",
     "StandardFieldTranslation": "translations",
     "StandardValue": "objects",
     "StandardValueSet": "objects",
@@ -2462,6 +2918,7 @@
     "StaticDynamicValMapping": "mappings",
     "StaticResource": "apex",
     "StaticResourceCacheControl": "uncategorized",
+    "StationaryAssetType": "uncategorized",
     "StatisticalDealInsightsSettings": "settings",
     "StatusCode": "uncategorized",
     "StatusFieldMappingType": "uncategorized",
@@ -2470,6 +2927,7 @@
     "StepDefType": "uncategorized",
     "StepRejectBehaviorType": "uncategorized",
     "StepStandardActionType": "uncategorized",
+    "StnryAssetEnvSrcCnfg": "uncategorized",
     "StockRotationSettings": "settings",
     "StorageType": "uncategorized",
     "StrategyAction": "nba",
@@ -2523,11 +2981,18 @@
     "SurfaceType": "uncategorized",
     "SurveyQuestionType": "uncategorized",
     "SurveySettings": "settings",
+    "SustainabilityUom": "uncategorized",
+    "SustnUomConversion": "uncategorized",
     "SvcCatalogCategory": "service_catalog",
     "SvcCatalogFilterCondition": "service_catalog",
     "SvcCatalogFilterCriteria": "service_catalog",
     "SvcCatalogFulfillFlowItem": "service_catalog",
     "SvcCatalogFulfillmentFlow": "service_catalog",
+    "SvcCatalogItemAttrDataType": "service_catalog",
+    "SvcCatalogItemDependencyType": "service_catalog",
+    "SvcCatalogItemUsageType": "service_catalog",
+    "SvcCtlgItemAttrAttributeType": "service_catalog",
+    "SvcCtlgItemDpndProcType": "service_catalog",
     "SynchronizeSetting": "uncategorized",
     "SynchronizeSettings": "settings",
     "SynonymDictionary": "search",
@@ -2540,8 +3005,11 @@
     "TagProperty": "uncategorized",
     "TagSet": "uncategorized",
     "TargetEntityMatchType": "uncategorized",
+    "TargetTokenItemObject": "uncategorized",
+    "TargetTokenObject": "uncategorized",
     "Targets": "uncategorized",
     "TaxLocaleType": "uncategorized",
+    "TeamMemberHierarchyType": "uncategorized",
     "TelActnDefStepAttrDataType": "uncategorized",
     "TelemetryActionDefStep": "telemetry",
     "TelemetryActionDefinition": "telemetry",
@@ -2579,6 +3047,8 @@
     "TlsClientAuthCertParamType": "uncategorized",
     "TmfOutboundNotificationSettings": "settings",
     "TmshtLaborCostOptimAiSettings": "settings",
+    "TokenMappingMethodType": "uncategorized",
+    "TokenMappingType": "uncategorized",
     "TopicsForObjects": "managed_content",
     "TrailheadSettings": "settings",
     "TransactableMarketplacePrivateOfferSettings": "settings",
@@ -2611,6 +3081,9 @@
     "UiType": "ui_config",
     "UiWidgetSettings": "settings",
     "UnifiedSalesIntelligenceSettings": "settings",
+    "UnitType": "uncategorized",
+    "UnsubscribeActionType": "uncategorized",
+    "UnsubscribeInputType": "uncategorized",
     "UntrustedRedirectEnum": "uncategorized",
     "UpdateMode": "uncategorized",
     "UploadStatus": "uncategorized",
@@ -2633,6 +3106,9 @@
     "ValueSettings": "settings",
     "ValueTranslation": "uncategorized",
     "ValueTypeField": "uncategorized",
+    "VehicleAssetEmssnSrcCnfg": "industries",
+    "VehicleAssetType": "industries",
+    "Vendor": "uncategorized",
     "VendorCallCenterStatusMap": "uncategorized",
     "VfInlineScriptInjection": "uncategorized",
     "VirtualVisitComprehendServiceType": "uncategorized",
@@ -2644,11 +3120,13 @@
     "VisualizationFieldFunctionType": "visualization",
     "VisualizationFieldRoleType": "visualization",
     "VisualizationFieldType": "visualization",
+    "VoceEngmtMediaLblObjAsgnt": "uncategorized",
     "VoiceEngagementMediaFile": "voice",
     "VoiceEngagementMediaUsage": "voice",
     "VoiceEngmtMediaFileAsgnt": "voice",
     "VoiceSettings": "settings",
     "VoiceWorkflowDefinition": "voice",
+    "VoiceWorkflowVersion": "voice",
     "WarrantyLifecycleMgmtSettings": "settings",
     "WaveAnalyticAssetCollection": "analytics",
     "WaveAnalyticAssetCollectionItem": "analytics",
@@ -2712,6 +3190,7 @@
     "WorkflowTimeUnits": "automation",
     "WorkflowTriggerTypes": "automation",
     "WorkforceEngagementSettings": "settings",
+    "WorkforceManagementSettings": "settings",
     "WorkforceSchedulingSettings": "settings",
     "WorkspaceMapping": "workspace",
     "WsPermType": "uncategorized"
@@ -2726,6 +3205,11 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "AIReplyRecommendationsSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
+      "target": "AccountForecastSettings"
     },
     {
       "relationship": "Contains",
@@ -2746,6 +3230,11 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "AccountingSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
+      "target": "AcctMgrTargetSettings"
     },
     {
       "relationship": "Contains",
@@ -2826,6 +3315,11 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "AppExperienceSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
+      "target": "AppStudioSettings"
     },
     {
       "relationship": "Contains",
@@ -2920,6 +3414,11 @@
     {
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
+      "target": "ClaimFinancialSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
       "target": "ClaimMgmtFoundationEnabledSettings"
     },
     {
@@ -3001,6 +3500,11 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "CustomerDataPlatformSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
+      "target": "CustomerIntelligenceSettings"
     },
     {
       "relationship": "Contains",
@@ -3191,6 +3695,11 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "EnhancedNotesSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
+      "target": "EnhancedServiceWFMSettings"
     },
     {
       "relationship": "Contains",
@@ -3670,6 +4179,11 @@
     {
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
+      "target": "MissionforceLogisticsSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
       "target": "MissionforceSettings"
     },
     {
@@ -3915,6 +4429,11 @@
     {
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
+      "target": "RecordCompanionSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
       "target": "RecordPageSettings"
     },
     {
@@ -3946,6 +4465,11 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "RiskMgmtSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
+      "target": "SalesAgreementSettings"
     },
     {
       "relationship": "Contains",
@@ -4011,6 +4535,11 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "SecuritySettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
+      "target": "SelfServiceSettings"
     },
     {
       "relationship": "Contains",
@@ -4265,6 +4794,11 @@
     {
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
+      "target": "WorkforceManagementSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
       "target": "WorkforceSchedulingSettings"
     },
     {
@@ -4306,6 +4840,11 @@
       "relationship": "Contains",
       "source": "AIFeatureExtractor",
       "target": "FeatureInputType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AIGeneratedDescriptionEnrichment",
+      "target": "Metadata"
     },
     {
       "relationship": "Extends",
@@ -4413,6 +4952,36 @@
       "target": "AIWorksheetColumnType"
     },
     {
+      "relationship": "Contains",
+      "source": "AccountForecastFormula",
+      "target": "FormulaType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AccountForecastSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AccountForecastSettings",
+      "target": "AccountForecastFormula"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AccountForecastSettings",
+      "target": "CalculationFrequency"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AccountForecastSettings",
+      "target": "ForecastFrequency"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AccountForecastSettings",
+      "target": "ObjectMapping"
+    },
+    {
       "relationship": "Extends",
       "source": "AccountIntelligenceSettings",
       "target": "Metadata"
@@ -4454,8 +5023,43 @@
     },
     {
       "relationship": "Extends",
+      "source": "AccountingModelConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AccountingModelConfig",
+      "target": "AccountingType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AccountingModelConfig",
+      "target": "ExpectedCashFlowGrouping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AccountingModelConfig",
+      "target": "PaidCashFlowGrouping"
+    },
+    {
+      "relationship": "Extends",
       "source": "AccountingSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AcctMgrTargetSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AcctMgrTargetSettings",
+      "target": "PeriodTypes"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AcctMgrTargetSettings",
+      "target": "TeamMemberHierarchyType"
     },
     {
       "relationship": "Extends",
@@ -4654,6 +5258,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "ActivationTarget",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "ActivitiesSettings",
       "target": "Metadata"
     },
@@ -4724,6 +5333,106 @@
     },
     {
       "relationship": "Contains",
+      "source": "AdvAccountForecastFormula",
+      "target": "AdvAcctFcstFormulaType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastPeriod",
+      "target": "PeriodTypes"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AdvAccountForecastSet",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastSet",
+      "target": "AdvAcctFcstCalcFrequency"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastSet",
+      "target": "AdvAcctForecastDimension"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastSet",
+      "target": "AdvAcctFrcstDisplayGroup"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastSet",
+      "target": "AdvAcctForecastAdjPeriod"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastSet",
+      "target": "AdvAccountForecastFormula"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastSet",
+      "target": "AdvAcctForecastMeasureDef"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAccountForecastSet",
+      "target": "AdvAccForecastSetStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctForecastAdjPeriod",
+      "target": "PeriodTypes"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AdvAcctForecastDimSource",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctForecastMeasureDef",
+      "target": "AdvAcctFcstAggregationType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctForecastMeasureDef",
+      "target": "AdvAcctFcstComputationMethod"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctForecastMeasureDef",
+      "target": "AdvAcctFcstMeasureType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AdvAcctForecastPeriodGroup",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctForecastPeriodGroup",
+      "target": "AdvAccountForecastPeriod"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctForecastPeriodGroup",
+      "target": "ForecastPeriodGroupStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctFrcstDisplayGroup",
+      "target": "AdvAcctFrcstDplyGroupItem"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AdvAcctFrcstDisplayGroup",
+      "target": "AdvAcctFrcstDisplayGroupType"
+    },
+    {
+      "relationship": "Contains",
       "source": "AgentConfigAssignments",
       "target": "AgentConfigProfileAssignments"
     },
@@ -4780,6 +5489,11 @@
     {
       "relationship": "Extends",
       "source": "Ai4mSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AiAgentBundleAssignment",
       "target": "Metadata"
     },
     {
@@ -4888,6 +5602,51 @@
       "target": "Metadata"
     },
     {
+      "relationship": "Extends",
+      "source": "AiBundle",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AiBundleVersion",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiEvaluationAgentTestCaseInput",
+      "target": "AiEvalCopilotTestCaseCntxtVar"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiEvaluationAgentTestCaseInput",
+      "target": "AiEvalCopilotTestCaseConv"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AiEvaluationDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiEvaluationDefinition",
+      "target": "AiEvaluationTestCase"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiEvaluationExpectation",
+      "target": "AiEvaluationTestCaseCritParam"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiEvaluationTestCase",
+      "target": "AiEvaluationExpectation"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiEvaluationTestCase",
+      "target": "AiEvaluationAgentTestCaseInput"
+    },
+    {
       "relationship": "Contains",
       "source": "AiPlannerSurfOtbdRouteDef",
       "target": "OutboundRouteType"
@@ -4984,6 +5743,41 @@
     },
     {
       "relationship": "Contains",
+      "source": "AiTestCase",
+      "target": "AiTestCaseInput"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiTestCase",
+      "target": "AiScorer"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiTestCaseInput",
+      "target": "AiTestCaseContextVar"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiTestCaseInput",
+      "target": "AiTestCaseConvHistory"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiTestCaseInput",
+      "target": "AiTestCasePromptInput"
+    },
+    {
+      "relationship": "Extends",
+      "source": "AiTestingDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AiTestingDefinition",
+      "target": "AiTestCase"
+    },
+    {
+      "relationship": "Contains",
       "source": "AllowedDomains",
       "target": "Domain"
     },
@@ -5051,6 +5845,11 @@
       "relationship": "Contains",
       "source": "AnalyticsDashboard",
       "target": "AnalyticsWorkspaceAsset"
+    },
+    {
+      "relationship": "Contains",
+      "source": "AnalyticsDashboard",
+      "target": "AnalyticsDashboardType"
     },
     {
       "relationship": "Contains",
@@ -18398,9 +19197,39 @@
       "target": "ConnectedAppType"
     },
     {
+      "relationship": "Extends",
+      "source": "AppStudioSettings",
+      "target": "Metadata"
+    },
+    {
       "relationship": "Contains",
       "source": "AppWorkspaceConfig",
       "target": "WorkspaceMapping"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ApplicationRecordTypeConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ApplicationRecordTypeConfig",
+      "target": "ApplicationObjectName"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ApplicationRecordTypeConfig",
+      "target": "ApplicationUsageType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ApplicationSubtypeDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ApplicationSubtypeDefinition",
+      "target": "AppDomainUsageType"
     },
     {
       "relationship": "Extends",
@@ -18629,6 +19458,11 @@
     },
     {
       "relationship": "Contains",
+      "source": "Audience",
+      "target": "PersonalizationTargetInfos"
+    },
+    {
+      "relationship": "Contains",
       "source": "AudienceCriteria",
       "target": "AudienceCriterion"
     },
@@ -18744,6 +19578,431 @@
     },
     {
       "relationship": "Extends",
+      "source": "BatchCalcJobAbstractMetadataValue",
+      "target": "DpeToRecipeTranslateAbstractMetadataValue"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobActivity",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobActivity",
+      "target": "BatchCalcJobActivityType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobAggregate",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobAggregate",
+      "target": "BatchCalcJobAggregateField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobAggregateField",
+      "target": "BatchCalcJobAggregateFunction"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobAtomicWriteback",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobAtomicWriteback",
+      "target": "BatchCalcJobAtomicWritebackRelationship"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobCustomNode",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobCustomNode",
+      "target": "BatchCalcJobCustomNodeParameter"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobDatasource",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDatasource",
+      "target": "BatchCalcJobCSVDelimiter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDatasource",
+      "target": "BatchCalcJobDatasourceField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDatasource",
+      "target": "BatchCalcJobFileSource"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDatasource",
+      "target": "BatchCalcJobSubtype"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDatasource",
+      "target": "BatchCalcJobDatasourceType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDatasourceField",
+      "target": "BatchCalcJobDataType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobActivity"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobAggregate"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobUnion"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobAtomicWriteback"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "CurrencyConversion"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobCustomNode"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobDatasource"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobDefRunMode"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobDefType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "ExecutionPlatformObjectType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "ExecutionPlatformType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobFilter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobForecast"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobHierarchyPath"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobSourceJoin"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcProcessType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchJobDefinitionStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobStep"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "CurrencyIsoCode"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobTransform"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobDefinition",
+      "target": "BatchCalcJobWritebackObject"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobFilter",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobFilter",
+      "target": "BatchCalcJobFilterCriteria"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobFilterCriteria",
+      "target": "BatchCalcJobFilterOperator"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobForecast",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobForecast",
+      "target": "BatchCalcJobFrcstAccuracy"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobForecast",
+      "target": "BtchCalcJobFrcstAggrFld"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobForecast",
+      "target": "BatchCalcJobFrcstModel"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobForecast",
+      "target": "BatchCalcJobFrcstPeriodType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobForecast",
+      "target": "BatchCalcJobFrcstGrpFld"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobForecast",
+      "target": "BatchCalcJobFrcstSeasonality"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobHierarchyPath",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobHierarchyPath",
+      "target": "BatchCalcJobHierarchyPathAggregateField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobHierarchyPathAggregateField",
+      "target": "BatchCalcJobHierPathAggrFunc"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobOrderByField",
+      "target": "BatchCalcJobOrderType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobParameter",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobParameter",
+      "target": "BatchCalcJobParameterDataType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobSourceJoin",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobSourceJoin",
+      "target": "BatchCalcJobJoinResultField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobSourceJoin",
+      "target": "BatchCalcJobJoinKey"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobSourceJoin",
+      "target": "BatchCalcJobSourceJoinType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobStep",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobStep",
+      "target": "BatchCalcJobStepProcNode"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobTransform",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobTransform",
+      "target": "BatchCalcJobTransformDroppedField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobTransform",
+      "target": "BatchCalcJobTransformAddedField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobTransform",
+      "target": "BatchCalcJobOrderByField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobTransform",
+      "target": "BatchCalcJobTransformType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobTransformAddedField",
+      "target": "BatchCalcJobDataType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobUnion",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobWritebackMapping",
+      "target": "BatchCalcJobWritebackKeyType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchCalcJobWritebackObject",
+      "target": "BatchCalcJobAbstractMetadataValue"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobWritebackObject",
+      "target": "BatchCalcJobWritebackMapping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobWritebackObject",
+      "target": "BatchCalcJobWbJsonStructType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobWritebackObject",
+      "target": "BatchCalcJobWritebackOpn"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobWritebackObject",
+      "target": "BatchCalcJobWritebackType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchCalcJobWritebackObject",
+      "target": "BatchCalcJobWbTargetObjCateg"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchDataSource",
+      "target": "DataSourceType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchDataSource",
+      "target": "BatchDataSrcFilterCriteria"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchDataSource",
+      "target": "BatchDataSourceOrderField"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BatchProcessJobDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BatchProcessJobDefinition",
+      "target": "BatchDataSource"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BenefitAction",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BenefitAction",
+      "target": "BenefitActionParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BenefitActionParameter",
+      "target": "BenefitActionDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BenefitActionParameter",
+      "target": "BenefitActionParameterValue"
+    },
+    {
+      "relationship": "Extends",
       "source": "BillingSettings",
       "target": "Metadata"
     },
@@ -18751,6 +20010,16 @@
       "relationship": "Extends",
       "source": "BlacklistedConsumer",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "BldgEnrgyIntensityCnfg",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BldgEnrgyIntensityCnfg",
+      "target": "BuildingEnergyIntensityType"
     },
     {
       "relationship": "Extends",
@@ -19239,6 +20508,11 @@
     },
     {
       "relationship": "Contains",
+      "source": "BtchCalcJobFrcstAggrFld",
+      "target": "BatchCalcJobAggregateFunction"
+    },
+    {
+      "relationship": "Contains",
       "source": "BundleInstallOptions",
       "target": "BundleInstallOptionsPolling"
     },
@@ -19314,6 +20588,16 @@
     },
     {
       "relationship": "Extends",
+      "source": "BusinessProcessTypeDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "BusinessProcessTypeDefinition",
+      "target": "AppDomainUsageType"
+    },
+    {
+      "relationship": "Extends",
       "source": "BusinessValueMetricsSettings",
       "target": "Metadata"
     },
@@ -19361,6 +20645,11 @@
       "relationship": "Contains",
       "source": "CMSConnectSource",
       "target": "CMSConnectionSourceType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "CalculatedInsight",
+      "target": "Metadata"
     },
     {
       "relationship": "Extends",
@@ -19644,8 +20933,33 @@
     },
     {
       "relationship": "Extends",
+      "source": "ClaimCoverageProdtProcDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ClaimCoverageProdtProcDef",
+      "target": "CCRDType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ClaimFinancialSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "ClaimMgmtFoundationEnabledSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ClauseCatgConfiguration",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ClauseCatgConfiguration",
+      "target": "ClmCategoryUsageType"
     },
     {
       "relationship": "Extends",
@@ -19686,6 +21000,11 @@
       "relationship": "Contains",
       "source": "CnfgItemAttrDef",
       "target": "CIAttributeDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "CnfgItemAttrDef",
+      "target": "CnfgItemAttrDefMatchingType"
     },
     {
       "relationship": "Extends",
@@ -19749,6 +21068,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "CnfgItmAstSyncRule",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "CnfgItmTypAttrSrcRcnRule",
       "target": "Metadata"
     },
@@ -19791,6 +21115,21 @@
       "relationship": "Extends",
       "source": "CnfgItmTypSrcRcnRule",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "CnfgMgmtAssetStsQual",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "CnfgMgmtAssetStsQual",
+      "target": "QualifierType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "CnfgMgmtAssetStsQual",
+      "target": "QualifierValue"
     },
     {
       "relationship": "Extends",
@@ -19860,6 +21199,11 @@
     {
       "relationship": "Extends",
       "source": "CollectionsDashboardSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "CommBlockOutTime",
       "target": "Metadata"
     },
     {
@@ -20114,6 +21458,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "ComputeApp",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "ConnectedApp",
       "target": "Metadata"
     },
@@ -20236,6 +21585,96 @@
       "relationship": "Extends",
       "source": "ConnectedAppSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormDef",
+      "target": "ContactPointType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormDef",
+      "target": "PrefCenterFormEffectiveType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormDef",
+      "target": "PrefCenterFormEffectiveUnit"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormDef",
+      "target": "FormInputType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormDef",
+      "target": "ConsentPrefCstmzFormItem"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormDef",
+      "target": "UnsubscribeActionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormDef",
+      "target": "UnsubscribeInputType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPrefCstmzFormItem",
+      "target": "ConsentPrefCstmzFormItemType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormCmpnt",
+      "target": "ConsentPrefFormCmpntAttr"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormCmpnt",
+      "target": "ConsentPrefFormCmpntType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ConsentPreferenceFormDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormDef",
+      "target": "ConsentPrefFormAllowedDmn"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormDef",
+      "target": "ConsentPreferenceFormType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormDef",
+      "target": "ConsentPreferenceFormVer"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormSect",
+      "target": "ConsentPrefFormCmpntAttr"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormSect",
+      "target": "ConsentPreferenceFormCmpnt"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormVer",
+      "target": "ConsentPrefCstmzFormDef"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ConsentPreferenceFormVer",
+      "target": "ConsentPreferenceFormSect"
     },
     {
       "relationship": "Extends",
@@ -20371,6 +21810,126 @@
       "relationship": "Contains",
       "source": "ContentWorkspacePermission",
       "target": "WsPermType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextAttrHydrationDetail",
+      "target": "ContextAttrHydrationDetail"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextAttribute",
+      "target": "ContextTag"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextAttribute",
+      "target": "ContextAttributeDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextAttribute",
+      "target": "ContextAttributeFieldType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextAttributeMapping",
+      "target": "ContextAttrHydrationDetail"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextAttributeMapping",
+      "target": "CtxAttrHydrationCtx"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ContextDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextDefinition",
+      "target": "ContextDefinitionReference"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextDefinition",
+      "target": "ContextDefinitionVersion"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextDefinitionTfrm",
+      "target": "ContextTfrmSourceType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextDefinitionVersion",
+      "target": "ContextDefinitionFilter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextDefinitionVersion",
+      "target": "ContextDefinitionTfrm"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextDefinitionVersion",
+      "target": "ContextMapping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextDefinitionVersion",
+      "target": "ContextNode"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextMapping",
+      "target": "ContextMappingIntent"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextMapping",
+      "target": "ContextNodeMapping"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ContextMappingConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextMappingConfig",
+      "target": "ContextMappingConfigUsageType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextMappingIntent",
+      "target": "ContextMappingIntentType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextNode",
+      "target": "ContextAttribute"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextNode",
+      "target": "ContextNodeAttrDictionary"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextNode",
+      "target": "ContextTag"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextNodeMapping",
+      "target": "ContextAttributeMapping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ContextNodeMapping",
+      "target": "ContextNodeAttrDictionary"
     },
     {
       "relationship": "Extends",
@@ -21414,7 +22973,17 @@
     },
     {
       "relationship": "Extends",
+      "source": "CustomerIntelligenceSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "CustomizablePropensityScoringSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "D360",
       "target": "Metadata"
     },
     {
@@ -21609,6 +23178,16 @@
     },
     {
       "relationship": "Extends",
+      "source": "DataAction",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DataActionTarget",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "DataCalcInsightTemplate",
       "target": "Metadata"
     },
@@ -21764,6 +23343,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "DataGraph",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "DataImportManagementSettings",
       "target": "Metadata"
     },
@@ -21775,6 +23359,11 @@
     {
       "relationship": "Extends",
       "source": "DataKitObjectTemplate",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DataLakeObject",
       "target": "Metadata"
     },
     {
@@ -21835,6 +23424,11 @@
     {
       "relationship": "Extends",
       "source": "DataMaskSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DataModelObject",
       "target": "Metadata"
     },
     {
@@ -21919,6 +23513,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "DataStreamBundle",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "DataStreamDefinition",
       "target": "Metadata"
     },
@@ -21974,6 +23573,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "DataTransform",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "DataWeaveResource",
       "target": "MetadataWithContent"
     },
@@ -21986,6 +23590,186 @@
       "relationship": "Contains",
       "source": "DebugLevel",
       "target": "ApexLogLevel"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DecisionMatrixDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionMatrixDefinition",
+      "target": "ExpsSetProcessType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionMatrixDefinition",
+      "target": "DecisionMatrixType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionMatrixDefinition",
+      "target": "DecisionMatrixDefinitionVersion"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DecisionMatrixDefinitionVersion",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionMatrixDefinitionVersion",
+      "target": "DecisionMatrixDefinitionVersionColumn"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionMatrixDefinitionVersion",
+      "target": "DecisionMatrixDefStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionMatrixDefinitionVersionColumn",
+      "target": "DecisionMatrixColumnType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionMatrixDefinitionVersionColumn",
+      "target": "DecisionMatrixDataType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DecisionTable",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableCollectOperator"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableConditionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableDataSourceType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableFileImportVersion"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableSourceCriteria"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableDownloadStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DTRowLevelOverrideType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableExecutionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableHitPolicy"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableRefreshStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "DecisionTableUploadStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTable",
+      "target": "ExpsSetProcessType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DecisionTableDatasetLink",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableDatasetLink",
+      "target": "DecisionTblDatasetParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableFileImportVersion",
+      "target": "DecisionTableRefreshStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableFileImportVersion",
+      "target": "DecisionTableUploadStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableFileImportVersion",
+      "target": "DecisionTableStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableParameter",
+      "target": "DTParameterDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableParameter",
+      "target": "DecisionTableOperator"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableParameter",
+      "target": "DecisionTableSortType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableParameter",
+      "target": "DecisionTableParameterType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableSourceCriteria",
+      "target": "DTSourceCriteriaOperator"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DecisionTableSourceCriteria",
+      "target": "DTSourceCriteriaValueType"
     },
     {
       "relationship": "Extends",
@@ -22163,6 +23947,16 @@
       "target": "DigitalExperience"
     },
     {
+      "relationship": "Extends",
+      "source": "DigitalExperienceConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DigitalExperienceConfig",
+      "target": "Site"
+    },
+    {
       "relationship": "Contains",
       "source": "DigitalExperienceFolderShare",
       "target": "SharedWith"
@@ -22185,6 +23979,26 @@
     {
       "relationship": "Extends",
       "source": "DigitalWalletSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DisclosureDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DisclosureDefinitionVersion",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DisclosureDefinitionVersion",
+      "target": "AuthoringMode"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DisclosureType",
       "target": "Metadata"
     },
     {
@@ -22449,6 +24263,66 @@
     },
     {
       "relationship": "Extends",
+      "source": "DocumentGenerationSetting",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentGenerationSetting",
+      "target": "GenerationMechanism"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentGenerationSetting",
+      "target": "PreviewType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "DocumentTemplate",
+      "target": "MetadataWithContent"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "DocumentGenerationMechanism"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "DocumentTemplateStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "TargetTokenItemObject"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "TargetTokenObject"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "TokenMappingMethodType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "TokenMappingType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "DocumentTemplateType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "DocumentTemplate",
+      "target": "DocumentTemplateUsageType"
+    },
+    {
+      "relationship": "Extends",
       "source": "DocumentType",
       "target": "Metadata"
     },
@@ -22656,6 +24530,36 @@
       "relationship": "Extends",
       "source": "EACSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ESignatureConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ESignatureConfig",
+      "target": "ConfigType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ESignatureConfig",
+      "target": "ConfigGroup"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ESignatureConfig",
+      "target": "Vendor"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ESignatureEnvelopeConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ESignatureEnvelopeConfig",
+      "target": "Vendor"
     },
     {
       "relationship": "Extends",
@@ -23079,6 +24983,11 @@
     },
     {
       "relationship": "Contains",
+      "source": "EmbeddedServiceMessagingChannel",
+      "target": "EmbeddedServiceChatFabDisplay"
+    },
+    {
+      "relationship": "Contains",
       "source": "EmbeddedServiceQuickAction",
       "target": "EmbeddedServiceQuickActionType"
     },
@@ -23129,6 +25038,131 @@
     },
     {
       "relationship": "Extends",
+      "source": "EnablementCompetencyDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementCompetencyDef",
+      "target": "EvaluationScope"
+    },
+    {
+      "relationship": "Extends",
+      "source": "EnablementMeasureDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementMeasureDefinition",
+      "target": "EnablementMeasureSourceObjectDefinition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementMeasureDefinition",
+      "target": "EnblProgramMeasureStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementMeasureFilterDefinition",
+      "target": "EnablementFilterOperator"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementMeasureRelatedObjectDefinition",
+      "target": "EnablementMeasureFilterDefinition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementMeasureSourceObjectDefinition",
+      "target": "EnablementAggregationType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementMeasureSourceObjectDefinition",
+      "target": "EnablementMeasureFilterDefinition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementMeasureSourceObjectDefinition",
+      "target": "EnablementMeasureRelatedObjectDefinition"
+    },
+    {
+      "relationship": "Extends",
+      "source": "EnablementProgramDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramDefinition",
+      "target": "EnablementProgramSection"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramDefinition",
+      "target": "EnablementProgramTask"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramSection",
+      "target": "EnablementProgramTask"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTask",
+      "target": "EnablementProgramTaskExercise"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTask",
+      "target": "EnablementProgramTaskMilestone"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTask",
+      "target": "ProgramTaskDefCategory"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTaskExercise",
+      "target": "EnablementProgramTaskCmsContent"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTaskExercise",
+      "target": "EnablementProgramTaskCustomContent"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTaskExercise",
+      "target": "EnablementProgramTaskExternalContent"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTaskExercise",
+      "target": "EnablementProgramTaskFeedbackContent"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTaskExternalContent",
+      "target": "ProgramExtContentDefProvider"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTaskMilestone",
+      "target": "EnblCompositeMilestoneType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "EnablementProgramTaskMilestone",
+      "target": "EnablementProgramTaskMilestoneMeasure"
+    },
+    {
+      "relationship": "Extends",
+      "source": "EnblProgramTaskSubCategory",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "EncryptionKeySettings",
       "target": "Metadata"
     },
@@ -23140,6 +25174,11 @@
     {
       "relationship": "Extends",
       "source": "EnhancedNotesSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "EnhancedServiceWFMSettings",
       "target": "Metadata"
     },
     {
@@ -23344,6 +25383,276 @@
     },
     {
       "relationship": "Extends",
+      "source": "ExplainabilityActionDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExplainabilityActionDefinition",
+      "target": "ActionLogSchemaType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExplainabilityActionDefinition",
+      "target": "EASAppType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExplainabilityActionVersion",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExplainabilityMsgTemplate",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExplainabilityMsgTemplate",
+      "target": "EvaluationResult"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExplainabilityMsgTemplate",
+      "target": "ExpressionSetStepType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExplainabilityMsgTemplate",
+      "target": "ExpsSetProcessType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetAdvancedCondition",
+      "target": "ExpressionSetConditionCriteria"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetAggregation",
+      "target": "ExpsSetAggregationFunction"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetConditionCriteria",
+      "target": "ExpsSetConditionOperator"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetConditionCriteria",
+      "target": "ExpsSetValueType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetCustomElement",
+      "target": "ExpressionSetElementParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDecisionTable",
+      "target": "ExpressionSetElementParameter"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExpressionSetDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ExpsSetExecutionMode"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ExpsSetExecutionScale"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ExpsSetInterfaceSourceType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ExpsSetProcessType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ResourceInitializationType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ExpsSetType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ExpsSetUsageSubtype"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinition",
+      "target": "ExpressionSetDefinitionVersion"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExpressionSetDefinitionVersion",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinitionVersion",
+      "target": "ExpsSetInterfaceSourceType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinitionVersion",
+      "target": "ExpsSetProcessType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinitionVersion",
+      "target": "ExpsSetStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinitionVersion",
+      "target": "ExpressionSetStep"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetDefinitionVersion",
+      "target": "ExpressionSetVariable"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetElementParameter",
+      "target": "ExpsSetValueType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExpressionSetMessageToken",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExpressionSetObjectAlias",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetObjectAlias",
+      "target": "ExpsSetObjectDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetObjectAlias",
+      "target": "ExpressionSetObjectAliasField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetObjectAlias",
+      "target": "ExpsSetProcessType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetObjectAliasField",
+      "target": "ExpsSetDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "BusinessKnowledgeModel"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpressionSetAdvancedCondition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpressionSetAggregation"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpressionSetAssignment"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpressionSetConditionExpression"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpressionSetCustomElement"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpressionSetDecisionTable"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExplainabilityMessageTemplateTokenMapping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpsSetStepType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetStep",
+      "target": "ExpressionSetSubExpression"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetSubExpression",
+      "target": "ExpressionSetElementParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetVariable",
+      "target": "ExpsSetDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetVariable",
+      "target": "ExpressionSetVariableField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetVariable",
+      "target": "ExpsSetVariableLookupType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetVariable",
+      "target": "ExpsSetVariableType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetVariableField",
+      "target": "ExpsSetDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetVariableField",
+      "target": "ExpressionSetVariableField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExpressionSetVariableField",
+      "target": "ExpsSetVariableLookupType"
+    },
+    {
+      "relationship": "Extends",
       "source": "ExtConvParticipantIntegDef",
       "target": "Metadata"
     },
@@ -23386,6 +25695,21 @@
       "relationship": "Contains",
       "source": "ExtendedErrorDetails",
       "target": "ExtendedErrorCode"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExternalAIModel",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExternalAIModel",
+      "target": "ApplicationSourceType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ExternalAIModel",
+      "target": "ExternalModelStatus"
     },
     {
       "relationship": "Extends",
@@ -23566,6 +25890,11 @@
       "relationship": "Contains",
       "source": "ExternalServiceRegistration",
       "target": "ExternalServiceRegistrationProviderType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ExternalStoragePrvdConfig",
+      "target": "Metadata"
     },
     {
       "relationship": "Contains",
@@ -24020,6 +26349,16 @@
     {
       "relationship": "Contains",
       "source": "FinancialAppUiTabCpntConfig",
+      "target": "FinancialAppComponentType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "FinancialClientComponentConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "FinancialClientComponentConfig",
       "target": "FinancialAppComponentType"
     },
     {
@@ -26904,6 +29243,16 @@
     },
     {
       "relationship": "Extends",
+      "source": "FuelType",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "FuelTypeSustnUom",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "FulfillmentStepType",
       "target": "Metadata"
     },
@@ -26966,6 +29315,56 @@
       "relationship": "Contains",
       "source": "GenAiPlannerAttrMapping",
       "target": "AttributeMappingType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "GenAiPlannerBundle",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "GenAiPlannerAttrMapping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "GenAiPlannerFunctionDef"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "GenAiPlugin"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "GenAiFunction"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "AiPlannerSurfaceDef"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "PlannerType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "GenAiPlannerRuleExprAsgn"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "GenAiPlannerRuleExprDef"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GenAiPlannerBundle",
+      "target": "AiPlannerVoiceDef"
     },
     {
       "relationship": "Contains",
@@ -27055,6 +29454,51 @@
     {
       "relationship": "Extends",
       "source": "GeocodeSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "GlobalConsentDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "GlobalConsentExtendedAttribute",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GlobalConsentExtendedAttribute",
+      "target": "ExtendedAttributeType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GlobalConsentExtendedAttribute",
+      "target": "ExtendedFieldType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "GlobalConsentManagementLayout",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GlobalConsentManagementLayout",
+      "target": "GlblConsentMgmtConsentType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "GlobalConsentPurpose",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "GlobalConsentPurpose",
+      "target": "GlblConsentMgmtConsentType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "GlobalConsentStatus",
       "target": "Metadata"
     },
     {
@@ -27164,12 +29608,27 @@
     },
     {
       "relationship": "Extends",
+      "source": "Icon",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "Icon",
+      "target": "IconUsageType"
+    },
+    {
+      "relationship": "Extends",
       "source": "IdeasSettings",
       "target": "Metadata"
     },
     {
       "relationship": "Extends",
       "source": "IdentityProviderSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "IdentityResolution",
       "target": "Metadata"
     },
     {
@@ -27479,6 +29938,16 @@
     },
     {
       "relationship": "Extends",
+      "source": "InsPlcyLimitConsumptionRule",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "InsPlcyLimitConsumptionRule",
+      "target": "PolicyLimitConsumptionMode"
+    },
+    {
+      "relationship": "Extends",
       "source": "InsPlcyLineOfBusConfig",
       "target": "Metadata"
     },
@@ -27571,6 +30040,26 @@
       "relationship": "Contains",
       "source": "IntegrationProcedureElementPropertySetConfig",
       "target": "IntegrationProcedurePropertySetConfig"
+    },
+    {
+      "relationship": "Contains",
+      "source": "IntegrationProviderAttr",
+      "target": "AttrDataType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "IntegrationProviderDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "IntegrationProviderDef",
+      "target": "IntegrationProviderAttr"
+    },
+    {
+      "relationship": "Contains",
+      "source": "IntegrationProviderDef",
+      "target": "DefinitionType"
     },
     {
       "relationship": "Extends",
@@ -27914,6 +30403,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "LearningItemType",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "Letterhead",
       "target": "Metadata"
     },
@@ -27951,6 +30445,46 @@
       "relationship": "Extends",
       "source": "LicensingSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LifeSciConfigAssignment",
+      "target": "LifeSciAssignmentLevel"
+    },
+    {
+      "relationship": "Extends",
+      "source": "LifeSciConfigCategory",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LifeSciConfigCategory",
+      "target": "LifeSciConfigCategoryType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LifeSciConfigCategory",
+      "target": "LifeSciCategoryType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LifeSciConfigFieldValue",
+      "target": "LifeSciConfigFieldDataType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "LifeSciConfigRecord",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LifeSciConfigRecord",
+      "target": "LifeSciConfigAssignment"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LifeSciConfigRecord",
+      "target": "LifeSciConfigFieldValue"
     },
     {
       "relationship": "Extends",
@@ -28213,6 +30747,11 @@
       "target": "TranslationAspect"
     },
     {
+      "relationship": "Extends",
+      "source": "LocationUse",
+      "target": "Metadata"
+    },
+    {
       "relationship": "Contains",
       "source": "LogInfo",
       "target": "LogCategory"
@@ -28241,6 +30780,116 @@
       "relationship": "Contains",
       "source": "LookupFilter",
       "target": "FilterItem"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcess",
+      "target": "LoyaltyPgmProcExecutionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcess",
+      "target": "LoyaltyProgramProcessParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcess",
+      "target": "LoyaltyProgramProcessRule"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcess",
+      "target": "LoyaltyPgmProcStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessAction",
+      "target": "LoyaltyProgramProcessActionParameter"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessAction",
+      "target": "LoyaltyPgmProcActionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessAction",
+      "target": "LoyaltyPgmProcCrudActType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessActionParameter",
+      "target": "LoyaltyPgmProcActParamOper"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessActionParameter",
+      "target": "LoyaltyPgmProcActParamType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessCondition",
+      "target": "LoyaltyProgramProcessConditionFilterCriteria"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessCondition",
+      "target": "LoyaltyPgmProcRuleType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessConditionFilterCriteria",
+      "target": "LoyaltyPgmProcCondOperator"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessConditionFilterCriteria",
+      "target": "LoyaltyPgmProcCondType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessParameter",
+      "target": "LoyaltyProgramProcessCondition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessParameter",
+      "target": "LoyaltyPgmProcParmDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessParameter",
+      "target": "LoyaltyPgmProcParmType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessRule",
+      "target": "LoyaltyProgramProcessAction"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessRule",
+      "target": "LoyaltyProgramProcessCondition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessRule",
+      "target": "LoyaltyPgmProcRuleStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramProcessRule",
+      "target": "LoyaltyProgramProcessRuleStepMapping"
+    },
+    {
+      "relationship": "Extends",
+      "source": "LoyaltyProgramSetup",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LoyaltyProgramSetup",
+      "target": "LoyaltyProgramProcess"
     },
     {
       "relationship": "Contains",
@@ -28349,6 +30998,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "MailAppOwaWhitelist",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "MailMergeSettings",
       "target": "Metadata"
     },
@@ -28409,6 +31063,16 @@
     },
     {
       "relationship": "Extends",
+      "source": "MarketSegment",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "MarketSegmentActivation",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "MarketSegmentDefinition",
       "target": "Metadata"
     },
@@ -28416,6 +31080,26 @@
       "relationship": "Contains",
       "source": "MarketSegmentDefinition",
       "target": "MarketSegmentType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "MarketingAppExtActivity",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "MarketingAppExtension",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "MarketingAppExtension",
+      "target": "MarketingAppExtAction"
+    },
+    {
+      "relationship": "Contains",
+      "source": "MarketingAppExtension",
+      "target": "MarketingAppExtActivity"
     },
     {
       "relationship": "Extends",
@@ -28689,6 +31373,26 @@
     },
     {
       "relationship": "Extends",
+      "source": "MfgProgramTemplate",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "MfgProgramTemplate",
+      "target": "MfgProgramTemplateItem"
+    },
+    {
+      "relationship": "Contains",
+      "source": "MfgProgramTemplate",
+      "target": "MfgProgramTemplateStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "MfgProgramTemplateItem",
+      "target": "MfgProgramTransformationType"
+    },
+    {
+      "relationship": "Extends",
       "source": "MfgServiceConsoleSettings",
       "target": "Metadata"
     },
@@ -28716,6 +31420,11 @@
       "relationship": "Contains",
       "source": "MiniLayout",
       "target": "RelatedListItem"
+    },
+    {
+      "relationship": "Extends",
+      "source": "MissionforceLogisticsSettings",
+      "target": "Metadata"
     },
     {
       "relationship": "Extends",
@@ -28981,6 +31690,11 @@
       "relationship": "Contains",
       "source": "MobileApplicationDetail",
       "target": "DevicePlatformType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "MobileSecurityAssignment",
+      "target": "Metadata"
     },
     {
       "relationship": "Extends",
@@ -29363,6 +32077,41 @@
       "target": "Metadata"
     },
     {
+      "relationship": "Contains",
+      "source": "NtfcnChannelDef",
+      "target": "NtfcnChannelActionDef"
+    },
+    {
+      "relationship": "Contains",
+      "source": "NtfcnChannelDef",
+      "target": "NtfcnChannelCont"
+    },
+    {
+      "relationship": "Contains",
+      "source": "NtfcnChannelDef",
+      "target": "NtfcnChannelRec"
+    },
+    {
+      "relationship": "Contains",
+      "source": "NtfcnCriteria",
+      "target": "NtfcnCondition"
+    },
+    {
+      "relationship": "Extends",
+      "source": "NtfcnDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "NtfcnDefinition",
+      "target": "NtfcnCriteria"
+    },
+    {
+      "relationship": "Contains",
+      "source": "NtfcnDefinition",
+      "target": "NtfcnChannelDef"
+    },
+    {
       "relationship": "Extends",
       "source": "OauthCustomScope",
       "target": "Metadata"
@@ -29386,6 +32135,41 @@
       "relationship": "Contains",
       "source": "OauthTokenExchangeHandler",
       "target": "OauthTokenExchHandlerApp"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ObjIntegProviderDefMapping",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ObjectFieldValueMapping",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ObjectFieldValueMapping",
+      "target": "ObjFldValMapUsageType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ObjectHierarchyRelationship",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ObjectHierarchyRelationship",
+      "target": "ObjectMapping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ObjectHierarchyRelationship",
+      "target": "ObjHierarchyMappingType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ObjectHierarchyRelationship",
+      "target": "MappingUsageType"
     },
     {
       "relationship": "Extends",
@@ -29521,6 +32305,16 @@
       "relationship": "Contains",
       "source": "OmniIntegrationProcedure",
       "target": "OmniProcessType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "OmniInteractionAccessConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "OmniInteractionConfig",
+      "target": "Metadata"
     },
     {
       "relationship": "Contains",
@@ -29691,6 +32485,56 @@
       "relationship": "Contains",
       "source": "OmniscriptDefinitionElement",
       "target": "OmniScriptElementPropertySetConfig"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObjGrpVer",
+      "target": "OnboardingDataObjGrpCompType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObjGrpVer",
+      "target": "OnboardingDataObject"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObjGrpVer",
+      "target": "OnbrdDataObjGrpDocCatgMap"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObjGrpVer",
+      "target": "OnboardingDataObjVerGrpStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObject",
+      "target": "OnboardingDataObjBusContext"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObject",
+      "target": "OnboardingDataObjectField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObject",
+      "target": "RelatedOnboardingDataObjRole"
+    },
+    {
+      "relationship": "Extends",
+      "source": "OnboardingDataObjectGroup",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObjectGroup",
+      "target": "OnboardingDataObjGrpUsageType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "OnboardingDataObjectGroup",
+      "target": "OnboardingDataObjGrpVer"
     },
     {
       "relationship": "Extends",
@@ -30168,6 +33012,11 @@
       "target": "Metadata"
     },
     {
+      "relationship": "Contains",
+      "source": "PersonalizationTargetInfos",
+      "target": "PersonalizationTargetInfo"
+    },
+    {
       "relationship": "Extends",
       "source": "PicklistSettings",
       "target": "Metadata"
@@ -30488,6 +33337,41 @@
       "target": "ConditionFilterOperator"
     },
     {
+      "relationship": "Extends",
+      "source": "PricingActionParameters",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PricingProcedureOutputMap",
+      "target": "PricingElementType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "PricingRecipe",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PricingRecipe",
+      "target": "ExpressionSetDefinition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PricingRecipe",
+      "target": "PricingRecipeTableMapping"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PricingRecipeTableMapping",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PricingRecipeTableMapping",
+      "target": "PricingProcedureOutputMap"
+    },
+    {
       "relationship": "Contains",
       "source": "PrimaryTabComponents",
       "target": "Container"
@@ -30516,6 +33400,36 @@
       "relationship": "Extends",
       "source": "PrmCoreSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ProcedureOutputResolution",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ProcedurePlanDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ProcedurePlanDefinition",
+      "target": "ProcedurePlanDefinitionVersion"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ProcedurePlanDefinitionVersion",
+      "target": "ProcedurePlanSection"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ProcedurePlanOption",
+      "target": "ProcedurePlanCriterion"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ProcedurePlanSection",
+      "target": "ProcedurePlanOption"
     },
     {
       "relationship": "Extends",
@@ -30551,6 +33465,16 @@
       "relationship": "Extends",
       "source": "ProductDiscoverySettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ProductFamilyUsage",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ProductFamilyUsage",
+      "target": "ProductFamilyUsageType"
     },
     {
       "relationship": "Extends",
@@ -31144,6 +34068,36 @@
     },
     {
       "relationship": "Extends",
+      "source": "RecordAggregationDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RecordAggregationDefinition",
+      "target": "RecordAggregationDefinitionAggregationType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RecordAggregationDefinition",
+      "target": "RecordAggregationObject"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RecordAggregationDefinition",
+      "target": "RecordAggregationDefinitionStatus"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RecordAggregationJoinCondition",
+      "target": "RecordAggregationJoinConditionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RecordAggregationObject",
+      "target": "RecordAggregationJoinCondition"
+    },
+    {
+      "relationship": "Extends",
       "source": "RecordAlertCategory",
       "target": "Metadata"
     },
@@ -31160,6 +34114,11 @@
     {
       "relationship": "Extends",
       "source": "RecordAlertTemplate",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RecordCompanionSettings",
       "target": "Metadata"
     },
     {
@@ -31214,6 +34173,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "ReferralReceiverConfiguration",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "RegisteredExternalService",
       "target": "Metadata"
     },
@@ -31226,6 +34190,51 @@
       "relationship": "Contains",
       "source": "RegisteredExternalService",
       "target": "RegistryProviderType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntActnDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntActnTgtDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntPolicyDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntProcDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntProcStsDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntRoleDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RegltCntntRoleDef",
+      "target": "RegltCntntRoleType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntStsDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RegltCntntTypeRoleDef",
+      "target": "Metadata"
     },
     {
       "relationship": "Contains",
@@ -31704,6 +34713,26 @@
     },
     {
       "relationship": "Contains",
+      "source": "RetrievalSummaryDefObject",
+      "target": "RetrievalSummaryDefField"
+    },
+    {
+      "relationship": "Extends",
+      "source": "RetrievalSummaryDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RetrievalSummaryDefinition",
+      "target": "RetrievalSummaryDefField"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RetrievalSummaryDefinition",
+      "target": "RetrievalSummaryDefObject"
+    },
+    {
+      "relationship": "Contains",
       "source": "RetrieveRequest",
       "target": "Package"
     },
@@ -31839,6 +34868,31 @@
     },
     {
       "relationship": "Extends",
+      "source": "SalesAgreementSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SalesAgreementSettings",
+      "target": "ActualsCalculationMode"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SalesAgreementSettings",
+      "target": "AdvAcctFrcstDisplayGroup"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SalesAgreementSettings",
+      "target": "AdvAcctForecastMeasureDef"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SalesAgreementSettings",
+      "target": "ObjectMapping"
+    },
+    {
+      "relationship": "Extends",
       "source": "SalesBotsSettings",
       "target": "Metadata"
     },
@@ -31939,6 +34993,26 @@
     },
     {
       "relationship": "Extends",
+      "source": "SchedulingPolicy",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SchedulingPolicy",
+      "target": "SchedulingCategory"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SchedulingPolicy",
+      "target": "SchedulingPolicyObjective"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SchedulingPolicy",
+      "target": "SchedulingPolicyRule"
+    },
+    {
+      "relationship": "Extends",
       "source": "SchedulingRecipeSettings",
       "target": "Metadata"
     },
@@ -32009,6 +35083,21 @@
     },
     {
       "relationship": "Extends",
+      "source": "ScoreCategory",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScoreCategory",
+      "target": "ScoreCategoryCalcInsight"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScoreCategory",
+      "target": "ScoreRangeClassification"
+    },
+    {
+      "relationship": "Extends",
       "source": "SearchCriteriaConfiguration",
       "target": "Metadata"
     },
@@ -32074,6 +35163,26 @@
     },
     {
       "relationship": "Extends",
+      "source": "SearchResultActionConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SearchResultActionConfig",
+      "target": "SearchResultActionScope"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SearchResultActionConfig",
+      "target": "SearchResultActionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SearchResultActionConfig",
+      "target": "SearchResultActionVisibility"
+    },
+    {
+      "relationship": "Extends",
       "source": "SearchSettings",
       "target": "Metadata"
     },
@@ -32086,6 +35195,21 @@
       "relationship": "Contains",
       "source": "SearchSettingsByObject",
       "target": "ObjectSearchSetting"
+    },
+    {
+      "relationship": "Extends",
+      "source": "SearchableObjDataSyncInfo",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SearchableObjDataSyncInfo",
+      "target": "FieldSet"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SearchableObjDataSyncInfo",
+      "target": "ObjectMapping"
     },
     {
       "relationship": "Extends",
@@ -32146,6 +35270,11 @@
       "relationship": "Contains",
       "source": "SecuritySignalWorkspace",
       "target": "SecuritySignalSourceDef"
+    },
+    {
+      "relationship": "Extends",
+      "source": "SelfServiceSettings",
+      "target": "Metadata"
     },
     {
       "relationship": "Extends",
@@ -32349,6 +35478,51 @@
     },
     {
       "relationship": "Extends",
+      "source": "ServiceProcess",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcess",
+      "target": "ServiceProcessAttribute"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcess",
+      "target": "ServiceProcessDependency"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcess",
+      "target": "ServiceProcessItemGroup"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcess",
+      "target": "SvcCatalogItemUsageType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcessAttribute",
+      "target": "SvcCtlgItemAttrAttributeType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcessAttribute",
+      "target": "SvcCatalogItemAttrDataType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcessDependency",
+      "target": "SvcCtlgItemDpndProcType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceProcessDependency",
+      "target": "SvcCatalogItemDependencyType"
+    },
+    {
+      "relationship": "Extends",
       "source": "ServiceProcessSettings",
       "target": "Metadata"
     },
@@ -32356,6 +35530,21 @@
       "relationship": "Extends",
       "source": "ServiceRepAssistantSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "ServiceScheduleConfig",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceScheduleConfig",
+      "target": "DistanceMeasurementUnit"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ServiceScheduleConfig",
+      "target": "SchedulingMode"
     },
     {
       "relationship": "Extends",
@@ -32599,6 +35788,41 @@
     },
     {
       "relationship": "Extends",
+      "source": "SrvcMgmtCollabAppFldDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "SrvcMgmtCollabAppObjDef",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SrvcMgmtCollabAppObjDef",
+      "target": "CollabAppObjCollabAppType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SrvcMgmtCollabAppObjDef",
+      "target": "CollabAppObjTargetApplication"
+    },
+    {
+      "relationship": "Extends",
+      "source": "SrvcMgmtObjCollabAppCnfg",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SrvcMgmtObjCollabAppCnfg",
+      "target": "SrvcMgmtCollabAppChannelType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SrvcMgmtObjCollabAppCnfg",
+      "target": "SrvcMgmtCollabAppRefObjType"
+    },
+    {
+      "relationship": "Extends",
       "source": "StandardValue",
       "target": "CustomValue"
     },
@@ -32646,6 +35870,16 @@
       "relationship": "Extends",
       "source": "StatisticalDealInsightsSettings",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "StnryAssetEnvSrcCnfg",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "StnryAssetEnvSrcCnfg",
+      "target": "StationaryAssetType"
     },
     {
       "relationship": "Extends",
@@ -32875,6 +36109,21 @@
     {
       "relationship": "Extends",
       "source": "SurveySettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "SustainabilityUom",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "SustainabilityUom",
+      "target": "UnitType"
+    },
+    {
+      "relationship": "Extends",
+      "source": "SustnUomConversion",
       "target": "Metadata"
     },
     {
@@ -33589,6 +36838,16 @@
     },
     {
       "relationship": "Extends",
+      "source": "VehicleAssetEmssnSrcCnfg",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "VehicleAssetEmssnSrcCnfg",
+      "target": "VehicleAssetType"
+    },
+    {
+      "relationship": "Extends",
       "source": "VirtualVisitConfig",
       "target": "Metadata"
     },
@@ -33606,6 +36865,16 @@
       "relationship": "Contains",
       "source": "VirtualVisitConfig",
       "target": "VirtualVisitVisitRegion"
+    },
+    {
+      "relationship": "Extends",
+      "source": "VoceEngmtMediaLblObjAsgnt",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "VoceEngmtMediaLblObjAsgnt",
+      "target": "ReferenceWorkflowType"
     },
     {
       "relationship": "Extends",
@@ -33640,6 +36909,11 @@
     {
       "relationship": "Extends",
       "source": "VoiceWorkflowDefinition",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "VoiceWorkflowVersion",
       "target": "Metadata"
     },
     {
@@ -34129,6 +37403,11 @@
     },
     {
       "relationship": "Extends",
+      "source": "WorkforceManagementSettings",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
       "source": "WorkforceSchedulingSettings",
       "target": "Metadata"
     },
@@ -34172,6 +37451,7 @@
     "AIFeatureExtractor",
     "AIFilterOperation",
     "AIFilterUnit",
+    "AIGeneratedDescriptionEnrichment",
     "AIPredictionType",
     "AIReplyRecommendationsSettings",
     "AIScoringMode",
@@ -34197,6 +37477,8 @@
     "AccelerationEnabled",
     "AccessMapping",
     "AccessMethod",
+    "AccountForecastFormula",
+    "AccountForecastSettings",
     "AccountIntelligenceSettings",
     "AccountPlanObjMeasCalcCond",
     "AccountPlanObjMeasCalcDef",
@@ -34205,7 +37487,10 @@
     "AccountSettings",
     "AccountSharingRuleSettings",
     "AccountingFieldMapping",
+    "AccountingModelConfig",
     "AccountingSettings",
+    "AccountingType",
+    "AcctMgrTargetSettings",
     "AccumulateResultCondInputType",
     "AccumulateResultOperator",
     "ActionEmailRecipientTypes",
@@ -34219,6 +37504,7 @@
     "ActionLinkTemplate",
     "ActionLinkType",
     "ActionLinkUserVisibility",
+    "ActionLogSchemaType",
     "ActionOverride",
     "ActionOverrideType",
     "ActionPlanTemplate",
@@ -34251,8 +37537,10 @@
     "ActivationPlatformRefreshFrequency",
     "ActivationPlatformRefreshMode",
     "ActivationPlatformType",
+    "ActivationTarget",
     "ActivitiesSettings",
     "ActnblListKeyPrfmIndDef",
+    "ActualsCalculationMode",
     "ActvPfrmDataConnectorS3",
     "ActvPlatformAdncIdentifier",
     "ActvPlatformFieldValue",
@@ -34260,6 +37548,23 @@
     "AddressSettings",
     "AdjustmentsSettings",
     "AdminSuccessSettings",
+    "AdvAccForecastSetStatus",
+    "AdvAccountForecastFormula",
+    "AdvAccountForecastPeriod",
+    "AdvAccountForecastSet",
+    "AdvAcctFcstAggregationType",
+    "AdvAcctFcstCalcFrequency",
+    "AdvAcctFcstComputationMethod",
+    "AdvAcctFcstFormulaType",
+    "AdvAcctFcstMeasureType",
+    "AdvAcctForecastAdjPeriod",
+    "AdvAcctForecastDimSource",
+    "AdvAcctForecastDimension",
+    "AdvAcctForecastMeasureDef",
+    "AdvAcctForecastPeriodGroup",
+    "AdvAcctFrcstDisplayGroup",
+    "AdvAcctFrcstDisplayGroupType",
+    "AdvAcctFrcstDplyGroupItem",
     "AgentBillingMode",
     "AgentConfigAssignments",
     "AgentConfigButtons",
@@ -34277,13 +37582,23 @@
     "AgenticCtxtDecorDefinitionStatus",
     "AggregatorName",
     "Ai4mSettings",
+    "AiAgentBundleAssignment",
     "AiAgentDefinition",
     "AiAgentDefinitionFieldLevelRecordAccess",
     "AiAgentDefinitionPlanner",
     "AiAgentDefinitionVersion",
     "AiAgentRecordAccessLevel",
     "AiAuthoringBundle",
+    "AiBundle",
+    "AiBundleVersion",
     "AiCoachAgentScnrDefTranslation",
+    "AiEvalCopilotTestCaseCntxtVar",
+    "AiEvalCopilotTestCaseConv",
+    "AiEvaluationAgentTestCaseInput",
+    "AiEvaluationDefinition",
+    "AiEvaluationExpectation",
+    "AiEvaluationTestCase",
+    "AiEvaluationTestCaseCritParam",
     "AiPlannerSurfOtbdRouteDef",
     "AiPlannerSurfaceDef",
     "AiPlannerVoiceAvatarDef",
@@ -34291,10 +37606,17 @@
     "AiPluginUtteranceDef",
     "AiResponseFormat",
     "AiResponseFormatIstr",
+    "AiScorer",
     "AiSurface",
     "AiSurfaceInput",
     "AiSurfaceInstruction",
     "AiSurfaceResponseFormat",
+    "AiTestCase",
+    "AiTestCaseContextVar",
+    "AiTestCaseConvHistory",
+    "AiTestCaseInput",
+    "AiTestCasePromptInput",
+    "AiTestingDefinition",
     "AllowedDomains",
     "AnalyticSnapshot",
     "AnalyticSnapshotMapping",
@@ -34311,6 +37633,7 @@
     "AnalyticsDashboard",
     "AnalyticsDashboardLayout",
     "AnalyticsDashboardPage",
+    "AnalyticsDashboardType",
     "AnalyticsDashboardWidget",
     "AnalyticsDatasetDefinition",
     "AnalyticsDynamicTokenType",
@@ -34358,6 +37681,7 @@
     "AppAnalyticsSettings",
     "AppBrand",
     "AppComponentList",
+    "AppDomainUsageType",
     "AppExperienceSettings",
     "AppFrameworkApp",
     "AppFrameworkInstalledAsset",
@@ -34367,9 +37691,14 @@
     "AppPreferences",
     "AppProfileActionOverride",
     "AppSettings",
+    "AppStudioSettings",
     "AppWorkspaceConfig",
     "ApplePushEnvironmentType",
+    "ApplicationObjectName",
+    "ApplicationRecordTypeConfig",
     "ApplicationSourceType",
+    "ApplicationSubtypeDefinition",
+    "ApplicationUsageType",
     "AppointmentAssignmentPolicy",
     "AppointmentBookingSettings",
     "AppointmentEndpointName",
@@ -34406,6 +37735,7 @@
     "AsyncRequestState",
     "AsyncResult",
     "Attachment",
+    "AttrDataType",
     "AttributeMappingType",
     "AttributeType",
     "Attributes",
@@ -34424,6 +37754,7 @@
     "AuthProvider",
     "AuthProviderType",
     "AuthenticationProtocol",
+    "AuthoringMode",
     "AutoResponseContentType",
     "AutoResponseRule",
     "AutoResponseRules",
@@ -34435,11 +37766,76 @@
     "AutomatorConfigSettings",
     "AvailabilityStatus",
     "AvatarReplicaKeyType",
+    "BatchCalcJobAbstractMetadataValue",
+    "BatchCalcJobActivity",
+    "BatchCalcJobActivityType",
+    "BatchCalcJobAggregate",
+    "BatchCalcJobAggregateField",
+    "BatchCalcJobAggregateFunction",
+    "BatchCalcJobAtomicWriteback",
+    "BatchCalcJobAtomicWritebackRelationship",
+    "BatchCalcJobCSVDelimiter",
+    "BatchCalcJobCustomNode",
+    "BatchCalcJobCustomNodeParameter",
+    "BatchCalcJobDataType",
+    "BatchCalcJobDatasource",
+    "BatchCalcJobDatasourceField",
+    "BatchCalcJobDatasourceType",
+    "BatchCalcJobDefRunMode",
+    "BatchCalcJobDefType",
+    "BatchCalcJobDefinition",
+    "BatchCalcJobFileSource",
+    "BatchCalcJobFilter",
+    "BatchCalcJobFilterCriteria",
+    "BatchCalcJobFilterOperator",
+    "BatchCalcJobForecast",
+    "BatchCalcJobFrcstAccuracy",
+    "BatchCalcJobFrcstGrpFld",
+    "BatchCalcJobFrcstModel",
+    "BatchCalcJobFrcstPeriodType",
+    "BatchCalcJobFrcstSeasonality",
+    "BatchCalcJobHierPathAggrFunc",
+    "BatchCalcJobHierarchyPath",
+    "BatchCalcJobHierarchyPathAggregateField",
+    "BatchCalcJobJoinKey",
+    "BatchCalcJobJoinResultField",
+    "BatchCalcJobOrderByField",
+    "BatchCalcJobOrderType",
+    "BatchCalcJobParameter",
+    "BatchCalcJobParameterDataType",
+    "BatchCalcJobSourceJoin",
+    "BatchCalcJobSourceJoinType",
+    "BatchCalcJobStep",
+    "BatchCalcJobStepProcNode",
+    "BatchCalcJobSubtype",
+    "BatchCalcJobTransform",
+    "BatchCalcJobTransformAddedField",
+    "BatchCalcJobTransformDroppedField",
+    "BatchCalcJobTransformType",
+    "BatchCalcJobUnion",
+    "BatchCalcJobWbJsonStructType",
+    "BatchCalcJobWbTargetObjCateg",
+    "BatchCalcJobWritebackKeyType",
+    "BatchCalcJobWritebackMapping",
+    "BatchCalcJobWritebackObject",
+    "BatchCalcJobWritebackOpn",
+    "BatchCalcJobWritebackType",
+    "BatchCalcProcessType",
+    "BatchDataSource",
+    "BatchDataSourceOrderField",
+    "BatchDataSrcFilterCriteria",
     "BatchInputSourceType",
+    "BatchJobDefinitionStatus",
+    "BatchProcessJobDefinition",
+    "BenefitAction",
+    "BenefitActionDataType",
+    "BenefitActionParameter",
+    "BenefitActionParameterValue",
     "BgGeoLocationAccuracy",
     "BillingSettings",
     "BlacklistedConsumer",
     "BlankValueBehavior",
+    "BldgEnrgyIntensityCnfg",
     "BlockchainSettings",
     "Bot",
     "BotBlock",
@@ -34490,6 +37886,8 @@
     "BriefcaseRule",
     "BriefcaseRuleFilter",
     "BriefcaseRuleRelationshipType",
+    "BtchCalcJobFrcstAggrFld",
+    "BuildingEnergyIntensityType",
     "Bundle",
     "BundleCreateOptions",
     "BundleInstallOptions",
@@ -34499,13 +37897,16 @@
     "BusinessHoursEntry",
     "BusinessHoursSettings",
     "BusinessHoursSourceType",
+    "BusinessKnowledgeModel",
     "BusinessProcess",
     "BusinessProcessDefinition",
     "BusinessProcessFeedback",
     "BusinessProcessGroup",
+    "BusinessProcessTypeDefinition",
     "BusinessValueMetricsSettings",
     "ByocCountryCode",
     "ByocTrustedAggregator",
+    "CCRDType",
     "CDPEntityOffCoreSyncStatus",
     "CIAttributeDataType",
     "CMSConnectAsset",
@@ -34517,8 +37918,10 @@
     "CMSConnectionSourceType",
     "CMSConnectionStatus",
     "CMSSourceConnectionType",
+    "CalculatedInsight",
     "CalculatedInsightCreationType",
     "CalculatedInsightDefinitionType",
+    "CalculationFrequency",
     "CallCenter",
     "CallCenterItem",
     "CallCenterRoutingMap",
@@ -34582,13 +37985,17 @@
     "ChatterSettings",
     "ChoiceList",
     "ChoiceListValue",
+    "ClaimCoverageProdtProcDef",
+    "ClaimFinancialSettings",
     "ClaimMgmtFoundationEnabledSettings",
     "ClassificationType",
+    "ClauseCatgConfiguration",
     "CleanDataService",
     "CleanRule",
     "CleanRuleStatus",
     "CliStatus",
     "ClientAuthMode",
+    "ClmCategoryUsageType",
     "CmsnStmtLineItemConfig",
     "CmsnStmtLineItemTypConfig",
     "CnfgComplianceCondOperator",
@@ -34596,6 +38003,7 @@
     "CnfgComplianceRuleLogic",
     "CnfgComplianceRuleStatus",
     "CnfgItemAttrDef",
+    "CnfgItemAttrDefMatchingType",
     "CnfgItemAttrPcklstValDef",
     "CnfgItemAttrPicklistDef",
     "CnfgItemAttrSetAttr",
@@ -34606,6 +38014,7 @@
     "CnfgItemTypeIdentFieldMap",
     "CnfgItemTypeIdentRule",
     "CnfgItemTypeRelationDef",
+    "CnfgItmAstSyncRule",
     "CnfgItmObjSourceOfTruthType",
     "CnfgItmSyncObjectType",
     "CnfgItmTypAttrSrcRcnRule",
@@ -34613,6 +38022,7 @@
     "CnfgItmTypCmplCrit",
     "CnfgItmTypDefCmplCrit",
     "CnfgItmTypSrcRcnRule",
+    "CnfgMgmtAssetStsQual",
     "CnfgMgmtDataBndl",
     "CnfgMgmtDataBndlNonBaseType",
     "CnfgMgmtDataBndlType",
@@ -34632,7 +38042,10 @@
     "CodeProvisioningStatus",
     "CodeStatus",
     "CodeSubType",
+    "CollabAppObjCollabAppType",
+    "CollabAppObjTargetApplication",
     "CollectionsDashboardSettings",
+    "CommBlockOutTime",
     "CommandAction",
     "CommandActionIntent",
     "CommandActionParam",
@@ -34669,11 +38082,14 @@
     "ComponentInstancePropertyTypeEnum",
     "ComponentName",
     "Components",
+    "ComputeApp",
     "ConditionAggregationFunction",
     "ConditionFilterInputValueType",
     "ConditionFilterOperator",
     "ConditionLogic",
     "ConditionType",
+    "ConfigGroup",
+    "ConfigType",
     "ConnectedApp",
     "ConnectedAppAttribute",
     "ConnectedAppCanvasConfig",
@@ -34689,6 +38105,17 @@
     "ConnectedAppSettings",
     "ConnectedAppType",
     "ConsentOwner",
+    "ConsentPrefCstmzFormDef",
+    "ConsentPrefCstmzFormItem",
+    "ConsentPrefCstmzFormItemType",
+    "ConsentPrefFormAllowedDmn",
+    "ConsentPrefFormCmpntAttr",
+    "ConsentPrefFormCmpntType",
+    "ConsentPreferenceFormCmpnt",
+    "ConsentPreferenceFormDef",
+    "ConsentPreferenceFormSect",
+    "ConsentPreferenceFormType",
+    "ConsentPreferenceFormVer",
     "ConsentTemplate",
     "ConsentTemplateBasicFilter",
     "ConsentTemplateContactPointFilter",
@@ -34703,6 +38130,7 @@
     "ConstraintOptSolverType",
     "ContactCenterChannel",
     "ContactPointEntityType",
+    "ContactPointType",
     "Container",
     "ContentAsset",
     "ContentAssetAccess",
@@ -34716,8 +38144,28 @@
     "ContentTypeBundleResource",
     "ContentWorkspace",
     "ContentWorkspacePermission",
+    "ContextAttrHydrationDetail",
+    "ContextAttribute",
+    "ContextAttributeDataType",
+    "ContextAttributeFieldType",
+    "ContextAttributeMapping",
+    "ContextDefinition",
+    "ContextDefinitionFilter",
+    "ContextDefinitionReference",
+    "ContextDefinitionTfrm",
     "ContextDefinitionTranslation",
+    "ContextDefinitionVersion",
+    "ContextMapping",
+    "ContextMappingConfig",
+    "ContextMappingConfigUsageType",
+    "ContextMappingIntent",
+    "ContextMappingIntentType",
+    "ContextNode",
+    "ContextNodeAttrDictionary",
+    "ContextNodeMapping",
     "ContextRuleStatus",
+    "ContextTag",
+    "ContextTfrmSourceType",
     "ContractSettings",
     "ConvDefBlockVersionStatus",
     "ConvIntelligenceActionType",
@@ -34810,7 +38258,9 @@
     "CriterionOperator",
     "CspTrustedSite",
     "CspTrustedSiteContext",
+    "CtxAttrHydrationCtx",
     "Currency",
+    "CurrencyConversion",
     "CurrencyIsoCode",
     "CurrencySettings",
     "CustomAddressFieldSettings",
@@ -34852,10 +38302,16 @@
     "CustomTabTranslation",
     "CustomValue",
     "CustomerDataPlatformSettings",
+    "CustomerIntelligenceSettings",
     "CustomizablePropensityScoringSettings",
+    "D360",
     "DCOpportunityScoringSettings",
     "DMItemFilterDataType",
     "DMItemFilterOperator",
+    "DTParameterDataType",
+    "DTRowLevelOverrideType",
+    "DTSourceCriteriaOperator",
+    "DTSourceCriteriaValueType",
     "Dashboard",
     "DashboardComponent",
     "DashboardComponentColumn",
@@ -34881,6 +38337,8 @@
     "DashboardTableColumn",
     "DashboardTranslation",
     "DashboardType",
+    "DataAction",
+    "DataActionTarget",
     "DataCalcInsightTemplate",
     "DataCategory",
     "DataCategoryFilterOperation",
@@ -34904,12 +38362,14 @@
     "DataConnectorTranslation",
     "DataConnectorType",
     "DataDotComSettings",
+    "DataGraph",
     "DataImportDataExtractMethods",
     "DataImportManagementSettings",
     "DataImportRefreshFrequency",
     "DataImportRefreshMode",
     "DataKitObjectDependency",
     "DataKitObjectTemplate",
+    "DataLakeObject",
     "DataMapperDefinition",
     "DataMapperDefinitionItem",
     "DataMapperInputType",
@@ -34920,6 +38380,7 @@
     "DataMaskPolicyType",
     "DataMaskRunFrequency",
     "DataMaskSettings",
+    "DataModelObject",
     "DataObjectBuildOrgTemplate",
     "DataObjectSearchIndexConf",
     "DataObjectType",
@@ -34930,16 +38391,46 @@
     "DataSourceField",
     "DataSourceObject",
     "DataSourceTenant",
+    "DataSourceType",
     "DataSrcDataModelFieldMap",
+    "DataStreamBundle",
     "DataStreamDefinition",
     "DataStreamTemplate",
+    "DataTransform",
     "DataWeaveResource",
     "DatasetColumnDataType",
     "DatatableDataType",
     "DaysOfWeek",
     "DebugLevel",
+    "DecisionMatrixColumnType",
+    "DecisionMatrixDataType",
+    "DecisionMatrixDefStatus",
+    "DecisionMatrixDefinition",
+    "DecisionMatrixDefinitionVersion",
+    "DecisionMatrixDefinitionVersionColumn",
+    "DecisionMatrixType",
+    "DecisionTable",
+    "DecisionTableCollectOperator",
+    "DecisionTableConditionType",
+    "DecisionTableDataSourceType",
+    "DecisionTableDatasetLink",
+    "DecisionTableDownloadStatus",
+    "DecisionTableExecutionType",
+    "DecisionTableFileImportVersion",
+    "DecisionTableHitPolicy",
+    "DecisionTableOperator",
+    "DecisionTableParameter",
+    "DecisionTableParameterType",
+    "DecisionTableRefreshStatus",
+    "DecisionTableSortType",
+    "DecisionTableSourceCriteria",
+    "DecisionTableStatus",
+    "DecisionTableType",
+    "DecisionTableUploadStatus",
+    "DecisionTblDatasetParameter",
     "DefaultShortcut",
     "DefinitionCreationType",
+    "DefinitionType",
     "DelegateAccessDataSet",
     "DelegateAccessDef",
     "DelegateAccessDefStatus",
@@ -34977,11 +38468,15 @@
     "Dictionary",
     "DigitalExperience",
     "DigitalExperienceBundle",
+    "DigitalExperienceConfig",
     "DigitalExperienceFolderShare",
     "DigitalExperienceFolderShares",
     "DigitalExperienceModule",
     "DigitalExperienceModuleCollection",
     "DigitalWalletSettings",
+    "DisclosureDefinition",
+    "DisclosureDefinitionVersion",
+    "DisclosureType",
     "DiscoSettings",
     "DiscoveryAIModel",
     "DiscoveryAIModelStatus",
@@ -35010,6 +38505,7 @@
     "DiscoverySettings",
     "DiscoveryStory",
     "DiscoveryStoryOutcome",
+    "DistanceMeasurementUnit",
     "DocExtractDefFldrType",
     "DocExtractReqStepType",
     "DocProcDefinition",
@@ -35027,8 +38523,15 @@
     "DocumentExtractionDefVer",
     "DocumentExtrctDefProcFldr",
     "DocumentFolder",
+    "DocumentGenerationMechanism",
+    "DocumentGenerationSetting",
+    "DocumentTemplate",
+    "DocumentTemplateStatus",
+    "DocumentTemplateType",
+    "DocumentTemplateUsageType",
     "DocumentType",
     "Domain",
+    "DpeToRecipeTranslateAbstractMetadataValue",
     "DripFeedConfigSettings",
     "DsarPolicy",
     "DupeActionType",
@@ -35062,6 +38565,9 @@
     "DynamicUiCardVariable",
     "DynamicUiCardVersion",
     "EACSettings",
+    "EASAppType",
+    "ESignatureConfig",
+    "ESignatureEnvelopeConfig",
     "EasyFreemiumSettings",
     "EasySuitesInvoicingSettings",
     "EclairGeoData",
@@ -35101,6 +38607,7 @@
     "EmbeddedServiceAuthMethod",
     "EmbeddedServiceBranding",
     "EmbeddedServiceChannelType",
+    "EmbeddedServiceChatFabDisplay",
     "EmbeddedServiceClientVersion",
     "EmbeddedServiceComponentBundleType",
     "EmbeddedServiceConfig",
@@ -35141,6 +38648,26 @@
     "EmployeeUseCaseMethod",
     "EmployeeUseCaseStatus",
     "EmployeeUserSettings",
+    "EnablementAggregationType",
+    "EnablementCompetencyDef",
+    "EnablementFilterOperator",
+    "EnablementMeasureDefinition",
+    "EnablementMeasureFilterDefinition",
+    "EnablementMeasureRelatedObjectDefinition",
+    "EnablementMeasureSourceObjectDefinition",
+    "EnablementProgramDefinition",
+    "EnablementProgramSection",
+    "EnablementProgramTask",
+    "EnablementProgramTaskCmsContent",
+    "EnablementProgramTaskCustomContent",
+    "EnablementProgramTaskExercise",
+    "EnablementProgramTaskExternalContent",
+    "EnablementProgramTaskFeedbackContent",
+    "EnablementProgramTaskMilestone",
+    "EnablementProgramTaskMilestoneMeasure",
+    "EnblCompositeMilestoneType",
+    "EnblProgramMeasureStatus",
+    "EnblProgramTaskSubCategory",
     "Encoding",
     "EncryptedFieldMaskChar",
     "EncryptedFieldMaskType",
@@ -35150,6 +38677,7 @@
     "EnforcementType",
     "EngmtChannelTypeConfig",
     "EnhancedNotesSettings",
+    "EnhancedServiceWFMSettings",
     "EnrichedField",
     "EnterpriseApiSettings",
     "EntitlementProcess",
@@ -35166,6 +38694,8 @@
     "EssentialsSettings",
     "EswInvitationConditionOperator",
     "EswInvitationConditionResource",
+    "EvaluationResult",
+    "EvaluationScope",
     "EventLogObject",
     "EventLogObjectSettings",
     "EventRelayAdminState",
@@ -35176,8 +38706,11 @@
     "EventSubscriptionReplayPreset",
     "EvfSettings",
     "EvidenceMgmtSettings",
+    "ExecutionPlatformObjectType",
+    "ExecutionPlatformType",
     "ExecutionType",
     "ExpFeedbackCollType",
+    "ExpectedCashFlowGrouping",
     "ExperienceBundle",
     "ExperienceBundleSettings",
     "ExperienceContainer",
@@ -35187,15 +38720,55 @@
     "ExperienceResource",
     "ExperienceResources",
     "Expiration",
+    "ExplainabilityActionDefinition",
+    "ExplainabilityActionVersion",
+    "ExplainabilityMessageTemplateTokenMapping",
+    "ExplainabilityMsgTemplate",
     "ExplainabilityMsgTemplateFieldTranslation",
+    "ExpressionSetAdvancedCondition",
+    "ExpressionSetAggregation",
+    "ExpressionSetAssignment",
+    "ExpressionSetConditionCriteria",
+    "ExpressionSetConditionExpression",
+    "ExpressionSetCustomElement",
+    "ExpressionSetDecisionTable",
+    "ExpressionSetDefinition",
+    "ExpressionSetDefinitionVersion",
+    "ExpressionSetElementParameter",
+    "ExpressionSetMessageToken",
+    "ExpressionSetObjectAlias",
+    "ExpressionSetObjectAliasField",
+    "ExpressionSetStep",
+    "ExpressionSetStepType",
+    "ExpressionSetSubExpression",
+    "ExpressionSetVariable",
+    "ExpressionSetVariableField",
     "ExpressionType",
+    "ExpsSetAggregationFunction",
+    "ExpsSetConditionOperator",
+    "ExpsSetDataType",
+    "ExpsSetExecutionMode",
+    "ExpsSetExecutionScale",
+    "ExpsSetInterfaceSourceType",
+    "ExpsSetObjectDataType",
+    "ExpsSetProcessType",
+    "ExpsSetStatus",
+    "ExpsSetStepType",
+    "ExpsSetType",
+    "ExpsSetUsageSubtype",
+    "ExpsSetValueType",
+    "ExpsSetVariableLookupType",
+    "ExpsSetVariableType",
     "ExtConvParticipantIntegDef",
     "ExtConvParticipantIntegDefStatus",
     "ExtDataTranFieldTemplate",
     "ExtDataTranObjectTemplate",
+    "ExtendedAttributeType",
     "ExtendedErrorCode",
     "ExtendedErrorDetails",
+    "ExtendedFieldType",
     "ExtensionPointName",
+    "ExternalAIModel",
     "ExternalAppIdTokenConfig",
     "ExternalAuthIdentityProvider",
     "ExternalAuthIdentityProviderParameter",
@@ -35216,10 +38789,12 @@
     "ExternalDataSrcDescriptor",
     "ExternalDataTranField",
     "ExternalDataTranObject",
+    "ExternalModelStatus",
     "ExternalPrincipalType",
     "ExternalServiceOperation",
     "ExternalServiceRegistration",
     "ExternalServiceRegistrationProviderType",
+    "ExternalStoragePrvdConfig",
     "ExternalTrackingVendor",
     "ExtlClntAppAndroidPushConfig",
     "ExtlClntAppApplePushConfig",
@@ -35300,6 +38875,7 @@
     "FinancialAppUiConfig",
     "FinancialAppUiTabConfig",
     "FinancialAppUiTabCpntConfig",
+    "FinancialClientComponentConfig",
     "FinancialEvaluationDef",
     "FinancialPortfolioUiConfig",
     "FindSimilarOppFilter",
@@ -35503,6 +39079,8 @@
     "FolderShareAccessLevel",
     "FolderSharedToType",
     "ForecastCategories",
+    "ForecastFrequency",
+    "ForecastPeriodGroupStatus",
     "ForecastRangeSettings",
     "ForecastingCategoryMapping",
     "ForecastingDateType",
@@ -35523,9 +39101,13 @@
     "ForecastingTypeSettings",
     "ForecastingTypeSource",
     "FormFactor",
+    "FormInputType",
     "FormatType",
     "FormulaFilterType",
     "FormulaSettings",
+    "FormulaType",
+    "FuelType",
+    "FuelTypeSustnUom",
     "FulfillmentStepType",
     "FullRefreshIntervalDays",
     "GRCIntelligenceUddSettings",
@@ -35537,6 +39119,7 @@
     "GenAiLocalPlugin",
     "GenAiPlannerAttr",
     "GenAiPlannerAttrMapping",
+    "GenAiPlannerBundle",
     "GenAiPlannerFunctionDef",
     "GenAiPlannerRuleExprAsgn",
     "GenAiPlannerRuleExprCondition",
@@ -35551,9 +39134,16 @@
     "Gender",
     "GeneralConfig",
     "GeneralConfigSettings",
+    "GenerationMechanism",
     "GenerativeCampaignsSettings",
     "GeoLocationAccuracy",
     "GeocodeSettings",
+    "GlblConsentMgmtConsentType",
+    "GlobalConsentDefinition",
+    "GlobalConsentExtendedAttribute",
+    "GlobalConsentManagementLayout",
+    "GlobalConsentPurpose",
+    "GlobalConsentStatus",
     "GlobalQuickActionTranslation",
     "GlobalValueSet",
     "GlobalValueSetTranslation",
@@ -35576,6 +39166,8 @@
     "IPAddressUsageScope",
     "IPackageVersion1GP",
     "IPackageVersion2GP",
+    "Icon",
+    "IconUsageType",
     "IdeaReputationLevel",
     "IdeasSettings",
     "IdempotencySupportStatus",
@@ -35583,6 +39175,7 @@
     "IdentityProviderAuthFlow",
     "IdentityProviderAuthProtocol",
     "IdentityProviderSettings",
+    "IdentityResolution",
     "IdentityRsolDataSyncDef",
     "IdentityVerificationDataSourceType",
     "IdentityVerificationFieldTranslation",
@@ -35636,6 +39229,7 @@
     "InputValueType",
     "InsBillingConfig",
     "InsPlcyCoverageSpecConfig",
+    "InsPlcyLimitConsumptionRule",
     "InsPlcyLineOfBusConfig",
     "InsPolicyLifecycleConfig",
     "InsPolicyLifecycleProcess",
@@ -35660,6 +39254,8 @@
     "IntegrationProcdDefinition",
     "IntegrationProcedureElementPropertySetConfig",
     "IntegrationProcedurePropertySetConfig",
+    "IntegrationProviderAttr",
+    "IntegrationProviderDef",
     "InterestTaggingSettings",
     "InternalDataConnector",
     "InvLatePymntRiskCalcSettings",
@@ -35721,6 +39317,7 @@
     "LeadScoreSettings",
     "LearningAchievementConfig",
     "LearningAchievementType",
+    "LearningItemType",
     "Letterhead",
     "LetterheadHeaderFooter",
     "LetterheadHorizontalAlignment",
@@ -35729,7 +39326,15 @@
     "LicenseDefinition",
     "LicensedCustomPermissions",
     "LicensingSettings",
+    "LifeSciAssignmentLevel",
+    "LifeSciCategoryType",
+    "LifeSciConfigAssignment",
+    "LifeSciConfigCategory",
     "LifeSciConfigCategoryTranslation",
+    "LifeSciConfigCategoryType",
+    "LifeSciConfigFieldDataType",
+    "LifeSciConfigFieldValue",
+    "LifeSciConfigRecord",
     "LifeSciConfigRecordTranslation",
     "LightningBolt",
     "LightningBoltCategory",
@@ -35767,6 +39372,7 @@
     "LiveMessageSettings",
     "LocalMlDomain",
     "LocalizedValue",
+    "LocationUse",
     "LockoutInterval",
     "LogCategory",
     "LogCategoryLevel",
@@ -35778,6 +39384,27 @@
     "LookupFilter",
     "LookupFilterTranslation",
     "LookupValueType",
+    "LoyaltyPgmProcActParamOper",
+    "LoyaltyPgmProcActParamType",
+    "LoyaltyPgmProcActionType",
+    "LoyaltyPgmProcCondOperator",
+    "LoyaltyPgmProcCondType",
+    "LoyaltyPgmProcCrudActType",
+    "LoyaltyPgmProcExecutionType",
+    "LoyaltyPgmProcParmDataType",
+    "LoyaltyPgmProcParmType",
+    "LoyaltyPgmProcRuleStatus",
+    "LoyaltyPgmProcRuleType",
+    "LoyaltyPgmProcStatus",
+    "LoyaltyProgramProcess",
+    "LoyaltyProgramProcessAction",
+    "LoyaltyProgramProcessActionParameter",
+    "LoyaltyProgramProcessCondition",
+    "LoyaltyProgramProcessConditionFilterCriteria",
+    "LoyaltyProgramProcessParameter",
+    "LoyaltyProgramProcessRule",
+    "LoyaltyProgramProcessRuleStepMapping",
+    "LoyaltyProgramSetup",
     "LwcResource",
     "LwcResources",
     "MCETransformationsSettings",
@@ -35794,6 +39421,7 @@
     "MLRecommendationDefinitionStatus",
     "MLRelationType",
     "MacroSettings",
+    "MailAppOwaWhitelist",
     "MailMergeSettings",
     "ManageableState",
     "ManagedContentNodeType",
@@ -35808,9 +39436,15 @@
     "MappingAlertType",
     "MappingBehaviorType",
     "MappingOperation",
+    "MappingUsageType",
     "MapsAndLocationSettings",
+    "MarketSegment",
+    "MarketSegmentActivation",
     "MarketSegmentDefinition",
     "MarketSegmentType",
+    "MarketingAppExtAction",
+    "MarketingAppExtActivity",
+    "MarketingAppExtension",
     "MarketingHierarchyGroupDef",
     "MarketingHierarchyGroupNodeDef",
     "MarketingHierarchyNodeDef",
@@ -35862,6 +39496,10 @@
     "MetadataPackage",
     "MetadataPackageVersion",
     "MetadataWithContent",
+    "MfgProgramTemplate",
+    "MfgProgramTemplateItem",
+    "MfgProgramTemplateStatus",
+    "MfgProgramTransformationType",
     "MfgServiceConsoleSettings",
     "MilestoneCompletionCriteria",
     "MilestonePauseCriteria",
@@ -35869,6 +39507,7 @@
     "MilestoneType",
     "MilestoneTypeRecurrenceType",
     "MiniLayout",
+    "MissionforceLogisticsSettings",
     "MissionforceSettings",
     "MktCalcInsightObjectDef",
     "MktDataConnection",
@@ -35909,6 +39548,7 @@
     "MobSecurityCertPinConfig",
     "MobileAppNewsflashTopic",
     "MobileApplicationDetail",
+    "MobileSecurityAssignment",
     "MobileSecurityCertPinType",
     "MobileSecurityMobilePlatform",
     "MobileSecurityPolicy",
@@ -35961,6 +39601,13 @@
     "NotificationTypeSettings",
     "NotificationUsageType",
     "NotificationsSettings",
+    "NtfcnChannelActionDef",
+    "NtfcnChannelCont",
+    "NtfcnChannelDef",
+    "NtfcnChannelRec",
+    "NtfcnCondition",
+    "NtfcnCriteria",
+    "NtfcnDefinition",
     "OAuthProviderType",
     "ODTItemFilterDataType",
     "OauthCustomScope",
@@ -35968,8 +39615,13 @@
     "OauthOidcSettings",
     "OauthTokenExchHandlerApp",
     "OauthTokenExchangeHandler",
+    "ObjFldValMapUsageType",
+    "ObjHierarchyMappingType",
+    "ObjIntegProviderDefMapping",
     "ObjectAccessLevel",
+    "ObjectFieldValueMapping",
     "ObjectFilterOperator",
+    "ObjectHierarchyRelationship",
     "ObjectLinkingSettings",
     "ObjectMapping",
     "ObjectMappingField",
@@ -35995,6 +39647,8 @@
     "OmniExtTrackingDef",
     "OmniExtTrackingEventDef",
     "OmniIntegrationProcedure",
+    "OmniInteractionAccessConfig",
+    "OmniInteractionConfig",
     "OmniProcessElement",
     "OmniProcessType",
     "OmniScript",
@@ -36023,6 +39677,15 @@
     "OmniscriptDefinitionElement",
     "OmniscriptElementType",
     "OmniscriptUsageType",
+    "OnboardingDataObjBusContext",
+    "OnboardingDataObjGrpCompType",
+    "OnboardingDataObjGrpUsageType",
+    "OnboardingDataObjGrpVer",
+    "OnboardingDataObjVerGrpStatus",
+    "OnboardingDataObject",
+    "OnboardingDataObjectField",
+    "OnboardingDataObjectGroup",
+    "OnbrdDataObjGrpDocCatgMap",
     "OnlineSalesSettings",
     "OpportunityListFieldsLabelMapping",
     "OpportunityListFieldsSelectedSettings",
@@ -36093,6 +39756,7 @@
     "PageComponentType",
     "PageComponentWidth",
     "PageContextVariable",
+    "PaidCashFlowGrouping",
     "PardotEinsteinSettings",
     "PardotSettings",
     "ParticipantRole",
@@ -36134,6 +39798,8 @@
     "PermissionSetUserPermission",
     "PermittedUsersPolicyType",
     "PersonAccountOwnerPowerUser",
+    "PersonalizationTargetInfo",
+    "PersonalizationTargetInfos",
     "PicklistEntry",
     "PicklistSettings",
     "PicklistValue",
@@ -36176,6 +39842,7 @@
     "PluginType",
     "PolicyAction",
     "PolicyApplicableDuration",
+    "PolicyLimitConsumptionMode",
     "PolicyRuleDefinition",
     "PolicyRuleDefinitionSet",
     "Portal",
@@ -36187,17 +39854,25 @@
     "PostTemplate",
     "PredictionBuilderSettings",
     "PredictionPlatform",
+    "PrefCenterFormEffectiveType",
+    "PrefCenterFormEffectiveUnit",
     "PresenceConfigAssignments",
     "PresenceConfigProfileAssignments",
     "PresenceConfigUserAssignments",
     "PresenceDeclineReason",
     "PresenceUserConfig",
+    "PreviewType",
     "PriceRule",
     "PriceRuleAction",
     "PriceRuleActionItem",
     "PriceRuleCondition",
     "PriceRuleConditionFilter",
     "PriceRuleExecutionStage",
+    "PricingActionParameters",
+    "PricingElementType",
+    "PricingProcedureOutputMap",
+    "PricingRecipe",
+    "PricingRecipeTableMapping",
     "PricingStrategy",
     "PrimaryTabComponents",
     "PrincipalAuthenticationLevel",
@@ -36206,6 +39881,12 @@
     "PrivacyOrgConfigType",
     "PrivacySettings",
     "PrmCoreSettings",
+    "ProcedureOutputResolution",
+    "ProcedurePlanCriterion",
+    "ProcedurePlanDefinition",
+    "ProcedurePlanDefinitionVersion",
+    "ProcedurePlanOption",
+    "ProcedurePlanSection",
     "ProcessFlowMigration",
     "ProcessSubmitterType",
     "ProductAttrDisplayConfig",
@@ -36214,6 +39895,8 @@
     "ProductCatalogManagementSettings",
     "ProductConfiguratorSettings",
     "ProductDiscoverySettings",
+    "ProductFamilyUsage",
+    "ProductFamilyUsageType",
     "ProductGrouping",
     "ProductSettings",
     "ProductSpecificationRecType",
@@ -36245,6 +39928,8 @@
     "ProfileSessionSetting",
     "ProfileTabVisibility",
     "ProfileUserPermission",
+    "ProgramExtContentDefProvider",
+    "ProgramTaskDefCategory",
     "Prompt",
     "PromptDisplayPosition",
     "PromptDisplayType",
@@ -36271,6 +39956,8 @@
     "PurchaseOrderMgmtSettings",
     "PushNotification",
     "PushServiceType",
+    "QualifierType",
+    "QualifierValue",
     "QualityManagementSettings",
     "QuestionRestriction",
     "Queue",
@@ -36324,12 +40011,19 @@
     "RecordActionRecommendation",
     "RecordActionSelectableItem",
     "RecordActionType",
+    "RecordAggregationDefinition",
+    "RecordAggregationDefinitionAggregationType",
+    "RecordAggregationDefinitionStatus",
+    "RecordAggregationJoinCondition",
+    "RecordAggregationJoinConditionType",
+    "RecordAggregationObject",
     "RecordAlertCategory",
     "RecordAlertCategoryTranslation",
     "RecordAlertDataSource",
     "RecordAlertDataSourceType",
     "RecordAlertTemplate",
     "RecordAlertTemplateTranslation",
+    "RecordCompanionSettings",
     "RecordEditabilityType",
     "RecordPageSettings",
     "RecordSourceType",
@@ -36338,20 +40032,32 @@
     "RecordTypePicklistValue",
     "RecordTypeTranslation",
     "RedirectWhitelistUrl",
+    "ReferenceWorkflowType",
     "ReferencedDashboard",
     "ReferralIntakeConfiguration",
     "ReferralManagementSettings",
     "ReferralMarketingConfig",
     "ReferralMarketingSettings",
+    "ReferralReceiverConfiguration",
     "RefreshTokenPolicyType",
     "RegionFlagStatus",
     "RegisteredExternalService",
     "RegistryProviderType",
+    "RegltCntntActnDef",
+    "RegltCntntActnTgtDef",
+    "RegltCntntPolicyDef",
+    "RegltCntntProcDef",
+    "RegltCntntProcStsDef",
+    "RegltCntntRoleDef",
+    "RegltCntntRoleType",
+    "RegltCntntStsDef",
+    "RegltCntntTypeRoleDef",
     "RegulatoryStatus",
     "RelatedContent",
     "RelatedContentItem",
     "RelatedList",
     "RelatedListItem",
+    "RelatedOnboardingDataObjRole",
     "RelatedRecordAccessDef",
     "RelatedRecordAccessDefShareTo",
     "RelatedRecordAccessDefStatus",
@@ -36417,10 +40123,14 @@
     "ReputationLevels",
     "ReputationPointsRule",
     "ReputationPointsRules",
+    "ResourceInitializationType",
     "ResourceTransform",
     "ResponseFormatInvocableActionType",
     "RestrictionRule",
     "RetailExecutionSettings",
+    "RetrievalSummaryDefField",
+    "RetrievalSummaryDefObject",
+    "RetrievalSummaryDefinition",
     "RetrieveMessage",
     "RetrieveRequest",
     "RetrieveResult",
@@ -36448,6 +40158,7 @@
     "RunTestsResult",
     "RuntimeStatus",
     "SControlContentSource",
+    "SalesAgreementSettings",
     "SalesBotsSettings",
     "SalesCloudSurfacesSettings",
     "SalesDealAgentSettings",
@@ -36471,10 +40182,14 @@
     "ScheduledRecommendation",
     "ScheduledRecommendationDetail",
     "SchedulingCategory",
+    "SchedulingMode",
     "SchedulingObjective",
     "SchedulingObjectiveParameter",
     "SchedulingObjectiveType",
     "SchedulingParameterKey",
+    "SchedulingPolicy",
+    "SchedulingPolicyObjective",
+    "SchedulingPolicyRule",
     "SchedulingRecipeSetting",
     "SchedulingRecipeSettings",
     "SchedulingRule",
@@ -36486,6 +40201,9 @@
     "ScontrolTranslation",
     "ScopedAccess",
     "ScopedAccessRule",
+    "ScoreCategory",
+    "ScoreCategoryCalcInsight",
+    "ScoreRangeClassification",
     "ScreenLockTimeout",
     "SearchCriteriaConfiguration",
     "SearchCriteriaConfigurationConfigurationType",
@@ -36500,8 +40218,13 @@
     "SearchLayouts",
     "SearchOrgWideFieldConfig",
     "SearchOrgWideObjectConfig",
+    "SearchResultActionConfig",
+    "SearchResultActionScope",
+    "SearchResultActionType",
+    "SearchResultActionVisibility",
     "SearchSettings",
     "SearchSettingsByObject",
+    "SearchableObjDataSyncInfo",
     "SecondaryTelephonyProvider",
     "SecurityAgentSettings",
     "SecurityCustomBaseline",
@@ -36510,6 +40233,7 @@
     "SecuritySignalSourceDef",
     "SecuritySignalStatus",
     "SecuritySignalWorkspace",
+    "SelfServiceSettings",
     "SelfSvcPortalTopic",
     "SelfSvcPortalTopicItem",
     "SelfSvcPortalTopicProfile",
@@ -36546,10 +40270,15 @@
     "ServiceMgmtKnwlgArtclConfig",
     "ServiceMgmtKnwlgArtclConfigSettings",
     "ServicePresenceStatus",
+    "ServiceProcess",
+    "ServiceProcessAttribute",
     "ServiceProcessAttributeTranslation",
+    "ServiceProcessDependency",
+    "ServiceProcessItemGroup",
     "ServiceProcessItemGroupTranslation",
     "ServiceProcessSettings",
     "ServiceRepAssistantSettings",
+    "ServiceScheduleConfig",
     "ServiceSetupAssistantSettings",
     "SessionSecurityLevel",
     "SessionSettings",
@@ -36572,6 +40301,7 @@
     "SharingTerritoryRule",
     "SidebarComponent",
     "SingleSignOnSettings",
+    "Site",
     "SiteClickjackProtectionLevel",
     "SiteDotCom",
     "SiteIframeWhiteListUrl",
@@ -36594,6 +40324,11 @@
     "SourceSystemFieldRole",
     "SourceTrackingSettings",
     "SpiffSettings",
+    "SrvcMgmtCollabAppChannelType",
+    "SrvcMgmtCollabAppFldDef",
+    "SrvcMgmtCollabAppObjDef",
+    "SrvcMgmtCollabAppRefObjType",
+    "SrvcMgmtObjCollabAppCnfg",
     "StandardFieldTranslation",
     "StandardValue",
     "StandardValueSet",
@@ -36603,6 +40338,7 @@
     "StaticDynamicValMapping",
     "StaticResource",
     "StaticResourceCacheControl",
+    "StationaryAssetType",
     "StatisticalDealInsightsSettings",
     "StatusCode",
     "StatusFieldMappingType",
@@ -36611,6 +40347,7 @@
     "StepDefType",
     "StepRejectBehaviorType",
     "StepStandardActionType",
+    "StnryAssetEnvSrcCnfg",
     "StockRotationSettings",
     "StorageType",
     "StrategyAction",
@@ -36662,11 +40399,18 @@
     "SurfaceType",
     "SurveyQuestionType",
     "SurveySettings",
+    "SustainabilityUom",
+    "SustnUomConversion",
     "SvcCatalogCategory",
     "SvcCatalogFilterCondition",
     "SvcCatalogFilterCriteria",
     "SvcCatalogFulfillFlowItem",
     "SvcCatalogFulfillmentFlow",
+    "SvcCatalogItemAttrDataType",
+    "SvcCatalogItemDependencyType",
+    "SvcCatalogItemUsageType",
+    "SvcCtlgItemAttrAttributeType",
+    "SvcCtlgItemDpndProcType",
     "SynchronizeSetting",
     "SynchronizeSettings",
     "SynonymDictionary",
@@ -36679,8 +40423,11 @@
     "TagProperty",
     "TagSet",
     "TargetEntityMatchType",
+    "TargetTokenItemObject",
+    "TargetTokenObject",
     "Targets",
     "TaxLocaleType",
+    "TeamMemberHierarchyType",
     "TelActnDefStepAttrDataType",
     "TelemetryActionDefStep",
     "TelemetryActionDefinition",
@@ -36718,6 +40465,8 @@
     "TlsClientAuthCertParamType",
     "TmfOutboundNotificationSettings",
     "TmshtLaborCostOptimAiSettings",
+    "TokenMappingMethodType",
+    "TokenMappingType",
     "TopicsForObjects",
     "TrailheadSettings",
     "TransactableMarketplacePrivateOfferSettings",
@@ -36750,6 +40499,9 @@
     "UiType",
     "UiWidgetSettings",
     "UnifiedSalesIntelligenceSettings",
+    "UnitType",
+    "UnsubscribeActionType",
+    "UnsubscribeInputType",
     "UntrustedRedirectEnum",
     "UpdateMode",
     "UploadStatus",
@@ -36772,6 +40524,9 @@
     "ValueSettings",
     "ValueTranslation",
     "ValueTypeField",
+    "VehicleAssetEmssnSrcCnfg",
+    "VehicleAssetType",
+    "Vendor",
     "VendorCallCenterStatusMap",
     "VfInlineScriptInjection",
     "VirtualVisitComprehendServiceType",
@@ -36783,11 +40538,13 @@
     "VisualizationFieldFunctionType",
     "VisualizationFieldRoleType",
     "VisualizationFieldType",
+    "VoceEngmtMediaLblObjAsgnt",
     "VoiceEngagementMediaFile",
     "VoiceEngagementMediaUsage",
     "VoiceEngmtMediaFileAsgnt",
     "VoiceSettings",
     "VoiceWorkflowDefinition",
+    "VoiceWorkflowVersion",
     "WarrantyLifecycleMgmtSettings",
     "WaveAnalyticAssetCollection",
     "WaveAnalyticAssetCollectionItem",
@@ -36851,6 +40608,7 @@
     "WorkflowTimeUnits",
     "WorkflowTriggerTypes",
     "WorkforceEngagementSettings",
+    "WorkforceManagementSettings",
     "WorkforceSchedulingSettings",
     "WorkspaceMapping",
     "WsPermType"
