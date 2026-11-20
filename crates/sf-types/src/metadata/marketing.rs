@@ -23,12 +23,14 @@ pub struct Audience {
     #[serde(
         rename = "formulaFilterType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub formula_filter_type: Option<FormulaFilterType>,
     #[serde(
         rename = "isDefaultAudience",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default_audience: Option<bool>,
@@ -342,6 +344,7 @@ pub struct AudienceCriterion {
     #[serde(
         rename = "criteriaNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub criteria_number: Option<f64>,
@@ -351,7 +354,12 @@ pub struct AudienceCriterion {
         skip_serializing_if = "Option::is_none"
     )]
     pub criterion_value: Option<AudienceCriteriaValue>,
-    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "operator",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub operator: Option<AudienceCriterionOperator>,
     #[serde(rename = "type", default)]
     pub r#type: AudienceCriterionType,
@@ -469,7 +477,12 @@ impl crate::descriptor::Described for AudienceCriterionType {
 pub struct CampaignInfluenceModel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "isDefaultModel", default)]
     pub is_default_model: bool,
@@ -753,7 +766,12 @@ pub struct MarketingHierarchyGroupDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -1128,6 +1146,7 @@ pub struct MktDataConnection {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<MktDataConnectionAccessType>,
@@ -1142,6 +1161,7 @@ pub struct MktDataConnection {
     #[serde(
         rename = "connectionStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub connection_status: Option<MktDataConnectionStatus>,
@@ -1586,22 +1606,39 @@ pub struct MktDataTranField {
     #[serde(
         rename = "isDataRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_data_required: Option<bool>,
-    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "length",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub length: Option<f64>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "precision", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "precision",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub precision: Option<f64>,
     #[serde(
         rename = "primaryIndexOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<f64>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
     #[serde(rename = "sequence", default)]
     pub sequence: f64,
@@ -1926,7 +1963,12 @@ pub struct MktHierGrpNodeRuleDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub eligible_parent_hier_grp_nd: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "relatedHierGroupNode", default)]
     pub related_hier_group_node: String,

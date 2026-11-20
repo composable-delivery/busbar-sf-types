@@ -263,6 +263,7 @@ pub struct ExternalAuthIdentityProviderParameter {
     #[serde(
         rename = "sequenceNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<f64>,
@@ -346,6 +347,7 @@ pub struct ExternalClientApplication {
     #[serde(
         rename = "distributionState",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub distribution_state: Option<ExtlClntAppDistState>,
@@ -356,6 +358,7 @@ pub struct ExternalClientApplication {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -366,6 +369,7 @@ pub struct ExternalClientApplication {
     #[serde(
         rename = "managedType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub managed_type: Option<ExtlClntAppManagedType>,
@@ -799,6 +803,7 @@ pub struct ExternalDataTranField {
     #[serde(
         rename = "creationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
@@ -825,16 +830,23 @@ pub struct ExternalDataTranField {
     #[serde(
         rename = "isCurrencyIsoCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_currency_iso_code: Option<bool>,
     #[serde(
         rename = "isDataRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_data_required: Option<bool>,
-    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "length",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub length: Option<f64>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -844,17 +856,33 @@ pub struct ExternalDataTranField {
         skip_serializing_if = "Option::is_none"
     )]
     pub mkt_data_tran_field: Option<String>,
-    #[serde(rename = "precision", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "precision",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub precision: Option<f64>,
     #[serde(
         rename = "primaryIndexOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<f64>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
-    #[serde(rename = "sequence", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sequence",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sequence: Option<f64>,
 }
 /// The descriptor of [`ExternalDataTranField`].
@@ -1150,12 +1178,14 @@ pub struct ExtlClntAppConfigurablePolicies {
     #[serde(
         rename = "isAttestPluginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_attest_plugin_enabled: Option<bool>,
     #[serde(
         rename = "isCanvasPluginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_canvas_plugin_enabled: Option<bool>,
@@ -1164,36 +1194,46 @@ pub struct ExtlClntAppConfigurablePolicies {
     #[serde(
         rename = "isMobilePluginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_mobile_plugin_enabled: Option<bool>,
     #[serde(
         rename = "isNotificationPluginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_notification_plugin_enabled: Option<bool>,
     #[serde(
         rename = "isOauthPluginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_oauth_plugin_enabled: Option<bool>,
     #[serde(
         rename = "isPushPluginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_push_plugin_enabled: Option<bool>,
     #[serde(
         rename = "isSamlPluginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_saml_plugin_enabled: Option<bool>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(rename = "startPage", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "startPage",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_page: Option<ExtlClntAppStartPage>,
     #[serde(rename = "startUrl", default, skip_serializing_if = "Option::is_none")]
     pub start_url: Option<String>,
@@ -1499,12 +1539,14 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
     #[serde(
         rename = "guestJwtSessionTimeoutType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_jwt_session_timeout_type: Option<JWTSessionTimeoutType>,
     #[serde(
         rename = "guestJwtTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_jwt_timeout: Option<f64>,
@@ -1517,18 +1559,21 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
     #[serde(
         rename = "isClientCredentialsFlowEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_client_credentials_flow_enabled: Option<bool>,
     #[serde(
         rename = "isGuestCodeCredFlowEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_guest_code_cred_flow_enabled: Option<bool>,
     #[serde(
         rename = "isTokenExchangeFlowEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_token_exchange_flow_enabled: Option<bool>,
@@ -1537,36 +1582,42 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
     #[serde(
         rename = "namedUserJwtSessionTimeoutType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub named_user_jwt_session_timeout_type: Option<JWTSessionTimeoutType>,
     #[serde(
         rename = "namedUserJwtTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub named_user_jwt_timeout: Option<f64>,
     #[serde(
         rename = "permittedUsersPolicyType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub permitted_users_policy_type: Option<PermittedUsersPolicyType>,
     #[serde(
         rename = "policyAction",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub policy_action: Option<PolicyAction>,
     #[serde(
         rename = "refreshTokenPolicyType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub refresh_token_policy_type: Option<RefreshTokenPolicyType>,
     #[serde(
         rename = "refreshTokenValidityPeriod",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub refresh_token_validity_period: Option<f64>,
@@ -1579,12 +1630,14 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
     #[serde(
         rename = "requiredSessionLevel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub required_session_level: Option<crate::common::SessionSecurityLevel>,
     #[serde(
         rename = "sessionTimeoutInMinutes",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub session_timeout_in_minutes: Option<f64>,
@@ -1984,6 +2037,7 @@ pub struct ExtlClntAppSamlConfigurablePolicies {
     #[serde(
         rename = "encryptionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub encryption_type: Option<ExtlClntAppSamlEncryptType>,
@@ -1998,18 +2052,21 @@ pub struct ExtlClntAppSamlConfigurablePolicies {
     #[serde(
         rename = "nameIdFormat",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub name_id_format: Option<ExtlClntAppNameIdFormatType>,
     #[serde(
         rename = "signingAlgorithmType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub signing_algorithm_type: Option<ExtlClntAppSamlSignAlgoType>,
     #[serde(
         rename = "singleLogoutBindingType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub single_logout_binding_type: Option<ExtlClntAppSamlBindingType>,
@@ -2028,6 +2085,7 @@ pub struct ExtlClntAppSamlConfigurablePolicies {
     #[serde(
         rename = "subjectType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub subject_type: Option<ExtlClntAppSamlSubjectType>,

@@ -155,12 +155,14 @@ pub struct PresenceUserConfig {
     #[serde(
         rename = "acwExtensionDuration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub acw_extension_duration: Option<f64>,
     #[serde(
         rename = "afterConvoWorkMaxTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub after_convo_work_max_time: Option<f64>,
@@ -177,48 +179,56 @@ pub struct PresenceUserConfig {
     #[serde(
         rename = "enableAutoAccept",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_accept: Option<bool>,
     #[serde(
         rename = "enableDecline",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_decline: Option<bool>,
     #[serde(
         rename = "enableDeclineReason",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_decline_reason: Option<bool>,
     #[serde(
         rename = "enableDisconnectSound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_disconnect_sound: Option<bool>,
     #[serde(
         rename = "enableRequestSound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_request_sound: Option<bool>,
     #[serde(
         rename = "hasAcwExtensionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_acw_extension_enabled: Option<bool>,
     #[serde(
         rename = "hasAfterConvoWorkTimer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_after_convo_work_timer: Option<bool>,
     #[serde(
         rename = "interruptibleCapacity",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub interruptible_capacity: Option<f64>,

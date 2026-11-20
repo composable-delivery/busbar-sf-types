@@ -17,6 +17,7 @@ pub struct CustomFeedFilter {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -99,6 +100,7 @@ pub struct FeedFilterCriterion {
     #[serde(
         rename = "feedItemVisibility",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_item_visibility: Option<FeedItemVisibility>,

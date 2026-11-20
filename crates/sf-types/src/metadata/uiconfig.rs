@@ -86,6 +86,7 @@ pub struct UIBundle {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -221,7 +222,12 @@ pub struct UIObjectRelationConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub indirect_relationship_object: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -715,6 +721,7 @@ pub struct UiPreviewMessageTabDef {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

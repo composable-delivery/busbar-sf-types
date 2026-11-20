@@ -50,6 +50,7 @@ pub struct EmailFolder {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -60,6 +61,7 @@ pub struct EmailFolder {
     #[serde(
         rename = "publicFolderAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
@@ -154,7 +156,12 @@ pub struct EmailServicesAddress {
     pub authorized_senders: Option<String>,
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "localPart", default)]
     pub local_part: String,
@@ -302,29 +309,38 @@ pub struct EmailServicesFunction {
     pub function_inactive_action: EmailServicesErrorAction,
     #[serde(rename = "functionName", default)]
     pub function_name: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isAuthenticationRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_authentication_required: Option<bool>,
     #[serde(
         rename = "isErrorRoutingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_error_routing_enabled: Option<bool>,
     #[serde(
         rename = "isTextAttachmentsAsBinary",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_text_attachments_as_binary: Option<bool>,
     #[serde(
         rename = "isTlsRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tls_required: Option<bool>,
@@ -509,6 +525,7 @@ pub struct EmailTemplate {
     #[serde(
         rename = "apiVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub api_version: Option<f64>,
@@ -556,7 +573,12 @@ pub struct EmailTemplate {
     pub text_only: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: EmailTemplateType,
-    #[serde(rename = "uiType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "uiType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ui_type: Option<EmailTemplateUiType>,
 }
 /// The descriptor of [`EmailTemplate`].
@@ -757,6 +779,7 @@ pub struct EmailTemplateFolder {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -767,6 +790,7 @@ pub struct EmailTemplateFolder {
     #[serde(
         rename = "publicFolderAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
@@ -1097,6 +1121,7 @@ pub struct LetterheadHeaderFooter {
     #[serde(
         rename = "horizontalAlignment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub horizontal_alignment: Option<LetterheadHorizontalAlignment>,
@@ -1105,6 +1130,7 @@ pub struct LetterheadHeaderFooter {
     #[serde(
         rename = "verticalAlignment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub vertical_alignment: Option<LetterheadVerticalAlignment>,

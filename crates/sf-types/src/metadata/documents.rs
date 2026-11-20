@@ -8,11 +8,17 @@ pub struct ContentAsset {
     pub full_name: Option<String>,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[serde(rename = "format", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "format",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub format: Option<ContentAssetFormat>,
     #[serde(
         rename = "isVisibleByExternalUsers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_visible_by_external_users: Option<bool>,
@@ -195,6 +201,7 @@ pub struct ContentAssetLink {
     #[serde(
         rename = "isManagingWorkspace",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managing_workspace: Option<bool>,
@@ -615,42 +622,49 @@ pub struct ContentWorkspacePermission {
     #[serde(
         rename = "addComment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub add_comment: Option<bool>,
     #[serde(
         rename = "addContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub add_content: Option<bool>,
     #[serde(
         rename = "addContentOBO",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub add_content_obo: Option<bool>,
     #[serde(
         rename = "archiveContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub archive_content: Option<bool>,
     #[serde(
         rename = "chatterSharing",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chatter_sharing: Option<bool>,
     #[serde(
         rename = "deleteContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub delete_content: Option<bool>,
     #[serde(
         rename = "deliverContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub deliver_content: Option<bool>,
@@ -663,38 +677,49 @@ pub struct ContentWorkspacePermission {
     #[serde(
         rename = "featureContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feature_content: Option<bool>,
     #[serde(
         rename = "manageWorkspace",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub manage_workspace: Option<bool>,
     #[serde(
         rename = "modifyComments",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub modify_comments: Option<bool>,
     #[serde(
         rename = "organizeFileAndFolder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub organize_file_and_folder: Option<bool>,
     #[serde(
         rename = "tagContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub tag_content: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<WsPermType>,
     #[serde(
         rename = "viewComments",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_comments: Option<bool>,
@@ -934,6 +959,7 @@ pub struct DocProcDefinition {
     #[serde(
         rename = "lastUsedVersionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub last_used_version_number: Option<f64>,
@@ -1287,6 +1313,7 @@ pub struct DocumentCategory {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1364,6 +1391,7 @@ pub struct DocumentCategoryDocumentType {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1467,14 +1495,25 @@ pub struct DocumentExtractionDef {
     #[serde(
         rename = "isReviewRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_review_required: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<DocumentExtractionDefStatus>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<DocumentExtractionDefType>,
 }
 /// The descriptor of [`DocumentExtractionDef`].
@@ -1630,6 +1669,7 @@ pub struct DocumentExtractionDefStep {
     #[serde(
         rename = "stepNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_number: Option<f64>,
@@ -1901,6 +1941,7 @@ pub struct DocumentFolder {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -1911,6 +1952,7 @@ pub struct DocumentFolder {
     #[serde(
         rename = "publicFolderAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
@@ -2018,12 +2060,14 @@ pub struct DocumentType {
     #[serde(
         rename = "maximumFileSize",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_file_size: Option<f64>,
     #[serde(
         rename = "maximumFileUploadCount",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_file_upload_count: Option<f64>,

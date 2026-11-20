@@ -243,6 +243,7 @@ pub struct ApprovalProcess {
     #[serde(
         rename = "allowRecall",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_recall: Option<bool>,
@@ -271,6 +272,7 @@ pub struct ApprovalProcess {
     #[serde(
         rename = "enableMobileDeviceAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mobile_device_access: Option<bool>,
@@ -289,6 +291,7 @@ pub struct ApprovalProcess {
     #[serde(
         rename = "finalApprovalRecordLock",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub final_approval_record_lock: Option<bool>,
@@ -301,6 +304,7 @@ pub struct ApprovalProcess {
     #[serde(
         rename = "finalRejectionRecordLock",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub final_rejection_record_lock: Option<bool>,
@@ -327,6 +331,7 @@ pub struct ApprovalProcess {
     #[serde(
         rename = "processOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub process_order: Option<f64>,
@@ -341,6 +346,7 @@ pub struct ApprovalProcess {
     #[serde(
         rename = "showApprovalHistory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_approval_history: Option<bool>,
@@ -572,6 +578,7 @@ pub struct ApprovalStep {
     #[serde(
         rename = "allowDelegate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delegate: Option<bool>,
@@ -598,6 +605,7 @@ pub struct ApprovalStep {
     #[serde(
         rename = "ifCriteriaNotMet",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub if_criteria_not_met: Option<StepCriteriaNotMetType>,
@@ -731,6 +739,7 @@ pub struct ApprovalStepApprover {
     #[serde(
         rename = "whenMultipleApprovers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub when_multiple_approvers: Option<RoutingType>,
@@ -907,7 +916,12 @@ impl crate::descriptor::Described for AssignToLookupValueType {
 pub struct AssignmentRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub active: Option<bool>,
     #[serde(rename = "ruleEntry", default)]
     pub rule_entry: Vec<RuleEntry>,
@@ -1016,7 +1030,12 @@ impl crate::component::MetadataType for AssignmentRules {
 pub struct AutoResponseRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub active: Option<bool>,
     #[serde(rename = "ruleEntry", default)]
     pub rule_entry: Vec<RuleEntry>,
@@ -1845,18 +1864,21 @@ pub struct EscalationAction {
     #[serde(
         rename = "assignedToType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assigned_to_type: Option<AssignToLookupValueType>,
     #[serde(
         rename = "minutesToEscalation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub minutes_to_escalation: Option<f64>,
     #[serde(
         rename = "notifyCaseOwner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub notify_case_owner: Option<bool>,
@@ -1963,7 +1985,12 @@ impl crate::descriptor::Described for EscalationAction {
 pub struct EscalationRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub active: Option<bool>,
     #[serde(rename = "ruleEntry", default)]
     pub rule_entry: Vec<RuleEntry>,
@@ -2493,6 +2520,7 @@ pub struct MatchingRuleItem {
     #[serde(
         rename = "blankValueBehavior",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub blank_value_behavior: Option<BlankValueBehavior>,
@@ -2623,6 +2651,7 @@ pub struct NextAutomatedApprover {
     #[serde(
         rename = "useApproverFieldOfRecordOwner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_approver_field_of_record_owner: Option<bool>,
@@ -2932,6 +2961,7 @@ pub struct RuleEntry {
     #[serde(
         rename = "assignedToType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assigned_to_type: Option<AssignToLookupValueType>,
@@ -2950,6 +2980,7 @@ pub struct RuleEntry {
     #[serde(
         rename = "businessHoursSource",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub business_hours_source: Option<BusinessHoursSourceType>,
@@ -2958,6 +2989,7 @@ pub struct RuleEntry {
     #[serde(
         rename = "disableEscalationWhenModified",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_escalation_when_modified: Option<bool>,
@@ -2966,6 +2998,7 @@ pub struct RuleEntry {
     #[serde(
         rename = "escalationStartTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub escalation_start_time: Option<EscalationStartTimeType>,
@@ -2974,12 +3007,14 @@ pub struct RuleEntry {
     #[serde(
         rename = "notifyCcRecipients",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub notify_cc_recipients: Option<bool>,
     #[serde(
         rename = "overrideExistingTeams",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub override_existing_teams: Option<bool>,
@@ -3443,6 +3478,7 @@ pub struct WorkflowAlert {
     #[serde(
         rename = "senderType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sender_type: Option<ActionEmailSenderType>,
@@ -3634,6 +3670,7 @@ pub struct WorkflowFieldUpdate {
     #[serde(
         rename = "lookupValueType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub lookup_value_type: Option<LookupValueType>,
@@ -3648,6 +3685,7 @@ pub struct WorkflowFieldUpdate {
     #[serde(
         rename = "reevaluateOnChange",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reevaluate_on_change: Option<bool>,
@@ -3977,6 +4015,7 @@ pub struct WorkflowFlowAutomation {
     #[serde(
         rename = "isFlowAccessEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_flow_access_enabled: Option<bool>,
@@ -4221,6 +4260,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -4229,6 +4269,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "notificationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub notification_type: Option<NotificationDefinitionType>,
@@ -4241,6 +4282,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "referenceObject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_object: Option<NotificationTriggerObject>,
@@ -4397,6 +4439,7 @@ pub struct WorkflowOutboundMessage {
     #[serde(
         rename = "useDeadLetterQueue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_dead_letter_queue: Option<bool>,

@@ -16,41 +16,61 @@ pub struct PicklistValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "allowEmail",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_email: Option<bool>,
-    #[serde(rename = "closed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "closed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub closed: Option<bool>,
     #[serde(rename = "controllingFieldValues", default)]
     pub controlling_field_values: Vec<String>,
-    #[serde(rename = "converted", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "converted",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub converted: Option<bool>,
     #[serde(
         rename = "cssExposed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub css_exposed: Option<bool>,
     #[serde(
         rename = "forecastCategory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub forecast_category: Option<crate::common::ForecastCategories>,
     #[serde(
         rename = "highPriority",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_priority: Option<bool>,
     #[serde(
         rename = "probability",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub probability: Option<f64>,
@@ -60,9 +80,19 @@ pub struct PicklistValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub reverse_role: Option<String>,
-    #[serde(rename = "reviewed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviewed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviewed: Option<bool>,
-    #[serde(rename = "won", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "won",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub won: Option<bool>,
 }
 /// The descriptor of [`PicklistValue`].

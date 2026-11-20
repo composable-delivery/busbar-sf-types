@@ -202,7 +202,12 @@ impl crate::descriptor::Described for ChatterAnswersReputationLevel {
 pub struct Community {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub active: Option<bool>,
     #[serde(
         rename = "chatterAnswersFacebookSsoUrl",
@@ -249,12 +254,14 @@ pub struct Community {
     #[serde(
         rename = "enableChatterAnswers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chatter_answers: Option<bool>,
     #[serde(
         rename = "enablePrivateQuestions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_private_questions: Option<bool>,
@@ -275,6 +282,7 @@ pub struct Community {
     #[serde(
         rename = "showInPortal",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_portal: Option<bool>,
@@ -714,6 +722,7 @@ pub struct CommunityTemplateDefinition {
     #[serde(
         rename = "baseTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub base_template: Option<CommunityBaseTemplate>,
@@ -738,6 +747,7 @@ pub struct CommunityTemplateDefinition {
     #[serde(
         rename = "enableExtendedCleanUpOnDelete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_extended_clean_up_on_delete: Option<bool>,
@@ -1029,6 +1039,7 @@ pub struct CommunityThemeDefinition {
     #[serde(
         rename = "enableExtendedCleanUpOnDelete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_extended_clean_up_on_delete: Option<bool>,
@@ -1195,6 +1206,7 @@ pub struct CommunityThemeRouteOverride {
     #[serde(
         rename = "themeLayoutType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub theme_layout_type: Option<CommunityThemeLayoutType>,
@@ -1265,6 +1277,7 @@ pub struct CommunityThemeSetting {
     #[serde(
         rename = "themeLayoutType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub theme_layout_type: Option<CommunityThemeLayoutType>,
@@ -1324,6 +1337,7 @@ pub struct CustomSite {
     #[serde(
         rename = "allowStandardAnswersPages",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_standard_answers_pages: Option<bool>,
@@ -1358,6 +1372,7 @@ pub struct CustomSite {
     #[serde(
         rename = "cachePublicVisualforcePagesInProxyServers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cache_public_visualforce_pages_in_proxy_servers: Option<bool>,
@@ -1400,6 +1415,7 @@ pub struct CustomSite {
     #[serde(
         rename = "clickjackProtectionLevel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub clickjack_protection_level: Option<SiteClickjackProtectionLevel>,
@@ -1416,6 +1432,7 @@ pub struct CustomSite {
     #[serde(
         rename = "enableAuraRequests",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_aura_requests: Option<bool>,
@@ -1476,6 +1493,7 @@ pub struct CustomSite {
     #[serde(
         rename = "redirectToCustomDomain",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_to_custom_domain: Option<bool>,
@@ -2596,6 +2614,7 @@ pub struct ModerationRule {
     #[serde(
         rename = "actionLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_limit: Option<f64>,
@@ -2614,16 +2633,23 @@ pub struct ModerationRule {
     #[serde(
         rename = "notifyLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub notify_limit: Option<f64>,
     #[serde(
         rename = "timePeriod",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_period: Option<RateLimitTimePeriod>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ModerationRuleType>,
     #[serde(rename = "userCriteria", default)]
     pub user_criteria: Vec<String>,
@@ -2847,12 +2873,14 @@ pub struct Network {
     #[serde(
         rename = "allowInternalUserLogin",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_internal_user_login: Option<bool>,
     #[serde(
         rename = "allowMembersToFlag",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_members_to_flag: Option<bool>,
@@ -2903,18 +2931,21 @@ pub struct Network {
     #[serde(
         rename = "disablePvtPagesForPwdResetInLWR",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_pvt_pages_for_pwd_reset_in_lwr: Option<bool>,
     #[serde(
         rename = "disableReputationRecordConversations",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_reputation_record_conversations: Option<bool>,
     #[serde(
         rename = "emailDomainSubstitutionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub email_domain_substitution_enabled: Option<bool>,
@@ -2937,138 +2968,161 @@ pub struct Network {
     #[serde(
         rename = "embeddedLoginEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub embedded_login_enabled: Option<bool>,
     #[serde(
         rename = "enableApexCDNCaching",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_apex_cdn_caching: Option<bool>,
     #[serde(
         rename = "enableCustomVFErrorPageOverrides",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_custom_vf_error_page_overrides: Option<bool>,
     #[serde(
         rename = "enableDirectMessages",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_direct_messages: Option<bool>,
     #[serde(
         rename = "enableExpFriendlyUrlsAsDefault",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_exp_friendly_urls_as_default: Option<bool>,
     #[serde(
         rename = "enableExperienceBundleBasedSnaOverrideEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_experience_bundle_based_sna_override_enabled: Option<bool>,
     #[serde(
         rename = "enableGuestChatter",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_guest_chatter: Option<bool>,
     #[serde(
         rename = "enableGuestFileAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_guest_file_access: Option<bool>,
     #[serde(
         rename = "enableGuestMemberVisibility",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_guest_member_visibility: Option<bool>,
     #[serde(
         rename = "enableImageOptimizationCDN",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_image_optimization_cdn: Option<bool>,
     #[serde(
         rename = "enableInvitation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invitation: Option<bool>,
     #[serde(
         rename = "enableKnowledgeable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_knowledgeable: Option<bool>,
     #[serde(
         rename = "enableLWRExperienceConnectedApp",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_lwr_experience_connected_app: Option<bool>,
     #[serde(
         rename = "enableMemberVisibility",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_member_visibility: Option<bool>,
     #[serde(
         rename = "enableNicknameDisplay",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_nickname_display: Option<bool>,
     #[serde(
         rename = "enablePrivateMessages",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_private_messages: Option<bool>,
     #[serde(
         rename = "enableReputation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_reputation: Option<bool>,
     #[serde(
         rename = "enableShowAllNetworkSettings",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_show_all_network_settings: Option<bool>,
     #[serde(
         rename = "enableSiteAsContainer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_site_as_container: Option<bool>,
     #[serde(
         rename = "enableTalkingAboutStats",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_talking_about_stats: Option<bool>,
     #[serde(
         rename = "enableTopicAssignmentRules",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_topic_assignment_rules: Option<bool>,
     #[serde(
         rename = "enableTopicSuggestions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_topic_suggestions: Option<bool>,
     #[serde(
         rename = "enableUpDownVote",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_up_down_vote: Option<bool>,
@@ -3083,6 +3137,7 @@ pub struct Network {
     #[serde(
         rename = "gatherCustomerSentimentData",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub gather_customer_sentiment_data: Option<bool>,
@@ -3109,6 +3164,7 @@ pub struct Network {
     #[serde(
         rename = "maxFileSizeKb",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_file_size_kb: Option<f64>,
@@ -3187,6 +3243,7 @@ pub struct Network {
     #[serde(
         rename = "secondaryEmailSenderEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub secondary_email_sender_enabled: Option<bool>,
@@ -3205,12 +3262,14 @@ pub struct Network {
     #[serde(
         rename = "selfRegistration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub self_registration: Option<bool>,
     #[serde(
         rename = "sendWelcomeEmail",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_welcome_email: Option<bool>,
@@ -3219,6 +3278,7 @@ pub struct Network {
     #[serde(
         rename = "siteArchiveStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub site_archive_status: Option<SitesArchiveStatus>,
@@ -3927,24 +3987,28 @@ pub struct NetworkAuthApiSettings {
     #[serde(
         rename = "doesForgotPasswordRequireAuth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_forgot_password_require_auth: Option<bool>,
     #[serde(
         rename = "doesPasswordLoginRequireAuth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_password_login_require_auth: Option<bool>,
     #[serde(
         rename = "doesPwdlessLoginRequireAuth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_pwdless_login_require_auth: Option<bool>,
     #[serde(
         rename = "doesRegistrationRequireAuth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_registration_require_auth: Option<bool>,
@@ -3965,78 +4029,91 @@ pub struct NetworkAuthApiSettings {
     #[serde(
         rename = "isFirstPartyAppsAllowed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_first_party_apps_allowed: Option<bool>,
     #[serde(
         rename = "isForgotPwdAllowed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_forgot_pwd_allowed: Option<bool>,
     #[serde(
         rename = "isForgotPwdEmailTemplateAllowlistingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_forgot_pwd_email_template_allowlisting_enabled: Option<bool>,
     #[serde(
         rename = "isHeadlessUserRegistrationAllowed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_headless_user_registration_allowed: Option<bool>,
     #[serde(
         rename = "isPwdlessLoginAllowed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_pwdless_login_allowed: Option<bool>,
     #[serde(
         rename = "isRecaptchaRequiredForgotPwd",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_recaptcha_required_forgot_pwd: Option<bool>,
     #[serde(
         rename = "isRecaptchaRequiredPwdlessLogin",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_recaptcha_required_pwdless_login: Option<bool>,
     #[serde(
         rename = "isRecaptchaRequiredRgstr",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_recaptcha_required_rgstr: Option<bool>,
     #[serde(
         rename = "isUniversalClientRgstrAllowed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_universal_client_rgstr_allowed: Option<bool>,
     #[serde(
         rename = "isUserDisambiguationAllowedForgotPwd",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_user_disambiguation_allowed_forgot_pwd: Option<bool>,
     #[serde(
         rename = "isUserDisambiguationAllowedUsernamePwd",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_user_disambiguation_allowed_username_pwd: Option<bool>,
     #[serde(
         rename = "maxPasswordResetAttempts",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_password_reset_attempts: Option<f64>,
     #[serde(
         rename = "recaptchaScoreThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub recaptcha_score_threshold: Option<f64>,
@@ -4681,30 +4758,35 @@ pub struct NetworkPageOverride {
     #[serde(
         rename = "changePasswordPageOverrideSetting",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub change_password_page_override_setting: Option<NetworkPageOverrideSetting>,
     #[serde(
         rename = "forgotPasswordPageOverrideSetting",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub forgot_password_page_override_setting: Option<NetworkPageOverrideSetting>,
     #[serde(
         rename = "homePageOverrideSetting",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub home_page_override_setting: Option<NetworkPageOverrideSetting>,
     #[serde(
         rename = "loginPageOverrideSetting",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub login_page_override_setting: Option<NetworkPageOverrideSetting>,
     #[serde(
         rename = "selfRegProfilePageOverrideSetting",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub self_reg_profile_page_override_setting: Option<NetworkPageOverrideSetting>,
@@ -4925,6 +5007,7 @@ pub struct RecommendationAudienceDetail {
     #[serde(
         rename = "audienceCriteriaType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub audience_criteria_type: Option<AudienceCriteriaType>,
@@ -5384,11 +5467,26 @@ impl crate::descriptor::Described for ScheduledRecommendation {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScheduledRecommendationDetail {
-    #[serde(rename = "channel", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "channel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub channel: Option<RecommendationChannel>,
-    #[serde(rename = "enabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "enabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub enabled: Option<bool>,
-    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rank",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rank: Option<f64>,
     #[serde(
         rename = "recommendationAudience",
@@ -5843,9 +5941,19 @@ impl crate::descriptor::Described for SiteRedirect {
 pub struct SiteRedirectMapping {
     #[serde(rename = "action", default)]
     pub action: SiteRedirect,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
-    #[serde(rename = "isDynamic", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isDynamic",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_dynamic: Option<bool>,
     #[serde(rename = "source", default)]
     pub source: String,

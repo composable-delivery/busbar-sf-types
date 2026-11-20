@@ -9,6 +9,7 @@ pub struct CareLimitType {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -19,6 +20,7 @@ pub struct CareLimitType {
     #[serde(
         rename = "metricType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub metric_type: Option<CareLimitTypeMetricType>,
@@ -123,12 +125,14 @@ pub struct CareProviderAfflRoleConfig {
     #[serde(
         rename = "affiliationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub affiliation_type: Option<CareProviderAfflType>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -236,11 +240,17 @@ impl crate::descriptor::Described for CareProviderAfflType {
 pub struct CareProviderSearchConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -359,11 +369,17 @@ pub struct CareRequestConfiguration {
     pub care_request_records: Vec<CareRequestRecords>,
     #[serde(rename = "careRequestType", default)]
     pub care_request_type: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isDefaultRecordType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default_record_type: Option<bool>,
@@ -494,11 +510,17 @@ pub struct CareSystemFieldMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub external_id_field: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -944,7 +966,12 @@ impl crate::component::MetadataType for CommissionStatementConfig {
 pub struct HealthInsDataSyncDefn {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "batchSize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "batchSize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub batch_size: Option<f64>,
     #[serde(
         rename = "changeDetectionField",
@@ -961,12 +988,14 @@ pub struct HealthInsDataSyncDefn {
     #[serde(
         rename = "maxRetryAttempts",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_retry_attempts: Option<f64>,
     #[serde(
         rename = "retryDelaySeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub retry_delay_seconds: Option<f64>,
@@ -974,7 +1003,12 @@ pub struct HealthInsDataSyncDefn {
     pub source_object_api_name: String,
     #[serde(rename = "status", default)]
     pub status: HealthInsDataSyncDefnStatus,
-    #[serde(rename = "syncMode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "syncMode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sync_mode: Option<HealthInsSyncMode>,
 }
 /// The descriptor of [`HealthInsDataSyncDefn`].
@@ -1183,6 +1217,7 @@ pub struct InsBillingConfig {
     #[serde(
         rename = "recordSourceType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_source_type: Option<RecordSourceType>,
@@ -1926,6 +1961,7 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "comprehendServiceType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub comprehend_service_type: Option<VirtualVisitComprehendServiceType>,
@@ -1956,6 +1992,7 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1979,7 +2016,12 @@ pub struct VirtualVisitConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub storage_bucket_name: Option<String>,
-    #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usageType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usage_type: Option<VirtualVisitUsageType>,
     #[serde(
         rename = "videoCallApptTypeValue",
@@ -1996,6 +2038,7 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "visitRegion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub visit_region: Option<VirtualVisitVisitRegion>,

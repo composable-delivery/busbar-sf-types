@@ -481,12 +481,14 @@ pub struct EmbeddedServiceAppointmentSettings {
     #[serde(
         rename = "shouldShowExistingAppointment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_existing_appointment: Option<bool>,
     #[serde(
         rename = "shouldShowNewAppointment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_new_appointment: Option<bool>,
@@ -592,7 +594,12 @@ pub struct EmbeddedServiceBranding {
     pub embedded_service_config: String,
     #[serde(rename = "font", default, skip_serializing_if = "Option::is_none")]
     pub font: Option<String>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -626,7 +633,12 @@ pub struct EmbeddedServiceBranding {
         skip_serializing_if = "Option::is_none"
     )]
     pub secondary_nav_bar_color: Option<String>,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`EmbeddedServiceBranding`].
@@ -822,12 +834,14 @@ pub struct EmbeddedServiceConfig {
     #[serde(
         rename = "areGuestUsersAllowed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_guest_users_allowed: Option<bool>,
     #[serde(
         rename = "authMethod",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auth_method: Option<EmbeddedServiceAuthMethod>,
@@ -836,6 +850,7 @@ pub struct EmbeddedServiceConfig {
     #[serde(
         rename = "clientVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub client_version: Option<EmbeddedServiceClientVersion>,
@@ -873,17 +888,24 @@ pub struct EmbeddedServiceConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub embedded_service_messaging_channel: Option<EmbeddedServiceMessagingChannel>,
-    #[serde(rename = "isEnabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_enabled: Option<bool>,
     #[serde(
         rename = "isTermsAndConditionsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_terms_and_conditions_enabled: Option<bool>,
     #[serde(
         rename = "isTermsAndConditionsRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_terms_and_conditions_required: Option<bool>,
@@ -892,6 +914,7 @@ pub struct EmbeddedServiceConfig {
     #[serde(
         rename = "shouldHideAuthDialog",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_hide_auth_dialog: Option<bool>,
@@ -1126,6 +1149,7 @@ pub struct EmbeddedServiceCustomComponent {
     #[serde(
         rename = "componentBundleType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub component_bundle_type: Option<EmbeddedServiceComponentBundleType>,
@@ -1138,6 +1162,7 @@ pub struct EmbeddedServiceCustomComponent {
     #[serde(
         rename = "customComponentType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_component_type: Option<EmbeddedServiceCustomComponentType>,
@@ -1430,14 +1455,25 @@ pub struct EmbeddedServiceForm {
     #[serde(
         rename = "displayContext",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_context: Option<EmbeddedServiceFormDisplayContext>,
     #[serde(rename = "embeddedServiceFormFields", default)]
     pub embedded_service_form_fields: Vec<EmbeddedServiceFormField>,
-    #[serde(rename = "formType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "formType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub form_type: Option<EmbeddedServiceFormType>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
 }
 /// The descriptor of [`EmbeddedServiceForm`].
@@ -1532,11 +1568,17 @@ pub struct EmbeddedServiceFormField {
     pub form_field: String,
     #[serde(rename = "formFieldType", default)]
     pub form_field_type: EmbeddedServiceFormFieldType,
-    #[serde(rename = "isHidden", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isHidden",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_hidden: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -1689,6 +1731,7 @@ pub struct EmbeddedServiceLayout {
     #[serde(
         rename = "layoutType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub layout_type: Option<EmbeddedServiceLayoutType>,
@@ -1803,12 +1846,14 @@ pub struct EmbeddedServiceLiveAgent {
     #[serde(
         rename = "isOfflineCaseEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_offline_case_enabled: Option<bool>,
     #[serde(
         rename = "isQueuePositionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_queue_position_enabled: Option<bool>,
@@ -2091,6 +2136,7 @@ pub struct EmbeddedServiceMessagingChannel {
     #[serde(
         rename = "isChatInvitationCustomizable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_chat_invitation_customizable: Option<bool>,
@@ -2099,18 +2145,21 @@ pub struct EmbeddedServiceMessagingChannel {
     #[serde(
         rename = "isInvitationEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_invitation_enabled: Option<bool>,
     #[serde(
         rename = "isSendInvtAllowedAfterAccept",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_send_invt_allowed_after_accept: Option<bool>,
     #[serde(
         rename = "isSendInvtAllowedAfterReject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_send_invt_allowed_after_reject: Option<bool>,
@@ -2301,6 +2350,7 @@ pub struct EmbeddedServiceQuickAction {
     #[serde(
         rename = "quickActionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_action_type: Option<EmbeddedServiceQuickActionType>,
@@ -2413,7 +2463,12 @@ pub struct EntitlementProcess {
         skip_serializing_if = "Option::is_none"
     )]
     pub s_object_type: Option<String>,
-    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub active: Option<bool>,
     #[serde(
         rename = "businessHours",
@@ -2452,12 +2507,14 @@ pub struct EntitlementProcess {
     #[serde(
         rename = "isRecordTypeApplied",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_record_type_applied: Option<bool>,
     #[serde(
         rename = "isVersionDefault",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_version_default: Option<bool>,
@@ -2486,6 +2543,7 @@ pub struct EntitlementProcess {
     #[serde(
         rename = "versionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub version_number: Option<f64>,
@@ -2696,11 +2754,17 @@ pub struct EntitlementProcessMilestoneItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub criteria_boolean_filter: Option<String>,
-    #[serde(rename = "isAgentic", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isAgentic",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_agentic: Option<bool>,
     #[serde(
         rename = "isDisplayedOnLinkedEntity",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_displayed_on_linked_entity: Option<bool>,
@@ -2739,6 +2803,7 @@ pub struct EntitlementProcessMilestoneItem {
     #[serde(
         rename = "minutesToComplete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub minutes_to_complete: Option<f64>,
@@ -2749,6 +2814,7 @@ pub struct EntitlementProcessMilestoneItem {
     #[serde(
         rename = "useCriteriaStartTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_criteria_start_time: Option<bool>,
@@ -2912,6 +2978,7 @@ pub struct EntitlementProcessMilestoneTimeTrigger {
     #[serde(
         rename = "timeLength",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_length: Option<f64>,
@@ -2976,7 +3043,12 @@ pub struct EntitlementRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub entitlement_name: Option<String>,
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "order",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub order: Option<f64>,
 }
 /// The descriptor of [`EntitlementRule`].
@@ -3044,6 +3116,7 @@ pub struct EntitlementTemplate {
     #[serde(
         rename = "casesPerEntitlement",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cases_per_entitlement: Option<f64>,
@@ -3056,10 +3129,16 @@ pub struct EntitlementTemplate {
     #[serde(
         rename = "isPerIncident",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_per_incident: Option<bool>,
-    #[serde(rename = "term", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "term",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub term: Option<f64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
@@ -3221,11 +3300,17 @@ pub struct LiveChatAgentConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_greeting: Option<String>,
-    #[serde(rename = "capacity", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "capacity",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub capacity: Option<f64>,
     #[serde(
         rename = "criticalWaitTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub critical_wait_time: Option<f64>,
@@ -3238,102 +3323,119 @@ pub struct LiveChatAgentConfig {
     #[serde(
         rename = "disableTransferConferenceGreeting",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_transfer_conference_greeting: Option<bool>,
     #[serde(
         rename = "enableAgentFileTransfer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agent_file_transfer: Option<bool>,
     #[serde(
         rename = "enableAgentSneakPeek",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agent_sneak_peek: Option<bool>,
     #[serde(
         rename = "enableAssistanceFlag",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_assistance_flag: Option<bool>,
     #[serde(
         rename = "enableAutoAwayOnDecline",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_away_on_decline: Option<bool>,
     #[serde(
         rename = "enableAutoAwayOnPushTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_away_on_push_timeout: Option<bool>,
     #[serde(
         rename = "enableChatConferencing",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_conferencing: Option<bool>,
     #[serde(
         rename = "enableChatMonitoring",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_monitoring: Option<bool>,
     #[serde(
         rename = "enableChatTransferToAgent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_transfer_to_agent: Option<bool>,
     #[serde(
         rename = "enableChatTransferToButton",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_transfer_to_button: Option<bool>,
     #[serde(
         rename = "enableChatTransferToSkill",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_transfer_to_skill: Option<bool>,
     #[serde(
         rename = "enableLogoutSound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_logout_sound: Option<bool>,
     #[serde(
         rename = "enableNotifications",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_notifications: Option<bool>,
     #[serde(
         rename = "enableRequestSound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_request_sound: Option<bool>,
     #[serde(
         rename = "enableSneakPeek",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sneak_peek: Option<bool>,
     #[serde(
         rename = "enableVisitorBlocking",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_visitor_blocking: Option<bool>,
     #[serde(
         rename = "enableWhisperMessage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_whisper_message: Option<bool>,
@@ -3342,6 +3444,7 @@ pub struct LiveChatAgentConfig {
     #[serde(
         rename = "supervisorDefaultAgentStatusFilter",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supervisor_default_agent_status_filter: Option<SupervisorAgentStatusFilter>,
@@ -3675,7 +3778,12 @@ impl crate::component::MetadataType for LiveChatAgentConfig {
 pub struct LiveChatButton {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "animation", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "animation",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub animation: Option<LiveChatButtonPresentation>,
     #[serde(
         rename = "autoGreeting",
@@ -3686,12 +3794,14 @@ pub struct LiveChatButton {
     #[serde(
         rename = "chasitorIdleTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chasitor_idle_timeout: Option<f64>,
     #[serde(
         rename = "chasitorIdleTimeoutWarning",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chasitor_idle_timeout_warning: Option<f64>,
@@ -3712,12 +3822,14 @@ pub struct LiveChatButton {
     #[serde(
         rename = "enableQueue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_queue: Option<bool>,
     #[serde(
         rename = "inviteEndPosition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub invite_end_position: Option<LiveChatButtonInviteEndPosition>,
@@ -3730,16 +3842,23 @@ pub struct LiveChatButton {
     #[serde(
         rename = "inviteStartPosition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub invite_start_position: Option<LiveChatButtonInviteStartPosition>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(
         rename = "numberOfReroutingAttempts",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub number_of_rerouting_attempts: Option<f64>,
@@ -3758,6 +3877,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "optionsCustomRoutingIsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_custom_routing_is_enabled: Option<bool>,
@@ -3766,42 +3886,49 @@ pub struct LiveChatButton {
     #[serde(
         rename = "optionsHasInviteAfterAccept",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_has_invite_after_accept: Option<bool>,
     #[serde(
         rename = "optionsHasInviteAfterReject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_has_invite_after_reject: Option<bool>,
     #[serde(
         rename = "optionsHasRerouteDeclinedRequest",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_has_reroute_declined_request: Option<bool>,
     #[serde(
         rename = "optionsIsAutoAccept",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_is_auto_accept: Option<bool>,
     #[serde(
         rename = "optionsIsInviteAutoRemove",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_is_invite_auto_remove: Option<bool>,
     #[serde(
         rename = "overallQueueLength",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub overall_queue_length: Option<f64>,
     #[serde(
         rename = "perAgentQueueLength",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub per_agent_queue_length: Option<f64>,
@@ -3832,6 +3959,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "pushTimeOut",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub push_time_out: Option<f64>,
@@ -3844,6 +3972,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "timeToRemoveInvite",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_to_remove_invite: Option<f64>,
@@ -3852,6 +3981,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "windowLanguage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub window_language: Option<crate::common::Language>,
@@ -4414,18 +4544,21 @@ pub struct LiveChatDeployment {
     #[serde(
         rename = "connectionTimeoutDuration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub connection_timeout_duration: Option<f64>,
     #[serde(
         rename = "connectionWarningDuration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub connection_warning_duration: Option<f64>,
     #[serde(
         rename = "displayQueuePosition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_queue_position: Option<bool>,
@@ -4438,12 +4571,14 @@ pub struct LiveChatDeployment {
     #[serde(
         rename = "enablePrechatApi",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_prechat_api: Option<bool>,
     #[serde(
         rename = "enableTranscriptSave",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transcript_save: Option<bool>,
@@ -4974,6 +5109,7 @@ pub struct MilestoneType {
     #[serde(
         rename = "recurrenceType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub recurrence_type: Option<MilestoneTypeRecurrenceType>,
@@ -5128,6 +5264,7 @@ pub struct ServiceMgmtKnwlgArtclConfig {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

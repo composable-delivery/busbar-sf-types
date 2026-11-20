@@ -75,6 +75,7 @@ pub struct AuthProvider {
     #[serde(
         rename = "controlPlane",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub control_plane: Option<MuleSoftControlPlane>,
@@ -127,12 +128,14 @@ pub struct AuthProvider {
     #[serde(
         rename = "includeOrgIdInIdentifier",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_org_id_in_identifier: Option<bool>,
     #[serde(
         rename = "isPkceEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_pkce_enabled: Option<bool>,
@@ -171,24 +174,28 @@ pub struct AuthProvider {
     #[serde(
         rename = "requireMfa",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub require_mfa: Option<bool>,
     #[serde(
         rename = "sendAccessTokenInHeader",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_access_token_in_header: Option<bool>,
     #[serde(
         rename = "sendClientCredentialsInHeader",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_client_credentials_in_header: Option<bool>,
     #[serde(
         rename = "sendSecretInApis",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_secret_in_apis: Option<bool>,
@@ -603,6 +610,7 @@ pub struct IdentityRsolDataSyncDef {
     #[serde(
         rename = "processorType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub processor_type: Option<IntegrationDataProcessorType>,
@@ -827,11 +835,17 @@ pub struct IdentityVerificationProcDtl {
     pub display_record_field_name: Option<String>,
     #[serde(rename = "identityVerificationProcFlds", default)]
     pub identity_verification_proc_flds: Vec<IdentityVerificationProcFld>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isRetryAllowedAfterLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_retry_allowed_after_limit: Option<bool>,
@@ -852,12 +866,14 @@ pub struct IdentityVerificationProcDtl {
     #[serde(
         rename = "optionalVerifiersMinVerfCount",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub optional_verifiers_min_verf_count: Option<f64>,
     #[serde(
         rename = "retryLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub retry_limit: Option<f64>,
@@ -1088,6 +1104,7 @@ pub struct IdentityVerificationProcFld {
     #[serde(
         rename = "fieldDataType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_data_type: Option<IdentityVerificationProcFldFieldDataType>,
@@ -1101,11 +1118,17 @@ pub struct IdentityVerificationProcFld {
         skip_serializing_if = "Option::is_none"
     )]
     pub field_value_formula: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManualInput",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_manual_input: Option<bool>,
@@ -1578,10 +1601,16 @@ pub struct OauthCustomScope {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
-    #[serde(rename = "isPublic", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isPublic",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_public: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -1795,6 +1824,7 @@ pub struct OauthTokenExchangeHandler {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2085,6 +2115,7 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "redirectBinding",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_binding: Option<bool>,
@@ -2119,6 +2150,7 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "singleLogoutBinding",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub single_logout_binding: Option<SamlSpSLOBinding>,
@@ -2131,18 +2163,21 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "useConfigRequestMethod",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_config_request_method: Option<bool>,
     #[serde(
         rename = "useSameDigestAlgoForSigning",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_same_digest_algo_for_signing: Option<bool>,
     #[serde(
         rename = "userProvisioning",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub user_provisioning: Option<bool>,

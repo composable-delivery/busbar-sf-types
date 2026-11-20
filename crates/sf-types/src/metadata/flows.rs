@@ -9,6 +9,7 @@ pub struct Flow {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<FlowAccessType>,
@@ -19,12 +20,14 @@ pub struct Flow {
     #[serde(
         rename = "apiVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub api_version: Option<f64>,
     #[serde(
         rename = "areMetricsLoggedToDataCloud",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_metrics_logged_to_data_cloud: Option<bool>,
@@ -77,18 +80,21 @@ pub struct Flow {
     #[serde(
         rename = "isAdditionalPermissionRequiredToRun",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_additional_permission_required_to_run: Option<bool>,
     #[serde(
         rename = "isOverridable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_overridable: Option<bool>,
     #[serde(
         rename = "isTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
@@ -115,6 +121,7 @@ pub struct Flow {
     #[serde(
         rename = "processType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub process_type: Option<crate::common::FlowProcessType>,
@@ -128,7 +135,12 @@ pub struct Flow {
     pub record_rollbacks: Vec<FlowRecordRollback>,
     #[serde(rename = "recordUpdates", default)]
     pub record_updates: Vec<FlowRecordUpdate>,
-    #[serde(rename = "runInMode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runInMode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub run_in_mode: Option<FlowRunInMode>,
     #[serde(rename = "screens", default)]
     pub screens: Vec<FlowScreen>,
@@ -148,7 +160,12 @@ pub struct Flow {
         skip_serializing_if = "Option::is_none"
     )]
     pub start_element_reference: Option<String>,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<FlowVersionStatus>,
     #[serde(rename = "steps", default)]
     pub steps: Vec<FlowStep>,
@@ -167,6 +184,7 @@ pub struct Flow {
     #[serde(
         rename = "triggerOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub trigger_order: Option<f64>,
@@ -730,6 +748,7 @@ pub struct FlowActionCall {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -752,6 +771,7 @@ pub struct FlowActionCall {
     #[serde(
         rename = "actionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -768,6 +788,7 @@ pub struct FlowActionCall {
     #[serde(
         rename = "flowTransactionModel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub flow_transaction_model: Option<FlowTransactionModel>,
@@ -776,6 +797,7 @@ pub struct FlowActionCall {
     #[serde(
         rename = "isWaitUntilCompleted",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_wait_until_completed: Option<bool>,
@@ -785,11 +807,17 @@ pub struct FlowActionCall {
         skip_serializing_if = "Option::is_none"
     )]
     pub name_segment: Option<String>,
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "offset",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub offset: Option<f64>,
     #[serde(
         rename = "offsetUnit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_unit: Option<FlowScheduledPathOffsetUnit>,
@@ -798,6 +826,7 @@ pub struct FlowActionCall {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -810,6 +839,7 @@ pub struct FlowActionCall {
     #[serde(
         rename = "timeoutPathUsage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub timeout_path_usage: Option<FlowActionCallTimeoutPath>,
@@ -1263,6 +1293,7 @@ pub struct FlowApexPluginCall {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -1542,6 +1573,7 @@ pub struct FlowAssignment {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -1674,7 +1706,12 @@ pub struct FlowAssignmentItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub assign_to_reference: Option<String>,
-    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "operator",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub operator: Option<FlowAssignmentOperator>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
@@ -2260,6 +2297,7 @@ pub struct FlowChoiceUserInput {
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -2353,7 +2391,12 @@ pub struct FlowCollectionFilterCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_reference_path: Option<String>,
-    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "operator",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub operator: Option<FlowComparisonOperator>,
     #[serde(
         rename = "rightValue",
@@ -2453,7 +2496,12 @@ pub struct FlowCollectionFilterCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub complex_condition_logic: Option<String>,
-    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dataType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(rename = "filterCondition", default)]
     pub filter_condition: String,
@@ -2468,6 +2516,7 @@ pub struct FlowCollectionFilterCriteria {
     #[serde(
         rename = "isGroupedConditions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_conditions: Option<bool>,
@@ -2614,6 +2663,7 @@ pub struct FlowCollectionFilterSortOption {
     #[serde(
         rename = "nullsFirst",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub nulls_first: Option<bool>,
@@ -2625,7 +2675,12 @@ pub struct FlowCollectionFilterSortOption {
     pub object_reference_path: Option<String>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<crate::common::SortOrder>,
 }
 /// The descriptor of [`FlowCollectionFilterSortOption`].
@@ -2773,6 +2828,7 @@ pub struct FlowCollectionProcessor {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -2806,7 +2862,12 @@ pub struct FlowCollectionProcessor {
     pub connector: Option<FlowConnector>,
     #[serde(rename = "formula", default, skip_serializing_if = "Option::is_none")]
     pub formula: Option<String>,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "mapItems", default)]
     pub map_items: Vec<FlowCollectionMapItem>,
@@ -3332,7 +3393,12 @@ impl crate::descriptor::Described for FlowCondition {
 pub struct FlowConnector {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
-    #[serde(rename = "isGoTo", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isGoTo",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_go_to: Option<bool>,
     #[serde(rename = "targetReference", default)]
     pub target_reference: String,
@@ -3475,6 +3541,7 @@ pub struct FlowCustomError {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -3851,6 +3918,7 @@ pub struct FlowDataTypeMapping {
     #[serde(
         rename = "valueMappingTransformType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub value_mapping_transform_type: Option<FlowValueMappingType>,
@@ -3961,6 +4029,7 @@ pub struct FlowDecision {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -4120,6 +4189,7 @@ pub struct FlowDefinition {
     #[serde(
         rename = "activeVersionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub active_version_number: Option<f64>,
@@ -4241,7 +4311,12 @@ pub struct FlowDynamicChoiceSet {
     pub filter_logic: Option<String>,
     #[serde(rename = "filters", default)]
     pub filters: Vec<FlowRecordFilter>,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "object", default)]
     pub object: String,
@@ -4261,7 +4336,12 @@ pub struct FlowDynamicChoiceSet {
     pub picklist_object: Option<String>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<crate::common::SortOrder>,
     #[serde(
         rename = "valueField",
@@ -4496,6 +4576,7 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "booleanValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub boolean_value: Option<bool>,
@@ -4510,6 +4591,7 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "complexValueType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub complex_value_type: Option<FlowComplexValueType>,
@@ -4530,6 +4612,7 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "formulaDataType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub formula_data_type: Option<crate::common::FlowDataType>,
@@ -4542,18 +4625,21 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "inputConfiguratorMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub input_configurator_mode: Option<FlowInputConfiguratorMode>,
     #[serde(
         rename = "isReverseValueMapping",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_reverse_value_mapping: Option<bool>,
     #[serde(
         rename = "numberValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub number_value: Option<f64>,
@@ -4861,6 +4947,7 @@ pub struct FlowEnd {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -5136,6 +5223,7 @@ pub struct FlowExitRule {
     #[serde(
         rename = "automationEventType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub automation_event_type: Option<crate::common::InvocableActionType>,
@@ -5330,6 +5418,7 @@ pub struct FlowExperiment {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -5341,11 +5430,17 @@ pub struct FlowExperiment {
     pub location_x: f64,
     #[serde(rename = "locationY", default)]
     pub location_y: f64,
-    #[serde(rename = "duration", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "duration",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub duration: Option<f64>,
     #[serde(
         rename = "durationUnit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub duration_unit: Option<FlowScheduledPathOffsetUnit>,
@@ -5354,6 +5449,7 @@ pub struct FlowExperiment {
     #[serde(
         rename = "fallbackMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub fallback_mode: Option<FlowExperimentFallbackMode>,
@@ -5374,6 +5470,7 @@ pub struct FlowExperiment {
     #[serde(
         rename = "testGroupPercentage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub test_group_percentage: Option<f64>,
@@ -5672,11 +5769,21 @@ pub struct FlowFormula {
     pub description: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dataType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(rename = "expression", default)]
     pub expression: String,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
 }
 /// The descriptor of [`FlowFormula`].
@@ -5781,11 +5888,17 @@ pub struct FlowInlineTransform {
     pub process_metadata_values: Vec<FlowMetadataValue>,
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
-    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dataType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(
         rename = "isCollection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
@@ -6019,6 +6132,7 @@ pub struct FlowLoop {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -6045,6 +6159,7 @@ pub struct FlowLoop {
     #[serde(
         rename = "iterationOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub iteration_order: Option<IterationOrder>,
@@ -6250,6 +6365,7 @@ pub struct FlowNode {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -6365,6 +6481,7 @@ pub struct FlowNodeGroup {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -6637,6 +6754,7 @@ pub struct FlowOrchestratedStage {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -6663,6 +6781,7 @@ pub struct FlowOrchestratedStage {
     #[serde(
         rename = "exitActionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub exit_action_type: Option<crate::common::InvocableActionType>,
@@ -6923,6 +7042,7 @@ pub struct FlowRecordCreate {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -6945,12 +7065,14 @@ pub struct FlowRecordCreate {
     #[serde(
         rename = "doesUpsert",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_upsert: Option<bool>,
     #[serde(
         rename = "doesUpsertAllOrNone",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_upsert_all_or_none: Option<bool>,
@@ -6999,6 +7121,7 @@ pub struct FlowRecordCreate {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -7262,6 +7385,7 @@ pub struct FlowRecordDelete {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -7446,7 +7570,12 @@ pub struct FlowRecordFilter {
     pub process_metadata_values: Vec<FlowMetadataValue>,
     #[serde(rename = "field", default, skip_serializing_if = "Option::is_none")]
     pub field: Option<String>,
-    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "operator",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub operator: Option<FlowRecordFilterOperator>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
@@ -7553,6 +7682,7 @@ pub struct FlowRecordLookup {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -7567,6 +7697,7 @@ pub struct FlowRecordLookup {
     #[serde(
         rename = "assignNullValuesIfNoRecordsFound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assign_null_values_if_no_records_found: Option<bool>,
@@ -7589,6 +7720,7 @@ pub struct FlowRecordLookup {
     #[serde(
         rename = "getFirstRecordOnly",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub get_first_record_only: Option<bool>,
@@ -7614,11 +7746,17 @@ pub struct FlowRecordLookup {
     pub related_records: Option<Vec<FlowRelatedRecordLookup>>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<crate::common::SortOrder>,
     #[serde(
         rename = "storeOutputAutomatically",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -7861,6 +7999,7 @@ pub struct FlowRecordRollback {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -7987,6 +8126,7 @@ pub struct FlowRecordUpdate {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -8234,6 +8374,7 @@ pub struct FlowRelatedRecordLookup {
     #[serde(
         rename = "getFirstRecordOnly",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub get_first_record_only: Option<bool>,
@@ -8265,7 +8406,12 @@ pub struct FlowRelatedRecordLookup {
     pub relationship_field: Option<String>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<crate::common::SortOrder>,
 }
 /// The descriptor of [`FlowRelatedRecordLookup`].
@@ -8409,12 +8555,14 @@ pub struct FlowRule {
     #[serde(
         rename = "doesRequireRecordChangedToMeetCriteria",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_require_record_changed_to_meet_criteria: Option<bool>,
     #[serde(
         rename = "isGroupedConditions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_conditions: Option<bool>,
@@ -8576,6 +8724,7 @@ pub struct FlowSchedule {
     #[serde(
         rename = "dayOfMonthToRun",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub day_of_month_to_run: Option<f64>,
@@ -8589,11 +8738,17 @@ pub struct FlowSchedule {
     pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
     #[serde(rename = "endTime", default, skip_serializing_if = "Option::is_none")]
     pub end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
-    #[serde(rename = "frequency", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "frequency",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub frequency: Option<FlowStartFrequency>,
     #[serde(
         rename = "frequencyNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequency_number: Option<f64>,
@@ -8709,22 +8864,30 @@ pub struct FlowScheduledPath {
     #[serde(
         rename = "maxBatchSize",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_batch_size: Option<f64>,
     #[serde(
         rename = "offsetNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_number: Option<f64>,
     #[serde(
         rename = "offsetUnit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_unit: Option<FlowScheduledPathOffsetUnit>,
-    #[serde(rename = "pathType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pathType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub path_type: Option<FlowScheduledPathType>,
     #[serde(
         rename = "recordField",
@@ -8735,6 +8898,7 @@ pub struct FlowScheduledPath {
     #[serde(
         rename = "timeSource",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_source: Option<FlowScheduledPathTimeSource>,
@@ -8938,6 +9102,7 @@ pub struct FlowScreen {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -8951,17 +9116,24 @@ pub struct FlowScreen {
     pub location_y: f64,
     #[serde(rename = "actions", default)]
     pub actions: Vec<FlowScreenAction>,
-    #[serde(rename = "allowBack", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "allowBack",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub allow_back: Option<bool>,
     #[serde(
         rename = "allowFinish",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_finish: Option<bool>,
     #[serde(
         rename = "allowPause",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_pause: Option<bool>,
@@ -8980,6 +9152,7 @@ pub struct FlowScreen {
     #[serde(
         rename = "isAsyncLoadingScreen",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_async_loading_screen: Option<bool>,
@@ -9012,12 +9185,14 @@ pub struct FlowScreen {
     #[serde(
         rename = "showFooter",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_footer: Option<bool>,
     #[serde(
         rename = "showHeader",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_header: Option<bool>,
@@ -9312,6 +9487,7 @@ pub struct FlowScreenAction {
     #[serde(
         rename = "actionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -9500,7 +9676,12 @@ pub struct FlowScreenField {
     pub attributes: Vec<FlowAttribute>,
     #[serde(rename = "choiceReferences", default)]
     pub choice_references: Vec<String>,
-    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dataType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(rename = "dataTypeMappings", default)]
     pub data_type_mappings: Vec<FlowDataTypeMapping>,
@@ -9535,6 +9716,7 @@ pub struct FlowScreenField {
     #[serde(
         rename = "inputsOnNextNavToAssocScrn",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub inputs_on_next_nav_to_assoc_scrn: Option<FlowScreenFieldInputsRevisited>,
@@ -9553,10 +9735,16 @@ pub struct FlowScreenField {
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
-    #[serde(rename = "isVisible", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isVisible",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_visible: Option<bool>,
     #[serde(
         rename = "objectFieldReference",
@@ -9569,10 +9757,16 @@ pub struct FlowScreenField {
     #[serde(
         rename = "regionContainerType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub region_container_type: Option<FlowRegionContainerType>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
     #[serde(
         rename = "sourceTemplateApiName",
@@ -9589,6 +9783,7 @@ pub struct FlowScreenField {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -10501,6 +10696,7 @@ pub struct FlowSendToFlow {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -10523,6 +10719,7 @@ pub struct FlowSendToFlow {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -10770,6 +10967,7 @@ pub struct FlowStageStep {
     #[serde(
         rename = "actionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -10788,18 +10986,21 @@ pub struct FlowStageStep {
     #[serde(
         rename = "autoApprovalActionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_approval_action_type: Option<crate::common::InvocableActionType>,
     #[serde(
         rename = "canAssigneeEdit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub can_assignee_edit: Option<bool>,
     #[serde(
         rename = "debugSimulateStep",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub debug_simulate_step: Option<bool>,
@@ -10816,6 +11017,7 @@ pub struct FlowStageStep {
     #[serde(
         rename = "entryActionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub entry_action_type: Option<crate::common::InvocableActionType>,
@@ -10836,6 +11038,7 @@ pub struct FlowStageStep {
     #[serde(
         rename = "exitActionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub exit_action_type: Option<crate::common::InvocableActionType>,
@@ -10858,6 +11061,7 @@ pub struct FlowStageStep {
     #[serde(
         rename = "requiresAsyncProcessing",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub requires_async_processing: Option<bool>,
@@ -10867,11 +11071,17 @@ pub struct FlowStageStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub requires_multi_member_approval: Option<String>,
-    #[serde(rename = "runAsUser", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runAsUser",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub run_as_user: Option<bool>,
     #[serde(
         rename = "shouldLock",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_lock: Option<bool>,
@@ -10880,6 +11090,7 @@ pub struct FlowStageStep {
     #[serde(
         rename = "stepSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_subtype: Option<FlowElementSubtype>,
@@ -11776,6 +11987,7 @@ pub struct FlowStart {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -11820,6 +12032,7 @@ pub struct FlowStart {
     #[serde(
         rename = "contactPointDedupeWindowDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub contact_point_dedupe_window_days: Option<f64>,
@@ -11830,14 +12043,25 @@ pub struct FlowStart {
     #[serde(
         rename = "doesRequireRecordChangedToMeetCriteria",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_require_record_changed_to_meet_criteria: Option<bool>,
-    #[serde(rename = "entryType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "entryType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub entry_type: Option<FlowEntryType>,
     #[serde(rename = "eventName", default, skip_serializing_if = "Option::is_none")]
     pub event_name: Option<String>,
-    #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "eventType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub event_type: Option<crate::common::InvocableActionType>,
     #[serde(
         rename = "fanOutAction",
@@ -11862,6 +12086,7 @@ pub struct FlowStart {
     #[serde(
         rename = "flowRunAsUser",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub flow_run_as_user: Option<FlowRunAsUser>,
@@ -11875,11 +12100,17 @@ pub struct FlowStart {
     pub individual_object_related_field: Option<String>,
     #[serde(rename = "inputs", default)]
     pub inputs: Vec<FlowStartInputParameter>,
-    #[serde(rename = "isAsync", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isAsync",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_async: Option<bool>,
     #[serde(
         rename = "isContactPointDedupeEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_contact_point_dedupe_enabled: Option<bool>,
@@ -11892,6 +12123,7 @@ pub struct FlowStart {
     #[serde(
         rename = "maxBatchSize",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_batch_size: Option<f64>,
@@ -11918,18 +12150,21 @@ pub struct FlowStart {
     #[serde(
         rename = "publishSegment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub publish_segment: Option<bool>,
     #[serde(
         rename = "recordTriggerType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_trigger_type: Option<RecordTriggerType>,
     #[serde(
         rename = "reentryMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reentry_mode: Option<FlowReentryMode>,
@@ -11960,12 +12195,14 @@ pub struct FlowStart {
     #[serde(
         rename = "sendMsgToOneContactPtPerIndv",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_msg_to_one_contact_pt_per_indv: Option<bool>,
     #[serde(
         rename = "triggerType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub trigger_type: Option<FlowTriggerType>,
@@ -12580,6 +12817,7 @@ pub struct FlowStep {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -12706,6 +12944,7 @@ pub struct FlowSubflow {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -12728,6 +12967,7 @@ pub struct FlowSubflow {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -12992,18 +13232,21 @@ pub struct FlowTest {
     #[serde(
         rename = "doesCommitChanges",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_commit_changes: Option<bool>,
     #[serde(
         rename = "doesSkipStartConditions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_skip_start_conditions: Option<bool>,
     #[serde(
         rename = "doesTestWaitElement",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_test_wait_element: Option<bool>,
@@ -13016,6 +13259,7 @@ pub struct FlowTest {
     #[serde(
         rename = "isSubflowUseLatestFlowVer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_subflow_use_latest_flow_ver: Option<bool>,
@@ -13031,7 +13275,12 @@ pub struct FlowTest {
     pub run_test_as_user: Option<String>,
     #[serde(rename = "testPoints", default)]
     pub test_points: Vec<FlowTestPoint>,
-    #[serde(rename = "testType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "testType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub test_type: Option<FlowTestType>,
 }
 /// The descriptor of [`FlowTest`].
@@ -13546,6 +13795,7 @@ pub struct FlowTestPoint {
     #[serde(
         rename = "isUseMockOutput",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_use_mock_output: Option<bool>,
@@ -13624,6 +13874,7 @@ pub struct FlowTestReferenceOrValue {
     #[serde(
         rename = "booleanValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub boolean_value: Option<bool>,
@@ -13648,6 +13899,7 @@ pub struct FlowTestReferenceOrValue {
     #[serde(
         rename = "numberValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub number_value: Option<f64>,
@@ -13809,6 +14061,7 @@ pub struct FlowTextTemplate {
     #[serde(
         rename = "isViewedAsPlainText",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_viewed_as_plain_text: Option<bool>,
@@ -13914,6 +14167,7 @@ pub struct FlowTransform {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -13929,11 +14183,17 @@ pub struct FlowTransform {
     pub apex_class: Option<String>,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
-    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dataType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(
         rename = "isCollection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
@@ -13943,13 +14203,19 @@ pub struct FlowTransform {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_type: Option<String>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
     #[serde(rename = "schemaUri", default, skip_serializing_if = "Option::is_none")]
     pub schema_uri: Option<String>,
     #[serde(
         rename = "storeOutputAutomatically",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -14226,6 +14492,7 @@ pub struct FlowTransformValueAction {
     #[serde(
         rename = "actionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -14740,12 +15007,23 @@ pub struct FlowVariable {
     #[serde(
         rename = "isCollection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
-    #[serde(rename = "isInput", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isInput",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_input: Option<bool>,
-    #[serde(rename = "isOutput", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isOutput",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_output: Option<bool>,
     #[serde(
         rename = "objectType",
@@ -14753,7 +15031,12 @@ pub struct FlowVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_type: Option<String>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
@@ -14970,6 +15253,7 @@ pub struct FlowWait {
     #[serde(
         rename = "elementSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -15164,6 +15448,7 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "automationEventType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub automation_event_type: Option<crate::common::InvocableActionType>,
@@ -15192,6 +15477,7 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "interactionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub interaction_type: Option<FlowWaitInteractionType>,
@@ -15200,16 +15486,23 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "maxBatchSize",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_batch_size: Option<f64>,
     #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<String>,
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "offset",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub offset: Option<f64>,
     #[serde(
         rename = "offsetUnit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_unit: Option<FlowScheduledPathOffsetUnit>,
@@ -15218,6 +15511,7 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "recordTriggerType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_trigger_type: Option<RecordTriggerType>,

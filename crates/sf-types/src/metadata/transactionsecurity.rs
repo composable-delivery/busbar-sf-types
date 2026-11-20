@@ -38,7 +38,12 @@ pub struct TransactionSecurityAction {
     pub notifications: Vec<TransactionSecurityNotification>,
     #[serde(rename = "twoFactorAuthentication", default)]
     pub two_factor_authentication: bool,
-    #[serde(rename = "useStepUp", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "useStepUp",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub use_step_up: Option<bool>,
 }
 /// The descriptor of [`TransactionSecurityAction`].
@@ -235,9 +240,19 @@ pub struct TransactionSecurityPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub developer_name: Option<String>,
-    #[serde(rename = "eventName", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "eventName",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub event_name: Option<TransactionSecurityEventName>,
-    #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "eventType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub event_type: Option<MonitoredEvents>,
     #[serde(
         rename = "executionUser",
@@ -259,7 +274,12 @@ pub struct TransactionSecurityPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub resource_name: Option<String>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<TxnSecurityPolicyType>,
 }
 /// The descriptor of [`TransactionSecurityPolicy`].

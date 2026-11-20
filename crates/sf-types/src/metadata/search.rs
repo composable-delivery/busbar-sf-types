@@ -27,6 +27,7 @@ pub struct SearchCriteriaConfiguration {
     #[serde(
         rename = "configurationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub configuration_type: Option<SearchCriteriaConfigurationConfigurationType>,
@@ -45,14 +46,21 @@ pub struct SearchCriteriaConfiguration {
     #[serde(
         rename = "filterType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_type: Option<SearchCriteriaConfigurationFilterType>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isSingleFieldSort",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_single_field_sort: Option<bool>,
@@ -61,6 +69,7 @@ pub struct SearchCriteriaConfiguration {
     #[serde(
         rename = "resultDisplayFormat",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub result_display_format: Option<SearchCriteriaConfigurationResultDisplayFormat>,
@@ -544,6 +553,7 @@ pub struct SearchCustomizationObjectOverride {
     #[serde(
         rename = "searchable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub searchable: Option<bool>,
@@ -712,10 +722,16 @@ pub struct SearchOrgWideFieldConfig {
     #[serde(
         rename = "isSearchable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_searchable: Option<bool>,
-    #[serde(rename = "isSecure", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isSecure",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_secure: Option<bool>,
 }
 /// The descriptor of [`SearchOrgWideFieldConfig`].
@@ -843,6 +859,7 @@ pub struct SynonymDictionary {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

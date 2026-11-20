@@ -175,11 +175,17 @@ impl crate::descriptor::Described for ChartRangeType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChartSummary {
-    #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "aggregate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub aggregate: Option<crate::common::ReportSummaryType>,
     #[serde(
         rename = "axisBinding",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub axis_binding: Option<ChartAxis>,
@@ -574,24 +580,28 @@ pub struct Dashboard {
     #[serde(
         rename = "chartTheme",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chart_theme: Option<ChartTheme>,
     #[serde(
         rename = "colorPalette",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub color_palette: Option<ChartColorPalettes>,
     #[serde(
         rename = "dashboardChartTheme",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub dashboard_chart_theme: Option<ChartTheme>,
     #[serde(
         rename = "dashboardColorPalette",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub dashboard_color_palette: Option<ChartColorPalettes>,
@@ -618,6 +628,7 @@ pub struct Dashboard {
     #[serde(
         rename = "dashboardType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub dashboard_type: Option<DashboardType>,
@@ -636,6 +647,7 @@ pub struct Dashboard {
     #[serde(
         rename = "isGridLayout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grid_layout: Option<bool>,
@@ -654,6 +666,7 @@ pub struct Dashboard {
     #[serde(
         rename = "numSubscriptions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub num_subscriptions: Option<f64>,
@@ -943,24 +956,28 @@ pub struct DashboardComponent {
     #[serde(
         rename = "autoselectColumnsFromReport",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub autoselect_columns_from_report: Option<bool>,
     #[serde(
         rename = "chartAxisRange",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chart_axis_range: Option<ChartRangeType>,
     #[serde(
         rename = "chartAxisRangeMax",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chart_axis_range_max: Option<f64>,
     #[serde(
         rename = "chartAxisRangeMin",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chart_axis_range_min: Option<f64>,
@@ -969,6 +986,7 @@ pub struct DashboardComponent {
     #[serde(
         rename = "componentChartTheme",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub component_chart_theme: Option<ChartTheme>,
@@ -985,12 +1003,14 @@ pub struct DashboardComponent {
     #[serde(
         rename = "decimalPrecision",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_precision: Option<f64>,
     #[serde(
         rename = "displayUnits",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_units: Option<ChartUnits>,
@@ -1003,24 +1023,28 @@ pub struct DashboardComponent {
     #[serde(
         rename = "drillEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub drill_enabled: Option<bool>,
     #[serde(
         rename = "drillToDetailEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub drill_to_detail_enabled: Option<bool>,
     #[serde(
         rename = "enableHover",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_hover: Option<bool>,
     #[serde(
         rename = "expandOthers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub expand_others: Option<bool>,
@@ -1032,9 +1056,19 @@ pub struct DashboardComponent {
     pub flex_component_properties: Option<DashboardFlexTableComponentProperties>,
     #[serde(rename = "footer", default, skip_serializing_if = "Option::is_none")]
     pub footer: Option<String>,
-    #[serde(rename = "gaugeMax", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "gaugeMax",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub gauge_max: Option<f64>,
-    #[serde(rename = "gaugeMin", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "gaugeMin",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub gauge_min: Option<f64>,
     #[serde(rename = "groupingColumn", default)]
     pub grouping_column: Vec<String>,
@@ -1049,12 +1083,14 @@ pub struct DashboardComponent {
     #[serde(
         rename = "indicatorBreakpoint1",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub indicator_breakpoint_1: Option<f64>,
     #[serde(
         rename = "indicatorBreakpoint2",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub indicator_breakpoint_2: Option<f64>,
@@ -1079,12 +1115,14 @@ pub struct DashboardComponent {
     #[serde(
         rename = "legendPosition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub legend_position: Option<ChartLegendPosition>,
     #[serde(
         rename = "maxValuesDisplayed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_values_displayed: Option<f64>,
@@ -1099,6 +1137,7 @@ pub struct DashboardComponent {
     #[serde(
         rename = "pageHeightInPixels",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub page_height_in_pixels: Option<f64>,
@@ -1109,42 +1148,63 @@ pub struct DashboardComponent {
     #[serde(
         rename = "scontrolHeightInPixels",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub scontrol_height_in_pixels: Option<f64>,
     #[serde(
         rename = "showPercentage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_percentage: Option<bool>,
     #[serde(
         rename = "showPicturesOnCharts",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_pictures_on_charts: Option<bool>,
     #[serde(
         rename = "showPicturesOnTables",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_pictures_on_tables: Option<bool>,
-    #[serde(rename = "showRange", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showRange",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_range: Option<bool>,
-    #[serde(rename = "showTotal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTotal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_total: Option<bool>,
     #[serde(
         rename = "showValues",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_values: Option<bool>,
-    #[serde(rename = "sortBy", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortBy",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_by: Option<DashboardComponentFilter>,
     #[serde(
         rename = "sortLegendValues",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_legend_values: Option<bool>,
@@ -1153,6 +1213,7 @@ pub struct DashboardComponent {
     #[serde(
         rename = "useReportChart",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_report_chart: Option<bool>,
@@ -1610,36 +1671,42 @@ pub struct DashboardComponentColumn {
     #[serde(
         rename = "breakPoint1",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub break_point_1: Option<f64>,
     #[serde(
         rename = "breakPoint2",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub break_point_2: Option<f64>,
     #[serde(
         rename = "breakPointOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub break_point_order: Option<f64>,
     #[serde(
         rename = "highRangeColor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_range_color: Option<f64>,
     #[serde(
         rename = "lowRangeColor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub low_range_color: Option<f64>,
     #[serde(
         rename = "midRangeColor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mid_range_color: Option<f64>,
@@ -1648,10 +1715,16 @@ pub struct DashboardComponentColumn {
     #[serde(
         rename = "showSubTotal",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_sub_total: Option<bool>,
-    #[serde(rename = "showTotal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTotal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_total: Option<bool>,
     #[serde(rename = "type", default)]
     pub r#type: String,
@@ -2202,6 +2275,7 @@ pub struct DashboardDynamicValue {
     #[serde(
         rename = "isDynamicUser",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dynamic_user: Option<bool>,
@@ -2409,6 +2483,7 @@ pub struct DashboardFlexTableComponentProperties {
     #[serde(
         rename = "decimalPrecision",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_precision: Option<f64>,
@@ -2423,12 +2498,14 @@ pub struct DashboardFlexTableComponentProperties {
     #[serde(
         rename = "hideChatterPhotos",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_chatter_photos: Option<bool>,
     #[serde(
         rename = "useReportTableSetting",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_report_table_setting: Option<bool>,
@@ -2496,6 +2573,7 @@ pub struct DashboardFolder {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -2506,6 +2584,7 @@ pub struct DashboardFolder {
     #[serde(
         rename = "publicFolderAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
@@ -2723,12 +2802,14 @@ pub struct DashboardTableColumn {
     #[serde(
         rename = "aggregateType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_type: Option<crate::common::ReportSummaryType>,
     #[serde(
         rename = "calculatePercent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub calculate_percent: Option<bool>,
@@ -2737,18 +2818,30 @@ pub struct DashboardTableColumn {
     #[serde(
         rename = "decimalPlaces",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_places: Option<f64>,
     #[serde(
         rename = "showSubTotal",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_sub_total: Option<bool>,
-    #[serde(rename = "showTotal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTotal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_total: Option<bool>,
-    #[serde(rename = "sortBy", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortBy",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_by: Option<DashboardComponentFilter>,
 }
 /// The descriptor of [`DashboardTableColumn`].
@@ -2979,7 +3072,12 @@ pub struct Report {
     pub columns: Vec<ReportColumn>,
     #[serde(rename = "crossFilters", default)]
     pub cross_filters: Vec<ReportCrossFilter>,
-    #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "currency",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub currency: Option<CurrencyIsoCode>,
     #[serde(rename = "customDetailFormulas", default)]
     pub custom_detail_formulas: Vec<ReportCustomDetailFormula>,
@@ -3020,6 +3118,7 @@ pub struct Report {
     #[serde(
         rename = "isSmartTotalDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_smart_total_disabled: Option<bool>,
@@ -3028,6 +3127,7 @@ pub struct Report {
     #[serde(
         rename = "numSubscriptions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub num_subscriptions: Option<f64>,
@@ -3047,37 +3147,47 @@ pub struct Report {
         skip_serializing_if = "Option::is_none"
     )]
     pub role_hierarchy_filter: Option<String>,
-    #[serde(rename = "rowLimit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rowLimit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub row_limit: Option<f64>,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
     #[serde(
         rename = "showCommonRowsOnly",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_common_rows_only: Option<bool>,
     #[serde(
         rename = "showCurrentDate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_current_date: Option<bool>,
     #[serde(
         rename = "showDetails",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_details: Option<bool>,
     #[serde(
         rename = "showGrandTotal",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_grand_total: Option<bool>,
     #[serde(
         rename = "showSubTotals",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_sub_totals: Option<bool>,
@@ -3087,7 +3197,12 @@ pub struct Report {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_column: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<crate::common::SortOrder>,
     #[serde(
         rename = "territoryHierarchyFilter",
@@ -3568,6 +3683,7 @@ pub struct ReportAggregate {
     #[serde(
         rename = "isCrossBlock",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_cross_block: Option<bool>,
@@ -3579,7 +3695,12 @@ pub struct ReportAggregate {
         skip_serializing_if = "Option::is_none"
     )]
     pub report_type: Option<String>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
 }
 /// The descriptor of [`ReportAggregate`].
@@ -3866,6 +3987,7 @@ pub struct ReportBucketField {
     #[serde(
         rename = "nullTreatment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub null_treatment: Option<ReportFormulaNullTreatment>,
@@ -3877,7 +3999,12 @@ pub struct ReportBucketField {
     pub other_bucket_label: Option<String>,
     #[serde(rename = "sourceColumnName", default)]
     pub source_column_name: String,
-    #[serde(rename = "useOther", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "useOther",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub use_other: Option<bool>,
     #[serde(rename = "values", default)]
     pub values: Vec<ReportBucketFieldValue>,
@@ -4112,6 +4239,7 @@ pub struct ReportChart {
     #[serde(
         rename = "backgroundFadeDir",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub background_fade_dir: Option<ChartBackgroundDirection>,
@@ -4122,12 +4250,14 @@ pub struct ReportChart {
     #[serde(
         rename = "enableHoverLabels",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_hover_labels: Option<bool>,
     #[serde(
         rename = "expandOthers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub expand_others: Option<bool>,
@@ -4140,10 +4270,16 @@ pub struct ReportChart {
     #[serde(
         rename = "legendPosition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub legend_position: Option<ChartLegendPosition>,
-    #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "location",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub location: Option<ChartPosition>,
     #[serde(
         rename = "secondaryGroupingColumn",
@@ -4154,46 +4290,67 @@ pub struct ReportChart {
     #[serde(
         rename = "showAxisLabels",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_axis_labels: Option<bool>,
     #[serde(
         rename = "showPercentage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_percentage: Option<bool>,
-    #[serde(rename = "showTotal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTotal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_total: Option<bool>,
     #[serde(
         rename = "showValues",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_values: Option<bool>,
-    #[serde(rename = "size", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "size",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub size: Option<ReportChartSize>,
     #[serde(
         rename = "summaryAxisManualRangeEnd",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summary_axis_manual_range_end: Option<f64>,
     #[serde(
         rename = "summaryAxisManualRangeStart",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summary_axis_manual_range_start: Option<f64>,
     #[serde(
         rename = "summaryAxisRange",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summary_axis_range: Option<ChartRangeType>,
     #[serde(rename = "textColor", default, skip_serializing_if = "Option::is_none")]
     pub text_color: Option<String>,
-    #[serde(rename = "textSize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "textSize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub text_size: Option<f64>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -4203,7 +4360,12 @@ pub struct ReportChart {
         skip_serializing_if = "Option::is_none"
     )]
     pub title_color: Option<String>,
-    #[serde(rename = "titleSize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "titleSize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub title_size: Option<f64>,
 }
 /// The descriptor of [`ReportChart`].
@@ -4464,13 +4626,19 @@ impl crate::descriptor::Described for ReportChartSize {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportColorRange {
-    #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "aggregate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub aggregate: Option<crate::common::ReportSummaryType>,
     #[serde(rename = "columnName", default)]
     pub column_name: String,
     #[serde(
         rename = "highBreakpoint",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_breakpoint: Option<f64>,
@@ -4479,6 +4647,7 @@ pub struct ReportColorRange {
     #[serde(
         rename = "lowBreakpoint",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub low_breakpoint: Option<f64>,
@@ -4575,18 +4744,21 @@ pub struct ReportColumn {
     #[serde(
         rename = "isExtendedColumn",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_extended_column: Option<bool>,
     #[serde(
         rename = "reverseColors",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reverse_colors: Option<bool>,
     #[serde(
         rename = "showChanges",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_changes: Option<bool>,
@@ -4879,7 +5051,12 @@ pub struct ReportFilter {
     pub boolean_filter: Option<String>,
     #[serde(rename = "criteriaItems", default)]
     pub criteria_items: Vec<ReportFilterItem>,
-    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "language",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub language: Option<crate::common::Language>,
 }
 /// The descriptor of [`ReportFilter`].
@@ -4932,12 +5109,14 @@ pub struct ReportFilterItem {
     #[serde(
         rename = "columnToColumn",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub column_to_column: Option<bool>,
     #[serde(
         rename = "isUnlocked",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_unlocked: Option<bool>,
@@ -5025,6 +5204,7 @@ pub struct ReportFolder {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -5035,6 +5215,7 @@ pub struct ReportFolder {
     #[serde(
         rename = "publicFolderAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
@@ -5144,7 +5325,12 @@ impl crate::descriptor::Described for ReportFormat {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportFormattingRule {
-    #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "aggregate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub aggregate: Option<crate::common::ReportSummaryType>,
     #[serde(rename = "columnName", default)]
     pub column_name: String,
@@ -5206,6 +5392,7 @@ pub struct ReportFormattingRuleValue {
     #[serde(
         rename = "rangeUpperBound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub range_upper_bound: Option<f64>,
@@ -5274,12 +5461,14 @@ pub struct ReportGrouping {
     #[serde(
         rename = "aggregateType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_type: Option<ReportAggrType>,
     #[serde(
         rename = "dateGranularity",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub date_granularity: Option<UserDateGranularity>,
@@ -5299,7 +5488,12 @@ pub struct ReportGrouping {
     pub sort_by_name: Option<String>,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: crate::common::SortOrder,
-    #[serde(rename = "sortType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_type: Option<ReportSortType>,
 }
 /// The descriptor of [`ReportGrouping`].
@@ -5664,12 +5858,18 @@ pub struct ReportType {
     #[serde(
         rename = "autogenerated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub autogenerated: Option<bool>,
     #[serde(rename = "baseObject", default)]
     pub base_object: String,
-    #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category: Option<ReportTypeCategory>,
     #[serde(rename = "deployed", default)]
     pub deployed: bool,

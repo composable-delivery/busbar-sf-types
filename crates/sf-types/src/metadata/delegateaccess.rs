@@ -8,7 +8,12 @@ pub struct DelegateAccessDataSet {
     pub full_name: Option<String>,
     #[serde(rename = "description", default)]
     pub description: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -108,10 +113,16 @@ pub struct DelegateAccessDef {
     #[serde(
         rename = "shouldShowOnPortal",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_on_portal: Option<bool>,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<DelegateAccessDefStatus>,
 }
 /// The descriptor of [`DelegateAccessDef`].
@@ -237,6 +248,7 @@ pub struct DelegateAccsDataSetObj {
     #[serde(
         rename = "destinationFieldType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub destination_field_type: Option<DelegateAccsDataSetObjFieldType>,

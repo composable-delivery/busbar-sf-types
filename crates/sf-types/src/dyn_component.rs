@@ -54,9 +54,10 @@ type Parser = fn(&str) -> Result<Box<dyn DynComponent>, XmlError>;
 /// value is recovered with [`as_any`](Self::as_any) or [`into_any`](Self::into_any) and a
 /// downcast to the generated type.
 ///
-/// The trait is sealed: it cannot be implemented outside this crate, and the types that
-/// implement it are exactly the [`MetadataType`] implementors. Its [`Debug`] output is the
-/// concrete type's.
+/// The trait is sealed: it cannot be implemented directly. Every type that implements
+/// [`MetadataType`] and [`Debug`] has it, through a blanket implementation, and a type
+/// outside this crate that implements both has it too. Its [`Debug`] output is the concrete
+/// type's.
 pub trait DynComponent: sealed::Sealed + fmt::Debug + Any + Send + Sync {
     /// Returns the descriptor of the component's type.
     fn descriptor(&self) -> &'static TypeDescriptor;
@@ -81,10 +82,11 @@ pub trait DynComponent: sealed::Sealed + fmt::Debug + Any + Send + Sync {
 
 mod sealed {
     use crate::component::MetadataType;
+    use std::fmt::Debug;
 
     pub trait Sealed {}
 
-    impl<T: MetadataType> Sealed for T {}
+    impl<T: MetadataType + Debug> Sealed for T {}
 }
 
 impl<T: MetadataType + fmt::Debug> DynComponent for T {
@@ -170,18 +172,39 @@ impl From<XmlError> for ParseComponentError {
 /// `type_name`, such as `ApexClass` or `AccountSettings`.
 ///
 /// This is [`XmlSerializable::from_metadata_xml`] for the named type: an element the type does
-/// not declare is ignored. [`parse_component_strict`] reports such an element instead.
+/// not declare is ignored. [`parse_component_strict`] reports such an element instead. Both
+/// read the document under the limits of [`undeclared_elements`]: its maximum depth and
+/// element-name length.
 ///
 /// # Errors
 ///
 /// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
-/// and [`ParseComponentError::Xml`] when the document is not valid for the type.
+/// and [`ParseComponentError::Xml`] when the document is not valid for the type or exceeds
+/// those limits.
 pub fn parse_component(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let parse = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    let (parse, _undeclared) = read_document(type_name, xml)?;
     Ok(parse(xml)?)
+}
+
+/// Looks up the parser of `type_name` and reads `xml` with [`undeclared_elements`], which
+/// refuses a document nested deeper than [`UNDECLARED_MAX_DEPTH`] or holding an element name
+/// longer than [`UNDECLARED_MAX_NAME_LEN`], so both parse functions decode under those limits.
+///
+/// [`UNDECLARED_MAX_DEPTH`]: crate::descriptor::UNDECLARED_MAX_DEPTH
+/// [`UNDECLARED_MAX_NAME_LEN`]: crate::descriptor::UNDECLARED_MAX_NAME_LEN
+fn read_document(
+    type_name: &str,
+    xml: &str,
+) -> Result<(Parser, Vec<UndeclaredElement>), ParseComponentError> {
+    let parse = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    let descriptor = catalog()
+        .types_named(type_name)
+        .find(|descriptor| descriptor.kind().is_metadata_component())
+        .ok_or(ParseComponentError::UnknownType)?;
+    Ok((parse, undeclared_elements(descriptor, xml)?))
 }
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
@@ -199,12 +222,7 @@ pub fn parse_component_strict(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let parse = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
-    let descriptor = catalog()
-        .types_named(type_name)
-        .find(|descriptor| descriptor.kind().is_metadata_component())
-        .ok_or(ParseComponentError::UnknownType)?;
-    let undeclared = undeclared_elements(descriptor, xml)?;
+    let (parse, undeclared) = read_document(type_name, xml)?;
     if !undeclared.is_empty() {
         return Err(ParseComponentError::Undeclared(undeclared));
     }

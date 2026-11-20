@@ -81,6 +81,7 @@ pub struct RecAlrtDataSrcExpSetDef {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -184,12 +185,14 @@ pub struct RecordActionDefaultItem {
     #[serde(
         rename = "isMandatory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_mandatory: Option<bool>,
     #[serde(
         rename = "isUiRemoveHidden",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ui_remove_hidden: Option<bool>,
@@ -280,6 +283,7 @@ pub struct RecordActionDeployment {
     #[serde(
         rename = "componentName",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub component_name: Option<ComponentName>,
@@ -288,24 +292,28 @@ pub struct RecordActionDeployment {
     #[serde(
         rename = "hasComponents",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_components: Option<bool>,
     #[serde(
         rename = "hasGuidedActions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_guided_actions: Option<bool>,
     #[serde(
         rename = "hasOmniscripts",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_omniscripts: Option<bool>,
     #[serde(
         rename = "hasRecommendations",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_recommendations: Option<bool>,
@@ -453,6 +461,7 @@ pub struct RecordActionDeploymentChannel {
     #[serde(
         rename = "isAutopopEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_autopop_enabled: Option<bool>,
@@ -655,12 +664,14 @@ pub struct RecordActionSelectableItem {
     #[serde(
         rename = "frequentActionSequenceNbr",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequent_action_sequence_nbr: Option<f64>,
     #[serde(
         rename = "isFrequentAction",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_frequent_action: Option<bool>,
@@ -827,11 +838,17 @@ pub struct RecordAlertDataSource {
     pub full_name: Option<String>,
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -954,6 +971,7 @@ pub struct RecordAlertTemplate {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

@@ -64,7 +64,12 @@ pub struct VoiceEngagementMediaFile {
     pub file_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "isCustom", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isCustom",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_custom: Option<bool>,
     #[serde(
         rename = "masterLabel",
@@ -77,6 +82,7 @@ pub struct VoiceEngagementMediaFile {
     #[serde(
         rename = "uploadStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub upload_status: Option<UploadStatus>,
@@ -270,14 +276,25 @@ pub struct VoiceEngmtMediaFileAsgnt {
     #[serde(
         rename = "assignmentType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assignment_type: Option<AssignmentType>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
-    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isDefault",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_default: Option<bool>,
     #[serde(
         rename = "masterLabel",

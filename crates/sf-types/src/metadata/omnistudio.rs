@@ -198,7 +198,12 @@ impl crate::descriptor::Described for ComponentInstance {
 pub struct ComponentInstanceProperty {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ComponentInstancePropertyTypeEnum>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -520,17 +525,24 @@ pub struct FlexcardDefinition {
     pub flexcard_key: Option<String>,
     #[serde(rename = "flexcardType", default)]
     pub flexcard_type: FlexcardType,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isTrackingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tracking_enabled: Option<bool>,
@@ -740,6 +752,7 @@ pub struct FlexcardPropertySetConfig {
     #[serde(
         rename = "accessibilityToggle",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accessibility_toggle: Option<bool>,
@@ -755,7 +768,12 @@ pub struct FlexcardPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub dynamic_properties: Option<String>,
-    #[serde(rename = "enableLwc", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "enableLwc",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub enable_lwc: Option<bool>,
     #[serde(
         rename = "integrationProcedureRootConfig",
@@ -763,7 +781,12 @@ pub struct FlexcardPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub integration_procedure_root_config: Option<IntegrationProcedurePropertySetConfig>,
-    #[serde(rename = "isFlex", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isFlex",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_flex: Option<bool>,
     #[serde(
         rename = "omniScriptRootConfig",
@@ -918,6 +941,7 @@ pub struct FlexcardStatePropertySetConfig {
     #[serde(
         rename = "blankCardState",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub blank_card_state: Option<bool>,
@@ -958,6 +982,7 @@ pub struct FlexcardStatePropertySetConfig {
     #[serde(
         rename = "isSmartAction",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_smart_action: Option<bool>,
@@ -1583,24 +1608,32 @@ pub struct FlexiPageRegion {
     #[serde(
         rename = "appendable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub appendable: Option<RegionFlagStatus>,
     #[serde(rename = "itemInstances", default)]
     pub item_instances: Vec<ItemInstance>,
-    #[serde(rename = "mode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "mode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub mode: Option<FlexiPageRegionMode>,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(
         rename = "prependable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub prependable: Option<RegionFlagStatus>,
     #[serde(
         rename = "replaceable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub replaceable: Option<RegionFlagStatus>,
@@ -1895,9 +1928,19 @@ pub struct IntegrationProcdDefElmnt {
     pub description: Option<String>,
     #[serde(rename = "integProcdDefElmntName", default)]
     pub integ_procd_def_elmnt_name: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
-    #[serde(rename = "level", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "level",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub level: Option<f64>,
     #[serde(
         rename = "parentElementName",
@@ -1920,6 +1963,7 @@ pub struct IntegrationProcdDefElmnt {
     #[serde(
         rename = "sequenceNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<f64>,
@@ -2064,23 +2108,31 @@ pub struct IntegrationProcdDefinition {
     pub integration_procedure_output: Option<String>,
     #[serde(rename = "integrationProcedureType", default)]
     pub integration_procedure_type: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIntegProcdSignatureAvl",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integ_procd_signature_avl: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isMetadataCacheDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_cache_disabled: Option<bool>,
@@ -2385,6 +2437,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "chainOnStep",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chain_on_step: Option<bool>,
@@ -2412,11 +2465,17 @@ pub struct IntegrationProcedureElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub delete_s_object: Option<String>,
-    #[serde(rename = "disOnTplt", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "disOnTplt",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub dis_on_tplt: Option<bool>,
     #[serde(
         rename = "disableChainable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_chainable: Option<bool>,
@@ -2453,12 +2512,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "failOnBlockError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub fail_on_block_error: Option<bool>,
     #[serde(
         rename = "failOnStepError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub fail_on_step_error: Option<bool>,
@@ -2481,6 +2542,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "ignoreCache",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_cache: Option<bool>,
@@ -2512,11 +2574,17 @@ pub struct IntegrationProcedureElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub internal_notes: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIfElseBlock",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_if_else_block: Option<bool>,
@@ -2629,18 +2697,21 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "returnFullDataJSON",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_full_data_json: Option<bool>,
     #[serde(
         rename = "returnOnlyAdditionalOutput",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_only_additional_output: Option<bool>,
     #[serde(
         rename = "returnOnlyFailureResponse",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_only_failure_response: Option<bool>,
@@ -2659,6 +2730,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "sendOnlyAdditionalInput",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_only_additional_input: Option<bool>,
@@ -2675,12 +2747,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "useFormulas",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_formulas: Option<bool>,
     #[serde(
         rename = "useTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_template: Option<bool>,
@@ -3211,54 +3285,63 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "autoSaveOnStepNext",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_on_step_next: Option<bool>,
     #[serde(
         rename = "chainableActualTimeLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_actual_time_limit: Option<f64>,
     #[serde(
         rename = "chainableCpuLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_cpu_limit: Option<f64>,
     #[serde(
         rename = "chainableDMLRowsLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_dml_rows_limit: Option<f64>,
     #[serde(
         rename = "chainableDMLStatementsLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_dml_statements_limit: Option<f64>,
     #[serde(
         rename = "chainableHeapSizeLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_heap_size_limit: Option<f64>,
     #[serde(
         rename = "chainableQueriesLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_queries_limit: Option<f64>,
     #[serde(
         rename = "chainableQueryRowsLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_query_rows_limit: Option<f64>,
     #[serde(
         rename = "chainableSoslQueriesLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_sosl_queries_limit: Option<f64>,
@@ -3277,6 +3360,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "disableDefinitionCache",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_definition_cache: Option<bool>,
@@ -3289,6 +3373,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "includeAllActionsInResponse",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_all_actions_in_response: Option<bool>,
@@ -3349,24 +3434,28 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "persistentComponent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub persistent_component: Option<bool>,
     #[serde(
         rename = "queueableChainableCpuLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_cpu_limit: Option<f64>,
     #[serde(
         rename = "queueableChainableHeapSizeLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_heap_size_limit: Option<f64>,
     #[serde(
         rename = "queueableChainableQueriesLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_queries_limit: Option<f64>,
@@ -3385,6 +3474,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "rollbackOnError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rollback_on_error: Option<bool>,
@@ -3403,6 +3493,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "ttlMinutes",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ttl_minutes: Option<f64>,
@@ -3835,7 +3926,12 @@ impl crate::descriptor::Described for OmniAssessmentTaskMetadata {
 pub struct OmniDataTransform {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub active: Option<bool>,
     #[serde(
         rename = "aiGeneratedDescription",
@@ -3846,12 +3942,14 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "assignmentRulesUsed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assignment_rules_used: Option<bool>,
     #[serde(
         rename = "deletedOnSuccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub deleted_on_success: Option<bool>,
@@ -3870,6 +3968,7 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "errorIgnored",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub error_ignored: Option<bool>,
@@ -3912,6 +4011,7 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "fieldLevelSecurityEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_level_security_enabled: Option<bool>,
@@ -3921,11 +4021,17 @@ pub struct OmniDataTransform {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_parsing_class: Option<String>,
-    #[serde(rename = "inputType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "inputType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub input_type: Option<OmniDataTransformInputType>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
@@ -3936,6 +4042,7 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "nullInputsIncludedInOutput",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub null_inputs_included_in_output: Option<bool>,
@@ -3992,6 +4099,7 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "processSuperBulk",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub process_super_bulk: Option<bool>,
@@ -4004,6 +4112,7 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "responseCacheTtlMinutes",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub response_cache_ttl_minutes: Option<f64>,
@@ -4016,6 +4125,7 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "rollbackOnError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rollback_on_error: Option<bool>,
@@ -4028,12 +4138,14 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "sourceObjectDefault",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_object_default: Option<bool>,
     #[serde(
         rename = "synchronousProcessThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub synchronous_process_threshold: Option<f64>,
@@ -4060,12 +4172,14 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "versionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub version_number: Option<f64>,
     #[serde(
         rename = "xmlDeclarationRemoved",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub xml_declaration_removed: Option<bool>,
@@ -4537,17 +4651,24 @@ pub struct OmniDataTransformItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_value: Option<String>,
-    #[serde(rename = "disabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "disabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub disabled: Option<bool>,
     #[serde(
         rename = "filterDataType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_data_type: Option<ODTItemFilterDataType>,
     #[serde(
         rename = "filterGroup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_group: Option<f64>,
@@ -4584,6 +4705,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "formulaSequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub formula_sequence: Option<f64>,
@@ -4604,6 +4726,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "inputObjectQuerySequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub input_object_query_sequence: Option<f64>,
@@ -4616,6 +4739,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "linkedObjectSequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub linked_object_sequence: Option<f64>,
@@ -4702,6 +4826,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "outputCreationSequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub output_creation_sequence: Option<f64>,
@@ -4726,6 +4851,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "requiredForUpsert",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub required_for_upsert: Option<bool>,
@@ -4735,7 +4861,12 @@ pub struct OmniDataTransformItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub transform_values_mappings: Option<String>,
-    #[serde(rename = "upsertKey", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "upsertKey",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub upsert_key: Option<bool>,
 }
 /// The descriptor of [`OmniDataTransformItem`].
@@ -5420,47 +5551,59 @@ pub struct OmniIntegrationProcedure {
         skip_serializing_if = "Option::is_none"
     )]
     pub integration_procedure_output: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIntegProcdSignatureAvl",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integ_procd_signature_avl: Option<bool>,
     #[serde(
         rename = "isIntegrationProcedure",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integration_procedure: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isMetadataCacheDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_cache_disabled: Option<bool>,
     #[serde(
         rename = "isOmniScriptEmbeddable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_script_embeddable: Option<bool>,
     #[serde(
         rename = "isTestProcedure",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_test_procedure: Option<bool>,
     #[serde(
         rename = "isWebCompEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_web_comp_enabled: Option<bool>,
@@ -5884,21 +6027,33 @@ pub struct OmniProcessElement {
         skip_serializing_if = "Option::is_none"
     )]
     pub embedded_omni_script_key: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isOmniScriptEmbeddable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_script_embeddable: Option<bool>,
-    #[serde(rename = "level", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "level",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub level: Option<f64>,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(
         rename = "omniProcessVersionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub omni_process_version_number: Option<f64>,
@@ -5923,6 +6078,7 @@ pub struct OmniProcessElement {
     #[serde(
         rename = "sequenceNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<f64>,
@@ -6169,41 +6325,52 @@ pub struct OmniScript {
         skip_serializing_if = "Option::is_none"
     )]
     pub embedding_payload: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIntegrationProcedure",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integration_procedure: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isMetadataCacheDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_cache_disabled: Option<bool>,
     #[serde(
         rename = "isOmniScriptEmbeddable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_script_embeddable: Option<bool>,
     #[serde(
         rename = "isTestProcedure",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_test_procedure: Option<bool>,
     #[serde(
         rename = "isWebCompEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_web_comp_enabled: Option<bool>,
@@ -6605,58 +6772,86 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "BStandalone",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub b_standalone: Option<bool>,
     #[serde(
         rename = "accessibleInFutureSteps",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accessible_in_future_steps: Option<bool>,
-    #[serde(rename = "allOrNone", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "allOrNone",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub all_or_none: Option<bool>,
     #[serde(
         rename = "allowClear",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_clear: Option<bool>,
     #[serde(
         rename = "allowDelete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delete: Option<bool>,
-    #[serde(rename = "allowEdit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "allowEdit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub allow_edit: Option<bool>,
     #[serde(
         rename = "allowNegative",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_negative: Option<bool>,
-    #[serde(rename = "allowNew", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "allowNew",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub allow_new: Option<bool>,
     #[serde(
         rename = "allowSaveChanges",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_changes: Option<bool>,
     #[serde(
         rename = "allowSaveForLater",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_for_later: Option<bool>,
     #[serde(
         rename = "applyIfError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub apply_if_error: Option<bool>,
-    #[serde(rename = "ariaLevel", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "ariaLevel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub aria_level: Option<f64>,
     #[serde(
         rename = "attachmentList",
@@ -6679,6 +6874,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "autoSaveChanges",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_changes: Option<bool>,
@@ -6705,6 +6901,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "callFrequency",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub call_frequency: Option<f64>,
@@ -6735,10 +6932,16 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "clearValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub clear_value: Option<bool>,
-    #[serde(rename = "collapse", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "collapse",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub collapse: Option<bool>,
     #[serde(
         rename = "completeLabel",
@@ -6764,11 +6967,17 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub configuration_error_message: Option<String>,
-    #[serde(rename = "confirm", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "confirm",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub confirm: Option<bool>,
     #[serde(
         rename = "confirmationOnDelete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub confirmation_on_delete: Option<bool>,
@@ -6787,6 +6996,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "controlWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub control_width: Option<f64>,
@@ -6802,7 +7012,12 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_attributes: Option<String>,
-    #[serde(rename = "dataJSON", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dataJSON",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_json: Option<bool>,
     #[serde(
         rename = "dataJsonPath",
@@ -6847,6 +7062,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "debounceValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub debounce_value: Option<f64>,
@@ -6880,29 +7096,38 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub delete_s_object: Option<String>,
-    #[serde(rename = "disOnTplt", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "disOnTplt",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub dis_on_tplt: Option<bool>,
     #[serde(
         rename = "disableDataFilter",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_data_filter: Option<bool>,
     #[serde(
         rename = "displayCurrencyCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_currency_code: Option<bool>,
     #[serde(
         rename = "displayHeight",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_height: Option<f64>,
     #[serde(
         rename = "displayWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_width: Option<f64>,
@@ -6934,7 +7159,12 @@ pub struct OmniScriptElementPropertySetConfig {
     pub dynamic_properties: Option<String>,
     #[serde(rename = "editLabel", default, skip_serializing_if = "Option::is_none")]
     pub edit_label: Option<String>,
-    #[serde(rename = "editMode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "editMode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub edit_mode: Option<bool>,
     #[serde(
         rename = "elementErrorMap",
@@ -6977,30 +7207,35 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "enableActionMessage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_action_message: Option<bool>,
     #[serde(
         rename = "enableCaption",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_caption: Option<bool>,
     #[serde(
         rename = "enableDefaultAbort",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_default_abort: Option<bool>,
     #[serde(
         rename = "enableGoogleMapsAutocomplete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_google_maps_autocomplete: Option<bool>,
     #[serde(
         rename = "enableLookup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_lookup: Option<bool>,
@@ -7079,34 +7314,58 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "headingLevel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub heading_level: Option<f64>,
-    #[serde(rename = "help", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "help",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub help: Option<bool>,
     #[serde(rename = "helpText", default, skip_serializing_if = "Option::is_none")]
     pub help_text: Option<String>,
-    #[serde(rename = "hide", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hide",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hide: Option<bool>,
     #[serde(
         rename = "hideEditButton",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_edit_button: Option<bool>,
     #[serde(
         rename = "hideGroupSep",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_group_sep: Option<bool>,
-    #[serde(rename = "hideLabel", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hideLabel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hide_label: Option<bool>,
-    #[serde(rename = "hideMap", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hideMap",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hide_map: Option<bool>,
     #[serde(
         rename = "horizontalMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub horizontal_mode: Option<bool>,
@@ -7133,12 +7392,14 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "ignoreCache",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_cache: Option<bool>,
     #[serde(
         rename = "imageCountInRow",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub image_count_in_row: Option<f64>,
@@ -7151,6 +7412,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "inputWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub input_width: Option<f64>,
@@ -7221,10 +7483,16 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "maxDisplay",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_display: Option<f64>,
-    #[serde(rename = "maxLength", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maxLength",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub max_length: Option<f64>,
     #[serde(rename = "maxTime", default, skip_serializing_if = "Option::is_none")]
     pub max_time: Option<String>,
@@ -7236,7 +7504,12 @@ pub struct OmniScriptElementPropertySetConfig {
     pub min: Option<String>,
     #[serde(rename = "minDate", default, skip_serializing_if = "Option::is_none")]
     pub min_date: Option<String>,
-    #[serde(rename = "minLength", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minLength",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_length: Option<f64>,
     #[serde(rename = "minTime", default, skip_serializing_if = "Option::is_none")]
     pub min_time: Option<String>,
@@ -7254,7 +7527,12 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub model_time_format: Option<String>,
-    #[serde(rename = "multiple", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "multiple",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub multiple: Option<bool>,
     #[serde(
         rename = "namedCredential",
@@ -7272,7 +7550,12 @@ pub struct OmniScriptElementPropertySetConfig {
     pub new_label: Option<String>,
     #[serde(rename = "nextLabel", default, skip_serializing_if = "Option::is_none")]
     pub next_label: Option<String>,
-    #[serde(rename = "nextWidth", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "nextWidth",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub next_width: Option<f64>,
     #[serde(
         rename = "objectAction",
@@ -7289,6 +7572,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "optionHeight",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub option_height: Option<f64>,
@@ -7301,6 +7585,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "optionWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub option_width: Option<f64>,
@@ -7312,7 +7597,12 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub org_wide_email_address: Option<String>,
-    #[serde(rename = "padding", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "padding",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub padding: Option<f64>,
     #[serde(rename = "pattern", default, skip_serializing_if = "Option::is_none")]
     pub pattern: Option<String>,
@@ -7349,6 +7639,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "previousWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub previous_width: Option<f64>,
@@ -7358,7 +7649,12 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub ptrn_err_text: Option<String>,
-    #[serde(rename = "pubsub", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pubsub",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pubsub: Option<bool>,
     #[serde(
         rename = "radioLabels",
@@ -7369,14 +7665,30 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "radioLabelsWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub radio_labels_width: Option<f64>,
-    #[serde(rename = "rangeHigh", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rangeHigh",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub range_high: Option<f64>,
-    #[serde(rename = "rangeLow", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rangeLow",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub range_low: Option<f64>,
-    #[serde(rename = "readOnly", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "readOnly",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub read_only: Option<bool>,
     #[serde(
         rename = "recordAction",
@@ -7393,6 +7705,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "redirectNextWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_next_width: Option<f64>,
@@ -7411,6 +7724,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "redirectPreviousWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_previous_width: Option<f64>,
@@ -7447,26 +7761,44 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "remoteTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub remote_timeout: Option<f64>,
-    #[serde(rename = "repeat", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "repeat",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub repeat: Option<bool>,
     #[serde(
         rename = "repeatClone",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub repeat_clone: Option<bool>,
     #[serde(
         rename = "repeatLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub repeat_limit: Option<f64>,
-    #[serde(rename = "replace", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "replace",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub replace: Option<bool>,
-    #[serde(rename = "required", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "required",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub required: Option<bool>,
     #[serde(
         rename = "responseJSONNode",
@@ -7497,10 +7829,16 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "restoreDefaultValuesOnCancel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub restore_default_values_on_cancel: Option<bool>,
-    #[serde(rename = "sanitize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sanitize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sanitize: Option<bool>,
     #[serde(
         rename = "saveChangesLabel",
@@ -7551,6 +7889,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "showInputWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_input_width: Option<bool>,
@@ -7560,7 +7899,12 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub show_persistent_component: Option<String>,
-    #[serde(rename = "showPopup", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showPopup",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_popup: Option<bool>,
     #[serde(
         rename = "signerInformation",
@@ -7574,7 +7918,12 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub sobject_mapping: Option<String>,
-    #[serde(rename = "ssm", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "ssm",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ssm: Option<bool>,
     #[serde(
         rename = "staticDocList",
@@ -7582,7 +7931,12 @@ pub struct OmniScriptElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub static_doc_list: Option<String>,
-    #[serde(rename = "step", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "step",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub step: Option<f64>,
     #[serde(rename = "subLabel", default, skip_serializing_if = "Option::is_none")]
     pub sub_label: Option<String>,
@@ -7635,6 +7989,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "timeInterval",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_interval: Option<f64>,
@@ -7653,24 +8008,28 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "uploadContDoc",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub upload_cont_doc: Option<bool>,
     #[serde(
         rename = "useContinuation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_continuation: Option<bool>,
     #[serde(
         rename = "useDataJson",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_data_json: Option<bool>,
     #[serde(
         rename = "useTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_template: Option<bool>,
@@ -7694,7 +8053,12 @@ pub struct OmniScriptElementPropertySetConfig {
     pub value_svg_map: Option<String>,
     #[serde(rename = "variant", default, skip_serializing_if = "Option::is_none")]
     pub variant: Option<String>,
-    #[serde(rename = "wpm", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "wpm",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub wpm: Option<bool>,
     #[serde(
         rename = "xmlPostTransformBundle",
@@ -9336,42 +9700,58 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "accessibilityToggle",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accessibility_toggle: Option<bool>,
     #[serde(
         rename = "allowCancel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_cancel: Option<bool>,
     #[serde(
         rename = "allowSaveChanges",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_changes: Option<bool>,
     #[serde(
         rename = "allowSaveForLater",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_for_later: Option<bool>,
-    #[serde(rename = "autoFocus", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "autoFocus",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub auto_focus: Option<bool>,
     #[serde(
         rename = "autoSaveChanges",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_changes: Option<bool>,
     #[serde(
         rename = "autoSaveOnStepNext",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_on_step_next: Option<bool>,
-    #[serde(rename = "bulk", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "bulk",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub bulk: Option<bool>,
     #[serde(
         rename = "cancelRedirectPageName",
@@ -9430,6 +9810,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "disableUnloadWarn",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_unload_warn: Option<bool>,
@@ -9448,6 +9829,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "enableKnowledge",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_knowledge: Option<bool>,
@@ -9460,6 +9842,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "hideStepChart",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_step_chart: Option<bool>,
@@ -9474,6 +9857,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "mergeSavedData",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub merge_saved_data: Option<bool>,
@@ -9485,19 +9869,31 @@ pub struct OmniScriptPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub persistent_component: Option<String>,
-    #[serde(rename = "pubsub", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pubsub",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pubsub: Option<bool>,
-    #[serde(rename = "rtpSeed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rtpSeed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rtp_seed: Option<bool>,
     #[serde(
         rename = "saveContentEncoded",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub save_content_encoded: Option<bool>,
     #[serde(
         rename = "saveExpireInDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub save_expire_in_days: Option<f64>,
@@ -9546,10 +9942,16 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "showInputWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_input_width: Option<bool>,
-    #[serde(rename = "ssm", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "ssm",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ssm: Option<bool>,
     #[serde(
         rename = "stepChartPlacement",
@@ -9566,6 +9968,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "timeTracking",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_tracking: Option<bool>,
@@ -9581,7 +9984,12 @@ pub struct OmniScriptPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub visualforce_pages_available_in_preview: Option<String>,
-    #[serde(rename = "wpm", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "wpm",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub wpm: Option<bool>,
 }
 /// The descriptor of [`OmniScriptPropertySetConfig`].
@@ -10155,6 +10563,7 @@ pub struct OmniSupervisorConfig {
     #[serde(
         rename = "skillVisibility",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skill_visibility: Option<OmniSuperSkillVisibilityType>,
@@ -10714,6 +11123,7 @@ pub struct OmniTrackingGroup {
     #[serde(
         rename = "maxAgeInDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_age_in_days: Option<f64>,
@@ -10925,6 +11335,7 @@ pub struct OmniUiCard {
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
@@ -11160,17 +11571,24 @@ pub struct OmniscriptDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub designer_customization_type: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isOmniscriptReusable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omniscript_reusable: Option<bool>,
@@ -11212,7 +11630,12 @@ pub struct OmniscriptDefinition {
     pub sub_type: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
-    #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usageType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usage_type: Option<OmniscriptUsageType>,
 }
 /// The descriptor of [`OmniscriptDefinition`].
@@ -11404,15 +11827,26 @@ pub struct OmniscriptDefinitionElement {
         skip_serializing_if = "Option::is_none"
     )]
     pub embedded_omniscript_key: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isOmniscriptReusable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omniscript_reusable: Option<bool>,
-    #[serde(rename = "level", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "level",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub level: Option<f64>,
     #[serde(rename = "omniScriptDefElementName", default)]
     pub omni_script_def_element_name: String,
@@ -11425,6 +11859,7 @@ pub struct OmniscriptDefinitionElement {
     #[serde(
         rename = "parentElementType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_element_type: Option<OmniscriptElementType>,
@@ -11437,6 +11872,7 @@ pub struct OmniscriptDefinitionElement {
     #[serde(
         rename = "sequenceNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<f64>,

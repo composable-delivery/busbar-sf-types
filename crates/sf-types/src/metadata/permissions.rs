@@ -278,6 +278,7 @@ pub struct LoginFlow {
     #[serde(
         rename = "useLightningRuntime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_lightning_runtime: Option<bool>,
@@ -436,6 +437,7 @@ pub struct MutingPermissionSet {
     #[serde(
         rename = "hasActivationRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_activation_required: Option<bool>,
@@ -740,6 +742,7 @@ pub struct PermissionSet {
     #[serde(
         rename = "hasActivationRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_activation_required: Option<bool>,
@@ -1405,7 +1408,12 @@ pub struct PermissionSetFieldPermissions {
     pub editable: bool,
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "readable", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "readable",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub readable: Option<bool>,
 }
 /// The descriptor of [`PermissionSetFieldPermissions`].
@@ -1551,6 +1559,7 @@ pub struct PermissionSetGroup {
     #[serde(
         rename = "hasActivationRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_activation_required: Option<bool>,
@@ -1784,20 +1793,28 @@ pub struct PermissionSetLicenseDefinitionCustomObject {
     #[serde(
         rename = "allowCreate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_create: Option<bool>,
     #[serde(
         rename = "allowDelete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delete: Option<bool>,
-    #[serde(rename = "allowRead", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "allowRead",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub allow_read: Option<bool>,
     #[serde(
         rename = "allowUpdate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_update: Option<bool>,
@@ -1900,6 +1917,7 @@ pub struct PermissionSetObjectPermissions {
     #[serde(
         rename = "viewAllFields",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_all_fields: Option<bool>,
@@ -2190,7 +2208,12 @@ pub struct Profile {
     pub category_group_visibilities: Vec<ProfileCategoryGroupVisibility>,
     #[serde(rename = "classAccesses", default)]
     pub class_accesses: Vec<ProfileApexClassAccess>,
-    #[serde(rename = "custom", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "custom",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub custom: Option<bool>,
     #[serde(rename = "customMetadataTypeAccesses", default)]
     pub custom_metadata_type_accesses: Vec<ProfileCustomMetadataTypeAccess>,
@@ -2939,7 +2962,12 @@ pub struct ProfileFieldLevelSecurity {
     pub editable: bool,
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "readable", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "readable",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub readable: Option<bool>,
 }
 /// The descriptor of [`ProfileFieldLevelSecurity`].
@@ -3392,12 +3420,14 @@ pub struct ProfilePasswordPolicy {
     #[serde(
         rename = "forgotPasswordRedirect",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub forgot_password_redirect: Option<bool>,
     #[serde(
         rename = "isDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_disabled: Option<bool>,
@@ -3410,10 +3440,16 @@ pub struct ProfilePasswordPolicy {
     #[serde(
         rename = "minimumPasswordLifetime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub minimum_password_lifetime: Option<bool>,
-    #[serde(rename = "obscure", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "obscure",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub obscure: Option<bool>,
     #[serde(rename = "passwordComplexity", default)]
     pub password_complexity: f64,
@@ -3575,6 +3611,7 @@ pub struct ProfileRecordTypeVisibility {
     #[serde(
         rename = "personAccountDefault",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub person_account_default: Option<bool>,
@@ -3687,6 +3724,7 @@ pub struct ProfileSessionSetting {
     #[serde(
         rename = "requiredSessionLevel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub required_session_level: Option<crate::common::SessionSecurityLevel>,
@@ -4074,6 +4112,7 @@ pub struct Role {
     #[serde(
         rename = "mayForecastManagerShare",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub may_forecast_manager_share: Option<bool>,

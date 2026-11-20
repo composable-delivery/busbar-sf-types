@@ -1,0 +1,216 @@
+//! An empty element on an optional field parses as absent for an enum, a number and a boolean,
+//! in each spelling Salesforce writes it.
+
+use busbar_sf_types::dyn_component::parse_component;
+use busbar_sf_types::metadata::objects::CustomObjectTranslation;
+use busbar_sf_types::settings::org_settings::AccountSettings;
+use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::uncategorized::Certificate;
+
+const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
+
+/// The three spellings of an empty element named `name`.
+fn spellings(name: &str) -> [String; 3] {
+    [
+        format!("<{name}></{name}>"),
+        format!("<{name}/>"),
+        format!("<{name}>  \n </{name}>"),
+    ]
+}
+
+fn document(root: &str, body: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<{root} xmlns="{NAMESPACE}">
+    {body}
+</{root}>"#
+    )
+}
+
+/// The spellings of the empty element `name` on `root` for which `absent` does not hold of the
+/// parsed value, with the error or value found.
+fn failing_spellings<T: XmlSerializable>(
+    root: &str,
+    name: &str,
+    absent: impl Fn(&T) -> bool,
+) -> Vec<String> {
+    spellings(name)
+        .into_iter()
+        .filter_map(|body| match T::from_metadata_xml(&document(root, &body)) {
+            Ok(value) if absent(&value) => None,
+            Ok(_) => Some(format!("{body:?}: parsed as present")),
+            Err(error) => Some(format!("{body:?}: {error}")),
+        })
+        .collect()
+}
+
+#[test]
+fn an_empty_optional_enum_is_none() {
+    let failures = failing_spellings::<CustomObjectTranslation>(
+        "CustomObjectTranslation",
+        "gender",
+        |value| value.gender.is_none(),
+    );
+    assert!(failures.is_empty(), "{failures:#?}");
+}
+
+/// An empty element consumes exactly its own element: the fields before and after it parse.
+#[test]
+fn the_fields_around_an_empty_element_still_parse() {
+    for empty in spellings("keySize") {
+        for bool_empty in spellings("privateKeyExportable") {
+            let body = format!(
+                "<caSigned>true</caSigned>{empty}<masterLabel>after</masterLabel>\
+                 {bool_empty}<fullName>last</fullName>"
+            );
+            let parsed = Certificate::from_metadata_xml(&document("Certificate", &body))
+                .unwrap_or_else(|error| panic!("{body:?}: {error}"));
+            assert!(parsed.ca_signed, "{body:?}");
+            assert_eq!(parsed.key_size, None, "{body:?}");
+            assert_eq!(parsed.master_label, "after", "{body:?}");
+            assert_eq!(parsed.private_key_exportable, None, "{body:?}");
+            assert_eq!(parsed.full_name.as_deref(), Some("last"), "{body:?}");
+        }
+    }
+    for empty in spellings("gender") {
+        let body = format!("{empty}<nameFieldLabel>after</nameFieldLabel>");
+        let parsed =
+            CustomObjectTranslation::from_metadata_xml(&document("CustomObjectTranslation", &body))
+                .unwrap_or_else(|error| panic!("{body:?}: {error}"));
+        assert_eq!(parsed.gender, None, "{body:?}");
+        assert_eq!(
+            parsed.name_field_label.as_deref(),
+            Some("after"),
+            "{body:?}"
+        );
+    }
+}
+
+#[test]
+fn an_empty_optional_number_is_none() {
+    let failures = failing_spellings::<Certificate>("Certificate", "keySize", |value| {
+        value.key_size.is_none()
+    });
+    assert!(failures.is_empty(), "{failures:#?}");
+}
+
+#[test]
+fn an_empty_optional_bool_is_none() {
+    let failures =
+        failing_spellings::<Certificate>("Certificate", "privateKeyExportable", |value| {
+            value.private_key_exportable.is_none()
+        });
+    assert!(failures.is_empty(), "{failures:#?}");
+}
+
+#[test]
+fn an_empty_optional_string_stays_an_empty_string() {
+    let present = |value: &Certificate| value.full_name.as_deref().is_some_and(str::is_empty);
+    // The whitespace-only spelling keeps its whitespace; the other two are the empty string.
+    let failures =
+        failing_spellings::<Certificate>("Certificate", "fullName", |value| !present(value));
+    assert_eq!(failures.len(), 2, "{failures:#?}");
+    let padded = document("Certificate", "<fullName>  \n </fullName>");
+    let parsed = Certificate::from_metadata_xml(&padded).expect("a valid document");
+    assert_eq!(parsed.full_name.as_deref(), Some("  \n "));
+}
+
+#[test]
+fn a_non_empty_invalid_value_is_still_an_error() {
+    let cases = [
+        ("CustomObjectTranslation", "<gender>Sleeping</gender>"),
+        ("Certificate", "<keySize>big</keySize>"),
+        (
+            "Certificate",
+            "<privateKeyExportable>maybe</privateKeyExportable>",
+        ),
+    ];
+    for (root, body) in cases {
+        let xml = document(root, body);
+        assert!(parse_component(root, &xml).is_err(), "{body}");
+    }
+}
+
+#[test]
+fn present_values_still_parse() {
+    let xml = document(
+        "Certificate",
+        "<keySize>2048</keySize><privateKeyExportable>true</privateKeyExportable>",
+    );
+    let parsed = Certificate::from_metadata_xml(&xml).expect("a valid document");
+    assert_eq!(parsed.key_size, Some(2048.0));
+    assert_eq!(parsed.private_key_exportable, Some(true));
+    let xml = document("CustomObjectTranslation", "<gender>Feminine</gender>");
+    let parsed = CustomObjectTranslation::from_metadata_xml(&xml).expect("a valid document");
+    assert!(parsed.gender.is_some());
+}
+
+#[test]
+fn padded_values_parse_as_they_did_before() {
+    let xml = document(
+        "Certificate",
+        "<keySize> 2048 </keySize><privateKeyExportable> true </privateKeyExportable>",
+    );
+    let parsed = Certificate::from_metadata_xml(&xml).expect("padded numbers and booleans parse");
+    assert_eq!(parsed.key_size, Some(2048.0));
+    assert_eq!(parsed.private_key_exportable, Some(true));
+    // An enum value is not trimmed, so padding is an unknown variant.
+    let xml = document("CustomObjectTranslation", "<gender> Feminine </gender>");
+    assert!(CustomObjectTranslation::from_metadata_xml(&xml).is_err());
+}
+
+/// Parses `body` as `root` and writes it back.
+fn round_trip(root: &str, body: &str) -> String {
+    let component = parse_component(root, &document(root, body)).expect("a valid document");
+    component.to_metadata_xml().expect("serializes")
+}
+
+#[test]
+fn serialization_after_a_parse_is_unchanged() {
+    // Captured from this code before the empty-element handling was added.
+    let certificate = concat!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n",
+        "<Certificate xmlns=\"http://soap.sforce.com/2006/04/metadata\"><fullName>c</fullName>",
+        "<caSigned>false</caSigned><keySize>2048</keySize><masterLabel>m</masterLabel>",
+        "<privateKeyExportable>false</privateKeyExportable></Certificate>"
+    );
+    let translation = concat!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n",
+        "<CustomObjectTranslation xmlns=\"http://soap.sforce.com/2006/04/metadata\">",
+        "<fullName>t</fullName><gender>Feminine</gender></CustomObjectTranslation>"
+    );
+    let account = concat!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n",
+        "<AccountSettings xmlns=\"http://soap.sforce.com/2006/04/metadata\">",
+        "<enableAccountDiscovery>true</enableAccountDiscovery></AccountSettings>"
+    );
+    assert_eq!(
+        round_trip(
+            "Certificate",
+            "<fullName>c</fullName><keySize>2048</keySize><masterLabel>m</masterLabel>\
+             <privateKeyExportable>false</privateKeyExportable>"
+        ),
+        certificate
+    );
+    assert_eq!(
+        round_trip(
+            "CustomObjectTranslation",
+            "<fullName>t</fullName><gender>Feminine</gender>"
+        ),
+        translation
+    );
+    assert_eq!(
+        round_trip(
+            "AccountSettings",
+            "<enableAccountDiscovery>true</enableAccountDiscovery>"
+        ),
+        account
+    );
+    // A parsed value of the typed struct writes the same bytes.
+    let parsed = AccountSettings::from_metadata_xml(&document(
+        "AccountSettings",
+        "<enableAccountDiscovery>true</enableAccountDiscovery>",
+    ))
+    .expect("a valid document");
+    assert_eq!(parsed.to_metadata_xml().expect("serializes"), account);
+}

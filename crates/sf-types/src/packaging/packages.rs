@@ -861,6 +861,7 @@ pub struct Package {
     #[serde(
         rename = "apiAccessLevel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub api_access_level: Option<APIAccessLevel>,
@@ -1156,6 +1157,7 @@ pub struct Package2 {
     #[serde(
         rename = "AppAnalyticsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_analytics_enabled: Option<bool>,
@@ -1379,6 +1381,7 @@ pub struct Package2Version {
     #[serde(
         rename = "ValidatedAsync",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub validated_async: Option<bool>,
@@ -1429,6 +1432,7 @@ pub struct Package2Version {
     #[serde(
         rename = "EndToEndBuildDurationInSeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub end_to_end_build_duration_in_seconds: Option<f64>,
@@ -1442,7 +1446,12 @@ pub struct Package2Version {
         skip_serializing_if = "Option::is_none"
     )]
     pub developer_use_pkg_zip: Option<String>,
-    #[serde(rename = "HasVpi", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "HasVpi",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_vpi: Option<bool>,
 }
 /// The descriptor of [`Package2Version`].
@@ -2575,12 +2584,14 @@ pub struct PackageInstallCreateRequest {
     #[serde(
         rename = "NameConflictResolution",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub name_conflict_resolution: Option<PackageInstallCreateRequestNameConflictResolution>,
     #[serde(
         rename = "SecurityType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub security_type: Option<PackageInstallCreateRequestSecurityType>,
@@ -2592,17 +2603,24 @@ pub struct PackageInstallCreateRequest {
     pub package_install_source: Option<String>,
     #[serde(rename = "Password", default, skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
-    #[serde(rename = "EnableRss", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "EnableRss",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub enable_rss: Option<bool>,
     #[serde(
         rename = "UpgradeType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub upgrade_type: Option<PackageInstallCreateRequestUpgradeType>,
     #[serde(
         rename = "ApexCompileType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub apex_compile_type: Option<PackageInstallCreateRequestApexCompileType>,
@@ -3666,14 +3684,21 @@ pub struct PackagePushRequestListQueryOptions {
     #[serde(
         rename = "scheduledLastDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduled_last_days: Option<f64>,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<PackagePushRequestListQueryOptionsStatus>,
     #[serde(
         rename = "isMigration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_migration: Option<bool>,
@@ -4069,6 +4094,7 @@ pub struct PackagePushRequestReportResult {
     #[serde(
         rename = "DurationSeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub duration_seconds: Option<f64>,
@@ -4474,6 +4500,7 @@ pub struct PackageUpdateOptions {
     #[serde(
         rename = "AppAnalyticsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_analytics_enabled: Option<bool>,
@@ -4864,6 +4891,7 @@ pub struct PackageVersionCreateEventData {
     #[serde(
         rename = "packageUpdated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub package_updated: Option<bool>,
@@ -4975,18 +5003,21 @@ pub struct PackageVersionCreateReportProgress {
     #[serde(
         rename = "HasMetadataRemoved",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_metadata_removed: Option<bool>,
     #[serde(
         rename = "HasPassedCodeCoverageCheck",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_passed_code_coverage_check: Option<bool>,
     #[serde(
         rename = "CodeCoverage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_coverage: Option<f64>,
@@ -5007,12 +5038,14 @@ pub struct PackageVersionCreateReportProgress {
     #[serde(
         rename = "TotalNumberOfMetadataFiles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_number_of_metadata_files: Option<f64>,
     #[serde(
         rename = "TotalSizeOfMetadataFiles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_size_of_metadata_files: Option<f64>,
@@ -5204,18 +5237,21 @@ pub struct PackageVersionCreateRequest {
     #[serde(
         rename = "AsyncValidation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub async_validation: Option<bool>,
     #[serde(
         rename = "IsDevUsePkgZipRequested",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dev_use_pkg_zip_requested: Option<bool>,
     #[serde(
         rename = "CalcTransitiveDependencies",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub calc_transitive_dependencies: Option<bool>,
@@ -5404,6 +5440,7 @@ pub struct PackageVersionCreateRequestOptions {
     #[serde(
         rename = "codecoverage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub codecoverage: Option<bool>,
@@ -5412,6 +5449,7 @@ pub struct PackageVersionCreateRequestOptions {
     #[serde(
         rename = "skipancestorcheck",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skipancestorcheck: Option<bool>,
@@ -5484,16 +5522,23 @@ pub struct PackageVersionCreateRequestQueryOptions {
     #[serde(
         rename = "createdlastdays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub createdlastdays: Option<f64>,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<PackageVersionCreateRequestQueryOptionsStatus>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(
         rename = "showConversionsOnly",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_conversions_only: Option<bool>,
@@ -5606,18 +5651,21 @@ pub struct PackageVersionCreateRequestResult {
     #[serde(
         rename = "HasMetadataRemoved",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_metadata_removed: Option<bool>,
     #[serde(
         rename = "HasPassedCodeCoverageCheck",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_passed_code_coverage_check: Option<bool>,
     #[serde(
         rename = "CodeCoverage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_coverage: Option<f64>,
@@ -5638,12 +5686,14 @@ pub struct PackageVersionCreateRequestResult {
     #[serde(
         rename = "TotalNumberOfMetadataFiles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_number_of_metadata_files: Option<f64>,
     #[serde(
         rename = "TotalSizeOfMetadataFiles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_size_of_metadata_files: Option<f64>,
@@ -5803,11 +5853,17 @@ pub struct PackageVersionDependencyOptions {
     pub project: Option<serde_json::Value>,
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
-    #[serde(rename = "verbose", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "verbose",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub verbose: Option<bool>,
     #[serde(
         rename = "edgeDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub edge_direction: Option<PackageVersionDependencyOptionsEdgeDirection>,
@@ -5905,30 +5961,44 @@ pub struct PackageVersionListOptions {
     #[serde(
         rename = "modifiedLastDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub modified_last_days: Option<f64>,
     #[serde(
         rename = "createdLastDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub created_last_days: Option<f64>,
     #[serde(rename = "packages", default, skip_serializing_if = "Option::is_none")]
     pub packages: Option<Vec<String>>,
-    #[serde(rename = "verbose", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "verbose",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub verbose: Option<bool>,
-    #[serde(rename = "concise", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "concise",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub concise: Option<bool>,
     #[serde(
         rename = "isReleased",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_released: Option<bool>,
     #[serde(
         rename = "showConversionsOnly",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_conversions_only: Option<bool>,
@@ -6078,6 +6148,7 @@ pub struct PackageVersionListResult {
     #[serde(
         rename = "ValidatedAsync",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub validated_async: Option<bool>,
@@ -6092,6 +6163,7 @@ pub struct PackageVersionListResult {
     #[serde(
         rename = "HasPassedCodeCoverageCheck",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_passed_code_coverage_check: Option<bool>,
@@ -6110,18 +6182,25 @@ pub struct PackageVersionListResult {
     #[serde(
         rename = "BuildDurationInSeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub build_duration_in_seconds: Option<f64>,
     #[serde(
         rename = "HasMetadataRemoved",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_metadata_removed: Option<bool>,
     #[serde(rename = "Language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
-    #[serde(rename = "HasVpi", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "HasVpi",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_vpi: Option<bool>,
 }
 /// The descriptor of [`PackageVersionListResult`].
@@ -6433,6 +6512,7 @@ pub struct PackageVersionListResultPackage2 {
     #[serde(
         rename = "IsOrgDependent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_org_dependent: Option<bool>,

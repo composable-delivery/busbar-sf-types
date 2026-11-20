@@ -177,6 +177,7 @@ pub struct DataCalcInsightTemplate {
     #[serde(
         rename = "creationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::CalculatedInsightCreationType>,
@@ -227,6 +228,7 @@ pub struct DataCalcInsightTemplate {
     #[serde(
         rename = "templateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
@@ -568,6 +570,7 @@ pub struct DataCleanRoomProvider {
     #[serde(
         rename = "isInstalled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_installed: Option<bool>,
@@ -1049,7 +1052,12 @@ pub struct DataConnectorAttribute {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_value: Option<String>,
-    #[serde(rename = "editable", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "editable",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub editable: Option<bool>,
     #[serde(rename = "externalName", default)]
     pub external_name: String,
@@ -1071,11 +1079,26 @@ pub struct DataConnectorAttribute {
         skip_serializing_if = "Option::is_none"
     )]
     pub placeholder: Option<String>,
-    #[serde(rename = "readonly", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "readonly",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub readonly: Option<bool>,
-    #[serde(rename = "required", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "required",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub required: Option<bool>,
-    #[serde(rename = "secure", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "secure",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub secure: Option<bool>,
     #[serde(rename = "tooltip", default, skip_serializing_if = "Option::is_none")]
     pub tooltip: Option<String>,
@@ -1597,6 +1620,7 @@ pub struct DataConnectorIngestApi {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2078,6 +2102,7 @@ pub struct DataKitObjectTemplate {
     #[serde(
         rename = "templateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
@@ -2192,7 +2217,12 @@ impl crate::component::MetadataType for DataKitObjectTemplate {
 pub struct DataMapperDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "batchSize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "batchSize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub batch_size: Option<f64>,
     #[serde(
         rename = "cleanResponseCacheType",
@@ -2252,67 +2282,87 @@ pub struct DataMapperDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_parsing_class_name: Option<String>,
-    #[serde(rename = "inputType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "inputType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub input_type: Option<DataMapperInputType>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isAssignmentRulesUsed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_assignment_rules_used: Option<bool>,
     #[serde(
         rename = "isDeletedOnSuccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_deleted_on_success: Option<bool>,
     #[serde(
         rename = "isErrorIgnored",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_error_ignored: Option<bool>,
     #[serde(
         rename = "isFldLevelSecurityEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_fld_level_security_enabled: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isNullInpIncludedInOput",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_null_inp_included_in_oput: Option<bool>,
     #[serde(
         rename = "isProcessSuperBulk",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_process_super_bulk: Option<bool>,
     #[serde(
         rename = "isRollbackOnError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_rollback_on_error: Option<bool>,
     #[serde(
         rename = "isSourceObjectDefault",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_source_object_default: Option<bool>,
     #[serde(
         rename = "isXmlDeclarationRemoved",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_xml_declaration_removed: Option<bool>,
@@ -2327,6 +2377,7 @@ pub struct DataMapperDefinition {
     #[serde(
         rename = "outputType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub output_type: Option<DataMapperOutputType>,
@@ -2381,6 +2432,7 @@ pub struct DataMapperDefinition {
     #[serde(
         rename = "responseCacheTtlMinutes",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub response_cache_ttl_minutes: Option<f64>,
@@ -2393,6 +2445,7 @@ pub struct DataMapperDefinition {
     #[serde(
         rename = "synchronousProcessThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub synchronous_process_threshold: Option<f64>,
@@ -2848,18 +2901,21 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "filterDataType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_data_type: Option<DMItemFilterDataType>,
     #[serde(
         rename = "filterGroup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_group: Option<f64>,
     #[serde(
         rename = "filterOperator",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_operator: Option<DMItemFilterOperator>,
@@ -2890,6 +2946,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "formulaSequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub formula_sequence: Option<f64>,
@@ -2910,24 +2967,28 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "inputObjectQuerySequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub input_object_query_sequence: Option<f64>,
     #[serde(
         rename = "isDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_disabled: Option<bool>,
     #[serde(
         rename = "isRequiredForUpsert",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required_for_upsert: Option<bool>,
     #[serde(
         rename = "isUpsertKey",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_upsert_key: Option<bool>,
@@ -2940,6 +3001,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "linkedObjectSequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub linked_object_sequence: Option<f64>,
@@ -2964,6 +3026,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "outputCreationSequence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub output_creation_sequence: Option<f64>,
@@ -3437,6 +3500,7 @@ pub struct DataMaskPolicy {
     #[serde(
         rename = "defaultRecordsPerObject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub default_records_per_object: Option<f64>,
@@ -3449,12 +3513,14 @@ pub struct DataMaskPolicy {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(
         rename = "isSnapshotCopy",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_snapshot_copy: Option<bool>,
@@ -3466,7 +3532,12 @@ pub struct DataMaskPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_run_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
-    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "locale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub locale: Option<DataMaskLocale>,
     #[serde(
         rename = "policySnapshot",
@@ -3479,12 +3550,14 @@ pub struct DataMaskPolicy {
     #[serde(
         rename = "runFrequency",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub run_frequency: Option<DataMaskRunFrequency>,
     #[serde(
         rename = "runOnRefresh",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub run_on_refresh: Option<bool>,
@@ -3716,6 +3789,7 @@ pub struct DataObjectBuildOrgTemplate {
     #[serde(
         rename = "templateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
@@ -3994,22 +4068,30 @@ pub struct DataPackageKitDefinition {
     #[serde(
         rename = "isDeployed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_deployed: Option<bool>,
-    #[serde(rename = "isEnabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_enabled: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
         rename = "useDeterministicNaming",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_deterministic_naming: Option<bool>,
     #[serde(
         rename = "versionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub version_number: Option<f64>,
@@ -4297,6 +4379,7 @@ pub struct DataSourceBundleDefinition {
     #[serde(
         rename = "bundleVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub bundle_version: Option<f64>,
@@ -4313,6 +4396,7 @@ pub struct DataSourceBundleDefinition {
     #[serde(
         rename = "isMultiDeploymentSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_multi_deployment_supported: Option<bool>,
@@ -4422,6 +4506,7 @@ pub struct DataSourceField {
     #[serde(
         rename = "definitionCreationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub definition_creation_type: Option<crate::common::DefinitionCreationType>,
@@ -4442,20 +4527,28 @@ pub struct DataSourceField {
     #[serde(
         rename = "isDataRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_data_required: Option<bool>,
     #[serde(
         rename = "isEventDate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_event_date: Option<bool>,
-    #[serde(rename = "isFormula", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isFormula",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_formula: Option<bool>,
     #[serde(
         rename = "isRecordModified",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_record_modified: Option<bool>,
@@ -4465,19 +4558,35 @@ pub struct DataSourceField {
         skip_serializing_if = "Option::is_none"
     )]
     pub key_qualifier_name: Option<String>,
-    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "length",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub length: Option<f64>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "precision", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "precision",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub precision: Option<f64>,
     #[serde(
         rename = "primaryIndexOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<f64>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
     #[serde(rename = "sequence", default)]
     pub sequence: f64,
@@ -4487,7 +4596,12 @@ pub struct DataSourceField {
         skip_serializing_if = "Option::is_none"
     )]
     pub src_key_qualifier: Option<String>,
-    #[serde(rename = "usageTag", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usageTag",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usage_tag: Option<crate::common::UsageTag>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: f64,
@@ -4712,6 +4826,7 @@ pub struct DataSourceObject {
     #[serde(
         rename = "accelerationEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub acceleration_enabled: Option<AccelerationEnabled>,
@@ -4780,6 +4895,7 @@ pub struct DataSourceObject {
     #[serde(
         rename = "objectType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub object_type: Option<DataObjectType>,
@@ -4792,12 +4908,14 @@ pub struct DataSourceObject {
     #[serde(
         rename = "storageType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub storage_type: Option<StorageType>,
     #[serde(
         rename = "templateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
@@ -5064,6 +5182,7 @@ pub struct DataSrcDataModelFieldMap {
     #[serde(
         rename = "filterApplied",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_applied: Option<bool>,
@@ -5088,6 +5207,7 @@ pub struct DataSrcDataModelFieldMap {
     #[serde(
         rename = "templateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
@@ -5207,12 +5327,14 @@ pub struct DataStreamDefinition {
     #[serde(
         rename = "areHeadersIncludedInFile",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_headers_included_in_file: Option<bool>,
     #[serde(
         rename = "bulkIngest",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub bulk_ingest: Option<bool>,
@@ -5241,6 +5363,7 @@ pub struct DataStreamDefinition {
     #[serde(
         rename = "dataExtractMethods",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_extract_methods: Option<DataImportDataExtractMethods>,
@@ -5279,12 +5402,14 @@ pub struct DataStreamDefinition {
     #[serde(
         rename = "isLimitedToNewFiles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_limited_to_new_files: Option<bool>,
     #[serde(
         rename = "isMissingFileFailure",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_missing_file_failure: Option<bool>,
@@ -5534,6 +5659,7 @@ pub struct DataStreamTemplate {
     #[serde(
         rename = "fullRefreshIntervalDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub full_refresh_interval_days: Option<FullRefreshIntervalDays>,
@@ -5544,18 +5670,21 @@ pub struct DataStreamTemplate {
     #[serde(
         rename = "refreshDayOfMonth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub refresh_day_of_month: Option<f64>,
     #[serde(
         rename = "refreshDayOfWeek",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub refresh_day_of_week: Option<f64>,
     #[serde(
         rename = "refreshFrequency",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub refresh_frequency: Option<DataImportRefreshFrequency>,
@@ -5568,6 +5697,7 @@ pub struct DataStreamTemplate {
     #[serde(
         rename = "refreshMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub refresh_mode: Option<DataImportRefreshMode>,
@@ -5586,18 +5716,21 @@ pub struct DataStreamTemplate {
     #[serde(
         rename = "streamType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub stream_type: Option<StreamType>,
     #[serde(
         rename = "streamingAppDataConnectorType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub streaming_app_data_connector_type: Option<StreamingAppDataConnectorType>,
     #[serde(
         rename = "templateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
@@ -5796,11 +5929,17 @@ pub struct DataWeaveResource {
     pub content: Option<String>,
     #[serde(rename = "apiVersion", default)]
     pub api_version: f64,
-    #[serde(rename = "isGlobal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isGlobal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_global: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -5900,6 +6039,7 @@ pub struct ExtDataTranFieldTemplate {
     #[serde(
         rename = "isDataRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_data_required: Option<bool>,
@@ -6031,6 +6171,7 @@ pub struct ExtDataTranObjectTemplate {
     #[serde(
         rename = "templateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<f64>,
@@ -6166,6 +6307,7 @@ pub struct IdpConfiguration {
     #[serde(
         rename = "activationStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub activation_status: Option<IdpConfigurationStatus>,
@@ -6222,12 +6364,14 @@ pub struct IdpConfiguration {
     #[serde(
         rename = "offCoreSyncStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub off_core_sync_status: Option<CDPEntityOffCoreSyncStatus>,
     #[serde(
         rename = "runtimeStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub runtime_status: Option<RuntimeStatus>,
@@ -6239,7 +6383,12 @@ pub struct IdpConfiguration {
     pub schema_config: Option<String>,
     #[serde(rename = "sourceDmo", default, skip_serializing_if = "Option::is_none")]
     pub source_dmo: Option<String>,
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "version",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub version: Option<f64>,
 }
 /// The descriptor of [`IdpConfiguration`].
@@ -6591,11 +6740,21 @@ impl crate::component::MetadataType for InternalDataConnector {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LocalizedValue {
-    #[serde(rename = "aspect", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "aspect",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub aspect: Option<TranslationAspect>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
-    #[serde(rename = "outOfDate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "outOfDate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub out_of_date: Option<bool>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -6773,6 +6932,7 @@ pub struct StreamingAppDataConnector {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

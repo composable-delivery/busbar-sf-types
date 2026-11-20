@@ -37,10 +37,16 @@ pub struct EmpSvcInvocableActionDef {
     #[serde(
         rename = "requestMethod",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub request_method: Option<EmployeeUseCaseMethod>,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<EmployeeUseCaseStatus>,
 }
 /// The descriptor of [`EmpSvcInvocableActionDef`].

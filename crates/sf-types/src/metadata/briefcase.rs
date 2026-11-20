@@ -137,6 +137,7 @@ pub struct BriefcaseRule {
     #[serde(
         rename = "isAscendingOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ascending_order: Option<bool>,
@@ -145,12 +146,14 @@ pub struct BriefcaseRule {
     #[serde(
         rename = "queryScope",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub query_scope: Option<crate::common::FilterScope>,
     #[serde(
         rename = "recordLimit",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_limit: Option<f64>,
@@ -165,6 +168,7 @@ pub struct BriefcaseRule {
     #[serde(
         rename = "relationshipType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub relationship_type: Option<BriefcaseRuleRelationshipType>,

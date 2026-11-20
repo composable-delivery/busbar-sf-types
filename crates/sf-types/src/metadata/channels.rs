@@ -81,12 +81,14 @@ pub struct ChannelLayout {
     #[serde(
         rename = "doesExcludeFieldLabels",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_exclude_field_labels: Option<bool>,
     #[serde(
         rename = "doesExcludeFiles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_exclude_files: Option<bool>,
@@ -572,6 +574,7 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "aggregatorName",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregator_name: Option<AggregatorName>,
@@ -583,19 +586,26 @@ pub struct CommunicationChannelLine {
         skip_serializing_if = "Option::is_none"
     )]
     pub campaign_name: Option<String>,
-    #[serde(rename = "cliStatus", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "cliStatus",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub cli_status: Option<CliStatus>,
     #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
     #[serde(
         rename = "codeAcquisitionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_acquisition_type: Option<CodeAcquisitionType>,
     #[serde(
         rename = "codeFeature",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_feature: Option<CodeFeature>,
@@ -614,30 +624,35 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "codeProvider",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_provider: Option<CodeProvider>,
     #[serde(
         rename = "codeProvisioningStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_provisioning_status: Option<CodeProvisioningStatus>,
     #[serde(
         rename = "codeStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_status: Option<CodeStatus>,
     #[serde(
         rename = "codeSubType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_sub_type: Option<CodeSubType>,
     #[serde(
         rename = "communicationChannelLineType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub communication_channel_line_type: Option<CommunicationChannelLineType>,
@@ -660,42 +675,49 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "inboundCallDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub inbound_call_direction: Option<bool>,
     #[serde(
         rename = "isChannelCreationLaunchPoint",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_channel_creation_launch_point: Option<bool>,
     #[serde(
         rename = "isCliMaskingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_cli_masking_enabled: Option<bool>,
     #[serde(
         rename = "isDefaultForOutbound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default_for_outbound: Option<bool>,
     #[serde(
         rename = "isExternallyProcured",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_externally_procured: Option<bool>,
     #[serde(
         rename = "isMigrationComplete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_migration_complete: Option<bool>,
     #[serde(
         rename = "isSyncGlobalDataStore",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_sync_global_data_store: Option<bool>,
@@ -710,6 +732,7 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "outboundCallDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub outbound_call_direction: Option<bool>,
@@ -730,30 +753,35 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "pstnVoiceEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub pstn_voice_enabled: Option<bool>,
     #[serde(
         rename = "regulatoryStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub regulatory_status: Option<RegulatoryStatus>,
     #[serde(
         rename = "smsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sms_enabled: Option<bool>,
     #[serde(
         rename = "sourceCountryCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_country_code: Option<SourceCountryCode>,
     #[serde(
         rename = "vendorRetry",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub vendor_retry: Option<f64>,
@@ -766,12 +794,14 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "whatsappMessagingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub whatsapp_messaging_enabled: Option<bool>,
     #[serde(
         rename = "whatsappVoiceEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub whatsapp_voice_enabled: Option<bool>,

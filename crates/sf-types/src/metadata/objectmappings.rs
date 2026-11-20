@@ -7,12 +7,14 @@ pub struct FieldSourceTargetMap {
     #[serde(
         rename = "creationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
     #[serde(
         rename = "filterApplied",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_applied: Option<bool>,
@@ -31,6 +33,7 @@ pub struct FieldSourceTargetMap {
     #[serde(
         rename = "isSourceFormula",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_source_formula: Option<bool>,
@@ -141,6 +144,7 @@ pub struct ObjectSourceTargetMap {
     #[serde(
         rename = "creationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
@@ -151,6 +155,7 @@ pub struct ObjectSourceTargetMap {
     #[serde(
         rename = "sequenceNbr",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_nbr: Option<f64>,

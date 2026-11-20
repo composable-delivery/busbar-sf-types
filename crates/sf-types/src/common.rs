@@ -38,16 +38,23 @@ pub struct ActionOverride {
     #[serde(
         rename = "formFactor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub form_factor: Option<FormFactor>,
     #[serde(
         rename = "skipRecordTypeSelect",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_record_type_select: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ActionOverrideType>,
 }
 /// The descriptor of [`ActionOverride`].
@@ -166,6 +173,7 @@ pub struct BotDialog {
     #[serde(
         rename = "isPlaceholderDialog",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_placeholder_dialog: Option<bool>,
@@ -176,12 +184,14 @@ pub struct BotDialog {
     #[serde(
         rename = "mlIntentTrainingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ml_intent_training_enabled: Option<bool>,
     #[serde(
         rename = "showInFooterMenu",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_footer_menu: Option<bool>,
@@ -294,6 +304,7 @@ pub struct BotInvocation {
     #[serde(
         rename = "invocationActionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub invocation_action_type: Option<ConversationInvocableTargetType>,
@@ -366,6 +377,7 @@ pub struct BotInvocationMapping {
     #[serde(
         rename = "variableType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub variable_type: Option<ConversationVariableType>,
@@ -569,6 +581,7 @@ pub struct BotNavigationLink {
     #[serde(
         rename = "targetVariableType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_variable_type: Option<ConversationVariableType>,
@@ -749,6 +762,7 @@ pub struct BotStep {
     #[serde(
         rename = "conditionLogicType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub condition_logic_type: Option<ConversationDefinitionLogicalOperatorType>,
@@ -1075,6 +1089,7 @@ pub struct BotVariableOperand {
     #[serde(
         rename = "disableAutoFill",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_auto_fill: Option<bool>,
@@ -1087,6 +1102,7 @@ pub struct BotVariableOperand {
     #[serde(
         rename = "sourceType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_type: Option<ConversationVariableOperandSourceType>,
@@ -1176,12 +1192,14 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "askCollectIfSet",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ask_collect_if_set: Option<bool>,
     #[serde(
         rename = "autoSelectIfSingleChoice",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_select_if_single_choice: Option<bool>,
@@ -1200,6 +1218,7 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "ignoreIntentRecognition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_intent_recognition: Option<bool>,
@@ -1218,6 +1237,7 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "optionalCollect",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub optional_collect: Option<bool>,
@@ -1230,12 +1250,14 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "quickReplyType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_reply_type: Option<BotQuickReplyType>,
     #[serde(
         rename = "quickReplyWidgetType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_reply_widget_type: Option<BotWidgetType>,
@@ -1250,6 +1272,7 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "sourceVariableType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_variable_type: Option<ConversationVariableType>,
@@ -1597,6 +1620,7 @@ pub struct ConversationContextVariable {
     #[serde(
         rename = "includeInPrompt",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_in_prompt: Option<bool>,
@@ -1787,6 +1811,7 @@ pub struct ConversationDefinitionRichMessage {
     #[serde(
         rename = "executionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub execution_type: Option<ConversationMessageExecutionType>,
@@ -1970,7 +1995,12 @@ pub struct ConversationRecordLookup {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_field_name: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<SortOrder>,
     #[serde(
         rename = "sourceVariableName",
@@ -1981,6 +2011,7 @@ pub struct ConversationRecordLookup {
     #[serde(
         rename = "sourceVariableType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_variable_type: Option<ConversationVariableType>,
@@ -2109,6 +2140,7 @@ pub struct ConversationRecordLookupCondition {
     #[serde(
         rename = "rightOperandType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub right_operand_type: Option<ConversationVariableType>,
@@ -2356,6 +2388,7 @@ pub struct ConversationVariable {
     #[serde(
         rename = "collectionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub collection_type: Option<ConversationVariableCollectionType>,
@@ -2372,6 +2405,7 @@ pub struct ConversationVariable {
     #[serde(
         rename = "includeInPrompt",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_in_prompt: Option<bool>,
@@ -2380,6 +2414,7 @@ pub struct ConversationVariable {
     #[serde(
         rename = "visibility",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility: Option<ConversationVariableVisibilityType>,
@@ -2712,9 +2747,19 @@ pub struct EmbeddedServiceCustomLabel {
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_label: Option<String>,
-    #[serde(rename = "feature", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "feature",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub feature: Option<EmbeddedServiceFeature>,
-    #[serde(rename = "labelKey", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "labelKey",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub label_key: Option<EmbeddedServiceLabelKey>,
 }
 /// The descriptor of [`EmbeddedServiceCustomLabel`].
@@ -8873,7 +8918,12 @@ impl crate::descriptor::Described for MlIntent {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MlIntentUtterance {
-    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "language",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub language: Option<Language>,
     #[serde(rename = "utterance", default)]
     pub utterance: String,
@@ -8959,6 +9009,7 @@ pub struct MlSlotClass {
     #[serde(
         rename = "extractionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub extraction_type: Option<MlSlotClassExtractionType>,
@@ -9171,6 +9222,7 @@ pub struct NavigationMenuItem {
     #[serde(
         rename = "publiclyAvailable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub publicly_available: Option<bool>,
@@ -9711,22 +9763,35 @@ pub struct ProfileObjectPermissions {
     #[serde(
         rename = "allowCreate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_create: Option<bool>,
     #[serde(
         rename = "allowDelete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delete: Option<bool>,
-    #[serde(rename = "allowEdit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "allowEdit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub allow_edit: Option<bool>,
-    #[serde(rename = "allowRead", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "allowRead",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub allow_read: Option<bool>,
     #[serde(
         rename = "modifyAllRecords",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub modify_all_records: Option<bool>,
@@ -9735,12 +9800,14 @@ pub struct ProfileObjectPermissions {
     #[serde(
         rename = "viewAllFields",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_all_fields: Option<bool>,
     #[serde(
         rename = "viewAllRecords",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_all_records: Option<bool>,
@@ -9962,6 +10029,7 @@ pub struct RoleOrTerritory {
     #[serde(
         rename = "mayForecastManagerShare",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub may_forecast_manager_share: Option<bool>,

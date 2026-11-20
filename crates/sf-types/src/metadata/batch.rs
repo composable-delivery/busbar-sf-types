@@ -64,12 +64,14 @@ pub struct Queue {
     #[serde(
         rename = "doesIncludeBosses",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_include_bosses: Option<bool>,
     #[serde(
         rename = "doesSendEmailToMembers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_send_email_to_members: Option<bool>,
@@ -290,30 +292,35 @@ pub struct QueueRoutingConfig {
     #[serde(
         rename = "capacityPercentage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub capacity_percentage: Option<f64>,
     #[serde(
         rename = "capacityType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub capacity_type: Option<CapacityType>,
     #[serde(
         rename = "capacityWeight",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub capacity_weight: Option<f64>,
     #[serde(
         rename = "dropAdditionalSkillsTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub drop_additional_skills_timeout: Option<f64>,
     #[serde(
         rename = "isAttributeBased",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_attribute_based: Option<bool>,
@@ -322,18 +329,21 @@ pub struct QueueRoutingConfig {
     #[serde(
         rename = "pausedCapacityPercentage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub paused_capacity_percentage: Option<f64>,
     #[serde(
         rename = "pausedCapacityWeight",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub paused_capacity_weight: Option<f64>,
     #[serde(
         rename = "pushTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub push_timeout: Option<f64>,

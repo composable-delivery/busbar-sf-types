@@ -34,6 +34,7 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "date_or_timestamp",
     "descriptor",
     "dyn_component",
+    "empty_element",
     "record_id",
     "registry",
     "sobjects",
@@ -331,6 +332,24 @@ impl<'m> Emitter<'m> {
         }
     }
 
+    /// Whether an empty element of the optional `field` is its absent value: the field holds
+    /// one generated enum, number or boolean, which the XML deserializer refuses an empty
+    /// element for. A string takes the empty element as the empty string.
+    fn empty_is_absent(&self, field: &Field) -> bool {
+        if field.multiplicity != Multiplicity::One || field.boxed {
+            return false;
+        }
+        match &field.target {
+            Target::Scalar(ScalarKind::Boolean | ScalarKind::Number) => true,
+            Target::Type(id) => {
+                !self.declared.contains_key(id)
+                    && matches!(self.model.types[*id].body, Body::Enum(_))
+            }
+            Target::Scalar(ScalarKind::String | ScalarKind::DateOrTimestamp)
+            | Target::Untyped(..) => false,
+        }
+    }
+
     /// Whether the written type of a required `field` has a `Default`.
     fn has_default(&self, field: &Field) -> bool {
         match (&field.multiplicity, &field.target) {
@@ -378,6 +397,9 @@ impl<'m> Emitter<'m> {
                     let ty = self.field_type(f, &t.module);
                     let wire = &f.wire_name;
                     let serde = match f.presence {
+                        Presence::Optional if self.empty_is_absent(f) => {
+                            quote! { #[serde(rename = #wire, default, deserialize_with = "crate::empty_element::none_if_empty", skip_serializing_if = "Option::is_none")] }
+                        }
                         Presence::Optional => {
                             quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
                         }

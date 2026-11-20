@@ -8,7 +8,12 @@ pub struct HomePageComponent {
     pub full_name: Option<String>,
     #[serde(rename = "body", default, skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "links", default)]
     pub links: Vec<String>,
@@ -16,15 +21,26 @@ pub struct HomePageComponent {
     pub page: Option<String>,
     #[serde(rename = "pageComponentType", default)]
     pub page_component_type: PageComponentType,
-    #[serde(rename = "showLabel", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showLabel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_label: Option<bool>,
     #[serde(
         rename = "showScrollbars",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_scrollbars: Option<bool>,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<PageComponentWidth>,
 }
 /// The descriptor of [`HomePageComponent`].

@@ -38,6 +38,7 @@ pub struct AsyncResult {
     #[serde(
         rename = "statusCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub status_code: Option<StatusCode>,
@@ -629,6 +630,7 @@ pub struct DeployMessage {
     #[serde(
         rename = "columnNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub column_number: Option<f64>,
@@ -653,6 +655,7 @@ pub struct DeployMessage {
     #[serde(
         rename = "lineNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub line_number: Option<f64>,
@@ -661,6 +664,7 @@ pub struct DeployMessage {
     #[serde(
         rename = "problemType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub problem_type: Option<DeployProblemType>,
@@ -906,6 +910,7 @@ pub struct DeployResult {
     #[serde(
         rename = "errorStatusCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub error_status_code: Option<StatusCode>,
@@ -930,6 +935,7 @@ pub struct DeployResult {
     #[serde(
         rename = "numberFiles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub number_files: Option<f64>,
@@ -955,7 +961,12 @@ pub struct DeployResult {
     pub status: DeployStatus,
     #[serde(rename = "success", default)]
     pub success: bool,
-    #[serde(rename = "zipSize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "zipSize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub zip_size: Option<f64>,
 }
 /// The descriptor of [`DeployResult`].
@@ -3756,6 +3767,7 @@ pub struct FileProperties {
     #[serde(
         rename = "manageableState",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub manageable_state: Option<ManageableState>,
@@ -4498,6 +4510,7 @@ pub struct RetrieveResult {
     #[serde(
         rename = "errorStatusCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub error_status_code: Option<StatusCode>,
@@ -4655,6 +4668,7 @@ pub struct RunTestFailure {
     #[serde(
         rename = "seeAllData",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub see_all_data: Option<bool>,
@@ -4803,6 +4817,7 @@ pub struct RunTestSuccess {
     #[serde(
         rename = "seeAllData",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub see_all_data: Option<bool>,

@@ -231,6 +231,7 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -243,6 +244,7 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "jctObjectFilterLogic",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub jct_object_filter_logic: Option<RRADJctObjFilterLogic>,
@@ -258,7 +260,12 @@ pub struct RelatedRecordAccessDef {
     pub related_record_access_fltr: Vec<RelatedRecordAccessFltr>,
     #[serde(rename = "relatedRecordAccessMap", default)]
     pub related_record_access_map: Vec<RelatedRecordAccessMap>,
-    #[serde(rename = "shareTo", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shareTo",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub share_to: Option<RelatedRecordAccessDefShareTo>,
     #[serde(rename = "sourceObject", default)]
     pub source_object: String,
@@ -271,6 +278,7 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "sourceObjectFilterLogic",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_object_filter_logic: Option<RRADSourceObjFilterLogic>,
@@ -287,6 +295,7 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "targetObjectFilterLogic",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object_filter_logic: Option<RRADTargetObjFilterLogic>,
@@ -685,6 +694,7 @@ pub struct RelatedRecordAssocCriteria {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

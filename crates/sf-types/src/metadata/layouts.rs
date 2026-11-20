@@ -12,27 +12,40 @@ pub struct AnalyticsCloudComponentLayoutItem {
     pub error: Option<String>,
     #[serde(rename = "filter", default, skip_serializing_if = "Option::is_none")]
     pub filter: Option<String>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(
         rename = "hideOnError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_on_error: Option<bool>,
     #[serde(
         rename = "showHeader",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_header: Option<bool>,
     #[serde(
         rename = "showSharing",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_sharing: Option<bool>,
-    #[serde(rename = "showTitle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTitle",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_title: Option<bool>,
     #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<String>,
@@ -126,7 +139,12 @@ impl crate::descriptor::Described for AnalyticsCloudComponentLayoutItem {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Container {
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "isContainerAutoSizeEnabled", default)]
     pub is_container_auto_size_enabled: bool,
@@ -138,7 +156,12 @@ pub struct Container {
     pub style: String,
     #[serde(rename = "unit", default)]
     pub unit: String,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`Container`].
@@ -275,18 +298,21 @@ pub struct FeedLayout {
     #[serde(
         rename = "autocollapsePublisher",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub autocollapse_publisher: Option<bool>,
     #[serde(
         rename = "compactFeed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub compact_feed: Option<bool>,
     #[serde(
         rename = "feedFilterPosition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_filter_position: Option<FeedLayoutFilterPosition>,
@@ -295,18 +321,21 @@ pub struct FeedLayout {
     #[serde(
         rename = "fullWidthFeed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub full_width_feed: Option<bool>,
     #[serde(
         rename = "hideSidebar",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_sidebar: Option<bool>,
     #[serde(
         rename = "highlightExternalFeedItems",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub highlight_external_feed_items: Option<bool>,
@@ -317,6 +346,7 @@ pub struct FeedLayout {
     #[serde(
         rename = "useInlineFiltersInConsole",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_inline_filters_in_console: Option<bool>,
@@ -431,7 +461,12 @@ impl crate::descriptor::Described for FeedLayout {
 pub struct FeedLayoutComponent {
     #[serde(rename = "componentType", default)]
     pub component_type: FeedLayoutComponentType,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
@@ -522,6 +557,7 @@ pub struct FeedLayoutFilter {
     #[serde(
         rename = "feedItemType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_item_type: Option<crate::common::FeedItemType>,
@@ -630,6 +666,7 @@ pub struct Layout {
     #[serde(
         rename = "emailDefault",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub email_default: Option<bool>,
@@ -679,48 +716,56 @@ pub struct Layout {
     #[serde(
         rename = "runAssignmentRulesDefault",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub run_assignment_rules_default: Option<bool>,
     #[serde(
         rename = "showEmailCheckbox",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_email_checkbox: Option<bool>,
     #[serde(
         rename = "showHighlightsPanel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_highlights_panel: Option<bool>,
     #[serde(
         rename = "showInteractionLogPanel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_interaction_log_panel: Option<bool>,
     #[serde(
         rename = "showKnowledgeComponent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_knowledge_component: Option<bool>,
     #[serde(
         rename = "showRunAssignmentRulesCheckbox",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_run_assignment_rules_checkbox: Option<bool>,
     #[serde(
         rename = "showSolutionSection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_solution_section: Option<bool>,
     #[serde(
         rename = "showSubmitAndAttachButton",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_submit_and_attach_button: Option<bool>,
@@ -1041,7 +1086,12 @@ pub struct LayoutItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub analytics_cloud_component: Option<AnalyticsCloudComponentLayoutItem>,
-    #[serde(rename = "behavior", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "behavior",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub behavior: Option<crate::common::UiBehavior>,
     #[serde(rename = "canvas", default, skip_serializing_if = "Option::is_none")]
     pub canvas: Option<String>,
@@ -1056,12 +1106,18 @@ pub struct LayoutItem {
     #[serde(
         rename = "emptySpace",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub empty_space: Option<bool>,
     #[serde(rename = "field", default, skip_serializing_if = "Option::is_none")]
     pub field: Option<String>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
@@ -1073,11 +1129,17 @@ pub struct LayoutItem {
     pub report_chart_component: Option<ReportChartComponentLayoutItem>,
     #[serde(rename = "scontrol", default, skip_serializing_if = "Option::is_none")]
     pub scontrol: Option<String>,
-    #[serde(rename = "showLabel", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showLabel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_label: Option<bool>,
     #[serde(
         rename = "showScrollbars",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_scrollbars: Option<bool>,
@@ -1231,18 +1293,21 @@ pub struct LayoutSection {
     #[serde(
         rename = "customLabel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_label: Option<bool>,
     #[serde(
         rename = "detailHeading",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub detail_heading: Option<bool>,
     #[serde(
         rename = "editHeading",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub edit_heading: Option<bool>,
@@ -1504,7 +1569,12 @@ pub struct RelatedListItem {
     pub related_list: String,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<crate::common::SortOrder>,
 }
 /// The descriptor of [`RelatedListItem`].
@@ -1588,7 +1658,12 @@ impl crate::descriptor::Described for RelatedListItem {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportChartComponentLayoutItem {
-    #[serde(rename = "cacheData", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "cacheData",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub cache_data: Option<bool>,
     #[serde(
         rename = "contextFilterableField",
@@ -1601,20 +1676,32 @@ pub struct ReportChartComponentLayoutItem {
     #[serde(
         rename = "hideOnError",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_on_error: Option<bool>,
     #[serde(
         rename = "includeContext",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_context: Option<bool>,
     #[serde(rename = "reportName", default)]
     pub report_name: String,
-    #[serde(rename = "showTitle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTitle",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_title: Option<bool>,
-    #[serde(rename = "size", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "size",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub size: Option<ReportChartComponentSize>,
 }
 /// The descriptor of [`ReportChartComponentLayoutItem`].
@@ -1742,10 +1829,16 @@ pub struct SidebarComponent {
     #[serde(
         rename = "enableLinking",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_linking: Option<bool>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -1763,7 +1856,12 @@ pub struct SidebarComponent {
         skip_serializing_if = "Option::is_none"
     )]
     pub update_action: Option<String>,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`SidebarComponent`].
@@ -1915,9 +2013,19 @@ pub struct SummaryLayout {
     pub master_label: String,
     #[serde(rename = "sizeX", default)]
     pub size_x: f64,
-    #[serde(rename = "sizeY", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sizeY",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub size_y: Option<f64>,
-    #[serde(rename = "sizeZ", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sizeZ",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub size_z: Option<f64>,
     #[serde(rename = "summaryLayoutItems", default)]
     pub summary_layout_items: Vec<SummaryLayoutItem>,
@@ -2006,9 +2114,19 @@ pub struct SummaryLayoutItem {
     pub field: Option<String>,
     #[serde(rename = "posX", default)]
     pub pos_x: f64,
-    #[serde(rename = "posY", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "posY",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pos_y: Option<f64>,
-    #[serde(rename = "posZ", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "posZ",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pos_z: Option<f64>,
 }
 /// The descriptor of [`SummaryLayoutItem`].

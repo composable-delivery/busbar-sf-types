@@ -121,6 +121,7 @@ pub struct ApexComponent {
     #[serde(
         rename = "apiVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub api_version: Option<f64>,
@@ -349,12 +350,14 @@ pub struct ApexPage {
     #[serde(
         rename = "availableInTouch",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub available_in_touch: Option<bool>,
     #[serde(
         rename = "confirmationTokenRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub confirmation_token_required: Option<bool>,
@@ -619,6 +622,7 @@ pub struct DebugLevel {
     #[serde(
         rename = "dataAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_access: Option<ApexLogLevel>,

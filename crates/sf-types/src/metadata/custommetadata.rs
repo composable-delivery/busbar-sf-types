@@ -27,10 +27,16 @@ pub struct CustomApplicationComponent {
     #[serde(
         rename = "buttonWidth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub button_width: Option<f64>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "isHeightFixed", default)]
     pub is_height_fixed: bool,
@@ -40,7 +46,12 @@ pub struct CustomApplicationComponent {
     pub is_width_fixed: bool,
     #[serde(rename = "visualforcePage", default)]
     pub visualforce_page: String,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`CustomApplicationComponent`].
@@ -439,7 +450,12 @@ pub struct CustomMetadata {
     pub description: Option<String>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(rename = "protected", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "protected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub protected: Option<bool>,
     #[serde(rename = "values", default)]
     pub values: Vec<CustomMetadataValue>,
@@ -677,7 +693,12 @@ pub struct CustomNotificationType {
     pub master_label: String,
     #[serde(rename = "mobile", default)]
     pub mobile: bool,
-    #[serde(rename = "slack", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "slack",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub slack: Option<bool>,
 }
 /// The descriptor of [`CustomNotificationType`].
@@ -794,32 +815,42 @@ pub struct CustomPageWebLink {
     #[serde(
         rename = "encodingKey",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub encoding_key: Option<crate::common::Encoding>,
     #[serde(
         rename = "hasMenubar",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_menubar: Option<bool>,
     #[serde(
         rename = "hasScrollbars",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_scrollbars: Option<bool>,
     #[serde(
         rename = "hasToolbar",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_toolbar: Option<bool>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(
         rename = "isResizable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_resizable: Option<bool>,
@@ -835,13 +866,19 @@ pub struct CustomPageWebLink {
     pub open_type: crate::common::WebLinkWindowType,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
-    #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "position",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub position: Option<crate::common::WebLinkPosition>,
     #[serde(rename = "protected", default)]
     pub protected: bool,
     #[serde(
         rename = "requireRowSelection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub require_row_selection: Option<bool>,
@@ -850,18 +887,25 @@ pub struct CustomPageWebLink {
     #[serde(
         rename = "showsLocation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_location: Option<bool>,
     #[serde(
         rename = "showsStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_status: Option<bool>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`CustomPageWebLink`].
@@ -1255,6 +1299,7 @@ pub struct CustomTab {
     #[serde(
         rename = "customObject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_object: Option<bool>,
@@ -1269,12 +1314,14 @@ pub struct CustomTab {
     #[serde(
         rename = "frameHeight",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub frame_height: Option<f64>,
     #[serde(
         rename = "hasSidebar",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_sidebar: Option<bool>,
@@ -1305,6 +1352,7 @@ pub struct CustomTab {
     #[serde(
         rename = "urlEncodingKey",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub url_encoding_key: Option<crate::common::Encoding>,

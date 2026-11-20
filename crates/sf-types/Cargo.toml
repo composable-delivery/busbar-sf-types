@@ -73,6 +73,10 @@ name = "dyn_component"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "empty_elements"
+required-features = ["full", "dyn-component"]
+
+[[test]]
 name = "it"
 path = "tests/it/main.rs"
 required-features = ["objects", "permissions", "flows", "apex"]

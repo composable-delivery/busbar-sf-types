@@ -508,12 +508,14 @@ pub struct PriceRuleCondition {
     #[serde(
         rename = "accumulateResultCondInputType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accumulate_result_cond_input_type: Option<AccumulateResultCondInputType>,
     #[serde(
         rename = "accumulateResultOperator",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accumulate_result_operator: Option<AccumulateResultOperator>,
@@ -526,6 +528,7 @@ pub struct PriceRuleCondition {
     #[serde(
         rename = "aggregationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregation_type: Option<ConditionAggregationFunction>,
@@ -674,6 +677,7 @@ pub struct PriceRuleConditionFilter {
     #[serde(
         rename = "fieldValueType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_value_type: Option<ConditionFilterInputValueType>,

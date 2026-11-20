@@ -9,6 +9,7 @@ pub struct Folder {
     #[serde(
         rename = "accessType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -19,6 +20,7 @@ pub struct Folder {
     #[serde(
         rename = "publicFolderAccess",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
@@ -116,6 +118,7 @@ pub struct Group {
     #[serde(
         rename = "doesIncludeBosses",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_include_bosses: Option<bool>,
@@ -207,7 +210,12 @@ pub struct PublicKeyCertificate {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "jsonWebKey",

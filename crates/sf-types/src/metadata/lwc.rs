@@ -80,6 +80,7 @@ pub struct AuraDefinitionBundle {
     #[serde(
         rename = "apiVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub api_version: Option<f64>,
@@ -147,7 +148,12 @@ pub struct AuraDefinitionBundle {
         skip_serializing_if = "Option::is_none"
     )]
     pub testsuite_content: Option<String>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<AuraBundleType>,
 }
 /// The descriptor of [`AuraDefinitionBundle`].
@@ -382,6 +388,7 @@ pub struct LightningComponentBundle {
     #[serde(
         rename = "apiVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub api_version: Option<f64>,
@@ -400,10 +407,16 @@ pub struct LightningComponentBundle {
     #[serde(
         rename = "isExplicitImport",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_explicit_import: Option<bool>,
-    #[serde(rename = "isExposed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isExposed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_exposed: Option<bool>,
     #[serde(
         rename = "lwcResources",
@@ -586,6 +599,7 @@ pub struct LightningExperienceTheme {
     #[serde(
         rename = "isDarkModeEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dark_mode_enabled: Option<bool>,
@@ -594,6 +608,7 @@ pub struct LightningExperienceTheme {
     #[serde(
         rename = "shouldOverrideLoadingImage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_override_loading_image: Option<bool>,
@@ -696,7 +711,12 @@ pub struct LightningMessageChannel {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isExposed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isExposed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_exposed: Option<bool>,
     #[serde(rename = "lightningMessageFields", default)]
     pub lightning_message_fields: Vec<LightningMessageField>,
@@ -838,6 +858,7 @@ pub struct LightningOnboardingConfig {
     #[serde(
         rename = "feedbackFormDaysFrequency",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feedback_form_days_frequency: Option<f64>,
@@ -848,6 +869,7 @@ pub struct LightningOnboardingConfig {
     #[serde(
         rename = "promptDelayTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt_delay_time: Option<f64>,

@@ -17,16 +17,23 @@ pub struct AppActionOverride {
     #[serde(
         rename = "formFactor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub form_factor: Option<crate::common::FormFactor>,
     #[serde(
         rename = "skipRecordTypeSelect",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_record_type_select: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<crate::common::ActionOverrideType>,
     #[serde(rename = "pageOrSobjectType", default)]
     pub page_or_sobject_type: String,
@@ -131,12 +138,14 @@ pub struct AppBrand {
     #[serde(
         rename = "logoVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub logo_version: Option<f64>,
     #[serde(
         rename = "shouldOverrideOrgTheme",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_override_org_theme: Option<bool>,
@@ -250,6 +259,7 @@ pub struct AppFrameworkApp {
     #[serde(
         rename = "appAssetVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_asset_version: Option<f64>,
@@ -398,6 +408,7 @@ pub struct AppFrameworkInstalledAsset {
     #[serde(
         rename = "appAssetVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_asset_version: Option<f64>,
@@ -479,6 +490,7 @@ pub struct AppFrameworkTemplateBundle {
     #[serde(
         rename = "assetVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub asset_version: Option<f64>,
@@ -493,6 +505,7 @@ pub struct AppFrameworkTemplateBundle {
     #[serde(
         rename = "maxAppCount",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_app_count: Option<f64>,
@@ -1009,12 +1022,14 @@ pub struct ApptBookingConfig {
     #[serde(
         rename = "attendanceDaysCount",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub attendance_days_count: Option<f64>,
     #[serde(
         rename = "attendanceThresholdPct",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub attendance_threshold_pct: Option<f64>,
@@ -1029,14 +1044,21 @@ pub struct ApptBookingConfig {
     #[serde(
         rename = "getSlotStatusTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub get_slot_status_timeout: Option<f64>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isSingleSourceSystem",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_single_source_system: Option<bool>,
@@ -1325,30 +1347,35 @@ pub struct CustomApplication {
     #[serde(
         rename = "isNavAutoTempTabsDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_nav_auto_temp_tabs_disabled: Option<bool>,
     #[serde(
         rename = "isNavPersonalizationDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_nav_personalization_disabled: Option<bool>,
     #[serde(
         rename = "isNavTabPersistenceDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_nav_tab_persistence_disabled: Option<bool>,
     #[serde(
         rename = "isOmniPinnedViewEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_pinned_view_enabled: Option<bool>,
     #[serde(
         rename = "isServiceCloudConsole",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_service_cloud_console: Option<bool>,
@@ -1356,7 +1383,12 @@ pub struct CustomApplication {
     pub label: Option<String>,
     #[serde(rename = "logo", default, skip_serializing_if = "Option::is_none")]
     pub logo: Option<String>,
-    #[serde(rename = "navType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "navType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub nav_type: Option<NavType>,
     #[serde(
         rename = "preferences",
@@ -1378,7 +1410,12 @@ pub struct CustomApplication {
     pub tabs: Vec<String>,
     #[serde(rename = "uiBundle", default, skip_serializing_if = "Option::is_none")]
     pub ui_bundle: Option<String>,
-    #[serde(rename = "uiType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "uiType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ui_type: Option<UiType>,
     #[serde(
         rename = "utilityBar",
@@ -1808,13 +1845,23 @@ impl crate::descriptor::Described for KeyboardShortcuts {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ListPlacement {
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "location", default)]
     pub location: String,
     #[serde(rename = "units", default, skip_serializing_if = "Option::is_none")]
     pub units: Option<String>,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`ListPlacement`].
@@ -1874,36 +1921,42 @@ pub struct LiveAgentConfig {
     #[serde(
         rename = "enableLiveChat",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_live_chat: Option<bool>,
     #[serde(
         rename = "openNewAccountSubtab",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_account_subtab: Option<bool>,
     #[serde(
         rename = "openNewCaseSubtab",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_case_subtab: Option<bool>,
     #[serde(
         rename = "openNewContactSubtab",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_contact_subtab: Option<bool>,
     #[serde(
         rename = "openNewLeadSubtab",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_lead_subtab: Option<bool>,
     #[serde(
         rename = "openNewVFPageSubtab",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_vf_page_subtab: Option<bool>,
@@ -1912,6 +1965,7 @@ pub struct LiveAgentConfig {
     #[serde(
         rename = "showKnowledgeArticles",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_knowledge_articles: Option<bool>,

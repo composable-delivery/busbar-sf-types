@@ -798,7 +798,12 @@ pub struct AncestryRepresentationProducerOptions {
     pub package_node: Option<serde_json::Value>,
     #[serde(rename = "depth", default)]
     pub depth: f64,
-    #[serde(rename = "verbose", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "verbose",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub verbose: Option<bool>,
     #[serde(rename = "logger", default, skip_serializing_if = "Option::is_none")]
     pub logger: Option<serde_json::Value>,
@@ -1004,6 +1009,7 @@ pub struct ApiNamedQuery {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1179,6 +1185,7 @@ pub struct AutomationPipeline {
     #[serde(
         rename = "isTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
@@ -2050,6 +2057,7 @@ pub struct Certificate {
     #[serde(
         rename = "encryptedWithPlatformEncryption",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub encrypted_with_platform_encryption: Option<bool>,
@@ -2059,13 +2067,19 @@ pub struct Certificate {
         skip_serializing_if = "Option::is_none"
     )]
     pub expiration_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
-    #[serde(rename = "keySize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "keySize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub key_size: Option<f64>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
         rename = "privateKeyExportable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub private_key_exportable: Option<bool>,
@@ -2348,7 +2362,12 @@ pub struct CommandActionParam {
     pub description: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "required", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "required",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub required: Option<bool>,
     #[serde(rename = "type", default)]
     pub r#type: String,
@@ -2652,7 +2671,12 @@ pub struct CourseWaitlistConfig {
     pub full_name: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<CourseWaitlistConfigSortOrder>,
     #[serde(rename = "type", default)]
     pub r#type: CourseWaitlistConfigType,
@@ -2661,6 +2685,7 @@ pub struct CourseWaitlistConfig {
     #[serde(
         rename = "waitlistPositionFieldOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub waitlist_position_field_order: Option<f64>,
@@ -3209,9 +3234,19 @@ pub struct DynUiCardElmntActionDef {
     pub icon_name: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "openIn", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "openIn",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub open_in: Option<DynamicUiCardActionOpenIn>,
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "order",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub order: Option<f64>,
     #[serde(
         rename = "propertyConfiguration",
@@ -3408,9 +3443,19 @@ pub struct DynUiCardEventActionDef {
     pub icon_name: Option<String>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(rename = "openIn", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "openIn",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub open_in: Option<DynamicUiCardActionOpenIn>,
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "order",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub order: Option<f64>,
     #[serde(
         rename = "propertyConfiguration",
@@ -3786,6 +3831,7 @@ pub struct DynamicUiCardDefinition {
     #[serde(
         rename = "activeVersionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub active_version_number: Option<f64>,
@@ -3794,6 +3840,7 @@ pub struct DynamicUiCardDefinition {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -3875,6 +3922,7 @@ pub struct DynamicUiCardElementDef {
     #[serde(
         rename = "baseElementType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub base_element_type: Option<DynamicUiCardBaseElementType>,
@@ -4034,12 +4082,14 @@ pub struct DynamicUiCardEventDef {
     #[serde(
         rename = "isSpinnerShown",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_spinner_shown: Option<bool>,
     #[serde(
         rename = "recordIndex",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_index: Option<f64>,
@@ -4284,6 +4334,7 @@ pub struct DynamicUiCardVariable {
     #[serde(
         rename = "displayOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<f64>,
@@ -4297,9 +4348,19 @@ pub struct DynamicUiCardVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub list_values: Option<String>,
-    #[serde(rename = "maxValue", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maxValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub max_value: Option<f64>,
-    #[serde(rename = "minValue", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_value: Option<f64>,
     #[serde(
         rename = "objectList",
@@ -4316,6 +4377,7 @@ pub struct DynamicUiCardVariable {
     #[serde(
         rename = "targetType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_type: Option<DynamicUiCardTargetType>,
@@ -4501,23 +4563,31 @@ pub struct DynamicUiCardVersion {
     pub dynamic_ui_card_variable: Vec<DynamicUiCardVariable>,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,
-    #[serde(rename = "isChild", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isChild",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_child: Option<bool>,
     #[serde(
         rename = "isTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
     #[serde(
         rename = "listenToWidthResize",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub listen_to_width_resize: Option<bool>,
     #[serde(
         rename = "multiLanguageSupport",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub multi_language_support: Option<bool>,
@@ -4530,6 +4600,7 @@ pub struct DynamicUiCardVersion {
     #[serde(
         rename = "selectableMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub selectable_mode: Option<DynamicUiCardSelectableMode>,
@@ -4835,24 +4906,28 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxBottom",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub bounding_box_bottom: Option<f64>,
     #[serde(
         rename = "boundingBoxLeft",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub bounding_box_left: Option<f64>,
     #[serde(
         rename = "boundingBoxRight",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub bounding_box_right: Option<f64>,
     #[serde(
         rename = "boundingBoxTop",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub bounding_box_top: Option<f64>,
@@ -5049,6 +5124,7 @@ pub struct EmployeeDataSyncProfile {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -5268,6 +5344,7 @@ pub struct LearningAchievementConfig {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -5991,7 +6068,12 @@ pub struct ParticipantRole {
     pub full_name: Option<String>,
     #[serde(rename = "defaultAccessLevel", default)]
     pub default_access_level: ParticipantRoleAccessLevel,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -6457,7 +6539,12 @@ impl crate::component::MetadataType for PlatformComputeApp {
 pub struct PostTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "default", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "default",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub default: Option<bool>,
     #[serde(
         rename = "description",
@@ -6550,14 +6637,21 @@ pub struct ProviderSampleLimitTemplate {
     #[serde(
         rename = "isAdvanced",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_advanced: Option<bool>,
-    #[serde(rename = "isCloned", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isCloned",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_cloned: Option<bool>,
     #[serde(
         rename = "isLawBased",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_law_based: Option<bool>,
@@ -6566,6 +6660,7 @@ pub struct ProviderSampleLimitTemplate {
     #[serde(
         rename = "priorityNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub priority_number: Option<f64>,
@@ -7040,6 +7135,7 @@ pub struct ReferralIntakeConfiguration {
     #[serde(
         rename = "isConfigurationDataSynced",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_configuration_data_synced: Option<bool>,
@@ -7518,7 +7614,12 @@ pub struct SecurityCustomBaseline {
     pub full_name: Option<String>,
     #[serde(rename = "baseline", default, skip_serializing_if = "Option::is_none")]
     pub baseline: Option<String>,
-    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isDefault",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_default: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -8051,7 +8152,12 @@ pub struct TimelineObjectDefinition {
     pub base_object: String,
     #[serde(rename = "definition", default)]
     pub definition: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -8144,7 +8250,12 @@ pub struct WinProbabilityScoringSetup {
     pub configuration_label: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<WinProbabilityScoringStatus>,
 }
 /// The descriptor of [`WinProbabilityScoringSetup`].

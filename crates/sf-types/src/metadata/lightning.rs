@@ -422,10 +422,16 @@ pub struct LightningOutApp {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
-    #[serde(rename = "runtime", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runtime",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runtime: Option<LightningOutAppRuntimeType>,
 }
 /// The descriptor of [`LightningOutApp`].

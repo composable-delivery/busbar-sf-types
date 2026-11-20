@@ -281,6 +281,7 @@ pub struct RecommendationStrategy {
     #[serde(
         rename = "isTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
@@ -618,7 +619,12 @@ pub struct StrategyNodeAiLoad {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "acceptanceLabel", default)]
     pub acceptance_label: String,
@@ -769,7 +775,12 @@ pub struct StrategyNodeAiSort {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
 }
 /// The descriptor of [`StrategyNodeAiSort`].
@@ -917,7 +928,12 @@ pub struct StrategyNodeExclusive {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
 }
 /// The descriptor of [`StrategyNodeExclusive`].
@@ -998,7 +1014,12 @@ pub struct StrategyNodeFilter {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "expression", default)]
     pub expression: String,
@@ -1089,13 +1110,19 @@ pub struct StrategyNodeIf {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "childNodeExpression", default)]
     pub child_node_expression: Vec<IfExpression>,
     #[serde(
         rename = "onlyFirstMatch",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub only_first_match: Option<bool>,
@@ -1195,7 +1222,12 @@ pub struct StrategyNodeInvocableAction {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "action", default)]
     pub action: String,
@@ -1362,7 +1394,12 @@ pub struct StrategyNodeMap {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "mapExpression", default)]
     pub map_expression: Vec<MapExpression>,
@@ -1453,19 +1490,26 @@ pub struct StrategyNodeRecommendationLimit {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "filterMode", default)]
     pub filter_mode: Vec<StrategyReactionType>,
     #[serde(
         rename = "lookbackDuration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub lookback_duration: Option<f64>,
     #[serde(
         rename = "maxRecommendationCount",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_recommendation_count: Option<f64>,
@@ -1575,7 +1619,12 @@ pub struct StrategyNodeRecommendationLoad {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "condition", default)]
     pub condition: Vec<RecommendationLoadCondition>,
@@ -1704,7 +1753,12 @@ pub struct StrategyNodeSort {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
     #[serde(rename = "field", default)]
     pub field: Vec<StrategyNodeSortField>,
@@ -1788,10 +1842,16 @@ pub struct StrategyNodeSortField {
     #[serde(
         rename = "nullsFirst",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub nulls_first: Option<bool>,
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "order",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub order: Option<crate::common::SortOrder>,
 }
 /// The descriptor of [`StrategyNodeSortField`].
@@ -1852,7 +1912,12 @@ pub struct StrategyNodeUnion {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
 }
 /// The descriptor of [`StrategyNodeUnion`].
@@ -1932,7 +1997,12 @@ pub struct StrategyNodeUnionBase {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "limit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub limit: Option<f64>,
 }
 /// The descriptor of [`StrategyNodeUnionBase`].

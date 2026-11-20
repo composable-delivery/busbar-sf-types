@@ -7,34 +7,49 @@ pub struct ActionableListDatasetColumn {
     #[serde(
         rename = "dataDomain",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_domain: Option<DatasetColumnDataType>,
-    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dataType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_type: Option<DatatableDataType>,
     #[serde(
         rename = "displayOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<f64>,
-    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isDefault",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_default: Option<bool>,
     #[serde(
         rename = "isGroupedByListDefObj",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_by_list_def_obj: Option<bool>,
     #[serde(
         rename = "isSourceObjectField",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_source_object_field: Option<bool>,
     #[serde(
         rename = "isTypeAheadSearchEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_type_ahead_search_enabled: Option<bool>,
@@ -192,11 +207,17 @@ pub struct ActionableListDefinition {
     pub description: Option<String>,
     #[serde(rename = "edgeMart", default, skip_serializing_if = "Option::is_none")]
     pub edge_mart: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -219,10 +240,16 @@ pub struct ActionableListDefinition {
     #[serde(
         rename = "sourceType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_type: Option<ActionableListSourceType>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ActionableListType>,
 }
 /// The descriptor of [`ActionableListDefinition`].
@@ -606,6 +633,7 @@ pub struct AnalyticSnapshotMapping {
     #[serde(
         rename = "aggregateType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_type: Option<crate::common::ReportSummaryType>,
@@ -732,6 +760,7 @@ pub struct AnalyticsAgentDefinition {
     #[serde(
         rename = "isDiscoveryAgent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_discovery_agent: Option<bool>,
@@ -743,9 +772,19 @@ pub struct AnalyticsAgentDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub llm_override: Option<String>,
-    #[serde(rename = "mode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "mode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub mode: Option<AnalyticsAgentDefinitionMode>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<AnalyticsAgentDefinitionType>,
 }
 /// The descriptor of [`AnalyticsAgentDefinition`].
@@ -898,7 +937,12 @@ pub struct AnalyticsAssetAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub parameters: Option<String>,
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "version",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub version: Option<f64>,
 }
 /// The descriptor of [`AnalyticsAssetAction`].
@@ -1173,7 +1217,12 @@ pub struct AnalyticsDashboard {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_source: Option<String>,
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "version",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub version: Option<f64>,
     #[serde(rename = "widgets", default)]
     pub widgets: Vec<AnalyticsDashboardWidget>,
@@ -1371,7 +1420,12 @@ pub struct AnalyticsDashboardLayout {
     pub row_height: Option<String>,
     #[serde(rename = "style", default, skip_serializing_if = "Option::is_none")]
     pub style: Option<String>,
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "version",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub version: Option<f64>,
 }
 /// The descriptor of [`AnalyticsDashboardLayout`].
@@ -1483,7 +1537,12 @@ impl crate::descriptor::Described for AnalyticsDashboardLayout {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AnalyticsDashboardPage {
-    #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "index",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub index: Option<f64>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -2054,7 +2113,12 @@ pub struct AnalyticsMetricWidgetDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_deprecated: Option<String>,
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "version",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub version: Option<f64>,
 }
 /// The descriptor of [`AnalyticsMetricWidgetDef`].
@@ -2292,7 +2356,12 @@ pub struct AnalyticsVisualization {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_source: Option<String>,
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "version",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub version: Option<f64>,
     #[serde(rename = "views", default)]
     pub views: Vec<AnalyticsVizViewDef>,
@@ -2489,6 +2558,7 @@ pub struct AnalyticsVizField {
     #[serde(
         rename = "displayCategory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_category: Option<VisualizationFieldDisplayCategoryType>,
@@ -2496,11 +2566,17 @@ pub struct AnalyticsVizField {
     pub field_key: String,
     #[serde(rename = "fieldName", default, skip_serializing_if = "Option::is_none")]
     pub field_name: Option<String>,
-    #[serde(rename = "function", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "function",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub function: Option<VisualizationFieldFunctionType>,
     #[serde(
         rename = "hierarchyLevel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hierarchy_level: Option<f64>,
@@ -2542,9 +2618,19 @@ pub struct AnalyticsVizField {
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_table_calc: Option<String>,
-    #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "role",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub role: Option<VisualizationFieldRoleType>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<VisualizationFieldType>,
 }
 /// The descriptor of [`AnalyticsVizField`].
@@ -2730,7 +2816,12 @@ pub struct AnalyticsVizViewDef {
     pub is_original: bool,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "version",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub version: Option<f64>,
     #[serde(
         rename = "viewSpecification",
@@ -3003,6 +3094,7 @@ pub struct AnalyticsWorkspaceAsset {
     #[serde(
         rename = "metadataSourceType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub metadata_source_type: Option<AnalyticsWorkspaceAssetMetadataSourceType>,
@@ -3160,7 +3252,12 @@ pub struct AnlytDshbrdWdgtDynamicTkn {
     pub token_name: Option<String>,
     #[serde(rename = "tokenSpec", default, skip_serializing_if = "Option::is_none")]
     pub token_spec: Option<String>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<AnalyticsDynamicTokenType>,
 }
 /// The descriptor of [`AnlytDshbrdWdgtDynamicTkn`].
@@ -3578,7 +3675,12 @@ pub struct WaveAnalyticAssetCollectionItem {
     pub asset: Option<String>,
     #[serde(rename = "assetType", default, skip_serializing_if = "Option::is_none")]
     pub asset_type: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<f64>,
 }
 /// The descriptor of [`WaveAnalyticAssetCollectionItem`].
@@ -3757,6 +3859,7 @@ pub struct WaveComponent {
     #[serde(
         rename = "dateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub date_version: Option<f64>,
@@ -3876,6 +3979,7 @@ pub struct WaveDashboard {
     #[serde(
         rename = "dateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub date_version: Option<f64>,
@@ -4210,6 +4314,7 @@ pub struct WaveLens {
     #[serde(
         rename = "dateVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub date_version: Option<f64>,
@@ -4496,6 +4601,7 @@ pub struct WaveTemplateBundle {
     #[serde(
         rename = "assetVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub asset_version: Option<f64>,
@@ -4767,7 +4873,12 @@ impl crate::component::MetadataType for WaveXmd {
 pub struct WaveXmdDate {
     #[serde(rename = "alias", default)]
     pub alias: String,
-    #[serde(rename = "compact", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "compact",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub compact: Option<bool>,
     #[serde(
         rename = "dateFieldDay",
@@ -4872,6 +4983,7 @@ pub struct WaveXmdDate {
     #[serde(
         rename = "isYearEndFiscalYear",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_year_end_fiscal_year: Option<bool>,
@@ -4880,6 +4992,7 @@ pub struct WaveXmdDate {
     #[serde(
         rename = "showInExplorer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_explorer: Option<bool>,
@@ -5138,6 +5251,7 @@ pub struct WaveXmdDimension {
     #[serde(
         rename = "customActionsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_actions_enabled: Option<bool>,
@@ -5178,6 +5292,7 @@ pub struct WaveXmdDimension {
     #[serde(
         rename = "isMultiValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_multi_value: Option<bool>,
@@ -5192,6 +5307,7 @@ pub struct WaveXmdDimension {
     #[serde(
         rename = "linkTemplateEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub link_template_enabled: Option<bool>,
@@ -5224,18 +5340,21 @@ pub struct WaveXmdDimension {
     #[serde(
         rename = "salesforceActionsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub salesforce_actions_enabled: Option<bool>,
     #[serde(
         rename = "showDetailsDefaultFieldIndex",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_details_default_field_index: Option<f64>,
     #[serde(
         rename = "showInExplorer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_explorer: Option<bool>,
@@ -5951,6 +6070,7 @@ pub struct WaveXmdMeasure {
     #[serde(
         rename = "formatDecimalDigits",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub format_decimal_digits: Option<f64>,
@@ -5963,6 +6083,7 @@ pub struct WaveXmdMeasure {
     #[serde(
         rename = "formatIsNegativeParens",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub format_is_negative_parens: Option<bool>,
@@ -5993,6 +6114,7 @@ pub struct WaveXmdMeasure {
     #[serde(
         rename = "formatUnitMultiplier",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub format_unit_multiplier: Option<f64>,
@@ -6007,6 +6129,7 @@ pub struct WaveXmdMeasure {
     #[serde(
         rename = "isMultiCurrency",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_multi_currency: Option<bool>,
@@ -6017,12 +6140,14 @@ pub struct WaveXmdMeasure {
     #[serde(
         rename = "showDetailsDefaultFieldIndex",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_details_default_field_index: Option<f64>,
     #[serde(
         rename = "showInExplorer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_explorer: Option<bool>,

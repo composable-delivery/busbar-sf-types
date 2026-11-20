@@ -81,6 +81,7 @@ pub struct Bot {
     #[serde(
         rename = "agentDSLEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub agent_dsl_enabled: Option<bool>,
@@ -98,7 +99,12 @@ pub struct Bot {
         skip_serializing_if = "Option::is_none"
     )]
     pub bot_ml_domain: Option<LocalMlDomain>,
-    #[serde(rename = "botSource", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "botSource",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub bot_source: Option<BotSourceType>,
     #[serde(rename = "botUser", default, skip_serializing_if = "Option::is_none")]
     pub bot_user: Option<String>,
@@ -125,6 +131,7 @@ pub struct Bot {
     #[serde(
         rename = "logPrivateConversationData",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub log_private_conversation_data: Option<bool>,
@@ -133,16 +140,23 @@ pub struct Bot {
     #[serde(
         rename = "richContentEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rich_content_enabled: Option<bool>,
     #[serde(
         rename = "sessionTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub session_timeout: Option<f64>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<crate::common::BotType>,
 }
 /// The descriptor of [`Bot`].
@@ -350,6 +364,7 @@ pub struct BotBlock {
     #[serde(
         rename = "richContentEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rich_content_enabled: Option<bool>,
@@ -801,10 +816,16 @@ pub struct BotTemplate {
     #[serde(
         rename = "richContentEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rich_content_enabled: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<crate::common::BotType>,
 }
 /// The descriptor of [`BotTemplate`].
@@ -1000,6 +1021,7 @@ pub struct BotVersion {
     #[serde(
         rename = "articleAnswersGPTEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub article_answers_gpt_enabled: Option<bool>,
@@ -1010,6 +1032,7 @@ pub struct BotVersion {
     #[serde(
         rename = "citationsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub citations_enabled: Option<bool>,
@@ -1026,6 +1049,7 @@ pub struct BotVersion {
     #[serde(
         rename = "copilotPrimaryLanguage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub copilot_primary_language: Option<crate::common::Language>,
@@ -1038,6 +1062,7 @@ pub struct BotVersion {
     #[serde(
         rename = "defaultStdObjForContactIdFltrEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub default_std_obj_for_contact_id_fltr_enabled: Option<bool>,
@@ -1046,42 +1071,49 @@ pub struct BotVersion {
     #[serde(
         rename = "initialIntentDetectionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub initial_intent_detection_enabled: Option<bool>,
     #[serde(
         rename = "intentDisambiguationEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub intent_disambiguation_enabled: Option<bool>,
     #[serde(
         rename = "intentThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub intent_threshold: Option<f64>,
     #[serde(
         rename = "intentV3Enabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub intent_v_3_enabled: Option<bool>,
     #[serde(
         rename = "isScriptCompatibleAgent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_script_compatible_agent: Option<bool>,
     #[serde(
         rename = "knowledgeActionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub knowledge_action_enabled: Option<bool>,
     #[serde(
         rename = "knowledgeFallbackEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub knowledge_fallback_enabled: Option<bool>,
@@ -1096,6 +1128,7 @@ pub struct BotVersion {
     #[serde(
         rename = "responseDelayMilliseconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub response_delay_milliseconds: Option<f64>,
@@ -1104,34 +1137,44 @@ pub struct BotVersion {
     #[serde(
         rename = "smallTalkEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub small_talk_enabled: Option<bool>,
     #[serde(
         rename = "staticPromptsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub static_prompts_enabled: Option<bool>,
     #[serde(
         rename = "stopRecPrompts",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub stop_rec_prompts: Option<bool>,
     #[serde(
         rename = "stopWelcomePrompts",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub stop_welcome_prompts: Option<bool>,
     #[serde(
         rename = "surfacesEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub surfaces_enabled: Option<bool>,
-    #[serde(rename = "toneType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "toneType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tone_type: Option<crate::common::GenAiBotToneType>,
     #[serde(rename = "welcomeRecommendations", default)]
     pub welcome_recommendations: Vec<WelcomeRecommendation>,
@@ -1474,6 +1517,7 @@ pub struct ConversationDefinitionChannelProvider {
     #[serde(
         rename = "agentRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub agent_required: Option<bool>,
@@ -1555,7 +1599,12 @@ impl crate::descriptor::Described for ConversationDefinitionGoal {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionNlpProvider {
-    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "language",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub language: Option<crate::common::Language>,
     #[serde(
         rename = "nlpProviderName",

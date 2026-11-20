@@ -169,6 +169,7 @@ pub struct ActionLinkGroupTemplate {
     #[serde(
         rename = "hoursUntilExpiration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hours_until_expiration: Option<f64>,
@@ -520,6 +521,7 @@ pub struct ActionPlanTemplate {
     #[serde(
         rename = "estimatedCompletionDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub estimated_completion_days: Option<f64>,
@@ -718,12 +720,14 @@ pub struct ActionPlanTemplateItem {
     #[serde(
         rename = "displayOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<f64>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -1090,6 +1094,7 @@ pub struct QuickAction {
     #[serde(
         rename = "actionSubtype",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_subtype: Option<ActionSubtype>,
@@ -1111,13 +1116,19 @@ pub struct QuickAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub flow_definition: Option<String>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(rename = "icon", default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1135,7 +1146,12 @@ pub struct QuickAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub lightning_web_component: Option<String>,
-    #[serde(rename = "modalSize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "modalSize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub modal_size: Option<QuickActionModalSize>,
     #[serde(rename = "optionsCreateFeedItem", default)]
     pub options_create_feed_item: bool,
@@ -1156,6 +1172,7 @@ pub struct QuickAction {
     #[serde(
         rename = "standardLabel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub standard_label: Option<QuickActionLabel>,
@@ -1185,7 +1202,12 @@ pub struct QuickAction {
     pub target_record_type: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: QuickActionType,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`QuickAction`].
@@ -1576,6 +1598,7 @@ pub struct QuickActionLayoutItem {
     #[serde(
         rename = "emptySpace",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub empty_space: Option<bool>,
@@ -1584,6 +1607,7 @@ pub struct QuickActionLayoutItem {
     #[serde(
         rename = "uiBehavior",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ui_behavior: Option<crate::common::UiBehavior>,

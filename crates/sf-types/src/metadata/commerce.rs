@@ -446,6 +446,7 @@ pub struct PaymentGatewayProvider {
     #[serde(
         rename = "gatewayType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub gateway_type: Option<GatewayType>,
@@ -731,6 +732,7 @@ pub struct ProductAttributeSetItem {
     #[serde(
         rename = "isGroupedBy",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_by: Option<bool>,
@@ -980,28 +982,37 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "autoFacetingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_faceting_enabled: Option<bool>,
     #[serde(
         rename = "cartToOrderAutoCustomFieldMapping",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cart_to_order_auto_custom_field_mapping: Option<bool>,
     #[serde(
         rename = "commerceEinsteinActivitiesTracked",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub commerce_einstein_activities_tracked: Option<bool>,
     #[serde(
         rename = "commerceEinsteinDeployed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub commerce_einstein_deployed: Option<bool>,
-    #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country: Option<CountryIsoCode>,
     #[serde(
         rename = "defaultCurrency",
@@ -1026,12 +1037,14 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "guestBrowsingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_browsing_enabled: Option<bool>,
     #[serde(
         rename = "guestCartTimeToLive",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_cart_time_to_live: Option<f64>,
@@ -1040,6 +1053,7 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "orderLifeCycleType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub order_life_cycle_type: Option<OrderLifeCycleType>,
@@ -1048,18 +1062,21 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "productGrouping",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub product_grouping: Option<ProductGrouping>,
     #[serde(
         rename = "skipAdditionalEntitlementCheckForSearch",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_additional_entitlement_check_for_search: Option<bool>,
     #[serde(
         rename = "skuDetectionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sku_detection_enabled: Option<bool>,
@@ -1324,30 +1341,35 @@ pub struct WebStoreTemplate {
     #[serde(
         rename = "autoFacetingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_faceting_enabled: Option<bool>,
     #[serde(
         rename = "cartAsyncProcessingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cart_async_processing_enabled: Option<bool>,
     #[serde(
         rename = "cartCalculateEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cart_calculate_enabled: Option<bool>,
     #[serde(
         rename = "cartToOrderAutoCustomFieldMapping",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cart_to_order_auto_custom_field_mapping: Option<bool>,
     #[serde(
         rename = "checkoutTimeToLive",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub checkout_time_to_live: Option<f64>,
@@ -1360,16 +1382,23 @@ pub struct WebStoreTemplate {
     #[serde(
         rename = "commerceEinsteinActivitiesTracked",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub commerce_einstein_activities_tracked: Option<bool>,
     #[serde(
         rename = "commerceEinsteinDeployed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub commerce_einstein_deployed: Option<bool>,
-    #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country: Option<CountryIsoCode>,
     #[serde(
         rename = "defaultCurrency",
@@ -1390,12 +1419,14 @@ pub struct WebStoreTemplate {
     #[serde(
         rename = "duplicateCartItemsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub duplicate_cart_items_enabled: Option<bool>,
     #[serde(
         rename = "guestBrowsingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_browsing_enabled: Option<bool>,
@@ -1404,6 +1435,7 @@ pub struct WebStoreTemplate {
     #[serde(
         rename = "guestCartTimeToLive",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_cart_time_to_live: Option<f64>,
@@ -1414,6 +1446,7 @@ pub struct WebStoreTemplate {
     #[serde(
         rename = "maxValuesPerFacet",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_values_per_facet: Option<f64>,
@@ -1426,12 +1459,14 @@ pub struct WebStoreTemplate {
     #[serde(
         rename = "orderLifeCycleType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub order_life_cycle_type: Option<OrderLifeCycleType>,
     #[serde(
         rename = "paginationSize",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub pagination_size: Option<f64>,
@@ -1442,18 +1477,21 @@ pub struct WebStoreTemplate {
     #[serde(
         rename = "productGrouping",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub product_grouping: Option<ProductGrouping>,
     #[serde(
         rename = "skipAdditionalEntitlementCheckForSearch",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_additional_entitlement_check_for_search: Option<bool>,
     #[serde(
         rename = "skuDetectionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sku_detection_enabled: Option<bool>,

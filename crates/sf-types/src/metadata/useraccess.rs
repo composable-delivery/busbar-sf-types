@@ -145,6 +145,7 @@ pub struct UserCriteria {
     #[serde(
         rename = "creationAgeInSeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_age_in_seconds: Option<f64>,
@@ -157,6 +158,7 @@ pub struct UserCriteria {
     #[serde(
         rename = "lastChatterActivityAgeInSeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub last_chatter_activity_age_in_seconds: Option<f64>,
@@ -266,7 +268,12 @@ pub struct UserProvisioningConfig {
     pub approval_required: Option<String>,
     #[serde(rename = "connectedApp", default)]
     pub connected_app: String,
-    #[serde(rename = "enabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "enabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub enabled: Option<bool>,
     #[serde(
         rename = "enabledOperations",

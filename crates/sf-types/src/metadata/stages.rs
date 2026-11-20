@@ -396,6 +396,7 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "isAllowMultipleUse",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_allow_multiple_use: Option<bool>,
@@ -408,6 +409,7 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "promptGeneratedTextType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt_generated_text_type: Option<MeetingPlaybookStageTextType>,

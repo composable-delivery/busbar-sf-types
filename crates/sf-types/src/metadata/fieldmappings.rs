@@ -11,24 +11,28 @@ pub struct AccountingFieldMapping {
     #[serde(
         rename = "isForAllocationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_for_allocation_type: Option<bool>,
     #[serde(
         rename = "isForPaymentType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_for_payment_type: Option<bool>,
     #[serde(
         rename = "isForTransactionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_for_transaction_type: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -192,6 +196,7 @@ pub struct FieldRestrictionRule {
     #[serde(
         rename = "classificationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub classification_type: Option<ClassificationType>,

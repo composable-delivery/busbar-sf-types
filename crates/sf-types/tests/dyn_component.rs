@@ -1,6 +1,7 @@
 //! `parse_component` and `parse_component_strict` against inline metadata documents, with
 //! every feature enabled.
 
+use busbar_sf_types::descriptor::{UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN};
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, DynComponent, ParseComponentError,
 };
@@ -182,6 +183,60 @@ fn a_parsed_component_is_debug_and_names_its_type() {
 fn expect_err_on_an_unknown_type_is_unknown_type() {
     let error = parse_component("NoSuchType", "").expect_err("no such type");
     assert!(matches!(error, ParseComponentError::UnknownType));
+}
+
+/// An `ApexClass` document whose root holds `depth - 1` elements nested in one another, so
+/// `depth` elements are open at the deepest point.
+fn nested_apex_class(depth: usize) -> String {
+    let nesting = depth - 1;
+    let open = "<a>".repeat(nesting);
+    let close = "</a>".repeat(nesting);
+    apex_class(&format!("{open}{close}"))
+}
+
+#[test]
+fn both_functions_refuse_a_document_nested_deeper_than_the_limit_with_the_same_error() {
+    let xml = nested_apex_class(UNDECLARED_MAX_DEPTH + 1);
+    let [lenient, strict] =
+        [parse_component, parse_component_strict].map(|parse| error(parse("ApexClass", &xml)));
+    assert!(
+        matches!(lenient, ParseComponentError::Xml(_)),
+        "{lenient:?}"
+    );
+    assert!(matches!(strict, ParseComponentError::Xml(_)), "{strict:?}");
+    let source = |error: &ParseComponentError| {
+        std::error::Error::source(error)
+            .expect("an Xml error has a source")
+            .to_string()
+    };
+    assert_eq!(source(&lenient), source(&strict));
+    assert!(
+        source(&lenient).contains("nested deeper"),
+        "{}",
+        source(&lenient)
+    );
+}
+
+#[test]
+fn a_document_nested_at_the_limit_is_not_refused_for_its_depth() {
+    let xml = nested_apex_class(UNDECLARED_MAX_DEPTH);
+    parse_component("ApexClass", &xml).expect("the depth limit is not exceeded");
+    assert!(matches!(
+        error(parse_component_strict("ApexClass", &xml)),
+        ParseComponentError::Undeclared(_)
+    ));
+}
+
+#[test]
+fn both_functions_refuse_an_over_long_element_name() {
+    let name = "n".repeat(UNDECLARED_MAX_NAME_LEN + 1);
+    let xml = apex_class(&format!("<{name}/>"));
+    for parse in [parse_component, parse_component_strict] {
+        assert!(matches!(
+            error(parse("ApexClass", &xml)),
+            ParseComponentError::Xml(_)
+        ));
+    }
 }
 
 #[test]

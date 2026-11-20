@@ -112,6 +112,7 @@ pub struct Portal {
     #[serde(
         rename = "enableSelfCloseCase",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_self_close_case: Option<bool>,
@@ -136,6 +137,7 @@ pub struct Portal {
     #[serde(
         rename = "isSelfRegistrationActivated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_self_registration_activated: Option<bool>,
@@ -192,6 +194,7 @@ pub struct Portal {
     #[serde(
         rename = "selfRegUserDefaultRole",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub self_reg_user_default_role: Option<PortalRoles>,
@@ -204,6 +207,7 @@ pub struct Portal {
     #[serde(
         rename = "showActionConfirmation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_action_confirmation: Option<bool>,
@@ -481,6 +485,7 @@ pub struct PortalDelegablePermissionSet {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

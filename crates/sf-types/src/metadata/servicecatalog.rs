@@ -283,6 +283,7 @@ pub struct GenOpPlanEligibilityConfig {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -685,54 +686,63 @@ pub struct ServiceChannel {
     #[serde(
         rename = "acwExtensionDuration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub acw_extension_duration: Option<f64>,
     #[serde(
         rename = "afterConvoWorkMaxTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub after_convo_work_max_time: Option<f64>,
     #[serde(
         rename = "capacityModel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub capacity_model: Option<CapacityModel>,
     #[serde(
         rename = "doesCheckCapOnOwnerChange",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_check_cap_on_owner_change: Option<bool>,
     #[serde(
         rename = "doesCheckCapOnStatusChange",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_check_cap_on_status_change: Option<bool>,
     #[serde(
         rename = "doesMinimizeWidgetOnAccept",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_minimize_widget_on_accept: Option<bool>,
     #[serde(
         rename = "hasAcwExtensionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_acw_extension_enabled: Option<bool>,
     #[serde(
         rename = "hasAfterConvoWorkTimer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_after_convo_work_timer: Option<bool>,
     #[serde(
         rename = "hasAutoAcceptEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_auto_accept_enabled: Option<bool>,
@@ -745,6 +755,7 @@ pub struct ServiceChannel {
     #[serde(
         rename = "isInterruptible",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_interruptible: Option<bool>,
@@ -1170,11 +1181,17 @@ pub struct SvcCatalogCategory {
     pub full_name: Option<String>,
     #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
     pub image: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1186,7 +1203,12 @@ pub struct SvcCatalogCategory {
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_category: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<f64>,
 }
 /// The descriptor of [`SvcCatalogCategory`].
@@ -1354,7 +1376,12 @@ pub struct SvcCatalogFilterCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "mainLabel", default)]
     pub main_label: String,
@@ -1445,6 +1472,7 @@ pub struct SvcCatalogFulfillFlowItem {
     #[serde(
         rename = "displayType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_type: Option<PropertyDisplayType>,
@@ -1463,12 +1491,14 @@ pub struct SvcCatalogFulfillFlowItem {
     #[serde(
         rename = "isAdditionalQuestionsInputVariable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_additional_questions_input_variable: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -1598,6 +1628,7 @@ pub struct SvcCatalogFulfillmentFlow {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

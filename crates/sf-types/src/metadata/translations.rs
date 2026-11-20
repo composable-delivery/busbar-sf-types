@@ -2628,6 +2628,7 @@ pub struct PromptVersionTranslation {
     #[serde(
         rename = "stepNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_number: Option<f64>,

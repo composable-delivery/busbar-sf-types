@@ -283,7 +283,12 @@ pub struct CatalogedApiArtifactVersionInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub release_notes: Option<String>,
-    #[serde(rename = "revision", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "revision",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub revision: Option<f64>,
     #[serde(rename = "type", default)]
     pub r#type: String,
@@ -355,6 +360,7 @@ pub struct CatalogedApiInstance {
     #[serde(
         rename = "accessStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_status: Option<APIInstanceAccessStatus>,
@@ -367,12 +373,14 @@ pub struct CatalogedApiInstance {
     #[serde(
         rename = "approvalType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub approval_type: Option<APIInstanceApprovalType>,
     #[serde(
         rename = "endpointType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub endpoint_type: Option<APIInstanceEndpointType>,
@@ -931,6 +939,7 @@ pub struct ConnectedAppCanvasConfig {
     #[serde(
         rename = "samlInitiationMethod",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_initiation_method: Option<crate::common::SamlInitiationMethod>,
@@ -1086,6 +1095,7 @@ pub struct ConnectedAppMobileDetailConfig {
     #[serde(
         rename = "applicationFileLength",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub application_file_length: Option<f64>,
@@ -1112,6 +1122,7 @@ pub struct ConnectedAppMobileDetailConfig {
     #[serde(
         rename = "deviceType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub device_type: Option<DeviceType>,
@@ -1124,6 +1135,7 @@ pub struct ConnectedAppMobileDetailConfig {
     #[serde(
         rename = "privateApp",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub private_app: Option<bool>,
@@ -1426,102 +1438,119 @@ pub struct ConnectedAppOauthConfig {
     #[serde(
         rename = "isAdminApproved",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_admin_approved: Option<bool>,
     #[serde(
         rename = "isClientCredentialEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_client_credential_enabled: Option<bool>,
     #[serde(
         rename = "isCodeCredentialEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_code_credential_enabled: Option<bool>,
     #[serde(
         rename = "isCodeCredentialPostOnly",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_code_credential_post_only: Option<bool>,
     #[serde(
         rename = "isConsumerSecretOptional",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_consumer_secret_optional: Option<bool>,
     #[serde(
         rename = "isDPopEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_d_pop_enabled: Option<bool>,
     #[serde(
         rename = "isDeviceFlowEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_device_flow_enabled: Option<bool>,
     #[serde(
         rename = "isEnforceRefreshTokenTTL",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_enforce_refresh_token_ttl: Option<bool>,
     #[serde(
         rename = "isIntrospectAllTokens",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_introspect_all_tokens: Option<bool>,
     #[serde(
         rename = "isIpBindingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ip_binding_enabled: Option<bool>,
     #[serde(
         rename = "isNamedUserJwtEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_named_user_jwt_enabled: Option<bool>,
     #[serde(
         rename = "isPKImTLSEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_pk_im_tls_enabled: Option<bool>,
     #[serde(
         rename = "isPkceRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_pkce_required: Option<bool>,
     #[serde(
         rename = "isRefreshTokenRotationEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_refresh_token_rotation_enabled: Option<bool>,
     #[serde(
         rename = "isSecretRequiredForRefreshToken",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_secret_required_for_refresh_token: Option<bool>,
     #[serde(
         rename = "isSecretRequiredForTokenExchange",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_secret_required_for_token_exchange: Option<bool>,
     #[serde(
         rename = "isTokenExchangeEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_token_exchange_enabled: Option<bool>,
@@ -1802,24 +1831,28 @@ pub struct ConnectedAppOauthIdToken {
     #[serde(
         rename = "idTokenIncludeAttributes",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub id_token_include_attributes: Option<bool>,
     #[serde(
         rename = "idTokenIncludeCustomPerms",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub id_token_include_custom_perms: Option<bool>,
     #[serde(
         rename = "idTokenIncludeStandardClaims",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub id_token_include_standard_claims: Option<bool>,
     #[serde(
         rename = "idTokenValidity",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub id_token_validity: Option<f64>,
@@ -1893,6 +1926,7 @@ pub struct ConnectedAppOauthPolicy {
     #[serde(
         rename = "isTokenExchangeFlowEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_token_exchange_flow_enabled: Option<bool>,
@@ -1977,6 +2011,7 @@ pub struct ConnectedAppSamlConfig {
     #[serde(
         rename = "encryptionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub encryption_type: Option<SamlEncryptionType>,
@@ -1987,18 +2022,21 @@ pub struct ConnectedAppSamlConfig {
     #[serde(
         rename = "samlIdpSLOBindingEnum",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_idp_slo_binding_enum: Option<SamlIdpSLOBinding>,
     #[serde(
         rename = "samlNameIdFormat",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_name_id_format: Option<SamlNameIdFormatType>,
     #[serde(
         rename = "samlSigningAlgoType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_signing_algo_type: Option<SamlSigningAlgoType>,
@@ -2159,6 +2197,7 @@ pub struct ConnectedAppSessionPolicy {
     #[serde(
         rename = "sessionTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub session_timeout: Option<f64>,
@@ -2214,16 +2253,23 @@ pub struct CspTrustedSite {
     #[serde(
         rename = "canAccessCamera",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub can_access_camera: Option<bool>,
     #[serde(
         rename = "canAccessMicrophone",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub can_access_microphone: Option<bool>,
-    #[serde(rename = "context", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "context",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub context: Option<CspTrustedSiteContext>,
     #[serde(
         rename = "description",
@@ -2238,36 +2284,42 @@ pub struct CspTrustedSite {
     #[serde(
         rename = "isApplicableToConnectSrc",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_applicable_to_connect_src: Option<bool>,
     #[serde(
         rename = "isApplicableToFontSrc",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_applicable_to_font_src: Option<bool>,
     #[serde(
         rename = "isApplicableToFrameSrc",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_applicable_to_frame_src: Option<bool>,
     #[serde(
         rename = "isApplicableToImgSrc",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_applicable_to_img_src: Option<bool>,
     #[serde(
         rename = "isApplicableToMediaSrc",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_applicable_to_media_src: Option<bool>,
     #[serde(
         rename = "isApplicableToStyleSrc",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_applicable_to_style_src: Option<bool>,
@@ -2466,7 +2518,12 @@ pub struct CustomHttpHeader {
     pub header_field_name: String,
     #[serde(rename = "headerFieldValue", default)]
     pub header_field_value: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
 }
 /// The descriptor of [`CustomHttpHeader`].
@@ -2612,9 +2669,19 @@ pub struct EventRelayConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub relay_option: Option<String>,
-    #[serde(rename = "state", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "state",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub state: Option<EventRelayAdminState>,
-    #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usageType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usage_type: Option<EventRelayUsageType>,
 }
 /// The descriptor of [`EventRelayConfig`].
@@ -2977,6 +3044,7 @@ pub struct ExternalCredentialParameter {
     #[serde(
         rename = "sequenceNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<f64>,
@@ -3111,6 +3179,7 @@ pub struct ExternalDataSource {
     #[serde(
         rename = "isWritable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_writable: Option<bool>,
@@ -3540,6 +3609,7 @@ pub struct ExternalServiceRegistration {
     #[serde(
         rename = "registrationProviderType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub registration_provider_type: Option<ExternalServiceRegistrationProviderType>,
@@ -3588,6 +3658,7 @@ pub struct ExternalServiceRegistration {
     #[serde(
         rename = "systemVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub system_version: Option<f64>,
@@ -3858,7 +3929,12 @@ pub struct IntegArtifactDef {
     pub group_id: String,
     #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
     pub icon_name: Option<String>,
-    #[serde(rename = "isGlobal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isGlobal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_global: Option<bool>,
 }
 /// The descriptor of [`IntegArtifactDef`].
@@ -3946,12 +4022,14 @@ pub struct NamedCredential {
     #[serde(
         rename = "allowMergeFieldsInBody",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_merge_fields_in_body: Option<bool>,
     #[serde(
         rename = "allowMergeFieldsInHeader",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_merge_fields_in_header: Option<bool>,
@@ -3990,6 +4068,7 @@ pub struct NamedCredential {
     #[serde(
         rename = "calloutStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub callout_status: Option<CalloutStatus>,
@@ -4010,6 +4089,7 @@ pub struct NamedCredential {
     #[serde(
         rename = "generateAuthorizationHeader",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub generate_authorization_header: Option<bool>,
@@ -4042,6 +4122,7 @@ pub struct NamedCredential {
     #[serde(
         rename = "jwtValidityPeriodSeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub jwt_validity_period_seconds: Option<f64>,
@@ -4052,6 +4133,7 @@ pub struct NamedCredential {
     #[serde(
         rename = "namedCredentialType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub named_credential_type: Option<NamedCredentialType>,
@@ -4084,10 +4166,16 @@ pub struct NamedCredential {
     #[serde(
         rename = "principalType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub principal_type: Option<ExternalPrincipalType>,
-    #[serde(rename = "protocol", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "protocol",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub protocol: Option<AuthenticationProtocol>,
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
@@ -4453,12 +4541,14 @@ pub struct NamedCredentialParameter {
     #[serde(
         rename = "globalNamedPrincipalCredential",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub global_named_principal_credential: Option<bool>,
     #[serde(
         rename = "managedFeatureEnabledCallout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub managed_feature_enabled_callout: Option<bool>,
@@ -4481,18 +4571,21 @@ pub struct NamedCredentialParameter {
     #[serde(
         rename = "readOnlyNamedCredential",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub read_only_named_credential: Option<bool>,
     #[serde(
         rename = "sequenceNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<f64>,
     #[serde(
         rename = "systemUserNamedCredential",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub system_user_named_credential: Option<bool>,
@@ -4652,7 +4745,12 @@ pub struct PlatformEventChannel {
     pub full_name: Option<String>,
     #[serde(rename = "channelType", default)]
     pub channel_type: PlatformEventChannelType,
-    #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "eventType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub event_type: Option<PlatformEventChannelEventType>,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -4878,6 +4976,7 @@ pub struct RegisteredExternalService {
     #[serde(
         rename = "extensionPointName",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub extension_point_name: Option<ExtensionPointName>,
@@ -4890,12 +4989,14 @@ pub struct RegisteredExternalService {
     #[serde(
         rename = "isApplication",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_application: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

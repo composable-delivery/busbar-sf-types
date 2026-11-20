@@ -89,6 +89,7 @@ pub struct ChatterExtension {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -385,6 +386,7 @@ pub struct ConvIntelligenceSignalRule {
     #[serde(
         rename = "participantRole",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub participant_role: Option<ConvParticipantRole>,
@@ -678,7 +680,12 @@ pub struct ConvMsgExternalTemplateVersion {
     pub account_identifier: String,
     #[serde(rename = "accountName", default)]
     pub account_name: String,
-    #[serde(rename = "errorCode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "errorCode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub error_code: Option<ConvMsgExternalErrorCode>,
     #[serde(
         rename = "errorMessage",
@@ -709,6 +716,7 @@ pub struct ConvMsgExternalTemplateVersion {
     #[serde(
         rename = "rejectionReason",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rejection_reason: Option<ConvMsgExternalRejectionReason>,
@@ -718,7 +726,12 @@ pub struct ConvMsgExternalTemplateVersion {
     pub template_name: String,
     #[serde(rename = "templateVersionIdentifier", default)]
     pub template_version_identifier: String,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ConvMsgExternalTemplateVersionType>,
 }
 /// The descriptor of [`ConvMsgExternalTemplateVersion`].
@@ -945,12 +958,14 @@ pub struct ConversationChannelDefinition {
     #[serde(
         rename = "connectedAppType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub connected_app_type: Option<CustomChannelConnectedAppType>,
     #[serde(
         rename = "consentOwner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub consent_owner: Option<ConsentOwner>,
@@ -987,30 +1002,35 @@ pub struct ConversationChannelDefinition {
     #[serde(
         rename = "isConferenceSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_conference_supported: Option<bool>,
     #[serde(
         rename = "isInboundAcknwOptionExposed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_inbound_acknw_option_exposed: Option<bool>,
     #[serde(
         rename = "isProgressIndicatorOptExposed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_progress_indicator_opt_exposed: Option<bool>,
     #[serde(
         rename = "isRoutingWorkResultSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_routing_work_result_supported: Option<bool>,
     #[serde(
         rename = "isTypingIndicatorOptionHidden",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_typing_indicator_option_hidden: Option<bool>,
@@ -1019,48 +1039,56 @@ pub struct ConversationChannelDefinition {
     #[serde(
         rename = "maxParticipantsForCnfrOverride",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_participants_for_cnfr_override: Option<f64>,
     #[serde(
         rename = "routingOwner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub routing_owner: Option<RoutingOwner>,
     #[serde(
         rename = "supportsCustomChannelParameters",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_custom_channel_parameters: Option<bool>,
     #[serde(
         rename = "supportsDoubleOptInConsent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_double_opt_in_consent: Option<bool>,
     #[serde(
         rename = "supportsExplicitConsent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_explicit_consent: Option<bool>,
     #[serde(
         rename = "supportsImplicitConsent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_implicit_consent: Option<bool>,
     #[serde(
         rename = "supportsIsoCountryCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_iso_country_code: Option<bool>,
     #[serde(
         rename = "supportsKeywords",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_keywords: Option<bool>,
@@ -1350,7 +1378,12 @@ pub struct ConversationMessageConstant {
     pub name: Option<String>,
     #[serde(rename = "primitiveValues", default)]
     pub primitive_values: Vec<ConversationMessageConstantPrimitiveValue>,
-    #[serde(rename = "valueType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "valueType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub value_type: Option<ConversationMessageValueType>,
 }
 /// The descriptor of [`ConversationMessageConstant`].
@@ -1611,6 +1644,7 @@ pub struct ConversationMessageDefinition {
     #[serde(
         rename = "contentCategory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub content_category: Option<ConversationMessageContentCategory>,
@@ -1925,6 +1959,7 @@ pub struct ConversationMessageLayout {
     #[serde(
         rename = "layoutVariant",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub layout_variant: Option<ConversationMessageLayoutVariant>,
@@ -2529,11 +2564,17 @@ impl crate::descriptor::Described for ConversationMessageParameter {
 pub struct ConversationMessageParameterCompositeDetails {
     #[serde(rename = "compositeChildItems", default)]
     pub composite_child_items: Vec<ConversationMessageParameterCompositeDetails>,
-    #[serde(rename = "isList", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isList",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_list: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -2542,6 +2583,7 @@ pub struct ConversationMessageParameterCompositeDetails {
     #[serde(
         rename = "maxListItems",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_list_items: Option<f64>,
@@ -2622,11 +2664,17 @@ impl crate::descriptor::Described for ConversationMessageParameterCompositeDetai
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageParameterPrimitiveDetails {
-    #[serde(rename = "isList", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isList",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_list: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -2635,6 +2683,7 @@ pub struct ConversationMessageParameterPrimitiveDetails {
     #[serde(
         rename = "maxListItems",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_list_items: Option<f64>,
@@ -2646,7 +2695,12 @@ pub struct ConversationMessageParameterPrimitiveDetails {
         skip_serializing_if = "Option::is_none"
     )]
     pub sobject_type: Option<String>,
-    #[serde(rename = "valueType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "valueType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub value_type: Option<ConversationMessageValueType>,
 }
 /// The descriptor of [`ConversationMessageParameterPrimitiveDetails`].
@@ -2804,6 +2858,7 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "agentSSOSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub agent_sso_supported: Option<bool>,
@@ -2822,6 +2877,7 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "awsTenantVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aws_tenant_version: Option<f64>,
@@ -2834,6 +2890,7 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "clientAuthMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub client_auth_mode: Option<ClientAuthMode>,
@@ -2866,6 +2923,7 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "einsteinConversationInsightsSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub einstein_conversation_insights_supported: Option<bool>,
@@ -2884,18 +2942,21 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "intelligenceSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub intelligence_supported: Option<bool>,
     #[serde(
         rename = "isTaxCompliant",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tax_compliant: Option<bool>,
     #[serde(
         rename = "keyProvisioningSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub key_provisioning_supported: Option<bool>,
@@ -2904,6 +2965,7 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "multiVendorConfigSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub multi_vendor_config_supported: Option<bool>,
@@ -2916,42 +2978,49 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "namedCredentialSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub named_credential_supported: Option<bool>,
     #[serde(
         rename = "partnerContactCenterListSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub partner_contact_center_list_supported: Option<bool>,
     #[serde(
         rename = "partnerPhoneNumbersSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub partner_phone_numbers_supported: Option<bool>,
     #[serde(
         rename = "partnerTransferDestinationsSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub partner_transfer_destinations_supported: Option<bool>,
     #[serde(
         rename = "phoneNumberProcurementSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub phone_number_procurement_supported: Option<bool>,
     #[serde(
         rename = "queueManagementSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub queue_management_supported: Option<bool>,
     #[serde(
         rename = "serverAuthMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub server_auth_mode: Option<ServerAuthMode>,
@@ -2964,30 +3033,35 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "unifiedRoutingSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub unified_routing_supported: Option<bool>,
     #[serde(
         rename = "universalCallRecordingAccessSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub universal_call_recording_access_supported: Option<bool>,
     #[serde(
         rename = "userSyncingSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub user_syncing_supported: Option<bool>,
     #[serde(
         rename = "vendorType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub vendor_type: Option<ConversationVendorType>,
     #[serde(
         rename = "voicemailPersonalizationSupported",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub voicemail_personalization_supported: Option<bool>,
@@ -3389,6 +3463,7 @@ pub struct ConvertPackageOptions {
     #[serde(
         rename = "codecoverage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub codecoverage: Option<bool>,
@@ -3520,6 +3595,7 @@ pub struct EmbeddedMessagingChannel {
     #[serde(
         rename = "anonymousUserJwtExpirationTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub anonymous_user_jwt_expiration_time: Option<f64>,
@@ -3528,6 +3604,7 @@ pub struct EmbeddedMessagingChannel {
     #[serde(
         rename = "chatAbandonmentTimeout",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chat_abandonment_timeout: Option<f64>,
@@ -3540,54 +3617,63 @@ pub struct EmbeddedMessagingChannel {
     #[serde(
         rename = "isAbandonedChatsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_abandoned_chats_enabled: Option<bool>,
     #[serde(
         rename = "isAgentAvlCheckEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_agent_avl_check_enabled: Option<bool>,
     #[serde(
         rename = "isAttachmentUploadEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_attachment_upload_enabled: Option<bool>,
     #[serde(
         rename = "isEstimatedWaitTimeEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_estimated_wait_time_enabled: Option<bool>,
     #[serde(
         rename = "isFallbackMessageEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_fallback_message_enabled: Option<bool>,
     #[serde(
         rename = "isFileAttachmentExtUnrestricted",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_file_attachment_ext_unrestricted: Option<bool>,
     #[serde(
         rename = "isFileTransferRepInitiated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_file_transfer_rep_initiated: Option<bool>,
     #[serde(
         rename = "isSaveTranscriptEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_save_transcript_enabled: Option<bool>,
     #[serde(
         rename = "maxFileSize",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_file_size: Option<f64>,
@@ -3608,12 +3694,14 @@ pub struct EmbeddedMessagingChannel {
     #[serde(
         rename = "queueThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub queue_threshold: Option<f64>,
     #[serde(
         rename = "verifiedUserJwtExpirationTime",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub verified_user_jwt_expiration_time: Option<f64>,
@@ -3841,12 +3929,14 @@ pub struct ExtConvParticipantIntegDef {
     #[serde(
         rename = "botProvider",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub bot_provider: Option<BotProvider>,
     #[serde(
         rename = "channelMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub channel_mode: Option<ChannelMode>,
@@ -3890,7 +3980,12 @@ pub struct ExtConvParticipantIntegDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub project_identifier: Option<String>,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<ExtConvParticipantIntegDefStatus>,
 }
 /// The descriptor of [`ExtConvParticipantIntegDef`].
@@ -4108,9 +4203,19 @@ pub struct ExternalConversationBotDef {
     pub display_name: String,
     #[serde(rename = "externalId", default)]
     pub external_id: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ExternalBotType>,
 }
 /// The descriptor of [`ExternalConversationBotDef`].
@@ -4187,7 +4292,12 @@ pub struct MessagingAuthorization {
     pub auth_provider_name: Option<String>,
     #[serde(rename = "authorizationType", default)]
     pub authorization_type: MessagingAuthorizationType,
-    #[serde(rename = "enabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "enabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub enabled: Option<bool>,
     #[serde(
         rename = "publicKeyCertificateSetName",
@@ -4297,6 +4407,7 @@ pub struct MessagingAutoResponse {
     #[serde(
         rename = "responseTimeoutInMins",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub response_timeout_in_mins: Option<f64>,
@@ -4438,18 +4549,21 @@ pub struct MessagingChannel {
     #[serde(
         rename = "endInactiveSessionTimeOut",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub end_inactive_session_time_out: Option<f64>,
     #[serde(
         rename = "endUserIdleAction",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub end_user_idle_action: Option<EndUserIdleAction>,
     #[serde(
         rename = "endUserIdleTimeOut",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub end_user_idle_time_out: Option<f64>,
@@ -4462,48 +4576,56 @@ pub struct MessagingChannel {
     #[serde(
         rename = "isAgentMessageResetInactivityEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_agent_message_reset_inactivity_enabled: Option<bool>,
     #[serde(
         rename = "isEndUserDataCaptured",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_end_user_data_captured: Option<bool>,
     #[serde(
         rename = "isEstimatedWaitTimeEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_estimated_wait_time_enabled: Option<bool>,
     #[serde(
         rename = "isFeedbackEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_feedback_enabled: Option<bool>,
     #[serde(
         rename = "isQueuePositionEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_queue_position_enabled: Option<bool>,
     #[serde(
         rename = "isSynchronousChatEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_synchronous_chat_enabled: Option<bool>,
     #[serde(
         rename = "isVoiceModeEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_voice_mode_enabled: Option<bool>,
     #[serde(
         rename = "isVoiceRecordingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_voice_recording_enabled: Option<bool>,
@@ -4906,7 +5028,12 @@ pub struct MessagingChannelCustomParameter {
     pub external_parameter_name: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "maxLength", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maxLength",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub max_length: Option<f64>,
     #[serde(rename = "name", default)]
     pub name: String,
@@ -5090,6 +5217,7 @@ pub struct MessagingChannelUsage {
     #[serde(
         rename = "channelConsentType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub channel_consent_type: Option<MessagingChannelConsentType>,

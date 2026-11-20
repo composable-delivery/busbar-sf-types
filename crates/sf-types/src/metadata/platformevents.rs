@@ -4,11 +4,21 @@
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppSettings {
-    #[serde(rename = "appType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "appType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub app_type: Option<ConnectedAppType>,
     #[serde(rename = "connectedAppName", default)]
     pub connected_app_name: String,
-    #[serde(rename = "enabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "enabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub enabled: Option<bool>,
 }
 /// The descriptor of [`AppSettings`].
@@ -82,18 +92,21 @@ pub struct NotificationChannels {
     #[serde(
         rename = "desktopEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub desktop_enabled: Option<bool>,
     #[serde(
         rename = "mobileEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_enabled: Option<bool>,
     #[serde(
         rename = "slackEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub slack_enabled: Option<bool>,
@@ -443,6 +456,7 @@ pub struct PlatformEventMigration {
     #[serde(
         rename = "highVolumePosition",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_volume_position: Option<f64>,
@@ -451,6 +465,7 @@ pub struct PlatformEventMigration {
     #[serde(
         rename = "migrationStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub migration_status: Option<PlatformEventsMigrationStatus>,
@@ -549,11 +564,17 @@ impl crate::component::MetadataType for PlatformEventMigration {
 pub struct PlatformEventSubscriberConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "batchSize", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "batchSize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub batch_size: Option<f64>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -562,6 +583,7 @@ pub struct PlatformEventSubscriberConfig {
     #[serde(
         rename = "numPartitions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub num_partitions: Option<f64>,

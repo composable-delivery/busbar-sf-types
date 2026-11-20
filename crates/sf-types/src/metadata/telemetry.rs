@@ -41,6 +41,7 @@ pub struct TelemetryActionDefStep {
     #[serde(
         rename = "delayInSeconds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub delay_in_seconds: Option<f64>,
@@ -49,6 +50,7 @@ pub struct TelemetryActionDefStep {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -220,6 +222,7 @@ pub struct TelemetryActionDefinition {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -339,6 +342,7 @@ pub struct TelemetryActnDefStepAttr {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -347,12 +351,14 @@ pub struct TelemetryActnDefStepAttr {
     #[serde(
         rename = "maximumValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_value: Option<f64>,
     #[serde(
         rename = "minimumValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub minimum_value: Option<f64>,
@@ -557,6 +563,7 @@ pub struct TelemetryDefinition {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -660,6 +667,7 @@ pub struct TelemetryDefinitionVersion {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -676,6 +684,7 @@ pub struct TelemetryDefinitionVersion {
     #[serde(
         rename = "versionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub version_number: Option<f64>,

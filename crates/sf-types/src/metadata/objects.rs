@@ -116,7 +116,12 @@ pub struct BusinessProcess {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "values", default)]
     pub values: Vec<crate::metadata::picklists::PicklistValue>,
@@ -339,6 +344,7 @@ pub struct CustomField {
     #[serde(
         rename = "caseSensitive",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub case_sensitive: Option<bool>,
@@ -363,12 +369,14 @@ pub struct CustomField {
     #[serde(
         rename = "deleteConstraint",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub delete_constraint: Option<DeleteConstraint>,
     #[serde(
         rename = "deprecated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub deprecated: Option<bool>,
@@ -387,18 +395,21 @@ pub struct CustomField {
     #[serde(
         rename = "elementType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_type: Option<ElementType>,
     #[serde(
         rename = "encryptionScheme",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub encryption_scheme: Option<EncryptionScheme>,
     #[serde(
         rename = "escapeMarkup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub escape_markup: Option<bool>,
@@ -411,12 +422,14 @@ pub struct CustomField {
     #[serde(
         rename = "externalId",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub external_id: Option<bool>,
     #[serde(
         rename = "fieldManageability",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_manageability: Option<FieldManageability>,
@@ -425,6 +438,7 @@ pub struct CustomField {
     #[serde(
         rename = "formulaTreatBlanksAs",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub formula_treat_blanks_as: Option<TreatBlanksAs>,
@@ -437,36 +451,46 @@ pub struct CustomField {
     #[serde(
         rename = "isAIPredictionField",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ai_prediction_field: Option<bool>,
     #[serde(
         rename = "isConvertLeadDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_convert_lead_disabled: Option<bool>,
     #[serde(
         rename = "isFilteringDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_filtering_disabled: Option<bool>,
     #[serde(
         rename = "isNameField",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_name_field: Option<bool>,
     #[serde(
         rename = "isSortingDisabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_sorting_disabled: Option<bool>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "length",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub length: Option<f64>,
     #[serde(
         rename = "lookupFilter",
@@ -474,9 +498,19 @@ pub struct CustomField {
         skip_serializing_if = "Option::is_none"
     )]
     pub lookup_filter: Option<LookupFilter>,
-    #[serde(rename = "maskChar", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maskChar",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub mask_char: Option<EncryptedFieldMaskChar>,
-    #[serde(rename = "maskType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maskType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub mask_type: Option<EncryptedFieldMaskType>,
     #[serde(
         rename = "metadataRelationshipControllingField",
@@ -499,10 +533,16 @@ pub struct CustomField {
     #[serde(
         rename = "populateExistingRows",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub populate_existing_rows: Option<bool>,
-    #[serde(rename = "precision", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "precision",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub precision: Option<f64>,
     #[serde(
         rename = "referenceTargetField",
@@ -531,24 +571,37 @@ pub struct CustomField {
     #[serde(
         rename = "relationshipOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub relationship_order: Option<f64>,
     #[serde(
         rename = "reparentableMasterDetail",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reparentable_master_detail: Option<bool>,
-    #[serde(rename = "required", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "required",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub required: Option<bool>,
     #[serde(
         rename = "restrictedAdminField",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub restricted_admin_field: Option<bool>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<f64>,
     #[serde(
         rename = "securityClassification",
@@ -559,12 +612,14 @@ pub struct CustomField {
     #[serde(
         rename = "startingNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub starting_number: Option<f64>,
     #[serde(
         rename = "stripMarkup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub strip_markup: Option<bool>,
@@ -585,48 +640,65 @@ pub struct CustomField {
     #[serde(
         rename = "summaryOperation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summary_operation: Option<SummaryOperations>,
     #[serde(
         rename = "trackFeedHistory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub track_feed_history: Option<bool>,
     #[serde(
         rename = "trackHistory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub track_history: Option<bool>,
     #[serde(
         rename = "trackTrending",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub track_trending: Option<bool>,
     #[serde(
         rename = "translateData",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub translate_data: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<FieldType>,
-    #[serde(rename = "unique", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "unique",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub unique: Option<bool>,
     #[serde(rename = "valueSet", default, skip_serializing_if = "Option::is_none")]
     pub value_set: Option<ValueSet>,
     #[serde(
         rename = "visibleLines",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub visible_lines: Option<f64>,
     #[serde(
         rename = "writeRequiresMasterRead",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub write_requires_master_read: Option<bool>,
@@ -1256,6 +1328,7 @@ pub struct CustomFieldDisplay {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1358,7 +1431,12 @@ impl crate::descriptor::Described for CustomFieldDisplayType {
 pub struct CustomFieldTranslation {
     #[serde(rename = "caseValues", default)]
     pub case_values: Vec<ObjectNameCaseValue>,
-    #[serde(rename = "gender", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "gender",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub gender: Option<Gender>,
     #[serde(rename = "help", default, skip_serializing_if = "Option::is_none")]
     pub help: Option<String>,
@@ -1383,6 +1461,7 @@ pub struct CustomFieldTranslation {
     #[serde(
         rename = "startsWith",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub starts_with: Option<StartsWith>,
@@ -1492,12 +1571,14 @@ pub struct CustomIndex {
     #[serde(
         rename = "allowNullValues",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_null_values: Option<bool>,
     #[serde(
         rename = "booleanIndexedValue",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub boolean_indexed_value: Option<bool>,
@@ -1564,6 +1645,7 @@ pub struct CustomObject {
     #[serde(
         rename = "allowInChatterGroups",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_in_chatter_groups: Option<bool>,
@@ -1598,6 +1680,7 @@ pub struct CustomObject {
     #[serde(
         rename = "customSettingsType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_settings_type: Option<CustomSettingsType>,
@@ -1605,12 +1688,14 @@ pub struct CustomObject {
     #[serde(
         rename = "deploymentStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub deployment_status: Option<DeploymentStatus>,
     #[serde(
         rename = "deprecated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub deprecated: Option<bool>,
@@ -1623,78 +1708,91 @@ pub struct CustomObject {
     #[serde(
         rename = "enableActivities",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_activities: Option<bool>,
     #[serde(
         rename = "enableBulkApi",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_bulk_api: Option<bool>,
     #[serde(
         rename = "enableDataTranslation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_data_translation: Option<bool>,
     #[serde(
         rename = "enableDivisions",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_divisions: Option<bool>,
     #[serde(
         rename = "enableEnhancedLookup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_enhanced_lookup: Option<bool>,
     #[serde(
         rename = "enableFeeds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_feeds: Option<bool>,
     #[serde(
         rename = "enableHistory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_history: Option<bool>,
     #[serde(
         rename = "enableLicensing",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_licensing: Option<bool>,
     #[serde(
         rename = "enablePublishStatusTracking",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_publish_status_tracking: Option<bool>,
     #[serde(
         rename = "enableReports",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_reports: Option<bool>,
     #[serde(
         rename = "enableSearch",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_search: Option<bool>,
     #[serde(
         rename = "enableSharing",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sharing: Option<bool>,
     #[serde(
         rename = "enableStreamingApi",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_streaming_api: Option<bool>,
@@ -1704,7 +1802,12 @@ pub struct CustomObject {
         skip_serializing_if = "Option::is_none"
     )]
     pub enrichments: Option<crate::common::MetadataEnrichments>,
-    #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "eventType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub event_type: Option<PlatformEventType>,
     #[serde(
         rename = "externalDataSource",
@@ -1727,6 +1830,7 @@ pub struct CustomObject {
     #[serde(
         rename = "externalSharingModel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub external_sharing_model: Option<SharingModel>,
@@ -1735,7 +1839,12 @@ pub struct CustomObject {
     /// List of custom fields defined on this object.
     #[serde(rename = "fields", default)]
     pub fields: Vec<CustomField>,
-    #[serde(rename = "gender", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "gender",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub gender: Option<Gender>,
     #[serde(
         rename = "historyRetentionPolicy",
@@ -1743,7 +1852,12 @@ pub struct CustomObject {
         skip_serializing_if = "Option::is_none"
     )]
     pub history_retention_policy: Option<HistoryRetentionPolicy>,
-    #[serde(rename = "household", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "household",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub household: Option<bool>,
     #[serde(rename = "indexes", default)]
     pub indexes: Vec<Index>,
@@ -1779,18 +1893,21 @@ pub struct CustomObject {
     #[serde(
         rename = "publishBehavior",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub publish_behavior: Option<PlatformEventPublishBehavior>,
     #[serde(
         rename = "recordTypeTrackFeedHistory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_type_track_feed_history: Option<bool>,
     #[serde(
         rename = "recordTypeTrackHistory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_type_track_history: Option<bool>,
@@ -1806,6 +1923,7 @@ pub struct CustomObject {
     #[serde(
         rename = "sharingModel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sharing_model: Option<SharingModel>,
@@ -1816,6 +1934,7 @@ pub struct CustomObject {
     #[serde(
         rename = "startsWith",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub starts_with: Option<StartsWith>,
@@ -1824,6 +1943,7 @@ pub struct CustomObject {
     #[serde(
         rename = "visibility",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility: Option<SetupObjectVisibility>,
@@ -2469,7 +2589,12 @@ pub struct CustomObjectTranslation {
     pub field_sets: Vec<FieldSetTranslation>,
     #[serde(rename = "fields", default)]
     pub fields: Vec<CustomFieldTranslation>,
-    #[serde(rename = "gender", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "gender",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub gender: Option<Gender>,
     #[serde(rename = "layouts", default)]
     pub layouts: Vec<LayoutTranslation>,
@@ -2490,6 +2615,7 @@ pub struct CustomObjectTranslation {
     #[serde(
         rename = "startsWith",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub starts_with: Option<StartsWith>,
@@ -2695,7 +2821,12 @@ pub struct CustomValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -3031,12 +3162,14 @@ pub struct FieldSetItem {
     #[serde(
         rename = "isFieldManaged",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_field_managed: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -3655,7 +3788,12 @@ pub struct ListView {
     pub filters: Vec<ListViewFilter>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "language",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub language: Option<crate::common::Language>,
     #[serde(rename = "queue", default, skip_serializing_if = "Option::is_none")]
     pub queue: Option<String>,
@@ -4130,10 +4268,16 @@ pub struct MktDataLakeAttributes {
     #[serde(
         rename = "creationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
-    #[serde(rename = "isEnabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_enabled: Option<bool>,
     #[serde(
         rename = "objectCategory",
@@ -4197,6 +4341,7 @@ pub struct MktDataLakeFieldAttributes {
     #[serde(
         rename = "definitionCreationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub definition_creation_type: Option<crate::common::DefinitionCreationType>,
@@ -4209,18 +4354,21 @@ pub struct MktDataLakeFieldAttributes {
     #[serde(
         rename = "isEventDate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_event_date: Option<bool>,
     #[serde(
         rename = "isInternalOrganization",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_internal_organization: Option<bool>,
     #[serde(
         rename = "isRecordModified",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_record_modified: Option<bool>,
@@ -4239,10 +4387,16 @@ pub struct MktDataLakeFieldAttributes {
     #[serde(
         rename = "primaryIndexOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<f64>,
-    #[serde(rename = "usageTag", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usageTag",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usage_tag: Option<crate::common::UsageTag>,
 }
 /// The descriptor of [`MktDataLakeFieldAttributes`].
@@ -4357,6 +4511,7 @@ pub struct MktDataModelAttributes {
     #[serde(
         rename = "creationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
@@ -4384,19 +4539,31 @@ pub struct MktDataModelAttributes {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isEnabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isEnabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_enabled: Option<bool>,
     #[serde(
         rename = "isSegmentable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_segmentable: Option<bool>,
-    #[serde(rename = "isSqlDmo", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isSqlDmo",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_sql_dmo: Option<bool>,
     #[serde(
         rename = "isUsedForMetrics",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_for_metrics: Option<bool>,
@@ -4594,18 +4761,21 @@ pub struct MktDataModelFieldAttributes {
     #[serde(
         rename = "definitionCreationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub definition_creation_type: Option<crate::common::DefinitionCreationType>,
     #[serde(
         rename = "invalidMergeActionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub invalid_merge_action_type: Option<InvalidMergeActionType>,
     #[serde(
         rename = "isDynamicLookup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dynamic_lookup: Option<bool>,
@@ -4624,6 +4794,7 @@ pub struct MktDataModelFieldAttributes {
     #[serde(
         rename = "mappingAlertType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mapping_alert_type: Option<MappingAlertType>,
@@ -4636,6 +4807,7 @@ pub struct MktDataModelFieldAttributes {
     #[serde(
         rename = "primaryIndexOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<f64>,
@@ -4645,7 +4817,12 @@ pub struct MktDataModelFieldAttributes {
         skip_serializing_if = "Option::is_none"
     )]
     pub ref_attr_developer_name: Option<String>,
-    #[serde(rename = "usageTag", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usageTag",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usage_tag: Option<MktDataModelFieldUsageTag>,
 }
 /// The descriptor of [`MktDataModelFieldAttributes`].
@@ -4779,15 +4956,31 @@ impl crate::descriptor::Described for MktDataModelFieldUsageTag {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectNameCaseValue {
-    #[serde(rename = "article", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "article",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub article: Option<Article>,
-    #[serde(rename = "caseType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "caseType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub case_type: Option<CaseType>,
-    #[serde(rename = "plural", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "plural",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub plural: Option<bool>,
     #[serde(
         rename = "possessive",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub possessive: Option<Possessive>,
@@ -5594,29 +5787,47 @@ pub struct StandardValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(
         rename = "allowEmail",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_email: Option<bool>,
-    #[serde(rename = "closed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "closed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub closed: Option<bool>,
-    #[serde(rename = "converted", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "converted",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub converted: Option<bool>,
     #[serde(
         rename = "cssExposed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub css_exposed: Option<bool>,
     #[serde(
         rename = "forecastCategory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub forecast_category: Option<crate::common::ForecastCategories>,
@@ -5629,12 +5840,14 @@ pub struct StandardValue {
     #[serde(
         rename = "highPriority",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_priority: Option<bool>,
     #[serde(
         rename = "probability",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub probability: Option<f64>,
@@ -5644,9 +5857,19 @@ pub struct StandardValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub reverse_role: Option<String>,
-    #[serde(rename = "reviewed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviewed",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviewed: Option<bool>,
-    #[serde(rename = "won", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "won",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub won: Option<bool>,
 }
 /// The descriptor of [`StandardValue`].
@@ -6195,6 +6418,7 @@ pub struct ValueSet {
     #[serde(
         rename = "restricted",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub restricted: Option<bool>,
@@ -6419,32 +6643,42 @@ pub struct WebLink {
     #[serde(
         rename = "encodingKey",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub encoding_key: Option<crate::common::Encoding>,
     #[serde(
         rename = "hasMenubar",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_menubar: Option<bool>,
     #[serde(
         rename = "hasScrollbars",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_scrollbars: Option<bool>,
     #[serde(
         rename = "hasToolbar",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_toolbar: Option<bool>,
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "height",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub height: Option<f64>,
     #[serde(
         rename = "isResizable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_resizable: Option<bool>,
@@ -6460,13 +6694,19 @@ pub struct WebLink {
     pub open_type: crate::common::WebLinkWindowType,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
-    #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "position",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub position: Option<crate::common::WebLinkPosition>,
     #[serde(rename = "protected", default)]
     pub protected: bool,
     #[serde(
         rename = "requireRowSelection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub require_row_selection: Option<bool>,
@@ -6475,18 +6715,25 @@ pub struct WebLink {
     #[serde(
         rename = "showsLocation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_location: Option<bool>,
     #[serde(
         rename = "showsStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_status: Option<bool>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "width",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub width: Option<f64>,
 }
 /// The descriptor of [`WebLink`].

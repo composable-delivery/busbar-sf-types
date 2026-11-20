@@ -15,6 +15,7 @@ pub struct MobSecurityCertPinConfig {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -25,6 +26,7 @@ pub struct MobSecurityCertPinConfig {
     #[serde(
         rename = "mobilePlatform",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_platform: Option<MobileSecurityMobilePlatform>,
@@ -301,6 +303,7 @@ pub struct MobileApplicationDetail {
     #[serde(
         rename = "applicationFileLength",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub application_file_length: Option<f64>,
@@ -339,6 +342,7 @@ pub struct MobileApplicationDetail {
     #[serde(
         rename = "privateApp",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub private_app: Option<bool>,
@@ -547,6 +551,7 @@ pub struct MobileSecurityPolicy {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -555,6 +560,7 @@ pub struct MobileSecurityPolicy {
     #[serde(
         rename = "mobilePlatform",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_platform: Option<MobileSecurityMobilePlatform>,

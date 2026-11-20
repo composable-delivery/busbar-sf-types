@@ -13,6 +13,7 @@ pub struct DiscoveryAIModel {
     #[serde(
         rename = "classificationThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub classification_threshold: Option<f64>,
@@ -296,6 +297,7 @@ pub struct DiscoveryDeployedModel {
     #[serde(
         rename = "classificationThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub classification_threshold: Option<f64>,
@@ -520,7 +522,12 @@ pub struct DiscoveryFilter {
     pub field: String,
     #[serde(rename = "operator", default)]
     pub operator: DiscoveryFilterOperator,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<DiscoveryFilterFieldType>,
     #[serde(rename = "values", default)]
     pub values: Vec<DiscoveryFilterValue>,
@@ -726,6 +733,7 @@ pub struct DiscoveryGoal {
     #[serde(
         rename = "pushbackType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub pushback_type: Option<DiscoveryPushbackType>,
@@ -1005,12 +1013,14 @@ pub struct DiscoveryModelField {
     #[serde(
         rename = "isDisparateImpact",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_disparate_impact: Option<bool>,
     #[serde(
         rename = "isSensitive",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_sensitive: Option<bool>,
@@ -1349,6 +1359,7 @@ pub struct DiscoveryStory {
     #[serde(
         rename = "classificationThreshold",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub classification_threshold: Option<f64>,

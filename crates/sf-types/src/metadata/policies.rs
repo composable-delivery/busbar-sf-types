@@ -80,6 +80,7 @@ pub struct PolicyRuleDefinition {
     #[serde(
         rename = "principalAuthenticationLevel",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub principal_authentication_level: Option<PrincipalAuthenticationLevel>,
@@ -98,18 +99,21 @@ pub struct PolicyRuleDefinition {
     #[serde(
         rename = "resourceTransform",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub resource_transform: Option<ResourceTransform>,
     #[serde(
         rename = "ruleConsumer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rule_consumer: Option<RuleConsumer>,
     #[serde(
         rename = "transformPrecedence",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub transform_precedence: Option<f64>,
@@ -319,12 +323,14 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "builderCompatible",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_compatible: Option<bool>,
     #[serde(
         rename = "builderValidated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_validated: Option<bool>,
@@ -339,6 +345,7 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "replicated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub replicated: Option<bool>,

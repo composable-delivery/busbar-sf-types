@@ -147,7 +147,12 @@ pub struct FinancialAppUiConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -257,6 +262,7 @@ pub struct FinancialAppUiTabConfig {
     #[serde(
         rename = "displayOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<f64>,
@@ -340,6 +346,7 @@ pub struct FinancialAppUiTabCpntConfig {
     #[serde(
         rename = "displayOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<f64>,
