@@ -1563,6 +1563,12 @@ impl crate::descriptor::Described for CustomFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CUSTOM_FIELD_TRANSLATION_DESCRIPTOR;
 }
+impl crate::component::MetadataType for CustomFieldTranslation {
+    const METADATA_TYPE_NAME: &'static str = "CustomFieldTranslation";
+    fn api_name(&self) -> Option<&str> {
+        Some(self.name.as_str())
+    }
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomIndex {

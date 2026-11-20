@@ -6,6 +6,7 @@ use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, DynComponent, ParseComponentError,
 };
 use busbar_sf_types::metadata::apex::ApexClass;
+use busbar_sf_types::metadata::objects::CustomFieldTranslation;
 use busbar_sf_types::settings::org_settings::AccountSettings;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
@@ -235,6 +236,87 @@ fn both_functions_refuse_an_over_long_element_name() {
         assert!(matches!(
             error(parse("ApexClass", &xml)),
             ParseComponentError::Xml(_)
+        ));
+    }
+}
+
+/// A `*.fieldTranslation-meta.xml` document: the root element is the child type
+/// `CustomFieldTranslation`, which the Metadata API holds only inside `CustomObjectTranslation`.
+fn field_translation(extra: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="{NAMESPACE}">
+    <help>Help text</help>
+    <label>Label</label>
+    <name>Object__c</name>{extra}
+</CustomFieldTranslation>"#
+    )
+}
+
+#[test]
+fn a_registry_child_type_parses_into_its_generated_type() {
+    for parse in [parse_component, parse_component_strict] {
+        let component =
+            parse("CustomFieldTranslation", &field_translation("")).expect("a valid document");
+        assert_eq!(
+            component.descriptor().salesforce_name(),
+            Some("CustomFieldTranslation")
+        );
+        let translation = component
+            .as_any()
+            .downcast_ref::<CustomFieldTranslation>()
+            .expect("a CustomFieldTranslation");
+        assert_eq!(translation.name, "Object__c");
+        assert_eq!(translation.label.as_deref(), Some("Label"));
+    }
+}
+
+#[test]
+fn the_api_name_of_a_registry_child_type_is_its_unique_id_element() {
+    let component = parse_component("CustomFieldTranslation", &field_translation(""))
+        .expect("a valid document");
+    assert_eq!(component.api_name(), Some("Object__c"));
+}
+
+#[test]
+fn a_registry_child_type_serializes_under_its_root_element_and_the_namespace() {
+    let component = parse_component("CustomFieldTranslation", &field_translation(""))
+        .expect("a valid document");
+    let xml = component.to_metadata_xml().expect("serializes");
+    assert!(
+        xml.contains(&format!("<CustomFieldTranslation xmlns=\"{NAMESPACE}\">")),
+        "{xml}"
+    );
+    assert!(
+        xml.trim_end().ends_with("</CustomFieldTranslation>"),
+        "{xml}"
+    );
+    let again = parse_component_strict("CustomFieldTranslation", &xml).expect("parses again");
+    assert_eq!(
+        component.as_any().downcast_ref::<CustomFieldTranslation>(),
+        again.as_any().downcast_ref::<CustomFieldTranslation>()
+    );
+}
+
+#[test]
+fn the_strict_parser_reports_an_undeclared_element_of_a_registry_child_type() {
+    let xml = field_translation("\n    <notAField>x</notAField>");
+    parse_component("CustomFieldTranslation", &xml).expect("an unknown element is ignored");
+    match error(parse_component_strict("CustomFieldTranslation", &xml)) {
+        ParseComponentError::Undeclared(elements) => {
+            let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
+            assert_eq!(paths, ["CustomFieldTranslation/notAField"]);
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn a_name_that_is_neither_a_component_nor_a_registry_child_type_is_still_unknown() {
+    for parse in [parse_component, parse_component_strict] {
+        assert!(matches!(
+            error(parse("CustomFieldTranslations", &field_translation(""))),
+            ParseComponentError::UnknownType
         ));
     }
 }

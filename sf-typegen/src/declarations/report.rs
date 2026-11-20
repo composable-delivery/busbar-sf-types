@@ -1,6 +1,8 @@
 //! [`UnresolvedField`], the report of every field generated as `serde_json::Value`, and
-//! [`SharedRustName`], the report of every Rust name left out of the crate-root re-exports.
+//! [`SharedRustName`], the report of every Rust name left out of the crate-root re-exports,
+//! and [`DocumentType`] and [`UnparsedChild`], the report of the registry's child types.
 
+use super::TypePath;
 use serde::{Deserialize, Serialize};
 
 /// A field that the generator wrote as `serde_json::Value`, and why.
@@ -67,4 +69,65 @@ pub enum UnresolvedReason {
     /// The type is any other type expression, such as a number literal, `keyof T`, an indexed
     /// access or a conditional type.
     OtherExpression,
+}
+
+/// A generated type that parses a document under the name of a registry child type, and the
+/// child type it was made a document type for.
+///
+/// See [`DeclarationSources::with_registry`](super::DeclarationSources::with_registry).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub struct DocumentType {
+    /// The child type's name, which is the root element of the document and the name that
+    /// `parse_component` takes.
+    pub name: String,
+    /// The name of the registry type that has the child type.
+    pub parent: String,
+    /// The generated type the document is parsed into.
+    pub rust_type: TypePath,
+}
+
+/// A registry child type that no generated type was made a document type for, and why.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub struct UnparsedChild {
+    /// The child type's name.
+    pub name: String,
+    /// The name of the registry type that has the child type.
+    pub parent: String,
+    /// Why no type parses it.
+    pub reason: UnparsedReason,
+}
+
+/// Why a registry child type has no generated type to parse its documents.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum UnparsedReason {
+    /// No metadata component or settings type has the parent's name.
+    ParentHasNoType,
+    /// Two or more metadata component or settings types have the parent's name.
+    ParentHasSeveralTypes,
+    /// The parent's generated type has no field whose wire name is the element.
+    NoFieldForElement {
+        /// The child's `xmlElementName`, or else its `directoryName`.
+        element: String,
+    },
+    /// The field of that name holds a scalar or `serde_json::Value`, not a generated type.
+    FieldIsNotAType {
+        /// The element.
+        element: String,
+    },
+    /// The field holds a generated enum.
+    TypeIsAnEnum,
+    /// The generated type is already parsed under another name.
+    TypeHasAnotherName {
+        /// The name it is parsed under.
+        name: String,
+    },
+    /// Two or more children of the registry reach the generated type, so it would be parsed
+    /// under more than one name.
+    TypeNamedTwice {
+        /// The names of all the children that reach the type.
+        names: Vec<String>,
+    },
+    /// Another generated type is already parsed under the child's name.
+    NameTaken,
 }

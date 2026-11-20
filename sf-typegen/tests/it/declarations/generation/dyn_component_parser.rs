@@ -86,8 +86,8 @@ fn a_component_and_a_settings_type_have_an_arm_under_their_feature() {
             format!("cfg (feature = \"{}\")", t.feature),
             "{name}"
         );
-        let parses = format!("Some(|xml|{{<crate::{module}::{name}as");
-        assert!(arm.2.starts_with(&parses), "{name}: {}", arm.2);
+        let parses = format!("Some(super::entry::<crate::{module}::{name}>())");
+        assert_eq!(arm.2, parses, "{name}");
     }
 }
 

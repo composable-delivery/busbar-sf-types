@@ -1,6 +1,7 @@
 //! The Rust sources of the generated crate, built as token trees with `quote` and printed
 //! with `prettyplease`.
 
+use super::documents::{string_field, Document};
 use super::features::Features;
 use super::features::COMMON;
 use super::model::{
@@ -82,8 +83,9 @@ pub(super) fn files(
     features: &Features,
     overlays: &Overlays,
     declared: &BTreeMap<TypeId, DeclaredItems>,
+    documents: &BTreeMap<TypeId, Document>,
 ) -> BTreeMap<PathBuf, String> {
-    Emitter::new(model, features, overlays, declared).files()
+    Emitter::new(model, features, overlays, declared, documents).files()
 }
 
 struct Emitter<'m> {
@@ -91,6 +93,7 @@ struct Emitter<'m> {
     features: &'m Features,
     overlays: &'m Overlays,
     declared: &'m BTreeMap<TypeId, DeclaredItems>,
+    documents: &'m BTreeMap<TypeId, Document>,
     statics: Vec<String>,
     modules: BTreeMap<String, Vec<TypeId>>,
 }
@@ -101,6 +104,7 @@ impl<'m> Emitter<'m> {
         features: &'m Features,
         overlays: &'m Overlays,
         declared: &'m BTreeMap<TypeId, DeclaredItems>,
+        documents: &'m BTreeMap<TypeId, Document>,
     ) -> Self {
         let mut modules: BTreeMap<String, Vec<TypeId>> = BTreeMap::new();
         for (id, t) in model.types.iter().enumerate() {
@@ -131,6 +135,7 @@ impl<'m> Emitter<'m> {
             features,
             overlays,
             declared,
+            documents,
             statics,
             modules,
         }
@@ -195,9 +200,9 @@ impl<'m> Emitter<'m> {
     }
 
     /// The table behind `dyn_component::parse_component`: one arm for each metadata component
-    /// and settings type, by Salesforce name, each under the type's feature.
+    /// and settings type, and for each document type, by name, each under the type's feature.
     fn dyn_component_parser(&self) -> TokenStream {
-        let arms = type_order(self.model)
+        let mut named: Vec<(String, TypeId)> = type_order(self.model)
             .into_iter()
             .filter(|id| {
                 matches!(
@@ -211,23 +216,32 @@ impl<'m> Emitter<'m> {
                     .salesforce_name
                     .clone()
                     .unwrap_or_else(|| t.rust_name.clone());
-                let feature = self.feature(t);
-                let path = self.type_path(id, "");
-                quote! {
-                    #[cfg(feature = #feature)]
-                    #name => Some(|xml| {
-                        <#path as crate::traits::XmlSerializable>::from_metadata_xml(xml)
-                            .map(|component| Box::new(component) as Box<dyn super::DynComponent>)
-                    }),
-                }
-            });
+                (name, id)
+            })
+            .collect();
+        named.extend(
+            self.documents
+                .iter()
+                .map(|(id, document)| (document.name.clone(), *id)),
+        );
+        named.sort();
+        let arms = named.into_iter().map(|(name, id)| {
+            let feature = self.feature(&self.model.types[id]);
+            let path = self.type_path(id, "");
+            quote! {
+                #[cfg(feature = #feature)]
+                #name => Some(super::entry::<#path>()),
+            }
+        });
         quote! {
             #![doc = #GENERATED]
             #![doc = ""]
-            #![doc = " The parser of each metadata component type, by Salesforce name."]
-            /// The function that parses a document into the component type named `type_name`,
-            /// or `None` when no enabled type has that name.
-            pub(super) fn parser(type_name: &str) -> Option<super::Parser> {
+            #![doc = " The parser of each metadata component type and document type, by name."]
+            /// The function that parses a document into the type named `type_name`, with the
+            /// descriptor of that type, or `None` when no enabled type has that name.
+            pub(super) fn parser(
+                type_name: &str,
+            ) -> Option<(super::Parser, &'static crate::descriptor::TypeDescriptor)> {
                 match type_name {
                     #(#arms)*
                     _ => None,
@@ -534,6 +548,27 @@ impl<'m> Emitter<'m> {
                     });
                 }
             }
+        }
+        if let Some(document) = self.documents.get(&id) {
+            let document_name = &document.name;
+            let api_name = document
+                .unique_id_element
+                .as_deref()
+                .and_then(|element| string_field(self.model.fields(id), element))
+                .map(|f| {
+                    let field = ident(&f.rust_name);
+                    match f.presence {
+                        Presence::Optional => quote! { self.#field.as_deref() },
+                        Presence::Required => quote! { Some(self.#field.as_str()) },
+                    }
+                })
+                .unwrap_or_else(|| quote! { None });
+            tokens.extend(quote! {
+                impl crate::component::MetadataType for #name {
+                    const METADATA_TYPE_NAME: &'static str = #document_name;
+                    fn api_name(&self) -> Option<&str> { #api_name }
+                }
+            });
         }
         match t.kind {
             TypeKind::Settings => {

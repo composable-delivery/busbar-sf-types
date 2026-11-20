@@ -54,8 +54,10 @@ pub trait SettingsType: JsonSerializable {
 pub trait XmlSerializable: MetadataType {
     /// Serialize to Salesforce Metadata API XML format with proper namespace.
     fn to_metadata_xml(&self) -> Result<String, XmlError> {
-        // Serialize the struct to XML string using quick-xml
-        let xml = quick_xml::se::to_string(self).map_err(|e| XmlError::Serialize(e.to_string()))?;
+        // The root element is `XML_ROOT_ELEMENT`, not the name of the Rust struct: a document
+        // type's root is the name of the registry child type it stands for.
+        let xml = quick_xml::se::to_string_with_root(Self::XML_ROOT_ELEMENT, self)
+            .map_err(|e| XmlError::Serialize(e.to_string()))?;
 
         // Inject namespace into the root tag:
         // Find the first occurrence of "<{XML_ROOT_ELEMENT}" that's followed by either '>' or whitespace

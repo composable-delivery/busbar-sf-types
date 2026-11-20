@@ -15,5 +15,6 @@ mod names;
 mod placement;
 mod re_exports;
 mod references;
+mod registry_documents;
 mod stability;
 mod uncategorized;

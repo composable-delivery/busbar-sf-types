@@ -1,6 +1,7 @@
 //! [`DeclarationSources`]: the set of packages one generation reads.
 
 use super::{DeclarationSource, PackageName};
+use crate::registry::RegistryFile;
 
 /// The packages one generation reads, at most one per [`PackageName`].
 ///
@@ -56,6 +57,7 @@ use super::{DeclarationSource, PackageName};
 pub struct DeclarationSources {
     sources: Vec<DeclarationSource>,
     overlays: Option<std::path::PathBuf>,
+    registry: Option<RegistryFile>,
 }
 
 impl DeclarationSources {
@@ -79,7 +81,45 @@ impl DeclarationSources {
         Ok(Self {
             sources,
             overlays: None,
+            registry: None,
         })
+    }
+
+    /// The same set, with the metadata registry of Salesforce's source-deploy-retrieve library,
+    /// whose child types make document types of the generated crate.
+    ///
+    /// In the source format a child type of a registry type is a file of its own: each
+    /// `CustomFieldTranslation` of a `CustomObjectTranslation` is a `*.fieldTranslation-meta.xml`
+    /// file whose root element is `CustomFieldTranslation`. For each child type `C` of a registry
+    /// type `P`, at any nesting depth:
+    ///
+    /// 1. `E` is `C`'s `xmlElementName`, or else its `directoryName`.
+    /// 2. `T` is the generated struct that the field of `P`'s generated type with the wire name
+    ///    `E` holds. `P`'s generated type is the one metadata component or settings type named
+    ///    `P`; for a `P` that is itself a child, the type its own field found.
+    /// 3. When `T` is not already parsed under the name of `C`, it becomes a document type
+    ///    named for `C`. It implements `MetadataType` with `METADATA_TYPE_NAME` the name of `C`
+    ///    and an `api_name` that returns the field named by `C`'s `uniqueIdElement` when that
+    ///    field is a string, else `None`; the generated parser table has an arm for the name
+    ///    that gives the type's descriptor with its parser. `T` keeps its
+    ///    [`TypeKind`](super::TypeKind).
+    ///
+    /// A child type is left out, and listed in [`Generation::unparsed_children`], when `P`,
+    /// the field or `T` is not found, when `T` is an enum, when `T` is already parsed under
+    /// another name, when two children would make `T` a document type under two names, or when
+    /// another type is already parsed under the name of `C`.
+    ///
+    /// Without a registry no document type is generated.
+    #[must_use]
+    pub fn with_registry(mut self, registry: RegistryFile) -> Self {
+        self.registry = Some(registry);
+        self
+    }
+
+    /// Returns the registry, if the set has one.
+    #[must_use]
+    pub fn registry(&self) -> Option<&RegistryFile> {
+        self.registry.as_ref()
     }
 
     /// The same set, with the documentation overlays in the TOML file at `path`: a table per

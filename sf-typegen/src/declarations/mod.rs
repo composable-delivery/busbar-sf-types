@@ -15,6 +15,7 @@
 
 mod declared_records;
 mod descriptor;
+mod documents;
 mod emit;
 mod features;
 mod generation;
@@ -37,6 +38,8 @@ pub use descriptor::{
 pub use emit::HAND_WRITTEN_MODULES;
 pub use generation::{Generation, GenerationError, MAX_MERGED_FEATURE_NAME_LEN};
 pub use output::OutputCrate;
-pub use report::{SharedRustName, UnresolvedField, UnresolvedReason};
+pub use report::{
+    DocumentType, SharedRustName, UnparsedChild, UnparsedReason, UnresolvedField, UnresolvedReason,
+};
 pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
 pub use sources::{DeclarationSources, DuplicatePackageError};

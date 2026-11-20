@@ -9,6 +9,12 @@
 //! own feature is enabled; the name of a type whose feature is off is [`UnknownType`] like any
 //! other unknown name.
 //!
+//! A name is a metadata component or settings type, or the name of a child type of the
+//! source-deploy-retrieve metadata registry, such as `CustomFieldTranslation`. In source format a child
+//! type is a document of its own, whose root element is the child type's name; its generated
+//! type implements [`MetadataType`] under that name, and [`DynComponent::descriptor`] returns
+//! the descriptor of that generated type.
+//!
 //! [`UnknownType`]: ParseComponentError::UnknownType
 //!
 //! # Examples
@@ -37,9 +43,7 @@
 mod parser;
 
 use crate::component::MetadataType;
-use crate::descriptor::{
-    catalog, undeclared_elements, Described, TypeDescriptor, UndeclaredElement,
-};
+use crate::descriptor::{undeclared_elements, Described, TypeDescriptor, UndeclaredElement};
 use crate::traits::{XmlError, XmlSerializable};
 use std::any::Any;
 use std::fmt;
@@ -47,6 +51,15 @@ use std::fmt;
 /// A function that parses a document into one component type; the generated table holds one
 /// for each enabled type.
 type Parser = fn(&str) -> Result<Box<dyn DynComponent>, XmlError>;
+
+/// The parser of the type `T` with the descriptor of `T`; the generated table holds one for
+/// each enabled type.
+fn entry<T: MetadataType + fmt::Debug>() -> (Parser, &'static TypeDescriptor) {
+    fn parse<T: MetadataType + fmt::Debug>(xml: &str) -> Result<Box<dyn DynComponent>, XmlError> {
+        T::from_metadata_xml(xml).map(|component| Box::new(component) as Box<dyn DynComponent>)
+    }
+    (parse::<T>, <T as Described>::DESCRIPTOR)
+}
 
 /// A metadata component whose type is known only at run time.
 ///
@@ -189,7 +202,8 @@ pub fn parse_component(
     Ok(parse(xml)?)
 }
 
-/// Looks up the parser of `type_name` and reads `xml` with [`undeclared_elements`], which
+/// Looks up the parser and descriptor of `type_name` and reads `xml` with
+/// [`undeclared_elements`] against that descriptor, which
 /// refuses a document nested deeper than [`UNDECLARED_MAX_DEPTH`] or holding an element name
 /// longer than [`UNDECLARED_MAX_NAME_LEN`], so both parse functions decode under those limits.
 ///
@@ -199,11 +213,7 @@ fn read_document(
     type_name: &str,
     xml: &str,
 ) -> Result<(Parser, Vec<UndeclaredElement>), ParseComponentError> {
-    let parse = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
-    let descriptor = catalog()
-        .types_named(type_name)
-        .find(|descriptor| descriptor.kind().is_metadata_component())
-        .ok_or(ParseComponentError::UnknownType)?;
+    let (parse, descriptor) = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
     Ok((parse, undeclared_elements(descriptor, xml)?))
 }
 

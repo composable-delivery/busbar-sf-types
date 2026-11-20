@@ -15,9 +15,9 @@ use tables::{
 
 /// `(corpus, documents, parsed strictly)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
-    ("npsp-source", 9651, 3118),
+    ("npsp-source", 9651, 9610),
     ("npsp-mdapi", 791, 712),
-    ("sdr", 686, 564),
+    ("sdr", 686, 566),
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
@@ -30,7 +30,6 @@ const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
     ("npsp-mdapi", "SecuritySettings", "undeclared: SecuritySettings/sessionSettings/enableXssProtection", 1),
     ("npsp-source", "CustomApplication", "not valid", 1),
     ("npsp-source", "CustomField", "undeclared: CustomField/displayLocationInDecimal", 1),
-    ("npsp-source", "CustomFieldTranslation", "no type", 6492),
     ("npsp-source", "FeatureParameterBoolean", "no type", 18),
     ("npsp-source", "FeatureParameterDate", "no type", 1),
     ("npsp-source", "FeatureParameterInteger", "no type", 8),
@@ -40,7 +39,6 @@ const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
     ("sdr", "ApplicationVisibility", "no type", 1),
     ("sdr", "ClassAccess", "no type", 3),
     ("sdr", "CustomField", "undeclared: CustomField/displayLocationInDecimal", 1),
-    ("sdr", "CustomFieldTranslation", "no type", 2),
     ("sdr", "CustomObject", "undeclared: CustomObject/fields/displayLocationInDecimal", 2),
     ("sdr", "CustomObjectTranslation", "undeclared: CustomObjectTranslation/quickActions/quickActionParametersTranslation", 3),
     ("sdr", "CustomSite", "undeclared: CustomSite/allowGuestPaymentsApi", 15),
@@ -61,9 +59,9 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[
 /// `(corpus, [same leaves in the same order, same leaves in another order, leaves differ,
 /// write failed, unreadable])` for the documents that parse strictly.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [1315, 381, 1422, 0, 0]),
+    ("npsp-source", [2500, 5687, 1423, 0, 0]),
     ("npsp-mdapi", [536, 111, 65, 0, 0]),
-    ("sdr", [425, 30, 109, 0, 0]),
+    ("sdr", [427, 30, 109, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose leaves differ after a write.
@@ -80,6 +78,7 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("npsp-source", "ApexPage", 79),
     ("npsp-source", "ApexTrigger", 26),
     ("npsp-source", "AuraDefinitionBundle", 53),
+    ("npsp-source", "CustomFieldTranslation", 1),
     ("npsp-source", "CustomMetadata", 42),
     ("npsp-source", "CustomObjectTranslation", 56),
     ("npsp-source", "LightningComponentBundle", 112),

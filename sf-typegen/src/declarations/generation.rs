@@ -1,6 +1,7 @@
 //! [`DeclarationSources::generate`] and its result, [`Generation`].
 
 use super::declared_records::declared_records;
+use super::documents::{self, Documents};
 use super::emit;
 use super::features::Features;
 use super::manifest;
@@ -8,8 +9,8 @@ use super::model::{Model, Target, TypeId};
 use super::overlays;
 use super::resolution::Program;
 use super::{
-    DeclarationSources, FieldDescriptor, FieldTarget, ModuleDescriptor, OutputCrate,
-    SharedRustName, TypeDescriptor, TypeKind, TypePath, UnresolvedField,
+    DeclarationSources, DocumentType, FieldDescriptor, FieldTarget, ModuleDescriptor, OutputCrate,
+    SharedRustName, TypeDescriptor, TypeKind, TypePath, UnparsedChild, UnresolvedField,
 };
 use crate::sobjects::declared_record::DeclaredRecord;
 use crate::sobjects::{DescribeSObject, SObjectApi};
@@ -61,7 +62,12 @@ fn declared_items(model: &Model) -> Result<BTreeMap<TypeId, emit::DeclaredItems>
 }
 
 /// The [`Generation`] of `model`.
-fn describe(model: &Model, features: &Features, files_written: Vec<PathBuf>) -> Generation {
+fn describe(
+    model: &Model,
+    features: &Features,
+    documents: &Documents,
+    files_written: Vec<PathBuf>,
+) -> Generation {
     let path_of = |id: usize| {
         model.types.get(id).map(|t| TypePath {
             module: t.module.clone(),
@@ -157,6 +163,8 @@ fn describe(model: &Model, features: &Features, files_written: Vec<PathBuf>) -> 
         shared_rust_names,
         types,
         modules: modules.into_iter().collect(),
+        document_types: documents.facts(model),
+        unparsed_children: documents.unparsed.clone(),
     }
 }
 
@@ -230,6 +238,12 @@ pub struct Generation {
     pub types: Vec<TypeDescriptor>,
     /// Every generated module, ordered by path.
     pub modules: Vec<ModuleDescriptor>,
+    /// Every type made a document type for a child type of the registry, ordered by document
+    /// name; empty without a registry. See [`DeclarationSources::with_registry`].
+    pub document_types: Vec<DocumentType>,
+    /// Every child type of the registry that has no document type, ordered by parent and name,
+    /// each with the reason. See [`DeclarationSources::with_registry`].
+    pub unparsed_children: Vec<UnparsedChild>,
 }
 
 impl DeclarationSources {
@@ -370,8 +384,14 @@ impl DeclarationSources {
             .map(|path| manifest::read(path).map(|document| (path, document)))
             .transpose()?;
         let declared = declared_items(&model)?;
+        let documents = self
+            .registry()
+            .map(|registry| documents::resolve(&model, registry))
+            .unwrap_or_default();
         let mut files_written = Vec::new();
-        for (relative, text) in emit::files(&model, &features, &overlays, &declared) {
+        for (relative, text) in
+            emit::files(&model, &features, &overlays, &declared, &documents.types)
+        {
             let path = output.source_dir().join(relative);
             write(&path, &text)?;
             files_written.push(path);
@@ -392,7 +412,7 @@ impl DeclarationSources {
             write(path, &manifest::with_features(document, &table))?;
             files_written.push(path.to_path_buf());
         }
-        Ok(describe(&model, &features, files_written))
+        Ok(describe(&model, &features, &documents, files_written))
     }
 
     /// Returns the descriptor of every type [`generate`](Self::generate) would write and the
@@ -408,7 +428,11 @@ impl DeclarationSources {
             .into_iter()
             .map(|(_, record)| record)
             .collect();
-        Ok((describe(&model, &features, Vec::new()).types, records))
+        let documents = Documents::default();
+        Ok((
+            describe(&model, &features, &documents, Vec::new()).types,
+            records,
+        ))
     }
 
     /// The declarations `generate_from_typescript` reads by default, under the workspace

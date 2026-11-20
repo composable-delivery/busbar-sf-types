@@ -89,17 +89,29 @@ fn none_api_names_in_the_committed_crate_are_at_most_the_types_with_no_metadata_
     );
 }
 
+/// The types that are not metadata components or settings types and have a `MetadataType`
+/// implementation, because a child type of the registry is parsed into each (see
+/// `DeclarationSources::with_registry`).
+const DOCUMENT_TYPES: &[&str] = &["CustomFieldTranslation"];
+
 #[test]
-fn metadata_type_impls_in_the_committed_crate_are_one_per_component_descriptor() {
+fn metadata_type_impls_in_the_committed_crate_are_one_per_component_and_document_type() {
     let modules = committed_modules();
     let impls = metadata_type_impl_names(&modules);
     let components = descriptor_statics_of_kind(&modules, &["MetadataComponent", "Settings"]).len();
     assert_eq!(
         impls.len(),
-        components,
-        "{} MetadataType implementations, {components} component and settings descriptors",
-        impls.len()
+        components + DOCUMENT_TYPES.len(),
+        "{} MetadataType implementations, {components} component and settings descriptors, {} document types",
+        impls.len(),
+        DOCUMENT_TYPES.len()
     );
+    for name in DOCUMENT_TYPES {
+        assert!(
+            impls.iter().any(|implementor| implementor == name),
+            "{name} has no MetadataType implementation"
+        );
+    }
 }
 
 /// The largest share of the crate's types one module feature other than a `cross_category::`

@@ -9,6 +9,8 @@
 //!   --packaging-root <dir>   the @salesforce/packaging package (default node_modules/@salesforce/packaging)
 //!   --declarations <dir>     the repository's own declarations (default sf-typegen/declarations)
 //!   --overlays <file>        documentation overlays (default sf-typegen/overlays.toml)
+//!   --registry <dir>         the source-deploy-retrieve registry, whose child types make
+//!                            document types (default sf-typegen/registry/source-deploy-retrieve)
 //!   --output-dir <dir>       generated sources (default crates/sf-types/src)
 //!   --manifest <file>        the manifest whose [features] table is rewritten
 //!                            (default crates/sf-types/Cargo.toml)
@@ -29,6 +31,7 @@ use sf_typegen::declarations::{
     TypeKind,
 };
 use sf_typegen::graph::{RelationshipType, TypeGraph};
+use sf_typegen::registry::read_registry;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -39,6 +42,7 @@ struct Options {
     packaging_root: PathBuf,
     declarations: PathBuf,
     overlays: PathBuf,
+    registry: PathBuf,
     output_dir: PathBuf,
     manifest: PathBuf,
     graph: PathBuf,
@@ -52,6 +56,7 @@ impl Options {
             packaging_root: PathBuf::from("node_modules/@salesforce/packaging"),
             declarations: PathBuf::from("sf-typegen/declarations"),
             overlays: PathBuf::from("sf-typegen/overlays.toml"),
+            registry: PathBuf::from("sf-typegen/registry/source-deploy-retrieve"),
             output_dir: PathBuf::from("crates/sf-types/src"),
             manifest: PathBuf::from("crates/sf-types/Cargo.toml"),
             graph: PathBuf::from("assets/type-graph.json"),
@@ -75,6 +80,7 @@ impl Options {
                 "--packaging-root" => options.packaging_root = value,
                 "--declarations" => options.declarations = value,
                 "--overlays" => options.overlays = value,
+                "--registry" => options.registry = value,
                 "--output-dir" => options.output_dir = value,
                 "--manifest" => options.manifest = value,
                 "--graph" => options.graph = value,
@@ -116,6 +122,9 @@ fn main() -> Result<()> {
     let mut sources = DeclarationSources::new(sources)?;
     if options.overlays.is_file() {
         sources = sources.with_overlays(&options.overlays);
+    }
+    if options.registry.is_dir() {
+        sources = sources.with_registry(read_registry(&options.registry)?.file);
     }
     let output = OutputCrate::new(&options.output_dir).with_manifest(&options.manifest);
     let generation = sources.generate(&output)?;
@@ -173,6 +182,23 @@ fn summarize(generation: &Generation) {
         generation.uncategorized_components.len(),
         generation.shared_rust_names.len()
     );
+    println!(
+        "{} document types; {} registry child types left out",
+        generation.document_types.len(),
+        generation.unparsed_children.len()
+    );
+    for document in &generation.document_types {
+        println!(
+            "  {} -> {} ({})",
+            document.name, document.rust_type, document.parent
+        );
+    }
+    for child in &generation.unparsed_children {
+        println!(
+            "  left out {} ({}): {:?}",
+            child.name, child.parent, child.reason
+        );
+    }
     let merged: Vec<&String> = generation
         .features
         .keys()
