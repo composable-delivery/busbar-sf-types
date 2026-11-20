@@ -4,6 +4,7 @@
 //! type-safe metadata operations.
 
 use serde::{de::DeserializeOwned, Serialize};
+use std::num::NonZeroUsize;
 
 /// Error type for XML serialization operations
 #[derive(Debug, Clone)]
@@ -103,10 +104,30 @@ pub trait XmlSerializable: MetadataType {
     }
 
     /// Deserialize from Salesforce Metadata API XML format.
+    ///
+    /// The items of a list may have other elements of the same parent between them. The events
+    /// of those elements are held until the next item is read, up to
+    /// [`SEPARATED_LIST_MAX_EVENTS`].
+    ///
+    /// # Errors
+    ///
+    /// Returns [`XmlError::Deserialize`] when the document is not valid for the type, or when
+    /// more than [`SEPARATED_LIST_MAX_EVENTS`] events lie between two items of one list.
     fn from_metadata_xml(xml: &str) -> Result<Self, XmlError> {
-        quick_xml::de::from_str(xml).map_err(|e| XmlError::Deserialize(e.to_string()))
+        let mut deserializer = quick_xml::de::Deserializer::from_str(xml);
+        deserializer.event_buffer_size(NonZeroUsize::new(SEPARATED_LIST_MAX_EVENTS));
+        Self::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(e.to_string()))
     }
 }
+
+/// The most XML events [`XmlSerializable::from_metadata_xml`] holds between two items of one
+/// list that are not adjacent.
+///
+/// An element, its end, and a run of text each count as events, so an element with children
+/// counts every event inside it. A document whose list items are adjacent holds no events, so
+/// its size is not limited by this constant. A document with more events than this between two
+/// items of one list is an [`XmlError::Deserialize`].
+pub const SEPARATED_LIST_MAX_EVENTS: usize = 1_000_000;
 
 /// Blanket implementation: all MetadataType types automatically support XML serialization
 impl<T: MetadataType> XmlSerializable for T {}

@@ -16,7 +16,7 @@ exclude = ["tests/fixtures/**"]
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 schemars = { version = "1.2", optional = true, features = ["derive"] }
-quick-xml = { version = "0.39.0", features = ["serialize"] }
+quick-xml = { version = "0.39.0", features = ["serialize", "overlapped-lists"] }
 jiff = { version = "1.0.1", features = ["serde"] }
 # record_id::ParseRecordIdError and ParseKeyPrefixError
 thiserror.workspace = true
@@ -85,6 +85,10 @@ required-features = ["full", "dyn-component"]
 
 [[test]]
 name = "enum_lists"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "separated_lists"
 required-features = ["full", "dyn-component"]
 
 [[test]]
