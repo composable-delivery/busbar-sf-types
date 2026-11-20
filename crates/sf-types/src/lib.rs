@@ -10,7 +10,6 @@ pub mod component;
 /// One module for each type whose contents span categories.
 pub mod cross_category;
 pub mod date_or_timestamp;
-pub mod described_objects;
 pub mod descriptor;
 mod descriptor_table;
 #[cfg(feature = "dyn-component")]
@@ -21,6 +20,8 @@ pub mod metadata;
 pub mod packaging;
 pub mod prelude;
 pub mod record_id;
+#[cfg(feature = "registry")]
+pub mod registry;
 #[cfg(feature = "schemars")]
 pub mod schema_registry;
 /// The `settings` modules.

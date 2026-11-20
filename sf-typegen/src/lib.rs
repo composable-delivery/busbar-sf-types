@@ -3,14 +3,14 @@
 //! [`declarations`] reads the declarations and writes the crate; [`categories`] places each
 //! type in a module; [`graph`] and [`categorization`] analyse the type graph. [`sobjects`]
 //! generates typed records of the objects [`SOBJECTS`] lists from their describe, and
-//! [`metadata_objects`] the table of what `describeMetadata` says about each metadata type.
+//! [`registry`] the table of metadata types from Salesforce's registry file.
 
 pub mod categories;
 pub mod categorization;
 pub mod declarations;
 pub mod error;
 pub mod graph;
-pub mod metadata_objects;
+pub mod registry;
 pub mod sobjects;
 
 pub use categories::{

@@ -57,8 +57,12 @@ name = "xml_test"
 required-features = ["settings"]
 
 [[test]]
-name = "described_objects_full"
-required-features = ["full"]
+name = "registry"
+required-features = ["registry"]
+
+[[test]]
+name = "registry_full"
+required-features = ["full", "registry"]
 
 [[test]]
 name = "undeclared_elements"
@@ -91,6 +95,10 @@ origin = ["text-pattern", "dep:url", "dep:http"]
 # dyn_component: parse a document into the component type named by a string. It instantiates a
 # deserializer for every enabled component type, so it is opt-in and not part of `full`.
 dyn-component = []
+
+# registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table
+# of every metadata type's directory, suffix, child types and file layout.
+registry = []
 
 # =============================================================================
 # By domain - fine-grained feature flags

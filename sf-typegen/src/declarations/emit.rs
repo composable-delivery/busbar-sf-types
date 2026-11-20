@@ -32,10 +32,10 @@ const GENERATED: &str =
 pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "component",
     "date_or_timestamp",
-    "described_objects",
     "descriptor",
     "dyn_component",
     "record_id",
+    "registry",
     "sobjects",
     "traits",
     "values",
@@ -43,7 +43,8 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
 
 /// The names in [`HAND_WRITTEN_MODULES`] whose `pub mod` the generated `lib.rs` gates on a
 /// Cargo feature, each with the feature.
-const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[("dyn_component", "dyn-component")];
+const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] =
+    &[("dyn_component", "dyn-component"), ("registry", "registry")];
 
 /// The file the generator writes beside the hand-written `dyn_component.rs`, which declares it
 /// as its child module `parser`.

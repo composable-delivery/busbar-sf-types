@@ -11,6 +11,15 @@ The types in this crate are generated from:
 - **Original License**: BSD-3-Clause
 - **Copyright**: Salesforce, Inc.
 
+## Metadata Type Registry
+
+The table of metadata types in the `registry` module is generated from a file of Salesforce's source-deploy-retrieve library:
+
+- **File**: `metadataRegistry.json`, copied unchanged into `sf-typegen/registry/source-deploy-retrieve/` with the project's `LICENSE.txt` and a `SOURCE` file naming the commit
+- **Source Repository**: [forcedotcom/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve)
+- **Original License**: Apache-2.0
+- **Copyright**: Salesforce, Inc.
+
 ## Codegen Tooling
 
 The Rust code generation infrastructure is provided by:
