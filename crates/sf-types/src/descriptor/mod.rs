@@ -32,4 +32,7 @@ pub use field_descriptor::{FieldDescriptor, FieldTarget, Multiplicity, Presence,
 pub use module_descriptor::ModuleDescriptor;
 pub use type_descriptor::{TypeDescriptor, TypeKind};
 pub use type_ref::TypeRef;
-pub use undeclared::{undeclared_elements, UndeclaredElement};
+pub use undeclared::{
+    undeclared_elements, UndeclaredElement, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
+    UNDECLARED_MAX_REPORTED,
+};

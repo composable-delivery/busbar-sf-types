@@ -142,6 +142,49 @@ fn the_api_name_is_the_documents_full_name() {
 }
 
 #[test]
+fn the_xml_error_message_is_fixed_and_the_cause_is_the_source() {
+    let error = parse_component("ApexClass", "this is not xml").expect_err("not xml");
+    assert_eq!(error.to_string(), "the document is not valid for the type");
+    let source = std::error::Error::source(&error).expect("the XmlError is the source");
+    assert!(source.to_string().contains("XML deserialization error"));
+    assert_ne!(source.to_string(), error.to_string());
+}
+
+#[test]
+fn the_undeclared_message_lists_ten_paths_and_counts_the_rest() {
+    let extras =
+        |count: usize| -> String { (0..count).map(|n| format!("<e{n}/>")).collect::<String>() };
+    let message = |count: usize| {
+        error(parse_component_strict(
+            "ApexClass",
+            &apex_class(&extras(count)),
+        ))
+        .to_string()
+    };
+
+    let ten = message(10);
+    assert!(ten.contains("ApexClass/e9"), "{ten}");
+    assert!(!ten.contains("more"), "{ten}");
+
+    let twelve = message(12);
+    assert!(twelve.contains("ApexClass/e9"), "{twelve}");
+    assert!(!twelve.contains("ApexClass/e10"), "{twelve}");
+    assert!(twelve.ends_with(" and 2 more"), "{twelve}");
+}
+
+#[test]
+fn a_parsed_component_is_debug_and_names_its_type() {
+    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    assert!(format!("{component:?}").contains("ApexClass"));
+}
+
+#[test]
+fn expect_err_on_an_unknown_type_is_unknown_type() {
+    let error = parse_component("NoSuchType", "").expect_err("no such type");
+    assert!(matches!(error, ParseComponentError::UnknownType));
+}
+
+#[test]
 fn every_message_names_a_type_or_element_paths() {
     let strict = error(parse_component_strict(
         "ApexClass",

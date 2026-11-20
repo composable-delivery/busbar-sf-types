@@ -53,7 +53,11 @@ type Parser = fn(&str) -> Result<Box<dyn DynComponent>, XmlError>;
 /// Every [`MetadataType`] implements it, and [`parse_component`] returns one. The concrete
 /// value is recovered with [`as_any`](Self::as_any) or [`into_any`](Self::into_any) and a
 /// downcast to the generated type.
-pub trait DynComponent: Any + Send + Sync {
+///
+/// The trait is sealed: it cannot be implemented outside this crate, and the types that
+/// implement it are exactly the [`MetadataType`] implementors. Its [`Debug`] output is the
+/// concrete type's.
+pub trait DynComponent: sealed::Sealed + fmt::Debug + Any + Send + Sync {
     /// Returns the descriptor of the component's type.
     fn descriptor(&self) -> &'static TypeDescriptor;
 
@@ -75,7 +79,15 @@ pub trait DynComponent: Any + Send + Sync {
     fn into_any(self: Box<Self>) -> Box<dyn Any>;
 }
 
-impl<T: MetadataType> DynComponent for T {
+mod sealed {
+    use crate::component::MetadataType;
+
+    pub trait Sealed {}
+
+    impl<T: MetadataType> Sealed for T {}
+}
+
+impl<T: MetadataType + fmt::Debug> DynComponent for T {
     fn descriptor(&self) -> &'static TypeDescriptor {
         <T as Described>::DESCRIPTOR
     }
@@ -97,10 +109,14 @@ impl<T: MetadataType> DynComponent for T {
     }
 }
 
+/// How many paths the message of [`ParseComponentError::Undeclared`] lists.
+const UNDECLARED_DISPLAYED: usize = 10;
+
 /// The reason a document was not parsed into the component type named for it.
 ///
-/// A message names the type or the element paths and holds no document text beyond what
-/// [`XmlError`] holds.
+/// A message is fixed text or element paths: the message of [`Xml`](Self::Xml) does not repeat
+/// the [`XmlError`], which is reachable through [`source`](std::error::Error::source), and the
+/// message of [`Undeclared`](Self::Undeclared) lists at most the first 10 paths.
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum ParseComponentError {
@@ -117,14 +133,17 @@ impl fmt::Display for ParseComponentError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::UnknownType => f.write_str("no metadata component type has this name"),
-            Self::Xml(error) => error.fmt(f),
+            Self::Xml(_) => f.write_str("the document is not valid for the type"),
             Self::Undeclared(elements) => {
                 f.write_str("the document holds elements the type does not declare: ")?;
-                for (index, element) in elements.iter().enumerate() {
+                for (index, element) in elements.iter().take(UNDECLARED_DISPLAYED).enumerate() {
                     if index > 0 {
                         f.write_str(", ")?;
                     }
                     f.write_str(element.path())?;
+                }
+                if elements.len() > UNDECLARED_DISPLAYED {
+                    write!(f, " and {} more", elements.len() - UNDECLARED_DISPLAYED)?;
                 }
                 Ok(())
             }

@@ -25,6 +25,22 @@ impl UndeclaredElement {
     }
 }
 
+/// The most elements [`undeclared_elements`] accepts open at once, the root included.
+///
+/// A document nested deeper is an error.
+pub const UNDECLARED_MAX_DEPTH: usize = 128;
+
+/// The longest local name, in bytes, that [`undeclared_elements`] accepts for an element.
+///
+/// A document holding an element with a longer name is an error.
+pub const UNDECLARED_MAX_NAME_LEN: usize = 255;
+
+/// The most elements [`undeclared_elements`] returns.
+///
+/// When the result reaches this length the function stops reading the document, so a result of
+/// exactly this length may be incomplete.
+pub const UNDECLARED_MAX_REPORTED: usize = 1000;
+
 /// What the children of an open element are checked against.
 #[derive(Clone, Copy)]
 enum Scope {
@@ -60,10 +76,19 @@ enum Scope {
 /// Names are compared by local name: a namespace prefix and every `xmlns` declaration are
 /// ignored. Attributes and text are not checked.
 ///
+/// The document is input from outside the process, so the function bounds what it holds: at
+/// most [`UNDECLARED_MAX_DEPTH`] elements open at once, a local name of at most
+/// [`UNDECLARED_MAX_NAME_LEN`] bytes, and at most [`UNDECLARED_MAX_REPORTED`] elements
+/// returned. Once that many are found the function stops reading and returns them without
+/// reading the rest of the document, so a result of exactly that length may be incomplete.
+/// The depth and name limits apply to content that is not checked as well.
+///
 /// # Errors
 ///
 /// Returns [`XmlError::Deserialize`] when the document is not well-formed XML, holds no root
-/// element, or holds an element after the root.
+/// element, holds an element after the root, is nested deeper than [`UNDECLARED_MAX_DEPTH`],
+/// or holds an element whose local name is longer than [`UNDECLARED_MAX_NAME_LEN`]. The
+/// message of the last two states the limit and does not quote the document.
 ///
 /// # Examples
 ///
@@ -92,7 +117,8 @@ pub fn undeclared_elements(
 ) -> Result<Vec<UndeclaredElement>, XmlError> {
     let mut reader = Reader::from_str(xml);
     let mut found = Vec::new();
-    // The names of the open elements, from the root, and the scope of each one's children.
+    // The scope of each open element's children, from the root. Only the elements that are
+    // checked have a name in `path`, so a subtree that is not checked costs a depth and no name.
     let mut path: Vec<String> = Vec::new();
     let mut scopes: Vec<Scope> = Vec::new();
     let mut root_seen = false;
@@ -102,27 +128,47 @@ pub fn undeclared_elements(
         match event {
             Event::Start(ref start) | Event::Empty(ref start) => {
                 let name = local_name(start)?;
+                if name.len() > UNDECLARED_MAX_NAME_LEN {
+                    return Err(XmlError::Deserialize(format!(
+                        "an element name is longer than {UNDECLARED_MAX_NAME_LEN} bytes"
+                    )));
+                }
+                if scopes.len() >= UNDECLARED_MAX_DEPTH {
+                    return Err(XmlError::Deserialize(format!(
+                        "the document is nested deeper than {UNDECLARED_MAX_DEPTH} elements"
+                    )));
+                }
                 let scope = if let Some(&parent) = scopes.last() {
-                    child_scope(parent, &name, start, &path, &mut found)?
+                    child_scope(parent, name, start, &path, &mut found)?
                 } else if root_seen {
                     return Err(XmlError::Deserialize(format!(
                         "element `{name}` follows the root element"
                     )));
-                } else if descriptor.salesforce_name() == Some(name.as_str()) {
+                } else if descriptor.salesforce_name() == Some(name) {
                     Scope::Fields(descriptor)
                 } else {
-                    found.push(UndeclaredElement { path: name.clone() });
+                    found.push(UndeclaredElement {
+                        path: name.to_owned(),
+                    });
                     Scope::Unchecked
                 };
                 root_seen = true;
+                if found.len() >= UNDECLARED_MAX_REPORTED {
+                    return Ok(found);
+                }
                 if matches!(event, Event::Start(_)) {
-                    path.push(name);
+                    if !matches!(scope, Scope::Unchecked) {
+                        path.push(name.to_owned());
+                    }
                     scopes.push(scope);
                 }
             }
             Event::End(_) => {
-                path.pop();
-                scopes.pop();
+                if let Some(scope) = scopes.pop() {
+                    if !matches!(scope, Scope::Unchecked) {
+                        path.pop();
+                    }
+                }
             }
             Event::Eof => break,
             _ => {}
@@ -210,10 +256,8 @@ fn subtype(
 }
 
 /// Returns the local name of an element.
-fn local_name(start: &BytesStart<'_>) -> Result<String, XmlError> {
-    std::str::from_utf8(start.local_name().as_ref())
-        .map(str::to_owned)
-        .map_err(malformed)
+fn local_name<'a>(start: &'a BytesStart<'_>) -> Result<&'a str, XmlError> {
+    std::str::from_utf8(start.local_name().into_inner()).map_err(malformed)
 }
 
 fn malformed(error: impl std::fmt::Display) -> XmlError {

@@ -1,6 +1,9 @@
 //! `undeclared_elements` against inline metadata documents, with every feature enabled.
 
-use busbar_sf_types::descriptor::{undeclared_elements, Described, TypeDescriptor};
+use busbar_sf_types::descriptor::{
+    undeclared_elements, Described, TypeDescriptor, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
+    UNDECLARED_MAX_REPORTED,
+};
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::metadata::objects::CustomObject;
 use busbar_sf_types::traits::XmlError;
@@ -220,4 +223,80 @@ fn an_xsi_type_that_is_not_a_subtype_is_ignored() {
             "CustomObject/actionOverrides/pageOrSobjectType"
         ]
     );
+}
+
+/// `depth` elements open at once: the root `ApexClass` and `depth - 1` nested `x` elements.
+fn nested(depth: usize) -> String {
+    format!(
+        "<ApexClass>{}{}</ApexClass>",
+        "<x>".repeat(depth - 1),
+        "</x>".repeat(depth - 1)
+    )
+}
+
+#[test]
+fn a_document_at_the_depth_limit_is_read_and_one_deeper_is_an_error() {
+    assert_eq!(UNDECLARED_MAX_DEPTH, 128);
+    assert_eq!(
+        paths(ApexClass::DESCRIPTOR, &nested(UNDECLARED_MAX_DEPTH)),
+        ["ApexClass/x"]
+    );
+    match undeclared_elements(ApexClass::DESCRIPTOR, &nested(UNDECLARED_MAX_DEPTH + 1)) {
+        Err(XmlError::Deserialize(message)) => {
+            assert!(message.contains("128"), "{message}");
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn a_deep_unchecked_subtree_within_the_limit_is_reported_once() {
+    let inner = format!(
+        "{}{}",
+        "<y>".repeat(UNDECLARED_MAX_DEPTH - 2),
+        "</y>".repeat(UNDECLARED_MAX_DEPTH - 2)
+    );
+    let xml = format!("<ApexClass><notAField>{inner}</notAField></ApexClass>");
+    assert_eq!(paths(ApexClass::DESCRIPTOR, &xml), ["ApexClass/notAField"]);
+
+    let too_deep = format!(
+        "<ApexClass><notAField>{}<y/>{}</notAField></ApexClass>",
+        "<y>".repeat(UNDECLARED_MAX_DEPTH - 2),
+        "</y>".repeat(UNDECLARED_MAX_DEPTH - 2)
+    );
+    assert!(matches!(
+        undeclared_elements(ApexClass::DESCRIPTOR, &too_deep),
+        Err(XmlError::Deserialize(_))
+    ));
+}
+
+#[test]
+fn an_element_name_over_the_limit_is_an_error_that_does_not_quote_it() {
+    let at_limit = "n".repeat(UNDECLARED_MAX_NAME_LEN);
+    let xml = format!("<ApexClass><{at_limit}/></ApexClass>");
+    assert_eq!(
+        paths(ApexClass::DESCRIPTOR, &xml),
+        [format!("ApexClass/{at_limit}")]
+    );
+
+    let long = "n".repeat(UNDECLARED_MAX_NAME_LEN + 1);
+    assert_eq!(long.len(), 256);
+    let xml = format!("<ApexClass><{long}/></ApexClass>");
+    match undeclared_elements(ApexClass::DESCRIPTOR, &xml) {
+        Err(XmlError::Deserialize(message)) => {
+            assert!(message.contains("255"), "{message}");
+            assert!(!message.contains(&long));
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn the_result_stops_at_the_reported_limit() {
+    assert_eq!(UNDECLARED_MAX_REPORTED, 1000);
+    let body = "<a/>".repeat(1005);
+    let xml = format!("<ApexClass>{body}</ApexClass>");
+    let found = paths(ApexClass::DESCRIPTOR, &xml);
+    assert_eq!(found.len(), UNDECLARED_MAX_REPORTED);
+    assert!(found.iter().all(|path| path == "ApexClass/a"));
 }
