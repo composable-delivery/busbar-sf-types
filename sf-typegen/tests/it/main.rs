@@ -5,10 +5,12 @@
 //! TypeScript fixtures under `tests/fixtures/<case>/`; `sobjects` runs the filter and the
 //! generation of records on synthetic describes, and on the real ones when they are present;
 //! `committed_crate` and `committed_sobjects` measure the committed generated crate;
-//! `generated` is the harness they share.
+//! `generated` is the harness they share; `schema_additions` compares small WSDL fixtures with
+//! a small declarations fixture.
 
 mod committed_crate;
 mod committed_sobjects;
 mod declarations;
 mod generated;
+mod schema_additions;
 mod sobjects;

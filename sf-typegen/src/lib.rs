@@ -4,6 +4,7 @@
 //! type in a module; [`graph`] and [`categorization`] analyse the type graph. [`sobjects`]
 //! generates typed records of the objects [`SOBJECTS`] lists from their describe, and
 //! [`registry`] the table of metadata types from Salesforce's registry file.
+//! [`schema_additions`] lists what Metadata API WSDL files hold that the declarations lack.
 
 pub mod categories;
 pub mod categorization;
@@ -11,6 +12,7 @@ pub mod declarations;
 pub mod error;
 pub mod graph;
 pub mod registry;
+pub mod schema_additions;
 pub mod sobjects;
 
 pub use categories::{

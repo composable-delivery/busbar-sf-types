@@ -13,6 +13,7 @@
 //! crate exposes as static descriptors come back as [`TypeDescriptor`]s and
 //! [`ModuleDescriptor`]s.
 
+mod declared;
 mod declared_records;
 mod descriptor;
 mod documents;
@@ -31,6 +32,7 @@ mod source;
 mod sources;
 mod typescript;
 
+pub use declared::{DeclaredField, DeclaredSchema, DeclaredStruct, DeclaredTarget};
 pub use descriptor::{
     FieldDescriptor, FieldTarget, ModuleDescriptor, Multiplicity, ParseTypePathError, Presence,
     ScalarKind, TypeDescriptor, TypeKind, TypePath,

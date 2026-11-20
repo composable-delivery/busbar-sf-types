@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="urn:fixture" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="urn:fixture">
+ <types>
+  <xsd:schema elementFormDefault="qualified" targetNamespace="urn:fixture">
+   <xsd:complexType name="Metadata">
+    <xsd:sequence>
+     <xsd:element name="fullName" minOccurs="0" type="xsd:string"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="Widget">
+    <xsd:complexContent>
+     <xsd:extension base="tns:Metadata">
+      <xsd:sequence>
+       <xsd:element name="active" minOccurs="0" type="xsd:boolean"/>
+       <xsd:element name="color" minOccurs="0" type="xsd:string"/>
+       <xsd:element name="label" minOccurs="0" type="xsd:string"/>
+       <xsd:element name="parts" minOccurs="0" maxOccurs="unbounded" type="tns:Part"/>
+       <xsd:element name="ratio" minOccurs="0" type="xsd:double"/>
+       <xsd:element name="size" type="xsd:int"/>
+       <xsd:element name="sku" minOccurs="0" maxOccurs="unbounded" type="xsd:string"/>
+       <xsd:element name="status" minOccurs="0" type="tns:Status"/>
+       <xsd:element name="tags" minOccurs="0" maxOccurs="unbounded" type="xsd:string"/>
+       <xsd:element name="weight" minOccurs="0" type="xsd:long"/>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="Part">
+    <xsd:sequence>
+     <xsd:element name="name" type="xsd:boolean"/>
+     <xsd:element name="rank" minOccurs="0" type="xsd:int"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="Gadget">
+    <xsd:complexContent>
+     <xsd:extension base="tns:Metadata">
+      <xsd:sequence>
+       <xsd:element name="blob" minOccurs="0" type="xsd:base64Binary"/>
+       <xsd:element name="made" minOccurs="0" type="xsd:date"/>
+       <xsd:element name="model" type="xsd:string"/>
+       <xsd:element name="price" minOccurs="0" type="xsd:double"/>
+       <xsd:element name="widgets" minOccurs="0" maxOccurs="3" type="tns:Widget"/>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:simpleType name="Status">
+    <xsd:restriction base="xsd:string">
+     <xsd:enumeration value="Open"/>
+     <xsd:enumeration value="Closed"/>
+     <xsd:enumeration value="Pending"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+   <xsd:simpleType name="Mode">
+    <xsd:restriction base="xsd:string">
+     <xsd:enumeration value="Slow"/>
+     <xsd:enumeration value="Fast"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+   <xsd:simpleType name="ID">
+    <xsd:restriction base="xsd:string">
+     <xsd:length value="18"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+   <xsd:element name="deploy">
+    <xsd:complexType>
+     <xsd:sequence>
+      <xsd:element name="zzWrapperOnly" type="xsd:string"/>
+     </xsd:sequence>
+    </xsd:complexType>
+   </xsd:element>
+  </xsd:schema>
+ </types>
+ <service name="FixtureService">
+  <port binding="tns:FixtureBinding" name="Fixture">
+   <soap:address location="https://leaky-host.example.test/services/Soap/m/68.0"/>
+  </port>
+ </service>
+</definitions>
