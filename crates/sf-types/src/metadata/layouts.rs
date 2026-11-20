@@ -678,7 +678,11 @@ pub struct Layout {
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_layout: Option<FeedLayout>,
-    #[serde(rename = "headers", default)]
+    #[serde(
+        rename = "headers",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub headers: Vec<LayoutHeader>,
     /// Sections containing fields and other components in the layout.
     #[serde(rename = "layoutSections", default)]

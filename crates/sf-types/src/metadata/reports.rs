@@ -4737,7 +4737,11 @@ impl crate::descriptor::Described for ReportColorRange {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportColumn {
-    #[serde(rename = "aggregateTypes", default)]
+    #[serde(
+        rename = "aggregateTypes",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub aggregate_types: Vec<crate::common::ReportSummaryType>,
     #[serde(rename = "field", default)]
     pub field: String,

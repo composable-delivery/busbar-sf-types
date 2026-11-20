@@ -1497,7 +1497,11 @@ pub struct StrategyNodeRecommendationLimit {
         skip_serializing_if = "Option::is_none"
     )]
     pub limit: Option<f64>,
-    #[serde(rename = "filterMode", default)]
+    #[serde(
+        rename = "filterMode",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub filter_mode: Vec<StrategyReactionType>,
     #[serde(
         rename = "lookbackDuration",

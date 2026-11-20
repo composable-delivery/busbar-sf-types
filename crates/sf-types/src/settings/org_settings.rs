@@ -19897,9 +19897,17 @@ pub struct ExtlClntAppCanvasSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub access_method: Option<crate::common::AccessMethod>,
-    #[serde(rename = "canvasLocationOptions", default)]
+    #[serde(
+        rename = "canvasLocationOptions",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub canvas_location_options: Vec<crate::common::CanvasLocationOptions>,
-    #[serde(rename = "canvasOptions", default)]
+    #[serde(
+        rename = "canvasOptions",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub canvas_options: Vec<crate::common::CanvasOptions>,
     #[serde(rename = "canvasUrl", default)]
     pub canvas_url: String,

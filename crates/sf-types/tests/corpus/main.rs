@@ -15,26 +15,22 @@ use tables::{
 
 /// `(corpus, documents, parsed strictly)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
-    ("npsp-source", 9651, 9610),
-    ("npsp-mdapi", 791, 712),
+    ("npsp-source", 9651, 9613),
+    ("npsp-mdapi", 791, 773),
     ("sdr", 686, 566),
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
 const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
-    ("npsp-mdapi", "CustomApplication", "not valid", 3),
     ("npsp-mdapi", "CustomObject", "not valid", 1),
     ("npsp-mdapi", "FlexiPage", "undeclared: FlexiPage/flexiPageRegions/componentInstances", 15),
     ("npsp-mdapi", "Profile", "undeclared: Profile/fieldPermissions/hidden", 1),
-    ("npsp-mdapi", "Report", "not valid", 58),
     ("npsp-mdapi", "SecuritySettings", "undeclared: SecuritySettings/sessionSettings/enableXssProtection", 1),
-    ("npsp-source", "CustomApplication", "not valid", 1),
     ("npsp-source", "CustomField", "undeclared: CustomField/displayLocationInDecimal", 1),
     ("npsp-source", "FeatureParameterBoolean", "no type", 18),
     ("npsp-source", "FeatureParameterDate", "no type", 1),
     ("npsp-source", "FeatureParameterInteger", "no type", 8),
     ("npsp-source", "LightningComponentBundle", "undeclared: LightningComponentBundle/targetConfigs/targetConfig", 10),
-    ("npsp-source", "Report", "not valid", 2),
     ("sdr", "AiAgentDefinitionVersion", "undeclared: AiAgentDefinitionVersion/masterLabel, AiAgentDefinitionVersion/relatedAiAgentDefinition, AiAgentDefinitionVersion/versionNumber", 6),
     ("sdr", "ApplicationVisibility", "no type", 1),
     ("sdr", "ClassAccess", "no type", 3),
@@ -59,8 +55,8 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[
 /// `(corpus, [same leaves in the same order, same leaves in another order, leaves differ,
 /// write failed, unreadable])` for the documents that parse strictly.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [2500, 5687, 1423, 0, 0]),
-    ("npsp-mdapi", [536, 111, 65, 0, 0]),
+    ("npsp-source", [2502, 5688, 1423, 0, 0]),
+    ("npsp-mdapi", [597, 111, 65, 0, 0]),
     ("sdr", [427, 30, 109, 0, 0]),
 ];
 

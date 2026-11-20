@@ -1342,7 +1342,11 @@ pub struct CustomApplication {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "formFactors", default)]
+    #[serde(
+        rename = "formFactors",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub form_factors: Vec<crate::common::FormFactor>,
     #[serde(
         rename = "isNavAutoTempTabsDisabled",

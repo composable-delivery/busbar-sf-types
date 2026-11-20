@@ -802,7 +802,11 @@ pub struct DataConnector {
     pub description: String,
     #[serde(rename = "errors", default)]
     pub errors: Vec<DataConnectorError>,
-    #[serde(rename = "features", default)]
+    #[serde(
+        rename = "features",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub features: Vec<DataConnectorFeature>,
     #[serde(rename = "icon", default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
@@ -1034,7 +1038,11 @@ impl crate::component::MetadataType for DataConnector {
 pub struct DataConnectorAttribute {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "capabilities", default)]
+    #[serde(
+        rename = "capabilities",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub capabilities: Vec<DataConnectorCapability>,
     #[serde(rename = "command", default, skip_serializing_if = "Option::is_none")]
     pub command: Option<String>,
@@ -1329,7 +1337,11 @@ impl crate::component::MetadataType for DataConnectorAttribute {
 pub struct DataConnectorAttributeOpt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "capabilities", default)]
+    #[serde(
+        rename = "capabilities",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub capabilities: Vec<DataConnectorCapability>,
     #[serde(
         rename = "conditionAttributes",

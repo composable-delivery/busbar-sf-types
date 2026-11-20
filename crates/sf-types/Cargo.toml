@@ -84,6 +84,10 @@ name = "empty_elements"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "enum_lists"
+required-features = ["full", "dyn-component"]
+
+[[test]]
 name = "corpus"
 path = "tests/corpus/main.rs"
 required-features = ["full", "dyn-component"]

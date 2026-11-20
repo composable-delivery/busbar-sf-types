@@ -10479,7 +10479,11 @@ impl crate::descriptor::Described for SortOrder {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SynonymGroup {
-    #[serde(rename = "languages", default)]
+    #[serde(
+        rename = "languages",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub languages: Vec<Language>,
     #[serde(rename = "terms", default)]
     pub terms: Vec<String>,

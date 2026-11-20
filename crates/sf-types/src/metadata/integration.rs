@@ -932,9 +932,17 @@ pub struct ConnectedAppCanvasConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub lifecycle_class: Option<String>,
-    #[serde(rename = "locations", default)]
+    #[serde(
+        rename = "locations",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub locations: Vec<crate::common::CanvasLocationOptions>,
-    #[serde(rename = "options", default)]
+    #[serde(
+        rename = "options",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub options: Vec<crate::common::CanvasOptions>,
     #[serde(
         rename = "samlInitiationMethod",
@@ -1560,7 +1568,11 @@ pub struct ConnectedAppOauthConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub oauth_client_credential_user: Option<String>,
-    #[serde(rename = "scopes", default)]
+    #[serde(
+        rename = "scopes",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub scopes: Vec<ConnectedAppOauthAccessScope>,
     #[serde(
         rename = "singleLogoutUrl",

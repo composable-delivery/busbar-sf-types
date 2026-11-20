@@ -15,6 +15,7 @@ mod descriptor_table;
 #[cfg(feature = "dyn-component")]
 pub mod dyn_component;
 pub mod empty_element;
+pub mod enum_list;
 /// The `metadata` modules.
 pub mod metadata;
 /// The `packaging` modules.

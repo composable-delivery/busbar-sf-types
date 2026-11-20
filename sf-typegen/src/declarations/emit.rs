@@ -36,6 +36,7 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "descriptor",
     "dyn_component",
     "empty_element",
+    "enum_list",
     "record_id",
     "registry",
     "sobjects",
@@ -355,13 +356,38 @@ impl<'m> Emitter<'m> {
         }
         match &field.target {
             Target::Scalar(ScalarKind::Boolean | ScalarKind::Number) => true,
+            Target::Type(_) => self.is_generated_enum(field),
+            Target::Scalar(ScalarKind::String | ScalarKind::DateOrTimestamp)
+            | Target::Untyped(..) => false,
+        }
+    }
+
+    /// Whether the target of `field` is a generated enum, which the generator writes itself
+    /// rather than taking its tokens from a declaration.
+    fn is_generated_enum(&self, field: &Field) -> bool {
+        match &field.target {
             Target::Type(id) => {
                 !self.declared.contains_key(id)
                     && matches!(self.model.types[*id].body, Body::Enum(_))
             }
-            Target::Scalar(ScalarKind::String | ScalarKind::DateOrTimestamp)
-            | Target::Untyped(..) => false,
+            Target::Scalar(_) | Target::Untyped(..) => false,
         }
+    }
+
+    /// The function that reads the list `field` from the text of its elements, when `field` is
+    /// a list of a generated enum, `Vec<E>` or `Option<Vec<E>>`.
+    ///
+    /// For an enum that is an item of a sequence, the XML deserializer takes the element's name
+    /// as the variant, so the derived implementation refuses the document.
+    fn enum_list_reader(&self, field: &Field) -> Option<&'static str> {
+        if field.multiplicity != Multiplicity::List || field.boxed || !self.is_generated_enum(field)
+        {
+            return None;
+        }
+        Some(match field.presence {
+            Presence::Required => "crate::enum_list::from_text",
+            Presence::Optional => "crate::enum_list::optional_from_text",
+        })
     }
 
     /// Whether the written type of a required `field` has a `Default`.
@@ -411,6 +437,14 @@ impl<'m> Emitter<'m> {
                     let ty = self.field_type(f, &t.module);
                     let wire = &f.wire_name;
                     let serde = match f.presence {
+                        Presence::Optional if self.enum_list_reader(f).is_some() => {
+                            let reader = self.enum_list_reader(f);
+                            quote! { #[serde(rename = #wire, default, deserialize_with = #reader, skip_serializing_if = "Option::is_none")] }
+                        }
+                        Presence::Required if self.enum_list_reader(f).is_some() => {
+                            let reader = self.enum_list_reader(f);
+                            quote! { #[serde(rename = #wire, default, deserialize_with = #reader)] }
+                        }
                         Presence::Optional if self.empty_is_absent(f) => {
                             quote! { #[serde(rename = #wire, default, deserialize_with = "crate::empty_element::none_if_empty", skip_serializing_if = "Option::is_none")] }
                         }

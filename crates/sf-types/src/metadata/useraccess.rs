@@ -166,7 +166,11 @@ pub struct UserCriteria {
     pub master_label: String,
     #[serde(rename = "profiles", default)]
     pub profiles: Vec<String>,
-    #[serde(rename = "userTypes", default)]
+    #[serde(
+        rename = "userTypes",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub user_types: Vec<NetworkUserType>,
 }
 /// The descriptor of [`UserCriteria`].

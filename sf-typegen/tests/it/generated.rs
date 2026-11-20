@@ -721,6 +721,36 @@ impl Generated {
         resolve(&self.modules, module, &found.ty)
     }
 
+    /// The path named by the `deserialize_with` of field `field` (its Rust name) of struct
+    /// `owner`, if it has one.
+    pub fn deserialize_with(&self, owner: &str, field: &str) -> Option<String> {
+        let (_, item) = self.struct_named(owner);
+        let found = item
+            .fields
+            .iter()
+            .find(|f| f.ident.as_ref().is_some_and(|i| unraw(i) == field))
+            .unwrap_or_else(|| {
+                panic!(
+                    "{owner} has no field {field}; it has {:?}",
+                    field_names(item)
+                )
+            });
+        let mut with = None;
+        for attr in found.attrs.iter().filter(|a| a.path().is_ident("serde")) {
+            attr.parse_nested_meta(|meta| {
+                if meta.path.is_ident("deserialize_with") {
+                    let value: syn::LitStr = meta.value()?.parse()?;
+                    with = Some(value.value());
+                } else if meta.input.peek(syn::Token![=]) {
+                    let _: Expr = meta.value()?.parse()?;
+                }
+                Ok(())
+            })
+            .unwrap_or_else(|e| panic!("a serde attribute: {e}"));
+        }
+        with
+    }
+
     /// Every field of every generated struct, as (module, struct, field, shape).
     pub fn all_fields(&self) -> Vec<(String, String, String, Shape)> {
         let mut out = Vec::new();

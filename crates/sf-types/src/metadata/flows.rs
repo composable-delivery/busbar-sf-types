@@ -61,7 +61,11 @@ pub struct Flow {
     pub dynamic_choice_sets: Vec<FlowDynamicChoiceSet>,
     #[serde(rename = "ends", default)]
     pub ends: Vec<FlowEnd>,
-    #[serde(rename = "environments", default)]
+    #[serde(
+        rename = "environments",
+        default,
+        deserialize_with = "crate::enum_list::from_text"
+    )]
     pub environments: Vec<FlowEnvironment>,
     #[serde(rename = "exitRules", default)]
     pub exit_rules: Vec<FlowExitRule>,
