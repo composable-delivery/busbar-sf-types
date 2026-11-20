@@ -3,7 +3,13 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+/// The namespace of the XML Schema built-in types.
+pub(super) const XSD_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema";
+
 /// The XML Schema scalar names an [`Element`] may have as its type.
+///
+/// A WSDL that gives an element another type of [`XSD_NAMESPACE`] is refused by
+/// [`Wsdl::parse`](super::Wsdl::parse).
 pub const XSD_SCALARS: &[&str] = &[
     "anyType",
     "anyURI",
@@ -28,8 +34,14 @@ pub const XSD_SCALARS: &[&str] = &[
 /// The JSON of this type is the additions file. Every map is a [`BTreeMap`], and every list is
 /// sorted except the values of an enumeration in [`enums`](Self::enums) and the elements of a
 /// type, which keep the order of the WSDL files, so the same inputs give the same bytes.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+///
+/// [`from_json`](Self::from_json) refuses a key that is not a field of this type or of the types
+/// it holds.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SchemaAdditions {
+    /// The version of the file's format, [`FORMAT`](Self::FORMAT) for a file this crate writes.
+    pub format: u64,
     /// The WSDL files read, sorted by label.
     pub sources: Vec<Source>,
     /// Each complex type the declarations lack entirely, by name.
@@ -52,6 +64,7 @@ pub struct SchemaAdditions {
 
 /// One WSDL file that was read.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Source {
     /// The label the caller gave the file.
     pub label: String,
@@ -62,6 +75,7 @@ pub struct Source {
 
 /// A complex type the declarations lack entirely.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct AddedType {
     /// The type it extends, if any.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -73,6 +87,7 @@ pub struct AddedType {
 
 /// One element of a complex type.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Element {
     /// The element's name.
     pub name: String,
@@ -120,7 +135,43 @@ impl NumericKind {
     }
 }
 
+impl Default for SchemaAdditions {
+    /// Returns additions of the current [`FORMAT`](Self::FORMAT) that hold nothing.
+    fn default() -> Self {
+        Self {
+            format: Self::FORMAT,
+            sources: Vec::new(),
+            types: BTreeMap::new(),
+            elements: BTreeMap::new(),
+            enums: BTreeMap::new(),
+            enum_values: BTreeMap::new(),
+            numbers: BTreeMap::new(),
+            undeclared: Vec::new(),
+        }
+    }
+}
+
+/// Why additions JSON was refused.
+#[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
+pub enum AdditionsReadError {
+    /// The text is not JSON, or is not additions: a key is missing, unknown or of another type.
+    #[error("not a schema additions file: {0}")]
+    Json(#[from] serde_json::Error),
+    /// The file is of a format this crate does not read.
+    #[error("the additions file has format {found}, and this crate reads format {supported}")]
+    UnsupportedFormat {
+        /// The `format` of the file.
+        found: u64,
+        /// The format this crate reads, [`SchemaAdditions::FORMAT`].
+        supported: u64,
+    },
+}
+
 impl SchemaAdditions {
+    /// The version of the file's format that this crate writes and reads.
+    pub const FORMAT: u64 = 1;
+
     /// Returns the additions as pretty-printed JSON ending in a newline.
     ///
     /// # Errors
@@ -136,8 +187,20 @@ impl SchemaAdditions {
     ///
     /// # Errors
     ///
-    /// Returns the [`serde_json::Error`] for text that is not additions.
-    pub fn from_json(json: &str) -> Result<Self, serde_json::Error> {
-        serde_json::from_str(json)
+    /// Returns [`AdditionsReadError::UnsupportedFormat`] when the `format` key is an integer other
+    /// than [`FORMAT`](Self::FORMAT), checked before any other key is read, and
+    /// [`AdditionsReadError::Json`] for text that is not JSON, lacks `format`, or has a key that
+    /// is not a field of the file.
+    pub fn from_json(json: &str) -> Result<Self, AdditionsReadError> {
+        let value: serde_json::Value = serde_json::from_str(json)?;
+        if let Some(found) = value.get("format").and_then(serde_json::Value::as_u64) {
+            if found != Self::FORMAT {
+                return Err(AdditionsReadError::UnsupportedFormat {
+                    found,
+                    supported: Self::FORMAT,
+                });
+            }
+        }
+        Ok(serde_json::from_value(value)?)
     }
 }

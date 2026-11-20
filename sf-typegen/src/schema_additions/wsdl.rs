@@ -1,7 +1,7 @@
 //! [`Wsdl`]: the named complex types and enumerations of a Metadata API WSDL file, and
 //! [`WsdlUnion`], the union of several files.
 
-use super::additions::{Element, Source};
+use super::additions::{Element, Source, XSD_NAMESPACE, XSD_SCALARS};
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
 use std::collections::BTreeMap;
@@ -58,6 +58,12 @@ pub enum WsdlReadError {
         /// What is wrong.
         message: String,
     },
+    /// The file declares one type name twice.
+    #[error("the WSDL declares the type {name} more than once")]
+    DuplicateType {
+        /// The name declared twice.
+        name: String,
+    },
     /// There is no SOAP address, or its path does not end in an API version.
     #[error("the WSDL has no SOAP address whose path ends in an API version such as 68.0")]
     NoApiVersion,
@@ -80,17 +86,20 @@ impl Wsdl {
 
     /// Parses WSDL text and labels it `label`.
     ///
-    /// Elements are matched by local name, so the document's namespace prefixes do not matter,
-    /// and an element's type keeps only the local part of its name. The API version is the last
-    /// segment of the path of the `location` of the SOAP `address`; the host and the rest of
-    /// the address are discarded.
+    /// Elements are matched by local name. A type name in an attribute (`type`, `base`) is
+    /// resolved against the namespace declarations in scope and kept as its local part; a type
+    /// of the XML Schema namespace must be one of [`XSD_SCALARS`](super::XSD_SCALARS). The API
+    /// version is the last segment of the path of the `location` of the first SOAP `address`
+    /// that has one; the host and the rest of the address are discarded.
     ///
     /// # Errors
     ///
-    /// Returns [`WsdlReadError::Xml`] for text that is not well-formed XML,
-    /// [`WsdlReadError::Schema`] for an element of a named type that lacks `name` or `type` or
-    /// has an `minOccurs` or `maxOccurs` that is not a number (or `unbounded`), and
-    /// [`WsdlReadError::NoApiVersion`] when the SOAP address does not end in a version.
+    /// Returns [`WsdlReadError::Xml`] for text that is not well-formed XML or ends inside an
+    /// open element, [`WsdlReadError::Schema`] for an element of a named type that lacks `name`
+    /// or `type`, has an `minOccurs` or `maxOccurs` that is not a number (or `unbounded`), has a
+    /// type with a namespace prefix that is not declared, or has a type of the XML Schema
+    /// namespace that is not in the list, [`WsdlReadError::DuplicateType`] for a name declared
+    /// twice, and [`WsdlReadError::NoApiVersion`] when no SOAP address ends in a version.
     pub fn parse(xml: &str, label: &str) -> Result<Self, WsdlReadError> {
         let mut parser = Parser::default();
         let mut reader = Reader::from_str(xml);
@@ -102,12 +111,17 @@ impl Wsdl {
                 Event::Start(start) => parser.enter(&start)?,
                 Event::Empty(empty) => {
                     parser.enter(&empty)?;
-                    parser.leave();
+                    parser.leave()?;
                 }
-                Event::End(_) => parser.leave(),
+                Event::End(_) => parser.leave()?,
                 Event::Eof => break,
                 _ => {}
             }
+        }
+        if let Some(open) = parser.open.last() {
+            return Err(WsdlReadError::Xml {
+                message: format!("the file ends inside the element {open}"),
+            });
         }
         let api_version = parser.api_version.ok_or(WsdlReadError::NoApiVersion)?;
         Ok(Self {
@@ -141,6 +155,11 @@ enum Current {
 struct Parser {
     /// The local names of the open elements.
     open: Vec<String>,
+    /// The namespace declarations in scope as (prefix, URI), innermost last; the default
+    /// namespace has the prefix `""`.
+    namespaces: Vec<(String, String)>,
+    /// For each open element, how many entries of `namespaces` it declared.
+    declared: Vec<usize>,
     /// Whether the parser is inside the `schema` element.
     in_schema: bool,
     current: Option<Current>,
@@ -153,9 +172,14 @@ struct Parser {
 impl Parser {
     fn enter(&mut self, start: &BytesStart<'_>) -> Result<(), WsdlReadError> {
         let name = String::from_utf8_lossy(start.local_name().as_ref()).into_owned();
+        let declarations = namespace_declarations(start)?;
+        let declared = declarations.len();
+        self.namespaces.extend(declarations);
         if name == "address" {
             if let Some(location) = attribute(start, "location")? {
-                self.api_version = api_version_of(&location);
+                if self.api_version.is_none() {
+                    self.api_version = api_version_of(&location);
+                }
             }
         } else if name == "schema" {
             self.in_schema = true;
@@ -182,17 +206,21 @@ impl Parser {
                 }
                 "restriction" => {
                     if let Some(Current::Enum { base, .. }) = &mut self.current {
-                        *base = attribute(start, "base")?.map(|base| local_part(&base));
+                        *base = attribute(start, "base")?
+                            .map(|base| resolve(&self.namespaces, &base))
+                            .transpose()?;
                     }
                 }
                 "extension" => {
                     if let Some(Current::Type { base, .. }) = &mut self.current {
-                        *base = attribute(start, "base")?.map(|base| local_part(&base));
+                        *base = attribute(start, "base")?
+                            .map(|base| resolve(&self.namespaces, &base))
+                            .transpose()?;
                     }
                 }
                 "element" => {
                     if let Some(Current::Type { name, elements, .. }) = &mut self.current {
-                        elements.push(element(name, start)?);
+                        elements.push(element(&self.namespaces, name, start)?);
                     }
                 }
                 "enumeration" => {
@@ -206,19 +234,23 @@ impl Parser {
             }
         }
         self.open.push(name);
+        self.declared.push(declared);
         Ok(())
     }
 
-    fn leave(&mut self) {
+    fn leave(&mut self) -> Result<(), WsdlReadError> {
         let Some(name) = self.open.pop() else {
-            return;
+            return Ok(());
         };
+        let declared = self.declared.pop().unwrap_or_default();
+        self.namespaces
+            .truncate(self.namespaces.len().saturating_sub(declared));
         if name == "schema" {
             self.in_schema = false;
         }
         let top_level = self.open.last().is_some_and(|parent| parent == "schema");
         if !top_level {
-            return;
+            return Ok(());
         }
         match (name.as_str(), self.current.take()) {
             (
@@ -229,30 +261,73 @@ impl Parser {
                     mut elements,
                 }),
             ) => {
+                self.refuse_declared(&name)?;
                 elements.sort();
                 self.types.insert(name, WsdlType { base, elements });
             }
             ("simpleType", Some(Current::Enum { name, base, values })) => {
                 if !values.is_empty() {
+                    self.refuse_declared(&name)?;
                     self.enums.insert(name, values);
                 } else if let Some(base) = base {
+                    self.refuse_declared(&name)?;
                     self.simple_types.insert(name, base);
                 }
             }
             (_, current) => self.current = current,
         }
+        Ok(())
+    }
+
+    /// Refuses a type name that a complex type, enumeration or simple type already holds.
+    fn refuse_declared(&self, name: &str) -> Result<(), WsdlReadError> {
+        if self.types.contains_key(name)
+            || self.enums.contains_key(name)
+            || self.simple_types.contains_key(name)
+        {
+            return Err(WsdlReadError::DuplicateType {
+                name: name.to_owned(),
+            });
+        }
+        Ok(())
     }
 }
 
+/// Returns the namespace declarations (`xmlns` and `xmlns:prefix`) of `start` as (prefix, URI).
+fn namespace_declarations(start: &BytesStart<'_>) -> Result<Vec<(String, String)>, WsdlReadError> {
+    let xml = |error: &dyn std::fmt::Display| WsdlReadError::Xml {
+        message: error.to_string(),
+    };
+    let mut declarations = Vec::new();
+    for attribute in start.attributes() {
+        let attribute = attribute.map_err(|error| xml(&error))?;
+        let key = attribute.key.as_ref();
+        let prefix = if key == b"xmlns" {
+            String::new()
+        } else if let Some(prefix) = key.strip_prefix(b"xmlns:") {
+            String::from_utf8_lossy(prefix).into_owned()
+        } else {
+            continue;
+        };
+        let uri = attribute.unescape_value().map_err(|error| xml(&error))?;
+        declarations.push((prefix, uri.into_owned()));
+    }
+    Ok(declarations)
+}
+
 /// Reads one `element` of the named complex type `owner`.
-fn element(owner: &str, start: &BytesStart<'_>) -> Result<Element, WsdlReadError> {
+fn element(
+    namespaces: &[(String, String)],
+    owner: &str,
+    start: &BytesStart<'_>,
+) -> Result<Element, WsdlReadError> {
     let required = |key: &str| {
         attribute(start, key)?.ok_or_else(|| WsdlReadError::Schema {
             message: format!("an element of {owner} has no {key}"),
         })
     };
     let name = required("name")?;
-    let type_name = local_part(&required("type")?);
+    let type_name = resolve(namespaces, &required("type")?)?;
     let optional = match attribute(start, "minOccurs")? {
         Some(min) => occurs(owner, &name, &min)? == Some(0),
         None => false,
@@ -294,11 +369,27 @@ fn attribute(start: &BytesStart<'_>, key: &str) -> Result<Option<String>, WsdlRe
     Ok(None)
 }
 
-/// Returns `name` without its namespace prefix.
-fn local_part(name: &str) -> String {
-    name.rsplit_once(':')
-        .map_or(name, |(_, local)| local)
-        .to_owned()
+/// Returns the local part of the qualified name `name`, resolving its prefix against
+/// `namespaces`.
+///
+/// A name without a prefix takes the default namespace if there is one. A name of the XML Schema
+/// namespace must be in [`XSD_SCALARS`].
+fn resolve(namespaces: &[(String, String)], name: &str) -> Result<String, WsdlReadError> {
+    let (prefix, local) = name.split_once(':').unwrap_or(("", name));
+    let namespace = namespaces
+        .iter()
+        .rev()
+        .find(|(declared, _)| declared == prefix)
+        .map(|(_, uri)| uri.as_str());
+    match namespace {
+        None if !prefix.is_empty() => Err(WsdlReadError::Schema {
+            message: format!("the prefix {prefix} of {name} is not declared"),
+        }),
+        Some(XSD_NAMESPACE) if !XSD_SCALARS.contains(&local) => Err(WsdlReadError::Schema {
+            message: format!("{name} is an XML Schema type with no stated meaning: {local}"),
+        }),
+        _ => Ok(local.to_owned()),
+    }
 }
 
 /// Returns the API version that ends the path of the SOAP address `location`.

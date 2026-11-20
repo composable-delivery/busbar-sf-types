@@ -14,14 +14,19 @@
 //!
 //! The file holds only names, types and kinds, and the API version and label of each source:
 //! no WSDL text, host name or org id. The output is deterministic: the same inputs give the
-//! same bytes.
+//! same bytes. Reading the file is strict: it carries a `format` version, and a key that is not
+//! a field of the file is refused.
 
 mod additions;
 mod command;
 mod comparison;
 mod wsdl;
 
-pub use additions::{AddedType, Element, NumericKind, SchemaAdditions, Source, XSD_SCALARS};
-pub use command::{SchemaAdditionsCommand, SchemaAdditionsError};
+pub use additions::{
+    AddedType, AdditionsReadError, Element, NumericKind, SchemaAdditions, Source, XSD_SCALARS,
+};
+pub use command::{
+    SchemaAdditionsCommand, SchemaAdditionsError, SchemaAdditionsSummary, UsageProblem,
+};
 pub use comparison::{Comparison, Disagreement};
 pub use wsdl::{Redeclared, Wsdl, WsdlReadError, WsdlType, WsdlUnion};

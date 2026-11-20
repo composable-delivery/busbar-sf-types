@@ -8,7 +8,10 @@ use sf_typegen::schema_additions::SchemaAdditionsCommand;
 fn main() -> ExitCode {
     match SchemaAdditionsCommand::parse(std::env::args().skip(1)).and_then(|command| command.run())
     {
-        Ok(_) => ExitCode::SUCCESS,
+        Ok(summary) => {
+            print!("{summary}");
+            ExitCode::SUCCESS
+        }
         Err(error) => {
             eprintln!("schema_additions: {error}");
             ExitCode::FAILURE

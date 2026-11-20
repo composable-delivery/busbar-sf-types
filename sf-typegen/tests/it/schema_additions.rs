@@ -5,8 +5,8 @@
 use crate::generated::{fixture, package, sources};
 use sf_typegen::declarations::{DeclarationSource, DeclaredSchema};
 use sf_typegen::schema_additions::{
-    Comparison, Disagreement, Element, NumericKind, Redeclared, SchemaAdditions, Source, Wsdl,
-    WsdlReadError, WsdlUnion,
+    Comparison, Disagreement, Element, NumericKind, Redeclared, SchemaAdditions,
+    SchemaAdditionsCommand, Source, Wsdl, WsdlReadError, WsdlUnion,
 };
 use std::path::PathBuf;
 
@@ -354,4 +354,102 @@ fn the_same_inputs_give_the_same_bytes() {
     assert!(first.ends_with("}\n"));
     let read_back = SchemaAdditions::from_json(&first).expect("the file reads back");
     assert_eq!(read_back.to_json().expect("the additions serialize"), first);
+}
+
+fn read_error(file: &str) -> WsdlReadError {
+    Wsdl::read(&fixture("schema_additions").join(file), "fixture")
+        .expect_err("the WSDL fixture is refused")
+}
+
+#[test]
+fn an_xml_schema_type_with_no_stated_meaning_is_refused_by_name() {
+    let error = read_error("unknown_xsd_type.wsdl");
+    assert!(matches!(error, WsdlReadError::Schema { .. }), "{error}");
+    assert!(error.to_string().contains("token"), "{error}");
+}
+
+#[test]
+fn the_xml_schema_namespace_is_found_by_its_uri_and_not_by_the_prefix_xsd() {
+    let error = read_error("renamed_xsd_prefix.wsdl");
+    assert!(matches!(error, WsdlReadError::Schema { .. }), "{error}");
+    assert!(error.to_string().contains("token"), "{error}");
+
+    let additions = compare_one("other_xsd_prefix.wsdl", "other prefix").additions;
+    assert_eq!(
+        additions.types["Holder"].elements,
+        [element("word", "token", true, false)],
+        "xsd:token in another namespace is a type named token"
+    );
+    assert_eq!(additions.undeclared, ["token"]);
+}
+
+#[test]
+fn a_file_that_ends_inside_an_open_element_is_refused() {
+    let error = read_error("truncated.wsdl");
+    assert!(matches!(error, WsdlReadError::Xml { .. }), "{error}");
+    assert!(error.to_string().contains("service"), "{error}");
+}
+
+#[test]
+fn a_type_declared_twice_in_one_file_is_an_error_naming_the_type() {
+    let error = read_error("duplicate_type.wsdl");
+    assert!(error.to_string().contains("Holder"), "{error}");
+}
+
+#[test]
+fn a_later_address_without_a_version_keeps_the_version_already_found() {
+    let wsdl = wsdl("two_addresses.wsdl", "two addresses");
+    assert_eq!(wsdl.source.api_version, "68.0");
+}
+
+#[test]
+fn a_key_the_additions_file_does_not_define_is_refused() {
+    let json = both().additions.to_json().expect("the additions serialize");
+    let top = json.replacen("{\n", "{\n  \"surprise\": 1,\n", 1);
+    let error = SchemaAdditions::from_json(&top).expect_err("an unknown top-level key");
+    assert!(error.to_string().contains("surprise"), "{error}");
+    let nested = json.replacen("\"api_version\"", "\"surprise\": 1, \"api_version\"", 1);
+    let error = SchemaAdditions::from_json(&nested).expect_err("an unknown key in a source");
+    assert!(error.to_string().contains("surprise"), "{error}");
+}
+
+#[test]
+fn a_file_without_a_format_or_with_another_one_is_refused_naming_both_versions() {
+    let json = both().additions.to_json().expect("the additions serialize");
+    assert!(json.contains("\"format\": 1"), "{json}");
+    let without = json.replacen("  \"format\": 1,\n", "", 1);
+    SchemaAdditions::from_json(&without).expect_err("no format");
+    let other = json.replacen("\"format\": 1", "\"format\": 2", 1);
+    let error = SchemaAdditions::from_json(&other).expect_err("another format");
+    let text = error.to_string();
+    assert!(text.contains('2') && text.contains('1'), "{text}");
+}
+
+#[test]
+fn run_writes_the_additions_file_and_returns_a_summary_of_disagreeing_sources() {
+    let directory = tempfile::tempdir().expect("a temporary directory");
+    let out = directory.path().join("nested").join("additions.json");
+    let fixtures = fixture("schema_additions");
+    let command = SchemaAdditionsCommand {
+        wsdls: vec![
+            (fixtures.join("first.wsdl"), FIRST.to_owned()),
+            (fixtures.join("second.wsdl"), SECOND.to_owned()),
+        ],
+        declarations: fixtures.join("metadata.d.ts"),
+        out: out.clone(),
+    };
+    let summary = command.run().expect("the fixtures run");
+    let written = std::fs::read_to_string(&out).expect("the additions file is written");
+    assert_eq!(
+        written,
+        both().additions.to_json().expect("the additions serialize")
+    );
+    assert_eq!(summary.out, out);
+    assert!(summary.sources_disagree(), "{summary}");
+    let text = summary.to_string();
+    assert!(
+        text.starts_with(&format!("wrote {}\n", out.display())),
+        "{text}"
+    );
+    assert!(text.contains("disagreements not written: 2"), "{text}");
 }
