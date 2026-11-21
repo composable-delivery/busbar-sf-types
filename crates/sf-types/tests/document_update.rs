@@ -5,6 +5,10 @@
 //! that must result.
 
 use busbar_sf_types::component::MetadataType;
+use busbar_sf_types::descriptor::{
+    Described, FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind, TypeDescriptor,
+    TypeKind,
+};
 use busbar_sf_types::document::{Document, Limits, UpdateError};
 use busbar_sf_types::dyn_component::{parse_component, update_component, UpdateComponentError};
 use busbar_sf_types::metadata::ai::{MLDataDefinition, MLField};
@@ -13,6 +17,7 @@ use busbar_sf_types::metadata::custommetadata::{CustomMetadata, CustomMetadataVa
 use busbar_sf_types::packaging::packages::PackageVersion;
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::xsi_value::XsiValue;
+use serde::{Deserialize, Serialize};
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -812,16 +817,12 @@ fn a_text_that_changes_replaces_a_cdata_section_and_the_sequence_that_ends_one()
     let written = updated!(ApexClass, &xml, |class| {
         class.content = Some("x ]]> y & z".to_owned());
     });
-    let content = written
-        .split("<content>")
-        .nth(1)
-        .and_then(|rest| rest.split("</content>").next())
-        .expect("the content element is there");
-    assert!(
-        !content.contains("]]>") && !content.contains("<![CDATA["),
-        "{content}"
+    assert_eq!(
+        written,
+        format!(
+            "<ApexClass xmlns=\"{NAMESPACE}\">\n  <content>x ]]&gt; y &amp; z</content>\n  <apiVersion>66.0</apiVersion>\n</ApexClass>\n"
+        )
     );
-    assert!(written.contains("<apiVersion>66.0</apiVersion>"));
 }
 
 #[test]
@@ -870,18 +871,30 @@ fn a_value_nested_deeper_than_the_limit_is_refused_and_leaves_the_document_uncha
     assert_eq!(document.to_xml(), xml);
 }
 
-fn suite(count: usize) -> String {
+/// A suite document that lists `names`, one on each line.
+fn suite_of<S: AsRef<str>>(names: &[S]) -> String {
     let mut xml = format!("<ApexTestSuite xmlns=\"{NAMESPACE}\">\n");
-    for index in 0..count {
-        xml.push_str(&format!("  <testClassName>C{index}</testClassName>\n"));
+    for name in names {
+        xml.push_str(&format!(
+            "  <testClassName>{}</testClassName>\n",
+            name.as_ref()
+        ));
     }
     xml.push_str("</ApexTestSuite>\n");
     xml
 }
 
-/// Updates a suite of `count` items with the value that `change` makes of the names, and
-/// returns the text and the seconds the update took.
-fn timed_suite_update(count: usize, change: fn(Vec<String>) -> Vec<String>) -> (String, f64) {
+fn suite(count: usize) -> String {
+    suite_of(
+        &(0..count)
+            .map(|index| format!("C{index}"))
+            .collect::<Vec<_>>(),
+    )
+}
+
+/// Updates a suite of `count` items with the value that `change` makes of the names, checks
+/// the text, and returns the seconds the update took.
+fn timed_suite_update(count: usize, change: fn(Vec<String>) -> Vec<String>) -> f64 {
     let mut document = Document::parse(&suite(count)).expect("parses");
     let mut value: ApexTestSuite = document.read().expect("reads");
     value.test_class_name = change(value.test_class_name);
@@ -890,34 +903,60 @@ fn timed_suite_update(count: usize, change: fn(Vec<String>) -> Vec<String>) -> (
     let seconds = started.elapsed().as_secs_f64();
     let read: ApexTestSuite = document.read().expect("reads");
     assert_eq!(read, value);
-    (document.to_xml(), seconds)
+    assert_eq!(document.to_xml(), suite_of(&value.test_class_name));
+    seconds
 }
 
-/// The most seconds the update of a long list may take in the dev profile. A quadratic merge
-/// takes minutes on 200 000 items; a near-linear one takes a few seconds.
-const LONG_LIST_SECONDS: f64 = 60.0;
+/// The number of items of the smaller of the two lists a growth test times.
+const SMALL_LIST: usize = 25_000;
+
+/// The factor by which the time of a list four times as long may exceed the time of the
+/// shorter one. A linear merge takes four times as long; a quadratic one sixteen times.
+const GROWTH_LIMIT: f64 = 12.0;
+
+/// Times the update of `SMALL_LIST` items and of four times as many, each as the best of
+/// three runs, and requires the longer list to take less than `GROWTH_LIMIT` times as long.
+fn assert_linear_growth(name: &str, change: fn(Vec<String>) -> Vec<String>) {
+    let best = |count: usize| {
+        (0..3)
+            .map(|_| timed_suite_update(count, change))
+            .fold(f64::MAX, f64::min)
+    };
+    let (small, large) = (best(SMALL_LIST), best(4 * SMALL_LIST));
+    let ratio = large / small;
+    println!(
+        "{name}: {SMALL_LIST} items {small:.4} s, {} items {large:.4} s, ratio {ratio:.2}",
+        4 * SMALL_LIST
+    );
+    assert!(ratio < GROWTH_LIMIT, "{name}: ratio {ratio:.2}");
+}
 
 #[test]
 fn a_long_list_is_emptied_in_near_linear_time() {
-    let (written, seconds) = timed_suite_update(200_000, |_| Vec::new());
-    assert_eq!(
-        written,
-        format!("<ApexTestSuite xmlns=\"{NAMESPACE}\">\n</ApexTestSuite>\n")
-    );
-    assert!(seconds < LONG_LIST_SECONDS, "{seconds} seconds");
+    assert_linear_growth("emptied", |_| Vec::new());
 }
 
 #[test]
 fn a_long_list_with_every_second_item_removed_is_updated_in_near_linear_time() {
-    let (written, seconds) =
-        timed_suite_update(200_000, |names| names.into_iter().step_by(2).collect());
-    let mut expected = format!("<ApexTestSuite xmlns=\"{NAMESPACE}\">\n");
-    for index in (0..200_000).step_by(2) {
-        expected.push_str(&format!("  <testClassName>C{index}</testClassName>\n"));
-    }
-    expected.push_str("</ApexTestSuite>\n");
-    assert_eq!(written, expected);
-    assert!(seconds < LONG_LIST_SECONDS, "{seconds} seconds");
+    assert_linear_growth("every second removed", |names| {
+        names.into_iter().step_by(2).collect()
+    });
+}
+
+#[test]
+fn a_long_list_with_as_many_items_inserted_is_updated_in_near_linear_time() {
+    assert_linear_growth("inserted", |mut names| {
+        let added = names.len();
+        names.extend((0..added).map(|index| format!("N{index}")));
+        names
+    });
+}
+
+#[test]
+fn a_long_list_with_every_item_replaced_is_updated_in_near_linear_time() {
+    assert_linear_growth("replaced", |names| {
+        (0..=names.len()).map(|index| format!("R{index}")).collect()
+    });
 }
 
 #[test]
@@ -961,4 +1000,131 @@ fn a_comment_above_a_removed_element_is_kept() {
         written,
         class("    <!-- about the name -->\n    <apiVersion>66.0</apiVersion>\n")
     );
+}
+
+/// A type whose root element has an attribute.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct Gadget {
+    #[serde(rename = "@kind")]
+    kind: String,
+    name: String,
+}
+
+static GADGET_FIELDS: [FieldDescriptor; 1] = [FieldDescriptor::new(
+    "name",
+    "name",
+    Presence::Required,
+    Multiplicity::One,
+    FieldTarget::Scalar(ScalarKind::String),
+)];
+static GADGET_DESCRIPTOR: TypeDescriptor = TypeDescriptor::new(
+    "Gadget",
+    Some("Gadget"),
+    TypeKind::MetadataComponent,
+    "tests::gadget",
+    "gadget",
+)
+.with_fields(&GADGET_FIELDS);
+
+impl Described for Gadget {
+    const DESCRIPTOR: &'static TypeDescriptor = &GADGET_DESCRIPTOR;
+}
+
+impl MetadataType for Gadget {
+    const METADATA_TYPE_NAME: &'static str = "Gadget";
+
+    fn api_name(&self) -> Option<&str> {
+        Some(&self.name)
+    }
+}
+
+#[test]
+fn an_attribute_of_the_root_the_type_declares_is_updated() {
+    let xml = format!(
+        "<Gadget xmlns=\"{NAMESPACE}\" kind=\"a\" extra=\"x\">\n  <!-- c -->\n  <name>n</name>\n</Gadget>\n"
+    );
+    let written = updated!(Gadget, &xml, |gadget| gadget.kind = "b".to_owned());
+    assert_eq!(written, xml.replace("kind=\"a\"", "kind=\"b\""));
+}
+
+#[test]
+fn a_document_parsed_with_larger_limits_is_updated_within_them() {
+    let depth = Limits::DEFAULT.max_depth() + 2;
+    let mut field = MLField::default();
+    for _ in 0..depth {
+        field = MLField {
+            related_field: Some(Box::new(field)),
+            ..MLField::default()
+        };
+    }
+    let mut definition = MLDataDefinition::default();
+    definition.join_fields.push(field);
+    let xml = definition.to_metadata_xml().expect("serializes");
+    assert!(Document::parse(&xml).is_err(), "deeper than the default");
+    let limits = Limits::DEFAULT.with_max_depth(2 * depth);
+    let mut document = Document::parse_within(&xml, &limits).expect("parses under larger limits");
+    assert_eq!(document.limits(), &limits);
+    let mut value: MLDataDefinition = document.read().expect("reads");
+    value.join_fields.push(MLField::default());
+    document.update(&value).expect("the update is accepted");
+    assert_eq!(document.limits(), &limits);
+    let read: MLDataDefinition = document.read().expect("reads");
+    assert_eq!(
+        read.to_metadata_xml().expect("serializes"),
+        value.to_metadata_xml().expect("serializes")
+    );
+}
+
+#[test]
+fn a_document_updated_twice_from_equal_documents_gives_equal_text() {
+    let xml = class(THREE_VERSIONS);
+    let results: Vec<String> = (0..2)
+        .map(|_| {
+            updated!(ApexClass, &xml, |class| {
+                class.package_versions.remove(0);
+                class.package_versions.push(version(9, 9));
+                class.package_versions[0].minor_number = 4;
+            })
+        })
+        .collect();
+    assert_eq!(results[0], results[1]);
+}
+
+/// Updates the document of an `ApexClass` that holds `body` with the class `change` makes and
+/// returns the error of the update, or the text of the result.
+fn try_update(body: &str, change: impl FnOnce(&mut ApexClass)) -> Result<String, UpdateError> {
+    let mut document = Document::parse(&class(body)).expect("the document parses");
+    let mut value: ApexClass = document.read().expect("the document reads");
+    change(&mut value);
+    document.update(&value)?;
+    Ok(document.to_xml())
+}
+
+#[test]
+fn a_text_that_does_not_read_back_as_written_is_still_written() {
+    let body = "    <apiVersion>66.0</apiVersion>\n";
+    let texts = [
+        ("an empty string", ""),
+        ("padding", "  padded\t"),
+        ("a line ending", "a\r\nb"),
+        ("a lone carriage return", "a\rb"),
+        ("whitespace only", " \n "),
+        ("a character reference", "a&#13;b"),
+    ];
+    let refused: Vec<String> = texts
+        .into_iter()
+        .filter_map(|(name, text)| {
+            let outcome = try_update(body, |class| class.full_name = Some(text.to_owned()));
+            outcome.err().map(|error| format!("{name}: {error:?}"))
+        })
+        .collect();
+    assert!(refused.is_empty(), "{refused:#?}");
+}
+
+#[test]
+fn an_empty_list_is_written() {
+    let body = "    <apiVersion>66.0</apiVersion>\n";
+    let written = try_update(body, |class| class.package_versions = Vec::new())
+        .expect("the update is accepted");
+    assert_eq!(written, class(body));
 }

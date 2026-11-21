@@ -472,7 +472,7 @@ const NO_FEATURE_LINE_CEILING: usize = MEASURED_NO_FEATURE_LINES * 11 / 10;
 /// descriptor for each module and feature), `prelude.rs` and the module roots such as
 /// `metadata/mod.rs` (a `mod` declaration for each module) are the part that grows with the
 /// number of types, modules and features.
-const MEASURED_NO_FEATURE_LINES: usize = 22_069;
+const MEASURED_NO_FEATURE_LINES: usize = 24_843;
 
 #[test]
 fn with_no_feature_on_the_crate_stays_under_its_line_ceiling() {

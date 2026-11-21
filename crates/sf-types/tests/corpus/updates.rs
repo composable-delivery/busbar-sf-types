@@ -11,7 +11,11 @@
 //!   there, and the root tag is the same, except for namespace declarations added to it that
 //!   the root of the value holds.
 //! - P5: every element the type does not declare (as `undeclared_elements` reports for the
-//!   document) that is not inside a removed or replaced element is still there.
+//!   document) that is not inside a removed or replaced element is still there. The fixtures
+//!   declare every element they hold, so a second pass gives P5 and P4 something to find: it
+//!   injects an undeclared element and a comment as the first children of the first child
+//!   element of the root that has a child element (of the root when none has), and both must be
+//!   there after the update unless the element that holds them was removed or replaced.
 //! - P6: updating the updated document with the value of the first gives a document that reads
 //!   as that value and, when the first update changed only the text of leaf elements, has the
 //!   text of the first document byte for byte.
@@ -39,15 +43,17 @@ use quick_xml::Reader;
 use crate::documents::texts;
 
 /// `(corpus, [documents, pairs, pairs whose update changed the text, comments checked,
-/// undeclared elements checked, pairs whose first update changed only leaf text])`: the
-/// documents that read, which P1 updates with their own value; the pairs P2, P3, P4, P5 and P6
-/// update; the pairs of them whose update changed the text of the document; the comments of the
-/// documents that P4 looked for in the result; the undeclared elements of the documents that
-/// P5 looked for in the result; and the pairs for which P6 compared the text byte for byte.
-const EXPECTED_TESTED: &[(&str, [usize; 6])] = &[
-    ("npsp-mdapi", [791, 779, 761, 11, 0, 336]),
-    ("npsp-source", [9648, 9636, 8686, 1226, 0, 6059]),
-    ("sdr", [599, 597, 487, 213, 0, 275]),
+/// undeclared elements checked, pairs whose first update changed only leaf text, injected
+/// undeclared elements checked, injected comments checked])`: the documents that read, which P1
+/// updates with their own value; the pairs P2, P3, P4, P5 and P6 update; the pairs of them whose
+/// update changed the text of the document; the comments of the documents that P4 looked for in
+/// the result; the undeclared elements of the documents that P5 looked for in the result; the
+/// pairs for which P6 compared the text byte for byte; the injected undeclared elements and
+/// comments looked for in the result of an update that kept the element holding them.
+const EXPECTED_TESTED: &[(&str, [usize; 8])] = &[
+    ("npsp-mdapi", [791, 779, 761, 11, 0, 336, 519, 519]),
+    ("npsp-source", [9648, 9636, 8686, 1226, 0, 6059, 8734, 8734]),
+    ("sdr", [599, 597, 487, 213, 0, 275, 488, 488]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property
@@ -87,8 +93,9 @@ fn items() -> Vec<Item> {
 #[derive(Default)]
 struct Run {
     /// `corpus -> [documents, pairs, pairs that changed the text, comments checked,
-    /// undeclared elements checked, pairs compared byte for byte by P6]`.
-    tested: BTreeMap<&'static str, [usize; 6]>,
+    /// undeclared elements checked, pairs compared byte for byte by P6, injected undeclared
+    /// elements checked, injected comments checked]`.
+    tested: BTreeMap<&'static str, [usize; 8]>,
     /// `(property, corpus, root, reason) -> details`, a detail being a path and, where it helps,
     /// an element path.
     failures: BTreeMap<(&'static str, &'static str, String, String), Vec<String>>,
@@ -111,6 +118,7 @@ fn refusal(error: &UpdateComponentError) -> String {
         UpdateComponentError::Update(UpdateError::Serialize(_)) => "serialize",
         UpdateComponentError::Update(UpdateError::RootMismatch { .. }) => "root mismatch",
         UpdateComponentError::Update(UpdateError::Serialized(_)) => "serialized",
+        UpdateComponentError::Update(UpdateError::NotApplied { .. }) => "not applied",
         UpdateComponentError::UnknownType { .. } => "unknown type",
         _ => "other",
     };
@@ -218,6 +226,7 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
     }
 
     kept_content(run, a, b, &detail);
+    injected_content(run, a, b, &detail);
 
     let written_root = b
         .component
@@ -343,6 +352,116 @@ fn kept_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
                 format!("{detail} at {path}"),
             );
         }
+    }
+}
+
+/// The `zz-mark` of the element that [`inject`] adds.
+const INJECTED_ELEMENT_MARK: u32 = 4_000_000_000;
+
+/// The text of the comment that [`inject`] adds.
+const INJECTED_COMMENT: &str = "zz-injected";
+
+/// The `zz-mark` of a start tag.
+fn mark_of(start: &quick_xml::events::BytesStart<'_>) -> Option<u32> {
+    start
+        .attributes()
+        .flatten()
+        .find(|a| a.key.as_ref() == MARK.as_bytes())
+        .and_then(|a| String::from_utf8_lossy(&a.value).parse().ok())
+}
+
+/// Returns the marked document `marked` with an undeclared element and a comment added as the
+/// first children of the first child element of the root that has a child element, or of the
+/// root when no child of the root has one, with the mark of the element that holds them. `None`
+/// when the root is an empty-element tag.
+fn inject(marked: &str) -> Option<(String, u32)> {
+    let (bom, body) = match marked.strip_prefix('\u{feff}') {
+        Some(rest) => ("\u{feff}", rest),
+        None => ("", marked),
+    };
+    let mut reader = Reader::from_str(body);
+    let mut depth = 0_usize;
+    // The end of the start tag of the root, and of the latest child element of the root.
+    let mut root: Option<(usize, u32)> = None;
+    let mut child: Option<(usize, u32)> = None;
+    let mut holder: Option<(usize, u32)> = None;
+    loop {
+        let event = reader.read_event().ok()?;
+        let to = usize::try_from(reader.buffer_position()).ok()?;
+        match event {
+            Event::Start(ref start) | Event::Empty(ref start) => {
+                let is_start = matches!(event, Event::Start(_));
+                if depth == 0 && is_start {
+                    root = Some((to, mark_of(start)?));
+                } else if depth == 1 && is_start {
+                    child = Some((to, mark_of(start)?));
+                } else if depth == 2 && child.is_some() {
+                    // The latest child of the root has a child element: it is the holder.
+                    holder = child;
+                    break;
+                }
+                if is_start {
+                    depth += 1;
+                }
+            }
+            Event::End(_) => depth = depth.saturating_sub(1),
+            Event::Eof => break,
+            _ => {}
+        }
+    }
+    let (at, id) = holder.or(root)?;
+    let added =
+        format!("<zzUndeclared {MARK}=\"{INJECTED_ELEMENT_MARK}\"/><!--{INJECTED_COMMENT}-->");
+    Some((
+        format!("{bom}{}{added}{}", body.get(..at)?, body.get(at..)?),
+        id,
+    ))
+}
+
+/// Checks P5 and the part of P4 about comments on a copy of `a` in which every element has an
+/// `id` attribute and which holds an injected undeclared element and an injected comment.
+fn injected_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
+    let Some((injected, holder)) = mark(&a.document.to_xml()).as_deref().and_then(inject) else {
+        return;
+    };
+    let Ok(mut document) = Document::parse(&injected) else {
+        run.fail(
+            "P5",
+            a,
+            "the document with injected content does not parse",
+            detail.to_owned(),
+        );
+        return;
+    };
+    if let Err(error) = update_component(&mut document, &*b.component) {
+        run.fail(
+            "P5",
+            a,
+            &format!("the injected {}", refusal(&error)),
+            detail.to_owned(),
+        );
+        return;
+    }
+    let after = facts(&document.to_xml());
+    let present: HashSet<u32> = after.elements.iter().filter_map(|e| e.id).collect();
+    // The holder is the root or an element the update may have removed or replaced.
+    if !present.contains(&holder) {
+        return;
+    }
+    let counts = run.tested.entry(a.corpus).or_default();
+    counts[6] += 1;
+    counts[7] += 1;
+    if !present.contains(&INJECTED_ELEMENT_MARK) {
+        run.fail(
+            "P5",
+            a,
+            "an injected undeclared element was lost",
+            detail.to_owned(),
+        );
+    }
+    let comment = (INJECTED_COMMENT.to_owned(), Some(holder));
+    if !after.comments.contains(&comment) {
+        run.fail("P4", a, "an injected comment was lost", detail.to_owned());
     }
 }
 
@@ -882,12 +1001,18 @@ fn p6_updating_with_the_value_of_another_and_back_restores_the_document() {
 
 #[test]
 fn the_documents_and_pairs_tested_are_pinned() {
-    let computed: Vec<(String, [usize; 6])> = RUN
+    let computed: Vec<(String, [usize; 8])> = RUN
         .tested
         .iter()
         .map(|(corpus, &counts)| ((*corpus).to_owned(), counts))
         .collect();
-    let pinned: Vec<(String, [usize; 6])> = EXPECTED_TESTED
+    for (corpus, counts) in &computed {
+        assert!(
+            counts[6] > 0 && counts[7] > 0,
+            "{corpus}: the injected content was looked for in no result: {counts:?}"
+        );
+    }
+    let pinned: Vec<(String, [usize; 8])> = EXPECTED_TESTED
         .iter()
         .map(|&(corpus, counts)| (corpus.to_owned(), counts))
         .collect();

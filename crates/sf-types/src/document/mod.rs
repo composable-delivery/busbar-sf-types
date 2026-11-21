@@ -72,7 +72,10 @@ use std::str::FromStr;
 /// [`FromStr`] is [`parse`](Self::parse). [`Debug`](fmt::Debug) writes the name of the root
 /// element and the number of nodes and nothing of the content, so formatting a document into
 /// a log does not write the document there.
-#[derive(Clone, PartialEq, Eq)]
+///
+/// Two documents are equal when they hold the same nodes. The [`Limits`] a document was parsed
+/// under, which [`limits`](Self::limits) returns, are not compared.
+#[derive(Clone)]
 pub struct Document {
     /// Whether the text starts with a UTF-8 byte-order mark.
     bom: bool,
@@ -81,7 +84,20 @@ pub struct Document {
     /// The nodes outside the root element, and the root element, in document order.
     top: Vec<NodeId>,
     root: NodeId,
+    /// The limits the text was parsed under, which an update keeps the document within.
+    limits: Limits,
 }
+
+impl PartialEq for Document {
+    fn eq(&self, other: &Self) -> bool {
+        self.bom == other.bom
+            && self.root == other.root
+            && self.top == other.top
+            && self.nodes == other.nodes
+    }
+}
+
+impl Eq for Document {}
 
 impl Document {
     /// Parses `xml` under [`Limits::DEFAULT`].
@@ -116,7 +132,17 @@ impl Document {
             nodes: builder.nodes,
             top: builder.top,
             root,
+            limits: *limits,
         })
+    }
+
+    /// Returns the limits the document was parsed under.
+    ///
+    /// [`parse`](Self::parse) and [`FromStr`] use [`Limits::DEFAULT`]. [`update`](Self::update)
+    /// reads the serialized texts under these limits and refuses a result that passes them.
+    #[must_use]
+    pub const fn limits(&self) -> &Limits {
+        &self.limits
     }
 
     /// Returns the text of the document, identical byte for byte to the text parsed.
@@ -221,56 +247,102 @@ impl Document {
     ///   a run of unmatched items of `base` and a run of unmatched items of `new` of the same
     ///   length are paired in order and each pair is merged: the attributes and the text
     ///   change in place, and the child elements are merged by these same rules. Runs of
-    ///   different lengths are removed and inserted.
+    ///   different lengths are removed and inserted. Pairing by position means that content
+    ///   the document holds and `T` does not declare stays in the item at its position, which
+    ///   is not always the item it was written for: when two items swap their keys and the
+    ///   two runs have the same length, each item keeps its undeclared content and takes the
+    ///   other's key.
     /// - An element that is a leaf in `base` and has children in `new`, or the reverse, is
     ///   merged in place when the document's element holds a child element or a comment, so
     ///   that the content `T` does not declare stays; otherwise it is replaced.
     ///
+    /// The attributes of an element are merged one at a time, and the attributes of the root
+    /// element like those of any element, except for the namespace declarations. An attribute
+    /// of the document that `base` does not have is content `T` does not declare, and stays
+    /// when the element is merged in place, when its text changes and when it is replaced:
+    /// the replacement keeps it after the attributes of `new`. Attributes of the XML Schema
+    /// instance namespace, such as `xsi:type` and `xsi:nil`, are matched by their local name,
+    /// whatever prefix each of the three documents binds to that namespace, and are written
+    /// with the prefix the document binds, or with the prefix of `new` and a declaration on
+    /// the root when it binds none.
+    ///
     /// An item is removed with the whitespace that precedes it, so a removal leaves no blank
-    /// line. A new item is inserted after a copy of the whitespace that precedes its
-    /// neighbour, after the element that precedes it in the order of the serialized value, or
-    /// before the first child element when no element of a preceding name exists, or after the
-    /// last comment or run of text of a parent that holds no child element. An inserted
-    /// subtree is laid out in the style of the document: the line ending and the indentation
-    /// unit are taken from the whitespace before the neighbour and the depth of the parent,
-    /// and each level of the subtree is one unit deeper.
+    /// line. A new item is inserted after a copy of the last line of the whitespace that
+    /// precedes its neighbour, at most 4 096 bytes of it, after the element that precedes it
+    /// in the order of the serialized value, or before the first child element when no
+    /// element of a preceding name exists, or after the last comment or run of text of a
+    /// parent that holds no child element. An inserted subtree is laid out in the style of
+    /// the document: the line ending and the indentation unit are taken from the whitespace
+    /// before the neighbour and the depth of the parent, and each level of the subtree is one
+    /// unit deeper.
     ///
     /// When the line ending or the unit cannot be taken from the document, the insert is
     /// written on lines of its own with the line ending of the whitespace before the
     /// neighbour or else the first line ending that occurs in the document, and a unit of
     /// four spaces, the indentation Salesforce writes, at the depth of the parent plus one.
-    /// This happens when the whitespace before the neighbour has no line ending or an
-    /// indentation that is not a whole number of units for its depth, and when the parent
-    /// holds no child element and no text and either holds only whitespace or has whitespace
-    /// before its last comment. The closing tag of a parent that had no child element is
-    /// then put on a line of its own at the indentation of the parent. A document that has no
-    /// line ending anywhere, and a parent that holds text or a comment with no whitespace
-    /// before it, keep the serializer's compact form for the insert. The subtree of a replaced
-    /// element follows the same layout, below the whitespace that stood before the element,
-    /// which is kept.
+    /// This happens when the whitespace before the neighbour has no line ending, an
+    /// indentation that is not a whole number of units for its depth or a unit longer than 16
+    /// bytes, and when the parent holds no child element and no text and either holds only
+    /// whitespace or has whitespace before its last comment. The closing tag of a parent that
+    /// had no child element is then put on a line of its own at the indentation of the
+    /// parent. A document that has no line ending anywhere, and a parent that holds text or a
+    /// comment with no whitespace before it, keep the serializer's compact form for the
+    /// insert. The subtree of a replaced element follows the same layout, below the
+    /// whitespace that stood before the element, which is kept. The size of the result is
+    /// therefore at most the sizes of the document and of the serialized value, and, for each
+    /// element inserted or replaced, a line ending and an indentation of at most 16 bytes for
+    /// each level of its depth. Two runs of text that a removal leaves side by side become
+    /// one.
     ///
-    /// An inserted element takes the namespace prefix of the root element of the document, if
-    /// the root has one. Two runs of text that a removal leaves side by side become one.
+    /// The name of an inserted element is written in the namespace that the document uses for
+    /// the elements of the type. It has no prefix when the root element of the document has
+    /// the default namespace that the root element of the serialized value declares. Otherwise
+    /// it has the prefix that the root element of the document binds to that namespace, the
+    /// prefix of the name of the root first. When the document does not use that namespace at
+    /// all, because the root has no `xmlns`, another default namespace or a prefix of another
+    /// namespace, the name is written as the name of the root is, with the same prefix or
+    /// none.
     ///
-    /// The name and attributes of the root element are kept, except that a namespace
-    /// declaration is added to it when a changed element uses a prefix that the root does not
-    /// declare, or when the value of an `xsi:type` attribute, whatever prefix the document
-    /// binds to the XML Schema instance namespace, uses one.
+    /// The name and attributes of the root element are kept, and its declared attributes are
+    /// merged. A prefix resolves where it is written. An attribute of the XML Schema instance
+    /// namespace takes the prefix that the document binds to that namespace at its element.
+    /// When the document binds none there, the prefix of the serialized value is declared on
+    /// the root, and the same holds for the prefix in the value of a written `xsi:type`
+    /// attribute, when the root of the serialized value declares it. A declaration of such a
+    /// prefix on the path from the root to the element that binds it to another namespace
+    /// makes the update fail with [`UpdateError::Namespace`].
     ///
-    /// The result is built apart from the document. It replaces the document only when it
-    /// reads as `T` and serializes to what `value` serializes to, so after `Ok` the document
-    /// reads as a value that serializes to the same text as `value`, and the document equals
-    /// the document parsed from its own text. Updating a document with the value it reads
-    /// leaves [`to_xml`](Self::to_xml) unchanged, and updating it twice with one value is the
-    /// same as updating it once. The document is unchanged when the call returns an error.
+    /// The result is built apart from the document and checked before it replaces the
+    /// document:
+    ///
+    /// - The merge counts the comments, processing instructions, elements and attributes it
+    ///   removes and the ones it adds, and the result must hold as many of each as the
+    ///   document, less the removed, plus the added. Content of the document that the merge
+    ///   did not remove, whether `T` declares it or not, is therefore in the result.
+    /// - The result must be within the [`Limits`] the document was parsed under, which
+    ///   [`limits`](Self::limits) returns: the length of its text, its nodes, its depth, its
+    ///   names and its attributes for each element. The counts are made in one pass over the
+    ///   nodes, without serializing the result.
+    /// - The result must read as `T` and serialize to what `value` serializes to. When `value`
+    ///   does not serialize to what it reads back as, for instance because of a carriage
+    ///   return in a text, the result must serialize to what the serialized value reads back
+    ///   as.
+    ///
+    /// After `Ok` the document reads as a value that serializes to the same text as `value`,
+    /// and the document equals the document parsed from its own text. Updating a document
+    /// with the value it reads leaves [`to_xml`](Self::to_xml) unchanged, and updating it
+    /// twice with one value is the same as updating it once. The document is unchanged when
+    /// the call returns an error. The result does not depend on the hash values that the
+    /// merge compares items by, which are made with a random state for each update.
     ///
     /// At its peak an update holds four trees: the document, the copy that the merge changes
     /// and replaces the document with, and the trees parsed from the two serialized texts. The
-    /// two parsed trees are read under [`Limits::DEFAULT`], so each has at most
+    /// two parsed trees are read under the limits of the document, so each has at most
     /// [`max_nodes`](Limits::max_nodes) nodes, and the copy has the nodes of the document plus
-    /// the nodes the merge adds, which no limit is checked against. When the merge ends it
-    /// moves the nodes of the copy into a second list, so for that step the node list of the
-    /// copy is held twice, and the nodes the merge removed are freed there.
+    /// the nodes the merge adds, which its limits are checked against when the merge ends.
+    /// When the merge ends it moves the nodes of the copy into a second list, so for that step
+    /// the node list of the copy is held twice, and the nodes the merge removed are freed
+    /// there.
     ///
     /// # Examples
     ///
@@ -300,10 +372,13 @@ impl Document {
     /// Returns [`UpdateError::RootMismatch`] when the local name of the root element is not
     /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), [`UpdateError::Read`] when
     /// the document does not read as `T`, [`UpdateError::Serialize`] when a value does not
-    /// serialize, [`UpdateError::Serialized`] when the serialized text is not a document
-    /// this crate reads, for instance because it is nested deeper than
-    /// [`Limits::DEFAULT`] allows, and [`UpdateError::NotApplied`] when the result does not
-    /// read back as the value.
+    /// serialize, [`UpdateError::Serialized`] when a serialized text is not a document
+    /// that [`parse_within`](Self::parse_within) reads under the limits of the document, for
+    /// instance because it is nested deeper than they allow, [`UpdateError::Namespace`]
+    /// when a prefix the update writes is bound to another namespace in the document,
+    /// [`UpdateError::ExceedsLimits`] when the result passes the limits of the document, and
+    /// [`UpdateError::NotApplied`] when the result lost content of the document that the
+    /// merge did not remove, or does not read back as the value.
     pub fn update<T: MetadataType>(&mut self, value: &T) -> Result<(), UpdateError> {
         if self.root_local_name() != T::XML_ROOT_ELEMENT {
             return Err(UpdateError::RootMismatch {
@@ -313,7 +388,7 @@ impl Document {
         let current: T = self.read().map_err(UpdateError::Read)?;
         let base = current.to_metadata_xml().map_err(UpdateError::Serialize)?;
         let new = value.to_metadata_xml().map_err(UpdateError::Serialize)?;
-        self.update_with(&base, &new, |result| {
+        self.update_texts(&base, &new, |result| {
             result.read::<T>().ok()?.to_metadata_xml().ok()
         })
     }

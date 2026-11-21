@@ -303,8 +303,11 @@ pub fn parse_component_strict(
 /// the component type's, [`UpdateError::Read`] when the document does not read as the type,
 /// [`UpdateError::Serialize`] when a value does not serialize,
 /// [`UpdateError::Serialized`] when the serialized component is not a document this crate
-/// reads, and [`UpdateError::NotApplied`] when the result does not read back as the
-/// component. The document is unchanged when an error is returned.
+/// reads, [`UpdateError::Namespace`] when a prefix declaration or an attribute the update
+/// writes is bound to another namespace in the document, [`UpdateError::ExceedsLimits`] when
+/// the result passes the [`Limits`](crate::document::Limits) the document was parsed under,
+/// and [`UpdateError::NotApplied`] when the result lost content of the document or does not
+/// read back as the component. The document is unchanged when an error is returned.
 pub fn update_component(
     document: &mut Document,
     component: &dyn DynComponent,
@@ -333,7 +336,7 @@ pub fn update_component(
         .erased_to_metadata_xml()
         .map_err(UpdateError::Serialize)?;
     document
-        .update_with(&base, &new, |result| {
+        .update_texts(&base, &new, |result| {
             read_component(&root, result)
                 .ok()?
                 .erased_to_metadata_xml()

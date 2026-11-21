@@ -10,7 +10,7 @@ use busbar_sf_types::metadata::lwc::{
     LightningComponentBundle, TargetConfig, TargetConfigProperty,
 };
 use busbar_sf_types::metadata::objects::CustomObjectTranslation;
-use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::traits::{XmlError, XmlSerializable};
 
 /// A bundle with two properties that carry only attributes, and `objects` after them.
 const BUNDLE_WITH_PROPERTIES: &str =
@@ -97,7 +97,13 @@ fn an_integer_under_a_boolean_root_is_not_a_boolean() {
         xml.contains("<value>-1</value>"),
         "the fixture holds -1: {xml}"
     );
-    assert!(FeatureParameterBoolean::from_metadata_xml(&xml).is_err());
+    // The same document with a boolean reads, so the integer is what the reader refuses.
+    let boolean = xml.replace("<value>-1</value>", "<value>true</value>");
+    let read = FeatureParameterBoolean::from_metadata_xml(&boolean).expect("a boolean reads");
+    assert_eq!(read.value, Some(true));
+    let error =
+        FeatureParameterBoolean::from_metadata_xml(&xml).expect_err("an integer is not a boolean");
+    assert!(matches!(error, XmlError::Deserialize(_)), "{error:?}");
 }
 
 #[test]
@@ -280,10 +286,34 @@ fn an_attribute_removed_and_one_added_are_updated_in_place() {
     property.description = None;
     document.update(&value).expect("the update is accepted");
     let text = document.to_xml();
-    assert!(text.contains(r#"default="Upgrade""#), "{text}");
-    assert!(!text.contains("Select Change Types"), "{text}");
+    assert_eq!(
+        text,
+        BUNDLE_WITH_PROPERTIES
+            .replace(
+                r#" description="Select Change Types to display by entering semicolon separated values. For example, Upgrade;Downgrade;Custom Type.""#,
+                ""
+            )
+            .replace(r#"type="String"/>"#, r#"type="String" default="Upgrade"/>"#)
+    );
     let read: LightningComponentBundle = document.read().expect("the result reads");
     assert_eq!(read, value);
+}
+
+#[test]
+fn an_optional_list_that_is_present_and_empty_is_updated() {
+    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES).expect("it parses");
+    let mut value: LightningComponentBundle = document.read().expect("it reads");
+    let config = &mut value
+        .target_configs
+        .as_mut()
+        .expect("configs")
+        .target_config[0];
+    config.property = Some(Vec::new());
+    document.update(&value).expect("the update is accepted");
+    let read: LightningComponentBundle = document.read().expect("the result reads");
+    let config = &read.target_configs.expect("configs").target_config[0];
+    assert!(config.property.as_ref().is_none_or(Vec::is_empty));
+    assert!(!document.to_xml().contains("<property"));
 }
 
 #[test]
