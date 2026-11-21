@@ -26,6 +26,42 @@ pub enum XmlError {
 }
 
 pub use crate::component::MetadataType;
+use crate::component::XsiNamespaces;
+use crate::document::{scan, Limits, Sink, Token};
+
+/// Whether the serialized text `xml` holds an attribute named with the prefix `xsi`, and
+/// whether the value of an `xsi:type` attribute uses the prefix `xsd`.
+///
+/// The text is scanned, so the characters of a text value or an attribute value other than
+/// `xsi:type` are not taken for an attribute.
+fn xsi_use(xml: &str) -> Result<(bool, bool), XmlError> {
+    #[derive(Default)]
+    struct Use {
+        xsi: bool,
+        xsd: bool,
+    }
+    impl Sink for Use {
+        type Error = XmlError;
+
+        fn token(&mut self, token: Token<'_>, _offset: usize) -> Result<(), XmlError> {
+            let Token::Open { start, .. } = token else {
+                return Ok(());
+            };
+            for attribute in start.attributes().flatten() {
+                if attribute.key.as_ref().starts_with(b"xsi:") {
+                    self.xsi = true;
+                    if attribute.key.as_ref() == b"xsi:type" {
+                        self.xsd |= attribute.value.starts_with(b"xsd:");
+                    }
+                }
+            }
+            Ok(())
+        }
+    }
+    let mut found = Use::default();
+    scan(xml, &Limits::DEFAULT, &mut found).map_err(|e| XmlError::Serialize(Box::new(e)))?;
+    Ok((found.xsi, found.xsd))
+}
 
 /// The namespace that the `xsi` prefix of `xsi:type` and `xsi:nil` stands for.
 const XSI_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema-instance";
@@ -90,11 +126,18 @@ pub trait XmlSerializable: MetadataType {
                     .into(),
                 )
             })?;
-        let namespaces = if Self::DECLARES_XSI_NAMESPACES {
-            format!(" xmlns:xsi=\"{XSI_NAMESPACE}\" xmlns:xsd=\"{XSD_NAMESPACE}\"")
-        } else {
-            String::new()
+        let (xsi, xsd) = match Self::XSI_NAMESPACES {
+            XsiNamespaces::Always => (true, true),
+            XsiNamespaces::WhenUsed => xsi_use(&xml)?,
+            _ => (false, false),
         };
+        let mut namespaces = String::new();
+        if xsi {
+            namespaces.push_str(&format!(" xmlns:xsi=\"{XSI_NAMESPACE}\""));
+        }
+        if xsd {
+            namespaces.push_str(&format!(" xmlns:xsd=\"{XSD_NAMESPACE}\""));
+        }
         Ok(format!(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<{root} xmlns=\"http://soap.sforce.com/2006/04/metadata\"{namespaces}{after_name}",
             root = Self::XML_ROOT_ELEMENT

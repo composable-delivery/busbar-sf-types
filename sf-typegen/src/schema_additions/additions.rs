@@ -160,7 +160,7 @@ impl Default for SchemaAdditions {
 #[non_exhaustive]
 pub enum AdditionsReadError {
     /// The text is not JSON, or is not additions: a key is missing, unknown or of another type.
-    #[error("not a schema additions file: {0}")]
+    #[error("not a schema additions file")]
     Json(#[from] serde_json::Error),
     /// The file is of a format this crate does not read.
     #[error("the additions file has format {found}, and this crate reads format {supported}")]

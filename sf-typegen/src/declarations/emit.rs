@@ -54,11 +54,12 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
 
 /// The names in [`HAND_WRITTEN_MODULES`] whose `pub mod` the generated `lib.rs` gates on a
 /// Cargo feature, each with the feature.
-const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[
-    ("dyn_component", "dyn-component"),
-    ("registry", "registry"),
-    ("xsi_value", "custommetadata"),
-];
+const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] =
+    &[("dyn_component", "dyn-component"), ("registry", "registry")];
+
+/// The hand-written module that holds `XsiValue`, which the generated `lib.rs` gates on the
+/// Cargo features of the types that hold an `XsiValue` field.
+const XSI_VALUE_MODULE: &str = "xsi_value";
 
 /// The file the generator writes beside the hand-written `dyn_component.rs`, which declares it
 /// as its child module `parser`.
@@ -110,7 +111,42 @@ struct Emitter<'m> {
     modules: BTreeMap<String, Vec<TypeId>>,
     /// The types that hold a [`ScalarKind::XsiValue`] field, directly or through the fields of
     /// other types.
-    xsi_holders: BTreeSet<TypeId>,
+    xsi_holders: BTreeMap<TypeId, XsiPolicy>,
+}
+
+/// The text a JSON Schema pattern admits for a `Decimal` field: an optional sign, digits with
+/// an optional fraction (`1.5`, `1.`, `.5`), and an optional exponent.
+///
+/// The `Decimal` of the generated crate reads and writes text (`rust_decimal`'s `serde-str`
+/// feature), so its schema is a string. The pattern is narrower than the text `Decimal` reads,
+/// which also takes `_` separators, and wider than it where `Decimal` refuses a value for its
+/// size: more than 28 fractional digits, or a value over 96 bits.
+const DECIMAL_PATTERN: &str = r"^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$";
+
+/// The `#[schemars(…)]` attribute of a field of the kind [`ScalarKind::Decimal`], which gives
+/// the field's schema as text instead of the schema `schemars` has for `Decimal`, a string or a
+/// number. The attribute is `None` for a field of another kind.
+///
+/// A field that does not repeat also states [`DECIMAL_PATTERN`].
+fn decimal_schema(field: &Field) -> Option<TokenStream> {
+    if field.target != Target::Scalar(ScalarKind::Decimal) {
+        return None;
+    }
+    let mut text = "String".to_owned();
+    if field.boxed {
+        text = format!("Box<{text}>");
+    }
+    text = match field.multiplicity {
+        Multiplicity::One => text,
+        Multiplicity::List => format!("Vec<{text}>"),
+        Multiplicity::Map => format!("std::collections::BTreeMap<String, {text}>"),
+    };
+    if field.presence == Presence::Optional {
+        text = format!("Option<{text}>");
+    }
+    let pattern = (field.multiplicity == Multiplicity::One)
+        .then(|| quote! { , regex(pattern = #DECIMAL_PATTERN) });
+    Some(quote! { #[cfg_attr(feature = "schemars", schemars(with = #text #pattern))] })
 }
 
 /// Whether `field` is one `XsiValue`, which the XML reader would read as `None` for an element
@@ -121,23 +157,51 @@ fn holds_one_xsi_value(field: &Field) -> bool {
         && field.target == Target::Scalar(ScalarKind::XsiValue)
 }
 
-/// The types of `model` that can hold an `XsiValue`: a struct with a field of that kind, or
-/// with a field of a type that can hold one.
-pub(super) fn xsi_holders(model: &Model) -> BTreeSet<TypeId> {
-    let mut holders = BTreeSet::new();
+/// When the document of a type declares the `xsi` and `xsd` namespaces; the variants are those
+/// of `XsiNamespaces` in the generated crate, in the order of how much they declare.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) enum XsiPolicy {
+    /// `XsiNamespaces::WhenUsed`: the type holds an `XsiValue` an omissions entry declares.
+    WhenUsed,
+    /// `XsiNamespaces::Always`: the type holds an `XsiValue` of [`XSI_VALUE_FIELDS`].
+    Always,
+}
+
+impl XsiPolicy {
+    fn variant(self) -> &'static str {
+        match self {
+            Self::WhenUsed => "WhenUsed",
+            Self::Always => "Always",
+        }
+    }
+}
+
+/// The types of `model` that can hold an `XsiValue`, each with its policy: a struct with a
+/// field of that kind, or with a field of a type that can hold one. A type is
+/// [`XsiPolicy::Always`] when any `XsiValue` it holds is one of [`XSI_VALUE_FIELDS`].
+pub(super) fn xsi_holders(model: &Model) -> BTreeMap<TypeId, XsiPolicy> {
+    let mut holders: BTreeMap<TypeId, XsiPolicy> = BTreeMap::new();
     loop {
-        let before = holders.len();
+        let before = holders.clone();
         for id in 0..model.types.len() {
-            let holds = model.fields(id).iter().any(|f| match f.target {
-                Target::Scalar(ScalarKind::XsiValue) => true,
-                Target::Type(target) => holders.contains(&target),
-                Target::Scalar(_) | Target::Untyped(..) => false,
-            });
-            if holds {
-                holders.insert(id);
+            let policy = model
+                .fields(id)
+                .iter()
+                .filter_map(|f| match f.target {
+                    Target::Scalar(ScalarKind::XsiValue) => Some(if f.xsi_always {
+                        XsiPolicy::Always
+                    } else {
+                        XsiPolicy::WhenUsed
+                    }),
+                    Target::Type(target) => holders.get(&target).copied(),
+                    Target::Scalar(_) | Target::Untyped(..) => None,
+                })
+                .max();
+            if let Some(policy) = policy {
+                holders.insert(id, policy);
             }
         }
-        if holders.len() == before {
+        if holders == before {
             return holders;
         }
     }
@@ -196,6 +260,23 @@ impl<'m> Emitter<'m> {
         self.features.of_category(&t.feature).to_owned()
     }
 
+    /// The Cargo features of the types that have a field of the kind [`ScalarKind::XsiValue`]:
+    /// the module of `XsiValue` is compiled when any of them is enabled.
+    fn xsi_value_features(&self) -> BTreeSet<String> {
+        self.model
+            .types
+            .iter()
+            .enumerate()
+            .filter(|(id, _)| {
+                self.model
+                    .fields(*id)
+                    .iter()
+                    .any(|field| field.target == Target::Scalar(ScalarKind::XsiValue))
+            })
+            .map(|(_, t)| self.feature(t))
+            .collect()
+    }
+
     fn files(&self) -> BTreeMap<PathBuf, String> {
         let mut all: BTreeSet<String> = BTreeSet::new();
         for module in self.modules.keys() {
@@ -228,7 +309,10 @@ impl<'m> Emitter<'m> {
         }
         let mut lib = self.children("", &all);
         lib.extend(self.root_re_exports());
-        files.insert(PathBuf::from("lib.rs"), render(lib_rs(lib)));
+        files.insert(
+            PathBuf::from("lib.rs"),
+            render(lib_rs(lib, &self.xsi_value_features())),
+        );
         files.insert(
             PathBuf::from("descriptor_table.rs"),
             render(self.descriptor_table()),
@@ -516,7 +600,8 @@ impl<'m> Emitter<'m> {
                         let text = format!(" {text}");
                         quote! { #[doc = #text] }
                     });
-                    quote! { #field_doc #serde pub #field: #ty }
+                    let schema = decimal_schema(f);
+                    quote! { #field_doc #serde #schema pub #field: #ty }
                 });
                 let default = t.default.then(|| quote! { , Default });
                 let attributes: Vec<&str> = self
@@ -629,8 +714,9 @@ impl<'m> Emitter<'m> {
             .clone()
             .unwrap_or_else(|| t.rust_name.clone());
         let mut tokens = TokenStream::new();
-        let xsi = self.xsi_holders.contains(&id).then(|| {
-            quote! { const DECLARES_XSI_NAMESPACES: bool = true; }
+        let xsi = self.xsi_holders.get(&id).map(|policy| {
+            let variant = format_ident!("{}", policy.variant());
+            quote! { const XSI_NAMESPACES: crate::component::XsiNamespaces = crate::component::XsiNamespaces::#variant; }
         });
         let read = |wire: &str| {
             self.model
@@ -877,9 +963,13 @@ impl<'m> Emitter<'m> {
     }
 }
 
-fn lib_rs(children: TokenStream) -> TokenStream {
+fn lib_rs(children: TokenStream, xsi_value_features: &BTreeSet<String>) -> TokenStream {
     let hand_written = HAND_WRITTEN_MODULES.iter().map(|name| {
         let module = ident(name);
+        if *name == XSI_VALUE_MODULE && !xsi_value_features.is_empty() {
+            let features = xsi_value_features.iter();
+            return quote! { #[cfg(any(#(feature = #features),*))] pub mod #module; };
+        }
         match GATED_HAND_WRITTEN_MODULES
             .iter()
             .find(|(gated, _)| gated == name)

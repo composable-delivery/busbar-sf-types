@@ -176,7 +176,7 @@ list = false
 
 [[type.element]]
 name = "value"
-type = "string"
+type = "XsiValue"
 optional = true
 list = false
 

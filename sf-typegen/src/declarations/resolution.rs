@@ -126,6 +126,9 @@ pub(super) struct Program {
     /// The members that are XML attributes rather than child elements, each as the name of
     /// the type that holds it and the member's name.
     pub attributes: BTreeSet<(String, String)>,
+    /// The members the omissions declare as `XsiValue`, each as the name of the type that
+    /// holds it and the member's name.
+    pub xsi_values: BTreeSet<(String, String)>,
     by_path: BTreeMap<PathBuf, FileId>,
     roots: Vec<SourceRoot>,
 }
@@ -172,6 +175,7 @@ impl Program {
         let mut program = Self {
             files,
             attributes: BTreeSet::new(),
+            xsi_values: BTreeSet::new(),
             by_path,
             roots,
         };

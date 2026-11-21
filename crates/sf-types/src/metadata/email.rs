@@ -528,6 +528,13 @@ pub struct EmailTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub api_version: Option<crate::Decimal>,
     #[serde(rename = "attachedDocuments", default)]
     pub attached_documents: Vec<String>,

@@ -86,12 +86,26 @@ pub struct EclairMap {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub bounding_box_bottom: Option<crate::Decimal>,
     #[serde(
         rename = "boundingBoxLeft",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub bounding_box_left: Option<crate::Decimal>,
     #[serde(
@@ -100,12 +114,26 @@ pub struct EclairMap {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub bounding_box_right: Option<crate::Decimal>,
     #[serde(
         rename = "boundingBoxTop",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub bounding_box_top: Option<crate::Decimal>,
     #[serde(rename = "mapLabel", default, skip_serializing_if = "Option::is_none")]

@@ -164,19 +164,15 @@ fn main() -> Result<()> {
     if options.additions.is_file() {
         let text = std::fs::read_to_string(&options.additions)
             .with_context(|| format!("reading {}", options.additions.display()))?;
-        let additions = SchemaAdditions::from_json(&text).with_context(|| {
-            format!(
-                "{} is not a schema additions file",
-                options.additions.display()
-            )
-        })?;
+        let additions = SchemaAdditions::from_json(&text)
+            .with_context(|| format!("parsing {}", options.additions.display()))?;
         sources = sources.with_additions(additions);
     }
     if options.omissions.is_file() {
         let text = std::fs::read_to_string(&options.omissions)
             .with_context(|| format!("reading {}", options.omissions.display()))?;
         let omissions = Omissions::from_toml(&text)
-            .with_context(|| format!("{} is not an omissions file", options.omissions.display()))?;
+            .with_context(|| format!("parsing {}", options.omissions.display()))?;
         sources = sources.with_omissions(omissions);
     }
     sources = sources.with_requirement_files(

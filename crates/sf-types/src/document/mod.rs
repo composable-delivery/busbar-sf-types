@@ -53,6 +53,8 @@ pub(crate) use scan::{scan, Sink, Token};
 use crate::component::MetadataType;
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use node::{Builder, Kind, Node, NodeId};
+use std::fmt;
+use std::str::FromStr;
 
 /// A metadata document held as a lossless tree of its XML.
 ///
@@ -63,9 +65,14 @@ use node::{Builder, Kind, Node, NodeId};
 ///
 /// [`parse`](Self::parse) builds one in a single pass over the text and checks [`Limits`] on
 /// the way. The tree is held in a flat list, so a deep document costs heap and no call stack,
-/// in [`parse`](Self::parse), [`to_xml`](Self::to_xml), [`update`](Self::update), `Drop`,
-/// `Clone` and `Debug` alike.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// in [`parse`](Self::parse), [`to_xml`](Self::to_xml), [`update`](Self::update), `Drop`
+/// and `Clone` alike.
+///
+/// [`Display`](fmt::Display) writes the text of [`to_xml`](Self::to_xml), and
+/// [`FromStr`] is [`parse`](Self::parse). [`Debug`](fmt::Debug) writes the name of the root
+/// element and the number of nodes and nothing of the content, so formatting a document into
+/// a log does not write the document there.
+#[derive(Clone, PartialEq, Eq)]
 pub struct Document {
     /// Whether the text starts with a UTF-8 byte-order mark.
     bom: bool,
@@ -226,11 +233,24 @@ impl Document {
     /// last comment or run of text of a parent that holds no child element. An inserted
     /// subtree is laid out in the style of the document: the line ending and the indentation
     /// unit are taken from the whitespace before the neighbour and the depth of the parent,
-    /// and each level of the subtree is one unit deeper. When there is no whitespace before
-    /// the neighbour, or its indentation is not a whole number of units for its depth, the
-    /// subtree is written in the serializer's compact form. An inserted element takes the
-    /// namespace prefix of the root element of the document, if the root has one. Two runs of
-    /// text that a removal leaves side by side become one.
+    /// and each level of the subtree is one unit deeper.
+    ///
+    /// When the line ending or the unit cannot be taken from the document, the insert is
+    /// written on lines of its own with the line ending of the whitespace before the
+    /// neighbour or else the first line ending that occurs in the document, and a unit of
+    /// four spaces, the indentation Salesforce writes, at the depth of the parent plus one.
+    /// This happens when the whitespace before the neighbour has no line ending or an
+    /// indentation that is not a whole number of units for its depth, and when the parent
+    /// holds no child element and no text and either holds only whitespace or has whitespace
+    /// before its last comment. The closing tag of a parent that had no child element is
+    /// then put on a line of its own at the indentation of the parent. A document that has no
+    /// line ending anywhere, and a parent that holds text or a comment with no whitespace
+    /// before it, keep the serializer's compact form for the insert. The subtree of a replaced
+    /// element follows the same layout, below the whitespace that stood before the element,
+    /// which is kept.
+    ///
+    /// An inserted element takes the namespace prefix of the root element of the document, if
+    /// the root has one. Two runs of text that a removal leaves side by side become one.
     ///
     /// The name and attributes of the root element are kept, except that a namespace
     /// declaration is added to it when a changed element uses a prefix that the root does not
@@ -243,6 +263,14 @@ impl Document {
     /// the document parsed from its own text. Updating a document with the value it reads
     /// leaves [`to_xml`](Self::to_xml) unchanged, and updating it twice with one value is the
     /// same as updating it once. The document is unchanged when the call returns an error.
+    ///
+    /// At its peak an update holds four trees: the document, the copy that the merge changes
+    /// and replaces the document with, and the trees parsed from the two serialized texts. The
+    /// two parsed trees are read under [`Limits::DEFAULT`], so each has at most
+    /// [`max_nodes`](Limits::max_nodes) nodes, and the copy has the nodes of the document plus
+    /// the nodes the merge adds, which no limit is checked against. When the merge ends it
+    /// moves the nodes of the copy into a second list, so for that step the node list of the
+    /// copy is held twice, and the nodes the merge removed are freed there.
     ///
     /// # Examples
     ///
@@ -301,6 +329,30 @@ impl Document {
             return Err(XmlError::Deserialize(root_mismatch(root).into()));
         }
         read(&self.to_xml())
+    }
+}
+
+impl fmt::Debug for Document {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Document")
+            .field("root", &self.root_name())
+            .field("nodes", &self.nodes.len())
+            .finish()
+    }
+}
+
+impl fmt::Display for Document {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.to_xml())
+    }
+}
+
+impl FromStr for Document {
+    type Err = DocumentError;
+
+    /// Parses `xml` under [`Limits::DEFAULT`], as [`Document::parse`] does.
+    fn from_str(xml: &str) -> Result<Self, DocumentError> {
+        Self::parse(xml)
     }
 }
 

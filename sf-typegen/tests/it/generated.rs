@@ -857,10 +857,10 @@ impl Generated {
         }
     }
 
-    /// Whether the `MetadataType` implementation of `type_name` sets
-    /// `DECLARES_XSI_NAMESPACES` to `true`; a type whose implementation does not set it
-    /// takes the trait's default, `false`.
-    pub fn declares_xsi_namespaces(&self, type_name: &str) -> bool {
+    /// The `XsiNamespaces` variant (`Always`, `WhenUsed`) that the `MetadataType`
+    /// implementation of `type_name` sets `XSI_NAMESPACES` to; `None` for a type whose
+    /// implementation does not set it and takes the trait's default, `Never`.
+    pub fn xsi_namespaces(&self, type_name: &str) -> Option<String> {
         let found: Vec<&syn::ItemImpl> = trait_impls(&self.modules, "MetadataType")
             .into_iter()
             .filter(|(name, _)| name == type_name)
@@ -872,14 +872,12 @@ impl Generated {
                 found.len()
             );
         };
-        imp.items.iter().any(|item| match item {
-            syn::ImplItem::Const(c) if c.ident == "DECLARES_XSI_NAMESPACES" => {
-                matches!(
-                    &c.expr,
-                    Expr::Lit(syn::ExprLit { lit: syn::Lit::Bool(b), .. }) if b.value
-                )
-            }
-            _ => false,
+        imp.items.iter().find_map(|item| match item {
+            syn::ImplItem::Const(c) if c.ident == "XSI_NAMESPACES" => match &c.expr {
+                Expr::Path(path) => path.path.segments.last().map(|s| s.ident.to_string()),
+                _ => None,
+            },
+            _ => None,
         })
     }
 

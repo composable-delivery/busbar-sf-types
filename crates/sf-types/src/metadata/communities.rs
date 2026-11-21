@@ -4243,6 +4243,13 @@ pub struct NetworkAuthApiSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub recaptcha_score_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "recaptchaSecretKey",
@@ -5183,6 +5190,13 @@ pub struct ReputationLevel {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "lowerThreshold", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub lower_threshold: crate::Decimal,
 }
 /// The descriptor of [`ReputationLevel`].

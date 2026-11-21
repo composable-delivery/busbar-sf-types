@@ -3237,6 +3237,13 @@ pub struct OmniscriptDefinitionElement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub level: Option<crate::Decimal>,
     #[serde(rename = "omniScriptDefElementName", default)]
     pub omni_script_def_element_name: String,
@@ -3264,6 +3271,13 @@ pub struct OmniscriptDefinitionElement {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub sequence_number: Option<crate::Decimal>,
     #[serde(rename = "type", default)]

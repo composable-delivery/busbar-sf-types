@@ -2681,6 +2681,8 @@ impl crate::descriptor::Described for CustomObjectTranslation {
 }
 impl crate::component::MetadataType for CustomObjectTranslation {
     const METADATA_TYPE_NAME: &'static str = "CustomObjectTranslation";
+    const XSI_NAMESPACES: crate::component::XsiNamespaces =
+        crate::component::XsiNamespaces::WhenUsed;
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -5101,8 +5103,13 @@ impl crate::descriptor::Described for ProfileSearchLayouts {
 pub struct QuickActionParametersTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
+    #[serde(
+        rename = "value",
+        default,
+        deserialize_with = "crate::xsi_value::some",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub value: Option<crate::xsi_value::XsiValue>,
 }
 /// The descriptor of [`QuickActionParametersTranslation`].
 pub(crate) static QUICK_ACTION_PARAMETERS_TRANSLATION_DESCRIPTOR:
@@ -5126,7 +5133,7 @@ pub(crate) static QUICK_ACTION_PARAMETERS_TRANSLATION_DESCRIPTOR:
             wire_name: "value",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::XsiValue),
         },
     ],
 };

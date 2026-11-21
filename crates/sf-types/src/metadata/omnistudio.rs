@@ -1329,6 +1329,13 @@ pub struct OmniTrackingComponentDef {
     #[serde(rename = "componentType", default)]
     pub component_type: OmniAnalyticsComponentType,
     #[serde(rename = "componentVersion", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub component_version: crate::Decimal,
     #[serde(rename = "developerName", default)]
     pub developer_name: String,

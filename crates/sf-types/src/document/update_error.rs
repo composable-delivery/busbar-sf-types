@@ -6,13 +6,25 @@ use thiserror::Error;
 
 /// The reason a value was not written into a document.
 ///
-/// The document is unchanged when an update returns it. No message holds text of the
-/// document; the [`XmlError`] of [`Read`](Self::Read) is reachable through
-/// [`source`](std::error::Error::source) and is the error of the reader, which the caller
-/// treats as it treats the error of [`Document::read`](super::Document::read).
+/// The document is unchanged when an update returns it.
 ///
-/// Returned by [`Document::update`](super::Document::update) and by
-/// `dyn_component::update_component`.
+/// The message of every variant, as [`Display`](std::fmt::Display) writes it, is fixed text,
+/// and the only value in one is the root element name of a type
+/// ([`RootMismatch`](Self::RootMismatch)); none holds text of the document. The
+/// [`source`](std::error::Error::source) of a variant is not free of document text:
+///
+/// | Variant | Its source |
+/// |---|---|
+/// | [`Read`](Self::Read) | The [`XmlError`] of the reader, which may quote a value of the document, as the error of [`Document::read`](super::Document::read) may. |
+/// | [`Serialize`](Self::Serialize) | The [`XmlError`] of the serializer, which may quote a value of the document as the type reads it, or of the value written. |
+/// | [`Serialized`](Self::Serialized) | A [`DocumentError`], which holds no text. |
+/// | [`RootMismatch`](Self::RootMismatch), [`NotApplied`](Self::NotApplied) | None. |
+///
+/// A caller that logs an error therefore prints its message and does not print the chain of
+/// its sources.
+///
+/// Returned by [`Document::update`](super::Document::update), and wrapped by
+/// `dyn_component::UpdateComponentError` in the error of `dyn_component::update_component`.
 #[derive(Debug, Error)]
 #[non_exhaustive]
 pub enum UpdateError {
@@ -36,11 +48,4 @@ pub enum UpdateError {
     /// the type of the value and serializing it does not give the serialization of the value.
     #[error("the update did not produce a document that reads as the value")]
     NotApplied,
-    /// No enabled component type has the type of the value, so the document cannot be read as
-    /// it. Only `dyn_component::update_component` returns it.
-    #[error("no metadata component type is named {type_name}")]
-    UnknownType {
-        /// The name of the type of the value.
-        type_name: String,
-    },
 }

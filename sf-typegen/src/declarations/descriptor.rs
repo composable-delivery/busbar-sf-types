@@ -139,7 +139,8 @@ pub enum ScalarKind {
     DateOrTimestamp,
     /// An element that states its XML Schema type, written as the generated crate's
     /// `XsiValue`. A field is this kind only when [`XSI_VALUE_FIELDS`](crate::declarations::XSI_VALUE_FIELDS)
-    /// names it.
+    /// names it, or an omissions entry declares it with the type
+    /// [`XSI_VALUE_TYPE`](crate::schema_additions::XSI_VALUE_TYPE).
     XsiValue,
 }
 

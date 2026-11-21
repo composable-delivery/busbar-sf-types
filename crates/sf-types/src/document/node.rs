@@ -128,3 +128,18 @@ impl Sink for Builder {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Node;
+
+    /// The memory statement of `Limits::max_nodes` holds 80 bytes of node storage per node.
+    #[test]
+    fn a_node_is_at_most_80_bytes() {
+        assert!(
+            std::mem::size_of::<Node>() <= 80,
+            "a node is {} bytes",
+            std::mem::size_of::<Node>()
+        );
+    }
+}

@@ -23,6 +23,13 @@ pub struct Flow {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub api_version: Option<crate::Decimal>,
     #[serde(
         rename = "areMetricsLoggedToDataCloud",
@@ -4611,6 +4618,13 @@ pub struct FlowElementReferenceOrValue {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub number_value: Option<crate::Decimal>,
     #[serde(
@@ -13781,6 +13795,13 @@ pub struct FlowTestReferenceOrValue {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub number_value: Option<crate::Decimal>,
     #[serde(

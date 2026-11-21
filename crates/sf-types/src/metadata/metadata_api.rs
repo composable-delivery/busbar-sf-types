@@ -365,6 +365,13 @@ pub struct CodeLocation {
     #[serde(rename = "numExecutions", default)]
     pub num_executions: i32,
     #[serde(rename = "time", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub time: crate::Decimal,
 }
 /// The descriptor of [`CodeLocation`].
@@ -4381,6 +4388,13 @@ impl crate::descriptor::Described for RetrieveMessage {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RetrieveRequest {
     #[serde(rename = "apiVersion", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub api_version: crate::Decimal,
     #[serde(rename = "packageNames", default)]
     pub package_names: Vec<String>,
@@ -4655,6 +4669,13 @@ pub struct RunTestFailure {
     )]
     pub test_category: Option<String>,
     #[serde(rename = "time", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub time: crate::Decimal,
     #[serde(rename = "type", default)]
     pub r#type: String,
@@ -4798,6 +4819,13 @@ pub struct RunTestSuccess {
     )]
     pub test_category: Option<String>,
     #[serde(rename = "time", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub time: crate::Decimal,
 }
 /// The descriptor of [`RunTestSuccess`].
@@ -4900,6 +4928,13 @@ pub struct RunTestsResult {
     #[serde(rename = "successes", default)]
     pub successes: Vec<RunTestSuccess>,
     #[serde(rename = "totalTime", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub total_time: crate::Decimal,
 }
 /// The descriptor of [`RunTestsResult`].

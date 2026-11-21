@@ -107,10 +107,7 @@ fn nested(depth: usize) -> String {
 
 #[test]
 fn a_depth_over_the_call_stack_is_held_in_the_heap() {
-    let limits = Limits {
-        max_depth: 200_000,
-        ..Limits::DEFAULT
-    };
+    let limits = Limits::DEFAULT.with_max_depth(200_000);
     let xml = nested(100_000);
     let document = Document::parse_within(&xml, &limits).expect("parses");
     assert_eq!(document.to_xml(), xml);
@@ -123,20 +120,80 @@ fn a_depth_over_the_call_stack_is_held_in_the_heap() {
 #[test]
 fn the_default_limits_are_the_documented_values() {
     assert_eq!(Limits::default(), Limits::DEFAULT);
-    assert_eq!(Limits::DEFAULT.max_input_bytes, 32 * 1024 * 1024);
-    assert_eq!(Limits::DEFAULT.max_depth, 128);
-    assert_eq!(Limits::DEFAULT.max_name_len, 255);
-    assert_eq!(Limits::DEFAULT.max_attributes, 64);
-    assert_eq!(Limits::DEFAULT.max_nodes, 4_000_000);
+    assert_eq!(Limits::DEFAULT.max_input_bytes(), 32 * 1024 * 1024);
+    assert_eq!(Limits::DEFAULT.max_depth(), 128);
+    assert_eq!(Limits::DEFAULT.max_name_len(), 255);
+    assert_eq!(Limits::DEFAULT.max_attributes(), 64);
+    assert_eq!(Limits::DEFAULT.max_nodes(), 4_000_000);
+}
+
+#[test]
+fn display_writes_the_text_of_to_xml() {
+    for xml in [
+        "<a/>",
+        "\u{feff}<?xml version=\"1.0\"?>\n<!-- c -->\n<a x='1'>\r\n  <b>&amp;</b>\n</a>\n",
+    ] {
+        let document = Document::parse(xml).expect("parses");
+        assert_eq!(document.to_string(), document.to_xml());
+        assert_eq!(format!("{document}"), xml);
+    }
+}
+
+#[test]
+fn from_str_is_parse() {
+    let xml = "<a x=\"1\"><b/></a>";
+    let parsed: Document = xml.parse().expect("parses");
+    assert_eq!(parsed, Document::parse(xml).expect("parses"));
+    assert_eq!("<a>".parse::<Document>(), Document::parse("<a>"));
+    assert_eq!(
+        "<a><b></a>".parse::<Document>(),
+        Err(DocumentError::NotWellFormed { offset: 6 })
+    );
+    assert_eq!("".parse::<Document>(), Err(DocumentError::NoRoot));
+}
+
+#[test]
+fn debug_writes_the_root_name_and_node_count_and_no_content() {
+    let marker = "m4rk3r-c0ntent";
+    let xml = format!(
+        "<?xml version=\"1.0\"?>\n<md:root a=\"{marker}\"><!--{marker}--><b>{marker}</b></md:root>"
+    );
+    let document = Document::parse(&xml).expect("parses");
+    let debug = format!("{document:?}");
+    let pretty = format!("{document:#?}");
+    for text in [&debug, &pretty] {
+        assert!(!text.contains(marker), "{text}");
+        assert!(text.contains("md:root"), "{text}");
+    }
+    // Declaration, newline, root, comment, b, its text.
+    assert_eq!(debug, "Document { root: \"md:root\", nodes: 6 }");
+}
+
+#[test]
+fn each_with_method_changes_its_limit_alone() {
+    let limits = Limits::DEFAULT
+        .with_max_input_bytes(1)
+        .with_max_depth(2)
+        .with_max_name_len(3)
+        .with_max_attributes(4)
+        .with_max_nodes(5);
+    assert_eq!(limits.max_input_bytes(), 1);
+    assert_eq!(limits.max_depth(), 2);
+    assert_eq!(limits.max_name_len(), 3);
+    assert_eq!(limits.max_attributes(), 4);
+    assert_eq!(limits.max_nodes(), 5);
+    assert_eq!(
+        Limits::DEFAULT.with_max_depth(7).with_max_depth(128),
+        Limits::DEFAULT
+    );
+    const CONST_LIMITS: Limits = Limits::DEFAULT.with_max_nodes(9);
+    assert_eq!(CONST_LIMITS.max_nodes(), 9);
 }
 
 #[test]
 fn input_bytes_at_the_limit_are_accepted_and_one_past_is_refused() {
     let at_limit = "<a>123</a>";
-    let limits = Limits {
-        max_input_bytes: at_limit.len(),
-        ..Limits::DEFAULT
-    };
+    let limits = Limits::DEFAULT.with_max_input_bytes(at_limit.len());
     assert!(Document::parse_within(at_limit, &limits).is_ok());
     assert_eq!(
         Document::parse_within("<a>1234</a>", &limits),
@@ -148,10 +205,7 @@ fn input_bytes_at_the_limit_are_accepted_and_one_past_is_refused() {
 
 #[test]
 fn depth_at_the_limit_is_accepted_and_one_past_is_refused() {
-    let limits = Limits {
-        max_depth: 5,
-        ..Limits::DEFAULT
-    };
+    let limits = Limits::DEFAULT.with_max_depth(5);
     assert!(Document::parse_within(&nested(5), &limits).is_ok());
     assert_eq!(
         Document::parse_within(&nested(6), &limits),
@@ -171,10 +225,7 @@ fn depth_at_the_limit_is_accepted_and_one_past_is_refused() {
 
 #[test]
 fn element_name_length_at_the_limit_is_accepted_and_one_past_is_refused() {
-    let limits = Limits {
-        max_name_len: 4,
-        ..Limits::DEFAULT
-    };
+    let limits = Limits::DEFAULT.with_max_name_len(4);
     assert!(Document::parse_within("<abcd/>", &limits).is_ok());
     assert!(Document::parse_within("<p:bc/>", &limits).is_ok());
     assert_eq!(
@@ -194,10 +245,7 @@ fn element_name_length_at_the_limit_is_accepted_and_one_past_is_refused() {
 
 #[test]
 fn attribute_name_length_at_the_limit_is_accepted_and_one_past_is_refused() {
-    let limits = Limits {
-        max_name_len: 4,
-        ..Limits::DEFAULT
-    };
+    let limits = Limits::DEFAULT.with_max_name_len(4);
     assert!(Document::parse_within("<a abcd=\"1\"/>", &limits).is_ok());
     assert_eq!(
         Document::parse_within("<a abcde=\"1\"/>", &limits),
@@ -207,10 +255,7 @@ fn attribute_name_length_at_the_limit_is_accepted_and_one_past_is_refused() {
 
 #[test]
 fn attributes_per_element_at_the_limit_are_accepted_and_one_past_is_refused() {
-    let limits = Limits {
-        max_attributes: 3,
-        ..Limits::DEFAULT
-    };
+    let limits = Limits::DEFAULT.with_max_attributes(3);
     assert!(Document::parse_within("<a a=\"1\" b=\"2\" c=\"3\"/>", &limits).is_ok());
     assert_eq!(
         Document::parse_within("<a a=\"1\" b=\"2\" c=\"3\" d=\"4\"/>", &limits),
@@ -226,19 +271,10 @@ fn attributes_per_element_at_the_limit_are_accepted_and_one_past_is_refused() {
 fn nodes_at_the_limit_are_accepted_and_one_past_is_refused() {
     // The root, two children and the text of the first: four nodes.
     let xml = "<a><b>1</b><c/></a>";
-    let at_limit = Limits {
-        max_nodes: 4,
-        ..Limits::DEFAULT
-    };
+    let at_limit = Limits::DEFAULT.with_max_nodes(4);
     assert!(Document::parse_within(xml, &at_limit).is_ok());
     assert_eq!(
-        Document::parse_within(
-            xml,
-            &Limits {
-                max_nodes: 3,
-                ..Limits::DEFAULT
-            }
-        ),
+        Document::parse_within(xml, &Limits::DEFAULT.with_max_nodes(3)),
         Err(DocumentError::TooManyNodes { limit: 3 })
     );
 }
@@ -247,29 +283,17 @@ fn nodes_at_the_limit_are_accepted_and_one_past_is_refused() {
 fn comments_text_instructions_and_declaration_count_as_nodes() {
     let xml = "<?xml version=\"1.0\"?>\n<!--c--><?p?><a><![CDATA[x]]> t </a>";
     // Declaration, newline, comment, instruction, root, CDATA, text.
-    let at_limit = Limits {
-        max_nodes: 7,
-        ..Limits::DEFAULT
-    };
+    let at_limit = Limits::DEFAULT.with_max_nodes(7);
     assert!(Document::parse_within(xml, &at_limit).is_ok());
     assert_eq!(
-        Document::parse_within(
-            xml,
-            &Limits {
-                max_nodes: 6,
-                ..Limits::DEFAULT
-            }
-        ),
+        Document::parse_within(xml, &Limits::DEFAULT.with_max_nodes(6)),
         Err(DocumentError::TooManyNodes { limit: 6 })
     );
 }
 
 #[test]
 fn text_and_references_between_two_nodes_are_one_node() {
-    let limits = Limits {
-        max_nodes: 2,
-        ..Limits::DEFAULT
-    };
+    let limits = Limits::DEFAULT.with_max_nodes(2);
     assert!(Document::parse_within("<a>x &amp; y &#65; z</a>", &limits).is_ok());
 }
 
@@ -360,13 +384,12 @@ fn the_offset_counts_a_byte_order_mark() {
 #[test]
 fn no_error_holds_text_of_the_document() {
     let secret = "s3cr3t-token-value";
-    let limits = Limits {
-        max_input_bytes: 40,
-        max_depth: 2,
-        max_name_len: 8,
-        max_attributes: 1,
-        max_nodes: 3,
-    };
+    let limits = Limits::DEFAULT
+        .with_max_input_bytes(40)
+        .with_max_depth(2)
+        .with_max_name_len(8)
+        .with_max_attributes(1)
+        .with_max_nodes(3);
     let documents = [
         format!("<a>{secret}{secret}{secret}</a>"),
         format!("<a><b><{secret}/></b></a>"),

@@ -106,6 +106,8 @@ struct Edits {
     after: HashMap<NodeId, Vec<NodeId>>,
     /// The items to insert after the last child that is not whitespace.
     end: Vec<NodeId>,
+    /// The line ending of `old`, when it has one.
+    newline: Option<&'static str>,
 }
 
 impl Edits {
@@ -199,6 +201,8 @@ struct Merge<'a> {
     xsi: BTreeSet<String>,
     /// The prefix of the root element of `old`, which names of the metadata namespace take.
     name_prefix: Option<String>,
+    /// The line ending of `old` before the merge, when it has one.
+    newline: Option<&'static str>,
 }
 
 /// The items of one name in the child elements of a triple.
@@ -230,6 +234,7 @@ impl<'a> Merge<'a> {
             .root_name()
             .split_once(':')
             .map(|(prefix, _)| prefix.to_owned());
+        let newline = old.line_ending();
         Self {
             old,
             base: Side::new(base),
@@ -237,6 +242,7 @@ impl<'a> Merge<'a> {
             prefixes: BTreeSet::new(),
             xsi,
             name_prefix,
+            newline,
         }
     }
 
@@ -285,7 +291,10 @@ impl<'a> Merge<'a> {
         let mut plan = Plan {
             parent: triple.old,
             depth: triple.depth,
-            edits: Edits::default(),
+            edits: Edits {
+                newline: self.newline,
+                ..Edits::default()
+            },
             current: old_groups.items,
             first: self.old.child_elements(triple.old).next(),
         };
@@ -877,6 +886,20 @@ fn without_attribute(open: &str, name_len: usize, key: &str) -> String {
     )
 }
 
+/// The indentation unit of an inserted item when the document gives none: four spaces, the
+/// indentation Salesforce writes.
+const FALLBACK_UNIT: &str = "    ";
+
+/// The first line ending in `text`: `"\r\n"` when a carriage return precedes it.
+fn line_ending(text: &str) -> Option<&'static str> {
+    let at = text.find('\n')?;
+    Some(if text.get(..at)?.ends_with('\r') {
+        "\r\n"
+    } else {
+        "\n"
+    })
+}
+
 /// The line ending and the indentation of a document, taken from the whitespace before an
 /// item.
 struct Layout {
@@ -916,6 +939,24 @@ impl Layout {
         })
     }
 
+    /// The layout of an item at depth `depth + 1` (the root has depth 0) when the whitespace
+    /// `ws` before its neighbour gives none: the line ending of `ws` or else of the document,
+    /// and [`FALLBACK_UNIT`]. `None` when neither has a line ending.
+    fn fallback(ws: Option<&str>, document: Option<&'static str>, depth: usize) -> Option<Self> {
+        Some(Self {
+            newline: ws.and_then(line_ending).or(document)?,
+            indent: FALLBACK_UNIT.repeat(depth + 1),
+            unit: FALLBACK_UNIT.to_owned(),
+        })
+    }
+
+    /// The whitespace that starts the line of a parent whose children have this layout, which
+    /// is one unit shallower than the item.
+    fn parent_line(&self) -> String {
+        let indent = self.indent.strip_suffix(self.unit.as_str());
+        format!("{}{}", self.newline, indent.unwrap_or_default())
+    }
+
     /// The whitespace that starts a line `levels` units deeper than the item.
     fn line(&self, levels: usize) -> String {
         format!(
@@ -928,6 +969,32 @@ impl Layout {
 }
 
 impl Document {
+    /// The first line ending that occurs anywhere in the document: in a run of text, a
+    /// comment, a CDATA section, a processing instruction, the declaration or a tag.
+    fn line_ending(&self) -> Option<&'static str> {
+        self.nodes.iter().find_map(|node| match &node.kind {
+            Kind::Element { open, close, .. } => {
+                line_ending(open).or_else(|| close.as_deref().and_then(line_ending))
+            }
+            Kind::Text(raw)
+            | Kind::CData(raw)
+            | Kind::Comment(raw)
+            | Kind::ProcessingInstruction(raw)
+            | Kind::Declaration(raw) => line_ending(raw),
+        })
+    }
+
+    /// Whether `children` hold a run of text that is not whitespace, or a CDATA section.
+    fn holds_text(&self, children: &[NodeId]) -> bool {
+        children
+            .iter()
+            .any(|&id| match self.nodes.get(id.0).map(|node| &node.kind) {
+                Some(Kind::Text(raw)) => !is_whitespace(raw),
+                Some(Kind::CData(_)) => true,
+                _ => false,
+            })
+    }
+
     /// The child elements of an element, in document order.
     fn child_elements(&self, id: NodeId) -> impl Iterator<Item = NodeId> + '_ {
         self.nodes[id.0]
@@ -1069,20 +1136,24 @@ impl Document {
             None
         };
         if let Some(items) = before {
-            self.emit_items(out, ws.as_deref(), items, depth, edits);
+            self.emit_items(out, ws.as_deref(), items, depth, true, edits);
         }
         if !edits.removed.contains(&element) {
             if let Some(whitespace) = whitespace {
                 self.push_child(out, whitespace);
             }
             if replacement.is_some() {
-                if let Some(layout) = ws.as_deref().and_then(|ws| Layout::of(ws, depth + 1)) {
+                let layout = ws
+                    .as_deref()
+                    .and_then(|ws| Layout::of(ws, depth + 1))
+                    .or_else(|| Layout::fallback(ws.as_deref(), edits.newline, depth));
+                if let Some(layout) = layout {
                     self.relayout(kept, &layout);
                 }
             }
             out.push(kept);
         }
-        self.emit_items(out, ws.as_deref(), after, depth, edits);
+        self.emit_items(out, ws.as_deref(), after, depth, true, edits);
     }
 
     /// Writes the items that stand after the last child that is not whitespace, before the
@@ -1102,28 +1173,46 @@ impl Document {
             .and_then(|&id| self.whitespace(id))
             .map(str::to_owned);
         let items = std::mem::take(&mut edits.end);
-        self.emit_items(out, ws.as_deref(), items, depth, edits);
-        out.extend(closing);
+        let allow_fallback = !self.holds_text(out) && (ws.is_some() || out.is_empty());
+        let fallback = self.emit_items(out, ws.as_deref(), items, depth, allow_fallback, edits);
+        match fallback {
+            Some(layout) => {
+                let line = self.push_node(Kind::Text(layout.parent_line()));
+                self.push_child(out, line);
+            }
+            None => out.extend(closing),
+        }
     }
 
     /// Writes each of `items` after a copy of `ws`, laid out in the style of `ws`, followed by
     /// the items that are to stand after it.
+    ///
+    /// When `ws` gives no layout and `fallback` allows it, each item is written on a line of
+    /// its own in the layout of [`Layout::fallback`] instead, and that layout is returned.
     fn emit_items(
         &mut self,
         out: &mut Vec<NodeId>,
         ws: Option<&str>,
         items: Vec<NodeId>,
         depth: usize,
+        fallback: bool,
         edits: &mut Edits,
-    ) {
+    ) -> Option<Layout> {
         let layout = ws.and_then(|ws| Layout::of(ws, depth + 1));
+        let fallback = match layout {
+            None if fallback => Layout::fallback(ws, edits.newline, depth),
+            _ => None,
+        };
         let mut stack: Vec<NodeId> = items.into_iter().rev().collect();
         while let Some(item) = stack.pop() {
-            if let Some(ws) = ws {
+            if let Some(fallback) = &fallback {
+                let line = self.push_node(Kind::Text(fallback.line(0)));
+                self.push_child(out, line);
+            } else if let Some(ws) = ws {
                 let copy = self.push_node(Kind::Text(ws.to_owned()));
                 self.push_child(out, copy);
             }
-            if let Some(layout) = &layout {
+            if let Some(layout) = layout.as_ref().or(fallback.as_ref()) {
                 self.relayout(item, layout);
             }
             out.push(item);
@@ -1131,6 +1220,7 @@ impl Document {
                 stack.extend(chain.into_iter().rev());
             }
         }
+        fallback
     }
 
     /// Appends `child` to `out`; a run of text that follows a run of text becomes part of it,

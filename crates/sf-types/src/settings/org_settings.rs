@@ -9130,6 +9130,13 @@ pub struct Currency {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub conversion_rate: Option<crate::Decimal>,
     #[serde(rename = "isoCode", default)]
     pub iso_code: String,
@@ -20411,6 +20418,13 @@ pub struct IdeasSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub half_life: Option<crate::Decimal>,
     #[serde(
         rename = "ideasProfilePage",
@@ -21819,6 +21833,13 @@ pub struct IndustriesEinsteinFeatureSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "documentReaderConfidenceOrgValue", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub document_reader_confidence_org_value: crate::Decimal,
 }
 /// The descriptor of [`IndustriesEinsteinFeatureSettings`].
@@ -50340,6 +50361,13 @@ pub struct WeightedSourceCategory {
     #[serde(rename = "sourceCategoryApiName", default)]
     pub source_category_api_name: String,
     #[serde(rename = "weight", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub weight: crate::Decimal,
 }
 /// The descriptor of [`WeightedSourceCategory`].

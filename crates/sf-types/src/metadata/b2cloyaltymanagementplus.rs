@@ -877,6 +877,13 @@ pub struct IntegrationProviderAttr {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub double_value: Option<crate::Decimal>,
     #[serde(
         rename = "integerValue",
@@ -892,6 +899,13 @@ pub struct IntegrationProviderAttr {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub percentage_value: Option<crate::Decimal>,
     #[serde(rename = "required", default)]

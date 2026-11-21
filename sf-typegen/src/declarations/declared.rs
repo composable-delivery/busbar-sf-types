@@ -179,6 +179,7 @@ mod tests {
             multiplicity: Multiplicity::One,
             target,
             boxed: false,
+            xsi_always: false,
         }
     }
 

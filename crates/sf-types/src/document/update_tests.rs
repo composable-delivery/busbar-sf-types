@@ -62,6 +62,27 @@ fn a_leaf_with_no_element_and_no_comment_is_replaced_whole() {
 }
 
 #[test]
+fn a_replaced_compound_element_after_irregular_indentation_uses_four_spaces() {
+    // Five spaces are not a whole number of units at depth 2.
+    assert_eq!(
+        merged(
+            "<r>\n    <o>\n     <p>text</p>\n    </o>\n</r>",
+            "<r><o><p>text</p></o></r>",
+            "<r><o><p><x>1</x></p></o></r>"
+        ),
+        "<r>\n    <o>\n     <p>\n            <x>1</x>\n        </p>\n    </o>\n</r>"
+    );
+    assert_eq!(
+        merged(
+            "<r><o><p>text</p></o></r>",
+            "<r><o><p>text</p></o></r>",
+            "<r><o><p><x>1</x></p></o></r>"
+        ),
+        "<r><o><p><x>1</x></p></o></r>"
+    );
+}
+
+#[test]
 fn text_nodes_that_a_removal_leaves_side_by_side_are_one_node() {
     assert_eq!(
         merged("<r>x<a/>\n</r>", "<r><a/></r>", "<r/>"),
@@ -184,9 +205,78 @@ fn an_element_that_loses_text_and_gets_children_loses_the_text_and_keeps_the_com
 }
 
 #[test]
+fn an_insertion_into_a_parent_with_only_whitespace_is_laid_out_on_lines() {
+    assert_eq!(
+        merged("<r>\n</r>", "<r/>", "<r><a>1</a></r>"),
+        "<r>\n    <a>1</a>\n</r>"
+    );
+    assert_eq!(
+        merged(
+            "<r>\n    <o>\n    </o>\n</r>",
+            "<r><o/></r>",
+            "<r><o><a><b>1</b></a></o></r>"
+        ),
+        "<r>\n    <o>\n        <a>\n            <b>1</b>\n        </a>\n    </o>\n</r>"
+    );
+}
+
+#[test]
+fn an_insertion_into_an_empty_element_of_a_multi_line_document_is_laid_out_on_lines() {
+    assert_eq!(
+        merged(
+            "<r>\n    <o/>\n</r>",
+            "<r><o/></r>",
+            "<r><o><a>1</a></o></r>"
+        ),
+        "<r>\n    <o>\n        <a>1</a>\n    </o>\n</r>"
+    );
+}
+
+#[test]
+fn an_insertion_after_a_neighbour_with_irregular_indentation_uses_four_spaces() {
+    // Five spaces are not a whole number of units at depth 2.
+    assert_eq!(
+        merged(
+            "<r>\n    <o>\n     <x>1</x>\n    </o>\n</r>",
+            "<r><o><x>1</x></o></r>",
+            "<r><o><x>1</x><y><z>2</z></y></o></r>"
+        ),
+        "<r>\n    <o>\n     <x>1</x>\n        <y>\n            <z>2</z>\n        </y>\n    </o>\n</r>"
+    );
+}
+
+#[test]
+fn an_insertion_into_a_document_on_one_line_stays_compact() {
+    assert_eq!(
+        merged("<r></r>", "<r/>", "<r><a><b>1</b></a></r>"),
+        "<r><a><b>1</b></a></r>"
+    );
+    assert_eq!(
+        merged("<r> </r>", "<r/>", "<r><a>1</a></r>"),
+        "<r><a>1</a> </r>"
+    );
+}
+
+#[test]
+fn a_laid_out_insertion_uses_the_line_ending_of_the_document() {
+    assert_eq!(
+        merged("<r>\r\n</r>", "<r/>", "<r><a>1</a></r>"),
+        "<r>\r\n    <a>1</a>\r\n</r>"
+    );
+    assert_eq!(
+        merged(
+            "<r>\r\n    <o></o>\r\n</r>",
+            "<r><o/></r>",
+            "<r><o><a>1</a></o></r>"
+        ),
+        "<r>\r\n    <o>\r\n        <a>1</a>\r\n    </o>\r\n</r>"
+    );
+}
+
+#[test]
 fn a_document_nested_to_the_limit_is_merged_without_recursion() {
     // The root, the nested elements and `v` are open at once: the most the limit allows.
-    let depth = super::Limits::DEFAULT.max_depth - 2;
+    let depth = super::Limits::DEFAULT.max_depth() - 2;
     let nest = |inner: &str| {
         let open: String = (0..depth).map(|i| format!("<e{i}>")).collect();
         let close: String = (0..depth).rev().map(|i| format!("</e{i}>")).collect();

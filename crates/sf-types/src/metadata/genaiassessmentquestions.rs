@@ -1082,8 +1082,22 @@ pub struct ScoreRangeClassification {
     #[serde(rename = "colorHexadecimalCode", default)]
     pub color_hexadecimal_code: String,
     #[serde(rename = "rangeEndValue", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub range_end_value: crate::Decimal,
     #[serde(rename = "rangeStartValue", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub range_start_value: crate::Decimal,
 }
 /// The descriptor of [`ScoreRangeClassification`].

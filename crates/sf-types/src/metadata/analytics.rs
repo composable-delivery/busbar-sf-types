@@ -444,6 +444,13 @@ pub struct AnalyticsAssetAction {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version: Option<crate::Decimal>,
 }
 /// The descriptor of [`AnalyticsAssetAction`].
@@ -724,6 +731,13 @@ pub struct AnalyticsDashboard {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version: Option<crate::Decimal>,
     #[serde(rename = "widgets", default)]
     pub widgets: Vec<AnalyticsDashboardWidget>,
@@ -942,6 +956,13 @@ pub struct AnalyticsDashboardLayout {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub version: Option<crate::Decimal>,
     #[serde(rename = "minWidth", default, skip_serializing_if = "Option::is_none")]
@@ -1584,6 +1605,13 @@ pub struct AnalyticsMetricWidgetDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version: Option<crate::Decimal>,
 }
 /// The descriptor of [`AnalyticsMetricWidgetDef`].
@@ -1826,6 +1854,13 @@ pub struct AnalyticsVisualization {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub version: Option<crate::Decimal>,
     #[serde(rename = "views", default)]
@@ -2284,6 +2319,13 @@ pub struct AnalyticsVizViewDef {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub version: Option<crate::Decimal>,
     #[serde(
@@ -4120,6 +4162,13 @@ pub struct WaveTemplateBundle {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub asset_version: Option<crate::Decimal>,
     #[serde(
         rename = "description",
@@ -5612,6 +5661,13 @@ pub struct WaveXmdMeasure {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub format_unit_multiplier: Option<crate::Decimal>,
     #[serde(

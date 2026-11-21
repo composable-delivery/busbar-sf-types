@@ -366,6 +366,40 @@ fn the_manifest_gains_one_feature_per_object_and_keeps_every_other_entry() {
 }
 
 #[test]
+fn rust_decimal_stays_the_unconditional_dependency_of_the_manifest_and_no_feature_enables_it() {
+    let committed: toml_edit::DocumentMut = std::fs::read_to_string(
+        super::record_crate::workspace().join("crates/sf-types/Cargo.toml"),
+    )
+    .expect("the committed manifest")
+    .parse()
+    .expect("valid");
+    let committed = &committed["dependencies"]["rust_decimal"];
+    assert!(
+        committed.get("optional").is_none(),
+        "the committed manifest depends on rust_decimal unconditionally"
+    );
+    let krate = generate();
+    // `Amount` is a currency field, so the objects need `rust_decimal`.
+    let _ = krate.object("Organization");
+    let after: toml_edit::DocumentMut = std::fs::read_to_string(&krate.manifest)
+        .expect("the manifest")
+        .parse()
+        .expect("valid");
+    assert_eq!(
+        after["dependencies"]["rust_decimal"].to_string(),
+        committed.to_string(),
+        "the dependency is kept as the manifest has it"
+    );
+    for (name, enabled) in after["features"].as_table().expect("[features]") {
+        let enabled = enabled.to_string();
+        assert!(
+            !enabled.contains("dep:rust_decimal"),
+            "{name} enables rust_decimal: {enabled}"
+        );
+    }
+}
+
+#[test]
 fn the_records_check_with_each_feature_alone_and_the_secret_rule_holds_by_type() {
     let krate = generate();
     krate.check_each_feature_alone();

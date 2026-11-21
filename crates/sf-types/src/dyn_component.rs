@@ -51,6 +51,7 @@ use crate::document::{check_root, Document, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use std::any::Any;
 use std::fmt;
+use thiserror::Error;
 
 /// How to parse a document into one component type; the generated table holds one for each
 /// enabled type.
@@ -295,17 +296,19 @@ pub fn parse_component_strict(
 ///
 /// # Errors
 ///
-/// Returns [`UpdateError::RootMismatch`] when the local name of the document's root element
-/// is not the component type's, [`UpdateError::UnknownType`] when no enabled component type
-/// is the component's, [`UpdateError::Read`] when the document does not read as the type,
-/// [`UpdateError::Serialize`] when a value does not serialize, and
+/// Returns [`UpdateComponentError::UnknownType`] when no enabled component type is named for
+/// the root element of the serialized component, and [`UpdateComponentError::Update`] with
+/// the [`UpdateError`] of the failed step otherwise:
+/// [`UpdateError::RootMismatch`] when the local name of the document's root element is not
+/// the component type's, [`UpdateError::Read`] when the document does not read as the type,
+/// [`UpdateError::Serialize`] when a value does not serialize,
 /// [`UpdateError::Serialized`] when the serialized component is not a document this crate
 /// reads, and [`UpdateError::NotApplied`] when the result does not read back as the
 /// component. The document is unchanged when an error is returned.
 pub fn update_component(
     document: &mut Document,
     component: &dyn DynComponent,
-) -> Result<(), UpdateError> {
+) -> Result<(), UpdateComponentError> {
     let new = component
         .erased_to_metadata_xml()
         .map_err(UpdateError::Serialize)?;
@@ -314,25 +317,52 @@ pub fn update_component(
         .root_local_name()
         .to_owned();
     if document.root_local_name() != root {
-        return Err(UpdateError::RootMismatch { expected: root });
+        return Err(UpdateError::RootMismatch { expected: root }.into());
     }
     let current = match read_component(&root, document) {
         Ok(current) => current,
         Err(ParseComponentError::UnknownType { type_name }) => {
-            return Err(UpdateError::UnknownType { type_name });
+            return Err(UpdateComponentError::UnknownType { type_name });
         }
-        Err(ParseComponentError::Xml(error)) => return Err(UpdateError::Read(error)),
+        Err(ParseComponentError::Xml(error)) => return Err(UpdateError::Read(error).into()),
         Err(other) => {
-            return Err(UpdateError::Read(XmlError::Deserialize(Box::new(other))));
+            return Err(UpdateError::Read(XmlError::Deserialize(Box::new(other))).into());
         }
     };
     let base = current
         .erased_to_metadata_xml()
         .map_err(UpdateError::Serialize)?;
-    document.update_with(&base, &new, |result| {
-        read_component(&root, result)
-            .ok()?
-            .erased_to_metadata_xml()
-            .ok()
-    })
+    document
+        .update_with(&base, &new, |result| {
+            read_component(&root, result)
+                .ok()?
+                .erased_to_metadata_xml()
+                .ok()
+        })
+        .map_err(UpdateComponentError::Update)
+}
+
+/// The error returned by [`update_component`].
+///
+/// The message of [`Update`](Self::Update) does not repeat the [`UpdateError`], which is
+/// reachable through [`source`](std::error::Error::source).
+#[derive(Debug, Error)]
+#[non_exhaustive]
+pub enum UpdateComponentError {
+    /// No enabled component type is named for the root element of the serialized component.
+    #[error("no metadata component type is named {type_name}")]
+    UnknownType {
+        /// The name that was looked up.
+        type_name: String,
+    },
+    /// The component was not written into the document, as
+    /// [`Document::update`] reports it.
+    #[error("the component was not written into the document")]
+    Update(#[source] UpdateError),
+}
+
+impl From<UpdateError> for UpdateComponentError {
+    fn from(error: UpdateError) -> Self {
+        Self::Update(error)
+    }
 }

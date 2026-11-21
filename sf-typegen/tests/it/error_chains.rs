@@ -2,6 +2,7 @@
 //! repeat the message of its source, and the two commands print every cause once.
 
 use sf_typegen::categorizer::IgnoredFeatures;
+use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use sf_typegen::type_requirements::{
     BaselineTypes, BaselineTypesCommand, Page, TypeRequirements, TypeRequirementsCommand,
 };
@@ -81,6 +82,39 @@ fn a_message_does_not_repeat_the_message_of_its_source() {
     assert_each_cause_is_printed_once(&baseline_read);
 }
 
+/// The messages of `error` and of each of its sources, outermost first, one to a line: where a
+/// test looks for the text of a cause.
+pub fn chain(error: &dyn Error) -> String {
+    let mut lines = vec![error.to_string()];
+    let mut current = error;
+    while let Some(cause) = current.source() {
+        lines.push(cause.to_string());
+        current = cause;
+    }
+    lines.join("\n")
+}
+
+#[test]
+fn the_errors_of_reading_additions_and_omissions_do_not_repeat_their_source() {
+    let additions = SchemaAdditions::from_json("{ \"format\": 1, \"surprise\": 1 }")
+        .expect_err("an unknown key");
+    assert_each_cause_is_printed_once(&additions);
+    assert!(!additions.to_string().contains("surprise"), "{additions}");
+    assert!(
+        chain(&additions).contains("surprise"),
+        "{}",
+        chain(&additions)
+    );
+    let omissions = Omissions::from_toml("surprise = 1").expect_err("an unknown key");
+    assert_each_cause_is_printed_once(&omissions);
+    assert!(!omissions.to_string().contains("surprise"), "{omissions}");
+    assert!(
+        chain(&omissions).contains("surprise"),
+        "{}",
+        chain(&omissions)
+    );
+}
+
 /// What `program` prints to its standard error when run with `args`.
 fn stderr_of(program: &str, args: &[&str]) -> String {
     let output = Command::new(program)
@@ -102,6 +136,27 @@ fn the_type_requirements_binary_prints_the_whole_chain_once() {
     );
     assert!(text.contains("cannot read absent.html"), "{text}");
     assert_eq!(text.matches(NOT_FOUND).count(), 1, "{text}");
+}
+
+#[test]
+fn the_generator_binary_prints_the_whole_chain_of_a_bad_omissions_file_once() {
+    let directory = tempfile::tempdir().expect("a temporary directory");
+    let omissions = directory.path().join("omissions.toml");
+    std::fs::write(&omissions, "surprise = 1\n").expect("the file is written");
+    let declarations =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/additions/metadata.d.ts");
+    let text = stderr_of(
+        env!("CARGO_BIN_EXE_generate_from_typescript"),
+        &[
+            "--input-file",
+            &declarations.display().to_string(),
+            "--omissions",
+            &omissions.display().to_string(),
+        ],
+    );
+    assert!(text.contains("parsing "), "{text}");
+    assert!(text.contains("not an omissions file"), "{text}");
+    assert_eq!(text.matches("TOML parse error").count(), 1, "{text}");
 }
 
 #[test]

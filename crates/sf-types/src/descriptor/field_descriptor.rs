@@ -179,6 +179,7 @@ pub enum ScalarKind {
     /// [`DateOrTimestamp`](crate::date_or_timestamp::DateOrTimestamp)).
     DateOrTimestamp,
     /// An element that states its XML Schema type through `xsi:type` or `xsi:nil` (Rust
-    /// `XsiValue`, in the module `xsi_value` behind the `custommetadata` feature).
+    /// `XsiValue`, in the module `xsi_value`, compiled with the Cargo feature of every type
+    /// that has a field of it).
     XsiValue,
 }

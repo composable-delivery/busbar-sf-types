@@ -56,9 +56,9 @@ pub(crate) trait Sink {
 /// declaration, a missing root element or content after the root element, and any error the
 /// sink returns.
 pub(crate) fn scan<S: Sink>(xml: &str, limits: &Limits, sink: &mut S) -> Result<(), S::Error> {
-    if xml.len() > limits.max_input_bytes {
+    if xml.len() > limits.max_input_bytes() {
         return Err(DocumentError::InputTooLarge {
-            limit: limits.max_input_bytes,
+            limit: limits.max_input_bytes(),
         }
         .into());
     }
@@ -189,9 +189,9 @@ impl<'a> Scan<'a> {
     /// Counts one node against [`Limits::max_nodes`].
     fn count_node(&mut self) -> Result<(), DocumentError> {
         self.nodes += 1;
-        if self.nodes > self.limits.max_nodes {
+        if self.nodes > self.limits.max_nodes() {
             return Err(DocumentError::TooManyNodes {
-                limit: self.limits.max_nodes,
+                limit: self.limits.max_nodes(),
             });
         }
         Ok(())
@@ -228,25 +228,25 @@ impl<'a> Scan<'a> {
         if self.depth == 0 && self.root_seen {
             return Err(DocumentError::TrailingContent);
         }
-        if self.depth >= self.limits.max_depth {
+        if self.depth >= self.limits.max_depth() {
             return Err(DocumentError::TooDeep {
-                limit: self.limits.max_depth,
+                limit: self.limits.max_depth(),
             });
         }
         let name_too_long = DocumentError::NameTooLong {
-            limit: self.limits.max_name_len,
+            limit: self.limits.max_name_len(),
         };
-        if start.name().as_ref().len() > self.limits.max_name_len {
+        if start.name().as_ref().len() > self.limits.max_name_len() {
             return Err(name_too_long);
         }
         for (index, attribute) in start.attributes().enumerate() {
-            if index >= self.limits.max_attributes {
+            if index >= self.limits.max_attributes() {
                 return Err(DocumentError::TooManyAttributes {
-                    limit: self.limits.max_attributes,
+                    limit: self.limits.max_attributes(),
                 });
             }
             let attribute = attribute.map_err(|_| DocumentError::NotWellFormed { offset })?;
-            if attribute.key.as_ref().len() > self.limits.max_name_len {
+            if attribute.key.as_ref().len() > self.limits.max_name_len() {
                 return Err(name_too_long);
             }
         }

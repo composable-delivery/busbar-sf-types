@@ -414,6 +414,13 @@ pub struct OmniDataTransform {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub response_cache_ttl_minutes: Option<crate::Decimal>,
     #[serde(
         rename = "responseCacheType",
@@ -447,6 +454,13 @@ pub struct OmniDataTransform {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub synchronous_process_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "targetOutputDocumentIdentifier",
@@ -473,6 +487,13 @@ pub struct OmniDataTransform {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub version_number: Option<crate::Decimal>,
     #[serde(
@@ -970,6 +991,13 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub filter_group: Option<crate::Decimal>,
     #[serde(
         rename = "filterOperator",
@@ -1007,6 +1035,13 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub formula_sequence: Option<crate::Decimal>,
     #[serde(rename = "globalKey", default, skip_serializing_if = "Option::is_none")]
     pub global_key: Option<String>,
@@ -1028,6 +1063,13 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub input_object_query_sequence: Option<crate::Decimal>,
     #[serde(
         rename = "linkedFieldName",
@@ -1040,6 +1082,13 @@ pub struct OmniDataTransformItem {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub linked_object_sequence: Option<crate::Decimal>,
     #[serde(
@@ -1127,6 +1176,13 @@ pub struct OmniDataTransformItem {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub output_creation_sequence: Option<crate::Decimal>,
     #[serde(
@@ -1685,6 +1741,13 @@ pub struct OmniIntegrationProcedure {
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
     #[serde(rename = "versionNumber", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version_number: crate::Decimal,
     #[serde(
         rename = "webComponentKey",
@@ -2072,6 +2135,13 @@ pub struct OmniProcessElement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub level: Option<crate::Decimal>,
     #[serde(rename = "name", default)]
     pub name: String,
@@ -2080,6 +2150,13 @@ pub struct OmniProcessElement {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub omni_process_version_number: Option<crate::Decimal>,
     #[serde(
@@ -2105,6 +2182,13 @@ pub struct OmniProcessElement {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub sequence_number: Option<crate::Decimal>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
@@ -2454,6 +2538,13 @@ pub struct OmniScript {
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
     #[serde(rename = "versionNumber", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version_number: crate::Decimal,
     #[serde(
         rename = "webComponentKey",

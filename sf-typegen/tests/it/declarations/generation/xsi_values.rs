@@ -1,5 +1,5 @@
 //! `CustomMetadataValue.value`, declared `any`, is written as `XsiValue` and read through
-//! `crate::xsi_value::some`; the document types that reach it set `DECLARES_XSI_NAMESPACES`;
+//! `crate::xsi_value::some`; the document types that reach it set `XSI_NAMESPACES`;
 //! no other field changes.
 
 use crate::generated::{generate, Shape};
@@ -90,23 +90,29 @@ fn a_field_in_the_table_that_is_not_declared_any_is_not_changed() {
         generated.shape("CustomMetadataValue", "value"),
         Shape::Option(Box::new(crate::generated::string()))
     );
-    assert!(!generated.declares_xsi_namespaces("CustomMetadata"));
+    assert_eq!(generated.xsi_namespaces("CustomMetadata"), None);
 }
 
 #[test]
-fn a_document_type_that_holds_a_value_declares_the_namespaces() {
+fn a_document_type_that_holds_a_value_of_the_table_always_declares_the_namespaces() {
     let generated = generate("xsi_values");
-    assert!(generated.declares_xsi_namespaces("CustomMetadata"));
+    assert_eq!(
+        generated.xsi_namespaces("CustomMetadata").as_deref(),
+        Some("Always")
+    );
 }
 
 #[test]
-fn a_document_type_that_reaches_a_value_through_another_type_declares_the_namespaces() {
+fn a_document_type_that_reaches_a_value_through_another_type_always_declares_the_namespaces() {
     let generated = generate("xsi_values");
-    assert!(generated.declares_xsi_namespaces("CustomMetadataBundle"));
+    assert_eq!(
+        generated.xsi_namespaces("CustomMetadataBundle").as_deref(),
+        Some("Always")
+    );
 }
 
 #[test]
 fn a_document_type_that_cannot_hold_a_value_does_not_declare_them() {
     let generated = generate("xsi_values");
-    assert!(!generated.declares_xsi_namespaces("CustomMetadataLabel"));
+    assert_eq!(generated.xsi_namespaces("CustomMetadataLabel"), None);
 }

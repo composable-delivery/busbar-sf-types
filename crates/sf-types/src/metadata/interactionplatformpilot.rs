@@ -100,6 +100,13 @@ pub struct DataMapperDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub batch_size: Option<crate::Decimal>,
     #[serde(
         rename = "cleanResponseCacheType",
@@ -312,6 +319,13 @@ pub struct DataMapperDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub response_cache_ttl_minutes: Option<crate::Decimal>,
     #[serde(
         rename = "sourceObject",
@@ -324,6 +338,13 @@ pub struct DataMapperDefinition {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub synchronous_process_threshold: Option<crate::Decimal>,
     #[serde(
@@ -788,6 +809,13 @@ pub struct DataMapperDefinitionItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub filter_group: Option<crate::Decimal>,
     #[serde(
         rename = "filterOperator",
@@ -826,6 +854,13 @@ pub struct DataMapperDefinitionItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub formula_sequence: Option<crate::Decimal>,
     #[serde(rename = "globalKey", default, skip_serializing_if = "Option::is_none")]
     pub global_key: Option<String>,
@@ -846,6 +881,13 @@ pub struct DataMapperDefinitionItem {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub input_object_query_sequence: Option<crate::Decimal>,
     #[serde(
@@ -881,6 +923,13 @@ pub struct DataMapperDefinitionItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub linked_object_sequence: Option<crate::Decimal>,
     #[serde(
         rename = "lookupByField",
@@ -905,6 +954,13 @@ pub struct DataMapperDefinitionItem {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub output_creation_sequence: Option<crate::Decimal>,
     #[serde(
@@ -1989,6 +2045,13 @@ pub struct IntegrationProcdDefElmnt {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub level: Option<crate::Decimal>,
     #[serde(
         rename = "parentElementName",
@@ -2013,6 +2076,13 @@ pub struct IntegrationProcdDefElmnt {
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
     )]
     pub sequence_number: Option<crate::Decimal>,
     #[serde(rename = "type", default)]

@@ -551,6 +551,13 @@ pub struct DocumentGenerationSetting {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub batch_doc_gnrn_pct_limit_per_hour: Option<crate::Decimal>,
     #[serde(rename = "documentTemplateLibraryName", default)]
     pub document_template_library_name: String,

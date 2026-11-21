@@ -162,6 +162,13 @@ pub struct TenantSecurityPlaybookDefStep {
     #[serde(rename = "stepDefVersion", default)]
     pub step_def_version: String,
     #[serde(rename = "stepOrdinal", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub step_ordinal: crate::Decimal,
 }
 /// The descriptor of [`TenantSecurityPlaybookDefStep`].
@@ -245,6 +252,13 @@ pub struct TenantSecurityPlaybookDefVer {
     #[serde(rename = "status", default)]
     pub status: PlaybookDefVersionStatus,
     #[serde(rename = "versionNumber", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version_number: crate::Decimal,
 }
 /// The descriptor of [`TenantSecurityPlaybookDefVer`].
@@ -422,6 +436,13 @@ pub struct TenantSecurityStepDefVer {
     #[serde(rename = "stepDef", default)]
     pub step_def: String,
     #[serde(rename = "versionNumber", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version_number: crate::Decimal,
 }
 /// The descriptor of [`TenantSecurityStepDefVer`].

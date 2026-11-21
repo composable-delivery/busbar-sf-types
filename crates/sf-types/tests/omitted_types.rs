@@ -115,9 +115,12 @@ fn a_quick_action_parameter_translation_reads_and_writes_back() {
         panic!("one parameter: {parameters:?}");
     };
     assert_eq!(parameter.name, "User Utterance");
-    assert_eq!(parameter.value.as_deref(), Some(""));
+    let value = parameter.value.as_ref().expect("the value is read");
+    assert!(value.is_nil(), "{value:?}");
+    assert_eq!(value.as_str(), None);
     let written = read.to_metadata_xml().expect("the value writes");
     assert!(written.contains("<name>User Utterance</name>"), "{written}");
+    assert!(written.contains("<value xsi:nil=\"true\"/>"), "{written}");
     assert_eq!(
         CustomObjectTranslation::from_metadata_xml(&written).expect("the text reads"),
         read

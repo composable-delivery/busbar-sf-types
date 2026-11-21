@@ -10,7 +10,9 @@ use super::additions::{self, enum_values, is_string_alias, mapped_scalar, struct
 use super::resolution::Program;
 use super::typescript::TsKind;
 use super::GenerationError;
-use crate::schema_additions::{Omissions, OmittedCorrection, OmittedElement, XSD_SCALARS};
+use crate::schema_additions::{
+    Omissions, OmittedCorrection, OmittedElement, XSD_SCALARS, XSI_VALUE_TYPE,
+};
 use std::collections::BTreeSet;
 
 /// Why [`DeclarationSources::with_omissions`](super::DeclarationSources::with_omissions) could
@@ -77,6 +79,15 @@ pub enum OmissionsError {
         /// The scalar.
         type_name: String,
     },
+    /// An element of the entry is declared as `XsiValue` and repeats, which `XsiValue` does not
+    /// hold.
+    #[error("{entry} declares the element `{element}` as XsiValue and as a list, which an XsiValue field does not hold")]
+    XsiValueRepeats {
+        /// The entry.
+        entry: String,
+        /// The element.
+        element: String,
+    },
     /// An enumeration entry has no values.
     #[error("{entry} has no values")]
     NoValues {
@@ -128,6 +139,7 @@ pub enum OmissionsError {
 pub(super) fn merge(program: &mut Program, omissions: &Omissions) -> Result<(), GenerationError> {
     check(program, omissions)?;
     additions::merge(program, &omissions.to_additions())?;
+    program.xsi_values.extend(omissions.xsi_value_elements());
     for entry in &omissions.types {
         for attribute in &entry.attributes {
             program
@@ -175,7 +187,7 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
         .collect();
     let known = |name: &str| !program.top_level(name).is_empty() || added.contains(name);
     let check_type_name = |entry: &str, element: &str, type_name: &str| {
-        if mapped_scalar(type_name).is_some() || known(type_name) {
+        if mapped_scalar(type_name).is_some() || known(type_name) || type_name == XSI_VALUE_TYPE {
             Ok(())
         } else if XSD_SCALARS.contains(&type_name) {
             Err(OmissionsError::UnsupportedScalar {
@@ -234,6 +246,7 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
                 });
             }
             check_type_name(&label, &element.name, &element.type_name)?;
+            check_not_repeated_xsi_value(&label, &element.name, &element.type_name, element.list)?;
         }
     }
     for entry in &omissions.enums {
@@ -331,7 +344,24 @@ fn check_correction<'e>(
             });
         }
     }
-    check_type_name(&label, &entry.name, &entry.type_name)
+    check_type_name(&label, &entry.name, &entry.type_name)?;
+    check_not_repeated_xsi_value(&label, &entry.name, &entry.type_name, entry.list)
+}
+
+/// Refuses an element that is declared as `XsiValue` and repeats.
+fn check_not_repeated_xsi_value(
+    entry: &str,
+    element: &str,
+    type_name: &str,
+    list: bool,
+) -> Result<(), OmissionsError> {
+    if list && type_name == XSI_VALUE_TYPE {
+        return Err(OmissionsError::XsiValueRepeats {
+            entry: entry.to_owned(),
+            element: element.to_owned(),
+        });
+    }
+    Ok(())
 }
 
 fn check_element<'e>(
@@ -362,5 +392,6 @@ fn check_element<'e>(
             return Err(OmissionsError::NoLongerAnOmission { entry: label });
         }
     }
-    check_type_name(&label, &entry.name, &entry.type_name)
+    check_type_name(&label, &entry.name, &entry.type_name)?;
+    check_not_repeated_xsi_value(&label, &entry.name, &entry.type_name, entry.list)
 }

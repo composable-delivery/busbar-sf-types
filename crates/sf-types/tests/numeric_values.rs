@@ -125,15 +125,69 @@ fn the_json_of_a_decimal_is_the_string_as_written() {
     );
 }
 
+/// The JSON values of `apiVersion` that the schema of `ApexClass` admits are the ones its
+/// deserializer reads.
 #[cfg(feature = "schemars")]
 #[test]
-fn the_schema_of_a_decimal_field_is_the_schema_of_decimal() {
+fn the_schema_of_a_decimal_field_admits_what_the_deserializer_reads() {
+    let schema = busbar_sf_types::schema_registry::schema_for_type("ApexClass")
+        .expect("the registry has ApexClass");
+    let validator = jsonschema::validator_for(&schema).expect("the schema is valid");
+    let mut disagreements = Vec::new();
+    let mut not_admitted = Vec::new();
+    for value in [
+        serde_json::json!("53.0"),
+        serde_json::json!(53.0),
+        serde_json::json!(53),
+        serde_json::json!("abc"),
+        serde_json::json!(""),
+        serde_json::json!(" 1"),
+        serde_json::json!("-1.50"),
+        serde_json::json!("1e5"),
+        serde_json::json!("1."),
+        serde_json::json!(".5"),
+        serde_json::json!("+1"),
+        serde_json::json!(null),
+        serde_json::json!("1_0"),
+        serde_json::json!("1.e5"),
+        serde_json::json!("."),
+        serde_json::json!("-"),
+        serde_json::json!("1e+5"),
+        serde_json::json!("1E-5"),
+        serde_json::json!("00.5"),
+        serde_json::json!("-.5"),
+        serde_json::json!("1 "),
+        serde_json::json!("1e"),
+        serde_json::json!("1.5.5"),
+        serde_json::json!("--1"),
+        serde_json::json!("0x1"),
+        serde_json::json!("NaN"),
+    ] {
+        let document = serde_json::json!({"apiVersion": value, "status": "Active"});
+        let admitted = validator.is_valid(&document);
+        let read = serde_json::from_value::<ApexClass>(document).is_ok();
+        match (admitted, read) {
+            (true, false) => disagreements.push(format!("{value}: admitted, not read")),
+            (false, true) => not_admitted.push(value.to_string()),
+            _ => {}
+        }
+    }
+    // A pattern cannot state every text `Decimal` reads, so the schema may refuse a text the
+    // deserializer reads (a digit separator) and never admits one it refuses.
+    assert!(disagreements.is_empty(), "{}", disagreements.join("\n"));
+    assert_eq!(not_admitted, ["\"1_0\""]);
+}
+
+#[cfg(feature = "schemars")]
+#[test]
+fn the_schema_of_a_decimal_field_is_text_with_a_pattern() {
     let schema = busbar_sf_types::schema_registry::schema_for_type("ApexClass")
         .expect("the registry has ApexClass");
     let field = &schema["properties"]["apiVersion"];
-    let decimal = serde_json::to_value(schemars::schema_for!(Decimal)).expect("a schema");
-    assert_eq!(field["type"], serde_json::json!(["string", "number"]));
-    assert_eq!(field["type"], decimal["type"]);
-    assert_eq!(field["pattern"], decimal["pattern"]);
+    assert_eq!(field["type"], serde_json::json!("string"));
     assert!(field["pattern"].is_string(), "{field}");
+    // The schema `schemars` has for `Decimal` also admits a JSON number, which this crate's
+    // `Decimal` does not read.
+    let decimal = serde_json::to_value(schemars::schema_for!(Decimal)).expect("a schema");
+    assert_eq!(decimal["type"], serde_json::json!(["string", "number"]));
 }

@@ -2755,6 +2755,13 @@ pub struct DataPackageKitDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "Option<String>",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version_number: Option<crate::Decimal>,
 }
 /// The descriptor of [`DataPackageKitDefinition`].
@@ -3263,6 +3270,13 @@ pub struct DataSourceField {
     )]
     pub usage_tag: Option<crate::common::UsageTag>,
     #[serde(rename = "versionNumber", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version_number: crate::Decimal,
     #[serde(
         rename = "isKeyQualifierFromSource",
@@ -3875,6 +3889,13 @@ pub struct DataSrcDataModelFieldMap {
     )]
     pub template_version: Option<i32>,
     #[serde(rename = "versionNumber", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub version_number: crate::Decimal,
 }
 /// The descriptor of [`DataSrcDataModelFieldMap`].
@@ -4651,6 +4672,13 @@ pub struct DataWeaveResource {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
     #[serde(rename = "apiVersion", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub api_version: crate::Decimal,
     #[serde(
         rename = "isGlobal",

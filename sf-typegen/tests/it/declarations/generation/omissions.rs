@@ -2,6 +2,7 @@
 //! omissions file, and the checks that refuse an entry, on the fixture
 //! `tests/fixtures/additions/` (`metadata.d.ts` and `additions.json`).
 
+use crate::error_chains::chain;
 use crate::generated::{
     fixture, fixture_source, generate_error_from, generate_from, list, named, opt, sources,
     Generated, Shape,
@@ -585,7 +586,7 @@ fn an_unknown_key_is_refused_when_the_file_is_read() {
 fn an_element_with_a_missing_fact_is_refused_when_the_file_is_read() {
     let text = "[[element]]\non = \"ZzWidget\"\nname = \"extra\"\ntype = \"string\"\nlist = false\nevidence = \"a fixture\"\n";
     let error = Omissions::from_toml(text).expect_err("no optional");
-    assert!(error.to_string().contains("optional"), "{error}");
+    assert!(chain(&error).contains("optional"), "{}", chain(&error));
 }
 
 /// A type with two attributes and an element, which is held by `ZzWidget`.
@@ -752,7 +753,7 @@ fn a_type_with_attributes_and_a_base_is_an_error_that_names_the_entry() {
 fn an_attribute_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_is_read() {
     let missing = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\n";
     let error = Omissions::from_toml(missing).expect_err("no optional");
-    assert!(error.to_string().contains("optional"), "{error}");
+    assert!(chain(&error).contains("optional"), "{}", chain(&error));
     let unknown = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\nlist = true\n";
     assert!(matches!(
         Omissions::from_toml(unknown),
@@ -935,10 +936,126 @@ fn a_correction_without_evidence_is_refused_when_the_file_is_read_and_when_it_is
 fn a_correction_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_is_read() {
     let missing = correction("string", "boolean").replace("declared = \"string\"\n", "");
     let error = Omissions::from_toml(&missing).expect_err("no declared type");
-    assert!(error.to_string().contains("declared"), "{error}");
+    assert!(chain(&error).contains("declared"), "{}", chain(&error));
     let unknown = format!("{}note = \"x\"\n", correction("string", "boolean"));
     assert!(matches!(
         Omissions::from_toml(&unknown),
         Err(OmissionsReadError::Toml(_))
+    ));
+}
+
+/// The `#[cfg(…)]` attribute of the declaration `pub mod xsi_value;` in the generated
+/// `lib.rs`, as text, or `None` for a declaration with no `cfg`.
+fn xsi_value_module_cfg(generated: &Generated) -> Option<String> {
+    let module = generated
+        .lib()
+        .items
+        .iter()
+        .find_map(|item| match item {
+            syn::Item::Mod(module) if module.ident == "xsi_value" => Some(module),
+            _ => None,
+        })
+        .expect("lib.rs declares xsi_value");
+    module
+        .attrs
+        .iter()
+        .filter(|attribute| attribute.path().is_ident("cfg"))
+        .filter_map(|attribute| attribute.meta.require_list().ok())
+        .map(|list| list.tokens.to_string())
+        .next()
+}
+
+#[test]
+fn an_omitted_element_declared_xsi_value_is_written_as_an_xsi_value() {
+    let generated = generate_from(
+        declared().with_omissions(omissions(&element("ZzWidget", "payload", "XsiValue"))),
+    );
+    assert_eq!(generated.shape("ZzWidget", "payload"), opt(Shape::XsiValue));
+    assert_eq!(
+        generated.deserialize_with("ZzWidget", "payload").as_deref(),
+        Some("crate::xsi_value::some")
+    );
+    assert!(!generated
+        .generation
+        .unresolved
+        .iter()
+        .any(|field| field.owner == "ZzWidget" && field.field == "payload"));
+}
+
+#[test]
+fn an_omitted_type_element_declared_xsi_value_is_written_as_an_xsi_value() {
+    let toml = r#"
+[[type]]
+name = "ZzOmittedPart"
+evidence = "a fixture"
+
+[[type.element]]
+name = "payload"
+type = "XsiValue"
+optional = true
+list = false
+"#;
+    let generated = generate_from(declared().with_omissions(omissions(toml)));
+    assert_eq!(
+        generated.shape("ZzOmittedPart", "payload"),
+        opt(Shape::XsiValue)
+    );
+}
+
+#[test]
+fn the_xsi_value_module_is_compiled_with_the_feature_of_each_type_that_holds_one() {
+    let without = generate_from(declared());
+    assert_eq!(xsi_value_module_cfg(&without), None);
+
+    let toml = element("ZzWidget", "payload", "XsiValue");
+    let with = generate_from(declared().with_omissions(omissions(&toml)));
+    let feature = with.feature_of("ZzWidget");
+    assert_eq!(
+        xsi_value_module_cfg(&with),
+        Some(format!("any (feature = \"{feature}\")"))
+    );
+}
+
+#[test]
+fn a_type_that_holds_an_omitted_xsi_value_declares_the_namespaces_when_used() {
+    let toml = r#"
+[[type]]
+name = "ZzXsiRecord"
+base = "Metadata"
+evidence = "a fixture"
+
+[[type.element]]
+name = "payload"
+type = "XsiValue"
+optional = true
+list = false
+
+[[type]]
+name = "ZzPlainRecord"
+base = "Metadata"
+evidence = "a fixture"
+
+[[type.element]]
+name = "size"
+type = "int"
+optional = true
+list = false
+"#;
+    let generated = generate_from(declared().with_omissions(omissions(toml)));
+    assert_eq!(
+        generated.xsi_namespaces("ZzXsiRecord").as_deref(),
+        Some("WhenUsed")
+    );
+    assert_eq!(generated.xsi_namespaces("ZzPlainRecord"), None);
+}
+
+#[test]
+fn an_xsi_value_element_that_repeats_is_refused() {
+    let repeated =
+        element("ZzWidget", "payload", "XsiValue").replace("list = false", "list = true");
+    assert!(matches!(
+        refused(&repeated),
+        OmissionsError::XsiValueRepeats { entry, element }
+            if entry == "element `ZzWidget.payload`" && element == "payload"
     ));
 }

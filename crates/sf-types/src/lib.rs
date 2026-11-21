@@ -32,7 +32,7 @@ pub mod settings;
 pub mod sobjects;
 pub mod traits;
 pub mod values;
-#[cfg(feature = "custommetadata")]
+#[cfg(any(feature = "custommetadata", feature = "objects"))]
 pub mod xsi_value;
 #[cfg(feature = "common")]
 pub use common::AccessMethod;

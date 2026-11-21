@@ -38,8 +38,10 @@ pub const SCRATCH_ORG_SETTINGS_FEATURE: &str = "scratch-org-settings";
 /// document type that holds such a field, directly or through other fields, declares the
 /// `xsi` and `xsd` namespaces on its root element when it is written.
 ///
-/// The generated crate compiles the `xsi_value` module only with the `custommetadata`
-/// feature, so every owner here belongs to that category.
+/// An omissions entry declares such a field with the type
+/// [`XSI_VALUE_TYPE`](crate::schema_additions::XSI_VALUE_TYPE), which is how a field of a
+/// type outside this table is declared. The generated crate compiles the `xsi_value` module
+/// with the Cargo feature of every type that holds such a field, whichever way it is declared.
 pub const XSI_VALUE_FIELDS: &[(&str, &str)] = &[("CustomMetadataValue", "value")];
 
 /// Every generated type.
@@ -100,6 +102,9 @@ pub(super) struct Field {
     pub target: Target,
     /// Whether the value is boxed to break a by-value cycle.
     pub boxed: bool,
+    /// Whether the field is an `XsiValue` named by [`XSI_VALUE_FIELDS`], whose documents
+    /// Salesforce always writes with the `xsi` and `xsd` namespaces declared.
+    pub xsi_always: bool,
 }
 
 impl Field {
@@ -487,14 +492,25 @@ impl<'p> Builder<'p> {
             };
             let (mut resolved, nullable) = self.resolve(decl, &member.ty, &context, 0)?;
             let owner_name = self.types[owner].salesforce_name.as_deref();
+            let mut xsi_always = false;
             if matches!(
                 resolved,
                 Resolved::One(Target::Untyped(UnresolvedReason::Any, _))
-            ) && XSI_VALUE_FIELDS
-                .iter()
-                .any(|(name, field)| Some(*name) == owner_name && *field == member.name)
-            {
-                resolved = Resolved::One(Target::Scalar(ScalarKind::XsiValue));
+            ) {
+                let in_table = owner_name.is_some_and(|owner| {
+                    XSI_VALUE_FIELDS
+                        .iter()
+                        .any(|(name, field)| *name == owner && *field == member.name)
+                });
+                let by_omission = owner_name.is_some_and(|owner| {
+                    self.program
+                        .xsi_values
+                        .contains(&(owner.to_owned(), member.name.clone()))
+                });
+                if in_table || by_omission {
+                    resolved = Resolved::One(Target::Scalar(ScalarKind::XsiValue));
+                    xsi_always = in_table;
+                }
             }
             let (multiplicity, target) = match resolved {
                 Resolved::One(t) => (Multiplicity::One, t),
@@ -519,6 +535,7 @@ impl<'p> Builder<'p> {
                 multiplicity,
                 target,
                 boxed: false,
+                xsi_always,
             });
         }
         Ok(fields)
@@ -936,6 +953,7 @@ impl<'p> Builder<'p> {
                     multiplicity: Multiplicity::One,
                     target: Target::Type(id),
                     boxed: false,
+                    xsi_always: false,
                 }
             })
             .collect();

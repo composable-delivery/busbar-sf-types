@@ -3,7 +3,23 @@
 
 use super::{AddedType, Element, SchemaAdditions};
 use serde::Deserialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+
+/// The type name that declares an element as the generated crate's `XsiValue`, which keeps the
+/// `xsi:type` and `xsi:nil` attributes and the text of the element.
+///
+/// An element of this type is declared to the rest of the generator as the XML Schema scalar
+/// `anyType`, and is recorded by [`Omissions::xsi_value_elements`].
+pub const XSI_VALUE_TYPE: &str = "XsiValue";
+
+/// The name of the type as the additions declare it.
+fn declared_type(type_name: &str) -> &str {
+    if type_name == XSI_VALUE_TYPE {
+        "anyType"
+    } else {
+        type_name
+    }
+}
 
 /// The types, elements, enumerations and enumeration values that metadata documents hold and
 /// neither the TypeScript declarations nor the [`SchemaAdditions`] declare.
@@ -66,6 +82,11 @@ use std::collections::BTreeMap;
 /// type = "string"
 /// optional = false
 /// ```
+///
+/// An element, or an element of a type, whose `type` is [`XSI_VALUE_TYPE`] (`"XsiValue"`)
+/// is written as the generated crate's `XsiValue`, which keeps the `xsi:type` and `xsi:nil`
+/// attributes of the element, and its `list` is `false`. The generated crate compiles
+/// `XsiValue` with every Cargo feature that has such an element.
 ///
 /// Entries are merged into the declarations by the code that merges [`SchemaAdditions`], after
 /// the additions. An entry that the declarations or the additions already declare is refused
@@ -231,7 +252,7 @@ impl OmittedCorrection {
     pub fn element(&self) -> Element {
         Element {
             name: self.name.clone(),
-            type_name: self.type_name.clone(),
+            type_name: declared_type(&self.type_name).to_owned(),
             optional: self.optional,
             list: self.list,
         }
@@ -250,7 +271,7 @@ impl OmittedElement {
     pub fn element(&self) -> Element {
         Element {
             name: self.name.clone(),
-            type_name: self.type_name.clone(),
+            type_name: declared_type(&self.type_name).to_owned(),
             optional: self.optional,
             list: self.list,
         }
@@ -278,7 +299,7 @@ impl OmittedEnumValue {
 #[non_exhaustive]
 pub enum OmissionsReadError {
     /// The text is not TOML, or is not omissions: a key is missing, unknown or of another type.
-    #[error("not an omissions file: {0}")]
+    #[error("not an omissions file")]
     Toml(#[from] toml_edit::de::Error),
     /// An entry has no `evidence`, or an empty one.
     #[error("{entry} has no evidence")]
@@ -339,6 +360,30 @@ impl Omissions {
             })
     }
 
+    /// Returns each element declared as [`XSI_VALUE_TYPE`], as the name of the type that has it
+    /// and the element's name.
+    #[must_use]
+    pub fn xsi_value_elements(&self) -> BTreeSet<(String, String)> {
+        let of_types = self.types.iter().flat_map(|entry| {
+            entry
+                .elements
+                .iter()
+                .filter(|element| element.type_name == XSI_VALUE_TYPE)
+                .map(|element| (entry.name.clone(), element.name.clone()))
+        });
+        let of_elements = self
+            .elements
+            .iter()
+            .filter(|entry| entry.type_name == XSI_VALUE_TYPE)
+            .map(|entry| (entry.on.clone(), entry.name.clone()));
+        let of_corrections = self
+            .corrections
+            .iter()
+            .filter(|entry| entry.type_name == XSI_VALUE_TYPE)
+            .map(|entry| (entry.on.clone(), entry.name.clone()));
+        of_types.chain(of_elements).chain(of_corrections).collect()
+    }
+
     /// Returns the entries as [`SchemaAdditions`] that hold nothing else, so the code that
     /// merges the additions merges them.
     #[must_use]
@@ -353,7 +398,10 @@ impl Omissions {
                         .attributes
                         .iter()
                         .map(OmittedAttribute::element)
-                        .chain(entry.elements.iter().cloned())
+                        .chain(entry.elements.iter().map(|element| Element {
+                            type_name: declared_type(&element.type_name).to_owned(),
+                            ..element.clone()
+                        }))
                         .collect(),
                 },
             );

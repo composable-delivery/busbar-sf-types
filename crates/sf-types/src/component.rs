@@ -8,6 +8,20 @@
 use crate::descriptor::Described;
 use serde::{de::DeserializeOwned, Serialize};
 
+/// When the written document of a [`MetadataType`] declares the `xsi` and `xsd` namespaces.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum XsiNamespaces {
+    /// The document never declares them.
+    Never,
+    /// The document always declares both, as Salesforce writes a custom metadata record.
+    Always,
+    /// The document declares `xmlns:xsi` when it holds an attribute in the `xsi` namespace
+    /// (`xsi:nil`, `xsi:type`), and `xmlns:xsd` when the value of an `xsi:type` uses the `xsd`
+    /// prefix.
+    WhenUsed,
+}
+
 /// A Metadata API component type, such as `CustomObject`, `Flow` or `ApexClass`.
 ///
 /// A component is deployed and retrieved on its own and is named in a `package.xml` by its
@@ -21,13 +35,13 @@ pub trait MetadataType:
     /// The name of the root element of the component's XML document.
     const XML_ROOT_ELEMENT: &'static str = Self::METADATA_TYPE_NAME;
 
-    /// Whether the type can hold an `XsiValue` (module `xsi_value`, behind the
-    /// `custommetadata` feature), directly or through its fields.
+    /// When a written document of the type declares the `xsi` and `xsd` namespaces on its root
+    /// element, which the `xsi:type` and `xsi:nil` attributes of an `XsiValue` (module
+    /// `xsi_value`) need.
     ///
-    /// The generated implementation sets it to `true` for such a type. A written document of
-    /// that type declares the `xsi` and `xsd` namespaces on its root element, which the
-    /// `xsi:type` and `xsi:nil` attributes of its values need.
-    const DECLARES_XSI_NAMESPACES: bool = false;
+    /// The generated implementation sets it for a type that holds an `XsiValue`, directly or
+    /// through its fields; every other type takes [`XsiNamespaces::Never`].
+    const XSI_NAMESPACES: XsiNamespaces = XsiNamespaces::Never;
 
     /// Whether components of this type are stored in folders.
     const IS_FOLDER_TYPE: bool = false;

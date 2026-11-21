@@ -4,6 +4,9 @@
 
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::metadata::custommetadata::CustomMetadata;
+use busbar_sf_types::metadata::objects::{
+    CustomObjectTranslation, QuickActionParametersTranslation, QuickActionTranslation,
+};
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::xsi_value::XsiValue;
 
@@ -295,4 +298,134 @@ fn json_of_a_whole_record_round_trips() {
     let back: CustomMetadata =
         serde_json::from_str(&serde_json::to_string(&nil).expect("serializes")).expect("reads");
     assert_eq!(back, nil);
+}
+
+/// The three documents of the customTranslationProject sample whose
+/// `quickActionParametersTranslation` has the element `<value xsi:nil="true"/>`.
+const NIL_TRANSLATIONS: [&str; 3] = [
+    "tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation",
+    "tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/__snapshots__/verify-source-files.expected/force-app/main/default/objectTranslations/customObject__c-es/customObject__c-es.objectTranslation-meta.xml",
+    "tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/__snapshots__/verify-md-files.expected/objectTranslations/customObject__c-es.objectTranslation",
+];
+
+#[test]
+fn a_nil_value_of_a_quick_action_parameter_is_written_back_as_nil() {
+    for path in NIL_TRANSLATIONS {
+        let full = format!("{}/{path}", env!("CARGO_MANIFEST_DIR"));
+        let xml = std::fs::read_to_string(&full).unwrap_or_else(|error| panic!("{path}: {error}"));
+        let parsed = CustomObjectTranslation::from_metadata_xml(&xml)
+            .unwrap_or_else(|e| panic!("{path}: {e}"));
+        let parameters = parsed
+            .quick_actions
+            .iter()
+            .flat_map(|action| action.quick_action_parameters_translation.iter().flatten())
+            .collect::<Vec<_>>();
+        assert_eq!(parameters.len(), 1, "{path}");
+        let value = parameters[0].value.as_ref().expect("the value is read");
+        assert!(value.is_nil(), "{path}: {value:?}");
+
+        let written = parsed
+            .to_metadata_xml()
+            .unwrap_or_else(|e| panic!("{path}: {e}"));
+        assert_eq!(
+            written.matches("xsi:nil=\"true\"").count(),
+            xml.matches("xsi:nil=\"true\"").count(),
+            "{path}: {written}"
+        );
+        assert_eq!(
+            CustomObjectTranslation::from_metadata_xml(&written).expect("reads back"),
+            parsed,
+            "{path}"
+        );
+    }
+}
+
+/// A translation with one quick action that has one parameter, whose `value` is `value`.
+fn translation_with(value: Option<XsiValue>, label: &str) -> CustomObjectTranslation {
+    let parameter = QuickActionParametersTranslation {
+        name: "p".to_owned(),
+        value,
+    };
+    let action = QuickActionTranslation {
+        label: label.to_owned(),
+        name: "a".to_owned(),
+        quick_action_parameters_translation: Some(vec![parameter]),
+        ..Default::default()
+    };
+    CustomObjectTranslation {
+        quick_actions: vec![action],
+        ..Default::default()
+    }
+}
+
+const ROOT: &str = "<CustomObjectTranslation xmlns=\"http://soap.sforce.com/2006/04/metadata\"";
+
+/// The start tag of the root element of `xml`, without its closing `>` or `/>`.
+fn root_tag(xml: &str) -> &str {
+    let line = xml
+        .lines()
+        .nth(1)
+        .expect("a root element on the second line");
+    let tag = line.split_once('>').map_or(line, |(tag, _)| tag);
+    tag.trim_end_matches('/')
+}
+
+#[test]
+fn a_translation_with_no_xsi_attribute_declares_no_namespace() {
+    let written = translation_with(None, "label")
+        .to_metadata_xml()
+        .expect("writes");
+    assert_eq!(root_tag(&written), ROOT, "{written}");
+    let written = CustomObjectTranslation::default()
+        .to_metadata_xml()
+        .expect("writes");
+    assert_eq!(root_tag(&written), ROOT, "{written}");
+}
+
+#[test]
+fn a_nil_value_makes_the_translation_declare_the_xsi_namespace_only() {
+    let translation = translation_with(Some(XsiValue::new().with_xsi_nil("true")), "label");
+    let written = translation.to_metadata_xml().expect("writes");
+    let root = format!("<CustomObjectTranslation xmlns=\"{METADATA}\" xmlns:xsi=\"{XSI}\"");
+    assert_eq!(root_tag(&written), root, "{written}");
+    assert!(written.contains("<value xsi:nil=\"true\"/>"), "{written}");
+    assert_eq!(
+        CustomObjectTranslation::from_metadata_xml(&written).expect("reads back"),
+        translation
+    );
+}
+
+#[test]
+fn an_xsd_typed_value_makes_the_translation_declare_both_namespaces() {
+    let value = XsiValue::new().with_xsi_type("xsd:string").with_text("x");
+    let translation = translation_with(Some(value), "label");
+    let written = translation.to_metadata_xml().expect("writes");
+    let root = format!(
+        "<CustomObjectTranslation xmlns=\"{METADATA}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\""
+    );
+    assert_eq!(root_tag(&written), root, "{written}");
+    assert_eq!(
+        CustomObjectTranslation::from_metadata_xml(&written).expect("reads back"),
+        translation
+    );
+}
+
+#[test]
+fn text_that_looks_like_an_xsi_attribute_declares_no_namespace() {
+    let label = "xsi:nil=\"true\" xsi:type=\"xsd:string\"";
+    let translation = translation_with(None, label);
+    let written = translation.to_metadata_xml().expect("writes");
+    assert_eq!(root_tag(&written), ROOT, "{written}");
+    assert_eq!(
+        CustomObjectTranslation::from_metadata_xml(&written).expect("reads back"),
+        translation
+    );
+}
+
+#[test]
+fn a_custom_metadata_record_with_no_values_declares_both_namespaces() {
+    let written = CustomMetadata::default().to_metadata_xml().expect("writes");
+    let root =
+        format!("<CustomMetadata xmlns=\"{METADATA}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\"");
+    assert_eq!(root_tag(&written), root, "{written}");
 }

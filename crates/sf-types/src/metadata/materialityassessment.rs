@@ -547,6 +547,13 @@ pub struct SustnUomConversion {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "conversionFactor", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub conversion_factor: crate::Decimal,
     #[serde(rename = "fuelType", default, skip_serializing_if = "Option::is_none")]
     pub fuel_type: Option<String>,

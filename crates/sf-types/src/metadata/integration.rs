@@ -104,6 +104,13 @@ pub struct ApiNamedQuery {
     #[serde(rename = "apiNamedQueryParameters", default)]
     pub api_named_query_parameters: Vec<ApiNamedQueryParameter>,
     #[serde(rename = "apiVersion", default)]
+    #[cfg_attr(
+        feature = "schemars",
+        schemars(
+            with = "String",
+            regex(pattern = "^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$")
+        )
+    )]
     pub api_version: crate::Decimal,
     #[serde(rename = "body2", default)]
     pub body_2: String,

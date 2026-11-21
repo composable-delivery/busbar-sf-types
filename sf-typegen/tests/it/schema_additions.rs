@@ -2,6 +2,7 @@
 //! `metadata.d.ts` declares `Widget`, `Part`, `Status` and `Metadata`; `first.wsdl` and
 //! `second.wsdl` declare more.
 
+use crate::error_chains::chain;
 use crate::generated::{fixture, package, sources};
 use sf_typegen::declarations::{DeclarationSource, DeclaredSchema};
 use sf_typegen::schema_additions::{
@@ -464,10 +465,10 @@ fn a_key_the_additions_file_does_not_define_is_refused() {
     let json = both().additions.to_json().expect("the additions serialize");
     let top = json.replacen("{\n", "{\n  \"surprise\": 1,\n", 1);
     let error = SchemaAdditions::from_json(&top).expect_err("an unknown top-level key");
-    assert!(error.to_string().contains("surprise"), "{error}");
+    assert!(chain(&error).contains("surprise"), "{}", chain(&error));
     let nested = json.replacen("\"api_version\"", "\"surprise\": 1, \"api_version\"", 1);
     let error = SchemaAdditions::from_json(&nested).expect_err("an unknown key in a source");
-    assert!(error.to_string().contains("surprise"), "{error}");
+    assert!(chain(&error).contains("surprise"), "{}", chain(&error));
 }
 
 #[test]
