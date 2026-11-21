@@ -72,6 +72,10 @@ fn enum_variant_names_follow_the_variant_rule_with_a_rename_exactly_where_they_d
     }
 }
 
+/// The name, up to the index, of each module [`round_trip_tests`] writes; also the filter that
+/// selects exactly those modules' tests.
+const ROUND_TRIP_MODULE_PREFIX: &str = "variant_round_trip_";
+
 /// A `#[cfg(test)]` module for the generated crate asserting that each variant of the enum at
 /// `path` is its literal on the wire, both ways, and that the first is the `Default`.
 fn round_trip_tests(index: usize, path: &str, variants: &[(&str, &str)]) -> String {
@@ -81,7 +85,7 @@ fn round_trip_tests(index: usize, path: &str, variants: &[(&str, &str)]) -> Stri
     }
     let (first_rust, first_literal) = variants[0];
     format!(
-        "\n#[cfg(test)]\nmod variant_round_trip_{index} {{\n\
+        "\n#[cfg(test)]\nmod {ROUND_TRIP_MODULE_PREFIX}{index} {{\n\
          #[test]\n\
          fn each_variant_is_its_literal_on_the_wire() {{\n\
          let cases = [\n{cases}    ];\n\
@@ -124,16 +128,11 @@ fn each_enum_variant_round_trips_to_its_exact_literal_in_the_compiled_crate() {
     features.sort();
     features.dedup();
     let output = Command::new(env!("CARGO"))
-        .args([
-            "test",
-            "--lib",
-            "--offline",
-            "--quiet",
-            "--no-default-features",
-        ])
+        .args(["test", "--lib", "--offline", "--no-default-features"])
         .args(["--features", &features.join(",")])
         .arg("--manifest-path")
         .arg(&krate.manifest)
+        .args(["--", ROUND_TRIP_MODULE_PREFIX])
         .env("CARGO_TARGET_DIR", krate.dir.path().join("target"))
         .env_remove("RUSTFLAGS")
         .output()
@@ -144,8 +143,25 @@ fn each_enum_variant_round_trips_to_its_exact_literal_in_the_compiled_crate() {
         "cargo test --features {features:?} failed:\n{stdout}\n{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    let expected = format!("{} passed", 2 * ENUMS.len());
-    assert!(stdout.contains(&expected), "{stdout}");
+    for index in 0..ENUMS.len() {
+        for test in [
+            "each_variant_is_its_literal_on_the_wire",
+            "the_first_variant_is_the_default",
+        ] {
+            let line = format!("test {ROUND_TRIP_MODULE_PREFIX}{index}::{test} ... ok");
+            assert!(stdout.contains(&line), "missing `{line}` in:\n{stdout}");
+        }
+    }
+    // The filter selects only the modules this test appended, so the count line is exactly
+    // two tests for each enum, whatever other tests the crate has.
+    let expected = format!(
+        "test result: ok. {} passed; 0 failed; 0 ignored; 0 measured;",
+        2 * ENUMS.len()
+    );
+    assert!(
+        stdout.contains(&expected),
+        "missing `{expected}` in:\n{stdout}"
+    );
 }
 
 #[test]

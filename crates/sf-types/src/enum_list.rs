@@ -11,7 +11,7 @@
 //! Writing and the JSON form need no function: a list of enums is written as one element per
 //! item and is a JSON array of strings without them.
 
-use serde::de::{Deserialize, Deserializer, IntoDeserializer};
+use serde::de::{Deserialize, DeserializeOwned, Deserializer, IntoDeserializer};
 
 /// The text of one element, read as a string.
 struct Text(String);
@@ -26,16 +26,32 @@ impl<'de> Deserialize<'de> for Text {
 ///
 /// `T` is an enum of unit variants; the generated types name this function in
 /// `#[serde(deserialize_with = "...")]` on their fields of type `Vec<T>`. A JSON array of
-/// strings is read the same way.
+/// strings is read the same way. Each item is read from a string that this function owns, so
+/// `T` is [`DeserializeOwned`]: a type that borrows from its input is refused when the code is
+/// compiled.
 ///
 /// # Errors
 ///
 /// Returns the deserializer's error when an item is not the name of a variant of `T`, which
 /// includes an item that is empty.
+///
+/// # Examples
+///
+/// ```compile_fail
+/// use busbar_sf_types::enum_list::from_text;
+/// use serde::Deserialize;
+///
+/// #[derive(Deserialize)]
+/// struct Name<'a>(&'a str);
+///
+/// fn read<'de, D: serde::Deserializer<'de>>(deserializer: D) {
+///     let _ = from_text::<D, Name<'de>>(deserializer);
+/// }
+/// ```
 pub fn from_text<'de, D, T>(deserializer: D) -> Result<Vec<T>, D::Error>
 where
     D: Deserializer<'de>,
-    T: Deserialize<'de>,
+    T: DeserializeOwned,
 {
     Vec::<Text>::deserialize(deserializer)?
         .into_iter()
@@ -55,7 +71,7 @@ where
 pub fn optional_from_text<'de, D, T>(deserializer: D) -> Result<Option<Vec<T>>, D::Error>
 where
     D: Deserializer<'de>,
-    T: Deserialize<'de>,
+    T: DeserializeOwned,
 {
     from_text(deserializer).map(Some)
 }

@@ -94,7 +94,7 @@ fn refusal(error: &UpdateError) -> String {
         UpdateError::Serialize(_) => "serialize",
         UpdateError::RootMismatch { .. } => "root mismatch",
         UpdateError::Serialized(_) => "serialized",
-        UpdateError::UnknownType => "unknown type",
+        UpdateError::UnknownType { .. } => "unknown type",
         _ => "other",
     };
     format!("update refused: {variant}")
@@ -157,14 +157,17 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
     };
     let expected = b
         .component
-        .to_metadata_xml()
+        .erased_to_metadata_xml()
         .ok()
         .and_then(|xml| Document::parse(&xml).ok())
         .and_then(|fresh| read_component(&b.root, &fresh).ok());
     match expected {
         Some(expected) if format!("{expected:?}") == format!("{after:?}") => {}
         Some(expected) => {
-            let at = match (after.to_metadata_xml(), expected.to_metadata_xml()) {
+            let at = match (
+                after.erased_to_metadata_xml(),
+                expected.erased_to_metadata_xml(),
+            ) {
                 (Ok(x), Ok(y)) => first_divergence(&x, &y),
                 _ => "not serializable".to_owned(),
             };

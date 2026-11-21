@@ -66,6 +66,6 @@ pub enum DocumentError {
 
 impl From<DocumentError> for XmlError {
     fn from(error: DocumentError) -> Self {
-        XmlError::Deserialize(error.to_string())
+        XmlError::Deserialize(Box::new(error))
     }
 }

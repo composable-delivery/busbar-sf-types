@@ -111,7 +111,9 @@ fn an_unknown_variant_is_an_error() {
         "<aggregateTypes>Sum</aggregateTypes><aggregateTypes>Mean</aggregateTypes><field>X</field>",
     );
     let error = Report::from_metadata_xml(&xml).expect_err("Mean is not a variant");
-    assert!(error.to_string().contains("Mean"), "{error}");
+    assert_eq!(error.to_string(), "the document does not deserialize");
+    let cause = std::error::Error::source(&error).expect("the cause is the source");
+    assert!(cause.to_string().contains("Mean"), "{cause}");
 }
 
 /// The element's name is not mistaken for the item.

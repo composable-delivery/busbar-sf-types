@@ -12,7 +12,7 @@
 //! | `read_events` | the XML reader alone, with no typed parse |
 //! | `scan_and_parse_lenient` | [`parse_component`]: the scan for undeclared elements, then the typed parse |
 //! | `scan_and_parse_strict` | [`parse_component_strict`]: the same scan and parse, refusing a document with an undeclared element |
-//! | `write` | [`DynComponent::to_metadata_xml`] |
+//! | `write` | [`DynComponent::erased_to_metadata_xml`] |
 //!
 //! Neither parse function can be called without the scan, so no function measures the typed
 //! parse alone.
@@ -133,7 +133,7 @@ fn corpus(criterion: &mut Criterion) {
         group.bench_function("write", |bencher| {
             bencher.iter(|| {
                 for component in &components {
-                    black_box(black_box(component).to_metadata_xml()).ok();
+                    black_box(black_box(component).erased_to_metadata_xml()).ok();
                 }
             });
         });

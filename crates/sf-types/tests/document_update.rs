@@ -304,11 +304,11 @@ const XSI: &str = "http://www.w3.org/2001/XMLSchema-instance";
 const XSD: &str = "http://www.w3.org/2001/XMLSchema";
 
 fn value(xsi_type: Option<&str>, xsi_nil: Option<&str>, text: Option<&str>) -> XsiValue {
-    XsiValue {
-        xsi_type: xsi_type.map(str::to_owned),
-        xsi_nil: xsi_nil.map(str::to_owned),
-        text: text.map(str::to_owned),
-    }
+    let mut value = XsiValue::new();
+    value.xsi_type = xsi_type.map(str::to_owned);
+    value.xsi_nil = xsi_nil.map(str::to_owned);
+    value.text = text.map(str::to_owned);
+    value
 }
 
 fn record_value(value: XsiValue) -> CustomMetadataValue {
@@ -331,8 +331,27 @@ fn a_namespace_declaration_the_root_lacks_is_added_when_a_new_attribute_needs_it
     assert_eq!(
         written,
         format!(
-            "<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\">\n    <label>L</label>\n    \
+            "<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\">\n    <label>L</label>\n    \
              <values><field>F__c</field><value xsi:type=\"xsd:string\">x</value></values>\n</CustomMetadata>\n"
+        )
+    );
+}
+
+#[test]
+fn the_prefix_in_the_value_of_an_inserted_xsi_type_is_declared_on_the_root() {
+    let xml = format!(
+        "<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\">\n    <label>L</label>\n</CustomMetadata>\n"
+    );
+    let written = updated!(CustomMetadata, &xml, |record| {
+        record
+            .values
+            .push(record_value(value(Some("xsd:int"), None, Some("1"))));
+    });
+    assert_eq!(
+        written,
+        format!(
+            "<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\">\n    <label>L</label>\n    \
+             <values><field>F__c</field><value xsi:type=\"xsd:int\">1</value></values>\n</CustomMetadata>\n"
         )
     );
 }

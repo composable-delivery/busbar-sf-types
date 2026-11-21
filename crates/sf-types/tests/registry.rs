@@ -26,10 +26,17 @@ fn summary(children: &[ChildComponent]) -> Vec<(&'static str, &str)> {
         .collect()
 }
 
+/// The message of `error` and the messages of its sources, which hold what the message does
+/// not.
 fn message(error: XmlError) -> String {
-    match error {
-        XmlError::Deserialize(text) | XmlError::Serialize(text) => text,
+    let mut text = error.to_string();
+    let mut cause = std::error::Error::source(&error);
+    while let Some(source) = cause {
+        text.push_str(": ");
+        text.push_str(&source.to_string());
+        cause = source.source();
     }
+    text
 }
 
 #[test]

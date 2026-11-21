@@ -94,12 +94,19 @@ fn is_deserialize_error<T: std::fmt::Debug>(result: Result<T, XmlError>) -> bool
     matches!(result, Err(XmlError::Deserialize(_)))
 }
 
+/// The text of the cause of `error`, which holds what the message of `error` does not.
+fn cause(error: &XmlError) -> String {
+    std::error::Error::source(error)
+        .expect("an XmlError has a cause")
+        .to_string()
+}
+
 #[test]
 fn from_metadata_xml_reads_a_document_at_the_depth_limit_and_refuses_one_deeper() {
     assert!(Widget::from_metadata_xml(&nested_widget(UNDECLARED_MAX_DEPTH)).is_ok());
     let error = Widget::from_metadata_xml(&nested_widget(UNDECLARED_MAX_DEPTH + 1))
         .expect_err("one level too deep");
-    assert!(error.to_string().contains("128"), "{error}");
+    assert!(cause(&error).contains("128"), "{error}");
 }
 
 #[test]
@@ -110,7 +117,8 @@ fn from_metadata_xml_refuses_an_over_long_name_without_quoting_it() {
     let long = "n".repeat(UNDECLARED_MAX_NAME_LEN + 1);
     let error = Widget::from_metadata_xml(&format!("<Widget><{long}/></Widget>"))
         .expect_err("a name one byte too long");
-    assert!(error.to_string().contains("255"), "{error}");
+    assert!(cause(&error).contains("255"), "{error}");
+    assert!(!cause(&error).contains(&long));
     assert!(!error.to_string().contains(&long));
 }
 
@@ -129,7 +137,8 @@ fn from_metadata_xml_refuses_a_document_longer_than_the_size_limit() {
 fn from_metadata_xml_refuses_a_document_of_another_type() {
     let error = Widget::from_metadata_xml("<Other><name>n</name></Other>")
         .expect_err("the root is another type's");
-    assert!(error.to_string().contains("Widget"), "{error}");
+    assert!(cause(&error).contains("Widget"), "{error}");
+    assert!(!cause(&error).contains("Other"), "{error}");
     assert!(!error.to_string().contains("Other"), "{error}");
 }
 

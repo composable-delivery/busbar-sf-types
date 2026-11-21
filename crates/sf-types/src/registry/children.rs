@@ -172,15 +172,15 @@ impl Walk {
     /// Takes the start of an element with the local name `local`.
     fn enter(&mut self, local: &[u8]) -> Result<(), XmlError> {
         if self.depth >= CHILDREN_MAX_DEPTH {
-            return Err(XmlError::Deserialize(format!(
-                "the document is nested deeper than {CHILDREN_MAX_DEPTH} elements"
-            )));
+            return Err(XmlError::Deserialize(
+                format!("the document is nested deeper than {CHILDREN_MAX_DEPTH} elements").into(),
+            ));
         }
         match self.depth {
             0 => {
                 if self.root_seen {
                     return Err(XmlError::Deserialize(
-                        "an element follows the root element".to_owned(),
+                        "an element follows the root element".into(),
                     ));
                 }
                 self.root_seen = true;
@@ -249,9 +249,10 @@ impl Walk {
         };
         open.name.push_str(text);
         if open.name.trim_end().len() > CHILDREN_MAX_NAME_LEN {
-            return Err(XmlError::Deserialize(format!(
-                "a child component name is longer than {CHILDREN_MAX_NAME_LEN} bytes"
-            )));
+            return Err(XmlError::Deserialize(
+                format!("a child component name is longer than {CHILDREN_MAX_NAME_LEN} bytes")
+                    .into(),
+            ));
         }
         Ok(())
     }
@@ -263,7 +264,7 @@ impl Walk {
         }
         let entity = reference.decode().map_err(|_| malformed())?;
         let text = resolve_predefined_entity(&entity).ok_or_else(|| {
-            XmlError::Deserialize("an entity reference is not a predefined entity".to_owned())
+            XmlError::Deserialize("an entity reference is not a predefined entity".into())
         })?;
         self.push(text)
     }
@@ -273,16 +274,19 @@ impl Walk {
         let child_type = open.child_type;
         let trimmed = open.name.trim();
         if trimmed.is_empty() {
-            return Err(XmlError::Deserialize(format!(
-                "a {} child has no non-empty {} element",
-                child_type.name(),
-                identifying_element(child_type)
-            )));
+            return Err(XmlError::Deserialize(
+                format!(
+                    "a {} child has no non-empty {} element",
+                    child_type.name(),
+                    identifying_element(child_type)
+                )
+                .into(),
+            ));
         }
         if self.found.len() >= CHILDREN_MAX {
-            return Err(XmlError::Deserialize(format!(
-                "the document holds more than {CHILDREN_MAX} child components"
-            )));
+            return Err(XmlError::Deserialize(
+                format!("the document holds more than {CHILDREN_MAX} child components").into(),
+            ));
         }
         let name = if trimmed.len() == open.name.len() {
             open.name
@@ -299,12 +303,12 @@ impl Walk {
     fn finish(self) -> Result<Vec<ChildComponent>, XmlError> {
         if !self.root_seen {
             return Err(XmlError::Deserialize(
-                "the document has no root element".to_owned(),
+                "the document has no root element".into(),
             ));
         }
         if self.depth != 0 {
             return Err(XmlError::Deserialize(
-                "the document ends inside an open element".to_owned(),
+                "the document ends inside an open element".into(),
             ));
         }
         Ok(self.found)
@@ -326,5 +330,5 @@ fn identifying_element(child_type: &RegisteredType) -> &'static str {
 }
 
 fn malformed() -> XmlError {
-    XmlError::Deserialize("the document is not well-formed XML".to_owned())
+    XmlError::Deserialize("the document is not well-formed XML".into())
 }

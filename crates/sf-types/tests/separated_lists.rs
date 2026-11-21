@@ -129,7 +129,8 @@ fn set_with_padding(padding: usize) -> String {
 fn more_events_between_two_items_than_the_limit_is_an_error() {
     let xml = set_with_padding(SEPARATED_LIST_MAX_EVENTS / 2 + 1);
     let error = PermissionSet::from_metadata_xml(&xml).expect_err("over the limit");
-    assert!(error.to_string().contains("limit exceeded"), "{error}");
+    let cause = std::error::Error::source(&error).expect("the parser's error is the source");
+    assert!(cause.to_string().contains("limit exceeded"), "{cause}");
 }
 
 #[test]

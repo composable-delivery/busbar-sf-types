@@ -6,26 +6,24 @@
 use crate::document::check_root;
 use serde::{de::DeserializeOwned, Serialize};
 use std::num::NonZeroUsize;
+use thiserror::Error;
 
-/// Error type for XML serialization operations
-#[derive(Debug, Clone)]
+/// The error returned by [`XmlSerializable::to_metadata_xml`] and
+/// [`XmlSerializable::from_metadata_xml`], and by the functions that read a document.
+///
+/// The message of a variant is a fixed sentence that names no value, so it can be logged when
+/// the document is not trusted. The underlying error, whose text can quote the document, is
+/// reachable through [`source`](std::error::Error::source).
+#[derive(Debug, Error)]
+#[non_exhaustive]
 pub enum XmlError {
-    /// Error during serialization
-    Serialize(String),
-    /// Error during deserialization
-    Deserialize(String),
+    /// A value was not serialized to XML.
+    #[error("the value does not serialize to XML")]
+    Serialize(#[source] Box<dyn std::error::Error + Send + Sync>),
+    /// A document was not read.
+    #[error("the document does not deserialize")]
+    Deserialize(#[source] Box<dyn std::error::Error + Send + Sync>),
 }
-
-impl std::fmt::Display for XmlError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            XmlError::Serialize(msg) => write!(f, "XML serialization error: {}", msg),
-            XmlError::Deserialize(msg) => write!(f, "XML deserialization error: {}", msg),
-        }
-    }
-}
-
-impl std::error::Error for XmlError {}
 
 pub use crate::component::MetadataType;
 
@@ -37,10 +35,20 @@ const XSD_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema";
 
 /// Trait for types that support JSON serialization for scratch org definitions.
 pub trait JsonSerializable: Serialize + DeserializeOwned + Send + Sync + Clone + 'static {
+    /// Returns the value as the JSON that a scratch org definition holds for it.
+    ///
+    /// # Errors
+    ///
+    /// Returns the error of [`serde_json::to_value`] when the value does not serialize.
     fn to_scratch_def_json(&self) -> Result<serde_json::Value, serde_json::Error> {
         serde_json::to_value(self)
     }
 
+    /// Reads a value from the JSON that a scratch org definition holds for it.
+    ///
+    /// # Errors
+    ///
+    /// Returns the error of [`serde_json::from_value`] when `value` is not valid for the type.
     fn from_scratch_def_json(value: serde_json::Value) -> Result<Self, serde_json::Error> {
         serde_json::from_value(value)
     }
@@ -65,7 +73,7 @@ pub trait XmlSerializable: MetadataType {
         // The root element is `XML_ROOT_ELEMENT`, not the name of the Rust struct: a document
         // type's root is the name of the registry child type it stands for.
         let xml = quick_xml::se::to_string_with_root(Self::XML_ROOT_ELEMENT, self)
-            .map_err(|e| XmlError::Serialize(e.to_string()))?;
+            .map_err(|e| XmlError::Serialize(Box::new(e)))?;
 
         // The serialized text starts with the root's start tag. The namespace declarations go
         // right after the name, so an attribute the serializer wrote on the root stays.
@@ -74,10 +82,13 @@ pub trait XmlSerializable: MetadataType {
             .and_then(|tag| tag.strip_prefix(Self::XML_ROOT_ELEMENT))
             .filter(|rest| rest.starts_with(['>', '/', ' ', '\t', '\r', '\n']))
             .ok_or_else(|| {
-                XmlError::Serialize(format!(
-                    "Could not find root element '{}' in serialized XML",
-                    Self::XML_ROOT_ELEMENT
-                ))
+                XmlError::Serialize(
+                    format!(
+                        "could not find the root element '{}' in the serialized XML",
+                        Self::XML_ROOT_ELEMENT
+                    )
+                    .into(),
+                )
             })?;
         let namespaces = if Self::DECLARES_XSI_NAMESPACES {
             format!(" xmlns:xsi=\"{XSI_NAMESPACE}\" xmlns:xsd=\"{XSD_NAMESPACE}\"")
@@ -109,7 +120,7 @@ pub trait XmlSerializable: MetadataType {
     /// of [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), has a root element of
     /// another name, has other content after the
     /// root element, is not valid for the type, or has more than
-    /// [`SEPARATED_LIST_MAX_EVENTS`] events between two items of one list. The message of a
+    /// [`SEPARATED_LIST_MAX_EVENTS`] events between two items of one list. The source of a
     /// refusal by the scan does not quote the document.
     fn from_metadata_xml(xml: &str) -> Result<Self, XmlError> {
         check_root(xml, Self::XML_ROOT_ELEMENT)?;
@@ -123,7 +134,7 @@ pub trait XmlSerializable: MetadataType {
 pub(crate) fn deserialize_unchecked<T: MetadataType>(xml: &str) -> Result<T, XmlError> {
     let mut deserializer = quick_xml::de::Deserializer::from_str(xml);
     deserializer.event_buffer_size(NonZeroUsize::new(SEPARATED_LIST_MAX_EVENTS));
-    T::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(e.to_string()))
+    T::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(Box::new(e)))
 }
 
 /// The most XML events [`XmlSerializable::from_metadata_xml`] holds between two items of one
@@ -140,6 +151,8 @@ impl<T: MetadataType> XmlSerializable for T {}
 
 /// Trait for types that represent package components.
 pub trait PackageComponent: MetadataType {
+    /// Returns the name under which the component is a member of a package manifest, which is
+    /// its [`api_name`](MetadataType::api_name), or `None` when it has none.
     fn package_member(&self) -> Option<String> {
         self.api_name().map(str::to_owned)
     }

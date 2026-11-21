@@ -89,7 +89,8 @@ enum Scope {
 /// Returns [`XmlError::Deserialize`] when the document is not well-formed XML, holds no root
 /// element, holds content after the root other than whitespace, comments and processing
 /// instructions, holds a document type declaration, or passes a bound of [`Limits::DEFAULT`].
-/// The message of a refused limit states the limit and does not quote the document.
+/// The source of the error for a refused limit states the limit and does not quote the
+/// document.
 ///
 /// # Examples
 ///
@@ -259,6 +260,6 @@ fn local_name<'a>(start: &'a BytesStart<'_>) -> Result<&'a str, XmlError> {
     std::str::from_utf8(start.local_name().into_inner()).map_err(malformed)
 }
 
-fn malformed(error: impl std::fmt::Display) -> XmlError {
-    XmlError::Deserialize(error.to_string())
+fn malformed(error: impl std::error::Error + Send + Sync + 'static) -> XmlError {
+    XmlError::Deserialize(Box::new(error))
 }

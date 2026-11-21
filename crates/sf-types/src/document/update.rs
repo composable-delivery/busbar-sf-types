@@ -249,7 +249,7 @@ impl Merge<'_> {
                 .iter()
                 .any(|&(k, r)| k == key && decode(r) == decode(raw));
             if !unchanged {
-                track_prefix(&mut self.prefixes, key);
+                track_prefix(&mut self.prefixes, key, raw);
                 self.old.set_attribute(old, key, raw);
             }
         }
@@ -316,20 +316,23 @@ impl Merge<'_> {
     }
 
     /// Adds to the root of `old` the declaration of each namespace prefix that an attribute
-    /// written by the merge uses, when the root of `new` declares it and the root of `old`
-    /// does not.
+    /// written by the merge uses, or that the value of an `xsi:type` attribute written by the
+    /// merge uses, when the root of `new` declares it and the root of `old` does not. The
+    /// declarations are added in the order of the root of `new`.
     fn declare_prefixes(&mut self) {
         let new_doc = self.new;
         let root = self.old.root;
-        let new_root = new_doc.attributes(new_doc.root);
-        for prefix in std::mem::take(&mut self.prefixes) {
-            let key = format!("xmlns:{prefix}");
-            let declared = self.old.attributes(root).iter().any(|&(k, _)| k == key);
-            if declared {
+        let prefixes = std::mem::take(&mut self.prefixes);
+        for &(key, raw) in &new_doc.attributes(new_doc.root) {
+            let Some(prefix) = key.strip_prefix("xmlns:") else {
+                continue;
+            };
+            if !prefixes.contains(prefix) {
                 continue;
             }
-            if let Some(&(_, raw)) = new_root.iter().find(|&&(k, _)| k == key) {
-                self.old.set_attribute(root, &key, raw);
+            let declared = self.old.attributes(root).iter().any(|&(k, _)| k == key);
+            if !declared {
+                self.old.set_attribute(root, key, raw);
             }
         }
     }
@@ -399,11 +402,18 @@ fn decode(raw: &str) -> Cow<'_, str> {
 }
 
 /// Records the namespace prefix of the attribute `key`, if it has one that is not `xmlns` or
-/// `xml`.
-fn track_prefix(prefixes: &mut BTreeSet<String>, key: &str) {
-    if let Some((prefix, _)) = key.split_once(':') {
+/// `xml`, and, for `xsi:type`, the prefix of the qualified name in its value `raw`.
+fn track_prefix(prefixes: &mut BTreeSet<String>, key: &str, raw: &str) {
+    if let Some((prefix, local)) = key.split_once(':') {
         if prefix != "xmlns" && prefix != "xml" {
             prefixes.insert(prefix.to_owned());
+        }
+        if prefix == "xsi" && local == "type" {
+            if let Some((value_prefix, _)) = decode(raw).trim().split_once(':') {
+                if !value_prefix.is_empty() {
+                    prefixes.insert(value_prefix.to_owned());
+                }
+            }
         }
     }
 }
@@ -715,8 +725,8 @@ impl Document {
         let root = NodeId(self.nodes.len());
         let mut pending = vec![(id, None::<NodeId>)];
         while let Some((source, parent)) = pending.pop() {
-            for (key, _) in from.attributes(source) {
-                track_prefix(prefixes, key);
+            for (key, raw) in from.attributes(source) {
+                track_prefix(prefixes, key, raw);
             }
             let node = &from.nodes[source.0];
             let copy = self.push_node(node.kind.clone());

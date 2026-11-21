@@ -129,6 +129,66 @@ fn a_nil_value_keeps_its_attribute() {
 }
 
 #[test]
+fn quick_xml_delivers_an_attribute_name_without_its_prefix() {
+    #[derive(serde::Deserialize, Default)]
+    #[serde(default)]
+    struct Probe {
+        #[serde(rename = "@xsi:type")]
+        prefixed: Option<String>,
+        #[serde(rename = "@type")]
+        local: Option<String>,
+    }
+    let read = |xml: &str| -> Probe { quick_xml::de::from_str(xml).expect("a probe") };
+
+    let with_prefix =
+        read(r#"<v xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="a"/>"#);
+    assert_eq!(with_prefix.prefixed, None);
+    assert_eq!(with_prefix.local.as_deref(), Some("a"));
+
+    let plain = read(r#"<v type="b"/>"#);
+    assert_eq!(plain.prefixed, None);
+    assert_eq!(plain.local.as_deref(), Some("b"));
+}
+
+#[test]
+fn the_attributes_are_read_as_xsi_type_and_xsi_nil() {
+    let parsed = parse(r#"<value xsi:type="xsd:boolean" xsi:nil="false">false</value>"#);
+    assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:boolean"));
+    assert_eq!(parsed.xsi_nil.as_deref(), Some("false"));
+}
+
+#[test]
+fn the_typed_readings_collapse_surrounding_whitespace_and_as_str_does_not() {
+    let typed = |xsi_type: &str, text: &str| {
+        parse(&format!(r#"<value xsi:type="{xsi_type}">{text}</value>"#))
+    };
+    assert_eq!(typed("xsd:boolean", " true\n").as_bool(), Some(true));
+    assert_eq!(typed("xsd:int", " 1 ").as_i32(), Some(1));
+    assert_eq!(typed("xsd:double", "\t2.5 ").as_f64(), Some(2.5));
+    assert_eq!(
+        typed("xsd:date", " 2024-01-15 ").as_date(),
+        Some(jiff::civil::date(2024, 1, 15))
+    );
+    assert_eq!(
+        typed("xsd:dateTime", "\n2024-01-15T10:30:00Z\n").as_timestamp(),
+        Some("2024-01-15T10:30:00Z".parse().expect("a timestamp"))
+    );
+    assert_eq!(typed("xsd:string", " a ").as_str(), Some(" a "));
+}
+
+#[test]
+fn a_value_is_built_with_a_constructor_and_setters() {
+    let value = XsiValue::new()
+        .with_xsi_type("xsd:int")
+        .with_xsi_nil("false")
+        .with_text("7");
+    assert_eq!(value.xsi_type.as_deref(), Some("xsd:int"));
+    assert_eq!(value.xsi_nil.as_deref(), Some("false"));
+    assert_eq!(value.text.as_deref(), Some("7"));
+    assert_eq!(value.as_i32(), Some(7));
+}
+
+#[test]
 fn a_value_that_states_no_type_has_no_typed_reading() {
     let value = "<value>plain</value>";
     let parsed = parse(value);
@@ -202,11 +262,10 @@ fn a_type_that_cannot_hold_a_value_is_written_with_the_metadata_namespace_only()
 
 #[test]
 fn json_keeps_both_attributes_and_the_text() {
-    let value = XsiValue {
-        xsi_type: Some("xsd:boolean".to_owned()),
-        xsi_nil: Some("false".to_owned()),
-        text: Some("false".to_owned()),
-    };
+    let value = XsiValue::new()
+        .with_xsi_type("xsd:boolean")
+        .with_xsi_nil("false")
+        .with_text("false");
     let json = serde_json::to_value(&value).expect("serializes");
     assert_eq!(
         json,

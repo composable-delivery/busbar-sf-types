@@ -182,7 +182,7 @@ impl Outcome {
     fn of(result: Result<Box<dyn DynComponent>, ParseComponentError>) -> Self {
         match result {
             Ok(component) => Self::Accepted(format!("{component:?}")),
-            Err(ParseComponentError::UnknownType) => Self::UnknownType,
+            Err(ParseComponentError::UnknownType { .. }) => Self::UnknownType,
             Err(_) => Self::Refused,
         }
     }

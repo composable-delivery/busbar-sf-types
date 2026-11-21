@@ -13,7 +13,7 @@ use thiserror::Error;
 ///
 /// Returned by [`Document::update`](super::Document::update) and by
 /// `dyn_component::update_component`.
-#[derive(Debug, Clone, Error)]
+#[derive(Debug, Error)]
 #[non_exhaustive]
 pub enum UpdateError {
     /// The document does not read as the type of the value.
@@ -34,6 +34,9 @@ pub enum UpdateError {
     Serialized(#[source] DocumentError),
     /// No enabled component type has the type of the value, so the document cannot be read as
     /// it. Only `dyn_component::update_component` returns it.
-    #[error("no metadata component type has the type of the value")]
-    UnknownType,
+    #[error("no metadata component type is named {type_name}")]
+    UnknownType {
+        /// The name of the type of the value.
+        type_name: String,
+    },
 }

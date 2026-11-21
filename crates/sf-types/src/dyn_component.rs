@@ -86,12 +86,19 @@ fn entry<T: MetadataType + fmt::Debug>() -> (Parser, &'static TypeDescriptor) {
 /// [`MetadataType`] and [`Debug`] has it, through a blanket implementation, and a type
 /// outside this crate that implements both has it too. Its [`Debug`] output is the concrete
 /// type's.
+///
+/// A method of this trait that mirrors a method of a per-type trait carries the prefix
+/// `erased_`: [`erased_api_name`](Self::erased_api_name) mirrors [`MetadataType::api_name`] and
+/// [`erased_to_metadata_xml`](Self::erased_to_metadata_xml) mirrors
+/// [`XmlSerializable::to_metadata_xml`]. The method names of this trait never coincide with
+/// those of a per-type trait, so a caller that imports both calls either on a concrete
+/// generated type without ambiguity.
 pub trait DynComponent: sealed::Sealed + fmt::Debug + Any + Send + Sync {
     /// Returns the descriptor of the component's type.
     fn descriptor(&self) -> &'static TypeDescriptor;
 
     /// Returns the component's `fullName`, as [`MetadataType::api_name`] does.
-    fn api_name(&self) -> Option<&str>;
+    fn erased_api_name(&self) -> Option<&str>;
 
     /// Serializes the component to Metadata API XML, as
     /// [`XmlSerializable::to_metadata_xml`] does.
@@ -99,7 +106,7 @@ pub trait DynComponent: sealed::Sealed + fmt::Debug + Any + Send + Sync {
     /// # Errors
     ///
     /// Returns [`XmlError::Serialize`] when the component cannot be serialized.
-    fn to_metadata_xml(&self) -> Result<String, XmlError>;
+    fn erased_to_metadata_xml(&self) -> Result<String, XmlError>;
 
     /// Returns the component as [`Any`], for a downcast to its generated type by reference.
     fn as_any(&self) -> &dyn Any;
@@ -122,11 +129,11 @@ impl<T: MetadataType + fmt::Debug> DynComponent for T {
         <T as Described>::DESCRIPTOR
     }
 
-    fn api_name(&self) -> Option<&str> {
+    fn erased_api_name(&self) -> Option<&str> {
         MetadataType::api_name(self)
     }
 
-    fn to_metadata_xml(&self) -> Result<String, XmlError> {
+    fn erased_to_metadata_xml(&self) -> Result<String, XmlError> {
         XmlSerializable::to_metadata_xml(self)
     }
 
@@ -151,7 +158,10 @@ const UNDECLARED_DISPLAYED: usize = 10;
 #[non_exhaustive]
 pub enum ParseComponentError {
     /// No enabled component type has this name.
-    UnknownType,
+    UnknownType {
+        /// The name that was looked up.
+        type_name: String,
+    },
     /// The document is not valid for the type.
     Xml(XmlError),
     /// The document holds elements the type does not declare. Only
@@ -162,7 +172,9 @@ pub enum ParseComponentError {
 impl fmt::Display for ParseComponentError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::UnknownType => f.write_str("no metadata component type has this name"),
+            Self::UnknownType { type_name } => {
+                write!(f, "no metadata component type is named {type_name}")
+            }
             Self::Xml(_) => f.write_str("the document is not valid for the type"),
             Self::Undeclared(elements) => {
                 f.write_str("the document holds elements the type does not declare: ")?;
@@ -185,9 +197,16 @@ impl std::error::Error for ParseComponentError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Xml(error) => Some(error),
-            Self::UnknownType | Self::Undeclared(_) => None,
+            Self::UnknownType { .. } | Self::Undeclared(_) => None,
         }
     }
+}
+
+/// The parser and descriptor of the type named `type_name`.
+fn lookup(type_name: &str) -> Result<(Parser, &'static TypeDescriptor), ParseComponentError> {
+    parser::parser(type_name).ok_or_else(|| ParseComponentError::UnknownType {
+        type_name: type_name.to_owned(),
+    })
 }
 
 impl From<XmlError> for ParseComponentError {
@@ -217,8 +236,7 @@ pub fn parse_component(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let (parser, _descriptor) =
-        parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    let (parser, _descriptor) = lookup(type_name)?;
     check_root(xml, parser.root)?;
     Ok((parser.parse)(xml)?)
 }
@@ -239,8 +257,7 @@ pub fn read_component(
     type_name: &str,
     document: &Document,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let (parser, _descriptor) =
-        parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    let (parser, _descriptor) = lookup(type_name)?;
     Ok(document.read_as(parser.root, parser.parse)?)
 }
 
@@ -261,7 +278,7 @@ pub fn parse_component_strict(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let (parser, descriptor) = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    let (parser, descriptor) = lookup(type_name)?;
     let undeclared = undeclared_elements(descriptor, xml)?;
     if !undeclared.is_empty() {
         return Err(ParseComponentError::Undeclared(undeclared));
@@ -289,7 +306,7 @@ pub fn update_component(
     component: &dyn DynComponent,
 ) -> Result<(), UpdateError> {
     let new = component
-        .to_metadata_xml()
+        .erased_to_metadata_xml()
         .map_err(UpdateError::Serialize)?;
     let root = Document::parse(&new)
         .map_err(UpdateError::Serialized)?
@@ -300,12 +317,16 @@ pub fn update_component(
     }
     let current = match read_component(&root, document) {
         Ok(current) => current,
-        Err(ParseComponentError::UnknownType) => return Err(UpdateError::UnknownType),
+        Err(ParseComponentError::UnknownType { type_name }) => {
+            return Err(UpdateError::UnknownType { type_name });
+        }
         Err(ParseComponentError::Xml(error)) => return Err(UpdateError::Read(error)),
         Err(other) => {
-            return Err(UpdateError::Read(XmlError::Deserialize(other.to_string())));
+            return Err(UpdateError::Read(XmlError::Deserialize(Box::new(other))));
         }
     };
-    let base = current.to_metadata_xml().map_err(UpdateError::Serialize)?;
+    let base = current
+        .erased_to_metadata_xml()
+        .map_err(UpdateError::Serialize)?;
     document.update_with(&base, &new)
 }

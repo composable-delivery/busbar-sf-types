@@ -124,13 +124,13 @@ fn analyze(corpus: &'static str, path: String, bytes: &[u8]) -> Analysis {
     analysis.root = root.clone();
     match parse_component_strict(&root, text) {
         Ok(component) => {
-            let (class, differences) = fidelity(text, component.to_metadata_xml());
+            let (class, differences) = fidelity(text, component.erased_to_metadata_xml());
             analysis.fidelity = Some(class);
             analysis.causes = differences;
         }
         Err(error) => {
             let (reason, undeclared) = match &error {
-                ParseComponentError::UnknownType => ("no type".to_owned(), false),
+                ParseComponentError::UnknownType { .. } => ("no type".to_owned(), false),
                 ParseComponentError::Xml(_) => ("not valid".to_owned(), false),
                 ParseComponentError::Undeclared(elements) => {
                     let mut paths: Vec<&str> =

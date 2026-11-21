@@ -162,7 +162,7 @@ fn padded_values_parse_as_they_did_before() {
 /// Parses `body` as `root` and writes it back.
 fn round_trip(root: &str, body: &str) -> String {
     let component = parse_component(root, &document(root, body)).expect("a valid document");
-    component.to_metadata_xml().expect("serializes")
+    component.erased_to_metadata_xml().expect("serializes")
 }
 
 #[test]

@@ -62,11 +62,22 @@ fn a_settings_type_parses_by_name() {
 #[test]
 fn an_unknown_type_name_is_unknown_type() {
     for parse in [parse_component, parse_component_strict] {
-        assert!(matches!(
-            error(parse("NoSuchType", &apex_class(""))),
-            ParseComponentError::UnknownType
-        ));
+        match error(parse("NoSuchType", &apex_class(""))) {
+            ParseComponentError::UnknownType { type_name } => assert_eq!(type_name, "NoSuchType"),
+            other => panic!("{other:?}"),
+        }
     }
+}
+
+#[test]
+fn the_unknown_type_error_names_the_type_through_layers() {
+    let error = parse_component("NoSuchType", "").expect_err("no such type");
+    assert_eq!(
+        error.to_string(),
+        "no metadata component type is named NoSuchType"
+    );
+    let boxed: Box<dyn std::error::Error + Send + Sync> = Box::new(error);
+    assert!(boxed.to_string().contains("NoSuchType"));
 }
 
 #[test]
@@ -116,7 +127,7 @@ fn the_strict_parser_reports_a_document_that_is_not_xml_as_an_xml_error() {
 #[test]
 fn a_serialized_component_parses_again_to_an_equal_value() {
     let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
-    let xml = component.to_metadata_xml().expect("serializes");
+    let xml = component.erased_to_metadata_xml().expect("serializes");
     let again = parse_component("ApexClass", &xml).expect("the serialized document parses");
     let (first, second) = (
         component.as_any().downcast_ref::<ApexClass>(),
@@ -140,7 +151,29 @@ fn a_boxed_component_downcasts_by_value() {
 fn the_api_name_is_the_documents_full_name() {
     let xml = apex_class("\n    <fullName>MyClass</fullName>");
     let component = parse_component("ApexClass", &xml).expect("a valid document");
-    assert_eq!(component.api_name(), Some("MyClass"));
+    assert_eq!(component.erased_api_name(), Some("MyClass"));
+}
+
+#[test]
+fn a_concrete_type_calls_the_per_type_methods_with_both_traits_imported() {
+    use busbar_sf_types::component::MetadataType;
+    use busbar_sf_types::traits::XmlSerializable;
+
+    let xml = apex_class("\n    <fullName>MyClass</fullName>");
+    let class = ApexClass::from_metadata_xml(&xml).expect("a valid document");
+    assert_eq!(class.api_name(), Some("MyClass"));
+    let written = class.to_metadata_xml().expect("serializes");
+    assert!(
+        written.contains("<fullName>MyClass</fullName>"),
+        "{written}"
+    );
+
+    let component: Box<dyn DynComponent> = Box::new(class);
+    assert_eq!(component.erased_api_name(), Some("MyClass"));
+    assert_eq!(
+        component.erased_to_metadata_xml().expect("serializes"),
+        written
+    );
 }
 
 #[test]
@@ -148,7 +181,8 @@ fn the_xml_error_message_is_fixed_and_the_cause_is_the_source() {
     let error = parse_component("ApexClass", "this is not xml").expect_err("not xml");
     assert_eq!(error.to_string(), "the document is not valid for the type");
     let source = std::error::Error::source(&error).expect("the XmlError is the source");
-    assert!(source.to_string().contains("XML deserialization error"));
+    assert_eq!(source.to_string(), "the document does not deserialize");
+    assert!(std::error::Error::source(source).is_some());
     assert_ne!(source.to_string(), error.to_string());
 }
 
@@ -183,7 +217,10 @@ fn a_parsed_component_is_debug_and_names_its_type() {
 #[test]
 fn expect_err_on_an_unknown_type_is_unknown_type() {
     let error = parse_component("NoSuchType", "").expect_err("no such type");
-    assert!(matches!(error, ParseComponentError::UnknownType));
+    assert!(matches!(
+        error,
+        ParseComponentError::UnknownType { ref type_name } if type_name == "NoSuchType"
+    ));
 }
 
 /// An `ApexClass` document whose root holds `depth - 1` elements nested in one another, so
@@ -206,8 +243,10 @@ fn both_functions_refuse_a_document_nested_deeper_than_the_limit_with_the_same_e
     );
     assert!(matches!(strict, ParseComponentError::Xml(_)), "{strict:?}");
     let source = |error: &ParseComponentError| {
-        std::error::Error::source(error)
-            .expect("an Xml error has a source")
+        let xml_error = std::error::Error::source(error).expect("an Xml error has a source");
+        xml_error
+            .source()
+            .expect("an XmlError has the refusal as its source")
             .to_string()
     };
     assert_eq!(source(&lenient), source(&strict));
@@ -275,14 +314,14 @@ fn a_registry_child_type_parses_into_its_generated_type() {
 fn the_api_name_of_a_registry_child_type_is_its_unique_id_element() {
     let component = parse_component("CustomFieldTranslation", &field_translation(""))
         .expect("a valid document");
-    assert_eq!(component.api_name(), Some("Object__c"));
+    assert_eq!(component.erased_api_name(), Some("Object__c"));
 }
 
 #[test]
 fn a_registry_child_type_serializes_under_its_root_element_and_the_namespace() {
     let component = parse_component("CustomFieldTranslation", &field_translation(""))
         .expect("a valid document");
-    let xml = component.to_metadata_xml().expect("serializes");
+    let xml = component.erased_to_metadata_xml().expect("serializes");
     assert!(
         xml.contains(&format!("<CustomFieldTranslation xmlns=\"{NAMESPACE}\">")),
         "{xml}"
@@ -316,7 +355,7 @@ fn a_name_that_is_neither_a_component_nor_a_registry_child_type_is_still_unknown
     for parse in [parse_component, parse_component_strict] {
         assert!(matches!(
             error(parse("CustomFieldTranslations", &field_translation(""))),
-            ParseComponentError::UnknownType
+            ParseComponentError::UnknownType { .. }
         ));
     }
 }

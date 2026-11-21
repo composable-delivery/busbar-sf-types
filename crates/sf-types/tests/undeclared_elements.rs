@@ -242,8 +242,10 @@ fn a_document_at_the_depth_limit_is_read_and_one_deeper_is_an_error() {
         ["ApexClass/x"]
     );
     match undeclared_elements(ApexClass::DESCRIPTOR, &nested(UNDECLARED_MAX_DEPTH + 1)) {
-        Err(XmlError::Deserialize(message)) => {
-            assert!(message.contains("128"), "{message}");
+        Err(error @ XmlError::Deserialize(_)) => {
+            assert!(!error.to_string().contains("128"), "{error}");
+            let cause = std::error::Error::source(&error).expect("the refusal is the source");
+            assert!(cause.to_string().contains("128"), "{cause}");
         }
         other => panic!("{other:?}"),
     }
@@ -283,7 +285,10 @@ fn an_element_name_over_the_limit_is_an_error_that_does_not_quote_it() {
     assert_eq!(long.len(), 256);
     let xml = format!("<ApexClass><{long}/></ApexClass>");
     match undeclared_elements(ApexClass::DESCRIPTOR, &xml) {
-        Err(XmlError::Deserialize(message)) => {
+        Err(error @ XmlError::Deserialize(_)) => {
+            assert!(!error.to_string().contains(&long));
+            let cause = std::error::Error::source(&error).expect("the refusal is the source");
+            let message = cause.to_string();
             assert!(message.contains("255"), "{message}");
             assert!(!message.contains(&long));
         }
