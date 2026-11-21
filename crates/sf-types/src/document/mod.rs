@@ -86,12 +86,10 @@ pub struct Document {
     root: NodeId,
     /// The limits the text was parsed under, which an update keeps the document within.
     limits: Limits,
-    /// The bytes of text that the merge of an update has added to the nodes so far, which the
-    /// merge stops at the limit of. Not part of the document: it is not compared and is zero
-    /// when no merge runs.
-    added_bytes: usize,
 }
 
+/// Two documents are equal when they hold the same nodes: `limits` is the one field that is not
+/// compared.
 impl PartialEq for Document {
     fn eq(&self, other: &Self) -> bool {
         self.bom == other.bom
@@ -137,7 +135,6 @@ impl Document {
             top: builder.top,
             root,
             limits: *limits,
-            added_bytes: 0,
         })
     }
 
@@ -279,29 +276,30 @@ impl Document {
     /// the root when it binds none.
     ///
     /// An item is removed with the whitespace that precedes it, so a removal leaves no blank
-    /// line. A new item is inserted after a copy of the last line of the whitespace that
-    /// precedes its neighbour, when that whitespace gives the layout, after the element that
-    /// precedes it
-    /// in the order of the serialized value, or before the first child element when no
-    /// element of a preceding name exists, or after the last comment or run of text of a
-    /// parent that holds no child element. An inserted subtree is laid out in the style of
-    /// the document: the line ending and the indentation unit are taken from the whitespace
-    /// before the neighbour and the depth of the parent, and each level of the subtree is one
-    /// unit deeper.
+    /// line. A new item is inserted after the element that precedes it in the order of the
+    /// serialized value, or before the first child element when no element of a preceding
+    /// name exists, or after the last comment or run of text of a parent that holds no child
+    /// element. It follows a copy of the last line of the whitespace that precedes its
+    /// neighbour, when that whitespace gives the layout. An inserted subtree is laid out in
+    /// the style of the document: the line ending and the indentation unit are taken from the
+    /// whitespace before the neighbour and the depth of the parent, and each level of the
+    /// subtree is one unit deeper.
     ///
     /// When the line ending or the unit cannot be taken from the document, the insert is
     /// written on lines of its own with the line ending of the whitespace before the
     /// neighbour or else the first line ending that occurs in the document, and a unit of
     /// four spaces, the indentation Salesforce writes, at the depth of the parent plus one.
-    /// This happens when the whitespace before the neighbour has no line ending, an
-    /// indentation that is not a whole number of units for its depth or a unit longer than 16
-    /// bytes, and when the parent holds no child element and no text and either holds only
-    /// whitespace or has whitespace before its last comment. The closing tag of a parent that
-    /// had no child element is then put on a line of its own at the indentation of the
-    /// parent. When no layout can be taken from the whitespace and none is written on lines of
-    /// its own, as in a document that has no line ending anywhere or a parent that holds text
-    /// or a comment with no whitespace before it, the insert has no whitespace added: it is in
-    /// the serializer's compact form, and no whitespace of the document is copied before it.
+    /// This happens when whitespace stands before the neighbour and the parent holds no text,
+    /// and the whitespace has no line ending, an indentation that is not a whole number of
+    /// units for its depth or a unit longer than 16 bytes; and when the parent holds no child
+    /// element and no text and either holds only whitespace or has whitespace before its last
+    /// comment. The closing tag of a parent that had no child element is then put on a line
+    /// of its own at the indentation of the parent. When no layout can be taken from the
+    /// whitespace and none is written on lines of its own, as in a document that has no line
+    /// ending anywhere, a neighbour with no whitespace before it, a parent that holds text, or
+    /// a parent that holds a comment with no whitespace before it, the insert has no
+    /// whitespace added: it is in the serializer's compact form, and no whitespace of the
+    /// document is copied before it, wherever else in the document a line ending occurs.
     /// The subtree of a replaced element follows the same layout, below the
     /// whitespace that stood before the element, which is kept. The size of the result is
     /// therefore at most the sizes of the document and of the serialized value, and, for each
@@ -321,17 +319,37 @@ impl Document {
     /// The name and attributes of the root element are kept, and its declared attributes are
     /// merged. A prefix resolves where it is written, whether the attribute is merged into an
     /// element of the document or is part of a subtree that is inserted or replaces an element,
-    /// in which case it is written inside the parent where the subtree lands. An attribute of
-    /// the XML Schema instance namespace takes the prefix that the document binds to that
-    /// namespace at its element. When the document binds none there, the prefix of the
+    /// in which case it is written inside the parent where the subtree lands. A subtree that
+    /// replaces an element keeps the namespace declarations of that element, which the
+    /// replacement does not set, so those declarations are in scope on the whole subtree. An
+    /// attribute of the XML Schema instance namespace takes the prefix that the document binds
+    /// to that namespace at its element. When the document binds none there, the prefix of the
     /// serialized value is declared on the root, and the same holds for the prefix in the value
     /// of a written `xsi:type` attribute, when the root of the serialized value declares it.
     /// The update declares on the root only the prefixes that the root of the serialized value
-    /// declares, so a prefix in the value of an `xsi:type` attribute that nothing declares is
-    /// written as given. A prefix that the update writes, in the name of an attribute or in the
-    /// value of `xsi:type`, and that the document binds where it is written to another
-    /// namespace than the root of the serialized value binds it to, makes the update fail with
-    /// [`UpdateError::Namespace`].
+    /// declares, so a prefix that the serialized value does not declare is written as given,
+    /// and where the document does not bind it either it is as unbound in the result as it is
+    /// in the value.
+    ///
+    /// What the update writes lands in the namespace that it has in the serialized value, or
+    /// the update fails with [`UpdateError::Namespace`]. This is checked where each inserted
+    /// or replacing element and each attribute is written, in the scope of the document there:
+    /// the declarations of the element it lands in and of its ancestors, and for a replacing
+    /// element the declarations it keeps. It fails when
+    ///
+    /// - a prefix that the update writes, in the name of an element, in the name of an
+    ///   attribute or in the value of `xsi:type`, is bound where it is written to another
+    ///   namespace than the root of the serialized value binds it to;
+    /// - the name of an inserted or replacing element has no prefix in the serialized value
+    ///   and the default namespace where it lands is not the default namespace of the root of
+    ///   the document, `xmlns=""` included, when the name is written without a prefix;
+    /// - the name is written with the prefix that the root of the document binds, and that
+    ///   prefix is bound where it lands to another namespace than at the root of the document;
+    /// - the value of `xsi:type` has no prefix and the default namespace where it is written
+    ///   is not the default namespace of the root of the serialized value.
+    ///
+    /// An element that is changed in place keeps its name, and a name that is already written
+    /// in the document is not checked.
     ///
     /// The result is built apart from the document and checked before it replaces the
     /// document:
@@ -346,6 +364,9 @@ impl Document {
     ///   nodes, without serializing the result. The merge also counts the bytes of text it
     ///   adds, and stops with [`UpdateError::ExceedsLimits`] as soon as they are more than
     ///   [`max_input_bytes`](Limits::max_input_bytes), before the rest of the result is built.
+    ///   The bytes of the lines that lay out the children of one inserted element are counted
+    ///   before they are written, and the copying of a subtree stops at the limit as well, so
+    ///   what the merge has added exceeds the limit by at most one node, or one line.
     /// - The result must read as `T` and serialize to what `value` serializes to. When `value`
     ///   does not serialize to what it reads back as, for instance because of a carriage
     ///   return in a text, the result must serialize to what the serialized value reads back

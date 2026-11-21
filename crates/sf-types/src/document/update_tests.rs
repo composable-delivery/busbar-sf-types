@@ -990,3 +990,184 @@ fn an_element_that_loses_text_and_gets_children_keeps_a_processing_instruction()
         );
     }
 }
+
+#[test]
+fn a_replaced_element_is_checked_against_the_declarations_it_keeps() {
+    let root = format!("<r xmlns:xsd=\"{XSD}\" xmlns:xsi=\"{XSI}\">");
+    let base = format!("{root}<o/></r>");
+    let new = format!("{root}<o><v xsi:type=\"xsd:int\">1</v></o></r>");
+    // The replaced element keeps a declaration that binds `xsd` to another namespace than the
+    // value does, and the subtree writes `xsd`.
+    let error = refused(
+        &format!("{root}<o xmlns:xsd=\"urn:other\"/></r>"),
+        &base,
+        &new,
+    );
+    assert!(matches!(error, UpdateError::Namespace), "{error:?}");
+    // The kept declaration binds `xsd` to the namespace the value binds it to.
+    assert_eq!(
+        merged(&format!("{root}<o xmlns:xsd=\"{XSD}\"/></r>"), &base, &new),
+        format!("{root}<o xmlns:xsd=\"{XSD}\"><v xsi:type=\"xsd:int\">1</v></o></r>")
+    );
+    // An element that is merged in place is checked at the element that is written.
+    let error = refused(
+        &format!("{root}<o xmlns:xsd=\"urn:other\"><v>1</v></o></r>"),
+        &format!("{root}<o><v>1</v></o></r>"),
+        &new,
+    );
+    assert!(matches!(error, UpdateError::Namespace), "{error:?}");
+}
+
+#[test]
+fn an_inserted_element_is_refused_where_an_ancestor_rebinds_the_default_namespace() {
+    let (base, new) = (
+        "<R xmlns=\"NS\"><o><a>1</a></o></R>",
+        "<R xmlns=\"NS\"><o><a>1</a><b>2</b></o></R>",
+    );
+    for (name, open) in [
+        ("another namespace", "<o xmlns=\"urn:other\">"),
+        ("no namespace", "<o xmlns=\"\">"),
+    ] {
+        let old = format!("<R xmlns=\"NS\">\n  {open}\n    <a>1</a>\n  </o>\n</R>");
+        let error = refused(&old, base, new);
+        assert!(matches!(error, UpdateError::Namespace), "{name}: {error:?}");
+    }
+    // The same default namespace again changes nothing.
+    assert_eq!(
+        merged(
+            "<R xmlns=\"NS\">\n  <o xmlns=\"NS\">\n    <a>1</a>\n  </o>\n</R>",
+            base,
+            new
+        ),
+        "<R xmlns=\"NS\">\n  <o xmlns=\"NS\">\n    <a>1</a>\n    <b>2</b>\n  </o>\n</R>"
+    );
+}
+
+#[test]
+fn an_inserted_element_is_refused_where_an_ancestor_rebinds_the_prefix_of_its_name() {
+    let (base, new) = (
+        "<R xmlns=\"NS\"><o><a>1</a></o></R>",
+        "<R xmlns=\"NS\"><o><a>1</a><b>2</b></o></R>",
+    );
+    let error = refused(
+        "<m:R xmlns:m=\"NS\">\n  <m:o xmlns:m=\"urn:other\">\n    <m:a>1</m:a>\n  </m:o>\n</m:R>",
+        base,
+        new,
+    );
+    assert!(matches!(error, UpdateError::Namespace), "{error:?}");
+    assert_eq!(
+        merged(
+            "<m:R xmlns:m=\"NS\">\n  <m:o xmlns:m=\"NS\">\n    <m:a>1</m:a>\n  </m:o>\n</m:R>",
+            base,
+            new
+        ),
+        "<m:R xmlns:m=\"NS\">\n  <m:o xmlns:m=\"NS\">\n    <m:a>1</m:a>\n    <m:b>2</m:b>\n  </m:o>\n</m:R>"
+    );
+}
+
+#[test]
+fn a_prefix_that_the_name_of_an_inserted_element_holds_is_checked_as_an_attribute_prefix_is() {
+    let root = "<R xmlns=\"NS\" xmlns:x=\"urn:a\">";
+    let base = format!("{root}<o><a>1</a></o></R>");
+    let new = format!("{root}<o><a>1</a><x:b>2</x:b></o></R>");
+    let error = refused(
+        &format!("{root}\n  <o xmlns:x=\"urn:b\">\n    <a>1</a>\n  </o>\n</R>"),
+        &base,
+        &new,
+    );
+    assert!(matches!(error, UpdateError::Namespace), "{error:?}");
+    assert_eq!(
+        merged(
+            &format!("{root}\n  <o>\n    <a>1</a>\n  </o>\n</R>"),
+            &base,
+            &new
+        ),
+        format!("{root}\n  <o>\n    <a>1</a>\n    <x:b>2</x:b>\n  </o>\n</R>")
+    );
+}
+
+#[test]
+fn a_prefix_that_nothing_declares_is_written_as_the_value_has_it() {
+    // The value leaves `x` unbound, so the element is no more in a namespace in the result than
+    // it is in the value; the update writes the name as it is and does not declare `x`.
+    assert_eq!(
+        merged(
+            "<R xmlns=\"NS\">\n  <a>1</a>\n</R>",
+            "<R xmlns=\"NS\"><a>1</a></R>",
+            "<R xmlns=\"NS\"><a>1</a><x:b>2</x:b></R>"
+        ),
+        "<R xmlns=\"NS\">\n  <a>1</a>\n  <x:b>2</x:b>\n</R>"
+    );
+}
+
+#[test]
+fn an_unprefixed_xsi_type_value_is_resolved_through_the_default_namespace() {
+    let root = format!("<R xmlns=\"NS\" xmlns:xsi=\"{XSI}\">");
+    let base = format!("{root}<o><v>1</v></o></R>");
+    let new = format!("{root}<o><v xsi:type=\"int\">1</v></o></R>");
+    let error = refused(
+        &format!("{root}\n  <o xmlns=\"urn:other\">\n    <v>1</v>\n  </o>\n</R>"),
+        &base,
+        &new,
+    );
+    assert!(matches!(error, UpdateError::Namespace), "{error:?}");
+    assert_eq!(
+        merged(
+            &format!("{root}\n  <o>\n    <v>1</v>\n  </o>\n</R>"),
+            &base,
+            &new
+        ),
+        format!("{root}\n  <o>\n    <v xsi:type=\"int\">1</v>\n  </o>\n</R>")
+    );
+}
+
+#[test]
+fn an_insertion_into_mixed_content_adds_no_whitespace() {
+    let base = "<r><p><b>x</b></p></r>";
+    let old = "<r>\n  <p>hello <b>x</b> world</p>\n</r>";
+    assert_eq!(
+        merged(old, base, "<r><p><a>1</a><b>x</b></p></r>"),
+        "<r>\n  <p>hello <a>1</a><b>x</b> world</p>\n</r>",
+        "before an element"
+    );
+    assert_eq!(
+        merged(old, base, "<r><p><b>x</b><c>2</c></p></r>"),
+        "<r>\n  <p>hello <b>x</b><c>2</c> world</p>\n</r>",
+        "after an element"
+    );
+    // Whitespace stands before the neighbour but gives no layout (five spaces are not a whole
+    // number of units at depth 2), and text follows the neighbour.
+    assert_eq!(
+        merged(
+            "<r>\n  <p>\n     <b>x</b> tail</p>\n</r>",
+            base,
+            "<r><p><b>x</b><c>2</c></p></r>"
+        ),
+        "<r>\n  <p>\n     <b>x</b><c>2</c> tail</p>\n</r>",
+        "after an element that whitespace precedes"
+    );
+}
+
+#[test]
+fn an_insertion_into_a_compact_document_that_ends_with_a_newline_adds_no_whitespace() {
+    let (old, base) = ("<r><a>1</a></r>\n", "<r><a>1</a></r>");
+    assert_eq!(
+        merged(old, base, "<r><a>1</a><b>2</b></r>"),
+        "<r><a>1</a><b>2</b></r>\n",
+        "after an element"
+    );
+    assert_eq!(
+        merged(old, base, "<r><b>2</b><a>1</a></r>"),
+        "<r><b>2</b><a>1</a></r>\n",
+        "before an element"
+    );
+    assert_eq!(
+        merged(
+            "<r><o/></r>\n",
+            "<r><o/></r>",
+            "<r><o><x><y>1</y></x></o></r>"
+        ),
+        "<r><o><x><y>1</y></x></o></r>\n",
+        "a replaced element"
+    );
+}

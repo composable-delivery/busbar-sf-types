@@ -61,14 +61,69 @@ impl Tally {
     }
 }
 
-/// What a merge knowingly removed from `old` and what it knowingly added to it.
-#[derive(Debug, Default)]
+/// The bytes of text that a merge has added to `old`, and the most it may add.
+///
+/// The limit is [`Limits::max_input_bytes`] of the document. The result is at least as long as
+/// what the merge has added, so a merge that has added more is refused before the rest of the
+/// result is built.
+#[derive(Debug)]
+pub(super) struct Budget {
+    limit: usize,
+    added: usize,
+}
+
+impl Budget {
+    /// A budget of `limit` bytes with nothing added.
+    pub(super) const fn within(limit: usize) -> Self {
+        Self { limit, added: 0 }
+    }
+
+    /// Counts `bytes` of text as added.
+    pub(super) fn spend(&mut self, bytes: usize) {
+        self.added = self.added.saturating_add(bytes);
+    }
+
+    /// Whether more than the limit has been added.
+    pub(super) const fn exhausted(&self) -> bool {
+        self.added > self.limit
+    }
+
+    /// Returns whether `bytes` more can be added within the limit. When they cannot, the budget
+    /// is exhausted, and nothing is counted as added beyond one byte over the limit.
+    pub(super) fn reserve(&mut self, bytes: usize) -> bool {
+        if self.added.saturating_add(bytes) <= self.limit {
+            return true;
+        }
+        self.added = self.added.max(self.limit.saturating_add(1));
+        false
+    }
+
+    /// The bytes counted as added.
+    #[cfg(test)]
+    pub(super) const fn added(&self) -> usize {
+        self.added
+    }
+}
+
+/// What a merge knowingly removed from `old`, what it knowingly added to it, and how much text
+/// it has added.
+#[derive(Debug)]
 pub(super) struct Accounts {
     pub(super) dropped: Tally,
     pub(super) added: Tally,
+    pub(super) budget: Budget,
 }
 
 impl Accounts {
+    /// Accounts of a merge that may add `limit` bytes of text.
+    pub(super) fn within(limit: usize) -> Self {
+        Self {
+            dropped: Tally::default(),
+            added: Tally::default(),
+            budget: Budget::within(limit),
+        }
+    }
+
     /// Checks that the content of the result is the content of `old`, less what the merge
     /// dropped and plus what it added: comments, processing instructions, elements and
     /// attributes. A merge that loses any of them without saying so fails here, whether or not

@@ -40,15 +40,17 @@
 //! | `attributes` | attributes of a start tag, and the merge of attributes |
 //! | `edits` | the collected changes to the children of one parent, and their application |
 //! | `layout` | line endings and indentation of inserted items |
-//! | `namespaces` | prefixes of inserted names, the declarations in scope at each element, declarations on the root, `xsi` prefixes |
+//! | `namespaces` | prefixes of inserted names, the declarations in scope at each element, declarations on the root, `xsi` prefixes, and the checks of what lands in another namespace |
+//! | `probe` | counts of lookups and scanned bytes that tests bound |
 //! | `tree` | reading and changing the node list, copying subtrees, compaction |
-//! | `verify` | the accounts of a merge, the limits, and the path of a difference |
+//! | `verify` | the accounts of a merge, the budget of added text, the limits, and the path of a difference |
 
 mod align;
 mod attributes;
 mod edits;
 mod layout;
 mod namespaces;
+mod probe;
 #[cfg(test)]
 mod tests;
 mod tree;
@@ -58,7 +60,7 @@ use super::node::NodeId;
 use super::{Document, DocumentError, UpdateError};
 use align::{Group, Groups, Run, Side};
 use edits::{Edits, Place, Plan};
-use namespaces::{Landing, NamePrefix, Prefixes, Scopes};
+use namespaces::{declared_in, Declared, Landing, NamePrefix, Prefixes, Scopes};
 use std::collections::hash_map::RandomState;
 use std::hash::BuildHasher;
 use std::iter;
@@ -128,7 +130,9 @@ impl Document {
         let written = Document::parse_within(new, &self.limits).map_err(UpdateError::Serialized)?;
         let before = Census::of(self);
         let mut result = self.clone();
-        let accounts = Merge::new(&mut result, &base, &written, state).run()?;
+        let mut merge = Merge::new(&mut result, &base, &written, state);
+        merge.run()?;
+        let accounts = merge.accounts;
         after_merge(&mut result);
         let after = Census::of(&result);
         accounts.verify(&before, &after)?;
@@ -194,6 +198,7 @@ impl<'a> Merge<'a> {
         let name_prefix = NamePrefix::of(old, new);
         let newline = old.line_ending();
         let old_scopes = Scopes::of(old);
+        let accounts = Accounts::within(old.limits.max_input_bytes());
         Self {
             old,
             base: Side::new(base, state),
@@ -201,21 +206,21 @@ impl<'a> Merge<'a> {
             old_scopes,
             prefixes: Prefixes::default(),
             name_prefix,
-            accounts: Accounts::default(),
+            accounts,
             newline,
         }
     }
 
-    /// Applies the difference between `base` and `new` to `old`, compacts `old`, and returns
-    /// what the merge removed and added.
-    fn run(mut self) -> Result<Accounts, UpdateError> {
+    /// Applies the difference between `base` and `new` to `old` and compacts `old`. What the
+    /// merge removed and added is in [`accounts`](Self::accounts) afterwards, also when the
+    /// merge is refused.
+    fn run(&mut self) -> Result<(), UpdateError> {
         let root = Triple {
             old: self.old.root,
             base: self.base.doc.root,
             new: self.new.doc.root,
             depth: 0,
         };
-        self.old.added_bytes = 0;
         self.merge_attributes(root);
         let mut pending = vec![root];
         while let Some(triple) = pending.pop() {
@@ -226,8 +231,7 @@ impl<'a> Merge<'a> {
         if self.prefixes.conflict {
             return Err(UpdateError::Namespace);
         }
-        self.old.compact()?;
-        Ok(self.accounts)
+        self.old.compact()
     }
 
     /// Checks that the text the merge has added to `old` is not more than the limits of the
@@ -238,7 +242,7 @@ impl<'a> Merge<'a> {
     ///
     /// Returns [`UpdateError::ExceedsLimits`] with [`DocumentError::InputTooLarge`].
     fn within_budget(&self) -> Result<(), UpdateError> {
-        if self.old.over_budget() {
+        if self.accounts.budget.exhausted() {
             return Err(UpdateError::ExceedsLimits(DocumentError::InputTooLarge {
                 limit: self.old.limits.max_input_bytes(),
             }));
@@ -247,8 +251,14 @@ impl<'a> Merge<'a> {
     }
 
     /// Splits the merge into the document that is written and what writing copies, for copies
-    /// that land in the element `at` of `old`.
-    fn parts(&mut self, at: NodeId) -> (&mut Document, Imports<'_>) {
+    /// that land in the element `at` of `old`. `kept` holds the declarations that stay on the
+    /// element that replaces an element of `old`, when the copies are that element.
+    fn parts<'k>(
+        &'k mut self,
+        at: NodeId,
+        kept: Option<&'k Declared>,
+    ) -> (&'k mut Document, Imports<'k>) {
+        let old_root = self.old.root;
         (
             &mut *self.old,
             Imports {
@@ -257,19 +267,29 @@ impl<'a> Merge<'a> {
                 landing: Landing {
                     old: &self.old_scopes,
                     at,
+                    old_root,
                     new: &self.new.scopes,
                     new_root: self.new.doc.root,
+                    kept,
                 },
                 accounts: &mut self.accounts,
             },
         )
     }
 
-    /// Copies the subtree at `id` of `new` into `old`, without a parent, for a place in the
-    /// element `at` of `old`.
-    fn import(&mut self, at: NodeId, id: NodeId) -> NodeId {
+    /// Copies each of the subtrees at `items` of `new` into `old`, without a parent, for
+    /// places in the element `at` of `old`. The copying stops when the budget is spent.
+    fn import_items(&mut self, at: NodeId, items: &[NodeId]) -> Vec<NodeId> {
         let from = self.new.doc;
-        let (old, mut imports) = self.parts(at);
+        let (old, mut imports) = self.parts(at, None);
+        old.import_all(from, items, &mut imports)
+    }
+
+    /// Copies the subtree at `id` of `new` into `old` as the element that replaces an element
+    /// of `old` in the element `at`, which keeps the declarations `kept`.
+    fn import_replacing(&mut self, at: NodeId, id: NodeId, kept: &Declared) -> NodeId {
+        let from = self.new.doc;
+        let (old, mut imports) = self.parts(at, Some(kept));
         old.import(from, id, &mut imports)
     }
 
@@ -316,7 +336,7 @@ impl<'a> Merge<'a> {
             ..
         } = plan;
         self.old
-            .apply_edits(parent, depth, edits, &mut self.accounts.dropped);
+            .apply_edits(parent, depth, edits, &mut self.accounts);
     }
 
     /// Merges the items of one name.
@@ -348,10 +368,7 @@ impl<'a> Merge<'a> {
         new: &[NodeId],
         preceding: &[String],
     ) -> Vec<NodeId> {
-        let inserted: Vec<NodeId> = new
-            .iter()
-            .map(|&item| self.import(plan.parent, item))
-            .collect();
+        let inserted = self.import_items(plan.parent, new);
         let place = match old.first() {
             Some(&first) => Place::Before(first),
             None => plan.insertion_point(preceding),
@@ -422,10 +439,7 @@ impl<'a> Merge<'a> {
             }
             return;
         }
-        let inserted: Vec<NodeId> = new_run
-            .iter()
-            .map(|&item| self.import(plan.parent, item))
-            .collect();
+        let inserted = self.import_items(plan.parent, new_run);
         let previous = run.base.start.checked_sub(1).and_then(|at| old.get(at));
         let place = match (old_run.first(), previous) {
             (Some(&first), _) => Place::Before(first),
@@ -450,14 +464,15 @@ impl<'a> Merge<'a> {
         if old_leaf && base_leaf && new_leaf {
             self.merge_attributes(triple);
             if base_doc.leaf_text(base) != new_doc.leaf_text(new) {
-                let (document, mut imports) = self.parts(old);
+                let (document, mut imports) = self.parts(old, None);
                 document.set_content(old, (new_doc, new), &mut imports);
             }
             return old;
         }
         if old_leaf && !self.old.holds_comment_or_instruction(old) {
-            let imported = self.import(plan.parent, new);
-            self.keep_attributes(triple, imported);
+            let kept = self.kept_attributes(triple);
+            let imported = self.import_replacing(plan.parent, new, &declared_in(&kept));
+            self.keep_attributes(imported, kept);
             plan.edits.replaced.insert(old, imported);
             return imported;
         }
@@ -485,7 +500,7 @@ impl<'a> Merge<'a> {
             self.old.remove_text(old);
         }
         if append {
-            let (document, mut imports) = self.parts(old);
+            let (document, mut imports) = self.parts(old, None);
             document.append_content(old, (new_doc, new), &mut imports);
         }
     }

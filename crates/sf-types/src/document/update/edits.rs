@@ -2,10 +2,20 @@
 //! list of children in one pass.
 
 use super::layout::{last_line, Layout};
-use super::verify::Tally;
+use super::verify::{Accounts, Budget, Tally};
 use crate::document::node::{Kind, NodeId};
 use crate::document::Document;
 use std::collections::{HashMap, HashSet};
+
+/// A child element of the parent whose changes are applied, with the whitespace before it.
+struct Unit {
+    whitespace: Option<NodeId>,
+    element: NodeId,
+    /// The depth of the parent.
+    depth: usize,
+    /// Whether the parent holds text that is not whitespace.
+    holds_text: bool,
+}
 
 /// Where to insert items that replace nothing.
 #[derive(Clone, Copy)]
@@ -98,13 +108,14 @@ impl Plan {
 impl Document {
     /// Applies the collected changes to the children of `parent` in one pass over them.
     ///
-    /// The content of every element the edits remove or replace is added to `dropped`.
+    /// The content of every element the edits remove or replace is added to `accounts`, and so
+    /// is the text that the layout of the items written adds.
     pub(super) fn apply_edits(
         &mut self,
         parent: NodeId,
         depth: usize,
         mut edits: Edits,
-        dropped: &mut Tally,
+        accounts: &mut Accounts,
     ) {
         if edits.is_empty() {
             return;
@@ -113,6 +124,7 @@ impl Document {
             self.expand_empty(parent);
         }
         let children = std::mem::take(&mut self.nodes[parent.0].children);
+        let holds_text = self.holds_text(&children);
         let mut out: Vec<NodeId> = Vec::with_capacity(children.len());
         let mut rest = children.into_iter().peekable();
         while let Some(child) = rest.next() {
@@ -127,25 +139,39 @@ impl Document {
             };
             match unit {
                 Some((whitespace, element)) => {
-                    let accounts = (&mut edits, &mut *dropped);
-                    self.apply_unit(&mut out, whitespace, element, depth, accounts);
+                    let unit = Unit {
+                        whitespace,
+                        element,
+                        depth,
+                        holds_text,
+                    };
+                    self.apply_unit(&mut out, unit, (&mut edits, &mut *accounts));
                 }
                 None => self.push_child(&mut out, child),
             }
         }
-        self.apply_end(&mut out, depth, &mut edits);
+        self.apply_end(&mut out, depth, &mut edits, &mut accounts.budget);
         self.nodes[parent.0].children = out;
     }
 
     /// Writes one child element and the whitespace before it, with the changes that name it.
+    ///
+    /// When the whitespace before the element gives no layout, the items written beside it and
+    /// the subtree that replaces it take the layout of [`Layout::fallback`] only if the parent
+    /// holds no text and whitespace stands before the element. Otherwise they are written as
+    /// the serializer writes them.
     fn apply_unit(
         &mut self,
         out: &mut Vec<NodeId>,
-        whitespace: Option<NodeId>,
-        element: NodeId,
-        depth: usize,
-        (edits, dropped): (&mut Edits, &mut Tally),
+        unit: Unit,
+        (edits, accounts): (&mut Edits, &mut Accounts),
     ) {
+        let Unit {
+            whitespace,
+            element,
+            depth,
+            holds_text,
+        } = unit;
         let before = edits.before.remove(&element);
         let replacement = edits.replaced.remove(&element);
         let kept = replacement.unwrap_or(element);
@@ -160,11 +186,14 @@ impl Document {
         } else {
             None
         };
+        let fallback = !holds_text && ws.is_some();
         if let Some(items) = before {
-            self.emit_items(out, ws.as_deref(), items, depth, true, edits);
+            let budget = &mut accounts.budget;
+            let at = (depth, fallback);
+            self.emit_items(out, ws.as_deref(), items, at, (&mut *edits, budget));
         }
         if kept != element || edits.removed.contains(&element) {
-            dropped.add(Tally::of_subtree(self, element));
+            accounts.dropped.add(Tally::of_subtree(self, element));
         }
         if !edits.removed.contains(&element) {
             if let Some(whitespace) = whitespace {
@@ -174,19 +203,31 @@ impl Document {
                 let layout = ws
                     .as_deref()
                     .and_then(|ws| Layout::of(ws, depth + 1))
-                    .or_else(|| Layout::fallback(ws.as_deref(), edits.newline, depth));
+                    .or_else(|| {
+                        fallback
+                            .then(|| Layout::fallback(ws.as_deref(), edits.newline, depth))
+                            .flatten()
+                    });
                 if let Some(layout) = layout {
-                    self.relayout(kept, &layout);
+                    self.relayout(kept, &layout, &mut accounts.budget);
                 }
             }
             out.push(kept);
         }
-        self.emit_items(out, ws.as_deref(), after, depth, true, edits);
+        let budget = &mut accounts.budget;
+        let at = (depth, fallback);
+        self.emit_items(out, ws.as_deref(), after, at, (edits, budget));
     }
 
     /// Writes the items that stand after the last child that is not whitespace, before the
     /// whitespace that ends the parent.
-    fn apply_end(&mut self, out: &mut Vec<NodeId>, depth: usize, edits: &mut Edits) {
+    fn apply_end(
+        &mut self,
+        out: &mut Vec<NodeId>,
+        depth: usize,
+        edits: &mut Edits,
+        budget: &mut Budget,
+    ) {
         if edits.end.is_empty() {
             return;
         }
@@ -202,10 +243,16 @@ impl Document {
             .map(|ws| last_line(ws).to_owned());
         let items = std::mem::take(&mut edits.end);
         let allow_fallback = !self.holds_text(out) && (ws.is_some() || out.is_empty());
-        let fallback = self.emit_items(out, ws.as_deref(), items, depth, allow_fallback, edits);
+        let fallback = self.emit_items(
+            out,
+            ws.as_deref(),
+            items,
+            (depth, allow_fallback),
+            (edits, &mut *budget),
+        );
         match fallback {
             Some(layout) => {
-                let line = self.push_node(Kind::Text(layout.parent_line()));
+                let line = self.push_node(Kind::Text(layout.parent_line()), budget);
                 self.push_child(out, line);
             }
             None => out.extend(closing),
@@ -227,9 +274,8 @@ impl Document {
         out: &mut Vec<NodeId>,
         ws: Option<&str>,
         items: Vec<NodeId>,
-        depth: usize,
-        fallback: bool,
-        edits: &mut Edits,
+        (depth, fallback): (usize, bool),
+        (edits, budget): (&mut Edits, &mut Budget),
     ) -> Option<Layout> {
         let layout = ws.and_then(|ws| Layout::of(ws, depth + 1));
         let fallback = match layout {
@@ -238,18 +284,18 @@ impl Document {
         };
         let mut stack: Vec<NodeId> = items.into_iter().rev().collect();
         while let Some(item) = stack.pop() {
-            if self.over_budget() {
+            if budget.exhausted() {
                 break;
             }
             if let Some(fallback) = &fallback {
-                let line = self.push_node(Kind::Text(fallback.line(0)));
+                let line = self.push_node(Kind::Text(fallback.line(0)), budget);
                 self.push_child(out, line);
             } else if let (Some(ws), Some(_)) = (ws, &layout) {
-                let copy = self.push_node(Kind::Text(ws.to_owned()));
+                let copy = self.push_node(Kind::Text(ws.to_owned()), budget);
                 self.push_child(out, copy);
             }
             if let Some(layout) = layout.as_ref().or(fallback.as_ref()) {
-                self.relayout(item, layout);
+                self.relayout(item, layout, budget);
             }
             out.push(item);
             if let Some(chain) = edits.after.remove(&item) {
@@ -279,10 +325,14 @@ impl Document {
     /// Puts the children of the imported subtree at `root` on lines of their own, in `layout`,
     /// at one unit of indentation per level below `root`. An element that holds text is left
     /// as it is.
-    fn relayout(&mut self, root: NodeId, layout: &Layout) {
+    ///
+    /// The bytes of the lines of the children of an element are reserved in `budget` before any
+    /// of them is written, and the layout stops at an element whose lines do not fit, so what
+    /// is written of one element is at most what the budget has left.
+    fn relayout(&mut self, root: NodeId, layout: &Layout, budget: &mut Budget) {
         let mut stack = vec![(root, 0_usize)];
         while let Some((id, level)) = stack.pop() {
-            if self.over_budget() {
+            if budget.exhausted() {
                 return;
             }
             let Some(children) = self
@@ -309,13 +359,27 @@ impl Document {
                 continue;
             }
             let inner = layout.line(level + 1);
+            if !budget.reserve(inner.len().saturating_mul(children.len())) {
+                if let Some(node) = self.nodes.get_mut(id.0) {
+                    node.children = children;
+                }
+                return;
+            }
             let mut laid = Vec::with_capacity(2 * children.len() + 1);
-            for child in children {
-                laid.push(self.push_node(Kind::Text(inner.clone())));
+            let mut rest = children.into_iter();
+            while let Some(child) = rest.next() {
+                if budget.exhausted() {
+                    laid.push(child);
+                    laid.extend(rest);
+                    break;
+                }
+                laid.push(self.push_node(Kind::Text(inner.clone()), budget));
                 laid.push(child);
             }
-            laid.push(self.push_node(Kind::Text(layout.line(level))));
-            self.nodes[id.0].children = laid;
+            laid.push(self.push_node(Kind::Text(layout.line(level)), budget));
+            if let Some(node) = self.nodes.get_mut(id.0) {
+                node.children = laid;
+            }
         }
     }
 }

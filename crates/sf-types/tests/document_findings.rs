@@ -193,51 +193,53 @@ fn to_metadata_xml_keeps_an_attribute_the_serializer_wrote_on_the_root() {
     assert_eq!(Gadget::from_metadata_xml(&xml).expect("reads back"), gadget);
 }
 
-/// Defines a type of elements nested in one another, whose namespaces are declared as
-/// `namespaces` says.
-macro_rules! nested_type {
-    ($name:ident, $namespaces:expr) => {
-        #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-        struct $name {
-            #[serde(default, skip_serializing_if = "Option::is_none")]
-            x: Option<Box<$name>>,
-        }
-
-        impl Described for $name {
-            const DESCRIPTOR: &'static TypeDescriptor = &WIDGET_DESCRIPTOR;
-        }
-
-        impl MetadataType for $name {
-            const METADATA_TYPE_NAME: &'static str = stringify!($name);
-            const XSI_NAMESPACES: XsiNamespaces = $namespaces;
-
-            fn api_name(&self) -> Option<&str> {
-                None
-            }
-        }
-
-        impl $name {
-            fn nested(depth: usize) -> Self {
-                (1..depth).fold(Self { x: None }, |inner, _| Self {
-                    x: Some(Box::new(inner)),
-                })
-            }
-        }
-    };
+/// A type of elements nested in one another, whose type declares its namespaces when they are
+/// used.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct WhenUsedNested {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    x: Option<Box<WhenUsedNested>>,
 }
 
-nested_type!(NeverNested, XsiNamespaces::Never);
-nested_type!(WhenUsedNested, XsiNamespaces::WhenUsed);
-nested_type!(AlwaysNested, XsiNamespaces::Always);
+impl Described for WhenUsedNested {
+    const DESCRIPTOR: &'static TypeDescriptor = &WIDGET_DESCRIPTOR;
+}
+
+impl MetadataType for WhenUsedNested {
+    const METADATA_TYPE_NAME: &'static str = "WhenUsedNested";
+    const XSI_NAMESPACES: XsiNamespaces = XsiNamespaces::WhenUsed;
+
+    fn api_name(&self) -> Option<&str> {
+        None
+    }
+}
+
+impl WhenUsedNested {
+    fn nested(depth: usize) -> Self {
+        (1..depth).fold(Self { x: None }, |inner, _| Self {
+            x: Some(Box::new(inner)),
+        })
+    }
+}
 
 #[test]
-fn whether_a_value_serializes_does_not_depend_on_the_namespaces_of_its_type() {
-    // Deeper than a document that is read: the serializer's own text is not read under limits.
+fn a_value_deeper_than_a_document_may_be_is_serialized_by_a_type_that_declares_namespaces_when_used(
+) {
+    // Only a type that declares its namespaces when they are used scans the text the
+    // serializer wrote, to find which it uses. The text is deeper than a document that is read
+    // is allowed to be, and the scan does not refuse it.
     let depth = UNDECLARED_MAX_DEPTH + 2;
-    assert!(NeverNested::nested(depth).to_metadata_xml().is_ok());
-    assert!(AlwaysNested::nested(depth).to_metadata_xml().is_ok());
-    let written = WhenUsedNested::nested(depth).to_metadata_xml();
-    assert!(written.is_ok(), "{written:?}");
+    let written = WhenUsedNested::nested(depth)
+        .to_metadata_xml()
+        .expect("a value deeper than the limit of a read document serializes");
+    assert!(
+        written.starts_with(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<WhenUsedNested xmlns=\"http://soap.sforce.com/2006/04/metadata\"><x>"
+        ),
+        "{}",
+        &written[..written.len().min(200)]
+    );
+    assert_eq!(written.matches("<x").count(), depth - 1);
 }
 
 #[test]

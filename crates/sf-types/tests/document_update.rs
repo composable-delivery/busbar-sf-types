@@ -1138,69 +1138,18 @@ fn an_insertion_into_a_document_with_no_line_ending_copies_no_whitespace() {
     let mut document = Document::parse(&xml).expect("parses");
     let mut value: ApexClass = document.read().expect("reads");
     value.package_versions = (0..5000).map(|major| version(major, 0)).collect();
-    let new = value.to_metadata_xml().expect("serializes");
     apply(&mut document, &value);
-    let written = document.to_xml();
+    // The items are in the compact form of the serializer, after the element that precedes
+    // them, and the run of spaces stays where it was.
+    let items: String = (0..5000).map(item).collect();
     assert!(
-        written.len() < xml.len() + new.len() + 5000 * 64,
-        "{} bytes for {} and {}",
-        written.len(),
-        xml.len(),
-        new.len()
+        document.to_xml()
+            == format!(
+                "<ApexClass xmlns=\"{NAMESPACE}\">{}<apiVersion>66.0</apiVersion>{items}</ApexClass>",
+                " ".repeat(4096)
+            ),
+        "the text of the result differs from the expected text"
     );
-}
-
-/// A `CustomMetadata` document whose root has an attribute of `attribute_bytes` bytes and
-/// `items` `values` items, each with an `xsd:string` value.
-fn record_with_attribute(attribute_bytes: usize, items: usize) -> String {
-    let mut xml = format!(
-        "<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\" big=\"{}\">\n",
-        "x".repeat(attribute_bytes)
-    );
-    for index in 0..items {
-        xml.push_str(&format!(
-            "    <values>\n        <field>F{index}__c</field>\n        <value xsi:type=\"xsd:string\">a</value>\n    </values>\n"
-        ));
-    }
-    xml.push_str("</CustomMetadata>\n");
-    xml
-}
-
-/// Changes the type of every value of a document of `items` items under a root attribute of
-/// `attribute_bytes` bytes, and returns the seconds the update took.
-fn timed_retype(attribute_bytes: usize, items: usize) -> f64 {
-    let mut document = Document::parse(&record_with_attribute(attribute_bytes, items))
-        .expect("the document parses");
-    let mut record: CustomMetadata = document.read().expect("the document reads");
-    for entry in &mut record.values {
-        entry.value = Some(value(Some("xsd:double"), None, Some("a")));
-    }
-    let started = std::time::Instant::now();
-    document.update(&record).expect("the update is accepted");
-    let seconds = started.elapsed().as_secs_f64();
-    assert_eq!(
-        document.to_xml(),
-        record_with_attribute(attribute_bytes, items).replace("xsd:string", "xsd:double")
-    );
-    seconds
-}
-
-#[test]
-fn an_update_takes_time_in_proportion_to_the_size_of_the_document_under_a_large_root_attribute() {
-    // Both the attribute and the number of items are four times as large in the second
-    // document, so a merge that is linear in the size of the document takes about four times
-    // as long, and one that scans the start tag of the root for every element sixteen times.
-    let best = |attribute_bytes: usize, items: usize| {
-        (0..2)
-            .map(|_| timed_retype(attribute_bytes, items))
-            .fold(f64::MAX, f64::min)
-    };
-    let (small, large) = (best(2 << 20, 150), best(8 << 20, 600));
-    let ratio = large / small;
-    println!(
-        "150 items under 2 MiB {small:.4} s, 600 items under 8 MiB {large:.4} s, ratio {ratio:.2}"
-    );
-    assert!(ratio < GROWTH_LIMIT, "ratio {ratio:.2}");
 }
 
 /// A `CustomMetadata` document whose one `values` item holds `old_value` as written.
@@ -1257,12 +1206,82 @@ fn text_changed_in_an_element_with_an_undeclared_child_and_whitespace_reads_back
 
 #[test]
 fn text_removed_from_an_element_with_an_undeclared_child_and_whitespace_reads_back() {
-    for old_value in [
-        "<value xsi:type=\"xsd:string\"><u/>old\n</value>",
-        "<value xsi:type=\"xsd:string\">\n  <u/>old\n</value>",
-        "<value xsi:type=\"xsd:string\">\n  <u/>\n  old\n</value>",
+    for (old_value, expected) in [
+        (
+            "<value xsi:type=\"xsd:string\"><u/>old\n</value>",
+            "<value xsi:type=\"xsd:string\"><u/></value>",
+        ),
+        (
+            "<value xsi:type=\"xsd:string\">\n  <u/>old\n</value>",
+            "<value xsi:type=\"xsd:string\">\n  <u/></value>",
+        ),
+        (
+            "<value xsi:type=\"xsd:string\">\n  <u/>\n  old\n</value>",
+            "<value xsi:type=\"xsd:string\">\n  <u/></value>",
+        ),
     ] {
         let written = with_value_text(&record_holding(old_value), None);
-        assert!(written.contains("<u/>"), "{written}");
+        assert_eq!(written, record_holding(expected), "{old_value}");
     }
+}
+
+/// Updates the document `xml`, whose one `values` item holds a value with a bare `type` or
+/// `nil` attribute, so that the value is `changed`, and returns the result of the update with
+/// the text of the document afterwards.
+fn update_with_bare_attribute(
+    xml: &str,
+    changed: Option<XsiValue>,
+) -> (Result<(), UpdateError>, String) {
+    let mut document = Document::parse(xml).expect("the document parses");
+    let mut record: CustomMetadata = document.read().expect("the document reads");
+    record.values[0].value = changed;
+    let result = document.update(&record);
+    (result, document.to_xml())
+}
+
+#[test]
+fn an_update_that_changes_the_type_or_nil_of_a_value_with_a_bare_attribute_is_refused() {
+    // `type` and `nil` in no namespace read as `xsi:type` and `xsi:nil`, and are not matched
+    // with the attributes of the instance namespace that the update writes.
+    let typed = record_holding("<value type=\"xsd:string\">x</value>");
+    let nil = record_holding("<value nil=\"true\"/>");
+    for (name, xml, changed) in [
+        (
+            "another type",
+            &typed,
+            value(Some("xsd:int"), None, Some("x")),
+        ),
+        ("type removed", &typed, value(None, None, Some("x"))),
+        ("nil set", &typed, value(None, Some("true"), None)),
+        ("nil removed", &nil, value(None, None, None)),
+    ] {
+        let (result, text) = update_with_bare_attribute(xml, Some(changed));
+        assert!(
+            matches!(result, Err(UpdateError::NotApplied { .. })),
+            "{name}: {result:?}"
+        );
+        assert_eq!(&text, xml, "{name}: a refused update leaves the document");
+    }
+}
+
+#[test]
+fn an_update_that_changes_other_parts_of_a_value_with_a_bare_attribute_keeps_the_attribute() {
+    let typed = record_holding("<value type=\"xsd:string\">x</value>");
+    let (result, text) =
+        update_with_bare_attribute(&typed, Some(value(Some("xsd:string"), None, Some("y"))));
+    assert!(result.is_ok(), "{result:?}");
+    assert_eq!(text, typed.replace(">x<", ">y<"));
+    // An attribute of the instance namespace is written beside a bare attribute of the other
+    // name when the result reads back as the value.
+    let nil = record_holding("<value nil=\"true\"/>");
+    let (result, text) =
+        update_with_bare_attribute(&nil, Some(value(Some("xsd:int"), Some("true"), None)));
+    assert!(result.is_ok(), "{result:?}");
+    assert_eq!(
+        text,
+        nil.replace(
+            "<value nil=\"true\"/>",
+            "<value nil=\"true\" xsi:type=\"xsd:int\"/>"
+        )
+    );
 }

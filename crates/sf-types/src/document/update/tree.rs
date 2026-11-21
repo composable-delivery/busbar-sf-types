@@ -4,7 +4,7 @@
 
 use super::layout::line_ending;
 use super::namespaces::{with_name_prefix, Landing, NamePrefix, Prefixes};
-use super::verify::{not_applied, Accounts};
+use super::verify::{not_applied, Accounts, Budget};
 use crate::document::node::{Kind, Node, NodeId};
 use crate::document::{Document, UpdateError};
 use quick_xml::escape::unescape;
@@ -149,11 +149,7 @@ impl Document {
         (from, source): (&Document, NodeId),
         imports: &mut Imports<'_>,
     ) {
-        let content: Vec<NodeId> = from.nodes[source.0]
-            .children
-            .iter()
-            .map(|&child| self.import(from, child, imports))
-            .collect();
+        let content = self.import_all(from, &from.nodes[source.0].children, imports);
         let has_content = !content.is_empty();
         for &child in &self.nodes[id.0].children {
             match self.nodes.get(child.0).map(|node| &node.kind) {
@@ -180,11 +176,7 @@ impl Document {
         (from, source): (&Document, NodeId),
         imports: &mut Imports<'_>,
     ) {
-        let content: Vec<NodeId> = from.nodes[source.0]
-            .children
-            .iter()
-            .map(|&child| self.import(from, child, imports))
-            .collect();
+        let content = self.import_all(from, &from.nodes[source.0].children, imports);
         if content.is_empty() {
             return;
         }
@@ -236,15 +228,10 @@ impl Document {
         }
     }
 
-    /// Whether the merge has added more bytes of text than the limits of the document allow
-    /// the whole text.
-    pub(super) fn over_budget(&self) -> bool {
-        self.added_bytes > self.limits.max_input_bytes()
-    }
-
-    /// Adds a node that has no children and no parent yet, and counts its text as added.
-    pub(super) fn push_node(&mut self, kind: Kind) -> NodeId {
-        self.added_bytes = self.added_bytes.saturating_add(kind.text_len());
+    /// Adds a node that has no children and no parent yet, and counts its text in `budget` as
+    /// added.
+    pub(super) fn push_node(&mut self, kind: Kind, budget: &mut Budget) -> NodeId {
+        budget.spend(kind.text_len());
         let id = NodeId(self.nodes.len());
         self.nodes.push(Node {
             kind,
@@ -253,9 +240,31 @@ impl Document {
         id
     }
 
+    /// Copies each of the subtrees at `items` of `from` into the node list, as
+    /// [`import`](Self::import) does, and returns the copies. The copying stops when the budget
+    /// of `imports` is spent, so the copies are fewer than the items then.
+    pub(super) fn import_all(
+        &mut self,
+        from: &Document,
+        items: &[NodeId],
+        imports: &mut Imports<'_>,
+    ) -> Vec<NodeId> {
+        let mut copies = Vec::new();
+        for &item in items {
+            if imports.accounts.budget.exhausted() {
+                break;
+            }
+            copies.push(self.import(from, item, imports));
+        }
+        copies
+    }
+
     /// Copies the subtree at `id` of `from` into the node list, without a parent, and
     /// returns the copy of `id`. The namespace prefixes of the attributes copied are recorded
     /// in `imports`, and an element name without a prefix is written as `imports` says.
+    ///
+    /// The copying stops after the first node when the budget of `imports` is spent, so the
+    /// copy is then a part of the subtree.
     pub(super) fn import(
         &mut self,
         from: &Document,
@@ -266,12 +275,18 @@ impl Document {
         let mut pending = vec![(id, None::<NodeId>)];
         let mut renamed: Vec<(String, String)> = Vec::new();
         while let Some((source, parent)) = pending.pop() {
+            if self.nodes.len() > root.0 && imports.accounts.budget.exhausted() {
+                break;
+            }
             let Some(node) = from.nodes.get(source.0) else {
                 continue;
             };
             let added = &mut imports.accounts.added;
             match &node.kind {
                 Kind::Element { .. } => {
+                    imports
+                        .prefixes
+                        .check_name(&imports.landing, imports.name_prefix, node.name());
                     added.elements += 1;
                     for (name, key, raw) in from.named_attributes(imports.landing.new, source) {
                         added.attributes += 1;
@@ -291,7 +306,7 @@ impl Document {
                 Kind::Text(_) | Kind::CData(_) | Kind::Declaration(_) => {}
             }
             let kind = with_name_prefix(&node.kind, imports.name_prefix);
-            let copy = self.push_node(kind);
+            let copy = self.push_node(kind, &mut imports.accounts.budget);
             for (key, written) in renamed.drain(..) {
                 self.rename_attribute(copy, &key, &written);
             }

@@ -2,6 +2,7 @@
 //! merging the attributes of `base` and `new` into `old`.
 
 use super::namespaces::{Landing, Scopes};
+use super::probe::{self, Probe};
 use super::tree::decode;
 use super::{Merge, Triple};
 use crate::document::node::{Kind, NodeId};
@@ -36,6 +37,7 @@ struct Span {
 /// The tag was scanned when the document was parsed, so it is well formed; a fault ends the
 /// list.
 fn attribute_spans(open: &str, name_len: usize) -> Vec<Span> {
+    probe::count(Probe::TagByte, open.len());
     let bytes = open.as_bytes();
     let skip_whitespace = |mut at: usize| {
         while bytes.get(at).is_some_and(u8::is_ascii_whitespace) {
@@ -288,8 +290,10 @@ impl Merge<'_> {
         let landing = Landing {
             old: &self.old_scopes,
             at: id,
+            old_root: self.old.root,
             new: &self.new.scopes,
             new_root: self.new.doc.root,
+            kept: None,
         };
         let target = self
             .prefixes
@@ -299,23 +303,27 @@ impl Merge<'_> {
         }
     }
 
-    /// Writes onto `imported`, the copy of the element `triple.new` that replaces the element
-    /// `triple.old`, the attributes of `old` that `base` does not have and `new` does not set.
-    pub(super) fn keep_attributes(&mut self, triple: Triple, imported: NodeId) {
+    /// The attributes of the element `triple.old` that stay on the element that replaces it: the
+    /// ones that `base` does not have and `new` does not set, each with its key and raw value.
+    pub(super) fn kept_attributes(&self, triple: Triple) -> Vec<(String, String)> {
         let base = self
             .base
             .doc
             .named_attributes(&self.base.scopes, triple.base);
         let new = self.new.doc.named_attributes(&self.new.scopes, triple.new);
-        let kept: Vec<(String, String)> = self
-            .old
+        self.old
             .named_attributes(&self.old_scopes, triple.old)
             .into_iter()
             .filter(|(name, ..)| {
                 !base.iter().any(|(n, ..)| n == name) && !new.iter().any(|(n, ..)| n == name)
             })
             .map(|(_, key, raw)| (key, raw))
-            .collect();
+            .collect()
+    }
+
+    /// Writes onto `imported`, the copy of the element `triple.new` that replaces the element
+    /// `triple.old`, the attributes `kept` of `old`.
+    pub(super) fn keep_attributes(&mut self, imported: NodeId, kept: Vec<(String, String)>) {
         for (key, raw) in kept {
             if self.old.set_attribute(imported, &key, &raw) {
                 self.accounts.added.attributes += 1;

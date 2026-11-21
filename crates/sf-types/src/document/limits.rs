@@ -9,7 +9,7 @@ use crate::descriptor::{UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN};
 /// deserializes a type: [`Document::parse`](super::Document::parse),
 /// [`XmlSerializable::from_metadata_xml`](crate::traits::XmlSerializable::from_metadata_xml),
 /// [`undeclared_elements`](crate::descriptor::undeclared_elements) and the functions of
-/// [`dyn_component`](crate::dyn_component). A text that passes a bound exactly is accepted;
+/// `dyn_component` module (the `dyn-component` feature). A text that passes a bound exactly is accepted;
 /// a text one past it is refused with the [`DocumentError`](super::DocumentError) variant
 /// that names the bound.
 ///
