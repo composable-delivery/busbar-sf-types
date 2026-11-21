@@ -7,7 +7,8 @@
 //! `committed_crate` and `committed_sobjects` measure the committed generated crate;
 //! `committed_omissions` reads the committed omissions file;
 //! `generated` is the harness they share; `schema_additions` compares small WSDL fixtures with
-//! a small declarations fixture.
+//! a small declarations fixture; `type_requirements` reads small coverage-report pages and the
+//! committed requirements file.
 
 mod committed_crate;
 mod committed_omissions;
@@ -16,3 +17,4 @@ mod declarations;
 mod generated;
 mod schema_additions;
 mod sobjects;
+mod type_requirements;

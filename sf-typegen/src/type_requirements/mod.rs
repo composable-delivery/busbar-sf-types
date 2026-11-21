@@ -1,0 +1,28 @@
+//! The file of the scratch-org features and settings each Metadata API type needs.
+//!
+//! Salesforce's Metadata Coverage Report lists, for every metadata type, a sample scratch org
+//! definition per org edition. The definition names the `features` and the `settings` an org
+//! needs to hold the type. The flow:
+//!
+//! | Step | Item | Result |
+//! |---|---|---|
+//! | 1. read a page | [`Page::read`] | the requirement of each type with a sample definition, and the types without one |
+//! | 2. unite the pages | [`TypeRequirements::union`] | one [`TypeRequirement`] per type, merged across pages |
+//! | 3. write | [`TypeRequirementsCommand`] | the JSON of [`TypeRequirements`] |
+//!
+//! The file holds the API version and label of each page, each type name, the feature names and
+//! the keys of the `settings` object of its sample definition, and the type names that have no
+//! definition. Nothing else of a page is kept. The output is deterministic: the same pages give
+//! the same bytes. Reading the file is strict: it carries a `format` version, and a key that is
+//! not a field of the file is refused.
+
+mod command;
+mod html;
+mod page;
+mod requirements;
+
+pub use command::{
+    TypeRequirementsCommand, TypeRequirementsError, TypeRequirementsSummary, UsageProblem,
+};
+pub use page::{Page, PageReadError};
+pub use requirements::{Edition, RequirementsReadError, Source, TypeRequirement, TypeRequirements};

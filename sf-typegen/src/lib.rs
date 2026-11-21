@@ -5,6 +5,7 @@
 //! generates typed records of the objects [`SOBJECTS`] lists from their describe, and
 //! [`registry`] the table of metadata types from Salesforce's registry file.
 //! [`schema_additions`] lists what Metadata API WSDL files hold that the declarations lack.
+//! [`type_requirements`] lists the scratch-org features and settings each metadata type needs.
 
 pub mod categories;
 pub mod categorization;
@@ -14,6 +15,7 @@ pub mod graph;
 pub mod registry;
 pub mod schema_additions;
 pub mod sobjects;
+pub mod type_requirements;
 
 pub use categories::{
     find_category, ListedSObject, TypeCategory, ABSTRACT_METADATA_BASES, CATEGORIES, INDEX_TYPES,
