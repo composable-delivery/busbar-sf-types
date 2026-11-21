@@ -1424,6 +1424,8 @@ digraph TypeDependencies {
   subgraph cluster_93 {
     label="features";
     "FeatureInputType";
+    "FeatureParameterBoolean";
+    "FeatureParameterDataflowDirection";
     "FeatureParameterDate";
     "FeatureParameterInteger";
   }
@@ -2743,6 +2745,7 @@ digraph TypeDependencies {
     "QuickActionLayoutColumn";
     "QuickActionLayoutItem";
     "QuickActionModalSize";
+    "QuickActionParametersTranslation";
     "QuickActionSendEmailOptions";
     "QuickActionTranslation";
     "QuickActionType";
@@ -3936,6 +3939,10 @@ digraph TypeDependencies {
     "SynonymGroup";
     "TagOption";
     "TagProperty";
+    "TargetConfig";
+    "TargetConfigObjects";
+    "TargetConfigProperty";
+    "TargetConfigs";
     "TargetEntityMatchType";
     "TargetTokenItemObject";
     "TargetTokenObject";
@@ -8617,8 +8624,12 @@ digraph TypeDependencies {
   "ExtlClntAppSamlConfigurablePolicies" -> "ExtlClntAppSamlSignAlgoType" [label="contains"];
   "ExtlClntAppSamlConfigurablePolicies" -> "ExtlClntAppSamlBindingType" [label="contains"];
   "ExtlClntAppSamlConfigurablePolicies" -> "ExtlClntAppSamlSubjectType" [label="contains"];
+  "FeatureParameterBoolean" -> "Metadata" [label="extends"];
+  "FeatureParameterBoolean" -> "FeatureParameterDataflowDirection" [label="contains"];
   "FeatureParameterDate" -> "Metadata" [label="extends"];
+  "FeatureParameterDate" -> "FeatureParameterDataflowDirection" [label="contains"];
   "FeatureParameterInteger" -> "Metadata" [label="extends"];
+  "FeatureParameterInteger" -> "FeatureParameterDataflowDirection" [label="contains"];
   "FeedFilterCriterion" -> "FeedItemType" [label="contains"];
   "FeedFilterCriterion" -> "FeedItemVisibility" [label="contains"];
   "FeedItemSettings" -> "FeedItemDisplayFormat" [label="contains"];
@@ -9506,6 +9517,7 @@ digraph TypeDependencies {
   "LightningComponentBundle" -> "Metadata" [label="extends"];
   "LightningComponentBundle" -> "Capabilities" [label="contains"];
   "LightningComponentBundle" -> "LwcResources" [label="contains"];
+  "LightningComponentBundle" -> "TargetConfigs" [label="contains"];
   "LightningComponentBundle" -> "Targets" [label="contains"];
   "LightningExperienceSettings" -> "Metadata" [label="extends"];
   "LightningExperienceTheme" -> "Metadata" [label="extends"];
@@ -10176,6 +10188,7 @@ digraph TypeDependencies {
   "QuickActionLayoutColumn" -> "QuickActionLayoutItem" [label="contains"];
   "QuickActionLayoutItem" -> "UiBehavior" [label="contains"];
   "QuickActionList" -> "QuickActionListItem" [label="contains"];
+  "QuickActionTranslation" -> "QuickActionParametersTranslation" [label="contains"];
   "QuickTextSettings" -> "Metadata" [label="extends"];
   "QuoteSettings" -> "Metadata" [label="extends"];
   "ReadResult" -> "Metadata" [label="contains"];
@@ -10649,6 +10662,9 @@ digraph TypeDependencies {
   "TagSet" -> "TagOption" [label="contains"];
   "TagSet" -> "TagProperty" [label="contains"];
   "TagSet" -> "Tag" [label="contains"];
+  "TargetConfig" -> "TargetConfigObjects" [label="contains"];
+  "TargetConfig" -> "TargetConfigProperty" [label="contains"];
+  "TargetConfigs" -> "TargetConfig" [label="contains"];
   "TelemetryActionDefStep" -> "Metadata" [label="extends"];
   "TelemetryActionDefStep" -> "TelemetryActnDefStepOpType" [label="contains"];
   "TelemetryActionDefinition" -> "Metadata" [label="extends"];

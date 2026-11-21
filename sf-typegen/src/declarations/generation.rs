@@ -155,7 +155,7 @@ fn describe(
                 };
                 FieldDescriptor {
                     rust_name: f.rust_name.clone(),
-                    wire_name: f.wire_name.clone(),
+                    wire_name: f.serde_name(),
                     presence: f.presence,
                     multiplicity: f.multiplicity,
                     target,

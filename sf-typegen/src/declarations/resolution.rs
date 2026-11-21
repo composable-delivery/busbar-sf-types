@@ -123,6 +123,9 @@ struct SourceRoot {
 pub(super) struct Program {
     /// The files, ordered by path.
     pub files: Vec<InputFile>,
+    /// The members that are XML attributes rather than child elements, each as the name of
+    /// the type that holds it and the member's name.
+    pub attributes: BTreeSet<(String, String)>,
     by_path: BTreeMap<PathBuf, FileId>,
     roots: Vec<SourceRoot>,
 }
@@ -168,6 +171,7 @@ impl Program {
             .collect();
         let mut program = Self {
             files,
+            attributes: BTreeSet::new(),
             by_path,
             roots,
         };

@@ -441,7 +441,7 @@ pub struct LightningComponentBundle {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub target_configs: Option<String>,
+    pub target_configs: Option<TargetConfigs>,
     #[serde(rename = "targets", default, skip_serializing_if = "Option::is_none")]
     pub targets: Option<Targets>,
 }
@@ -552,9 +552,9 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "targetConfigs",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TARGET_CONFIGS_DESCRIPTOR,
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "targets",
@@ -1036,6 +1036,235 @@ pub(crate) static LWC_RESOURCES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     };
 impl crate::descriptor::Described for LwcResources {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LWC_RESOURCES_DESCRIPTOR;
+}
+/// The XML attributes of the element are the fields named `@targets`. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct TargetConfig {
+    #[serde(rename = "@targets", default)]
+    pub targets: String,
+    #[serde(
+        rename = "actionType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub action_type: Option<String>,
+    #[serde(rename = "objects", default, skip_serializing_if = "Option::is_none")]
+    pub objects: Option<TargetConfigObjects>,
+    #[serde(rename = "property", default, skip_serializing_if = "Option::is_none")]
+    pub property: Option<Vec<TargetConfigProperty>>,
+}
+/// The descriptor of [`TargetConfig`].
+pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TargetConfig",
+        salesforce_name: Some("TargetConfig"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::lwc",
+        feature: "lwc",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "targets",
+                wire_name: "@targets",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "action_type",
+                wire_name: "actionType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "objects",
+                wire_name: "objects",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TARGET_CONFIG_OBJECTS_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "property",
+                wire_name: "property",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &TARGET_CONFIG_PROPERTY_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for TargetConfig {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_CONFIG_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct TargetConfigObjects {
+    #[serde(rename = "object", default)]
+    pub object: Vec<String>,
+}
+/// The descriptor of [`TargetConfigObjects`].
+pub(crate) static TARGET_CONFIG_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TargetConfigObjects",
+        salesforce_name: Some("TargetConfigObjects"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::lwc",
+        feature: "lwc",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "object",
+            wire_name: "object",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::List,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for TargetConfigObjects {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &TARGET_CONFIG_OBJECTS_DESCRIPTOR;
+}
+/// The XML attributes of the element are the fields named `@datasource`, `@default`, `@description`, `@label`, `@min`, `@name`, `@type`. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct TargetConfigProperty {
+    #[serde(
+        rename = "@datasource",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub datasource: Option<String>,
+    #[serde(rename = "@default", default, skip_serializing_if = "Option::is_none")]
+    pub default: Option<String>,
+    #[serde(
+        rename = "@description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "@label", default)]
+    pub label: String,
+    #[serde(rename = "@min", default, skip_serializing_if = "Option::is_none")]
+    pub min: Option<String>,
+    #[serde(rename = "@name", default)]
+    pub name: String,
+    #[serde(rename = "@type", default)]
+    pub r#type: String,
+}
+/// The descriptor of [`TargetConfigProperty`].
+pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TargetConfigProperty",
+        salesforce_name: Some("TargetConfigProperty"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::lwc",
+        feature: "lwc",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "datasource",
+                wire_name: "@datasource",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default",
+                wire_name: "@default",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "@description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "@label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "min",
+                wire_name: "@min",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "name",
+                wire_name: "@name",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "@type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for TargetConfigProperty {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &TARGET_CONFIG_PROPERTY_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct TargetConfigs {
+    #[serde(rename = "targetConfig", default)]
+    pub target_config: Vec<TargetConfig>,
+}
+/// The descriptor of [`TargetConfigs`].
+pub(crate) static TARGET_CONFIGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "TargetConfigs",
+        salesforce_name: Some("TargetConfigs"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::lwc",
+        feature: "lwc",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "target_config",
+            wire_name: "targetConfig",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::List,
+            target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                &TARGET_CONFIG_DESCRIPTOR,
+            )),
+        }],
+    };
+impl crate::descriptor::Described for TargetConfigs {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_CONFIGS_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

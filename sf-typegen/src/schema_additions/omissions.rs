@@ -41,6 +41,30 @@ use std::collections::BTreeMap;
 /// enum = "ExampleKind"
 /// value = "extra"
 /// evidence = "API 68.0, ExampleSettings"
+///
+/// [[correction]]                # an element a source declares with the wrong type
+/// on = "ExampleBundle"
+/// name = "configs"
+/// declared = "string"           # the type the source declares, as it writes it
+/// type = "ExampleConfigs"       # the type documents hold
+/// optional = true
+/// list = false
+/// evidence = "crates/sf-types/tests/fixtures/example.bundle-meta.xml"
+/// ```
+///
+/// A type may also hold members that are XML attributes, as `[[type.attribute]]` tables with
+/// a `name`, a `type` and `optional`. An attribute holds text, so its `type` is a scalar that
+/// the generator maps to a string. A type with attributes has no `base`.
+///
+/// ```toml
+/// [[type]]
+/// name = "ExampleConfig"
+/// evidence = "crates/sf-types/tests/fixtures/example.bundle-meta.xml"
+///
+/// [[type.attribute]]            # <ExampleConfig targets="...">
+/// name = "targets"
+/// type = "string"
+/// optional = false
 /// ```
 ///
 /// Entries are merged into the declarations by the code that merges [`SchemaAdditions`], after
@@ -61,6 +85,9 @@ pub struct Omissions {
     /// Each value a declared enumeration lacks.
     #[serde(default, rename = "enum_value")]
     pub enum_values: Vec<OmittedEnumValue>,
+    /// Each element a source declares with a type other than the one documents hold.
+    #[serde(default, rename = "correction")]
+    pub corrections: Vec<OmittedCorrection>,
 }
 
 /// A type that no source declares, as an entry of the omissions file.
@@ -75,7 +102,49 @@ pub struct OmittedType {
     /// Its own elements, as `[[type.element]]` tables.
     #[serde(default, rename = "element")]
     pub elements: Vec<Element>,
+    /// Its own XML attributes, as `[[type.attribute]]` tables. They are generated before the
+    /// elements.
+    #[serde(default, rename = "attribute")]
+    pub attributes: Vec<OmittedAttribute>,
     /// Where the type was observed.
+    #[serde(default)]
+    pub evidence: String,
+}
+
+/// A member of an omitted type that is an XML attribute of the type's element, as an entry of
+/// the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedAttribute {
+    /// The attribute's name.
+    pub name: String,
+    /// An XML Schema scalar name that the generator maps to a string.
+    #[serde(rename = "type")]
+    pub type_name: String,
+    /// Whether the attribute may be absent.
+    pub optional: bool,
+}
+
+/// An element that a source declares with the wrong type, as an entry of the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedCorrection {
+    /// The name of the type that has the element.
+    pub on: String,
+    /// The element's name.
+    pub name: String,
+    /// The type the source declares for the element, as the source writes it, such as
+    /// `string`.
+    pub declared: String,
+    /// The type documents hold: an XML Schema scalar name listed in
+    /// [`XSD_SCALARS`](super::XSD_SCALARS), or the name of a complex type or an enumeration.
+    #[serde(rename = "type")]
+    pub type_name: String,
+    /// Whether the element may be absent.
+    pub optional: bool,
+    /// Whether the element repeats.
+    pub list: bool,
+    /// Where the element was observed with this type.
     #[serde(default)]
     pub evidence: String,
 }
@@ -133,6 +202,39 @@ impl OmittedType {
     #[must_use]
     pub fn entry(&self) -> String {
         format!("type `{}`", self.name)
+    }
+}
+
+impl OmittedAttribute {
+    /// Returns the attribute in the form the additions have a member: an element that does not
+    /// repeat.
+    #[must_use]
+    pub fn element(&self) -> Element {
+        Element {
+            name: self.name.clone(),
+            type_name: self.type_name.clone(),
+            optional: self.optional,
+            list: false,
+        }
+    }
+}
+
+impl OmittedCorrection {
+    /// Returns the name that errors give the entry.
+    #[must_use]
+    pub fn entry(&self) -> String {
+        format!("correction `{}.{}`", self.on, self.name)
+    }
+
+    /// Returns the element as documents hold it, in the form the additions have it.
+    #[must_use]
+    pub fn element(&self) -> Element {
+        Element {
+            name: self.name.clone(),
+            type_name: self.type_name.clone(),
+            optional: self.optional,
+            list: self.list,
+        }
     }
 }
 
@@ -229,6 +331,12 @@ impl Omissions {
                     .find(|entry| blank(&entry.evidence))
                     .map(OmittedEnumValue::entry)
             })
+            .or_else(|| {
+                self.corrections
+                    .iter()
+                    .find(|entry| blank(&entry.evidence))
+                    .map(OmittedCorrection::entry)
+            })
     }
 
     /// Returns the entries as [`SchemaAdditions`] that hold nothing else, so the code that
@@ -241,7 +349,12 @@ impl Omissions {
                 entry.name.clone(),
                 AddedType {
                     base: entry.base.clone(),
-                    elements: entry.elements.clone(),
+                    elements: entry
+                        .attributes
+                        .iter()
+                        .map(OmittedAttribute::element)
+                        .chain(entry.elements.iter().cloned())
+                        .collect(),
                 },
             );
         }

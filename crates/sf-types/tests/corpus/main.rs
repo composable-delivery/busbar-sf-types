@@ -27,28 +27,16 @@ use tables::{
 
 /// `(corpus, documents, parsed strictly)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
-    ("npsp-source", 9651, 9623),
+    ("npsp-source", 9651, 9648),
     ("npsp-mdapi", 791, 791),
-    ("sdr", 686, 596),
+    ("sdr", 686, 599),
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
 const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
-    ("npsp-source", "FeatureParameterBoolean", "no type", 18),
-    (
-        "npsp-source",
-        "LightningComponentBundle",
-        "undeclared: LightningComponentBundle/targetConfigs/targetConfig",
-        10,
-    ),
+    ("npsp-source", "FeatureParameterBoolean", "not valid", 3),
     ("sdr", "ApplicationVisibility", "no type", 1),
     ("sdr", "ClassAccess", "no type", 3),
-    (
-        "sdr",
-        "CustomObjectTranslation",
-        "undeclared: CustomObjectTranslation/quickActions/quickActionParametersTranslation",
-        3,
-    ),
     ("sdr", "FieldPermission", "no type", 66),
     ("sdr", "ObjectPermission", "no type", 4),
     ("sdr", "TabSetting", "no type", 10),
@@ -57,17 +45,16 @@ const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
 
 /// `(corpus, root element, count)` of the documents strict parsing refuses as undeclared that
 /// `parse_component` also refuses.
-const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] =
-    &[("npsp-source", "LightningComponentBundle", 10)];
+const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
 
 /// `(corpus, [same elements in the same order, same elements in another order, content differs,
 /// write failed, unreadable])` for the documents that parse strictly. The third count is a
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [3697, 5700, 226, 0, 0]),
+    ("npsp-source", [3709, 5710, 229, 0, 0]),
     ("npsp-mdapi", [656, 129, 6, 0, 0]),
-    ("sdr", [490, 48, 58, 0, 0]),
+    ("sdr", [490, 48, 61, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each
@@ -87,9 +74,10 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("npsp-source", "CustomFieldTranslation", 1),
     ("npsp-source", "CustomMetadata", 1),
     ("npsp-source", "CustomObjectTranslation", 111),
+    ("npsp-source", "FeatureParameterBoolean", 3),
     ("npsp-source", "LightningComponentBundle", 24),
     ("sdr", "CustomLabel", 3),
-    ("sdr", "CustomObjectTranslation", 3),
+    ("sdr", "CustomObjectTranslation", 6),
     ("sdr", "PermissionSet", 20),
     ("sdr", "SharingCriteriaRule", 20),
     ("sdr", "SharingRules", 10),

@@ -2296,6 +2296,10 @@ pub(super) fn parser(
             )
         }
         #[cfg(feature = "features")]
+        "FeatureParameterBoolean" => {
+            Some(super::entry::<crate::metadata::features::FeatureParameterBoolean>())
+        }
+        #[cfg(feature = "features")]
         "FeatureParameterDate" => {
             Some(super::entry::<crate::metadata::features::FeatureParameterDate>())
         }

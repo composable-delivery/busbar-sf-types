@@ -3,12 +3,14 @@
 //! The entries are checked against the declarations and the additions already merged, then
 //! merged by the code that merges [`SchemaAdditions`](crate::schema_additions::SchemaAdditions),
 //! so an omitted type, element, enumeration or value is, after the merge, indistinguishable
-//! from a declared one.
+//! from a declared one. A correction then replaces the type of a declared element, and the
+//! attributes of the omitted types are recorded in the [`Program`], which the model reads.
 
 use super::additions::{self, enum_values, is_string_alias, mapped_scalar, struct_members};
 use super::resolution::Program;
+use super::typescript::TsKind;
 use super::GenerationError;
-use crate::schema_additions::{Omissions, OmittedElement, XSD_SCALARS};
+use crate::schema_additions::{Omissions, OmittedCorrection, OmittedElement, XSD_SCALARS};
 use std::collections::BTreeSet;
 
 /// Why [`DeclarationSources::with_omissions`](super::DeclarationSources::with_omissions) could
@@ -81,12 +83,68 @@ pub enum OmissionsError {
         /// The entry.
         entry: String,
     },
+    /// An attribute of the entry has a type that is not a scalar the generator maps to a
+    /// string.
+    #[error("{entry} has an attribute `{attribute}` of type `{type_name}`, which is not a scalar that maps to a string")]
+    AttributeNotText {
+        /// The entry.
+        entry: String,
+        /// The attribute.
+        attribute: String,
+        /// The type name.
+        type_name: String,
+    },
+    /// An entry has attributes and a base. The attributes are generated before the elements,
+    /// and the elements of a base come before the type's own, so the attributes would follow
+    /// elements.
+    #[error("{entry} has attributes and a base, which would put the attributes after the elements of the base")]
+    AttributesWithBase {
+        /// The entry.
+        entry: String,
+    },
+    /// A correction names an element that its type does not declare.
+    #[error(
+        "{entry} names an element that `{on}` does not declare, so there is nothing to correct"
+    )]
+    NothingToCorrect {
+        /// The entry.
+        entry: String,
+        /// The name of the type.
+        on: String,
+    },
+    /// A correction states a declared type that is not the one the source declares.
+    #[error("{entry} says the source declares the element as `{stated}`, and it declares it as `{found}`, so the correction is no longer needed or no longer true")]
+    DeclaredTypeDiffers {
+        /// The entry.
+        entry: String,
+        /// The type the entry states.
+        stated: String,
+        /// The type the source declares.
+        found: String,
+    },
 }
 
 /// Checks `omissions` against `program` and merges them into it.
 pub(super) fn merge(program: &mut Program, omissions: &Omissions) -> Result<(), GenerationError> {
     check(program, omissions)?;
-    additions::merge(program, &omissions.to_additions())
+    additions::merge(program, &omissions.to_additions())?;
+    for entry in &omissions.types {
+        for attribute in &entry.attributes {
+            program
+                .attributes
+                .insert((entry.name.clone(), attribute.name.clone()));
+        }
+    }
+    let added: BTreeSet<&str> = omissions
+        .types
+        .iter()
+        .map(|entry| entry.name.as_str())
+        .chain(omissions.enums.iter().map(|entry| entry.name.as_str()))
+        .collect();
+    for entry in &omissions.corrections {
+        additions::correct_element(program, &entry.on, &entry.element(), &added)?;
+    }
+    Ok(())
 }
 
 /// Whether a declaration of `name` is written as a type or an enumeration.
@@ -152,6 +210,23 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
             }
         }
         let mut own = BTreeSet::new();
+        if !entry.attributes.is_empty() && entry.base.is_some() {
+            return Err(OmissionsError::AttributesWithBase { entry: label });
+        }
+        for attribute in &entry.attributes {
+            if !own.insert(attribute.name.as_str()) {
+                return Err(OmissionsError::Repeated {
+                    entry: format!("attribute `{}.{}`", entry.name, attribute.name),
+                });
+            }
+            if !matches!(mapped_scalar(&attribute.type_name), Some(TsKind::String)) {
+                return Err(OmissionsError::AttributeNotText {
+                    entry: label,
+                    attribute: attribute.name.clone(),
+                    type_name: attribute.type_name.clone(),
+                });
+            }
+        }
         for element in &entry.elements {
             if !own.insert(element.name.as_str()) {
                 return Err(OmissionsError::Repeated {
@@ -186,6 +261,10 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
     for entry in &omissions.elements {
         check_element(program, entry, &mut elements, &check_type_name)?;
     }
+    let mut corrected = BTreeSet::new();
+    for entry in &omissions.corrections {
+        check_correction(program, entry, &mut corrected, &check_type_name)?;
+    }
     let mut values = BTreeSet::new();
     for entry in &omissions.enum_values {
         let label = entry.entry();
@@ -212,6 +291,47 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
         }
     }
     Ok(())
+}
+
+fn check_correction<'e>(
+    program: &Program,
+    entry: &'e OmittedCorrection,
+    seen: &mut BTreeSet<(&'e str, &'e str)>,
+    check_type_name: &impl Fn(&str, &str, &str) -> Result<(), OmissionsError>,
+) -> Result<(), OmissionsError> {
+    let label = entry.entry();
+    if !seen.insert((entry.on.as_str(), entry.name.as_str())) {
+        return Err(OmissionsError::Repeated { entry: label });
+    }
+    if program.top_level(&entry.on).is_empty() {
+        return Err(OmissionsError::NotDeclared {
+            entry: label,
+            name: entry.on.clone(),
+        });
+    }
+    if let Some(definition) = single(program, &entry.on) {
+        let Some(members) = struct_members(definition) else {
+            return Err(OmissionsError::WrongKind {
+                entry: label,
+                name: entry.on.clone(),
+                expected: "a struct",
+            });
+        };
+        let Some(member) = members.iter().find(|member| member.name == entry.name) else {
+            return Err(OmissionsError::NothingToCorrect {
+                entry: label,
+                on: entry.on.clone(),
+            });
+        };
+        if member.ty.text != entry.declared {
+            return Err(OmissionsError::DeclaredTypeDiffers {
+                entry: label,
+                stated: entry.declared.clone(),
+                found: member.ty.text.clone(),
+            });
+        }
+    }
+    check_type_name(&label, &entry.name, &entry.type_name)
 }
 
 fn check_element<'e>(

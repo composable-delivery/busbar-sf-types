@@ -2937,6 +2937,10 @@ pub use metadata::externalapps::RefreshTokenPolicyType;
 #[cfg(feature = "externalapps")]
 pub use metadata::externalapps::ScreenLockTimeout;
 #[cfg(feature = "features")]
+pub use metadata::features::FeatureParameterBoolean;
+#[cfg(feature = "features")]
+pub use metadata::features::FeatureParameterDataflowDirection;
+#[cfg(feature = "features")]
 pub use metadata::features::FeatureParameterDate;
 #[cfg(feature = "features")]
 pub use metadata::features::FeatureParameterInteger;
@@ -3891,6 +3895,14 @@ pub use metadata::lwc::LwcResource;
 #[cfg(feature = "lwc")]
 pub use metadata::lwc::LwcResources;
 #[cfg(feature = "lwc")]
+pub use metadata::lwc::TargetConfig;
+#[cfg(feature = "lwc")]
+pub use metadata::lwc::TargetConfigObjects;
+#[cfg(feature = "lwc")]
+pub use metadata::lwc::TargetConfigProperty;
+#[cfg(feature = "lwc")]
+pub use metadata::lwc::TargetConfigs;
+#[cfg(feature = "lwc")]
 pub use metadata::lwc::Targets;
 #[cfg(feature = "managedcontent")]
 pub use metadata::managedcontent::EventSubscriptionAdminState;
@@ -4446,6 +4458,8 @@ pub use metadata::objects::PlatformEventType;
 pub use metadata::objects::Possessive;
 #[cfg(feature = "objects")]
 pub use metadata::objects::ProfileSearchLayouts;
+#[cfg(feature = "objects")]
+pub use metadata::objects::QuickActionParametersTranslation;
 #[cfg(feature = "objects")]
 pub use metadata::objects::QuickActionTranslation;
 #[cfg(feature = "objects")]

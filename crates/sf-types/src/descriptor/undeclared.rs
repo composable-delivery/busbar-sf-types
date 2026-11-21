@@ -74,7 +74,9 @@ enum Scope {
 /// that type.
 ///
 /// Names are compared by local name: a namespace prefix and every `xmlns` declaration are
-/// ignored. Attributes and text are not checked.
+/// ignored. Attributes and text are not checked: an attribute is never reported, whether the
+/// type declares it as an [attribute field](FieldDescriptor::is_attribute) or not, and a
+/// child element is never matched with an attribute field.
 ///
 /// The document is input from outside the process, so the whole text is read under
 /// [`Limits::DEFAULT`]: at most [`UNDECLARED_MAX_DEPTH`] elements open at once, a name of at

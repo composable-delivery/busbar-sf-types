@@ -71,7 +71,8 @@ pub enum TypeKind {
 pub struct FieldDescriptor {
     /// The Rust field's name, such as `full_name` or `r#type`.
     pub rust_name: String,
-    /// The field's name in JSON and in Metadata API XML, such as `fullName`.
+    /// The field's name in JSON and in Metadata API XML, such as `fullName`. The name of a
+    /// field that is an XML attribute begins with `@`, such as `@targets`.
     pub wire_name: String,
     /// Whether the field may be absent.
     pub presence: Presence,

@@ -88,8 +88,10 @@ pub(super) enum Body {
 pub(super) struct Field {
     /// The Rust name, `r#` included for a keyword.
     pub rust_name: String,
-    /// The wire name.
+    /// The wire name, without the `@` that marks an attribute.
     pub wire_name: String,
+    /// Whether the field is an XML attribute of the element rather than a child element.
+    pub attribute: bool,
     /// Whether the field is an `Option`.
     pub presence: Presence,
     /// One value, a list or a map.
@@ -98,6 +100,17 @@ pub(super) struct Field {
     pub target: Target,
     /// Whether the value is boxed to break a by-value cycle.
     pub boxed: bool,
+}
+
+impl Field {
+    /// The name serde gives the field: its wire name, with `@` before it for an attribute.
+    pub fn serde_name(&self) -> String {
+        if self.attribute {
+            format!("@{}", self.wire_name)
+        } else {
+            self.wire_name.clone()
+        }
+    }
 }
 
 /// What a field's value is.
@@ -493,9 +506,15 @@ impl<'p> Builder<'p> {
             } else {
                 Presence::Required
             };
+            let attribute = owner_name.is_some_and(|owner| {
+                self.program
+                    .attributes
+                    .contains(&(owner.to_owned(), member.name.clone()))
+            });
             fields.push(Field {
                 rust_name: String::new(),
                 wire_name: member.name.clone(),
+                attribute,
                 presence,
                 multiplicity,
                 target,
@@ -912,6 +931,7 @@ impl<'p> Builder<'p> {
                 Field {
                     rust_name: unique_field_name(&wire, &mut used),
                     wire_name: wire,
+                    attribute: false,
                     presence: Presence::Optional,
                     multiplicity: Multiplicity::One,
                     target: Target::Type(id),

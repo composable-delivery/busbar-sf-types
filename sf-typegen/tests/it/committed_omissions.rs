@@ -34,7 +34,16 @@ fn evidence(omissions: &Omissions) -> Vec<(String, &str)> {
         .enum_values
         .iter()
         .map(|entry| (entry.entry(), entry.evidence.as_str()));
-    types.chain(elements).chain(enums).chain(values).collect()
+    let corrections = omissions
+        .corrections
+        .iter()
+        .map(|entry| (entry.entry(), entry.evidence.as_str()));
+    types
+        .chain(elements)
+        .chain(enums)
+        .chain(values)
+        .chain(corrections)
+        .collect()
 }
 
 #[test]

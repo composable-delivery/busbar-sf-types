@@ -587,3 +587,358 @@ fn an_element_with_a_missing_fact_is_refused_when_the_file_is_read() {
     let error = Omissions::from_toml(text).expect_err("no optional");
     assert!(error.to_string().contains("optional"), "{error}");
 }
+
+/// A type with two attributes and an element, which is held by `ZzWidget`.
+const WITH_ATTRIBUTES: &str = r#"
+[[type]]
+name = "ZzTagged"
+evidence = "a fixture"
+
+[[type.attribute]]
+name = "id"
+type = "string"
+optional = false
+
+[[type.attribute]]
+name = "note"
+type = "string"
+optional = true
+
+[[type.element]]
+name = "body"
+type = "string"
+optional = true
+list = false
+
+[[element]]
+on = "ZzWidget"
+name = "tagged"
+type = "ZzTagged"
+optional = true
+list = true
+evidence = "a fixture"
+"#;
+
+/// The type text of `type_name`, which is held as an attribute of `ZzTagged`.
+fn attribute_of_type(type_name: &str) -> String {
+    format!(
+        "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"{type_name}\"\noptional = true\n"
+    )
+}
+
+#[test]
+fn an_attribute_member_is_a_field_that_serde_names_with_an_at_sign_and_that_comes_first() {
+    let generated = generate_from(declared().with_omissions(omissions(WITH_ATTRIBUTES)));
+    assert_eq!(generated.field_names("ZzTagged"), ["id", "note", "body"]);
+    assert_eq!(generated.shape("ZzTagged", "id"), primitive("String"));
+    assert_eq!(
+        generated.shape("ZzTagged", "note"),
+        opt(primitive("String"))
+    );
+    assert_eq!(
+        generated.serde_names("ZzTagged"),
+        [
+            ("id".to_owned(), Some("@id".to_owned())),
+            ("note".to_owned(), Some("@note".to_owned())),
+            ("body".to_owned(), Some("body".to_owned())),
+        ]
+    );
+    assert_eq!(
+        generated.shape("ZzWidget", "tagged"),
+        opt(list(crate::generated::ty(&generated.path_of("ZzTagged"))))
+    );
+}
+
+#[test]
+fn the_descriptor_of_an_attribute_member_names_it_with_an_at_sign() {
+    let generated = generate_from(declared().with_omissions(omissions(WITH_ATTRIBUTES)));
+    let wire_names: Vec<&str> = generated
+        .descriptor("ZzTagged")
+        .fields
+        .iter()
+        .map(|field| field.wire_name.as_str())
+        .collect();
+    assert_eq!(wire_names, ["@id", "@note", "body"]);
+}
+
+#[test]
+fn a_type_with_attributes_says_so_in_its_documentation() {
+    let generated = generate_from(declared().with_omissions(omissions(WITH_ATTRIBUTES)));
+    let documentation: String = generated
+        .struct_named("ZzTagged")
+        .1
+        .attrs
+        .iter()
+        .filter(|attribute| attribute.path().is_ident("doc"))
+        .map(|attribute| quote::ToTokens::to_token_stream(attribute).to_string())
+        .collect();
+    assert!(documentation.contains("`@id`"), "{documentation}");
+    assert!(documentation.contains("`@note`"), "{documentation}");
+    assert!(documentation.contains("JSON"), "{documentation}");
+}
+
+#[test]
+fn an_attribute_is_not_an_element_of_the_type_that_holds_it() {
+    let text = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = \"id\"\ntype = \"string\"\noptional = true\nlist = false\n";
+    assert_eq!(
+        refused(text),
+        OmissionsError::Repeated {
+            entry: "element `ZzTagged.id`".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_attribute_given_twice_is_an_error_that_names_it() {
+    let text = format!(
+        "{}\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\n",
+        attribute_of_type("string")
+    );
+    assert_eq!(
+        refused(&text),
+        OmissionsError::Repeated {
+            entry: "attribute `ZzTagged.id`".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_attribute_that_is_not_text_is_an_error_that_names_the_entry() {
+    for type_name in ["int", "boolean", "ZzStatus", "ZzOmitted", "decimal"] {
+        assert_eq!(
+            refused(&attribute_of_type(type_name)),
+            OmissionsError::AttributeNotText {
+                entry: "type `ZzTagged`".to_owned(),
+                attribute: "id".to_owned(),
+                type_name: type_name.to_owned()
+            },
+            "{type_name}"
+        );
+    }
+}
+
+#[test]
+fn an_attribute_of_each_string_scalar_is_accepted() {
+    for type_name in [
+        "string",
+        "anyURI",
+        "base64Binary",
+        "date",
+        "dateTime",
+        "time",
+    ] {
+        let generated =
+            generate_from(declared().with_omissions(omissions(&attribute_of_type(type_name))));
+        assert_eq!(
+            generated.shape("ZzTagged", "id"),
+            opt(primitive("String")),
+            "{type_name}"
+        );
+    }
+}
+
+#[test]
+fn a_type_with_attributes_and_a_base_is_an_error_that_names_the_entry() {
+    let text = "[[type]]\nname = \"ZzTagged\"\nbase = \"Metadata\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\n";
+    assert_eq!(
+        refused(text),
+        OmissionsError::AttributesWithBase {
+            entry: "type `ZzTagged`".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_attribute_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_is_read() {
+    let missing = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\n";
+    let error = Omissions::from_toml(missing).expect_err("no optional");
+    assert!(error.to_string().contains("optional"), "{error}");
+    let unknown = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\nlist = true\n";
+    assert!(matches!(
+        Omissions::from_toml(unknown),
+        Err(OmissionsReadError::Toml(_))
+    ));
+}
+
+/// A correction of `ZzWidget.declaredOptional`, which the fixture declares as `string`.
+fn correction(declared: &str, type_name: &str) -> String {
+    format!(
+        "[[correction]]\non = \"ZzWidget\"\nname = \"declaredOptional\"\ndeclared = \"{declared}\"\ntype = \"{type_name}\"\noptional = false\nlist = true\nevidence = \"a fixture\"\n"
+    )
+}
+
+#[test]
+fn a_correction_gives_a_declared_element_the_type_optionality_and_list_shape_of_the_entry() {
+    let text = format!(
+        "{}\n{}",
+        correction("string", "ZzOmittedPart"),
+        "[[type]]\nname = \"ZzOmittedPart\"\nevidence = \"a fixture\"\n"
+    );
+    let generated = generate_from(declared().with_omissions(omissions(&text)));
+    assert_eq!(
+        generated.shape("ZzWidget", "declared_optional"),
+        list(crate::generated::ty(&generated.path_of("ZzOmittedPart")))
+    );
+    assert_eq!(
+        generated.field_names("ZzWidget"),
+        [
+            "full_name",
+            "count",
+            "declared_list",
+            "declared_optional",
+            "status"
+        ]
+    );
+}
+
+#[test]
+fn a_correction_to_a_scalar_and_to_a_declared_type_is_accepted() {
+    let generated =
+        generate_from(declared().with_omissions(omissions(&correction("string", "boolean"))));
+    assert_eq!(
+        generated.shape("ZzWidget", "declared_optional"),
+        list(primitive("bool"))
+    );
+    let generated =
+        generate_from(declared().with_omissions(omissions(&correction("string", "ZzStatus"))));
+    assert_eq!(
+        generated.shape("ZzWidget", "declared_optional"),
+        list(crate::generated::ty(&generated.path_of("ZzStatus")))
+    );
+}
+
+#[test]
+fn a_correction_that_is_optional_and_not_a_list_gives_an_optional_field() {
+    let text = correction("string", "int")
+        .replace("optional = false", "optional = true")
+        .replace("list = true", "list = false");
+    let generated = generate_from(declared().with_omissions(omissions(&text)));
+    assert_eq!(
+        generated.shape("ZzWidget", "declared_optional"),
+        opt(primitive("i32"))
+    );
+}
+
+#[test]
+fn a_correction_is_refused_when_the_source_declares_another_type() {
+    let error = refused(&correction("number", "boolean"));
+    assert_eq!(
+        error,
+        OmissionsError::DeclaredTypeDiffers {
+            entry: "correction `ZzWidget.declaredOptional`".to_owned(),
+            stated: "number".to_owned(),
+            found: "string".to_owned()
+        }
+    );
+    assert!(error.to_string().contains("no longer"), "{error}");
+}
+
+#[test]
+fn a_correction_is_refused_when_the_type_no_longer_has_the_element() {
+    let text = correction("string", "boolean").replace("declaredOptional", "vanished");
+    assert_eq!(
+        refused(&text),
+        OmissionsError::NothingToCorrect {
+            entry: "correction `ZzWidget.vanished`".to_owned(),
+            on: "ZzWidget".to_owned()
+        }
+    );
+}
+
+#[test]
+fn a_correction_is_refused_when_it_names_a_type_nothing_declares_or_a_non_struct() {
+    assert_eq!(
+        refused(&correction("string", "boolean").replace("ZzWidget", "ZzNowhere")),
+        OmissionsError::NotDeclared {
+            entry: "correction `ZzNowhere.declaredOptional`".to_owned(),
+            name: "ZzNowhere".to_owned()
+        }
+    );
+    assert_eq!(
+        refused(&correction("string", "boolean").replace("ZzWidget", "ZzStatus")),
+        OmissionsError::WrongKind {
+            entry: "correction `ZzStatus.declaredOptional`".to_owned(),
+            name: "ZzStatus".to_owned(),
+            expected: "a struct"
+        }
+    );
+}
+
+#[test]
+fn a_correction_to_a_type_that_does_not_resolve_is_refused() {
+    assert_eq!(
+        refused(&correction("string", "ZzNoType")),
+        OmissionsError::UnknownTypeName {
+            entry: "correction `ZzWidget.declaredOptional`".to_owned(),
+            element: "declaredOptional".to_owned(),
+            type_name: "ZzNoType".to_owned()
+        }
+    );
+    assert_eq!(
+        refused(&correction("string", "decimal")),
+        OmissionsError::UnsupportedScalar {
+            entry: "correction `ZzWidget.declaredOptional`".to_owned(),
+            element: "declaredOptional".to_owned(),
+            type_name: "decimal".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_element_is_corrected_at_most_once() {
+    let text = format!(
+        "{}\n{}",
+        correction("string", "boolean"),
+        correction("string", "int")
+    );
+    assert_eq!(
+        refused(&text),
+        OmissionsError::Repeated {
+            entry: "correction `ZzWidget.declaredOptional`".to_owned()
+        }
+    );
+}
+
+#[test]
+fn a_correction_of_an_element_the_additions_declare_is_checked_against_the_additions() {
+    let error = refused_after_additions(
+        &correction("number", "boolean").replace("declaredOptional", "tags"),
+    );
+    assert!(
+        matches!(&error, OmissionsError::DeclaredTypeDiffers { stated, .. } if stated == "number"),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn a_correction_without_evidence_is_refused_when_the_file_is_read_and_when_it_is_merged() {
+    let text = correction("string", "boolean").replace("evidence = \"a fixture\"\n", "");
+    let error = Omissions::from_toml(&text).expect_err("no evidence");
+    assert!(
+        matches!(&error, OmissionsReadError::NoEvidence { entry } if entry == "correction `ZzWidget.declaredOptional`"),
+        "{error:?}"
+    );
+    let mut omissions = omissions(&correction("string", "boolean"));
+    omissions.corrections[0].evidence = " ".to_owned();
+    let error = generate_error_from(declared().with_omissions(omissions));
+    assert!(
+        matches!(
+            &error,
+            GenerationError::Omissions(OmissionsError::NoEvidence { entry })
+                if entry == "correction `ZzWidget.declaredOptional`"
+        ),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn a_correction_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_is_read() {
+    let missing = correction("string", "boolean").replace("declared = \"string\"\n", "");
+    let error = Omissions::from_toml(&missing).expect_err("no declared type");
+    assert!(error.to_string().contains("declared"), "{error}");
+    let unknown = format!("{}note = \"x\"\n", correction("string", "boolean"));
+    assert!(matches!(
+        Omissions::from_toml(&unknown),
+        Err(OmissionsReadError::Toml(_))
+    ));
+}

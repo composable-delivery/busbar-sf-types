@@ -174,6 +174,7 @@ mod tests {
         Field {
             rust_name: "held".to_owned(),
             wire_name: "held".to_owned(),
+            attribute: false,
             presence: Presence::Optional,
             multiplicity: Multiplicity::One,
             target,

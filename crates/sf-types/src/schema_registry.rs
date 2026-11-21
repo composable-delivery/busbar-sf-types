@@ -12174,6 +12174,24 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 .ok()
         }
         #[cfg(feature = "features")]
+        "FeatureParameterBoolean" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::features::FeatureParameterBoolean
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "features")]
+        "FeatureParameterDataflowDirection" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::features::FeatureParameterDataflowDirection
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "features")]
         "FeatureParameterDate" => {
             serde_json::to_value(
                     schemars::schema_for!(
@@ -21858,6 +21876,15 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
+        #[cfg(feature = "objects")]
+        "QuickActionParametersTranslation" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::objects::QuickActionParametersTranslation
+                    ),
+                )
+                .ok()
+        }
         #[cfg(feature = "quickactions")]
         "QuickActionSendEmailOptions" => {
             serde_json::to_value(
@@ -25659,6 +25686,34 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
         "TagSet" => {
             serde_json::to_value(
                     schemars::schema_for!(crate ::metadata::tagging::TagSet),
+                )
+                .ok()
+        }
+        #[cfg(feature = "lwc")]
+        "TargetConfig" => {
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::lwc::TargetConfig),
+                )
+                .ok()
+        }
+        #[cfg(feature = "lwc")]
+        "TargetConfigObjects" => {
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::lwc::TargetConfigObjects),
+                )
+                .ok()
+        }
+        #[cfg(feature = "lwc")]
+        "TargetConfigProperty" => {
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::lwc::TargetConfigProperty),
+                )
+                .ok()
+        }
+        #[cfg(feature = "lwc")]
+        "TargetConfigs" => {
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::lwc::TargetConfigs),
                 )
                 .ok()
         }

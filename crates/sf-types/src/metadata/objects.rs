@@ -5098,6 +5098,44 @@ impl crate::descriptor::Described for ProfileSearchLayouts {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct QuickActionParametersTranslation {
+    #[serde(rename = "name", default)]
+    pub name: String,
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+/// The descriptor of [`QuickActionParametersTranslation`].
+pub(crate) static QUICK_ACTION_PARAMETERS_TRANSLATION_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "QuickActionParametersTranslation",
+    salesforce_name: Some("QuickActionParametersTranslation"),
+    kind: crate::descriptor::TypeKind::NestedValue,
+    module: "metadata::objects",
+    feature: "objects",
+    bases: &[],
+    fields: &[
+        crate::descriptor::FieldDescriptor {
+            rust_name: "name",
+            wire_name: "name",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "value",
+            wire_name: "value",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        },
+    ],
+};
+impl crate::descriptor::Described for QuickActionParametersTranslation {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &QUICK_ACTION_PARAMETERS_TRANSLATION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickActionTranslation {
     #[serde(rename = "aspect", default, skip_serializing_if = "Option::is_none")]
     pub aspect: Option<String>,
@@ -5105,6 +5143,12 @@ pub struct QuickActionTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+    #[serde(
+        rename = "quickActionParametersTranslation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub quick_action_parameters_translation: Option<Vec<QuickActionParametersTranslation>>,
 }
 /// The descriptor of [`QuickActionTranslation`].
 pub(crate) static QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5142,6 +5186,15 @@ pub(crate) static QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "quick_action_parameters_translation",
+                wire_name: "quickActionParametersTranslation",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &QUICK_ACTION_PARAMETERS_TRANSLATION_DESCRIPTOR,
+                )),
             },
         ],
     };

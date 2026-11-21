@@ -1389,6 +1389,8 @@
     "ExtlIdentityProviderParmType": "external_apps",
     "ExtractorType": "uncategorized",
     "FeatureInputType": "features",
+    "FeatureParameterBoolean": "features",
+    "FeatureParameterDataflowDirection": "features",
     "FeatureParameterDate": "features",
     "FeatureParameterInteger": "features",
     "FeedFilterCriterion": "feed",
@@ -2557,6 +2559,7 @@
     "QuickActionList": "layouts",
     "QuickActionListItem": "layouts",
     "QuickActionModalSize": "quick_actions",
+    "QuickActionParametersTranslation": "quick_actions",
     "QuickActionSendEmailOptions": "quick_actions",
     "QuickActionTranslation": "quick_actions",
     "QuickActionType": "quick_actions",
@@ -3009,6 +3012,10 @@
     "TagOption": "uncategorized",
     "TagProperty": "uncategorized",
     "TagSet": "tagging",
+    "TargetConfig": "uncategorized",
+    "TargetConfigObjects": "uncategorized",
+    "TargetConfigProperty": "uncategorized",
+    "TargetConfigs": "uncategorized",
     "TargetEntityMatchType": "uncategorized",
     "TargetTokenItemObject": "uncategorized",
     "TargetTokenObject": "uncategorized",
@@ -26123,13 +26130,33 @@
     },
     {
       "relationship": "Extends",
+      "source": "FeatureParameterBoolean",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "FeatureParameterBoolean",
+      "target": "FeatureParameterDataflowDirection"
+    },
+    {
+      "relationship": "Extends",
       "source": "FeatureParameterDate",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "FeatureParameterDate",
+      "target": "FeatureParameterDataflowDirection"
     },
     {
       "relationship": "Extends",
       "source": "FeatureParameterInteger",
       "target": "Metadata"
+    },
+    {
+      "relationship": "Contains",
+      "source": "FeatureParameterInteger",
+      "target": "FeatureParameterDataflowDirection"
     },
     {
       "relationship": "Contains",
@@ -30569,6 +30596,11 @@
     {
       "relationship": "Contains",
       "source": "LightningComponentBundle",
+      "target": "TargetConfigs"
+    },
+    {
+      "relationship": "Contains",
+      "source": "LightningComponentBundle",
       "target": "Targets"
     },
     {
@@ -33917,6 +33949,11 @@
       "target": "QuickActionListItem"
     },
     {
+      "relationship": "Contains",
+      "source": "QuickActionTranslation",
+      "target": "QuickActionParametersTranslation"
+    },
+    {
       "relationship": "Extends",
       "source": "QuickTextSettings",
       "target": "Metadata"
@@ -36280,6 +36317,21 @@
       "relationship": "Contains",
       "source": "TagSet",
       "target": "Tag"
+    },
+    {
+      "relationship": "Contains",
+      "source": "TargetConfig",
+      "target": "TargetConfigObjects"
+    },
+    {
+      "relationship": "Contains",
+      "source": "TargetConfig",
+      "target": "TargetConfigProperty"
+    },
+    {
+      "relationship": "Contains",
+      "source": "TargetConfigs",
+      "target": "TargetConfig"
     },
     {
       "relationship": "Extends",
@@ -38879,6 +38931,8 @@
     "ExtlIdentityProviderParmType",
     "ExtractorType",
     "FeatureInputType",
+    "FeatureParameterBoolean",
+    "FeatureParameterDataflowDirection",
     "FeatureParameterDate",
     "FeatureParameterInteger",
     "FeedFilterCriterion",
@@ -40028,6 +40082,7 @@
     "QuickActionList",
     "QuickActionListItem",
     "QuickActionModalSize",
+    "QuickActionParametersTranslation",
     "QuickActionSendEmailOptions",
     "QuickActionTranslation",
     "QuickActionType",
@@ -40477,6 +40532,10 @@
     "TagOption",
     "TagProperty",
     "TagSet",
+    "TargetConfig",
+    "TargetConfigObjects",
+    "TargetConfigProperty",
+    "TargetConfigs",
     "TargetEntityMatchType",
     "TargetTokenItemObject",
     "TargetTokenObject",

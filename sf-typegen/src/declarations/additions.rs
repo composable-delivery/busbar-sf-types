@@ -243,6 +243,49 @@ pub(super) fn merge(
     Ok(())
 }
 
+/// Gives the member `element.name` of the struct `owner` the type, optionality and list shape
+/// of `element`.
+///
+/// `added` holds the names of the types and enumerations that were merged before this call;
+/// a name of `element`'s type that is not one of them is bound to its one declaration in the
+/// file of `owner`.
+///
+/// # Errors
+///
+/// Returns [`AdditionsError::NotDeclared`] when no declaration has the name `owner`,
+/// [`AdditionsError::AmbiguousName`] when several do, [`AdditionsError::NotAnElement`] when
+/// the struct declares no member of that name itself, and the error of resolving the names
+/// of the type.
+pub(super) fn correct_element(
+    program: &mut Program,
+    owner: &str,
+    element: &Element,
+    added: &BTreeSet<&str>,
+) -> Result<(), GenerationError> {
+    let mut typer = Typer::new(added, &[]);
+    let corrected = typer.member(element);
+    let bound = typer.resolve(program)?;
+    let id = match program.top_level(owner).as_slice() {
+        [] => {
+            return Err(AdditionsError::NotDeclared {
+                name: owner.to_owned(),
+            }
+            .into())
+        }
+        [one] => one.clone(),
+        many => return Err(ambiguous(program, owner.to_owned(), many).into()),
+    };
+    let member =
+        member_mut(program, &id, &element.name).ok_or_else(|| AdditionsError::NotAnElement {
+            owner: owner.to_owned(),
+            element: element.name.clone(),
+        })?;
+    member.ty = corrected.ty;
+    member.optional = corrected.optional;
+    program.files[id.file].bound.extend(bound);
+    Ok(())
+}
+
 /// Checks that no element or value of `additions` is one its target declares, or one that
 /// `additions` lists twice for the same target.
 fn check_not_declared(

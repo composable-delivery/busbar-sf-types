@@ -489,7 +489,8 @@ impl<'m> Emitter<'m> {
                 let fields = fields.iter().map(|f| {
                     let field = ident(&f.rust_name);
                     let ty = self.field_type(f, &t.module);
-                    let wire = &f.wire_name;
+                    let overlay_name = &f.wire_name;
+                    let wire = &f.serde_name();
                     let serde = match f.presence {
                         Presence::Optional if self.enum_list_reader(f).is_some() => {
                             let reader = self.enum_list_reader(f);
@@ -511,15 +512,34 @@ impl<'m> Emitter<'m> {
                         Presence::Required if self.has_default(f) => quote! { #[serde(rename = #wire, default)] },
                         Presence::Required => quote! { #[serde(rename = #wire)] },
                     };
-                    let field_doc = overlay.and_then(|o| o.fields.get(wire)).map(|text| {
+                    let field_doc = overlay.and_then(|o| o.fields.get(overlay_name)).map(|text| {
                         let text = format!(" {text}");
                         quote! { #[doc = #text] }
                     });
                     quote! { #field_doc #serde pub #field: #ty }
                 });
                 let default = t.default.then(|| quote! { , Default });
+                let attributes: Vec<&str> = self
+                    .model
+                    .fields(id)
+                    .iter()
+                    .filter(|f| f.attribute)
+                    .map(|f| f.wire_name.as_str())
+                    .collect();
+                let attribute_doc = (!attributes.is_empty()).then(|| {
+                    let text = format!(
+                        " The XML attributes of the element are the fields named {}. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.",
+                        attributes
+                            .iter()
+                            .map(|name| format!("`@{name}`"))
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    );
+                    quote! { #[doc = #text] }
+                });
                 quote! {
                     #doc
+                    #attribute_doc
                     #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize #default)]
                     #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
                     pub struct #name { #(#fields,)* }
@@ -549,7 +569,7 @@ impl<'m> Emitter<'m> {
         });
         let fields = self.model.fields(id).iter().map(|f| {
             let rust = &f.rust_name;
-            let wire = &f.wire_name;
+            let wire = &f.serde_name();
             let presence = match f.presence {
                 Presence::Required => quote! { Required },
                 Presence::Optional => quote! { Optional },

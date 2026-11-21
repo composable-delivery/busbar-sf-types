@@ -2826,6 +2826,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "ai")]
     &crate::metadata::ai::FEATURE_INPUT_TYPE_DESCRIPTOR,
     #[cfg(feature = "features")]
+    &crate::metadata::features::FEATURE_PARAMETER_BOOLEAN_DESCRIPTOR,
+    #[cfg(feature = "features")]
+    &crate::metadata::features::FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR,
+    #[cfg(feature = "features")]
     &crate::metadata::features::FEATURE_PARAMETER_DATE_DESCRIPTOR,
     #[cfg(feature = "features")]
     &crate::metadata::features::FEATURE_PARAMETER_INTEGER_DESCRIPTOR,
@@ -5123,6 +5127,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::common::QUICK_ACTION_LIST_ITEM_DESCRIPTOR,
     #[cfg(feature = "quickactions")]
     &crate::metadata::quickactions::QUICK_ACTION_MODAL_SIZE_DESCRIPTOR,
+    #[cfg(feature = "objects")]
+    &crate::metadata::objects::QUICK_ACTION_PARAMETERS_TRANSLATION_DESCRIPTOR,
     #[cfg(feature = "quickactions")]
     &crate::metadata::quickactions::QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR,
     #[cfg(feature = "objects")]
@@ -6021,6 +6027,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::tagging::TAG_PROPERTY_DESCRIPTOR,
     #[cfg(feature = "tagging")]
     &crate::metadata::tagging::TAG_SET_DESCRIPTOR,
+    #[cfg(feature = "lwc")]
+    &crate::metadata::lwc::TARGET_CONFIG_DESCRIPTOR,
+    #[cfg(feature = "lwc")]
+    &crate::metadata::lwc::TARGET_CONFIG_OBJECTS_DESCRIPTOR,
+    #[cfg(feature = "lwc")]
+    &crate::metadata::lwc::TARGET_CONFIG_PROPERTY_DESCRIPTOR,
+    #[cfg(feature = "lwc")]
+    &crate::metadata::lwc::TARGET_CONFIGS_DESCRIPTOR,
     #[cfg(feature = "cpq")]
     &crate::metadata::cpq::TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR,
     #[cfg(feature = "benefitmanagement")]

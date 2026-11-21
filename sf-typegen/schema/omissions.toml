@@ -6,7 +6,31 @@
 # starts to declare what it names. Every entry has an `evidence` that says where the thing was
 # observed: a path relative to the repository, or a Salesforce API version and document type.
 #
-# Tables: [[type]] with [[type.element]], [[element]], [[enum]], [[enum_value]].
+# Tables: [[type]] with [[type.element]] and [[type.attribute]], [[element]], [[correction]],
+# [[enum]], [[enum_value]].
+
+[[type]]
+name = "FeatureParameterBoolean"
+base = "Metadata"
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean-meta.xml"
+
+[[type.element]]
+name = "dataflowDirection"
+type = "FeatureParameterDataflowDirection"
+optional = true
+list = false
+
+[[type.element]]
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "value"
+type = "boolean"
+optional = true
+list = false
 
 [[type]]
 name = "FeatureParameterDate"
@@ -15,7 +39,7 @@ evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featurePa
 
 [[type.element]]
 name = "dataflowDirection"
-type = "string"
+type = "FeatureParameterDataflowDirection"
 optional = true
 list = false
 
@@ -38,7 +62,7 @@ evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featurePa
 
 [[type.element]]
 name = "dataflowDirection"
-type = "string"
+type = "FeatureParameterDataflowDirection"
 optional = true
 list = false
 
@@ -53,6 +77,121 @@ name = "value"
 type = "int"
 optional = true
 list = false
+
+[[type]]
+name = "TargetConfigs"
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
+
+[[type.element]]
+name = "targetConfig"
+type = "TargetConfig"
+optional = false
+list = true
+
+[[type]]
+name = "TargetConfig"
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
+
+[[type.attribute]]
+name = "targets"
+type = "string"
+optional = false
+
+[[type.element]]
+name = "actionType"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "objects"
+type = "TargetConfigObjects"
+optional = true
+list = false
+
+[[type.element]]
+name = "property"
+type = "TargetConfigProperty"
+optional = true
+list = true
+
+[[type]]
+name = "TargetConfigObjects"
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
+
+[[type.element]]
+name = "object"
+type = "string"
+optional = false
+list = true
+
+[[type]]
+name = "TargetConfigProperty"
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/rd2ChangeLog/rd2ChangeLog.js-meta.xml"
+
+[[type.attribute]]
+name = "datasource"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "default"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "description"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "label"
+type = "string"
+optional = false
+
+[[type.attribute]]
+name = "min"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "name"
+type = "string"
+optional = false
+
+[[type.attribute]]
+name = "type"
+type = "string"
+optional = false
+
+[[type]]
+name = "QuickActionParametersTranslation"
+evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
+
+[[type.element]]
+name = "name"
+type = "string"
+optional = false
+list = false
+
+[[type.element]]
+name = "value"
+type = "string"
+optional = true
+list = false
+
+[[enum]]
+name = "FeatureParameterDataflowDirection"
+values = ["LmoToSubscriber", "SubscriberToLmo"]
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean-meta.xml"
+
+[[element]]
+on = "QuickActionTranslation"
+name = "quickActionParametersTranslation"
+type = "QuickActionParametersTranslation"
+optional = true
+list = true
+evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
 
 [[element]]
 on = "FlexiPageRegion"
@@ -117,6 +256,16 @@ type = "boolean"
 optional = true
 list = false
 evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/trial_tso/settings/Security.settings"
+
+# The TypeScript declarations give `targetConfigs` as a string; documents hold elements.
+[[correction]]
+on = "LightningComponentBundle"
+name = "targetConfigs"
+declared = "string"
+type = "TargetConfigs"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
 
 # Documents write the value in lower case.
 [[enum_value]]

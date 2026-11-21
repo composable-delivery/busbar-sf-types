@@ -34,6 +34,7 @@ pub use command::{
 };
 pub use comparison::{Comparison, Disagreement};
 pub use omissions::{
-    Omissions, OmissionsReadError, OmittedElement, OmittedEnum, OmittedEnumValue, OmittedType,
+    Omissions, OmissionsReadError, OmittedAttribute, OmittedCorrection, OmittedElement,
+    OmittedEnum, OmittedEnumValue, OmittedType,
 };
 pub use wsdl::{Redeclared, Wsdl, WsdlReadError, WsdlType, WsdlUnion};

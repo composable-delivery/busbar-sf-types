@@ -98,6 +98,10 @@ name = "xsi_values"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "omitted_types"
+required-features = ["full", "dyn-component"]
+
+[[test]]
 name = "numeric_values"
 required-features = ["full"]
 

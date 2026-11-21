@@ -44,8 +44,8 @@ use crate::documents::texts;
 /// P5 looked for in the result; and the pairs for which P6 compared the text byte for byte.
 const EXPECTED_TESTED: &[(&str, [usize; 6])] = &[
     ("npsp-mdapi", [791, 779, 761, 11, 0, 336]),
-    ("npsp-source", [9623, 9611, 8660, 1226, 0, 6046]),
-    ("sdr", [599, 597, 487, 213, 3, 275]),
+    ("npsp-source", [9648, 9636, 8686, 1226, 0, 6059]),
+    ("sdr", [599, 597, 487, 213, 0, 275]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property

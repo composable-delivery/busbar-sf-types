@@ -3,15 +3,124 @@
 //! Feature Parameters, Feature Configuration.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct FeatureParameterBoolean {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "dataflowDirection",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
+    #[serde(
+        rename = "masterLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_label: Option<String>,
+    #[serde(
+        rename = "value",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub value: Option<bool>,
+}
+/// The descriptor of [`FeatureParameterBoolean`].
+pub(crate) static FEATURE_PARAMETER_BOOLEAN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "FeatureParameterBoolean",
+        salesforce_name: Some("FeatureParameterBoolean"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::features",
+        feature: "features",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "dataflow_direction",
+                wire_name: "dataflowDirection",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for FeatureParameterBoolean {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &FEATURE_PARAMETER_BOOLEAN_DESCRIPTOR;
+}
+impl crate::component::MetadataType for FeatureParameterBoolean {
+    const METADATA_TYPE_NAME: &'static str = "FeatureParameterBoolean";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum FeatureParameterDataflowDirection {
+    #[default]
+    LmoToSubscriber,
+    SubscriberToLmo,
+}
+/// The descriptor of [`FeatureParameterDataflowDirection`].
+pub(crate) static FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "FeatureParameterDataflowDirection",
+    salesforce_name: Some("FeatureParameterDataflowDirection"),
+    kind: crate::descriptor::TypeKind::Enum,
+    module: "metadata::features",
+    feature: "features",
+    bases: &[],
+    fields: &[],
+};
+impl crate::descriptor::Described for FeatureParameterDataflowDirection {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeatureParameterDate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(
         rename = "dataflowDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub dataflow_direction: Option<String>,
+    pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
     #[serde(
         rename = "masterLabel",
         default,
@@ -47,9 +156,9 @@ pub(crate) static FEATURE_PARAMETER_DATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "dataflowDirection",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR,
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -89,9 +198,10 @@ pub struct FeatureParameterInteger {
     #[serde(
         rename = "dataflowDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub dataflow_direction: Option<String>,
+    pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
     #[serde(
         rename = "masterLabel",
         default,
@@ -132,9 +242,9 @@ pub(crate) static FEATURE_PARAMETER_INTEGER_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "dataflowDirection",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR,
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",

@@ -50,10 +50,29 @@ impl FieldDescriptor {
 
     /// Returns the field's name on the wire, such as `fullName`.
     ///
-    /// The same name is the JSON member and the Metadata API XML element.
+    /// The same name is the JSON member and the Metadata API XML element. The name of a field
+    /// that is an XML attribute begins with `@`, as in `@targets`: the JSON member keeps the
+    /// `@`, and the XML attribute is [`attribute_name`](Self::attribute_name).
     #[must_use]
     pub const fn wire_name(&self) -> &'static str {
         self.wire_name
+    }
+
+    /// Returns whether the field is an attribute of the element that holds it, rather than a
+    /// child element.
+    ///
+    /// An attribute holds a [`Scalar`](FieldTarget::Scalar), and the undeclared-element check
+    /// does not look for it among the children of an element: no element name begins with `@`.
+    #[must_use]
+    pub const fn is_attribute(&self) -> bool {
+        matches!(self.wire_name.as_bytes(), [b'@', ..])
+    }
+
+    /// Returns the name of the XML attribute the field is, or `None` when the field is a child
+    /// element.
+    #[must_use]
+    pub fn attribute_name(&self) -> Option<&'static str> {
+        self.wire_name.strip_prefix('@')
     }
 
     /// Returns whether the field may be absent.

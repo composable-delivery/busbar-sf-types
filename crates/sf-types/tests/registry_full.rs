@@ -4,7 +4,7 @@ use busbar_sf_types::registry::{type_named, types, RegisteredType};
 
 /// The number of top-level registry types that have no generated metadata component type,
 /// recorded for the committed registry and generated types. A change of either changes it.
-const WITHOUT_DESCRIPTOR: usize = 70;
+const WITHOUT_DESCRIPTOR: usize = 69;
 
 #[test]
 fn the_types_without_a_generated_type_are_counted() {
