@@ -332,3 +332,53 @@ fn every_message_names_a_type_or_element_paths() {
         .to_string()
         .is_empty());
 }
+
+/// The most undeclared elements `undeclared_elements` returns, which the report stops at.
+const REPORT_CAP: usize = 1000;
+
+/// An `ApexClass` document that holds more undeclared elements than the report holds, and
+/// after them something a limit refuses.
+fn past_the_report_cap(refused: &str) -> String {
+    apex_class(&format!("{}{refused}", "<a/>".repeat(REPORT_CAP + 1)))
+}
+
+#[test]
+fn both_functions_check_the_limits_after_the_report_is_full() {
+    let too_deep = format!(
+        "{}{}",
+        "<y>".repeat(UNDECLARED_MAX_DEPTH),
+        "</y>".repeat(UNDECLARED_MAX_DEPTH)
+    );
+    let too_long = format!("<{}/>", "n".repeat(UNDECLARED_MAX_NAME_LEN + 1));
+    for refused in [too_deep, too_long] {
+        let xml = past_the_report_cap(&refused);
+        for parse in [parse_component, parse_component_strict] {
+            assert!(matches!(
+                error(parse("ApexClass", &xml)),
+                ParseComponentError::Xml(_)
+            ));
+        }
+    }
+}
+
+#[test]
+fn both_functions_refuse_content_after_the_root_when_the_report_is_full() {
+    let xml = format!("{}<ApexClass/>", past_the_report_cap(""));
+    for parse in [parse_component, parse_component_strict] {
+        assert!(matches!(
+            error(parse("ApexClass", &xml)),
+            ParseComponentError::Xml(_)
+        ));
+    }
+}
+
+#[test]
+fn parse_component_refuses_a_document_whose_root_is_another_type() {
+    assert!(matches!(
+        error(parse_component(
+            "ApexClass",
+            "<Other><status>Active</status></Other>"
+        )),
+        ParseComponentError::Xml(_)
+    ));
+}

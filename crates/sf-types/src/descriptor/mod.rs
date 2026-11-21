@@ -18,6 +18,7 @@
 
 mod catalog;
 mod described;
+pub(crate) mod document;
 mod feature_descriptor;
 mod field_descriptor;
 mod module_descriptor;
@@ -27,6 +28,7 @@ mod undeclared;
 
 pub use catalog::{catalog, Catalog};
 pub use described::Described;
+pub use document::{Document, DocumentError, Limits};
 pub use feature_descriptor::FeatureDescriptor;
 pub use field_descriptor::{FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind};
 pub use module_descriptor::ModuleDescriptor;

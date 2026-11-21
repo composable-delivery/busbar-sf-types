@@ -14,6 +14,7 @@
 mod corpus_files;
 
 mod analysis;
+mod documents;
 mod elements;
 mod tables;
 

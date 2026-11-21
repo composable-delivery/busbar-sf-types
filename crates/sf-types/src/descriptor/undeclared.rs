@@ -1,10 +1,10 @@
 //! [`undeclared_elements`], which finds what a metadata document holds that a type does not
 //! declare.
 
-use super::{catalog, FieldDescriptor, FieldTarget, Multiplicity, TypeDescriptor};
+use super::document::{scan, Sink, Token};
+use super::{catalog, FieldDescriptor, FieldTarget, Limits, Multiplicity, TypeDescriptor};
 use crate::traits::XmlError;
-use quick_xml::events::{BytesStart, Event};
-use quick_xml::Reader;
+use quick_xml::events::BytesStart;
 
 /// One element of a document that the type it was checked against does not declare.
 ///
@@ -37,7 +37,7 @@ pub const UNDECLARED_MAX_NAME_LEN: usize = 255;
 
 /// The most elements [`undeclared_elements`] returns.
 ///
-/// When the result reaches this length the function stops reading the document, so a result of
+/// When the result reaches this length the function records no more elements, so a result of
 /// exactly this length may be incomplete.
 pub const UNDECLARED_MAX_REPORTED: usize = 1000;
 
@@ -76,19 +76,20 @@ enum Scope {
 /// Names are compared by local name: a namespace prefix and every `xmlns` declaration are
 /// ignored. Attributes and text are not checked.
 ///
-/// The document is input from outside the process, so the function bounds what it holds: at
-/// most [`UNDECLARED_MAX_DEPTH`] elements open at once, a local name of at most
-/// [`UNDECLARED_MAX_NAME_LEN`] bytes, and at most [`UNDECLARED_MAX_REPORTED`] elements
-/// returned. Once that many are found the function stops reading and returns them without
-/// reading the rest of the document, so a result of exactly that length may be incomplete.
-/// The depth and name limits apply to content that is not checked as well.
+/// The document is input from outside the process, so the whole text is read under
+/// [`Limits::DEFAULT`]: at most [`UNDECLARED_MAX_DEPTH`] elements open at once, a name of at
+/// most [`UNDECLARED_MAX_NAME_LEN`] bytes, and the size, attribute and node limits of
+/// [`Limits`]. The limits apply to content that is not checked as well, and to the text after
+/// the report is full: at most [`UNDECLARED_MAX_REPORTED`] elements are returned, and the
+/// function reads on after the last one it returns, so a result of exactly that length may be
+/// incomplete but the document has passed every limit.
 ///
 /// # Errors
 ///
 /// Returns [`XmlError::Deserialize`] when the document is not well-formed XML, holds no root
-/// element, holds an element after the root, is nested deeper than [`UNDECLARED_MAX_DEPTH`],
-/// or holds an element whose local name is longer than [`UNDECLARED_MAX_NAME_LEN`]. The
-/// message of the last two states the limit and does not quote the document.
+/// element, holds content after the root other than whitespace, comments and processing
+/// instructions, holds a document type declaration, or passes a bound of [`Limits::DEFAULT`].
+/// The message of a refused limit states the limit and does not quote the document.
 ///
 /// # Examples
 ///
@@ -115,77 +116,72 @@ pub fn undeclared_elements(
     descriptor: &'static TypeDescriptor,
     xml: &str,
 ) -> Result<Vec<UndeclaredElement>, XmlError> {
-    let mut reader = Reader::from_str(xml);
-    let mut found = Vec::new();
-    // The scope of each open element's children, from the root. Only the elements that are
-    // checked have a name in `path`, so a subtree that is not checked costs a depth and no name.
-    let mut path: Vec<String> = Vec::new();
-    let mut scopes: Vec<Scope> = Vec::new();
-    let mut root_seen = false;
+    let mut checker = Checker {
+        descriptor,
+        found: Vec::new(),
+        path: Vec::new(),
+        scopes: Vec::new(),
+    };
+    scan(xml, &Limits::DEFAULT, &mut checker)?;
+    Ok(checker.found)
+}
 
-    loop {
-        let event = reader.read_event().map_err(malformed)?;
-        match event {
-            Event::Start(ref start) | Event::Empty(ref start) => {
+/// The [`Sink`] that follows the open elements of a document and records the undeclared ones.
+struct Checker {
+    descriptor: &'static TypeDescriptor,
+    found: Vec<UndeclaredElement>,
+    /// The names of the open elements that are checked, from the root. A subtree that is not
+    /// checked costs a depth and no name.
+    path: Vec<String>,
+    /// The scope of the children of each open element, from the root.
+    scopes: Vec<Scope>,
+}
+
+impl Sink for Checker {
+    type Error = XmlError;
+
+    fn token(&mut self, token: Token<'_>, _offset: usize) -> Result<(), XmlError> {
+        match token {
+            Token::Open { start, empty, .. } => {
                 let name = local_name(start)?;
-                if name.len() > UNDECLARED_MAX_NAME_LEN {
-                    return Err(XmlError::Deserialize(format!(
-                        "an element name is longer than {UNDECLARED_MAX_NAME_LEN} bytes"
-                    )));
-                }
-                if scopes.len() >= UNDECLARED_MAX_DEPTH {
-                    return Err(XmlError::Deserialize(format!(
-                        "the document is nested deeper than {UNDECLARED_MAX_DEPTH} elements"
-                    )));
-                }
-                let scope = if let Some(&parent) = scopes.last() {
-                    child_scope(parent, name, start, &path, &mut found)?
-                } else if root_seen {
-                    return Err(XmlError::Deserialize(format!(
-                        "element `{name}` follows the root element"
-                    )));
-                } else if descriptor.salesforce_name() == Some(name) {
-                    Scope::Fields(descriptor)
+                let scope = if let Some(&parent) = self.scopes.last() {
+                    child_scope(parent, name, start, &self.path, &mut self.found)?
+                } else if self.descriptor.salesforce_name() == Some(name) {
+                    Scope::Fields(self.descriptor)
                 } else {
-                    found.push(UndeclaredElement {
-                        path: name.to_owned(),
-                    });
+                    record(
+                        &mut self.found,
+                        UndeclaredElement {
+                            path: name.to_owned(),
+                        },
+                    );
                     Scope::Unchecked
                 };
-                root_seen = true;
-                if found.len() >= UNDECLARED_MAX_REPORTED {
-                    return Ok(found);
-                }
-                if matches!(event, Event::Start(_)) {
+                if !empty {
                     if !matches!(scope, Scope::Unchecked) {
-                        path.push(name.to_owned());
+                        self.path.push(name.to_owned());
                     }
-                    scopes.push(scope);
+                    self.scopes.push(scope);
                 }
             }
-            Event::End(_) => {
-                if let Some(scope) = scopes.pop() {
+            Token::Close(_) => {
+                if let Some(scope) = self.scopes.pop() {
                     if !matches!(scope, Scope::Unchecked) {
-                        path.pop();
+                        self.path.pop();
                     }
                 }
             }
-            Event::Eof => break,
             _ => {}
         }
+        Ok(())
     }
+}
 
-    if !root_seen {
-        return Err(XmlError::Deserialize(
-            "the document has no root element".to_owned(),
-        ));
+/// Adds `element` to `found` unless it already holds [`UNDECLARED_MAX_REPORTED`] elements.
+fn record(found: &mut Vec<UndeclaredElement>, element: UndeclaredElement) {
+    if found.len() < UNDECLARED_MAX_REPORTED {
+        found.push(element);
     }
-    if !scopes.is_empty() {
-        return Err(XmlError::Deserialize(
-            "the document ends inside an open element".to_owned(),
-        ));
-    }
-    Ok(found)
 }
 
 /// Decides whether the child `name` of an element whose children are checked by `parent` is
@@ -198,9 +194,12 @@ fn child_scope(
     found: &mut Vec<UndeclaredElement>,
 ) -> Result<Scope, XmlError> {
     let undeclared = |found: &mut Vec<UndeclaredElement>| {
-        found.push(UndeclaredElement {
-            path: format!("{}/{name}", path.join("/")),
-        });
+        record(
+            found,
+            UndeclaredElement {
+                path: format!("{}/{name}", path.join("/")),
+            },
+        );
         Scope::Unchecked
     };
     match parent {

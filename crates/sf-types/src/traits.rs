@@ -3,6 +3,7 @@
 //! These traits can be used as bounds in API client generics to enable
 //! type-safe metadata operations.
 
+use crate::descriptor::document::check_root;
 use serde::{de::DeserializeOwned, Serialize};
 use std::num::NonZeroUsize;
 
@@ -66,52 +67,27 @@ pub trait XmlSerializable: MetadataType {
         let xml = quick_xml::se::to_string_with_root(Self::XML_ROOT_ELEMENT, self)
             .map_err(|e| XmlError::Serialize(e.to_string()))?;
 
-        // Inject namespace into the root tag:
-        // Find the first occurrence of "<{XML_ROOT_ELEMENT}" that's followed by either '>' or whitespace
-        let search_pattern = format!("<{}", Self::XML_ROOT_ELEMENT);
-        if let Some(pos) = xml.find(&search_pattern) {
-            // Find the end of the opening tag (either '>' or '/>')
-            if let Some(end_pos) = xml[pos..].find('>') {
-                let tag_end = pos + end_pos;
-                let opening_tag = &xml[pos..=tag_end];
-
-                // Check if it's a self-closing tag
-                let is_self_closing = opening_tag.ends_with("/>");
-
-                // Create replacement with namespace
-                let namespaces = if Self::DECLARES_XSI_NAMESPACES {
-                    format!(" xmlns:xsi=\"{XSI_NAMESPACE}\" xmlns:xsd=\"{XSD_NAMESPACE}\"")
-                } else {
-                    String::new()
-                };
-                let replacement = if is_self_closing {
-                    format!(
-                        "<{} xmlns=\"http://soap.sforce.com/2006/04/metadata\"{namespaces}/>",
-                        Self::XML_ROOT_ELEMENT
-                    )
-                } else {
-                    format!(
-                        "<{} xmlns=\"http://soap.sforce.com/2006/04/metadata\"{namespaces}>",
-                        Self::XML_ROOT_ELEMENT
-                    )
-                };
-
-                // Replace the opening tag
-                let xml_with_ns = format!("{}{}{}", &xml[..pos], replacement, &xml[tag_end + 1..]);
-
-                // Add XML declaration
-                return Ok(format!(
-                    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n{}",
-                    xml_with_ns
-                ));
-            }
-        }
-
-        // Fallback: if we couldn't find/parse the tag properly, return an error
-        Err(XmlError::Serialize(format!(
-            "Could not find root element '{}' in serialized XML",
-            Self::XML_ROOT_ELEMENT
-        )))
+        // The serialized text starts with the root's start tag. The namespace declarations go
+        // right after the name, so an attribute the serializer wrote on the root stays.
+        let after_name = xml
+            .strip_prefix('<')
+            .and_then(|tag| tag.strip_prefix(Self::XML_ROOT_ELEMENT))
+            .filter(|rest| rest.starts_with(['>', '/', ' ', '\t', '\r', '\n']))
+            .ok_or_else(|| {
+                XmlError::Serialize(format!(
+                    "Could not find root element '{}' in serialized XML",
+                    Self::XML_ROOT_ELEMENT
+                ))
+            })?;
+        let namespaces = if Self::DECLARES_XSI_NAMESPACES {
+            format!(" xmlns:xsi=\"{XSI_NAMESPACE}\" xmlns:xsd=\"{XSD_NAMESPACE}\"")
+        } else {
+            String::new()
+        };
+        Ok(format!(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<{root} xmlns=\"http://soap.sforce.com/2006/04/metadata\"{namespaces}{after_name}",
+            root = Self::XML_ROOT_ELEMENT
+        ))
     }
 
     /// Deserialize from Salesforce Metadata API XML format.
@@ -120,15 +96,34 @@ pub trait XmlSerializable: MetadataType {
     /// of those elements are held until the next item is read, up to
     /// [`SEPARATED_LIST_MAX_EVENTS`].
     ///
+    /// The text is scanned once, without building a tree, under
+    /// [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT); the scan also checks that the
+    /// local name of the root element is
+    /// [`XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT) and that only whitespace, comments
+    /// and processing instructions follow the root.
+    /// [`Document`](crate::descriptor::Document) is the lossless tree of the same text.
+    ///
     /// # Errors
     ///
-    /// Returns [`XmlError::Deserialize`] when the document is not valid for the type, or when
-    /// more than [`SEPARATED_LIST_MAX_EVENTS`] events lie between two items of one list.
+    /// Returns [`XmlError::Deserialize`] when the document is not well-formed, passes a bound
+    /// of [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT), has a root element of
+    /// another name, has other content after the
+    /// root element, is not valid for the type, or has more than
+    /// [`SEPARATED_LIST_MAX_EVENTS`] events between two items of one list. The message of a
+    /// refusal by the scan does not quote the document.
     fn from_metadata_xml(xml: &str) -> Result<Self, XmlError> {
-        let mut deserializer = quick_xml::de::Deserializer::from_str(xml);
-        deserializer.event_buffer_size(NonZeroUsize::new(SEPARATED_LIST_MAX_EVENTS));
-        Self::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(e.to_string()))
+        check_root(xml, Self::XML_ROOT_ELEMENT)?;
+        deserialize_unchecked(xml)
     }
+}
+
+/// Deserializes `xml` into `T` without checking its limits or its root element.
+///
+/// The caller has scanned the text already.
+pub(crate) fn deserialize_unchecked<T: MetadataType>(xml: &str) -> Result<T, XmlError> {
+    let mut deserializer = quick_xml::de::Deserializer::from_str(xml);
+    deserializer.event_buffer_size(NonZeroUsize::new(SEPARATED_LIST_MAX_EVENTS));
+    T::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(e.to_string()))
 }
 
 /// The most XML events [`XmlSerializable::from_metadata_xml`] holds between two items of one

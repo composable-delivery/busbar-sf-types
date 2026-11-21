@@ -43,22 +43,36 @@
 mod parser;
 
 use crate::component::MetadataType;
-use crate::descriptor::{undeclared_elements, Described, TypeDescriptor, UndeclaredElement};
-use crate::traits::{XmlError, XmlSerializable};
+use crate::descriptor::document::check_root;
+use crate::descriptor::{
+    undeclared_elements, Described, Document, TypeDescriptor, UndeclaredElement,
+};
+use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use std::any::Any;
 use std::fmt;
 
-/// A function that parses a document into one component type; the generated table holds one
-/// for each enabled type.
-type Parser = fn(&str) -> Result<Box<dyn DynComponent>, XmlError>;
+/// How to parse a document into one component type; the generated table holds one for each
+/// enabled type.
+struct Parser {
+    /// The local name the root element of a document of the type must have.
+    root: &'static str,
+    /// Deserializes a document into the type. The caller has checked the limits and the root
+    /// element.
+    parse: fn(&str) -> Result<Box<dyn DynComponent>, XmlError>,
+}
 
 /// The parser of the type `T` with the descriptor of `T`; the generated table holds one for
 /// each enabled type.
 fn entry<T: MetadataType + fmt::Debug>() -> (Parser, &'static TypeDescriptor) {
     fn parse<T: MetadataType + fmt::Debug>(xml: &str) -> Result<Box<dyn DynComponent>, XmlError> {
-        T::from_metadata_xml(xml).map(|component| Box::new(component) as Box<dyn DynComponent>)
+        deserialize_unchecked::<T>(xml)
+            .map(|component| Box::new(component) as Box<dyn DynComponent>)
     }
-    (parse::<T>, <T as Described>::DESCRIPTOR)
+    let parser = Parser {
+        root: T::XML_ROOT_ELEMENT,
+        parse: parse::<T>,
+    };
+    (parser, <T as Described>::DESCRIPTOR)
 }
 
 /// A metadata component whose type is known only at run time.
@@ -185,43 +199,57 @@ impl From<XmlError> for ParseComponentError {
 /// `type_name`, such as `ApexClass` or `AccountSettings`.
 ///
 /// This is [`XmlSerializable::from_metadata_xml`] for the named type: an element the type does
-/// not declare is ignored. [`parse_component_strict`] reports such an element instead. Both
-/// read the document under the limits of [`undeclared_elements`]: its maximum depth and
-/// element-name length.
+/// not declare is ignored. [`parse_component_strict`] reports such an element instead.
+///
+/// The text is scanned once, under [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT), and
+/// then deserialized; the scan also checks the root element and what follows it, as
+/// [`XmlSerializable::from_metadata_xml`] does. Both parse functions read the whole document
+/// under the same limits.
 ///
 /// # Errors
 ///
 /// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
-/// and [`ParseComponentError::Xml`] when the document is not valid for the type or exceeds
-/// those limits.
+/// and [`ParseComponentError::Xml`] when the document is not valid for the type, has a root
+/// element of another name, or passes a bound of
+/// [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT).
 pub fn parse_component(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let (parse, _undeclared) = read_document(type_name, xml)?;
-    Ok(parse(xml)?)
+    let (parser, _descriptor) =
+        parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    check_root(xml, parser.root)?;
+    Ok((parser.parse)(xml)?)
 }
 
-/// Looks up the parser and descriptor of `type_name` and reads `xml` with
-/// [`undeclared_elements`] against that descriptor, which
-/// refuses a document nested deeper than [`UNDECLARED_MAX_DEPTH`] or holding an element name
-/// longer than [`UNDECLARED_MAX_NAME_LEN`], so both parse functions decode under those limits.
+/// Reads the [`Document`] `document` into the generated type whose Salesforce name is
+/// `type_name`.
 ///
-/// [`UNDECLARED_MAX_DEPTH`]: crate::descriptor::UNDECLARED_MAX_DEPTH
-/// [`UNDECLARED_MAX_NAME_LEN`]: crate::descriptor::UNDECLARED_MAX_NAME_LEN
-fn read_document(
+/// This is [`Document::read`] for the type that a string names, as [`parse_component`] is
+/// [`XmlSerializable::from_metadata_xml`]: an element the type does not declare is ignored, and
+/// the text is not scanned again, because [`Document::parse`] checked it.
+///
+/// # Errors
+///
+/// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
+/// and [`ParseComponentError::Xml`] when the local name of the document's root element is not
+/// the type's root element name or the content is not valid for the type.
+pub fn read_component(
     type_name: &str,
-    xml: &str,
-) -> Result<(Parser, Vec<UndeclaredElement>), ParseComponentError> {
-    let (parse, descriptor) = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
-    Ok((parse, undeclared_elements(descriptor, xml)?))
+    document: &Document,
+) -> Result<Box<dyn DynComponent>, ParseComponentError> {
+    let (parser, _descriptor) =
+        parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    Ok(document.read_as(parser.root, parser.parse)?)
 }
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
 /// `type_name`, after checking that the document declares nothing the type lacks.
 ///
-/// The check is [`undeclared_elements`] with the type's descriptor; the document is parsed
-/// only when it finds nothing.
+/// The check is [`undeclared_elements`] with the type's descriptor, which scans the whole text
+/// once under [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT); the document is
+/// deserialized only when the check finds nothing. A document whose root element has another
+/// name is reported as undeclared.
 ///
 /// # Errors
 ///
@@ -232,9 +260,10 @@ pub fn parse_component_strict(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let (parse, undeclared) = read_document(type_name, xml)?;
+    let (parser, descriptor) = parser::parser(type_name).ok_or(ParseComponentError::UnknownType)?;
+    let undeclared = undeclared_elements(descriptor, xml)?;
     if !undeclared.is_empty() {
         return Err(ParseComponentError::Undeclared(undeclared));
     }
-    Ok(parse(xml)?)
+    Ok((parser.parse)(xml)?)
 }
