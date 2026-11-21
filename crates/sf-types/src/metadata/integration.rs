@@ -96,6 +96,168 @@ pub(crate) static API_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for APIType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_TYPE_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ApiNamedQuery {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "apiNamedQueryParameters", default)]
+    pub api_named_query_parameters: Vec<ApiNamedQueryParameter>,
+    #[serde(rename = "apiVersion", default)]
+    pub api_version: crate::Decimal,
+    #[serde(rename = "body2", default)]
+    pub body_2: String,
+    #[serde(rename = "description", default)]
+    pub description: String,
+    #[serde(
+        rename = "isProtected",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_protected: Option<bool>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+}
+/// The descriptor of [`ApiNamedQuery`].
+pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ApiNamedQuery",
+        salesforce_name: Some("ApiNamedQuery"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::integration",
+        feature: "integration",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "api_named_query_parameters",
+                wire_name: "apiNamedQueryParameters",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &API_NAMED_QUERY_PARAMETER_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "api_version",
+                wire_name: "apiVersion",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Decimal,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "body_2",
+                wire_name: "body2",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_protected",
+                wire_name: "isProtected",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ApiNamedQuery {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_NAMED_QUERY_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ApiNamedQuery {
+    const METADATA_TYPE_NAME: &'static str = "ApiNamedQuery";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ApiNamedQueryParameter {
+    #[serde(rename = "description", default)]
+    pub description: String,
+    #[serde(rename = "parameterLabel", default)]
+    pub parameter_label: String,
+    #[serde(rename = "parameterName", default)]
+    pub parameter_name: String,
+}
+/// The descriptor of [`ApiNamedQueryParameter`].
+pub(crate) static API_NAMED_QUERY_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ApiNamedQueryParameter",
+        salesforce_name: Some("ApiNamedQueryParameter"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::integration",
+        feature: "integration",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parameter_label",
+                wire_name: "parameterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parameter_name",
+                wire_name: "parameterName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ApiNamedQueryParameter {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &API_NAMED_QUERY_PARAMETER_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum AuthenticationProtocol {
@@ -2803,77 +2965,6 @@ impl crate::descriptor::Described for EventRelayUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EVENT_RELAY_USAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum ExtensionPointName {
-    #[default]
-    #[serde(rename = "Commerce_Domain_Cart_Calculate")]
-    CommerceDomainCartCalculate,
-    #[serde(rename = "Commerce_Domain_Tax_CartCalculator")]
-    CommerceDomainTaxCartCalculator,
-    #[serde(rename = "Commerce_Domain_Inventory_CartCalculator")]
-    CommerceDomainInventoryCartCalculator,
-    #[serde(rename = "Commerce_Domain_Promotions_CartCalculator")]
-    CommerceDomainPromotionsCartCalculator,
-    #[serde(rename = "Commerce_Domain_Promotions_ShippingCalculator")]
-    CommerceDomainPromotionsShippingCalculator,
-    #[serde(rename = "Commerce_Domain_Pricing_CartCalculator")]
-    CommerceDomainPricingCartCalculator,
-    #[serde(rename = "Commerce_Domain_Shipping_CartCalculator")]
-    CommerceDomainShippingCartCalculator,
-    #[serde(rename = "Commerce_Domain_Inventory_Service")]
-    CommerceDomainInventoryService,
-    #[serde(rename = "Commerce_Domain_Pricing_Service")]
-    CommerceDomainPricingService,
-    #[serde(rename = "Commerce_Domain_Tax_Service")]
-    CommerceDomainTaxService,
-    #[serde(rename = "Commerce_Domain_BuyerGroup_EvaluationService")]
-    CommerceDomainBuyerGroupEvaluationService,
-    #[serde(rename = "Commerce_Domain_Checkout_CreateOrder")]
-    CommerceDomainCheckoutCreateOrder,
-    #[serde(rename = "Commerce_Domain_Checkout_PlaceOrder")]
-    CommerceDomainCheckoutPlaceOrder,
-    #[serde(rename = "Commerce_Domain_Shipping_SplitShipment")]
-    CommerceDomainShippingSplitShipment,
-    #[serde(rename = "Commerce_Domain_OrderManagement_Product")]
-    CommerceDomainOrderManagementProduct,
-    #[serde(rename = "Commerce_Endpoint_Account_Addresses")]
-    CommerceEndpointAccountAddresses,
-    #[serde(rename = "Commerce_Endpoint_Account_Address")]
-    CommerceEndpointAccountAddress,
-    #[serde(rename = "Commerce_Endpoint_Catalog_Products")]
-    CommerceEndpointCatalogProducts,
-    #[serde(rename = "Commerce_Endpoint_Catalog_Product")]
-    CommerceEndpointCatalogProduct,
-    #[serde(rename = "Commerce_Endpoint_Gift_Wraps")]
-    CommerceEndpointGiftWraps,
-    #[serde(rename = "Commerce_Endpoint_Search_Products")]
-    CommerceEndpointSearchProducts,
-    #[serde(rename = "Commerce_Endpoint_Search_ProductSearch")]
-    CommerceEndpointSearchProductSearch,
-    #[serde(rename = "Commerce_Endpoint_Search_ProductsByCategory")]
-    CommerceEndpointSearchProductsByCategory,
-    #[serde(rename = "Commerce_Endpoint_Search_Suggestions")]
-    CommerceEndpointSearchSuggestions,
-    #[serde(rename = "Commerce_Endpoint_Cart_ItemCollection")]
-    CommerceEndpointCartItemCollection,
-    #[serde(rename = "Commerce_Endpoint_Cart_Item")]
-    CommerceEndpointCartItem,
-}
-/// The descriptor of [`ExtensionPointName`].
-pub(crate) static EXTENSION_POINT_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "ExtensionPointName",
-        salesforce_name: Some("ExtensionPointName"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::integration",
-        feature: "integration",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for ExtensionPointName {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENSION_POINT_NAME_DESCRIPTOR;
-}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalCredential {
@@ -3936,104 +4027,6 @@ impl crate::descriptor::Described for ExternalServiceRegistrationProviderType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct IntegArtifactDef {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "description", default)]
-    pub description: String,
-    #[serde(rename = "displayName", default)]
-    pub display_name: String,
-    #[serde(rename = "groupId", default)]
-    pub group_id: String,
-    #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
-    pub icon_name: Option<String>,
-    #[serde(
-        rename = "isGlobal",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_global: Option<bool>,
-}
-/// The descriptor of [`IntegArtifactDef`].
-pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "IntegArtifactDef",
-        salesforce_name: Some("IntegArtifactDef"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::integration",
-        feature: "integration",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "display_name",
-                wire_name: "displayName",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "group_id",
-                wire_name: "groupId",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "icon_name",
-                wire_name: "iconName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_global",
-                wire_name: "isGlobal",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for IntegArtifactDef {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INTEG_ARTIFACT_DEF_DESCRIPTOR;
-}
-impl crate::component::MetadataType for IntegArtifactDef {
-    const METADATA_TYPE_NAME: &'static str = "IntegArtifactDef";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NamedCredential {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4967,204 +4960,6 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Typ
 impl crate::descriptor::Described for PlatformEventChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct RegisteredExternalService {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "configUrl", default, skip_serializing_if = "Option::is_none")]
-    pub config_url: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[serde(
-        rename = "documentationUrl",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub documentation_url: Option<String>,
-    #[serde(
-        rename = "extensionPointName",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub extension_point_name: Option<ExtensionPointName>,
-    #[serde(rename = "externalServiceProvider", default)]
-    pub external_service_provider: String,
-    #[serde(rename = "externalServiceProviderType", default)]
-    pub external_service_provider_type: RegistryProviderType,
-    #[serde(rename = "iconUri", default, skip_serializing_if = "Option::is_none")]
-    pub icon_uri: Option<String>,
-    #[serde(
-        rename = "isApplication",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_application: Option<bool>,
-    #[serde(
-        rename = "isProtected",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_protected: Option<bool>,
-    #[serde(rename = "masterLabel", default)]
-    pub master_label: String,
-}
-/// The descriptor of [`RegisteredExternalService`].
-pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "RegisteredExternalService",
-        salesforce_name: Some("RegisteredExternalService"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::integration",
-        feature: "integration",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "config_url",
-                wire_name: "configUrl",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "documentation_url",
-                wire_name: "documentationUrl",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "extension_point_name",
-                wire_name: "extensionPointName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &EXTENSION_POINT_NAME_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "external_service_provider",
-                wire_name: "externalServiceProvider",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "external_service_provider_type",
-                wire_name: "externalServiceProviderType",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &REGISTRY_PROVIDER_TYPE_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "icon_uri",
-                wire_name: "iconUri",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_application",
-                wire_name: "isApplication",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_protected",
-                wire_name: "isProtected",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "master_label",
-                wire_name: "masterLabel",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for RegisteredExternalService {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR;
-}
-impl crate::component::MetadataType for RegisteredExternalService {
-    const METADATA_TYPE_NAME: &'static str = "RegisteredExternalService";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum RegistryProviderType {
-    #[default]
-    Price,
-    Promotions,
-    Inventory,
-    Shipment,
-    Tax,
-    Extension,
-}
-/// The descriptor of [`RegistryProviderType`].
-pub(crate) static REGISTRY_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "RegistryProviderType",
-        salesforce_name: Some("RegistryProviderType"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::integration",
-        feature: "integration",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for RegistryProviderType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &REGISTRY_PROVIDER_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

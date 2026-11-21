@@ -175,3 +175,94 @@ pub(crate) static FEED_ITEM_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FeedItemVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_ITEM_VISIBILITY_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct PostTemplate {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "default",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default: Option<bool>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "fields", default)]
+    pub fields: Vec<String>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`PostTemplate`].
+pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PostTemplate",
+        salesforce_name: Some("PostTemplate"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::feed",
+        feature: "feed",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default",
+                wire_name: "default",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "fields",
+                wire_name: "fields",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for PostTemplate {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &POST_TEMPLATE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for PostTemplate {
+    const METADATA_TYPE_NAME: &'static str = "PostTemplate";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}

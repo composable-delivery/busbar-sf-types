@@ -19,6 +19,7 @@ mod placement;
 mod re_exports;
 mod references;
 mod registry_documents;
+mod requirement_categories;
 mod stability;
 mod uncategorized;
 mod xsi_values;

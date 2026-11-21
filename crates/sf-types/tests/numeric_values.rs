@@ -3,8 +3,8 @@
 
 use busbar_sf_types::metadata::ai::AIWorksheetTemplate;
 use busbar_sf_types::metadata::apex::{ApexClass, ApexComponent};
+use busbar_sf_types::metadata::identity::Certificate;
 use busbar_sf_types::traits::XmlSerializable;
-use busbar_sf_types::uncategorized::Certificate;
 use busbar_sf_types::Decimal;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";

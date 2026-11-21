@@ -192,78 +192,6 @@ impl crate::component::MetadataType for DigitalExperienceBundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct DigitalExperienceConfig {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "label", default)]
-    pub label: String,
-    #[serde(rename = "site", default)]
-    pub site: Site,
-    #[serde(rename = "space", default)]
-    pub space: String,
-}
-/// The descriptor of [`DigitalExperienceConfig`].
-pub(crate) static DIGITAL_EXPERIENCE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "DigitalExperienceConfig",
-        salesforce_name: Some("DigitalExperienceConfig"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::digitalexperience",
-        feature: "digitalexperience",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "label",
-                wire_name: "label",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "site",
-                wire_name: "site",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &SITE_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "space",
-                wire_name: "space",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for DigitalExperienceConfig {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &DIGITAL_EXPERIENCE_CONFIG_DESCRIPTOR;
-}
-impl crate::component::MetadataType for DigitalExperienceConfig {
-    const METADATA_TYPE_NAME: &'static str = "DigitalExperienceConfig";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DigitalExperienceFolderShare {
     #[serde(rename = "folderPath", default)]
     pub folder_path: String,
@@ -466,34 +394,4 @@ pub(crate) static SHARED_WITH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     };
 impl crate::descriptor::Described for SharedWith {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARED_WITH_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct Site {
-    #[serde(
-        rename = "urlPathPrefix",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub url_path_prefix: Option<String>,
-}
-/// The descriptor of [`Site`].
-pub(crate) static SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "Site",
-        salesforce_name: Some("Site"),
-        kind: crate::descriptor::TypeKind::NestedValue,
-        module: "metadata::digitalexperience",
-        feature: "digitalexperience",
-        bases: &[],
-        fields: &[crate::descriptor::FieldDescriptor {
-            rust_name: "url_path_prefix",
-            wire_name: "urlPathPrefix",
-            presence: crate::descriptor::Presence::Optional,
-            multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-        }],
-    };
-impl crate::descriptor::Described for Site {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SITE_DESCRIPTOR;
 }

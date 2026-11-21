@@ -9,9 +9,12 @@
 //! `lib/interfaces/*.d.ts`, the versions `package-lock.json` pins), with base members merged.
 
 use crate::generated::{
-    descriptor_statics_of_kind, has_cycle, is_none, metadata_type_impl_names, metadata_type_impls,
-    parse_modules,
+    committed_categorizer, committed_generation, descriptor_statics_of_kind, has_cycle, is_none,
+    metadata_type_impl_names, metadata_type_impls, parse_modules,
 };
+use sf_typegen::categorizer::IgnoredFeatures;
+use sf_typegen::declarations::{BASELINE_FILE, REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE};
+use sf_typegen::type_requirements::{BaselineTypes, TypeRequirements};
 use sf_typegen::ABSTRACT_METADATA_BASES;
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -117,12 +120,14 @@ fn metadata_type_impls_in_the_committed_crate_are_one_per_component_and_document
 /// The largest share of the crate's types one module feature other than a `cross_category::`
 /// module's may compile.
 ///
-/// Placement by use measured 444 of 2,246 types (19.8%) for the largest category, `settings`
-/// (`sf-types-feature-graph.md` §7.3); a quarter leaves room for inputs that add types to a
-/// category (`@salesforce/types` 1.9.0 adds 477) while failing a collapse such as the
-/// 57-feature merge placement by name produced, in which one feature compiled most of the
-/// crate.
-const FEATURE_SHARE_CEILING: (usize, usize) = (1, 4);
+/// The largest is `scratch-org-settings`, 888 of 3,199 types (27.8%): `ScratchOrgSettings`
+/// holds one field for each top-level settings type, so the feature enables `settings` and the
+/// feature of every settings type that needs a scratch org feature. `settings` itself compiles
+/// 451 (14.1%) and the largest category, `flows`, 289 (9.0%). Three tenths leaves room for
+/// inputs that add types to a category (`@salesforce/types` 1.9.0 adds 477) while failing a
+/// collapse such as the 57-feature merge placement by name produced, in which one feature
+/// compiled most of the crate.
+const FEATURE_SHARE_CEILING: (usize, usize) = (3, 10);
 
 /// One `TypeDescriptor` static of the committed crate.
 struct DescriptorStatic {
@@ -406,6 +411,7 @@ fn each_alias_of_an_object_type_is_its_own_type_with_its_target_as_base() {
     let statics = descriptor_statics(&modules);
     let implementors = metadata_type_implementors(&modules);
     let by_name = statics_by_salesforce_name(&statics);
+    let categorizer = committed_categorizer();
     let mut wrong = Vec::new();
     for (alias, target, home) in OBJECT_ALIASES {
         let Some((_, s)) = by_name.get(*alias) else {
@@ -426,12 +432,13 @@ fn each_alias_of_an_object_type_is_its_own_type_with_its_target_as_base() {
             wrong.push(format!("{alias}: MetadataType implemented is not {home}"));
         }
         if *home {
-            let category = sf_typegen::find_category(alias);
-            let module = category.map_or_else(
-                || "uncategorized".to_owned(),
-                |c| c.module_path.trim_end_matches(".rs").replace('/', "::"),
-            );
-            let feature = category.map_or("uncategorized", |c| c.feature);
+            let category = categorizer.find(alias);
+            let module = category
+                .as_ref()
+                .map_or_else(|| "uncategorized".to_owned(), |c| c.module.clone());
+            let feature = category
+                .as_ref()
+                .map_or("uncategorized", |c| c.feature.as_str());
             if s.module != module || s.feature != feature {
                 wrong.push(format!(
                     "{alias}: in {} on {}, not its category's {module} on {feature}",
@@ -648,4 +655,120 @@ fn committed_module_graph_is_acyclic_and_no_feature_compiles_too_much_of_the_cra
             statics.len()
         );
     }
+}
+
+/// Whether a descriptor kind is a metadata component or a settings type.
+fn is_component_kind(kind: &str) -> bool {
+    matches!(kind, "MetadataComponent" | "Settings")
+}
+
+#[test]
+fn no_metadata_component_of_the_committed_crate_is_in_uncategorized() {
+    let statics = descriptor_statics(&committed_modules());
+    assert!(
+        statics.len() > 1_000,
+        "only {} type descriptors",
+        statics.len()
+    );
+    let uncategorized: Vec<&str> = statics
+        .values()
+        .filter(|s| s.module == "uncategorized" && is_component_kind(&s.kind))
+        .map(|s| s.salesforce_name.as_deref().unwrap_or(&s.rust_name))
+        .collect();
+    assert!(
+        uncategorized.is_empty(),
+        "{} components are in uncategorized: {uncategorized:?}",
+        uncategorized.len()
+    );
+}
+
+#[test]
+fn every_gated_component_is_in_its_features_module_and_no_component_the_baseline_lists_is() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let baseline = BaselineTypes::from_json(
+        &std::fs::read_to_string(root.join(BASELINE_FILE)).expect("the baseline file"),
+    )
+    .expect("a baseline file");
+    let excluded: std::collections::BTreeSet<&str> = committed_generation()
+        .requirements
+        .cycle_exclusions
+        .iter()
+        .map(|exclusion| exclusion.component.as_str())
+        .collect();
+    let requirements = TypeRequirements::from_json(
+        &std::fs::read_to_string(root.join(REQUIREMENTS_FILE)).expect("the requirements file"),
+    )
+    .expect("a requirements file");
+    let ignored = IgnoredFeatures::from_toml(
+        &std::fs::read_to_string(root.join(REQUIREMENT_CATEGORIES_FILE))
+            .expect("the requirement categories file"),
+    )
+    .expect("a requirement categories file");
+    let counts: BTreeMap<&str, usize> = requirements.feature_counts().into_iter().collect();
+    let ignore: std::collections::BTreeSet<&str> =
+        ignored.ignored.iter().map(|e| e.feature.as_str()).collect();
+    let statics = descriptor_statics(&committed_modules());
+    let by_name = statics_by_salesforce_name(&statics);
+    let mut checked = 0;
+    let mut listed = 0;
+    let mut skipped = 0;
+    let mut wrong = Vec::new();
+    for (name, requirement) in &requirements.types {
+        let Some(feature) = requirement
+            .features
+            .iter()
+            .map(String::as_str)
+            .filter(|feature| !ignore.contains(feature))
+            .min_by_key(|feature| (counts[feature], *feature))
+        else {
+            continue;
+        };
+        let Some((_, s)) = by_name.get(name) else {
+            continue;
+        };
+        if !is_component_kind(&s.kind) {
+            continue;
+        }
+        let want = feature.to_lowercase();
+        let merged = sf_typegen::CATEGORIES.iter().any(|c| c.feature == want);
+        let in_requirement_module = s.module == format!("metadata::{want}");
+        if baseline.lists(name) {
+            listed += 1;
+            if in_requirement_module && !merged {
+                wrong.push(format!(
+                    "{name}: the baseline lists it, and it is in {}",
+                    s.module
+                ));
+            }
+            continue;
+        }
+        if excluded.contains(name.as_str()) {
+            skipped += 1;
+            if in_requirement_module {
+                wrong.push(format!(
+                    "{name}: the cycle rule excluded it, and it is in {}",
+                    s.module
+                ));
+            }
+            continue;
+        }
+        checked += 1;
+        if s.feature != want {
+            wrong.push(format!("{name}: on {}, not {want}", s.feature));
+        }
+        if !merged && !in_requirement_module {
+            wrong.push(format!("{name}: in {}, not metadata::{want}", s.module));
+        }
+    }
+    assert!(checked > 200, "checked only {checked} components");
+    assert!(
+        listed > 20,
+        "the baseline returned only {listed} components"
+    );
+    assert_eq!(
+        skipped,
+        excluded.len(),
+        "the exclusions are components of the crate"
+    );
+    assert!(wrong.is_empty(), "{wrong:#?}");
 }

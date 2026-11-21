@@ -41,12 +41,17 @@ pub use descriptor::{
     ScalarKind, TypeDescriptor, TypeKind, TypePath,
 };
 pub use emit::HAND_WRITTEN_MODULES;
-pub use generation::{Generation, GenerationError, MAX_MERGED_FEATURE_NAME_LEN};
-pub use model::XSI_VALUE_FIELDS;
+pub use generation::{
+    Generation, GenerationError, BASELINE_FILE, MAX_MERGED_FEATURE_NAME_LEN, REQUIREMENTS_FILE,
+    REQUIREMENT_CATEGORIES_FILE,
+};
+pub use manifest::{BEGIN as GENERATED_FEATURES_BEGIN, END as GENERATED_FEATURES_END};
+pub use model::{SCRATCH_ORG_SETTINGS_FEATURE, XSI_VALUE_FIELDS};
 pub use omissions::OmissionsError;
 pub use output::OutputCrate;
 pub use report::{
-    DocumentType, SharedRustName, UnparsedChild, UnparsedReason, UnresolvedField, UnresolvedReason,
+    CycleExclusion, DocumentType, RequirementsReport, SharedRustName, UnparsedChild,
+    UnparsedReason, UnresolvedField, UnresolvedReason,
 };
 pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
 pub use sources::{DeclarationSources, DuplicatePackageError};

@@ -2,10 +2,10 @@
 //! in each spelling Salesforce writes it.
 
 use busbar_sf_types::dyn_component::parse_component;
+use busbar_sf_types::metadata::identity::Certificate;
 use busbar_sf_types::metadata::objects::CustomObjectTranslation;
 use busbar_sf_types::settings::org_settings::AccountSettings;
 use busbar_sf_types::traits::XmlSerializable;
-use busbar_sf_types::uncategorized::Certificate;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 

@@ -3,6 +3,1077 @@
 //! Privacy configuration, consent templates, sensitive-data rules.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefCstmzFormDef {
+    #[serde(
+        rename = "captureContactPointType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capture_contact_point_type: Option<ContactPointType>,
+    #[serde(
+        rename = "consentCaptureSource",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consent_capture_source: Option<String>,
+    #[serde(
+        rename = "effectiveToDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_date: Option<String>,
+    #[serde(
+        rename = "effectiveToDateTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_date_time: Option<String>,
+    #[serde(
+        rename = "effectiveToType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_type: Option<PrefCenterFormEffectiveType>,
+    #[serde(
+        rename = "effectiveToUnit",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_unit: Option<PrefCenterFormEffectiveUnit>,
+    #[serde(
+        rename = "effectiveToValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_to_value: Option<i32>,
+    #[serde(
+        rename = "formDescription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_description: Option<String>,
+    #[serde(
+        rename = "formInputType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_input_type: Option<FormInputType>,
+    #[serde(rename = "formTitle", default, skip_serializing_if = "Option::is_none")]
+    pub form_title: Option<String>,
+    #[serde(rename = "imageUrl", default, skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<String>,
+    #[serde(
+        rename = "inputOptInLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub input_opt_in_label: Option<String>,
+    #[serde(
+        rename = "inputOptOutLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub input_opt_out_label: Option<String>,
+    #[serde(
+        rename = "isUnsubscribeRenderedTop",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_unsubscribe_rendered_top: Option<bool>,
+    #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<ConsentPrefCstmzFormItem>>,
+    #[serde(
+        rename = "recordNameValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_name_value: Option<String>,
+    #[serde(
+        rename = "submitButtonLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub submit_button_label: Option<String>,
+    #[serde(
+        rename = "unsubscribeActionType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_action_type: Option<UnsubscribeActionType>,
+    #[serde(
+        rename = "unsubscribeInputType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_input_type: Option<UnsubscribeInputType>,
+    #[serde(
+        rename = "unsubscribeSectionDescription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_section_description: Option<String>,
+    #[serde(
+        rename = "unsubscribeSectionSubmitLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_section_submit_label: Option<String>,
+    #[serde(
+        rename = "unsubscribeSectionTitle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsubscribe_section_title: Option<String>,
+}
+/// The descriptor of [`ConsentPrefCstmzFormDef`].
+pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefCstmzFormDef",
+        salesforce_name: Some("ConsentPrefCstmzFormDef"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "capture_contact_point_type",
+                wire_name: "captureContactPointType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONTACT_POINT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "consent_capture_source",
+                wire_name: "consentCaptureSource",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_date",
+                wire_name: "effectiveToDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_date_time",
+                wire_name: "effectiveToDateTime",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_type",
+                wire_name: "effectiveToType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_unit",
+                wire_name: "effectiveToUnit",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "effective_to_value",
+                wire_name: "effectiveToValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_description",
+                wire_name: "formDescription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_input_type",
+                wire_name: "formInputType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &FORM_INPUT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_title",
+                wire_name: "formTitle",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "image_url",
+                wire_name: "imageUrl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "input_opt_in_label",
+                wire_name: "inputOptInLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "input_opt_out_label",
+                wire_name: "inputOptOutLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_unsubscribe_rendered_top",
+                wire_name: "isUnsubscribeRenderedTop",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "items",
+                wire_name: "items",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_name_value",
+                wire_name: "recordNameValue",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "submit_button_label",
+                wire_name: "submitButtonLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_action_type",
+                wire_name: "unsubscribeActionType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_input_type",
+                wire_name: "unsubscribeInputType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_section_description",
+                wire_name: "unsubscribeSectionDescription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_section_submit_label",
+                wire_name: "unsubscribeSectionSubmitLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "unsubscribe_section_title",
+                wire_name: "unsubscribeSectionTitle",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPrefCstmzFormDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefCstmzFormItem {
+    #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
+    pub item: Option<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: ConsentPrefCstmzFormItemType,
+    #[serde(rename = "value", default)]
+    pub value: String,
+}
+/// The descriptor of [`ConsentPrefCstmzFormItem`].
+pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefCstmzFormItem",
+        salesforce_name: Some("ConsentPrefCstmzFormItem"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "item",
+                wire_name: "item",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "value",
+                wire_name: "value",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPrefCstmzFormItem {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConsentPrefCstmzFormItemType {
+    #[default]
+    #[serde(rename = "title")]
+    Title,
+    #[serde(rename = "description")]
+    Description,
+    #[serde(rename = "label_override")]
+    LabelOverride,
+    #[serde(rename = "display_order")]
+    DisplayOrder,
+    #[serde(rename = "pk_format")]
+    PkFormat,
+    #[serde(rename = "name_override")]
+    NameOverride,
+}
+/// The descriptor of [`ConsentPrefCstmzFormItemType`].
+pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefCstmzFormItemType",
+        salesforce_name: Some("ConsentPrefCstmzFormItemType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConsentPrefCstmzFormItemType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefFormAllowedDmn {
+    #[serde(rename = "urlPattern", default)]
+    pub url_pattern: String,
+}
+/// The descriptor of [`ConsentPrefFormAllowedDmn`].
+pub(crate) static CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefFormAllowedDmn",
+        salesforce_name: Some("ConsentPrefFormAllowedDmn"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "url_pattern",
+            wire_name: "urlPattern",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for ConsentPrefFormAllowedDmn {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPrefFormCmpntAttr {
+    #[serde(rename = "attributeKey", default)]
+    pub attribute_key: String,
+    #[serde(rename = "attributeValue", default)]
+    pub attribute_value: String,
+}
+/// The descriptor of [`ConsentPrefFormCmpntAttr`].
+pub(crate) static CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefFormCmpntAttr",
+        salesforce_name: Some("ConsentPrefFormCmpntAttr"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attribute_key",
+                wire_name: "attributeKey",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attribute_value",
+                wire_name: "attributeValue",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPrefFormCmpntAttr {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConsentPrefFormCmpntType {
+    #[default]
+    RadioGroup,
+    CheckboxGroup,
+    TextInput,
+    Button,
+    Picklist,
+    Heading,
+    Subheading,
+    Description,
+    Toggle,
+    Radio,
+    Text,
+    Image,
+    UnsubscribePanel,
+    UnsubscribeCheckbox,
+}
+/// The descriptor of [`ConsentPrefFormCmpntType`].
+pub(crate) static CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPrefFormCmpntType",
+        salesforce_name: Some("ConsentPrefFormCmpntType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConsentPrefFormCmpntType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormCmpnt {
+    #[serde(
+        rename = "attributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attributes: Option<Vec<ConsentPrefFormCmpntAttr>>,
+    #[serde(
+        rename = "configJson",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub config_json: Option<String>,
+    #[serde(
+        rename = "formIdentifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_identifier: Option<String>,
+    #[serde(rename = "index", default)]
+    pub index: i32,
+    #[serde(
+        rename = "readOnly",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub read_only: Option<bool>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: ConsentPrefFormCmpntType,
+}
+/// The descriptor of [`ConsentPreferenceFormCmpnt`].
+pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormCmpnt",
+        salesforce_name: Some("ConsentPreferenceFormCmpnt"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attributes",
+                wire_name: "attributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "config_json",
+                wire_name: "configJson",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_identifier",
+                wire_name: "formIdentifier",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "index",
+                wire_name: "index",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "read_only",
+                wire_name: "readOnly",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "title",
+                wire_name: "title",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormCmpnt {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "allowedDomains",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allowed_domains: Option<Vec<ConsentPrefFormAllowedDmn>>,
+    #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
+    pub country: Option<String>,
+    #[serde(
+        rename = "defaultVariant",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_variant: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(
+        rename = "formType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_type: Option<ConsentPreferenceFormType>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[serde(
+        rename = "parentFormDef",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_form_def: Option<String>,
+    #[serde(rename = "region", default, skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(
+        rename = "relatedConsentTemplate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_consent_template: Option<String>,
+    #[serde(rename = "versions", default, skip_serializing_if = "Option::is_none")]
+    pub versions: Option<Vec<ConsentPreferenceFormVer>>,
+}
+/// The descriptor of [`ConsentPreferenceFormDef`].
+pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormDef",
+        salesforce_name: Some("ConsentPreferenceFormDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "allowed_domains",
+                wire_name: "allowedDomains",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "country",
+                wire_name: "country",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "default_variant",
+                wire_name: "defaultVariant",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_type",
+                wire_name: "formType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "locale",
+                wire_name: "locale",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "parent_form_def",
+                wire_name: "parentFormDef",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "region",
+                wire_name: "region",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_consent_template",
+                wire_name: "relatedConsentTemplate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "versions",
+                wire_name: "versions",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ConsentPreferenceFormDef {
+    const METADATA_TYPE_NAME: &'static str = "ConsentPreferenceFormDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormSect {
+    #[serde(
+        rename = "attributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attributes: Option<Vec<ConsentPrefFormCmpntAttr>>,
+    #[serde(
+        rename = "components",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub components: Option<Vec<ConsentPreferenceFormCmpnt>>,
+    #[serde(rename = "displayText", default)]
+    pub display_text: String,
+    #[serde(rename = "index", default)]
+    pub index: i32,
+}
+/// The descriptor of [`ConsentPreferenceFormSect`].
+pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormSect",
+        salesforce_name: Some("ConsentPreferenceFormSect"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "attributes",
+                wire_name: "attributes",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "components",
+                wire_name: "components",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_text",
+                wire_name: "displayText",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "index",
+                wire_name: "index",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormSect {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConsentPreferenceFormType {
+    #[default]
+    #[serde(rename = "user-defined")]
+    UserDefined,
+    #[serde(rename = "auto-generated")]
+    AutoGenerated,
+    #[serde(rename = "form-group")]
+    FormGroup,
+}
+/// The descriptor of [`ConsentPreferenceFormType`].
+pub(crate) static CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormType",
+        salesforce_name: Some("ConsentPreferenceFormType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConsentPreferenceFormVer {
+    #[serde(
+        rename = "active",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active: Option<bool>,
+    #[serde(
+        rename = "apexFormHandler",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub apex_form_handler: Option<String>,
+    #[serde(
+        rename = "customizations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customizations: Option<Vec<ConsentPrefCstmzFormDef>>,
+    #[serde(
+        rename = "errorMessage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub error_message: Option<String>,
+    #[serde(
+        rename = "formSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub form_settings: Option<String>,
+    #[serde(
+        rename = "permissionSet",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permission_set: Option<String>,
+    #[serde(rename = "sections", default, skip_serializing_if = "Option::is_none")]
+    pub sections: Option<Vec<ConsentPreferenceFormSect>>,
+    #[serde(
+        rename = "successMessage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub success_message: Option<String>,
+    #[serde(rename = "version", default)]
+    pub version: i32,
+}
+/// The descriptor of [`ConsentPreferenceFormVer`].
+pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConsentPreferenceFormVer",
+        salesforce_name: Some("ConsentPreferenceFormVer"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "active",
+                wire_name: "active",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "apex_form_handler",
+                wire_name: "apexFormHandler",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "customizations",
+                wire_name: "customizations",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "error_message",
+                wire_name: "errorMessage",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "form_settings",
+                wire_name: "formSettings",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "permission_set",
+                wire_name: "permissionSet",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sections",
+                wire_name: "sections",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "success_message",
+                wire_name: "successMessage",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "version",
+                wire_name: "version",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConsentPreferenceFormVer {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -348,6 +1419,186 @@ impl crate::descriptor::Described for ContactPointEntityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ContactPointType {
+    #[default]
+    Email,
+    Phone,
+    Web,
+    Social,
+    MailingAddress,
+    InPerson,
+    Video,
+}
+/// The descriptor of [`ContactPointType`].
+pub(crate) static CONTACT_POINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ContactPointType",
+        salesforce_name: Some("ContactPointType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ContactPointType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTACT_POINT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct DsarPolicy {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`DsarPolicy`].
+pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DsarPolicy",
+        salesforce_name: Some("DsarPolicy"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for DsarPolicy {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DSAR_POLICY_DESCRIPTOR;
+}
+impl crate::component::MetadataType for DsarPolicy {
+    const METADATA_TYPE_NAME: &'static str = "DsarPolicy";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum FormInputType {
+    #[default]
+    #[serde(rename = "checkboxgroup")]
+    Checkboxgroup,
+    #[serde(rename = "radio")]
+    Radio,
+    #[serde(rename = "radiogroup")]
+    Radiogroup,
+    #[serde(rename = "toggle")]
+    Toggle,
+}
+/// The descriptor of [`FormInputType`].
+pub(crate) static FORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "FormInputType",
+        salesforce_name: Some("FormInputType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for FormInputType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORM_INPUT_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PrefCenterFormEffectiveType {
+    #[default]
+    #[serde(rename = "relative")]
+    Relative,
+    #[serde(rename = "datetime")]
+    Datetime,
+}
+/// The descriptor of [`PrefCenterFormEffectiveType`].
+pub(crate) static PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PrefCenterFormEffectiveType",
+        salesforce_name: Some("PrefCenterFormEffectiveType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PrefCenterFormEffectiveType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PrefCenterFormEffectiveUnit {
+    #[default]
+    #[serde(rename = "days")]
+    Days,
+    #[serde(rename = "weeks")]
+    Weeks,
+    #[serde(rename = "months")]
+    Months,
+    #[serde(rename = "years")]
+    Years,
+}
+/// The descriptor of [`PrefCenterFormEffectiveUnit`].
+pub(crate) static PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PrefCenterFormEffectiveUnit",
+        salesforce_name: Some("PrefCenterFormEffectiveUnit"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PrefCenterFormEffectiveUnit {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PrivacyOrgConfig {
@@ -645,4 +1896,54 @@ impl crate::component::MetadataType for SensitiveDataRuleElmntGrp {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum UnsubscribeActionType {
+    #[default]
+    #[serde(rename = "default")]
+    Default,
+    #[serde(rename = "event")]
+    Event,
+}
+/// The descriptor of [`UnsubscribeActionType`].
+pub(crate) static UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "UnsubscribeActionType",
+        salesforce_name: Some("UnsubscribeActionType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for UnsubscribeActionType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum UnsubscribeInputType {
+    #[default]
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "panel_with_button")]
+    PanelWithButton,
+    #[serde(rename = "checkbox")]
+    Checkbox,
+}
+/// The descriptor of [`UnsubscribeInputType`].
+pub(crate) static UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "UnsubscribeInputType",
+        salesforce_name: Some("UnsubscribeInputType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::dataprivacy",
+        feature: "dataprivacy",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for UnsubscribeInputType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR;
 }

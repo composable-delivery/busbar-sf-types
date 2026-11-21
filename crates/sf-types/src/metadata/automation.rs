@@ -1137,6 +1137,243 @@ impl crate::component::MetadataType for AutoResponseRules {
         self.full_name.as_deref()
     }
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AutomationPipeline {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "ace", default)]
+    pub ace: String,
+    #[serde(
+        rename = "automationPipelineDefTmpl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automation_pipeline_def_tmpl: Option<String>,
+    #[serde(
+        rename = "automationPipelinePrmptTmpl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automation_pipeline_prmpt_tmpl: Option<String>,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "irBinary", default, skip_serializing_if = "Option::is_none")]
+    pub ir_binary: Option<String>,
+    #[serde(
+        rename = "isTemplate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_template: Option<bool>,
+    #[serde(
+        rename = "masterLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_label: Option<String>,
+    #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    #[serde(rename = "status", default)]
+    pub status: AutomationPipelineStatus,
+    #[serde(rename = "summary", default, skip_serializing_if = "Option::is_none")]
+    pub summary: Option<String>,
+    #[serde(rename = "triggerType", default)]
+    pub trigger_type: AutomationPipelineTrigType,
+    #[serde(rename = "spec", default)]
+    pub spec: String,
+}
+/// The descriptor of [`AutomationPipeline`].
+pub(crate) static AUTOMATION_PIPELINE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AutomationPipeline",
+        salesforce_name: Some("AutomationPipeline"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::automation",
+        feature: "automation",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ace",
+                wire_name: "ace",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "automation_pipeline_def_tmpl",
+                wire_name: "automationPipelineDefTmpl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "automation_pipeline_prmpt_tmpl",
+                wire_name: "automationPipelinePrmptTmpl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ir_binary",
+                wire_name: "irBinary",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_template",
+                wire_name: "isTemplate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "source",
+                wire_name: "source",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AUTOMATION_PIPELINE_STATUS_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "summary",
+                wire_name: "summary",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "trigger_type",
+                wire_name: "triggerType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "spec",
+                wire_name: "spec",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AutomationPipeline {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUTOMATION_PIPELINE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AutomationPipeline {
+    const METADATA_TYPE_NAME: &'static str = "AutomationPipeline";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AutomationPipelineStatus {
+    #[default]
+    Active,
+    Inactive,
+}
+/// The descriptor of [`AutomationPipelineStatus`].
+pub(crate) static AUTOMATION_PIPELINE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AutomationPipelineStatus",
+        salesforce_name: Some("AutomationPipelineStatus"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::automation",
+        feature: "automation",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AutomationPipelineStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AUTOMATION_PIPELINE_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum AutomationPipelineTrigType {
+    #[default]
+    Schedule,
+    FileDrop,
+    Manual,
+    API,
+}
+/// The descriptor of [`AutomationPipelineTrigType`].
+pub(crate) static AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AutomationPipelineTrigType",
+        salesforce_name: Some("AutomationPipelineTrigType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::automation",
+        feature: "automation",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for AutomationPipelineTrigType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum BlankValueBehavior {
@@ -3277,7 +3514,7 @@ pub struct Workflow {
     #[serde(rename = "fieldUpdates", default)]
     pub field_updates: Vec<WorkflowFieldUpdate>,
     #[serde(rename = "flowActions", default)]
-    pub flow_actions: Vec<WorkflowFlowAction>,
+    pub flow_actions: Vec<crate::metadata::workflowflowactionfeature::WorkflowFlowAction>,
     #[serde(rename = "flowAutomation", default)]
     pub flow_automation: Vec<WorkflowFlowAutomation>,
     #[serde(rename = "knowledgePublishes", default)]
@@ -3338,7 +3575,7 @@ pub(crate) static WORKFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &WORKFLOW_FLOW_ACTION_DESCRIPTOR,
+                    &crate::metadata::workflowflowactionfeature::WORKFLOW_FLOW_ACTION_DESCRIPTOR,
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -3417,34 +3654,6 @@ impl crate::component::MetadataType for Workflow {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct WorkflowAction {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-}
-/// The descriptor of [`WorkflowAction`].
-pub(crate) static WORKFLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "WorkflowAction",
-        salesforce_name: Some("WorkflowAction"),
-        kind: crate::descriptor::TypeKind::MetadataBase,
-        module: "metadata::automation",
-        feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[crate::descriptor::FieldDescriptor {
-            rust_name: "full_name",
-            wire_name: "fullName",
-            presence: crate::descriptor::Presence::Optional,
-            multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-        }],
-    };
-impl crate::descriptor::Described for WorkflowAction {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WORKFLOW_ACTION_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowAlert {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3486,7 +3695,9 @@ pub(crate) static WORKFLOW_ALERT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -3697,7 +3908,9 @@ pub(crate) static WORKFLOW_FIELD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescr
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -3830,154 +4043,6 @@ impl crate::component::MetadataType for WorkflowFieldUpdate {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct WorkflowFlowAction {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[serde(rename = "flow", default)]
-    pub flow: String,
-    #[serde(rename = "flowInputs", default)]
-    pub flow_inputs: Vec<WorkflowFlowActionParameter>,
-    #[serde(rename = "label", default)]
-    pub label: String,
-    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
-    pub language: Option<String>,
-    #[serde(rename = "protected", default)]
-    pub protected: bool,
-}
-/// The descriptor of [`WorkflowFlowAction`].
-pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "WorkflowFlowAction",
-        salesforce_name: Some("WorkflowFlowAction"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::automation",
-        feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "flow",
-                wire_name: "flow",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "flow_inputs",
-                wire_name: "flowInputs",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::List,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "label",
-                wire_name: "label",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "language",
-                wire_name: "language",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "protected",
-                wire_name: "protected",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for WorkflowFlowAction {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WORKFLOW_FLOW_ACTION_DESCRIPTOR;
-}
-impl crate::component::MetadataType for WorkflowFlowAction {
-    const METADATA_TYPE_NAME: &'static str = "WorkflowFlowAction";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct WorkflowFlowActionParameter {
-    #[serde(rename = "name", default)]
-    pub name: String,
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
-}
-/// The descriptor of [`WorkflowFlowActionParameter`].
-pub(crate) static WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "WorkflowFlowActionParameter",
-        salesforce_name: Some("WorkflowFlowActionParameter"),
-        kind: crate::descriptor::TypeKind::NestedValue,
-        module: "metadata::automation",
-        feature: "automation",
-        bases: &[],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "name",
-                wire_name: "name",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "value",
-                wire_name: "value",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for WorkflowFlowActionParameter {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowFlowAutomation {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4045,7 +4110,9 @@ pub(crate) static WORKFLOW_FLOW_AUTOMATION_DESCRIPTOR: crate::descriptor::TypeDe
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -4177,7 +4244,9 @@ pub(crate) static WORKFLOW_KNOWLEDGE_PUBLISH_DESCRIPTOR: crate::descriptor::Type
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -4300,7 +4369,9 @@ pub(crate) static WORKFLOW_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescr
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -4445,7 +4516,9 @@ pub(crate) static WORKFLOW_OUTBOUND_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -4726,7 +4799,9 @@ pub(crate) static WORKFLOW_SEND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -4839,7 +4914,9 @@ pub(crate) static WORKFLOW_TASK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::automation",
         feature: "automation",
-        bases: &[crate::descriptor::TypeRef::new(&WORKFLOW_ACTION_DESCRIPTOR)],
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
+        )],
         fields: &[
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",

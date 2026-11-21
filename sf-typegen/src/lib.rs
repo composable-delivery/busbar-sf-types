@@ -1,7 +1,7 @@
 //! Generation of the `busbar-sf-types` crate from Salesforce's TypeScript declarations.
 //!
 //! [`declarations`] reads the declarations and writes the crate; [`categories`] places each
-//! type in a module; [`graph`] and [`categorization`] analyse the type graph. [`sobjects`]
+//! type in a module by name and [`categorizer`] by the scratch org features it needs; [`graph`] and [`categorization`] analyse the type graph. [`sobjects`]
 //! generates typed records of the objects [`SOBJECTS`] lists from their describe, and
 //! [`registry`] the table of metadata types from Salesforce's registry file.
 //! [`schema_additions`] lists what Metadata API WSDL files hold that the declarations lack.
@@ -9,6 +9,7 @@
 
 pub mod categories;
 pub mod categorization;
+pub mod categorizer;
 pub mod declarations;
 pub mod error;
 pub mod graph;

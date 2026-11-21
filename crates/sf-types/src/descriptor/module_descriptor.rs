@@ -11,7 +11,8 @@ use serde::Serialize;
 ///   category's metadata components, settings types and Tooling records, the types no
 ///   component uses and nothing else refers to (such as `DeployResult`), and the nested types
 ///   and enums that only those use, or that hold only that category's components;
-/// - `uncategorized`: the components no category matches, and what only they use;
+/// - `uncategorized`: the components no category matches, and what only they use; the
+///   committed crate has no such component, so it has no such module;
 /// - `common`, enabled by every feature: the nested types, enums and bases that two or more
 ///   categories use and that hold no component; nothing in `common` refers to a type outside
 ///   it;

@@ -5,7 +5,7 @@ use super::features::COMMON;
 use super::model::{category_feature, category_module, Body, GenType, Target, TypeId};
 use super::naming::{field_ident_name, snake_case};
 use super::TypeKind;
-use crate::categories::find_category;
+use crate::categorizer::Categorizer;
 use petgraph::algo::tarjan_scc;
 use petgraph::graph::{DiGraph, NodeIndex};
 use std::collections::{BTreeMap, BTreeSet};
@@ -48,13 +48,13 @@ fn name_of(t: &GenType) -> &str {
 
 /// The module and feature of the category that `name` matches; `common` for a common
 /// category, `uncategorized` for none.
-fn category_place(name: &str) -> Place {
-    let category = find_category(name);
-    let feature = category_feature(category);
+fn category_place(name: &str, categorizer: &Categorizer) -> Place {
+    let category = categorizer.find(name);
+    let feature = category_feature(category.as_ref());
     let module = if feature == COMMON {
         COMMON.to_owned()
     } else {
-        category_module(category)
+        category_module(category.as_ref())
     };
     Place { module, feature }
 }
@@ -158,7 +158,7 @@ impl Graph {
 
 /// Places every type that is not a component, settings type or Tooling record; the types in
 /// `fixed` keep their module and count as homes.
-pub(super) fn place(types: &mut [GenType], fixed: &BTreeSet<TypeId>) {
+pub(super) fn place(types: &mut [GenType], fixed: &BTreeSet<TypeId>, categorizer: &Categorizer) {
     let n = types.len();
     let index: Vec<bool> = types.iter().map(|t| t.kind == TypeKind::Index).collect();
     let graph = Graph::of(types, &index);
@@ -209,7 +209,7 @@ pub(super) fn place(types: &mut [GenType], fixed: &BTreeSet<TypeId>) {
     }
     for root in roots {
         home[root] = true;
-        placed[root] = Some(category_place(name_of(&types[root])));
+        placed[root] = Some(category_place(name_of(&types[root]), categorizer));
     }
 
     let mut category_modules: BTreeMap<String, String> = BTreeMap::new();
@@ -287,7 +287,7 @@ pub(super) fn place(types: &mut [GenType], fixed: &BTreeSet<TypeId>) {
             .filter_map(|from| placed[*from].clone())
             .collect();
         let place = match referrers.len() {
-            0 => category_place(name_of(&types[representative(unit)])),
+            0 => category_place(name_of(&types[representative(unit)]), categorizer),
             1 => referrers
                 .into_iter()
                 .next()

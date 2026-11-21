@@ -785,6 +785,31 @@ impl crate::component::MetadataType for DebugLevel {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum LogType {
+    #[default]
+    None,
+    Debugonly,
+    Db,
+    Profiling,
+    Callout,
+    Detail,
+}
+/// The descriptor of [`LogType`].
+pub(crate) static LOG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "LogType",
+        salesforce_name: Some("LogType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::apex",
+        feature: "apex",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for LogType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOG_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum SControlContentSource {
     #[default]
     HTML,

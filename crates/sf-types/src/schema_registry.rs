@@ -6,6 +6,33 @@
 #[must_use]
 pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
     match type_name {
+        #[cfg(feature = "packagebundles")]
+        "BundleInstallOptionsPolling" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::packaging::bundles::BundleInstallOptionsPolling
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "packagebundles")]
+        "BundleUninstallOptionsPolling" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::packaging::bundles::BundleUninstallOptionsPolling
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "packagebundles")]
+        "BundleVersionCreateOptionsPolling" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::packaging::bundles::BundleVersionCreateOptionsPolling
+                    ),
+                )
+                .ok()
+        }
         #[cfg(feature = "packaging")]
         "Package2VersionCodeCoverage" => {
             serde_json::to_value(
@@ -190,65 +217,38 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "packageversions")]
+        "AncestorRecordPackageBundle" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::packaging::versions::AncestorRecordPackageBundle
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "packageversions")]
+        "MetadataPackagePackageCategory" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::packaging::versions::MetadataPackagePackageCategory
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "packageversions")]
+        "MetadataPackageVersionReleaseState" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::packaging::versions::MetadataPackageVersionReleaseState
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "scratch-org-settings")]
         "ScratchOrgSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate ::settings::scratch_def::ScratchOrgSettings
-                    ),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "AncestorRecordPackageBundle" => {
-            serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::uncategorized::AncestorRecordPackageBundle
-                    ),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "BundleInstallOptionsPolling" => {
-            serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::uncategorized::BundleInstallOptionsPolling
-                    ),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "BundleUninstallOptionsPolling" => {
-            serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::uncategorized::BundleUninstallOptionsPolling
-                    ),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "BundleVersionCreateOptionsPolling" => {
-            serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::uncategorized::BundleVersionCreateOptionsPolling
-                    ),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "MetadataPackagePackageCategory" => {
-            serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::uncategorized::MetadataPackagePackageCategory
-                    ),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "MetadataPackageVersionReleaseState" => {
-            serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::uncategorized::MetadataPackageVersionReleaseState
                     ),
                 )
                 .ok()
@@ -302,11 +302,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ai")]
         "AIGeneratedDescriptionEnrichment" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AIGeneratedDescriptionEnrichment
+                        crate ::metadata::ai::AIGeneratedDescriptionEnrichment
                     ),
                 )
                 .ok()
@@ -318,11 +318,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "genreplyrecommendations")]
         "AIReplyRecommendationsSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AIReplyRecommendationsSettings
+                        crate
+                        ::metadata::genreplyrecommendations::AIReplyRecommendationsSettings
                     ),
                 )
                 .ok()
@@ -504,20 +505,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
             serde_json::to_value(schemars::schema_for!(crate ::common::AccessMethod))
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AccountForecastFormula" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AccountForecastFormula
+                        crate ::metadata::embeddedaiformfg::AccountForecastFormula
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AccountForecastSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AccountForecastSettings
+                        crate ::metadata::embeddedaiformfg::AccountForecastSettings
                     ),
                 )
                 .ok()
@@ -531,38 +532,38 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "accountplans")]
         "AccountPlanObjMeasCalcCond" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AccountPlanObjMeasCalcCond
+                        crate ::metadata::accountplans::AccountPlanObjMeasCalcCond
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "accountplans")]
         "AccountPlanObjMeasCalcDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AccountPlanObjMeasCalcDef
+                        crate ::metadata::accountplans::AccountPlanObjMeasCalcDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "accountplans")]
         "AccountPlanSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AccountPlanSettings
+                        crate ::metadata::accountplans::AccountPlanSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "permissions")]
+        #[cfg(feature = "commonprm")]
         "AccountRelationshipShareRule" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::permissions::AccountRelationshipShareRule
+                        crate ::metadata::commonprm::AccountRelationshipShareRule
                     ),
                 )
                 .ok()
@@ -585,43 +586,51 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "fieldmappings")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "AccountingFieldMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::fieldmappings::AccountingFieldMapping
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::AccountingFieldMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "AccountingModelConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::AccountingModelConfig),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::AccountingModelConfig
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "AccountingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AccountingSettings
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::AccountingSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "AccountingType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::AccountingType),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::AccountingType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AcctMgrTargetSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AcctMgrTargetSettings
+                        crate ::metadata::embeddedaiformfg::AcctMgrTargetSettings
                     ),
                 )
                 .ok()
@@ -662,20 +671,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "channels")]
+        #[cfg(feature = "objectlinking")]
         "ActionForNoRecordFound" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::channels::ActionForNoRecordFound
+                        crate ::metadata::objectlinking::ActionForNoRecordFound
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "channels")]
+        #[cfg(feature = "objectlinking")]
         "ActionForSingleRecordFound" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::channels::ActionForSingleRecordFound
+                        crate ::metadata::objectlinking::ActionForSingleRecordFound
                     ),
                 )
                 .ok()
@@ -741,11 +750,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "explainability")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ActionLogSchemaType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::explainability::ActionLogSchemaType
+                        crate ::metadata::b2cloyaltymanagementplus::ActionLogSchemaType
                     ),
                 )
                 .ok()
@@ -762,47 +771,49 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "quickactions")]
+        #[cfg(feature = "admissionsconnectuser")]
         "ActionPlanTemplate" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::quickactions::ActionPlanTemplate
+                        crate ::metadata::admissionsconnectuser::ActionPlanTemplate
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "quickactions")]
+        #[cfg(feature = "admissionsconnectuser")]
         "ActionPlanTemplateItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::quickactions::ActionPlanTemplateItem
+                        crate ::metadata::admissionsconnectuser::ActionPlanTemplateItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "quickactions")]
+        #[cfg(feature = "admissionsconnectuser")]
         "ActionPlanTemplateItemDependency" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::quickactions::ActionPlanTemplateItemDependency
+                        crate
+                        ::metadata::admissionsconnectuser::ActionPlanTemplateItemDependency
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "quickactions")]
+        #[cfg(feature = "admissionsconnectuser")]
         "ActionPlanTemplateItemValue" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::quickactions::ActionPlanTemplateItemValue
+                        crate
+                        ::metadata::admissionsconnectuser::ActionPlanTemplateItemValue
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "quickactions")]
+        #[cfg(feature = "admissionsconnectuser")]
         "ActionPlanTemplateType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::quickactions::ActionPlanTemplateType
+                        crate ::metadata::admissionsconnectuser::ActionPlanTemplateType
                     ),
                 )
                 .ok()
@@ -823,63 +834,67 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "consentbannersettings")]
         "ActionableListDatasetColumn" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::analytics::ActionableListDatasetColumn
+                        crate
+                        ::metadata::consentbannersettings::ActionableListDatasetColumn
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "consentbannersettings")]
         "ActionableListDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::analytics::ActionableListDefinition
+                        crate ::metadata::consentbannersettings::ActionableListDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "consentbannersettings")]
         "ActionableListKPIAggType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ActionableListKPIAggType
+                        crate ::metadata::consentbannersettings::ActionableListKPIAggType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "consentbannersettings")]
         "ActionableListKPIStType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ActionableListKPIStType),
+                    schemars::schema_for!(
+                        crate ::metadata::consentbannersettings::ActionableListKPIStType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "consentbannersettings")]
         "ActionableListMemberStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::analytics::ActionableListMemberStatus
+                        crate
+                        ::metadata::consentbannersettings::ActionableListMemberStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "consentbannersettings")]
         "ActionableListSourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::analytics::ActionableListSourceType
+                        crate ::metadata::consentbannersettings::ActionableListSourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "consentbannersettings")]
         "ActionableListType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::analytics::ActionableListType
+                        crate ::metadata::consentbannersettings::ActionableListType
                     ),
                 )
                 .ok()
@@ -1056,18 +1071,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "consentbannersettings")]
         "ActnblListKeyPrfmIndDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ActnblListKeyPrfmIndDef),
+                    schemars::schema_for!(
+                        crate ::metadata::consentbannersettings::ActnblListKeyPrfmIndDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "consumergoods")]
         "ActualsCalculationMode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ActualsCalculationMode
+                        crate ::metadata::consumergoods::ActualsCalculationMode
                     ),
                 )
                 .ok()
@@ -1135,38 +1152,38 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAccForecastSetStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAccForecastSetStatus
+                        crate ::metadata::embeddedaiformfg::AdvAccForecastSetStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAccountForecastFormula" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAccountForecastFormula
+                        crate ::metadata::embeddedaiformfg::AdvAccountForecastFormula
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAccountForecastPeriod" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAccountForecastPeriod
+                        crate ::metadata::embeddedaiformfg::AdvAccountForecastPeriod
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAccountForecastSet" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAccountForecastSet
+                        crate ::metadata::embeddedaiformfg::AdvAccountForecastSet
                     ),
                 )
                 .ok()
@@ -1178,11 +1195,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAcctFcstCalcFrequency" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAcctFcstCalcFrequency
+                        crate ::metadata::embeddedaiformfg::AdvAcctFcstCalcFrequency
                     ),
                 )
                 .ok()
@@ -1194,11 +1211,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAcctFcstFormulaType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAcctFcstFormulaType
+                        crate ::metadata::embeddedaiformfg::AdvAcctFcstFormulaType
                     ),
                 )
                 .ok()
@@ -1210,29 +1227,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAcctForecastAdjPeriod" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAcctForecastAdjPeriod
+                        crate ::metadata::embeddedaiformfg::AdvAcctForecastAdjPeriod
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAcctForecastDimSource" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAcctForecastDimSource
+                        crate ::metadata::embeddedaiformfg::AdvAcctForecastDimSource
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAcctForecastDimension" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAcctForecastDimension
+                        crate ::metadata::embeddedaiformfg::AdvAcctForecastDimension
                     ),
                 )
                 .ok()
@@ -1244,11 +1261,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "AdvAcctForecastPeriodGroup" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::AdvAcctForecastPeriodGroup
+                        crate ::metadata::embeddedaiformfg::AdvAcctForecastPeriodGroup
                     ),
                 )
                 .ok()
@@ -1281,47 +1298,45 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "AgentConfigAssignments" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::AgentConfigAssignments
+                        crate ::metadata::liveagent::AgentConfigAssignments
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "AgentConfigButtons" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::AgentConfigButtons
+                        crate ::metadata::liveagent::AgentConfigButtons
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "AgentConfigProfileAssignments" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::AgentConfigProfileAssignments
+                        crate ::metadata::liveagent::AgentConfigProfileAssignments
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "AgentConfigSkills" => {
             serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::metadata::servicecloud::AgentConfigSkills
-                    ),
+                    schemars::schema_for!(crate ::metadata::liveagent::AgentConfigSkills),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "AgentConfigUserAssignments" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::AgentConfigUserAssignments
+                        crate ::metadata::liveagent::AgentConfigUserAssignments
                     ),
                 )
                 .ok()
@@ -1335,12 +1350,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "salesaccountmanagement")]
         "AgentforceAccountManagementSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::AgentforceAccountManagementSettings
+                        ::metadata::salesaccountmanagement::AgentforceAccountManagementSettings
                     ),
                 )
                 .ok()
@@ -1381,29 +1396,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "AgenticContextDecoratorType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AgenticContextDecoratorType
+                        crate ::metadata::benefitmanagement::AgenticContextDecoratorType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "AgenticCtxtDecorDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AgenticCtxtDecorDefinition
+                        crate ::metadata::benefitmanagement::AgenticCtxtDecorDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "AgenticCtxtDecorDefinitionStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AgenticCtxtDecorDefinitionStatus
+                        crate
+                        ::metadata::benefitmanagement::AgenticCtxtDecorDefinitionStatus
                     ),
                 )
                 .ok()
@@ -1831,11 +1847,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "cganalytics")]
         "AnalyticsDatasetDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::analytics::AnalyticsDatasetDefinition
+                        crate ::metadata::cganalytics::AnalyticsDatasetDefinition
                     ),
                 )
                 .ok()
@@ -2010,35 +2026,36 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "AncestorRecord" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::AncestorRecord),
+                    schemars::schema_for!(crate ::packaging::versions::AncestorRecord),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "AncestryRepresentationProducer" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AncestryRepresentationProducer
+                        crate ::packaging::versions::AncestryRepresentationProducer
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "AncestryRepresentationProducerOptions" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AncestryRepresentationProducerOptions
+                        crate
+                        ::packaging::versions::AncestryRepresentationProducerOptions
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "stages")]
         "AnimationRule" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::AnimationRule),
+                    schemars::schema_for!(crate ::metadata::stages::AnimationRule),
                 )
                 .ok()
         }
@@ -2095,18 +2112,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "ApexLimit" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::ApexLimit),
+                    schemars::schema_for!(
+                        crate ::metadata::fslmpsettingsdeployment::ApexLimit
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "ApexLimitSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ApexLimitSettings
+                        crate ::metadata::fslmpsettingsdeployment::ApexLimitSettings
                     ),
                 )
                 .ok()
@@ -2144,17 +2163,19 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "integration")]
         "ApiNamedQuery" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ApiNamedQuery),
+                    schemars::schema_for!(crate ::metadata::integration::ApiNamedQuery),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "integration")]
         "ApiNamedQueryParameter" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ApiNamedQueryParameter),
+                    schemars::schema_for!(
+                        crate ::metadata::integration::ApiNamedQueryParameter
+                    ),
                 )
                 .ok()
         }
@@ -2206,10 +2227,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "AppDomainUsageType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::common::AppDomainUsageType),
+                    schemars::schema_for!(
+                        crate ::metadata::b2cloyaltymanagementplus::AppDomainUsageType
+                    ),
                 )
                 .ok()
         }
@@ -2313,20 +2336,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "applications")]
+        #[cfg(feature = "benefitmanagement")]
         "ApplicationObjectName" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::applications::ApplicationObjectName
+                        crate ::metadata::benefitmanagement::ApplicationObjectName
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "applications")]
+        #[cfg(feature = "benefitmanagement")]
         "ApplicationRecordTypeConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::applications::ApplicationRecordTypeConfig
+                        crate ::metadata::benefitmanagement::ApplicationRecordTypeConfig
                     ),
                 )
                 .ok()
@@ -2338,38 +2361,40 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "applications")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ApplicationSubtypeDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::applications::ApplicationSubtypeDefinition
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ApplicationSubtypeDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "applications")]
+        #[cfg(feature = "benefitmanagement")]
         "ApplicationUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::applications::ApplicationUsageType
+                        crate ::metadata::benefitmanagement::ApplicationUsageType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "scheduling")]
+        #[cfg(feature = "assetscheduling")]
         "AppointmentAssignmentPolicy" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::scheduling::AppointmentAssignmentPolicy
+                        crate ::metadata::assetscheduling::AppointmentAssignmentPolicy
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "AppointmentBookingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AppointmentBookingSettings
+                        crate
+                        ::metadata::fslmpsettingsdeployment::AppointmentBookingSettings
                     ),
                 )
                 .ok()
@@ -2383,11 +2408,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "scheduling")]
+        #[cfg(feature = "assetscheduling")]
         "AppointmentSchedulingPolicy" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::scheduling::AppointmentSchedulingPolicy
+                        crate ::metadata::assetscheduling::AppointmentSchedulingPolicy
                     ),
                 )
                 .ok()
@@ -2540,11 +2565,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "AssessmentDefinitionMetadata" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::AssessmentDefinitionMetadata
+                        crate ::metadata::omnistudioorgperm::AssessmentDefinitionMetadata
                     ),
                 )
                 .ok()
@@ -2565,11 +2590,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "scheduling")]
+        #[cfg(feature = "assetscheduling")]
         "AssignmentPolicyType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::scheduling::AssignmentPolicyType
+                        crate ::metadata::assetscheduling::AssignmentPolicyType
                     ),
                 )
                 .ok()
@@ -2595,38 +2620,41 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "actionableeventorchestration")]
         "AssociationEngineSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AssociationEngineSettings
+                        crate
+                        ::metadata::actionableeventorchestration::AssociationEngineSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "actionableeventorchestration")]
         "AssociationEventType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::AssociationEventType
+                        crate
+                        ::metadata::actionableeventorchestration::AssociationEventType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "actionableeventorchestration")]
         "AssociationStatusType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::AssociationStatusType
+                        crate
+                        ::metadata::actionableeventorchestration::AssociationStatusType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "actionableeventorchestration")]
         "AssociationType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::AssociationType
+                        crate ::metadata::actionableeventorchestration::AssociationType
                     ),
                 )
                 .ok()
@@ -2654,10 +2682,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "AttrDataType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::AttrDataType),
+                    schemars::schema_for!(
+                        crate ::metadata::b2cloyaltymanagementplus::AttrDataType
+                    ),
                 )
                 .ok()
         }
@@ -2682,59 +2712,63 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "Audience" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::marketing::Audience),
+                    schemars::schema_for!(crate ::metadata::communities::Audience),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "AudienceCriteria" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::marketing::AudienceCriteria),
+                    schemars::schema_for!(
+                        crate ::metadata::communities::AudienceCriteria
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "AudienceCriteriaType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::AudienceCriteriaType
+                        crate ::metadata::communities::AudienceCriteriaType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "AudienceCriteriaValue" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::AudienceCriteriaValue
+                        crate ::metadata::communities::AudienceCriteriaValue
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "AudienceCriterion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::marketing::AudienceCriterion),
+                    schemars::schema_for!(
+                        crate ::metadata::communities::AudienceCriterion
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "AudienceCriterionOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::AudienceCriterionOperator
+                        crate ::metadata::communities::AudienceCriterionOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "AudienceCriterionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::AudienceCriterionType
+                        crate ::metadata::communities::AudienceCriterionType
                     ),
                 )
                 .ok()
@@ -2799,10 +2833,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "disclosureframework")]
         "AuthoringMode" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::AuthoringMode),
+                    schemars::schema_for!(
+                        crate ::metadata::disclosureframework::AuthoringMode
+                    ),
                 )
                 .ok()
         }
@@ -2840,45 +2876,48 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "automation")]
         "AutomationPipeline" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::AutomationPipeline),
+                    schemars::schema_for!(
+                        crate ::metadata::automation::AutomationPipeline
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "automation")]
         "AutomationPipelineStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AutomationPipelineStatus
+                        crate ::metadata::automation::AutomationPipelineStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "automation")]
         "AutomationPipelineTrigType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::AutomationPipelineTrigType
+                        crate ::metadata::automation::AutomationPipelineTrigType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "AutomatorConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AutomatorConfig
+                        crate ::metadata::fslmpsettingsdeployment::AutomatorConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "AutomatorConfigSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::AutomatorConfigSettings
+                        crate
+                        ::metadata::fslmpsettingsdeployment::AutomatorConfigSettings
                     ),
                 )
                 .ok()
@@ -2899,494 +2938,581 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobAbstractMetadataValue" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobAbstractMetadataValue
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobAbstractMetadataValue
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobActivity" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobActivity),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobActivity
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobActivityType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobActivityType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobActivityType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobAggregate" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobAggregate),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobAggregate
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobAggregateField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobAggregateField
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobAggregateField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobAggregateFunction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobAggregateFunction
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobAggregateFunction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobAtomicWriteback" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobAtomicWriteback
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobAtomicWriteback
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobAtomicWritebackRelationship" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobAtomicWritebackRelationship
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobAtomicWritebackRelationship
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobCSVDelimiter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobCSVDelimiter
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobCSVDelimiter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobCustomNode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobCustomNode
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobCustomNode
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobCustomNodeParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobCustomNodeParameter
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobCustomNodeParameter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobDataType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobDataType),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobDataType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobDatasource" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobDatasource
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobDatasource
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobDatasourceField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobDatasourceField
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobDatasourceField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobDatasourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobDatasourceType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobDatasourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobDefRunMode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobDefRunMode
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobDefRunMode
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobDefType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobDefType),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobDefType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobDefinition
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFileSource" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFileSource
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFileSource
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFilter" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobFilter),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFilter
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFilterCriteria" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFilterCriteria
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFilterCriteria
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFilterOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFilterOperator
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFilterOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobForecast" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobForecast),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobForecast
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFrcstAccuracy" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFrcstAccuracy
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFrcstAccuracy
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFrcstGrpFld" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFrcstGrpFld
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFrcstGrpFld
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFrcstModel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFrcstModel
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFrcstModel
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFrcstPeriodType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFrcstPeriodType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFrcstPeriodType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobFrcstSeasonality" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobFrcstSeasonality
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobFrcstSeasonality
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobHierPathAggrFunc" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobHierPathAggrFunc
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobHierPathAggrFunc
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobHierarchyPath" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobHierarchyPath
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobHierarchyPath
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobHierarchyPathAggregateField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobHierarchyPathAggregateField
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobHierarchyPathAggregateField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobJoinKey" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobJoinKey),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobJoinKey
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobJoinResultField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobJoinResultField
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobJoinResultField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobOrderByField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobOrderByField
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobOrderByField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobOrderType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobOrderType),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobOrderType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobParameter" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobParameter),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobParameter
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobParameterDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobParameterDataType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobParameterDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobSourceJoin" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobSourceJoin
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobSourceJoin
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobSourceJoinType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobSourceJoinType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobSourceJoinType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobStep" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobStep),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobStep
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobStepProcNode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobStepProcNode
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobStepProcNode
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobSubtype" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobSubtype),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobSubtype
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobTransform" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobTransform),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobTransform
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobTransformAddedField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobTransformAddedField
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobTransformAddedField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobTransformDroppedField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobTransformDroppedField
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobTransformDroppedField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobTransformType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobTransformType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobTransformType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobUnion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcJobUnion),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobUnion
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobWbJsonStructType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobWbJsonStructType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobWbJsonStructType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobWbTargetObjCateg" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobWbTargetObjCateg
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobWbTargetObjCateg
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobWritebackKeyType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobWritebackKeyType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobWritebackKeyType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobWritebackMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobWritebackMapping
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobWritebackMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobWritebackObject" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobWritebackObject
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobWritebackObject
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobWritebackOpn" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobWritebackOpn
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobWritebackOpn
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcJobWritebackType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchCalcJobWritebackType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcJobWritebackType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchCalcProcessType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchCalcProcessType),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchCalcProcessType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "advanceddecisiontable")]
         "BatchDataSource" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::BatchDataSource),
+                    schemars::schema_for!(
+                        crate ::metadata::advanceddecisiontable::BatchDataSource
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "advanceddecisiontable")]
         "BatchDataSourceOrderField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchDataSourceOrderField
+                        crate
+                        ::metadata::advanceddecisiontable::BatchDataSourceOrderField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "advanceddecisiontable")]
         "BatchDataSrcFilterCriteria" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchDataSrcFilterCriteria
+                        crate
+                        ::metadata::advanceddecisiontable::BatchDataSrcFilterCriteria
                     ),
                 )
                 .ok()
@@ -3398,54 +3524,59 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BatchJobDefinitionStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchJobDefinitionStatus
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BatchJobDefinitionStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "advanceddecisiontable")]
         "BatchProcessJobDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BatchProcessJobDefinition
+                        crate
+                        ::metadata::advanceddecisiontable::BatchProcessJobDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "BenefitAction" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::loyalty::BenefitAction),
+                    schemars::schema_for!(
+                        crate ::metadata::b2bloyaltymanagement::BenefitAction
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "BenefitActionDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::BenefitActionDataType
+                        crate ::metadata::b2bloyaltymanagement::BenefitActionDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "BenefitActionParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::BenefitActionParameter
+                        crate ::metadata::b2bloyaltymanagement::BenefitActionParameter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "BenefitActionParameterValue" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::BenefitActionParameterValue
+                        crate
+                        ::metadata::b2bloyaltymanagement::BenefitActionParameterValue
                     ),
                 )
                 .ok()
@@ -3459,11 +3590,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "billingadvanced")]
         "BillingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::BillingSettings
+                        crate ::metadata::billingadvanced::BillingSettings
                     ),
                 )
                 .ok()
@@ -3486,10 +3617,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "BldgEnrgyIntensityCnfg" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::BldgEnrgyIntensityCnfg),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::BldgEnrgyIntensityCnfg
+                    ),
                 )
                 .ok()
         }
@@ -3502,13 +3635,16 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "Bot" => {
-            serde_json::to_value(schemars::schema_for!(crate ::metadata::bots::Bot)).ok()
+            serde_json::to_value(schemars::schema_for!(crate ::metadata::chatbot::Bot))
+                .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "BotBlock" => {
-            serde_json::to_value(schemars::schema_for!(crate ::metadata::bots::BotBlock))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::chatbot::BotBlock),
+                )
                 .ok()
         }
         #[cfg(feature = "translations")]
@@ -3520,10 +3656,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "BotBlockVersion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::BotBlockVersion),
+                    schemars::schema_for!(crate ::metadata::chatbot::BotBlockVersion),
                 )
                 .ok()
         }
@@ -3540,10 +3676,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
         "BotDialog" => {
             serde_json::to_value(schemars::schema_for!(crate ::common::BotDialog)).ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "BotDialogGroup" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::BotDialogGroup),
+                    schemars::schema_for!(crate ::metadata::chatbot::BotDialogGroup),
                 )
                 .ok()
         }
@@ -3651,10 +3787,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "BotSourceType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::BotSourceType),
+                    schemars::schema_for!(crate ::metadata::chatbot::BotSourceType),
                 )
                 .ok()
         }
@@ -3694,10 +3830,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
         "BotStepType" => {
             serde_json::to_value(schemars::schema_for!(crate ::common::BotStepType)).ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "BotTemplate" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::BotTemplate),
+                    schemars::schema_for!(crate ::metadata::chatbot::BotTemplate),
                 )
                 .ok()
         }
@@ -3751,10 +3887,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "BotVersion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::BotVersion),
+                    schemars::schema_for!(crate ::metadata::chatbot::BotVersion),
                 )
                 .ok()
         }
@@ -3772,21 +3908,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
             serde_json::to_value(schemars::schema_for!(crate ::common::BotWidgetType))
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "actionableeventorchestration")]
         "BranchManagementSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::BranchManagementSettings
+                        crate
+                        ::metadata::actionableeventorchestration::BranchManagementSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "brandkit")]
         "BrandKitSettings" => {
             serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::settings::org_settings::BrandKitSettings
-                    ),
+                    schemars::schema_for!(crate ::metadata::brandkit::BrandKitSettings),
                 )
                 .ok()
         }
@@ -3849,62 +3984,72 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "BtchCalcJobFrcstAggrFld" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::BtchCalcJobFrcstAggrFld
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::BtchCalcJobFrcstAggrFld
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "BuildingEnergyIntensityType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::BuildingEnergyIntensityType
+                        crate
+                        ::metadata::materialityassessment::BuildingEnergyIntensityType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "Bundle" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::Bundle))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::packaging::bundles::Bundle),
+                )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "BundleCreateOptions" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::BundleCreateOptions),
+                    schemars::schema_for!(
+                        crate ::packaging::bundles::BundleCreateOptions
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "BundleInstallOptions" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::BundleInstallOptions),
+                    schemars::schema_for!(
+                        crate ::packaging::bundles::BundleInstallOptions
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "BundleUninstallOptions" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::BundleUninstallOptions),
+                    schemars::schema_for!(
+                        crate ::packaging::bundles::BundleUninstallOptions
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "BundleVersion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::BundleVersion),
+                    schemars::schema_for!(crate ::packaging::bundles::BundleVersion),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "BundleVersionCreateOptions" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::BundleVersionCreateOptions
+                        crate ::packaging::bundles::BundleVersionCreateOptions
                     ),
                 )
                 .ok()
@@ -3936,11 +4081,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "BusinessKnowledgeModel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::BusinessKnowledgeModel
+                        crate ::metadata::b2bloyaltymanagement::BusinessKnowledgeModel
                     ),
                 )
                 .ok()
@@ -3952,38 +4097,40 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "businessrules")]
+        #[cfg(feature = "surveyadvancedfeatures")]
         "BusinessProcessDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::businessrules::BusinessProcessDefinition
+                        crate
+                        ::metadata::surveyadvancedfeatures::BusinessProcessDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "businessrules")]
+        #[cfg(feature = "surveyadvancedfeatures")]
         "BusinessProcessFeedback" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::businessrules::BusinessProcessFeedback
+                        crate ::metadata::surveyadvancedfeatures::BusinessProcessFeedback
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "businessrules")]
+        #[cfg(feature = "surveyadvancedfeatures")]
         "BusinessProcessGroup" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::businessrules::BusinessProcessGroup
+                        crate ::metadata::surveyadvancedfeatures::BusinessProcessGroup
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "businessrules")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "BusinessProcessTypeDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::businessrules::BusinessProcessTypeDefinition
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::BusinessProcessTypeDefinition
                     ),
                 )
                 .ok()
@@ -4013,9 +4160,13 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "digitalinsuranceclaimmanagement")]
         "CCRDType" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::CCRDType))
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::digitalinsuranceclaimmanagement::CCRDType
+                    ),
+                )
                 .ok()
         }
         #[cfg(feature = "datacloud")]
@@ -4036,91 +4187,89 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectAsset" => {
             serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectAsset
-                    ),
+                    schemars::schema_for!(crate ::metadata::communities::CMSConnectAsset),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectLanguage" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectLanguage
+                        crate ::metadata::communities::CMSConnectLanguage
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectPersonalization" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectPersonalization
+                        crate ::metadata::communities::CMSConnectPersonalization
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectResourceDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectResourceDefinition
+                        crate ::metadata::communities::CMSConnectResourceDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectResourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectResourceType
+                        crate ::metadata::communities::CMSConnectResourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectSource" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectSource
+                        crate ::metadata::communities::CMSConnectSource
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectionSourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectionSourceType
+                        crate ::metadata::communities::CMSConnectionSourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSConnectionStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSConnectionStatus
+                        crate ::metadata::communities::CMSConnectionStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "CMSSourceConnectionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::managedcontent::CMSSourceConnectionType
+                        crate ::metadata::communities::CMSSourceConnectionType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "datacloud")]
         "CalculatedInsight" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::CalculatedInsight),
+                    schemars::schema_for!(crate ::metadata::datacloud::CalculatedInsight),
                 )
                 .ok()
         }
@@ -4140,11 +4289,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "CalculationFrequency" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::CalculationFrequency
+                        crate ::metadata::embeddedaiformfg::CalculationFrequency
                     ),
                 )
                 .ok()
@@ -4163,11 +4312,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "callcenter")]
+        #[cfg(feature = "byotexternaltelephonyplatformlicense")]
         "CallCenterRoutingMap" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::callcenter::CallCenterRoutingMap
+                        crate
+                        ::metadata::byotexternaltelephonyplatformlicense::CallCenterRoutingMap
                     ),
                 )
                 .ok()
@@ -4275,81 +4425,88 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "CareBenefitVerifySettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::CareBenefitVerifySettings
+                        crate
+                        ::metadata::genaiassessmentquestions::CareBenefitVerifySettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "CareLimitType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::industries::CareLimitType),
+                    schemars::schema_for!(
+                        crate ::metadata::genaiassessmentquestions::CareLimitType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "CareLimitTypeMetricType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CareLimitTypeMetricType
+                        crate
+                        ::metadata::genaiassessmentquestions::CareLimitTypeMetricType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "CareProviderAfflRoleConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CareProviderAfflRoleConfig
+                        crate
+                        ::metadata::genaiassessmentquestions::CareProviderAfflRoleConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "CareProviderAfflType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CareProviderAfflType
+                        crate ::metadata::genaiassessmentquestions::CareProviderAfflType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "CareProviderSearchConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CareProviderSearchConfig
+                        crate
+                        ::metadata::genaiassessmentquestions::CareProviderSearchConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "healthcloudstarter")]
         "CareRequestConfiguration" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CareRequestConfiguration
+                        crate ::metadata::healthcloudstarter::CareRequestConfiguration
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "healthcloudstarter")]
         "CareRequestRecords" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CareRequestRecords
+                        crate ::metadata::healthcloudstarter::CareRequestRecords
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "CareSystemFieldMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CareSystemFieldMapping
+                        crate
+                        ::metadata::genaiassessmentquestions::CareSystemFieldMapping
                     ),
                 )
                 .ok()
@@ -4429,10 +4586,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "Category" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::policies::Category),
+                    schemars::schema_for!(crate ::metadata::enforceomatic::Category),
                 )
                 .ok()
         }
@@ -4445,10 +4602,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "identity")]
         "Certificate" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::Certificate),
+                    schemars::schema_for!(crate ::metadata::identity::Certificate),
                 )
                 .ok()
         }
@@ -4480,20 +4637,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "channels")]
+        #[cfg(feature = "objectlinking")]
         "ChannelObjectLinkingRule" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::channels::ChannelObjectLinkingRule
+                        crate ::metadata::objectlinking::ChannelObjectLinkingRule
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "industriesmanufacturing")]
         "ChannelRevMgmtSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ChannelRevMgmtSettings
+                        crate ::metadata::industriesmanufacturing::ChannelRevMgmtSettings
                     ),
                 )
                 .ok()
@@ -4505,10 +4662,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "channels")]
+        #[cfg(feature = "objectlinking")]
         "ChannelType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::channels::ChannelType),
+                    schemars::schema_for!(crate ::metadata::objectlinking::ChannelType),
                 )
                 .ok()
         }
@@ -4593,11 +4750,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "chatteranswers")]
         "ChatterAnswersSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ChatterAnswersSettings
+                        crate ::metadata::chatteranswers::ChatterAnswersSettings
                     ),
                 )
                 .ok()
@@ -4652,30 +4809,31 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "digitalinsuranceclaimmanagement")]
         "ClaimCoverageProdtProcDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ClaimCoverageProdtProcDef
+                        crate
+                        ::metadata::digitalinsuranceclaimmanagement::ClaimCoverageProdtProcDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "associationengine")]
         "ClaimFinancialSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ClaimFinancialSettings
+                        crate ::metadata::associationengine::ClaimFinancialSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "claimmgmtfoundation")]
         "ClaimMgmtFoundationEnabledSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::ClaimMgmtFoundationEnabledSettings
+                        ::metadata::claimmgmtfoundation::ClaimMgmtFoundationEnabledSettings
                     ),
                 )
                 .ok()
@@ -4689,10 +4847,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "clausemanagement")]
         "ClauseCatgConfiguration" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ClauseCatgConfiguration),
+                    schemars::schema_for!(
+                        crate ::metadata::clausemanagement::ClauseCatgConfiguration
+                    ),
                 )
                 .ok()
         }
@@ -4724,34 +4884,38 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "ClientAuthMode" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::messaging::ClientAuthMode),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "ClmCategoryUsageType" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ClmCategoryUsageType),
-                )
-                .ok()
-        }
-        #[cfg(feature = "industries")]
-        "CmsnStmtLineItemConfig" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CmsnStmtLineItemConfig
+                        crate ::metadata::agentforceforpartnersonwhatsapp::ClientAuthMode
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "clausemanagement")]
+        "ClmCategoryUsageType" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::clausemanagement::ClmCategoryUsageType
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "insurancebrokerage")]
+        "CmsnStmtLineItemConfig" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::insurancebrokerage::CmsnStmtLineItemConfig
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "insurancebrokerage")]
         "CmsnStmtLineItemTypConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CmsnStmtLineItemTypConfig
+                        crate ::metadata::insurancebrokerage::CmsnStmtLineItemTypConfig
                     ),
                 )
                 .ok()
@@ -5142,65 +5306,79 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "servicemanagementcollaboration")]
         "CollabAppObjCollabAppType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::CollabAppObjCollabAppType
+                        crate
+                        ::metadata::servicemanagementcollaboration::CollabAppObjCollabAppType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "servicemanagementcollaboration")]
         "CollabAppObjTargetApplication" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::CollabAppObjTargetApplication
+                        crate
+                        ::metadata::servicemanagementcollaboration::CollabAppObjTargetApplication
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "revsubscriptionmanagement")]
         "CollectionsDashboardSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::CollectionsDashboardSettings
+                        crate
+                        ::metadata::revsubscriptionmanagement::CollectionsDashboardSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "channels")]
         "CommBlockOutTime" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::CommBlockOutTime),
+                    schemars::schema_for!(crate ::metadata::channels::CommBlockOutTime),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "einsteincommanderpilotfeature")]
         "CommandAction" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::CommandAction),
+                    schemars::schema_for!(
+                        crate ::metadata::einsteincommanderpilotfeature::CommandAction
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "einsteincommanderpilotfeature")]
         "CommandActionIntent" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::CommandActionIntent),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::einsteincommanderpilotfeature::CommandActionIntent
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "einsteincommanderpilotfeature")]
         "CommandActionParam" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::CommandActionParam),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::einsteincommanderpilotfeature::CommandActionParam
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "einsteincommanderpilotfeature")]
         "CommandActionResponse" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::CommandActionResponse),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::einsteincommanderpilotfeature::CommandActionResponse
+                    ),
                 )
                 .ok()
         }
@@ -5213,20 +5391,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "insurancebrokerage")]
         "CommissionStatementConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::CommissionStatementConfig
+                        crate ::metadata::insurancebrokerage::CommissionStatementConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commsb2cserviceconsole")]
         "CommsServiceConsoleSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::CommsServiceConsoleSettings
+                        crate
+                        ::metadata::commsb2cserviceconsole::CommsServiceConsoleSettings
                     ),
                 )
                 .ok()
@@ -5249,11 +5428,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "channels")]
+        #[cfg(feature = "referralmarketing")]
         "CommunicationChannelType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::channels::CommunicationChannelType
+                        crate ::metadata::referralmarketing::CommunicationChannelType
                     ),
                 )
                 .ok()
@@ -5274,117 +5453,117 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityBaseTemplate" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityBaseTemplate
+                        crate ::metadata::communities::CommunityBaseTemplate
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityCustomThemeLayoutType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityCustomThemeLayoutType
+                        crate ::metadata::communities::CommunityCustomThemeLayoutType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityRoles" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::CommunityRoles),
+                    schemars::schema_for!(crate ::metadata::communities::CommunityRoles),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityTemplateBundleInfo" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityTemplateBundleInfo
+                        crate ::metadata::communities::CommunityTemplateBundleInfo
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityTemplateBundleInfoType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityTemplateBundleInfoType
+                        crate ::metadata::communities::CommunityTemplateBundleInfoType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityTemplateCategory" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityTemplateCategory
+                        crate ::metadata::communities::CommunityTemplateCategory
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityTemplateDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityTemplateDefinition
+                        crate ::metadata::communities::CommunityTemplateDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityTemplatePageSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityTemplatePageSetting
+                        crate ::metadata::communities::CommunityTemplatePageSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityThemeBundleInfo" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityThemeBundleInfo
+                        crate ::metadata::communities::CommunityThemeBundleInfo
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityThemeDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityThemeDefinition
+                        crate ::metadata::communities::CommunityThemeDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityThemeLayoutType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityThemeLayoutType
+                        crate ::metadata::communities::CommunityThemeLayoutType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityThemeRouteOverride" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityThemeRouteOverride
+                        crate ::metadata::communities::CommunityThemeRouteOverride
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "CommunityThemeSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::CommunityThemeSetting
+                        crate ::metadata::communities::CommunityThemeSetting
                     ),
                 )
                 .ok()
@@ -5478,10 +5657,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "platformcompute")]
         "ComputeApp" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ComputeApp),
+                    schemars::schema_for!(crate ::metadata::platformcompute::ComputeApp),
                 )
                 .ok()
         }
@@ -5524,17 +5703,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "ConfigGroup" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConfigGroup),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::ConfigGroup
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "ConfigType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConfigType),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::ConfigType
+                    ),
                 )
                 .ok()
         }
@@ -5662,106 +5845,110 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "ConsentOwner" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::messaging::ConsentOwner),
+                    schemars::schema_for!(
+                        crate ::metadata::agentforceforpartnersonwhatsapp::ConsentOwner
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPrefCstmzFormDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConsentPrefCstmzFormDef),
+                    schemars::schema_for!(
+                        crate ::metadata::dataprivacy::ConsentPrefCstmzFormDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPrefCstmzFormItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPrefCstmzFormItem
+                        crate ::metadata::dataprivacy::ConsentPrefCstmzFormItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPrefCstmzFormItemType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPrefCstmzFormItemType
+                        crate ::metadata::dataprivacy::ConsentPrefCstmzFormItemType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPrefFormAllowedDmn" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPrefFormAllowedDmn
+                        crate ::metadata::dataprivacy::ConsentPrefFormAllowedDmn
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPrefFormCmpntAttr" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPrefFormCmpntAttr
+                        crate ::metadata::dataprivacy::ConsentPrefFormCmpntAttr
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPrefFormCmpntType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPrefFormCmpntType
+                        crate ::metadata::dataprivacy::ConsentPrefFormCmpntType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPreferenceFormCmpnt" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPreferenceFormCmpnt
+                        crate ::metadata::dataprivacy::ConsentPreferenceFormCmpnt
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPreferenceFormDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPreferenceFormDef
+                        crate ::metadata::dataprivacy::ConsentPreferenceFormDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPreferenceFormSect" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPreferenceFormSect
+                        crate ::metadata::dataprivacy::ConsentPreferenceFormSect
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPreferenceFormType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPreferenceFormType
+                        crate ::metadata::dataprivacy::ConsentPreferenceFormType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ConsentPreferenceFormVer" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ConsentPreferenceFormVer
+                        crate ::metadata::dataprivacy::ConsentPreferenceFormVer
                     ),
                 )
                 .ok()
@@ -5827,38 +6014,38 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ai")]
         "ConstraintOptDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConstraintOptDef),
+                    schemars::schema_for!(crate ::metadata::ai::ConstraintOptDef),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ai")]
         "ConstraintOptDefAiModel" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConstraintOptDefAiModel),
+                    schemars::schema_for!(crate ::metadata::ai::ConstraintOptDefAiModel),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ai")]
         "ConstraintOptDefDataObj" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConstraintOptDefDataObj),
+                    schemars::schema_for!(crate ::metadata::ai::ConstraintOptDefDataObj),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ai")]
         "ConstraintOptIOType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConstraintOptIOType),
+                    schemars::schema_for!(crate ::metadata::ai::ConstraintOptIOType),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ai")]
         "ConstraintOptSolverType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ConstraintOptSolverType),
+                    schemars::schema_for!(crate ::metadata::ai::ConstraintOptSolverType),
                 )
                 .ok()
         }
@@ -5880,10 +6067,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "ContactPointType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ContactPointType),
+                    schemars::schema_for!(
+                        crate ::metadata::dataprivacy::ContactPointType
+                    ),
                 )
                 .ok()
         }
@@ -5994,81 +6183,83 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextAttrHydrationDetail" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextAttrHydrationDetail
+                        crate ::metadata::contextservice::ContextAttrHydrationDetail
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextAttribute" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::activation::ContextAttribute),
+                    schemars::schema_for!(
+                        crate ::metadata::contextservice::ContextAttribute
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextAttributeDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextAttributeDataType
+                        crate ::metadata::contextservice::ContextAttributeDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextAttributeFieldType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextAttributeFieldType
+                        crate ::metadata::contextservice::ContextAttributeFieldType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextAttributeMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextAttributeMapping
+                        crate ::metadata::contextservice::ContextAttributeMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextDefinition
+                        crate ::metadata::contextservice::ContextDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextDefinitionFilter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextDefinitionFilter
+                        crate ::metadata::contextservice::ContextDefinitionFilter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextDefinitionReference" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextDefinitionReference
+                        crate ::metadata::contextservice::ContextDefinitionReference
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextDefinitionTfrm" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextDefinitionTfrm
+                        crate ::metadata::contextservice::ContextDefinitionTfrm
                     ),
                 )
                 .ok()
@@ -6082,79 +6273,81 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextDefinitionVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextDefinitionVersion
+                        crate ::metadata::contextservice::ContextDefinitionVersion
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextMapping" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::activation::ContextMapping),
+                    schemars::schema_for!(
+                        crate ::metadata::contextservice::ContextMapping
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextMappingConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextMappingConfig
+                        crate ::metadata::contextservice::ContextMappingConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextMappingConfigUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextMappingConfigUsageType
+                        crate ::metadata::contextservice::ContextMappingConfigUsageType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextMappingIntent" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextMappingIntent
+                        crate ::metadata::contextservice::ContextMappingIntent
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextMappingIntentType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextMappingIntentType
+                        crate ::metadata::contextservice::ContextMappingIntentType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextNode" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::activation::ContextNode),
+                    schemars::schema_for!(crate ::metadata::contextservice::ContextNode),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextNodeAttrDictionary" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextNodeAttrDictionary
+                        crate ::metadata::contextservice::ContextNodeAttrDictionary
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextNodeMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextNodeMapping
+                        crate ::metadata::contextservice::ContextNodeMapping
                     ),
                 )
                 .ok()
@@ -6177,18 +6370,18 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextTag" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::activation::ContextTag),
+                    schemars::schema_for!(crate ::metadata::contextservice::ContextTag),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "ContextTfrmSourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ContextTfrmSourceType
+                        crate ::metadata::contextservice::ContextTfrmSourceType
                     ),
                 )
                 .ok()
@@ -6202,11 +6395,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConvDefBlockVersionStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConvDefBlockVersionStatus
+                        crate ::metadata::chatbot::ConvDefBlockVersionStatus
                     ),
                 )
                 .ok()
@@ -6319,11 +6512,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "ConversationChannelDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::messaging::ConversationChannelDefinition
+                        crate
+                        ::metadata::agentforceforpartnersonwhatsapp::ConversationChannelDefinition
                     ),
                 )
                 .ok()
@@ -6351,20 +6545,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConversationDefinitionChannelProvider" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConversationDefinitionChannelProvider
+                        crate ::metadata::chatbot::ConversationDefinitionChannelProvider
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConversationDefinitionGoal" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConversationDefinitionGoal
+                        crate ::metadata::chatbot::ConversationDefinitionGoal
                     ),
                 )
                 .ok()
@@ -6378,29 +6572,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConversationDefinitionNlpProvider" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConversationDefinitionNlpProvider
+                        crate ::metadata::chatbot::ConversationDefinitionNlpProvider
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConversationDefinitionNlpProviderType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConversationDefinitionNlpProviderType
+                        crate ::metadata::chatbot::ConversationDefinitionNlpProviderType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConversationDefinitionPlanner" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConversationDefinitionPlanner
+                        crate ::metadata::chatbot::ConversationDefinitionPlanner
                     ),
                 )
                 .ok()
@@ -6760,20 +6954,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConversationSystemDialog" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConversationSystemDialog
+                        crate ::metadata::chatbot::ConversationSystemDialog
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "ConversationSystemDialogType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::bots::ConversationSystemDialogType
+                        crate ::metadata::chatbot::ConversationSystemDialogType
                     ),
                 )
                 .ok()
@@ -6851,20 +7045,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "ConversationVendorInfo" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::messaging::ConversationVendorInfo
+                        crate
+                        ::metadata::agentforceforpartnersonwhatsapp::ConversationVendorInfo
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "ConversationVendorType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::messaging::ConversationVendorType
+                        crate
+                        ::metadata::agentforceforpartnersonwhatsapp::ConversationVendorType
                     ),
                 )
                 .ok()
@@ -6913,34 +7109,34 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "common")]
         "CountryIsoCode" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::CountryIsoCode),
-                )
+            serde_json::to_value(schemars::schema_for!(crate ::common::CountryIsoCode))
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "educationcloud")]
         "CourseWaitlistConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::CourseWaitlistConfig),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "CourseWaitlistConfigSortOrder" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::CourseWaitlistConfigSortOrder
+                        crate ::metadata::educationcloud::CourseWaitlistConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "educationcloud")]
+        "CourseWaitlistConfigSortOrder" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::educationcloud::CourseWaitlistConfigSortOrder
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "educationcloud")]
         "CourseWaitlistConfigType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::CourseWaitlistConfigType
+                        crate ::metadata::educationcloud::CourseWaitlistConfigType
                     ),
                 )
                 .ok()
@@ -6952,38 +7148,39 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "CriteriaRelationshipType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::CriteriaRelationshipType
+                        crate
+                        ::metadata::customerservicecatalog::CriteriaRelationshipType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "CriteriaSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::CriteriaSetting
+                        crate ::metadata::fslmpsettingsdeployment::CriteriaSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "CriteriaSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::CriteriaSettings
+                        crate ::metadata::fslmpsettingsdeployment::CriteriaSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "CriterionOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::CriterionOperator
+                        crate ::metadata::customerservicecatalog::CriterionOperator
                     ),
                 )
                 .ok()
@@ -7004,11 +7201,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "contextservice")]
         "CtxAttrHydrationCtx" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::CtxAttrHydrationCtx
+                        crate ::metadata::contextservice::CtxAttrHydrationCtx
                     ),
                 )
                 .ok()
@@ -7020,10 +7217,13 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "CurrencyConversion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::CurrencyConversion),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::CurrencyConversion
+                    ),
                 )
                 .ok()
         }
@@ -7077,11 +7277,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "CustomChannelConnectedAppType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::messaging::CustomChannelConnectedAppType
+                        crate
+                        ::metadata::agentforceforpartnersonwhatsapp::CustomChannelConnectedAppType
                     ),
                 )
                 .ok()
@@ -7116,18 +7317,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "objects")]
+        #[cfg(feature = "b2ccommercegmv")]
         "CustomFieldDisplay" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::objects::CustomFieldDisplay),
+                    schemars::schema_for!(
+                        crate ::metadata::b2ccommercegmv::CustomFieldDisplay
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "objects")]
+        #[cfg(feature = "b2ccommercegmv")]
         "CustomFieldDisplayType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::objects::CustomFieldDisplayType
+                        crate ::metadata::b2ccommercegmv::CustomFieldDisplayType
                     ),
                 )
                 .ok()
@@ -7385,9 +7588,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "datacloud")]
         "D360" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::D360)).ok()
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::datacloud::D360),
+                )
+                .ok()
         }
         #[cfg(feature = "settings")]
         "DCOpportunityScoringSettings" => {
@@ -7398,56 +7604,57 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "interactionplatformpilot")]
         "DMItemFilterDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DMItemFilterDataType
+                        crate ::metadata::interactionplatformpilot::DMItemFilterDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "interactionplatformpilot")]
         "DMItemFilterOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DMItemFilterOperator
+                        crate ::metadata::interactionplatformpilot::DMItemFilterOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DTParameterDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DTParameterDataType
+                        crate ::metadata::advanceddecisiontable::DTParameterDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DTRowLevelOverrideType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DTRowLevelOverrideType
+                        crate ::metadata::advanceddecisiontable::DTRowLevelOverrideType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DTSourceCriteriaOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DTSourceCriteriaOperator
+                        crate ::metadata::advanceddecisiontable::DTSourceCriteriaOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DTSourceCriteriaValueType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DTSourceCriteriaValueType
+                        crate
+                        ::metadata::advanceddecisiontable::DTSourceCriteriaValueType
                     ),
                 )
                 .ok()
@@ -7944,77 +8151,80 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "interactionplatformpilot")]
         "DataMapperDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DataMapperDefinition
+                        crate ::metadata::interactionplatformpilot::DataMapperDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "interactionplatformpilot")]
         "DataMapperDefinitionItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DataMapperDefinitionItem
+                        crate
+                        ::metadata::interactionplatformpilot::DataMapperDefinitionItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "interactionplatformpilot")]
         "DataMapperInputType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DataMapperInputType
+                        crate ::metadata::interactionplatformpilot::DataMapperInputType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "interactionplatformpilot")]
         "DataMapperOutputType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DataMapperOutputType
+                        crate ::metadata::interactionplatformpilot::DataMapperOutputType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "interactionplatformpilot")]
         "DataMapperType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::datacloud::DataMapperType),
+                    schemars::schema_for!(
+                        crate ::metadata::interactionplatformpilot::DataMapperType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "datamaskuser")]
         "DataMaskLocale" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::datacloud::DataMaskLocale),
+                    schemars::schema_for!(crate ::metadata::datamaskuser::DataMaskLocale),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "datamaskuser")]
         "DataMaskPolicy" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::datacloud::DataMaskPolicy),
+                    schemars::schema_for!(crate ::metadata::datamaskuser::DataMaskPolicy),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "datamaskuser")]
         "DataMaskPolicyType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DataMaskPolicyType
+                        crate ::metadata::datamaskuser::DataMaskPolicyType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "datacloud")]
+        #[cfg(feature = "datamaskuser")]
         "DataMaskRunFrequency" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::datacloud::DataMaskRunFrequency
+                        crate ::metadata::datamaskuser::DataMaskRunFrequency
                     ),
                 )
                 .ok()
@@ -8115,10 +8325,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DataSourceType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::DataSourceType),
+                    schemars::schema_for!(
+                        crate ::metadata::advanceddecisiontable::DataSourceType
+                    ),
                 )
                 .ok()
         }
@@ -8170,19 +8382,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "consentbannersettings")]
         "DatasetColumnDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::analytics::DatasetColumnDataType
+                        crate ::metadata::consentbannersettings::DatasetColumnDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "analytics")]
+        #[cfg(feature = "consentbannersettings")]
         "DatatableDataType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::analytics::DatatableDataType),
+                    schemars::schema_for!(
+                        crate ::metadata::consentbannersettings::DatatableDataType
+                    ),
                 )
                 .ok()
         }
@@ -8200,233 +8414,249 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionMatrixColumnType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionMatrixColumnType
+                        crate ::metadata::advanceddecisiontable::DecisionMatrixColumnType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionMatrixDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionMatrixDataType
+                        crate ::metadata::advanceddecisiontable::DecisionMatrixDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionMatrixDefStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionMatrixDefStatus
+                        crate ::metadata::advanceddecisiontable::DecisionMatrixDefStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionMatrixDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionMatrixDefinition
+                        crate ::metadata::advanceddecisiontable::DecisionMatrixDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionMatrixDefinitionVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionMatrixDefinitionVersion
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionMatrixDefinitionVersion
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionMatrixDefinitionVersionColumn" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::decisions::DecisionMatrixDefinitionVersionColumn
+                        ::metadata::advanceddecisiontable::DecisionMatrixDefinitionVersionColumn
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionMatrixType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionMatrixType
+                        crate ::metadata::advanceddecisiontable::DecisionMatrixType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTable" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::DecisionTable),
+                    schemars::schema_for!(
+                        crate ::metadata::advanceddecisiontable::DecisionTable
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableCollectOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableCollectOperator
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableCollectOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableConditionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableConditionType
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableConditionType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableDataSourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableDataSourceType
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableDataSourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableDatasetLink" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableDatasetLink
+                        crate ::metadata::advanceddecisiontable::DecisionTableDatasetLink
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableDownloadStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableDownloadStatus
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableDownloadStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableExecutionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableExecutionType
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableExecutionType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableFileImportVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableFileImportVersion
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableFileImportVersion
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableHitPolicy" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableHitPolicy
+                        crate ::metadata::advanceddecisiontable::DecisionTableHitPolicy
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableOperator
+                        crate ::metadata::advanceddecisiontable::DecisionTableOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableParameter
+                        crate ::metadata::advanceddecisiontable::DecisionTableParameter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableParameterType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableParameterType
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableParameterType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableRefreshStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableRefreshStatus
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableRefreshStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableSortType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableSortType
+                        crate ::metadata::advanceddecisiontable::DecisionTableSortType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableSourceCriteria" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableSourceCriteria
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableSourceCriteria
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableStatus
+                        crate ::metadata::advanceddecisiontable::DecisionTableStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::DecisionTableType),
+                    schemars::schema_for!(
+                        crate ::metadata::advanceddecisiontable::DecisionTableType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTableUploadStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTableUploadStatus
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTableUploadStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "DecisionTblDatasetParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::DecisionTblDatasetParameter
+                        crate
+                        ::metadata::advanceddecisiontable::DecisionTblDatasetParameter
                     ),
                 )
                 .ok()
@@ -8447,64 +8677,66 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "DefinitionType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DefinitionType),
+                    schemars::schema_for!(
+                        crate ::metadata::b2cloyaltymanagementplus::DefinitionType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "delegateaccess")]
+        #[cfg(feature = "educationcloud")]
         "DelegateAccessDataSet" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::delegateaccess::DelegateAccessDataSet
+                        crate ::metadata::educationcloud::DelegateAccessDataSet
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "delegateaccess")]
+        #[cfg(feature = "educationcloud")]
         "DelegateAccessDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::delegateaccess::DelegateAccessDef
+                        crate ::metadata::educationcloud::DelegateAccessDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "delegateaccess")]
+        #[cfg(feature = "educationcloud")]
         "DelegateAccessDefStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::delegateaccess::DelegateAccessDefStatus
+                        crate ::metadata::educationcloud::DelegateAccessDefStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "delegateaccess")]
+        #[cfg(feature = "educationcloud")]
         "DelegateAccsDataSetObj" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::delegateaccess::DelegateAccsDataSetObj
+                        crate ::metadata::educationcloud::DelegateAccsDataSetObj
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "delegateaccess")]
+        #[cfg(feature = "educationcloud")]
         "DelegateAccsDataSetObjAccessLevel" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::delegateaccess::DelegateAccsDataSetObjAccessLevel
+                        ::metadata::educationcloud::DelegateAccsDataSetObjAccessLevel
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "delegateaccess")]
+        #[cfg(feature = "educationcloud")]
         "DelegateAccsDataSetObjFieldType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::delegateaccess::DelegateAccsDataSetObjFieldType
+                        crate ::metadata::educationcloud::DelegateAccsDataSetObjFieldType
                     ),
                 )
                 .ok()
@@ -8532,24 +8764,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "DependencyGraphData" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DependencyGraphData),
+                    schemars::schema_for!(
+                        crate ::packaging::versions::DependencyGraphData
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "DependencyGraphEdge" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DependencyGraphEdge),
+                    schemars::schema_for!(
+                        crate ::packaging::versions::DependencyGraphEdge
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "DependencyGraphNode" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DependencyGraphNode),
+                    schemars::schema_for!(
+                        crate ::packaging::versions::DependencyGraphNode
+                    ),
                 )
                 .ok()
         }
@@ -8697,44 +8935,50 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "digitalassetmanagement")]
         "DgtAssetMgmtProvider" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DgtAssetMgmtProvider),
+                    schemars::schema_for!(
+                        crate ::metadata::digitalassetmanagement::DgtAssetMgmtProvider
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "digitalassetmanagement")]
         "DgtAssetMgmtPrvdLghtCpnt" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DgtAssetMgmtPrvdLghtCpnt
+                        crate
+                        ::metadata::digitalassetmanagement::DgtAssetMgmtPrvdLghtCpnt
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "digitalassetmanagement")]
         "DgtAssetMgmtPrvdLghtCpntType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DgtAssetMgmtPrvdLghtCpntType
+                        crate
+                        ::metadata::digitalassetmanagement::DgtAssetMgmtPrvdLghtCpntType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "DictionariesSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::DictionariesSettings
+                        crate ::metadata::fslmpsettingsdeployment::DictionariesSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "Dictionary" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::Dictionary),
+                    schemars::schema_for!(
+                        crate ::metadata::fslmpsettingsdeployment::Dictionary
+                    ),
                 )
                 .ok()
         }
@@ -8756,11 +9000,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "digitalexperience")]
+        #[cfg(feature = "communities")]
         "DigitalExperienceConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::digitalexperience::DigitalExperienceConfig
+                        crate ::metadata::communities::DigitalExperienceConfig
                     ),
                 )
                 .ok()
@@ -8812,26 +9056,31 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "disclosureframework")]
         "DisclosureDefinition" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DisclosureDefinition),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "DisclosureDefinitionVersion" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DisclosureDefinitionVersion
+                        crate ::metadata::disclosureframework::DisclosureDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "disclosureframework")]
+        "DisclosureDefinitionVersion" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::disclosureframework::DisclosureDefinitionVersion
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "disclosureframework")]
         "DisclosureType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DisclosureType),
+                    schemars::schema_for!(
+                        crate ::metadata::disclosureframework::DisclosureType
+                    ),
                 )
                 .ok()
         }
@@ -8842,211 +9091,215 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryAIModel" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::discovery::DiscoveryAIModel),
+                    schemars::schema_for!(
+                        crate ::metadata::cganalytics::DiscoveryAIModel
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryAIModelStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryAIModelStatus
+                        crate ::metadata::cganalytics::DiscoveryAIModelStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryAlgorithmType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryAlgorithmType
+                        crate ::metadata::cganalytics::DiscoveryAlgorithmType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryCustomPrescribableFieldDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::discovery::DiscoveryCustomPrescribableFieldDefinition
+                        ::metadata::cganalytics::DiscoveryCustomPrescribableFieldDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryDeployedModel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryDeployedModel
+                        crate ::metadata::cganalytics::DiscoveryDeployedModel
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryFieldMap" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::discovery::DiscoveryFieldMap),
+                    schemars::schema_for!(
+                        crate ::metadata::cganalytics::DiscoveryFieldMap
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryFieldMapSourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryFieldMapSourceType
+                        crate ::metadata::cganalytics::DiscoveryFieldMapSourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryFilter" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::discovery::DiscoveryFilter),
+                    schemars::schema_for!(crate ::metadata::cganalytics::DiscoveryFilter),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryFilterFieldType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryFilterFieldType
+                        crate ::metadata::cganalytics::DiscoveryFilterFieldType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryFilterOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryFilterOperator
+                        crate ::metadata::cganalytics::DiscoveryFilterOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryFilterValue" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryFilterValue
+                        crate ::metadata::cganalytics::DiscoveryFilterValue
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryFilterValueType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryFilterValueType
+                        crate ::metadata::cganalytics::DiscoveryFilterValueType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryGoal" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::discovery::DiscoveryGoal),
+                    schemars::schema_for!(crate ::metadata::cganalytics::DiscoveryGoal),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryGoalOutcome" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryGoalOutcome
+                        crate ::metadata::cganalytics::DiscoveryGoalOutcome
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryModelCard" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryModelCard
+                        crate ::metadata::cganalytics::DiscoveryModelCard
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryModelField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryModelField
+                        crate ::metadata::cganalytics::DiscoveryModelField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryModelFieldType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryModelFieldType
+                        crate ::metadata::cganalytics::DiscoveryModelFieldType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryModelRuntimeType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryModelRuntimeType
+                        crate ::metadata::cganalytics::DiscoveryModelRuntimeType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryModelSourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryModelSourceType
+                        crate ::metadata::cganalytics::DiscoveryModelSourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryModelTransform" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryModelTransform
+                        crate ::metadata::cganalytics::DiscoveryModelTransform
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryOutcomeGoal" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryOutcomeGoal
+                        crate ::metadata::cganalytics::DiscoveryOutcomeGoal
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryPredictionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryPredictionType
+                        crate ::metadata::cganalytics::DiscoveryPredictionType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryPrescribableField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryPrescribableField
+                        crate ::metadata::cganalytics::DiscoveryPrescribableField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryPushbackType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryPushbackType
+                        crate ::metadata::cganalytics::DiscoveryPushbackType
                     ),
                 )
                 .ok()
@@ -9060,45 +9313,47 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryStory" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::discovery::DiscoveryStory),
+                    schemars::schema_for!(crate ::metadata::cganalytics::DiscoveryStory),
                 )
                 .ok()
         }
-        #[cfg(feature = "discovery")]
+        #[cfg(feature = "cganalytics")]
         "DiscoveryStoryOutcome" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::discovery::DiscoveryStoryOutcome
+                        crate ::metadata::cganalytics::DiscoveryStoryOutcome
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "sfscoremigration")]
         "DistanceMeasurementUnit" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::DistanceMeasurementUnit
+                        crate ::metadata::sfscoremigration::DistanceMeasurementUnit
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocExtractDefFldrType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocExtractDefFldrType
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocExtractDefFldrType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocExtractReqStepType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocExtractReqStepType
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocExtractReqStepType
                     ),
                 )
                 .ok()
@@ -9144,18 +9399,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentCategory" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::documents::DocumentCategory),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::DocumentCategory
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentCategoryDocumentType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentCategoryDocumentType
+                        crate ::metadata::benefitmanagement::DocumentCategoryDocumentType
                     ),
                 )
                 .ok()
@@ -9169,56 +9426,62 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocumentExtractionDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentExtractionDef
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocumentExtractionDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocumentExtractionDefStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentExtractionDefStatus
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocumentExtractionDefStep" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentExtractionDefStep
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefStep
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocumentExtractionDefType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentExtractionDefType
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocumentExtractionDefVer" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentExtractionDefVer
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefVer
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "DocumentExtrctDefProcFldr" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentExtrctDefProcFldr
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::DocumentExtrctDefProcFldr
                     ),
                 )
                 .ok()
@@ -9230,62 +9493,66 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentGenerationMechanism" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentGenerationMechanism
+                        crate ::metadata::benefitmanagement::DocumentGenerationMechanism
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentGenerationSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentGenerationSetting
+                        crate ::metadata::benefitmanagement::DocumentGenerationSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentTemplate" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::documents::DocumentTemplate),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::DocumentTemplate
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentTemplateStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentTemplateStatus
+                        crate ::metadata::benefitmanagement::DocumentTemplateStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentTemplateType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentTemplateType
+                        crate ::metadata::benefitmanagement::DocumentTemplateType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "DocumentTemplateUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::DocumentTemplateUsageType
+                        crate ::metadata::benefitmanagement::DocumentTemplateUsageType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "actionableeventorchestration")]
         "DocumentType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::documents::DocumentType),
+                    schemars::schema_for!(
+                        crate ::metadata::actionableeventorchestration::DocumentType
+                    ),
                 )
                 .ok()
         }
@@ -9296,29 +9563,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "DpeToRecipeTranslateAbstractMetadataValue" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::batch::DpeToRecipeTranslateAbstractMetadataValue
+                        ::metadata::accountingsubledgergrowthedition::DpeToRecipeTranslateAbstractMetadataValue
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "DripFeedConfigSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::DripFeedConfigSettings
+                        crate ::metadata::fslmpsettingsdeployment::DripFeedConfigSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "DsarPolicy" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DsarPolicy),
+                    schemars::schema_for!(crate ::metadata::dataprivacy::DsarPolicy),
                 )
                 .ok()
         }
@@ -9381,34 +9648,38 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynUiCardElmntActionDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynUiCardElmntActionDef),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "DynUiCardElmntActnDtasrc" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DynUiCardElmntActnDtasrc
+                        crate ::metadata::uiconfig::DynUiCardElmntActionDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
-        "DynUiCardEventActionDef" => {
+        #[cfg(feature = "uiconfig")]
+        "DynUiCardElmntActnDtasrc" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynUiCardEventActionDef),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynUiCardElmntActnDtasrc
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
+        "DynUiCardEventActionDef" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynUiCardEventActionDef
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "uiconfig")]
         "DynUiCardEvntActionDtasrc" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DynUiCardEvntActionDtasrc
+                        crate ::metadata::uiconfig::DynUiCardEvntActionDtasrc
                     ),
                 )
                 .ok()
@@ -9422,142 +9693,164 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commercerlmsubscription")]
         "DynamicFulfillmentOrchestratorSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::DynamicFulfillmentOrchestratorSettings
+                        ::metadata::commercerlmsubscription::DynamicFulfillmentOrchestratorSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "DynamicGantt" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::DynamicGantt),
+                    schemars::schema_for!(
+                        crate ::metadata::fslmpsettingsdeployment::DynamicGantt
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "DynamicGanttSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::DynamicGanttSettings
+                        crate ::metadata::fslmpsettingsdeployment::DynamicGanttSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardActionOpenIn" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DynamicUiCardActionOpenIn
+                        crate ::metadata::uiconfig::DynamicUiCardActionOpenIn
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardActionType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardActionType),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardActionType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardBaseElementType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DynamicUiCardBaseElementType
+                        crate ::metadata::uiconfig::DynamicUiCardBaseElementType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardDataSource" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardDataSource),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardDataSource
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardDatasourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DynamicUiCardDatasourceType
+                        crate ::metadata::uiconfig::DynamicUiCardDatasourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardDefinition" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardDefinition),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardDefinition
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardElementDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardElementDef),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardElementDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardEventDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardEventDef),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardEventDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardEventType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardEventType),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardEventType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardSelectableMode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::DynamicUiCardSelectableMode
+                        crate ::metadata::uiconfig::DynamicUiCardSelectableMode
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardTarget" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardTarget),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardTarget
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardTargetType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardTargetType),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardTargetType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardType),
+                    schemars::schema_for!(crate ::metadata::uiconfig::DynamicUiCardType),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardVariable" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardVariable),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardVariable
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "uiconfig")]
         "DynamicUiCardVersion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::DynamicUiCardVersion),
+                    schemars::schema_for!(
+                        crate ::metadata::uiconfig::DynamicUiCardVersion
+                    ),
                 )
                 .ok()
         }
@@ -9568,25 +9861,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "explainability")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "EASAppType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::explainability::EASAppType),
+                    schemars::schema_for!(
+                        crate ::metadata::b2cloyaltymanagementplus::EASAppType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "ESignatureConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ESignatureConfig),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::ESignatureConfig
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "ESignatureEnvelopeConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ESignatureEnvelopeConfig
+                        crate ::metadata::benefitmanagement::ESignatureEnvelopeConfig
                     ),
                 )
                 .ok()
@@ -9609,16 +9906,18 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "visualization")]
         "EclairGeoData" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::EclairGeoData),
+                    schemars::schema_for!(crate ::metadata::visualization::EclairGeoData),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "visualization")]
         "EclairMap" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::EclairMap))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::visualization::EclairMap),
+                )
                 .ok()
         }
         #[cfg(feature = "settings")]
@@ -9630,36 +9929,37 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "Effect" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::policies::Effect),
+                    schemars::schema_for!(crate ::metadata::enforceomatic::Effect),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "EinsteinAISettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::EinsteinAISettings
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::EinsteinAISettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "caseclassification")]
         "EinsteinAgentSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::EinsteinAgentSettings
+                        crate ::metadata::caseclassification::EinsteinAgentSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "einsteinassistant")]
         "EinsteinAssistantSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::EinsteinAssistantSettings
+                        crate ::metadata::einsteinassistant::EinsteinAssistantSettings
                     ),
                 )
                 .ok()
@@ -9673,11 +9973,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "chatbot")]
         "EinsteinDealInsightsSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::EinsteinDealInsightsSettings
+                        crate ::metadata::chatbot::EinsteinDealInsightsSettings
                     ),
                 )
                 .ok()
@@ -9700,11 +10000,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "agentforceforhealthcloudaddon")]
         "EinsteinGptSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::EinsteinGptSettings
+                        crate
+                        ::metadata::agentforceforhealthcloudaddon::EinsteinGptSettings
                     ),
                 )
                 .ok()
@@ -10039,11 +10340,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "EmbeddedServiceFontSize" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::EmbeddedServiceFontSize
+                        crate ::metadata::liveagent::EmbeddedServiceFontSize
                     ),
                 )
                 .ok()
@@ -10127,11 +10428,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "EmbeddedServiceLiveAgent" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::EmbeddedServiceLiveAgent
+                        crate ::metadata::liveagent::EmbeddedServiceLiveAgent
                     ),
                 )
                 .ok()
@@ -10163,20 +10464,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "EmbeddedServiceQuickAction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::EmbeddedServiceQuickAction
+                        crate ::metadata::liveagent::EmbeddedServiceQuickAction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "EmbeddedServiceQuickActionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::EmbeddedServiceQuickActionType
+                        crate ::metadata::liveagent::EmbeddedServiceQuickActionType
                     ),
                 )
                 .ok()
@@ -10195,20 +10496,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "EmbeddedServiceScenario" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::EmbeddedServiceScenario
+                        crate ::metadata::liveagent::EmbeddedServiceScenario
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "EmergencySettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::EmergencySettings
+                        crate ::metadata::fslmpsettingsdeployment::EmergencySettings
                     ),
                 )
                 .ok()
@@ -10222,17 +10523,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "employeemanagement")]
         "EmployeeDataSyncField" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::EmployeeDataSyncField),
+                    schemars::schema_for!(
+                        crate ::metadata::employeemanagement::EmployeeDataSyncField
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "employeemanagement")]
         "EmployeeDataSyncProfile" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::EmployeeDataSyncProfile),
+                    schemars::schema_for!(
+                        crate ::metadata::employeemanagement::EmployeeDataSyncProfile
+                    ),
                 )
                 .ok()
         }
@@ -10272,11 +10577,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementAggregationType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementAggregationType
+                        crate ::metadata::enablement::EnablementAggregationType
                     ),
                 )
                 .ok()
@@ -10290,169 +10595,169 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementFilterOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementFilterOperator
+                        crate ::metadata::enablement::EnablementFilterOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementMeasureDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementMeasureDefinition
+                        crate ::metadata::enablement::EnablementMeasureDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementMeasureFilterDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementMeasureFilterDefinition
+                        crate ::metadata::enablement::EnablementMeasureFilterDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementMeasureRelatedObjectDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::activation::EnablementMeasureRelatedObjectDefinition
+                        ::metadata::enablement::EnablementMeasureRelatedObjectDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementMeasureSourceObjectDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::activation::EnablementMeasureSourceObjectDefinition
+                        ::metadata::enablement::EnablementMeasureSourceObjectDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementProgramDefinition
+                        crate ::metadata::enablement::EnablementProgramDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramSection" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementProgramSection
+                        crate ::metadata::enablement::EnablementProgramSection
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTask" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementProgramTask
+                        crate ::metadata::enablement::EnablementProgramTask
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTaskCmsContent" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementProgramTaskCmsContent
+                        crate ::metadata::enablement::EnablementProgramTaskCmsContent
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTaskCustomContent" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementProgramTaskCustomContent
+                        crate ::metadata::enablement::EnablementProgramTaskCustomContent
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTaskExercise" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementProgramTaskExercise
+                        crate ::metadata::enablement::EnablementProgramTaskExercise
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTaskExternalContent" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::activation::EnablementProgramTaskExternalContent
+                        ::metadata::enablement::EnablementProgramTaskExternalContent
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTaskFeedbackContent" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::activation::EnablementProgramTaskFeedbackContent
+                        ::metadata::enablement::EnablementProgramTaskFeedbackContent
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTaskMilestone" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnablementProgramTaskMilestone
+                        crate ::metadata::enablement::EnablementProgramTaskMilestone
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnablementProgramTaskMilestoneMeasure" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::activation::EnablementProgramTaskMilestoneMeasure
+                        ::metadata::enablement::EnablementProgramTaskMilestoneMeasure
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnblCompositeMilestoneType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnblCompositeMilestoneType
+                        crate ::metadata::enablement::EnblCompositeMilestoneType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "EnblProgramMeasureStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::EnblProgramMeasureStatus
+                        crate ::metadata::enablement::EnblProgramMeasureStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "enablement")]
         "EnblProgramTaskSubCategory" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::EnblProgramTaskSubCategory
+                        crate ::metadata::enablement::EnblProgramTaskSubCategory
                     ),
                 )
                 .ok()
@@ -10507,10 +10812,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
             serde_json::to_value(schemars::schema_for!(crate ::common::EnforcementType))
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "channels")]
         "EngmtChannelTypeConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::EngmtChannelTypeConfig),
+                    schemars::schema_for!(
+                        crate ::metadata::channels::EngmtChannelTypeConfig
+                    ),
                 )
                 .ok()
         }
@@ -10667,11 +10974,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "explainability")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "EvaluationResult" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::explainability::EvaluationResult
+                        crate ::metadata::b2cloyaltymanagementplus::EvaluationResult
                     ),
                 )
                 .ok()
@@ -10683,18 +10990,18 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "eventlogfile")]
         "EventLogObject" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::EventLogObject),
+                    schemars::schema_for!(crate ::metadata::eventlogfile::EventLogObject),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "eventlogfile")]
         "EventLogObjectSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::EventLogObjectSettings
+                        crate ::metadata::eventlogfile::EventLogObjectSettings
                     ),
                 )
                 .ok()
@@ -10767,19 +11074,23 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "ExecutionPlatformObjectType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::batch::ExecutionPlatformObjectType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::ExecutionPlatformObjectType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "batch")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "ExecutionPlatformType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::batch::ExecutionPlatformType),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::ExecutionPlatformType
+                    ),
                 )
                 .ok()
         }
@@ -10790,28 +11101,31 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "businessrules")]
+        #[cfg(feature = "surveyadvancedfeatures")]
         "ExpFeedbackCollType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::businessrules::ExpFeedbackCollType
+                        crate ::metadata::surveyadvancedfeatures::ExpFeedbackCollType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "ExpectedCashFlowGrouping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ExpectedCashFlowGrouping
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::ExpectedCashFlowGrouping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ExperienceBundle" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::ExperienceBundle),
+                    schemars::schema_for!(
+                        crate ::metadata::communities::ExperienceBundle
+                    ),
                 )
                 .ok()
         }
@@ -10861,20 +11175,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ExperienceResource" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ExperienceResource
+                        crate ::metadata::communities::ExperienceResource
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ExperienceResources" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ExperienceResources
+                        crate ::metadata::communities::ExperienceResources
                     ),
                 )
                 .ok()
@@ -10886,39 +11200,42 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "explainability")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ExplainabilityActionDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::explainability::ExplainabilityActionDefinition
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ExplainabilityActionDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "explainability")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ExplainabilityActionVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::explainability::ExplainabilityActionVersion
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ExplainabilityActionVersion
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExplainabilityMessageTemplateTokenMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::decisions::ExplainabilityMessageTemplateTokenMapping
+                        ::metadata::b2bloyaltymanagement::ExplainabilityMessageTemplateTokenMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "explainability")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ExplainabilityMsgTemplate" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::explainability::ExplainabilityMsgTemplate
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ExplainabilityMsgTemplate
                     ),
                 )
                 .ok()
@@ -10933,162 +11250,175 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetAdvancedCondition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetAdvancedCondition
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetAdvancedCondition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetAggregation" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetAggregation
+                        crate ::metadata::b2bloyaltymanagement::ExpressionSetAggregation
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetAssignment" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetAssignment
+                        crate ::metadata::b2bloyaltymanagement::ExpressionSetAssignment
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetConditionCriteria" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetConditionCriteria
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetConditionCriteria
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetConditionExpression" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetConditionExpression
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetConditionExpression
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetCustomElement" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetCustomElement
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetCustomElement
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetDecisionTable" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetDecisionTable
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetDecisionTable
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "ExpressionSetDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetDefinition
+                        crate ::metadata::advanceddecisiontable::ExpressionSetDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetDefinitionVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetDefinitionVersion
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetDefinitionVersion
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetElementParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetElementParameter
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetElementParameter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ExpressionSetMessageToken" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetMessageToken
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ExpressionSetMessageToken
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "businessrulesengine")]
         "ExpressionSetObjectAlias" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetObjectAlias
+                        crate ::metadata::businessrulesengine::ExpressionSetObjectAlias
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "businessrulesengine")]
         "ExpressionSetObjectAliasField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetObjectAliasField
+                        crate
+                        ::metadata::businessrulesengine::ExpressionSetObjectAliasField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetStep" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::ExpressionSetStep),
+                    schemars::schema_for!(
+                        crate ::metadata::b2bloyaltymanagement::ExpressionSetStep
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "explainability")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ExpressionSetStepType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::explainability::ExpressionSetStepType
+                        crate ::metadata::b2cloyaltymanagementplus::ExpressionSetStepType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetSubExpression" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetSubExpression
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetSubExpression
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetVariable" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetVariable
+                        crate ::metadata::b2bloyaltymanagement::ExpressionSetVariable
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpressionSetVariableField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpressionSetVariableField
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpressionSetVariableField
                     ),
                 )
                 .ok()
@@ -11100,63 +11430,60 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpsSetAggregationFunction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetAggregationFunction
+                        crate
+                        ::metadata::b2bloyaltymanagement::ExpsSetAggregationFunction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpsSetConditionOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetConditionOperator
+                        crate ::metadata::b2bloyaltymanagement::ExpsSetConditionOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "common")]
         "ExpsSetDataType" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::ExpsSetDataType),
-                )
+            serde_json::to_value(schemars::schema_for!(crate ::common::ExpsSetDataType))
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "ExpsSetExecutionMode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetExecutionMode
+                        crate ::metadata::advanceddecisiontable::ExpsSetExecutionMode
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "ExpsSetExecutionScale" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetExecutionScale
+                        crate ::metadata::advanceddecisiontable::ExpsSetExecutionScale
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "common")]
         "ExpsSetInterfaceSourceType" => {
             serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetInterfaceSourceType
-                    ),
+                    schemars::schema_for!(crate ::common::ExpsSetInterfaceSourceType),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "businessrulesengine")]
         "ExpsSetObjectDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetObjectDataType
+                        crate ::metadata::businessrulesengine::ExpsSetObjectDataType
                     ),
                 )
                 .ok()
@@ -11168,57 +11495,65 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpsSetStatus" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::ExpsSetStatus),
+                    schemars::schema_for!(
+                        crate ::metadata::b2bloyaltymanagement::ExpsSetStatus
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpsSetStepType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::ExpsSetStepType),
+                    schemars::schema_for!(
+                        crate ::metadata::b2bloyaltymanagement::ExpsSetStepType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "ExpsSetType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::ExpsSetType),
+                    schemars::schema_for!(
+                        crate ::metadata::advanceddecisiontable::ExpsSetType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "ExpsSetUsageSubtype" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetUsageSubtype
+                        crate ::metadata::advanceddecisiontable::ExpsSetUsageSubtype
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpsSetValueType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::decisions::ExpsSetValueType),
+                    schemars::schema_for!(
+                        crate ::metadata::b2bloyaltymanagement::ExpsSetValueType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpsSetVariableLookupType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetVariableLookupType
+                        crate ::metadata::b2bloyaltymanagement::ExpsSetVariableLookupType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ExpsSetVariableType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ExpsSetVariableType
+                        crate ::metadata::b2bloyaltymanagement::ExpsSetVariableType
                     ),
                 )
                 .ok()
@@ -11259,10 +11594,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "ExtendedAttributeType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ExtendedAttributeType),
+                    schemars::schema_for!(
+                        crate ::metadata::globalconsent::ExtendedAttributeType
+                    ),
                 )
                 .ok()
         }
@@ -11284,18 +11621,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "ExtendedFieldType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ExtendedFieldType),
+                    schemars::schema_for!(
+                        crate ::metadata::globalconsent::ExtendedFieldType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "integration")]
+        #[cfg(feature = "highscaleorders")]
         "ExtensionPointName" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::integration::ExtensionPointName
+                        crate ::metadata::highscaleorders::ExtensionPointName
                     ),
                 )
                 .ok()
@@ -11534,20 +11873,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "externalapps")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "ExternalStoragePrvdConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::externalapps::ExternalStoragePrvdConfig
+                        crate
+                        ::metadata::genaiassessmentquestions::ExternalStoragePrvdConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "admissionsconnectuser")]
         "ExternalTrackingVendor" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::ExternalTrackingVendor
+                        crate ::metadata::admissionsconnectuser::ExternalTrackingVendor
                     ),
                 )
                 .ok()
@@ -12007,11 +12347,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "scheduling")]
+        #[cfg(feature = "fieldservicemobileextension")]
         "FieldServiceMobileExtension" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::scheduling::FieldServiceMobileExtension
+                        crate
+                        ::metadata::fieldservicemobileextension::FieldServiceMobileExtension
                     ),
                 )
                 .ok()
@@ -12251,11 +12592,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "financialservices")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "FinancialPortfolioUiConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::financialservices::FinancialPortfolioUiConfig
+                        crate
+                        ::metadata::einsteinforfinancialservices::FinancialPortfolioUiConfig
                     ),
                 )
                 .ok()
@@ -12278,37 +12620,41 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "FlexcardDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::FlexcardDefinition
+                        crate ::metadata::interactionplatformpilot::FlexcardDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "FlexcardPropertySetConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::FlexcardPropertySetConfig
+                        crate
+                        ::metadata::interactionplatformpilot::FlexcardPropertySetConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "FlexcardStatePropertySetConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::FlexcardStatePropertySetConfig
+                        crate
+                        ::metadata::interactionplatformpilot::FlexcardStatePropertySetConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "FlexcardType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::omnistudio::FlexcardType),
+                    schemars::schema_for!(
+                        crate ::metadata::interactionplatformpilot::FlexcardType
+                    ),
                 )
                 .ok()
         }
@@ -13835,20 +14181,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "ForecastFrequency" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ForecastFrequency
+                        crate ::metadata::embeddedaiformfg::ForecastFrequency
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "embeddedaiformfg")]
         "ForecastPeriodGroupStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::ForecastPeriodGroupStatus
+                        crate ::metadata::embeddedaiformfg::ForecastPeriodGroupStatus
                     ),
                 )
                 .ok()
@@ -14029,10 +14375,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
         "FormFactor" => {
             serde_json::to_value(schemars::schema_for!(crate ::common::FormFactor)).ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "FormInputType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::FormInputType),
+                    schemars::schema_for!(crate ::metadata::dataprivacy::FormInputType),
                 )
                 .ok()
         }
@@ -14043,10 +14389,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "FormulaFilterType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::marketing::FormulaFilterType),
+                    schemars::schema_for!(
+                        crate ::metadata::communities::FormulaFilterType
+                    ),
                 )
                 .ok()
         }
@@ -14059,22 +14407,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "FormulaType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::FormulaType),
+                    schemars::schema_for!(
+                        crate ::metadata::embeddedaiformfg::FormulaType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "FuelType" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::FuelType))
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::FuelType
+                    ),
+                )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "FuelTypeSustnUom" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::FuelTypeSustnUom),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::FuelTypeSustnUom
+                    ),
                 )
                 .ok()
         }
@@ -14219,34 +14575,36 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "ai")]
+        #[cfg(feature = "unifiedsummary")]
         "GenComputingSummaryDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::ai::GenComputingSummaryDef),
-                )
-                .ok()
-        }
-        #[cfg(feature = "servicecatalog")]
-        "GenOpAgentConfig" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::GenOpAgentConfig
+                        crate ::metadata::unifiedsummary::GenComputingSummaryDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
-        "GenOpFeature" => {
+        #[cfg(feature = "serviceplanner")]
+        "GenOpAgentConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::servicecatalog::GenOpFeature),
+                    schemars::schema_for!(
+                        crate ::metadata::serviceplanner::GenOpAgentConfig
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "serviceplanner")]
+        "GenOpFeature" => {
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::serviceplanner::GenOpFeature),
+                )
+                .ok()
+        }
+        #[cfg(feature = "serviceplanner")]
         "GenOpPlanEligibilityConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::GenOpPlanEligibilityConfig
+                        crate ::metadata::serviceplanner::GenOpPlanEligibilityConfig
                     ),
                 )
                 .ok()
@@ -14258,27 +14616,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "GeneralConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::GeneralConfig),
-                )
-                .ok()
-        }
-        #[cfg(feature = "settings")]
-        "GeneralConfigSettings" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::GeneralConfigSettings
+                        crate ::metadata::fslmpsettingsdeployment::GeneralConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
+        "GeneralConfigSettings" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::fslmpsettingsdeployment::GeneralConfigSettings
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "benefitmanagement")]
         "GenerationMechanism" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::GenerationMechanism
+                        crate ::metadata::benefitmanagement::GenerationMechanism
                     ),
                 )
                 .ok()
@@ -14301,60 +14661,66 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "GeocodeSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::GeocodeSettings
+                        crate ::metadata::fslmpsettingsdeployment::GeocodeSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "GlblConsentMgmtConsentType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::GlblConsentMgmtConsentType
+                        crate ::metadata::globalconsent::GlblConsentMgmtConsentType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "GlobalConsentDefinition" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::GlobalConsentDefinition),
+                    schemars::schema_for!(
+                        crate ::metadata::globalconsent::GlobalConsentDefinition
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "GlobalConsentExtendedAttribute" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::GlobalConsentExtendedAttribute
+                        crate ::metadata::globalconsent::GlobalConsentExtendedAttribute
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "GlobalConsentManagementLayout" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::GlobalConsentManagementLayout
+                        crate ::metadata::globalconsent::GlobalConsentManagementLayout
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "GlobalConsentPurpose" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::GlobalConsentPurpose),
+                    schemars::schema_for!(
+                        crate ::metadata::globalconsent::GlobalConsentPurpose
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "globalconsent")]
         "GlobalConsentStatus" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::GlobalConsentStatus),
+                    schemars::schema_for!(
+                        crate ::metadata::globalconsent::GlobalConsentStatus
+                    ),
                 )
                 .ok()
         }
@@ -14449,11 +14815,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "crmuser")]
         "HighVelocitySalesSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::HighVelocitySalesSettings
+                        crate ::metadata::crmuser::HighVelocitySalesSettings
                     ),
                 )
                 .ok()
@@ -14524,28 +14890,39 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "IPackageVersion1GP" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::IPackageVersion1GP),
+                    schemars::schema_for!(
+                        crate ::packaging::versions::IPackageVersion1GP
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "IPackageVersion2GP" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::IPackageVersion2GP),
+                    schemars::schema_for!(
+                        crate ::packaging::versions::IPackageVersion2GP
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "actionableeventorchestration")]
         "Icon" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::Icon)).ok()
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::actionableeventorchestration::Icon
+                    ),
+                )
+                .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "actionableeventorchestration")]
         "IconUsageType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::IconUsageType),
+                    schemars::schema_for!(
+                        crate ::metadata::actionableeventorchestration::IconUsageType
+                    ),
                 )
                 .ok()
         }
@@ -14618,11 +14995,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "identity")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "IdentityRsolDataSyncDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::identity::IdentityRsolDataSyncDef
+                        crate
+                        ::metadata::einsteinforfinancialservices::IdentityRsolDataSyncDef
                     ),
                 )
                 .ok()
@@ -14646,11 +15024,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "identity")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "IdentityVerificationProcDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::identity::IdentityVerificationProcDef
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::IdentityVerificationProcDef
                     ),
                 )
                 .ok()
@@ -14702,11 +15081,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "identity")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "IdentityVerificationSearchLayoutType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::identity::IdentityVerificationSearchLayoutType
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::IdentityVerificationSearchLayoutType
                     ),
                 )
                 .ok()
@@ -14761,11 +15141,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "networksecurity")]
+        #[cfg(feature = "mutualauthentication")]
         "InboundCertificate" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::networksecurity::InboundCertificate
+                        crate ::metadata::mutualauthentication::InboundCertificate
                     ),
                 )
                 .ok()
@@ -14806,20 +15186,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commercerlmsubscription")]
         "IncludeEstTaxInQuoteCPQSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IncludeEstTaxInQuoteCPQSettings
+                        crate
+                        ::metadata::commercerlmsubscription::IncludeEstTaxInQuoteCPQSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "revsubscriptionmanagement")]
         "IncludeEstTaxInQuoteSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IncludeEstTaxInQuoteSettings
+                        crate
+                        ::metadata::revsubscriptionmanagement::IncludeEstTaxInQuoteSettings
                     ),
                 )
                 .ok()
@@ -14836,21 +15218,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "automotivedealeressentials")]
         "IndustriesAutomotiveSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesAutomotiveSettings
+                        crate
+                        ::metadata::automotivedealeressentials::IndustriesAutomotiveSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "channelpartnerinventory")]
         "IndustriesChannelPartnerInventorySettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::IndustriesChannelPartnerInventorySettings
+                        ::metadata::channelpartnerinventory::IndustriesChannelPartnerInventorySettings
                     ),
                 )
                 .ok()
@@ -14865,30 +15248,32 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "assetconnectedservices")]
         "IndustriesConnectedServiceSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::IndustriesConnectedServiceSettings
+                        ::metadata::assetconnectedservices::IndustriesConnectedServiceSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commercerlmsubscription")]
         "IndustriesConstraintsSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesConstraintsSettings
+                        crate
+                        ::metadata::commercerlmsubscription::IndustriesConstraintsSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "actionableeventorchestration")]
         "IndustriesContextSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesContextSettings
+                        crate
+                        ::metadata::actionableeventorchestration::IndustriesContextSettings
                     ),
                 )
                 .ok()
@@ -14912,29 +15297,32 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "actionableeventorchestration")]
         "IndustriesEventOrchSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesEventOrchSettings
+                        crate
+                        ::metadata::actionableeventorchestration::IndustriesEventOrchSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "industriesfieldservice")]
         "IndustriesFieldServiceSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesFieldServiceSettings
+                        crate
+                        ::metadata::industriesfieldservice::IndustriesFieldServiceSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "IndustriesGamificationSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesGamificationSettings
+                        crate
+                        ::metadata::b2bloyaltymanagement::IndustriesGamificationSettings
                     ),
                 )
                 .ok()
@@ -14948,20 +15336,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "IndustriesLoyaltySettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesLoyaltySettings
+                        crate ::metadata::b2bloyaltymanagement::IndustriesLoyaltySettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "IndustriesLsCommercialSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesLsCommercialSettings
+                        crate
+                        ::metadata::genaiassessmentquestions::IndustriesLsCommercialSettings
                     ),
                 )
                 .ok()
@@ -14975,11 +15364,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fleetmanagement")]
         "IndustriesManufacturingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesManufacturingSettings
+                        crate
+                        ::metadata::fleetmanagement::IndustriesManufacturingSettings
                     ),
                 )
                 .ok()
@@ -14993,30 +15383,31 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "actionableeventorchestration")]
         "IndustriesMfgSampleManagementSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::IndustriesMfgSampleManagementSettings
+                        ::metadata::actionableeventorchestration::IndustriesMfgSampleManagementSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "brokerage")]
         "IndustriesPricingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesPricingSettings
+                        crate ::metadata::brokerage::IndustriesPricingSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commercerlmsubscription")]
         "IndustriesRatingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesRatingSettings
+                        crate
+                        ::metadata::commercerlmsubscription::IndustriesRatingSettings
                     ),
                 )
                 .ok()
@@ -15049,21 +15440,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "globalpromotionsmgmtbasic")]
         "IndustriesUnifiedPromotionsSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::IndustriesUnifiedPromotionsSettings
+                        ::metadata::globalpromotionsmgmtbasic::IndustriesUnifiedPromotionsSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "insurancebrokerage")]
         "IndustriesUsageSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::IndustriesUsageSettings
+                        crate ::metadata::insurancebrokerage::IndustriesUsageSettings
                     ),
                 )
                 .ok()
@@ -15075,90 +15466,94 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "associationengine")]
         "InsBillingConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::industries::InsBillingConfig),
+                    schemars::schema_for!(
+                        crate ::metadata::associationengine::InsBillingConfig
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "brokerage")]
         "InsPlcyCoverageSpecConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsPlcyCoverageSpecConfig
+                        crate ::metadata::brokerage::InsPlcyCoverageSpecConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "digitalinsuranceclaimmanagement")]
         "InsPlcyLimitConsumptionRule" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsPlcyLimitConsumptionRule
+                        crate
+                        ::metadata::digitalinsuranceclaimmanagement::InsPlcyLimitConsumptionRule
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "insurancebrokerage")]
         "InsPlcyLineOfBusConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsPlcyLineOfBusConfig
+                        crate ::metadata::insurancebrokerage::InsPlcyLineOfBusConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "contextservice")]
         "InsPolicyLifecycleConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsPolicyLifecycleConfig
+                        crate ::metadata::contextservice::InsPolicyLifecycleConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "contextservice")]
         "InsPolicyLifecycleProcess" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsPolicyLifecycleProcess
+                        crate ::metadata::contextservice::InsPolicyLifecycleProcess
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "insurancebrokerage")]
         "InsPolicyManagementConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsPolicyManagementConfig
+                        crate ::metadata::insurancebrokerage::InsPolicyManagementConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "insurancebrokerage")]
         "InsRatePlanCmsnConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsRatePlanCmsnConfig
+                        crate ::metadata::insurancebrokerage::InsRatePlanCmsnConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "insurancebrokerage")]
         "InsRatePlanCmsnConfigCalcType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsRatePlanCmsnConfigCalcType
+                        crate
+                        ::metadata::insurancebrokerage::InsRatePlanCmsnConfigCalcType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "insurancebrokerage")]
         "InsRatePlanTypeConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::InsRatePlanTypeConfig
+                        crate ::metadata::insurancebrokerage::InsRatePlanTypeConfig
                     ),
                 )
                 .ok()
@@ -15241,99 +15636,111 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "integration")]
+        #[cfg(feature = "easytrialheaderallowed")]
         "IntegArtifactDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::integration::IntegArtifactDef
+                        crate ::metadata::easytrialheaderallowed::IntegArtifactDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "identity")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "IntegrationDataObjectType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::identity::IntegrationDataObjectType
+                        crate
+                        ::metadata::einsteinforfinancialservices::IntegrationDataObjectType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "identity")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "IntegrationDataProcessorType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::identity::IntegrationDataProcessorType
+                        crate
+                        ::metadata::einsteinforfinancialservices::IntegrationDataProcessorType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "identity")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "IntegrationDataStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::identity::IntegrationDataStatus
+                        crate
+                        ::metadata::einsteinforfinancialservices::IntegrationDataStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "IntegrationProcdDefElmnt" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::IntegrationProcdDefElmnt
+                        crate
+                        ::metadata::interactionplatformpilot::IntegrationProcdDefElmnt
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "IntegrationProcdDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::IntegrationProcdDefinition
+                        crate
+                        ::metadata::interactionplatformpilot::IntegrationProcdDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "IntegrationProcedureElementPropertySetConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::omnistudio::IntegrationProcedureElementPropertySetConfig
+                        ::metadata::interactionplatformpilot::IntegrationProcedureElementPropertySetConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "interactionplatformpilot")]
         "IntegrationProcedurePropertySetConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::omnistudio::IntegrationProcedurePropertySetConfig
+                        ::metadata::interactionplatformpilot::IntegrationProcedurePropertySetConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "IntegrationProviderAttr" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::IntegrationProviderAttr),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::IntegrationProviderAttr
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "IntegrationProviderDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::IntegrationProviderDef),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::IntegrationProviderDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "actionableeventorchestration")]
         "InterestTaggingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::InterestTaggingSettings
+                        crate
+                        ::metadata::actionableeventorchestration::InterestTaggingSettings
                     ),
                 )
                 .ok()
@@ -15347,11 +15754,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "revsubscriptionmanagement")]
         "InvLatePymntRiskCalcSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::InvLatePymntRiskCalcSettings
+                        crate
+                        ::metadata::revsubscriptionmanagement::InvLatePymntRiskCalcSettings
                     ),
                 )
                 .ok()
@@ -15374,29 +15782,31 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "inventoryallocation")]
         "InventoryAllocationSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::InventoryAllocationSettings
+                        crate
+                        ::metadata::inventoryallocation::InventoryAllocationSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "inventoryreplenishment")]
         "InventoryReplenishmentSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::InventoryReplenishmentSettings
+                        crate
+                        ::metadata::inventoryreplenishment::InventoryReplenishmentSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "b2bcommerce")]
         "InventorySettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::InventorySettings
+                        crate ::metadata::b2bcommerce::InventorySettings
                     ),
                 )
                 .ok()
@@ -15523,17 +15933,17 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "Keyword" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::Keyword),
+                    schemars::schema_for!(crate ::metadata::communities::Keyword),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "KeywordList" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::KeywordList),
+                    schemars::schema_for!(crate ::metadata::communities::KeywordList),
                 )
                 .ok()
         }
@@ -15701,20 +16111,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "eanducoretimesheetservice")]
         "LaborCostOptimCrewMgmtSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::LaborCostOptimCrewMgmtSettings
+                        crate
+                        ::metadata::eanducoretimesheetservice::LaborCostOptimCrewMgmtSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "eanducoretimesheetservice")]
         "LaborCostOptimizationSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::LaborCostOptimizationSettings
+                        crate
+                        ::metadata::eanducoretimesheetservice::LaborCostOptimizationSettings
                     ),
                 )
                 .ok()
@@ -15732,12 +16144,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commercerlmsubscription")]
         "LargeQuotesandOrdersForRlmSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::LargeQuotesandOrdersForRlmSettings
+                        ::metadata::commercerlmsubscription::LargeQuotesandOrdersForRlmSettings
                     ),
                 )
                 .ok()
@@ -15827,26 +16239,28 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "educationcloud")]
         "LearningAchievementConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::LearningAchievementConfig
+                        crate ::metadata::educationcloud::LearningAchievementConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "educationcloud")]
         "LearningAchievementType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::LearningAchievementType),
+                    schemars::schema_for!(
+                        crate ::metadata::educationcloud::LearningAchievementType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "enablement")]
         "LearningItemType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::LearningItemType),
+                    schemars::schema_for!(crate ::metadata::enablement::LearningItemType),
                 )
                 .ok()
         }
@@ -15891,63 +16305,68 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "permissions")]
         "LicenseDefinition" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::LicenseDefinition),
+                    schemars::schema_for!(
+                        crate ::metadata::permissions::LicenseDefinition
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "permissions")]
         "LicensedCustomPermissions" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::LicensedCustomPermissions
+                        crate ::metadata::permissions::LicensedCustomPermissions
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "licensingsettings")]
         "LicensingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::LicensingSettings
+                        crate ::metadata::licensingsettings::LicensingSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciAssignmentLevel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciAssignmentLevel
+                        crate
+                        ::metadata::industriesunifiedinventory::LifeSciAssignmentLevel
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciCategoryType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciCategoryType
+                        crate ::metadata::industriesunifiedinventory::LifeSciCategoryType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciConfigAssignment" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciConfigAssignment
+                        crate
+                        ::metadata::industriesunifiedinventory::LifeSciConfigAssignment
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciConfigCategory" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciConfigCategory
+                        crate
+                        ::metadata::industriesunifiedinventory::LifeSciConfigCategory
                     ),
                 )
                 .ok()
@@ -15961,38 +16380,41 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciConfigCategoryType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciConfigCategoryType
+                        crate
+                        ::metadata::industriesunifiedinventory::LifeSciConfigCategoryType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciConfigFieldDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciConfigFieldDataType
+                        crate
+                        ::metadata::industriesunifiedinventory::LifeSciConfigFieldDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciConfigFieldValue" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciConfigFieldValue
+                        crate
+                        ::metadata::industriesunifiedinventory::LifeSciConfigFieldValue
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "lifesciences")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "LifeSciConfigRecord" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::lifesciences::LifeSciConfigRecord
+                        crate ::metadata::industriesunifiedinventory::LifeSciConfigRecord
                     ),
                 )
                 .ok()
@@ -16181,99 +16603,99 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatAgentConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatAgentConfig
+                        crate ::metadata::liveagent::LiveChatAgentConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButton" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::servicecloud::LiveChatButton),
+                    schemars::schema_for!(crate ::metadata::liveagent::LiveChatButton),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButtonDeployments" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatButtonDeployments
+                        crate ::metadata::liveagent::LiveChatButtonDeployments
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButtonInviteEndPosition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatButtonInviteEndPosition
+                        crate ::metadata::liveagent::LiveChatButtonInviteEndPosition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButtonInviteStartPosition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatButtonInviteStartPosition
+                        crate ::metadata::liveagent::LiveChatButtonInviteStartPosition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButtonPresentation" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatButtonPresentation
+                        crate ::metadata::liveagent::LiveChatButtonPresentation
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButtonRoutingType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatButtonRoutingType
+                        crate ::metadata::liveagent::LiveChatButtonRoutingType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButtonSkills" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatButtonSkills
+                        crate ::metadata::liveagent::LiveChatButtonSkills
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatButtonType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatButtonType
+                        crate ::metadata::liveagent::LiveChatButtonType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatDeployment" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatDeployment
+                        crate ::metadata::liveagent::LiveChatDeployment
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "LiveChatDeploymentDomainWhitelist" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::LiveChatDeploymentDomainWhitelist
+                        crate ::metadata::liveagent::LiveChatDeploymentDomainWhitelist
                     ),
                 )
                 .ok()
@@ -16287,19 +16709,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "LiveMessageSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::LiveMessageSettings
+                        crate
+                        ::metadata::agentforceforpartnersonwhatsapp::LiveMessageSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "LocalMlDomain" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::LocalMlDomain),
+                    schemars::schema_for!(crate ::metadata::chatbot::LocalMlDomain),
                 )
                 .ok()
         }
@@ -16310,10 +16733,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "educationcloud")]
         "LocationUse" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::LocationUse),
+                    schemars::schema_for!(crate ::metadata::educationcloud::LocationUse),
                 )
                 .ok()
         }
@@ -16349,15 +16772,17 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "apex")]
         "LogType" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::LogType))
+            serde_json::to_value(schemars::schema_for!(crate ::metadata::apex::LogType))
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "LogicSettings" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::LogicSettings),
+                    schemars::schema_for!(
+                        crate ::metadata::fslmpsettingsdeployment::LogicSettings
+                    ),
                 )
                 .ok()
         }
@@ -16398,191 +16823,203 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcActParamOper" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcActParamOper
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyPgmProcActParamOper
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcActParamType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcActParamType
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyPgmProcActParamType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcActionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcActionType
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyPgmProcActionType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcCondOperator" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcCondOperator
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyPgmProcCondOperator
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcCondType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcCondType
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyPgmProcCondType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcCrudActType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcCrudActType
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyPgmProcCrudActType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcExecutionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcExecutionType
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyPgmProcExecutionType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcParmDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcParmDataType
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyPgmProcParmDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcParmType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcParmType
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyPgmProcParmType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcRuleStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcRuleStatus
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyPgmProcRuleStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcRuleType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcRuleType
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyPgmProcRuleType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyPgmProcStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyPgmProcStatus
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyPgmProcStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcess" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyProgramProcess
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyProgramProcess
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcessAction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyProgramProcessAction
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyProgramProcessAction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcessActionParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyProgramProcessActionParameter
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyProgramProcessActionParameter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcessCondition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyProgramProcessCondition
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyProgramProcessCondition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcessConditionFilterCriteria" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::loyalty::LoyaltyProgramProcessConditionFilterCriteria
+                        ::metadata::b2bloyaltymanagement::LoyaltyProgramProcessConditionFilterCriteria
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcessParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyProgramProcessParameter
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyProgramProcessParameter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcessRule" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyProgramProcessRule
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyProgramProcessRule
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramProcessRuleStepMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::loyalty::LoyaltyProgramProcessRuleStepMapping
+                        crate
+                        ::metadata::b2bloyaltymanagement::LoyaltyProgramProcessRuleStepMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "loyalty")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "LoyaltyProgramSetup" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::loyalty::LoyaltyProgramSetup),
+                    schemars::schema_for!(
+                        crate ::metadata::b2bloyaltymanagement::LoyaltyProgramSetup
+                    ),
                 )
                 .ok()
         }
@@ -16616,11 +17053,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "MDFolderForArtifactOptions" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::MDFolderForArtifactOptions
+                        crate ::packaging::versions::MDFolderForArtifactOptions
                     ),
                 )
                 .ok()
@@ -16704,10 +17141,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "email")]
         "MailAppOwaWhitelist" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::MailAppOwaWhitelist),
+                    schemars::schema_for!(crate ::metadata::email::MailAppOwaWhitelist),
                 )
                 .ok()
         }
@@ -16773,12 +17210,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "managedcontent")]
+        #[cfg(feature = "communities")]
         "ManagedTopics" => {
             serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::metadata::managedcontent::ManagedTopics
-                    ),
+                    schemars::schema_for!(crate ::metadata::communities::ManagedTopics),
                 )
                 .ok()
         }
@@ -16789,11 +17224,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "MapReportSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::MapReportSettings
+                        crate ::metadata::fslmpsettingsdeployment::MapReportSettings
                     ),
                 )
                 .ok()
@@ -16812,11 +17247,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "fieldmappings")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "MappingBehaviorType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::fieldmappings::MappingBehaviorType
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::MappingBehaviorType
                     ),
                 )
                 .ok()
@@ -16828,11 +17264,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "objectmappings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "MappingUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::objectmappings::MappingUsageType
+                        crate ::metadata::embeddedaiformfg::MappingUsageType
                     ),
                 )
                 .ok()
@@ -16878,29 +17314,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "marketingappextaction")]
         "MarketingAppExtAction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::MarketingAppExtAction
+                        crate ::metadata::marketingappextaction::MarketingAppExtAction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "pardotadvanced")]
         "MarketingAppExtActivity" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::MarketingAppExtActivity
+                        crate ::metadata::pardotadvanced::MarketingAppExtActivity
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "marketingappextaction")]
         "MarketingAppExtension" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::MarketingAppExtension
+                        crate ::metadata::marketingappextaction::MarketingAppExtension
                     ),
                 )
                 .ok()
@@ -17037,65 +17473,70 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "mediacloud")]
         "MediaAdSalesSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::MediaAdSalesSettings
+                        crate ::metadata::mediacloud::MediaAdSalesSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "mediacloud")]
         "MediaAgentSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::MediaAgentSettings
+                        crate ::metadata::mediacloud::MediaAgentSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "stages")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "MeetingPlaybookDefPermSet" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::stages::MeetingPlaybookDefPermSet
+                        crate
+                        ::metadata::einsteinforfinancialservices::MeetingPlaybookDefPermSet
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "stages")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "MeetingPlaybookDefStage" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::stages::MeetingPlaybookDefStage
+                        crate
+                        ::metadata::einsteinforfinancialservices::MeetingPlaybookDefStage
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "stages")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "MeetingPlaybookDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::stages::MeetingPlaybookDefinition
+                        crate
+                        ::metadata::einsteinforfinancialservices::MeetingPlaybookDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "stages")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "MeetingPlaybookStageTextType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::stages::MeetingPlaybookStageTextType
+                        crate
+                        ::metadata::einsteinforfinancialservices::MeetingPlaybookStageTextType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "stages")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "MeetingPlaybookStageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::stages::MeetingPlaybookStageType
+                        crate
+                        ::metadata::einsteinforfinancialservices::MeetingPlaybookStageType
                     ),
                 )
                 .ok()
@@ -17309,17 +17750,19 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "MetadataPackage" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::MetadataPackage),
+                    schemars::schema_for!(crate ::packaging::versions::MetadataPackage),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packageversions")]
         "MetadataPackageVersion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::MetadataPackageVersion),
+                    schemars::schema_for!(
+                        crate ::packaging::versions::MetadataPackageVersion
+                    ),
                 )
                 .ok()
         }
@@ -17330,47 +17773,47 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "embeddedaiformfg")]
         "MfgProgramTemplate" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::MfgProgramTemplate
+                        crate ::metadata::embeddedaiformfg::MfgProgramTemplate
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "embeddedaiformfg")]
         "MfgProgramTemplateItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::MfgProgramTemplateItem
+                        crate ::metadata::embeddedaiformfg::MfgProgramTemplateItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "embeddedaiformfg")]
         "MfgProgramTemplateStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::MfgProgramTemplateStatus
+                        crate ::metadata::embeddedaiformfg::MfgProgramTemplateStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "embeddedaiformfg")]
         "MfgProgramTransformationType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::MfgProgramTransformationType
+                        crate ::metadata::embeddedaiformfg::MfgProgramTransformationType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "mfgserviceconsole")]
         "MfgServiceConsoleSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::MfgServiceConsoleSettings
+                        crate ::metadata::mfgserviceconsole::MfgServiceConsoleSettings
                     ),
                 )
                 .ok()
@@ -17608,9 +18051,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "ai")]
+        #[cfg(feature = "chatbot")]
         "MlDomain" => {
-            serde_json::to_value(schemars::schema_for!(crate ::metadata::ai::MlDomain))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::chatbot::MlDomain),
+                )
                 .ok()
         }
         #[cfg(feature = "ai")]
@@ -17620,14 +18065,17 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "chatbot")]
         "MlIntent" => {
-            serde_json::to_value(schemars::schema_for!(crate ::common::MlIntent)).ok()
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::chatbot::MlIntent),
+                )
+                .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "chatbot")]
         "MlIntentUtterance" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::common::MlIntentUtterance),
+                    schemars::schema_for!(crate ::metadata::chatbot::MlIntentUtterance),
                 )
                 .ok()
         }
@@ -17687,32 +18135,41 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "chatbot")]
         "MlRelatedIntent" => {
-            serde_json::to_value(schemars::schema_for!(crate ::common::MlRelatedIntent))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::chatbot::MlRelatedIntent),
+                )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "chatbot")]
         "MlSlotClass" => {
-            serde_json::to_value(schemars::schema_for!(crate ::common::MlSlotClass)).ok()
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::chatbot::MlSlotClass),
+                )
+                .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "chatbot")]
         "MlSlotClassDataType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::common::MlSlotClassDataType),
+                    schemars::schema_for!(crate ::metadata::chatbot::MlSlotClassDataType),
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "chatbot")]
         "MlSlotClassExtractionType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::common::MlSlotClassExtractionType),
+                    schemars::schema_for!(
+                        crate ::metadata::chatbot::MlSlotClassExtractionType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "chatbot")]
         "MlSlotClassValue" => {
-            serde_json::to_value(schemars::schema_for!(crate ::common::MlSlotClassValue))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::chatbot::MlSlotClassValue),
+                )
                 .ok()
         }
         #[cfg(feature = "mobilesecurity")]
@@ -17814,36 +18271,36 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ModeratedEntityField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ModeratedEntityField
+                        crate ::metadata::communities::ModeratedEntityField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ModerationRule" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::ModerationRule),
+                    schemars::schema_for!(crate ::metadata::communities::ModerationRule),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ModerationRuleAction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ModerationRuleAction
+                        crate ::metadata::communities::ModerationRuleAction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ModerationRuleType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ModerationRuleType
+                        crate ::metadata::communities::ModerationRuleType
                     ),
                 )
                 .ok()
@@ -17866,11 +18323,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "stages")]
+        #[cfg(feature = "einsteinforfinancialservices")]
         "MtgPlbkDefStgCapability" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::stages::MtgPlbkDefStgCapability
+                        crate
+                        ::metadata::einsteinforfinancialservices::MtgPlbkDefStgCapability
                     ),
                 )
                 .ok()
@@ -17959,47 +18417,53 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NavigationLinkSet" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::NavigationLinkSet
+                        crate ::metadata::communities::NavigationLinkSet
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "navigation")]
+        #[cfg(feature = "communities")]
         "NavigationMenu" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::navigation::NavigationMenu),
+                    schemars::schema_for!(crate ::metadata::communities::NavigationMenu),
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "communities")]
         "NavigationMenuItem" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::common::NavigationMenuItem),
+                    schemars::schema_for!(
+                        crate ::metadata::communities::NavigationMenuItem
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "communities")]
         "NavigationMenuItemBranding" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::common::NavigationMenuItemBranding),
+                    schemars::schema_for!(
+                        crate ::metadata::communities::NavigationMenuItemBranding
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "common")]
+        #[cfg(feature = "communities")]
         "NavigationSubMenu" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::common::NavigationSubMenu),
+                    schemars::schema_for!(
+                        crate ::metadata::communities::NavigationSubMenu
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "Network" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::Network),
+                    schemars::schema_for!(crate ::metadata::communities::Network),
                 )
                 .ok()
         }
@@ -18010,11 +18474,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NetworkAuthApiSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::NetworkAuthApiSettings
+                        crate ::metadata::communities::NetworkAuthApiSettings
                     ),
                 )
                 .ok()
@@ -18026,60 +18490,60 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NetworkEmailTmplAllowlist" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::NetworkEmailTmplAllowlist
+                        crate ::metadata::communities::NetworkEmailTmplAllowlist
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NetworkMemberGroup" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::NetworkMemberGroup
+                        crate ::metadata::communities::NetworkMemberGroup
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NetworkPageOverride" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::NetworkPageOverride
+                        crate ::metadata::communities::NetworkPageOverride
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NetworkPageOverrideSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::NetworkPageOverrideSetting
+                        crate ::metadata::communities::NetworkPageOverrideSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NetworkStatus" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::NetworkStatus),
+                    schemars::schema_for!(crate ::metadata::communities::NetworkStatus),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "NetworkTabSet" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::NetworkTabSet),
+                    schemars::schema_for!(crate ::metadata::communities::NetworkTabSet),
                 )
                 .ok()
         }
-        #[cfg(feature = "useraccess")]
+        #[cfg(feature = "communities")]
         "NetworkUserType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::useraccess::NetworkUserType),
+                    schemars::schema_for!(crate ::metadata::communities::NetworkUserType),
                 )
                 .ok()
         }
@@ -18261,11 +18725,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "ODTItemFilterDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::ODTItemFilterDataType
+                        crate ::metadata::omnistudioorgperm::ODTItemFilterDataType
                     ),
                 )
                 .ok()
@@ -18322,29 +18786,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "objectmappings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "ObjHierarchyMappingType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::objectmappings::ObjHierarchyMappingType
+                        crate ::metadata::embeddedaiformfg::ObjHierarchyMappingType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "commsb2cserviceconsole")]
         "ObjIntegProviderDefMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ObjIntegProviderDefMapping
+                        crate
+                        ::metadata::commsb2cserviceconsole::ObjIntegProviderDefMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "ObjectAccessLevel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::ObjectAccessLevel
+                        crate ::metadata::accesspropagation::ObjectAccessLevel
                     ),
                 )
                 .ok()
@@ -18367,11 +18832,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "objectmappings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "ObjectHierarchyRelationship" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::objectmappings::ObjectHierarchyRelationship
+                        crate ::metadata::embeddedaiformfg::ObjectHierarchyRelationship
                     ),
                 )
                 .ok()
@@ -18406,20 +18871,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "ObjectMappingSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ObjectMappingSetting
+                        crate ::metadata::fslmpsettingsdeployment::ObjectMappingSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "ObjectMappingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ObjectMappingSettings
+                        crate ::metadata::fslmpsettingsdeployment::ObjectMappingSettings
                     ),
                 )
                 .ok()
@@ -18438,11 +18903,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uiconfig")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "ObjectRelationshipType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::uiconfig::ObjectRelationshipType
+                        crate
+                        ::metadata::genaiassessmentquestions::ObjectRelationshipType
                     ),
                 )
                 .ok()
@@ -18465,10 +18931,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "channels")]
+        #[cfg(feature = "objectlinking")]
         "ObjectToLink" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::channels::ObjectToLink),
+                    schemars::schema_for!(crate ::metadata::objectlinking::ObjectToLink),
                 )
                 .ok()
         }
@@ -18497,11 +18963,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniAssessmentTaskMetadata" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniAssessmentTaskMetadata
+                        crate ::metadata::omnistudioorgperm::OmniAssessmentTaskMetadata
                     ),
                 )
                 .ok()
@@ -18533,38 +18999,38 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniDataTransform" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniDataTransform
+                        crate ::metadata::omnistudioorgperm::OmniDataTransform
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniDataTransformInputType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniDataTransformInputType
+                        crate ::metadata::omnistudioorgperm::OmniDataTransformInputType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniDataTransformItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniDataTransformItem
+                        crate ::metadata::omnistudioorgperm::OmniDataTransformItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "admissionsconnectuser")]
         "OmniExtTrackingDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniExtTrackingDef
+                        crate ::metadata::admissionsconnectuser::OmniExtTrackingDef
                     ),
                 )
                 .ok()
@@ -18578,79 +19044,83 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniIntegrationProcedure" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniIntegrationProcedure
+                        crate ::metadata::omnistudioorgperm::OmniIntegrationProcedure
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "admissionsconnectuser")]
         "OmniInteractionAccessConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniInteractionAccessConfig
+                        crate
+                        ::metadata::admissionsconnectuser::OmniInteractionAccessConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "admissionsconnectuser")]
         "OmniInteractionConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniInteractionConfig
+                        crate ::metadata::admissionsconnectuser::OmniInteractionConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniProcessElement" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniProcessElement
+                        crate ::metadata::omnistudioorgperm::OmniProcessElement
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniProcessType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::omnistudio::OmniProcessType),
+                    schemars::schema_for!(
+                        crate ::metadata::omnistudioorgperm::OmniProcessType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniScript" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::omnistudio::OmniScript),
+                    schemars::schema_for!(
+                        crate ::metadata::omnistudioorgperm::OmniScript
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "financialservicesuser")]
         "OmniScriptElementPropertySetConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniScriptElementPropertySetConfig
+                        crate
+                        ::metadata::financialservicesuser::OmniScriptElementPropertySetConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "common")]
         "OmniScriptPropertySetConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniScriptPropertySetConfig
-                    ),
+                    schemars::schema_for!(crate ::common::OmniScriptPropertySetConfig),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSpvsrConfigAIAgent" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSpvsrConfigAIAgent
+                        crate ::metadata::eanduagentforce::OmniSpvsrConfigAIAgent
                     ),
                 )
                 .ok()
@@ -18664,110 +19134,110 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSuperSkillVisibilityType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSuperSkillVisibilityType
+                        crate ::metadata::eanduagentforce::OmniSuperSkillVisibilityType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorActionName" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorActionName
+                        crate ::metadata::eanduagentforce::OmniSupervisorActionName
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorActionTab" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorActionTab
+                        crate ::metadata::eanduagentforce::OmniSupervisorActionTab
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfig
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfigAction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfigAction
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfigAction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfigGroup" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfigGroup
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfigGroup
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfigProfile" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfigProfile
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfigProfile
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfigQueue" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfigQueue
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfigQueue
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfigSkill" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfigSkill
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfigSkill
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfigTab" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfigTab
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfigTab
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorConfigUser" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorConfigUser
+                        crate ::metadata::eanduagentforce::OmniSupervisorConfigUser
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "eanduagentforce")]
         "OmniSupervisorTabType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniSupervisorTabType
+                        crate ::metadata::eanduagentforce::OmniSupervisorTabType
                     ),
                 )
                 .ok()
@@ -18781,147 +19251,158 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "admissionsconnectuser")]
         "OmniTrackingGroup" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniTrackingGroup
+                        crate ::metadata::admissionsconnectuser::OmniTrackingGroup
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "admissionsconnectuser")]
         "OmniTrackingGroupType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniTrackingGroupType
+                        crate ::metadata::admissionsconnectuser::OmniTrackingGroupType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniUiCard" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::omnistudio::OmniUiCard),
+                    schemars::schema_for!(
+                        crate ::metadata::omnistudioorgperm::OmniUiCard
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "omnistudioorgperm")]
         "OmniUiCardType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::omnistudio::OmniUiCardType),
+                    schemars::schema_for!(
+                        crate ::metadata::omnistudioorgperm::OmniUiCardType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "financialservicesuser")]
         "OmniscriptDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniscriptDefinition
+                        crate ::metadata::financialservicesuser::OmniscriptDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "financialservicesuser")]
         "OmniscriptDefinitionElement" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniscriptDefinitionElement
+                        crate
+                        ::metadata::financialservicesuser::OmniscriptDefinitionElement
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "financialservicesuser")]
         "OmniscriptElementType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniscriptElementType
+                        crate ::metadata::financialservicesuser::OmniscriptElementType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "omnistudio")]
+        #[cfg(feature = "financialservicesuser")]
         "OmniscriptUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::omnistudio::OmniscriptUsageType
+                        crate ::metadata::financialservicesuser::OmniscriptUsageType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObjBusContext" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::OnboardingDataObjBusContext
+                        crate ::metadata::associationengine::OnboardingDataObjBusContext
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObjGrpCompType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::OnboardingDataObjGrpCompType
+                        crate ::metadata::associationengine::OnboardingDataObjGrpCompType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObjGrpUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::OnboardingDataObjGrpUsageType
+                        crate
+                        ::metadata::associationengine::OnboardingDataObjGrpUsageType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObjGrpVer" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::OnboardingDataObjGrpVer),
+                    schemars::schema_for!(
+                        crate ::metadata::associationengine::OnboardingDataObjGrpVer
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObjVerGrpStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::OnboardingDataObjVerGrpStatus
+                        crate
+                        ::metadata::associationengine::OnboardingDataObjVerGrpStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObject" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::OnboardingDataObject),
+                    schemars::schema_for!(
+                        crate ::metadata::associationengine::OnboardingDataObject
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObjectField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::OnboardingDataObjectField
+                        crate ::metadata::associationengine::OnboardingDataObjectField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnboardingDataObjectGroup" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::OnboardingDataObjectGroup
+                        crate ::metadata::associationengine::OnboardingDataObjectGroup
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "OnbrdDataObjGrpDocCatgMap" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::OnbrdDataObjGrpDocCatgMap
+                        crate ::metadata::associationengine::OnbrdDataObjGrpDocCatgMap
                     ),
                 )
                 .ok()
@@ -18964,11 +19445,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "mediaanalytics")]
         "OpportunityScoreSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::OpportunityScoreSettings
+                        crate ::metadata::mediaanalytics::OpportunityScoreSettings
                     ),
                 )
                 .ok()
@@ -18982,20 +19463,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "OptimizationSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::OptimizationSetting
+                        crate ::metadata::fslmpsettingsdeployment::OptimizationSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "OptimizationSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::OptimizationSettings
+                        crate ::metadata::fslmpsettingsdeployment::OptimizationSettings
                     ),
                 )
                 .ok()
@@ -19034,19 +19515,19 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "orchestration")]
+        #[cfg(feature = "billingadvanced")]
         "OrchestrationPlanCtxMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::orchestration::OrchestrationPlanCtxMapping
+                        crate ::metadata::billingadvanced::OrchestrationPlanCtxMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "common")]
         "OrderLifeCycleType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::OrderLifeCycleType),
+                    schemars::schema_for!(crate ::common::OrderLifeCycleType),
                 )
                 .ok()
         }
@@ -19513,17 +19994,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "PageContextVariable" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::PageContextVariable),
+                    schemars::schema_for!(crate ::metadata::chatbot::PageContextVariable),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "accountingsubledgergrowthedition")]
         "PaidCashFlowGrouping" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::PaidCashFlowGrouping),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::accountingsubledgergrowthedition::PaidCashFlowGrouping
+                    ),
                 )
                 .ok()
         }
@@ -19543,18 +20027,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "actionableeventorchestration")]
         "ParticipantRole" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ParticipantRole),
+                    schemars::schema_for!(
+                        crate ::metadata::actionableeventorchestration::ParticipantRole
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "actionableeventorchestration")]
         "ParticipantRoleAccessLevel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ParticipantRoleAccessLevel
+                        crate
+                        ::metadata::actionableeventorchestration::ParticipantRoleAccessLevel
                     ),
                 )
                 .ok()
@@ -19627,21 +20114,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "billingadvanced")]
         "PaymentsSharingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::PaymentsSharingSettings
+                        crate ::metadata::billingadvanced::PaymentsSharingSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "easytrialheaderallowed")]
         "PaynowStarterUpgradeEnabledSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::PaynowStarterUpgradeEnabledSettings
+                        ::metadata::easytrialheaderallowed::PaynowStarterUpgradeEnabledSettings
                     ),
                 )
                 .ok()
@@ -19881,29 +20368,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "portals")]
+        #[cfg(feature = "commonprm")]
         "PersonAccountOwnerPowerUser" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::portals::PersonAccountOwnerPowerUser
+                        crate ::metadata::commonprm::PersonAccountOwnerPowerUser
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "PersonalizationTargetInfo" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::PersonalizationTargetInfo
+                        crate ::metadata::communities::PersonalizationTargetInfo
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "marketing")]
+        #[cfg(feature = "communities")]
         "PersonalizationTargetInfos" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::marketing::PersonalizationTargetInfos
+                        crate ::metadata::communities::PersonalizationTargetInfos
                     ),
                 )
                 .ok()
@@ -19947,11 +20434,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "mediaanalytics")]
         "PipelineInspMetricConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::PipelineInspMetricConfig
+                        crate ::metadata::mediaanalytics::PipelineInspMetricConfig
                     ),
                 )
                 .ok()
@@ -19966,29 +20453,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "forecasting")]
+        #[cfg(feature = "mediaanalytics")]
         "PipelineInspectionMetric" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::forecasting::PipelineInspectionMetric
+                        crate ::metadata::mediaanalytics::PipelineInspectionMetric
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "PkgBundleVerUninstallReq" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::PkgBundleVerUninstallReq
+                        crate ::packaging::bundles::PkgBundleVerUninstallReq
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "PkgBundleVerUninstallReqResult" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::PkgBundleVerUninstallReqResult
+                        crate ::packaging::bundles::PkgBundleVerUninstallReqResult
                     ),
                 )
                 .ok()
@@ -20002,28 +20489,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "PkgBundleVersionInstallReq" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::PkgBundleVersionInstallReq
+                        crate ::packaging::bundles::PkgBundleVersionInstallReq
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "packagebundles")]
         "PkgBundleVersionInstallReqResult" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::PkgBundleVersionInstallReqResult
+                        crate ::packaging::bundles::PkgBundleVersionInstallReqResult
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "orchestration")]
+        #[cfg(feature = "billingadvanced")]
         "PlanUsageType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::orchestration::PlanUsageType),
+                    schemars::schema_for!(
+                        crate ::metadata::billingadvanced::PlanUsageType
+                    ),
                 )
                 .ok()
         }
@@ -20114,10 +20603,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "platformcompute")]
         "PlatformComputeApp" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::PlatformComputeApp),
+                    schemars::schema_for!(
+                        crate ::metadata::platformcompute::PlatformComputeApp
+                    ),
                 )
                 .ok()
         }
@@ -20257,38 +20748,39 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "scheduling")]
+        #[cfg(feature = "assetscheduling")]
         "PolicyApplicableDuration" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::scheduling::PolicyApplicableDuration
+                        crate ::metadata::assetscheduling::PolicyApplicableDuration
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "digitalinsuranceclaimmanagement")]
         "PolicyLimitConsumptionMode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::PolicyLimitConsumptionMode
+                        crate
+                        ::metadata::digitalinsuranceclaimmanagement::PolicyLimitConsumptionMode
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "PolicyRuleDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::policies::PolicyRuleDefinition
+                        crate ::metadata::enforceomatic::PolicyRuleDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "PolicyRuleDefinitionSet" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::policies::PolicyRuleDefinitionSet
+                        crate ::metadata::enforceomatic::PolicyRuleDefinitionSet
                     ),
                 )
                 .ok()
@@ -20300,11 +20792,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "portals")]
+        #[cfg(feature = "commonprm")]
         "PortalDelegablePermissionSet" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::portals::PortalDelegablePermissionSet
+                        crate ::metadata::commonprm::PortalDelegablePermissionSet
                     ),
                 )
                 .ok()
@@ -20339,10 +20831,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "feed")]
         "PostTemplate" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::PostTemplate),
+                    schemars::schema_for!(crate ::metadata::feed::PostTemplate),
                 )
                 .ok()
         }
@@ -20362,20 +20854,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "PrefCenterFormEffectiveType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::PrefCenterFormEffectiveType
+                        crate ::metadata::dataprivacy::PrefCenterFormEffectiveType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
         "PrefCenterFormEffectiveUnit" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::PrefCenterFormEffectiveUnit
+                        crate ::metadata::dataprivacy::PrefCenterFormEffectiveUnit
                     ),
                 )
                 .ok()
@@ -20425,10 +20917,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "PreviewType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::documents::PreviewType),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::PreviewType
+                    ),
                 )
                 .ok()
         }
@@ -20474,50 +20968,54 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "cpq")]
+        #[cfg(feature = "salesforcepricing")]
         "PricingActionParameters" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::cpq::PricingActionParameters),
+                    schemars::schema_for!(
+                        crate ::metadata::salesforcepricing::PricingActionParameters
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "cpq")]
+        #[cfg(feature = "salesforcepricing")]
         "PricingElementType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::cpq::PricingElementType),
+                    schemars::schema_for!(
+                        crate ::metadata::salesforcepricing::PricingElementType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "cpq")]
+        #[cfg(feature = "salesforcepricing")]
         "PricingProcedureOutputMap" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::cpq::PricingProcedureOutputMap
+                        crate ::metadata::salesforcepricing::PricingProcedureOutputMap
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "cpq")]
+        #[cfg(feature = "salesforcepricing")]
         "PricingRecipe" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::cpq::PricingRecipe),
+                    schemars::schema_for!(
+                        crate ::metadata::salesforcepricing::PricingRecipe
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "cpq")]
+        #[cfg(feature = "salesforcepricing")]
         "PricingRecipeTableMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::cpq::PricingRecipeTableMapping
+                        crate ::metadata::salesforcepricing::PricingRecipeTableMapping
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "common")]
         "PricingStrategy" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::PricingStrategy),
-                )
+            serde_json::to_value(schemars::schema_for!(crate ::common::PricingStrategy))
                 .ok()
         }
         #[cfg(feature = "layouts")]
@@ -20529,11 +21027,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "PrincipalAuthenticationLevel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::policies::PrincipalAuthenticationLevel
+                        crate ::metadata::enforceomatic::PrincipalAuthenticationLevel
                     ),
                 )
                 .ok()
@@ -20583,49 +21081,57 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "salesforcepricing")]
         "ProcedureOutputResolution" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ProcedureOutputResolution
+                        crate ::metadata::salesforcepricing::ProcedureOutputResolution
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ratemanagement")]
         "ProcedurePlanCriterion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ProcedurePlanCriterion),
+                    schemars::schema_for!(
+                        crate ::metadata::ratemanagement::ProcedurePlanCriterion
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ratemanagement")]
         "ProcedurePlanDefinition" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ProcedurePlanDefinition),
+                    schemars::schema_for!(
+                        crate ::metadata::ratemanagement::ProcedurePlanDefinition
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ratemanagement")]
         "ProcedurePlanDefinitionVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ProcedurePlanDefinitionVersion
+                        crate ::metadata::ratemanagement::ProcedurePlanDefinitionVersion
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ratemanagement")]
         "ProcedurePlanOption" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ProcedurePlanOption),
+                    schemars::schema_for!(
+                        crate ::metadata::ratemanagement::ProcedurePlanOption
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "ratemanagement")]
         "ProcedurePlanSection" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ProcedurePlanSection),
+                    schemars::schema_for!(
+                        crate ::metadata::ratemanagement::ProcedurePlanSection
+                    ),
                 )
                 .ok()
         }
@@ -20645,47 +21151,49 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "industriesepcmvpnext")]
         "ProductAttrDisplayConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::commerce::ProductAttrDisplayConfig
+                        crate ::metadata::industriesepcmvpnext::ProductAttrDisplayConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "highscaleorders")]
         "ProductAttributeSet" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::commerce::ProductAttributeSet
+                        crate ::metadata::highscaleorders::ProductAttributeSet
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "highscaleorders")]
         "ProductAttributeSetItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::commerce::ProductAttributeSetItem
+                        crate ::metadata::highscaleorders::ProductAttributeSetItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ProductCatalogManagementSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ProductCatalogManagementSettings
+                        crate
+                        ::metadata::b2bloyaltymanagement::ProductCatalogManagementSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commercerlmsubscription")]
         "ProductConfiguratorSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ProductConfiguratorSettings
+                        crate
+                        ::metadata::commercerlmsubscription::ProductConfiguratorSettings
                     ),
                 )
                 .ok()
@@ -20715,11 +21223,9 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "common")]
         "ProductGrouping" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::ProductGrouping),
-                )
+            serde_json::to_value(schemars::schema_for!(crate ::common::ProductGrouping))
                 .ok()
         }
         #[cfg(feature = "settings")]
@@ -20731,20 +21237,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ProductSpecificationRecType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::commerce::ProductSpecificationRecType
+                        crate
+                        ::metadata::b2bloyaltymanagement::ProductSpecificationRecType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "b2bloyaltymanagement")]
         "ProductSpecificationType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::commerce::ProductSpecificationType
+                        crate ::metadata::b2bloyaltymanagement::ProductSpecificationType
                     ),
                 )
                 .ok()
@@ -20988,20 +21495,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "ProgramExtContentDefProvider" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ProgramExtContentDefProvider
+                        crate ::metadata::enablement::ProgramExtContentDefProvider
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "activation")]
+        #[cfg(feature = "enablement")]
         "ProgramTaskDefCategory" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::activation::ProgramTaskDefCategory
+                        crate ::metadata::enablement::ProgramTaskDefCategory
                     ),
                 )
                 .ok()
@@ -21101,29 +21608,31 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "PropertyDisplayType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::PropertyDisplayType
+                        crate ::metadata::customerservicecatalog::PropertyDisplayType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "ProviderSampleLimitTemplate" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ProviderSampleLimitTemplate
+                        crate
+                        ::metadata::industriesunifiedinventory::ProviderSampleLimitTemplate
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "ProviderSearchObjectMapping" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::ProviderSearchObjectMapping
+                        crate
+                        ::metadata::genaiassessmentquestions::ProviderSearchObjectMapping
                     ),
                 )
                 .ok()
@@ -21399,54 +21908,56 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RRADJctObjFilterLogic" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RRADJctObjFilterLogic
+                        crate ::metadata::accesspropagation::RRADJctObjFilterLogic
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RRADSourceObjFilterLogic" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RRADSourceObjFilterLogic
+                        crate ::metadata::accesspropagation::RRADSourceObjFilterLogic
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RRADTargetObjFilterLogic" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RRADTargetObjFilterLogic
+                        crate ::metadata::accesspropagation::RRADTargetObjFilterLogic
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RRAFObjectType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RRAFObjectType
+                        crate ::metadata::accesspropagation::RRAFObjectType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RRAFOperator" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::relatedrecords::RRAFOperator),
+                    schemars::schema_for!(
+                        crate ::metadata::accesspropagation::RRAFOperator
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "RateLimitTimePeriod" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::RateLimitTimePeriod
+                        crate ::metadata::communities::RateLimitTimePeriod
                     ),
                 )
                 .ok()
@@ -21481,55 +21992,58 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "rebateandaccrualmgmtadvncd")]
         "RebateAndAccrualMgmtAdvncdSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::RebateAndAccrualMgmtAdvncdSettings
+                        ::metadata::rebateandaccrualmgmtadvncd::RebateAndAccrualMgmtAdvncdSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecAlrtDataSrcExpSetDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecAlrtDataSrcExpSetDef
+                        crate ::metadata::associationengine::RecAlrtDataSrcExpSetDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "recordlifecyclecompanion")]
         "RecLifecyclCompanCpblDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::RecLifecyclCompanCpblDef
+                        crate
+                        ::metadata::recordlifecyclecompanion::RecLifecyclCompanCpblDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "recordlifecyclecompanion")]
         "RecLifecyclCompanDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RecLifecyclCompanDef),
+                    schemars::schema_for!(
+                        crate ::metadata::recordlifecyclecompanion::RecLifecyclCompanDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "RecommendationAudience" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::RecommendationAudience
+                        crate ::metadata::communities::RecommendationAudience
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "RecommendationAudienceDetail" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::RecommendationAudienceDetail
+                        crate ::metadata::communities::RecommendationAudienceDetail
                     ),
                 )
                 .ok()
@@ -21543,11 +22057,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "RecommendationChannel" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::RecommendationChannel
+                        crate ::metadata::communities::RecommendationChannel
                     ),
                 )
                 .ok()
@@ -21579,20 +22093,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "RecommendationDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::RecommendationDefinition
+                        crate ::metadata::communities::RecommendationDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "RecommendationDefinitionDetail" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::RecommendationDefinitionDetail
+                        crate ::metadata::communities::RecommendationDefinitionDetail
                     ),
                 )
                 .ok()
@@ -21676,68 +22190,69 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAggregationDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecordAggregationDefinition
+                        crate ::metadata::associationengine::RecordAggregationDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAggregationDefinitionAggregationType" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::recordactions::RecordAggregationDefinitionAggregationType
+                        ::metadata::associationengine::RecordAggregationDefinitionAggregationType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAggregationDefinitionStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::recordactions::RecordAggregationDefinitionStatus
+                        ::metadata::associationengine::RecordAggregationDefinitionStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAggregationJoinCondition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecordAggregationJoinCondition
+                        crate
+                        ::metadata::associationengine::RecordAggregationJoinCondition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAggregationJoinConditionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::metadata::recordactions::RecordAggregationJoinConditionType
+                        ::metadata::associationengine::RecordAggregationJoinConditionType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAggregationObject" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecordAggregationObject
+                        crate ::metadata::associationengine::RecordAggregationObject
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAlertCategory" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecordAlertCategory
+                        crate ::metadata::associationengine::RecordAlertCategory
                     ),
                 )
                 .ok()
@@ -21751,29 +22266,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAlertDataSource" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecordAlertDataSource
+                        crate ::metadata::associationengine::RecordAlertDataSource
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAlertDataSourceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecordAlertDataSourceType
+                        crate ::metadata::associationengine::RecordAlertDataSourceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "recordactions")]
+        #[cfg(feature = "associationengine")]
         "RecordAlertTemplate" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::recordactions::RecordAlertTemplate
+                        crate ::metadata::associationengine::RecordAlertTemplate
                     ),
                 )
                 .ok()
@@ -21814,10 +22329,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "associationengine")]
         "RecordSourceType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::industries::RecordSourceType),
+                    schemars::schema_for!(
+                        crate ::metadata::associationengine::RecordSourceType
+                    ),
                 )
                 .ok()
         }
@@ -21862,25 +22379,27 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "voice")]
         "ReferenceWorkflowType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ReferenceWorkflowType),
+                    schemars::schema_for!(crate ::metadata::voice::ReferenceWorkflowType),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "analytics")]
         "ReferencedDashboard" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ReferencedDashboard),
+                    schemars::schema_for!(
+                        crate ::metadata::analytics::ReferencedDashboard
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "referralmanagement")]
         "ReferralIntakeConfiguration" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ReferralIntakeConfiguration
+                        crate ::metadata::referralmanagement::ReferralIntakeConfiguration
                     ),
                 )
                 .ok()
@@ -21894,27 +22413,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "referralmarketing")]
         "ReferralMarketingConfig" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ReferralMarketingConfig),
-                )
-                .ok()
-        }
-        #[cfg(feature = "settings")]
-        "ReferralMarketingSettings" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ReferralMarketingSettings
+                        crate ::metadata::referralmarketing::ReferralMarketingConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "referralmarketing")]
+        "ReferralMarketingSettings" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::referralmarketing::ReferralMarketingSettings
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "referralmanagement")]
         "ReferralReceiverConfiguration" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ReferralReceiverConfiguration
+                        crate
+                        ::metadata::referralmanagement::ReferralReceiverConfiguration
                     ),
                 )
                 .ok()
@@ -21935,84 +22457,102 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "integration")]
+        #[cfg(feature = "highscaleorders")]
         "RegisteredExternalService" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::integration::RegisteredExternalService
+                        crate ::metadata::highscaleorders::RegisteredExternalService
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "integration")]
+        #[cfg(feature = "highscaleorders")]
         "RegistryProviderType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::integration::RegistryProviderType
+                        crate ::metadata::highscaleorders::RegistryProviderType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntActnDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntActnDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntActnDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntActnTgtDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntActnTgtDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntActnTgtDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntPolicyDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntPolicyDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntPolicyDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntProcDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntProcDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntProcDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntProcStsDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntProcStsDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntProcStsDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntRoleDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntRoleDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntRoleDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntRoleType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntRoleType),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntRoleType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntStsDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntStsDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntStsDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "regulatorycontent")]
         "RegltCntntTypeRoleDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::RegltCntntTypeRoleDef),
+                    schemars::schema_for!(
+                        crate ::metadata::regulatorycontent::RegltCntntTypeRoleDef
+                    ),
                 )
                 .ok()
         }
@@ -22051,65 +22591,67 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "RelatedOnboardingDataObjRole" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::RelatedOnboardingDataObjRole
+                        crate ::metadata::associationengine::RelatedOnboardingDataObjRole
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RelatedRecordAccessDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RelatedRecordAccessDef
+                        crate ::metadata::accesspropagation::RelatedRecordAccessDef
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RelatedRecordAccessDefShareTo" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RelatedRecordAccessDefShareTo
+                        crate
+                        ::metadata::accesspropagation::RelatedRecordAccessDefShareTo
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RelatedRecordAccessDefStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RelatedRecordAccessDefStatus
+                        crate ::metadata::accesspropagation::RelatedRecordAccessDefStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RelatedRecordAccessFltr" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RelatedRecordAccessFltr
+                        crate ::metadata::accesspropagation::RelatedRecordAccessFltr
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "accesspropagation")]
         "RelatedRecordAccessMap" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RelatedRecordAccessMap
+                        crate ::metadata::accesspropagation::RelatedRecordAccessMap
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "relatedrecords")]
+        #[cfg(feature = "actionableeventorchestration")]
         "RelatedRecordAssocCriteria" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::relatedrecords::RelatedRecordAssocCriteria
+                        crate
+                        ::metadata::actionableeventorchestration::RelatedRecordAssocCriteria
                     ),
                 )
                 .ok()
@@ -22123,20 +22665,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "actionableeventorchestration")]
         "RelationshipGraphDefVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::RelationshipGraphDefVersion
+                        crate
+                        ::metadata::actionableeventorchestration::RelationshipGraphDefVersion
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "actionableeventorchestration")]
         "RelationshipGraphDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::RelationshipGraphDefinition
+                        crate
+                        ::metadata::actionableeventorchestration::RelationshipGraphDefinition
                     ),
                 )
                 .ok()
@@ -22545,27 +23089,27 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ReputationBranding" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ReputationBranding
+                        crate ::metadata::communities::ReputationBranding
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ReputationLevel" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::ReputationLevel),
+                    schemars::schema_for!(crate ::metadata::communities::ReputationLevel),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ReputationLevelDefinitions" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ReputationLevelDefinitions
+                        crate ::metadata::communities::ReputationLevelDefinitions
                     ),
                 )
                 .ok()
@@ -22577,37 +23121,40 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ReputationPointsRule" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ReputationPointsRule
+                        crate ::metadata::communities::ReputationPointsRule
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ReputationPointsRules" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ReputationPointsRules
+                        crate ::metadata::communities::ReputationPointsRules
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "decisions")]
+        #[cfg(feature = "advanceddecisiontable")]
         "ResourceInitializationType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::decisions::ResourceInitializationType
+                        crate
+                        ::metadata::advanceddecisiontable::ResourceInitializationType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "ResourceTransform" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::policies::ResourceTransform),
+                    schemars::schema_for!(
+                        crate ::metadata::enforceomatic::ResourceTransform
+                    ),
                 )
                 .ok()
         }
@@ -22636,29 +23183,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "RetrievalSummaryDefField" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::RetrievalSummaryDefField
+                        crate ::metadata::associationengine::RetrievalSummaryDefField
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "RetrievalSummaryDefObject" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::RetrievalSummaryDefObject
+                        crate ::metadata::associationengine::RetrievalSummaryDefObject
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "associationengine")]
         "RetrievalSummaryDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::RetrievalSummaryDefinition
+                        crate ::metadata::associationengine::RetrievalSummaryDefinition
                     ),
                 )
                 .ok()
@@ -22695,11 +23242,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commercerlmsubscription")]
         "RevenueManagementSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::RevenueManagementSettings
+                        crate
+                        ::metadata::commercerlmsubscription::RevenueManagementSettings
                     ),
                 )
                 .ok()
@@ -22753,10 +23301,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "RoutingOwner" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::messaging::RoutingOwner),
+                    schemars::schema_for!(
+                        crate ::metadata::agentforceforpartnersonwhatsapp::RoutingOwner
+                    ),
                 )
                 .ok()
         }
@@ -22767,10 +23317,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "RuleConsumer" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::policies::RuleConsumer),
+                    schemars::schema_for!(crate ::metadata::enforceomatic::RuleConsumer),
                 )
                 .ok()
         }
@@ -22799,20 +23349,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "RulePrincipalScopeType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::policies::RulePrincipalScopeType
+                        crate ::metadata::enforceomatic::RulePrincipalScopeType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "policies")]
+        #[cfg(feature = "enforceomatic")]
         "RuleResourceScopeType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::policies::RuleResourceScopeType
+                        crate ::metadata::enforceomatic::RuleResourceScopeType
                     ),
                 )
                 .ok()
@@ -22868,11 +23418,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "consumergoods")]
         "SalesAgreementSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SalesAgreementSettings
+                        crate ::metadata::consumergoods::SalesAgreementSettings
                     ),
                 )
                 .ok()
@@ -22895,11 +23445,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "salesaccountmanagement")]
         "SalesDealAgentSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SalesDealAgentSettings
+                        crate ::metadata::salesaccountmanagement::SalesDealAgentSettings
                     ),
                 )
                 .ok()
@@ -22913,11 +23463,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "crmuser")]
         "SalesWorkQueueSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SalesWorkQueueSettings
+                        crate ::metadata::crmuser::SalesWorkQueueSettings
                     ),
                 )
                 .ok()
@@ -23009,11 +23559,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "industriesunifiedinventory")]
         "SampleLimitDiscAlertType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::SampleLimitDiscAlertType
+                        crate
+                        ::metadata::industriesunifiedinventory::SampleLimitDiscAlertType
                     ),
                 )
                 .ok()
@@ -23043,20 +23594,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ScheduledRecommendation" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ScheduledRecommendation
+                        crate ::metadata::communities::ScheduledRecommendation
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "ScheduledRecommendationDetail" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::ScheduledRecommendationDetail
+                        crate ::metadata::communities::ScheduledRecommendationDetail
                     ),
                 )
                 .ok()
@@ -23070,11 +23621,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "sfscoremigration")]
         "SchedulingMode" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SchedulingMode
+                        crate ::metadata::sfscoremigration::SchedulingMode
                     ),
                 )
                 .ok()
@@ -23140,20 +23691,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "SchedulingRecipeSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SchedulingRecipeSetting
+                        crate
+                        ::metadata::fslmpsettingsdeployment::SchedulingRecipeSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "SchedulingRecipeSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SchedulingRecipeSettings
+                        crate
+                        ::metadata::fslmpsettingsdeployment::SchedulingRecipeSettings
                     ),
                 )
                 .ok()
@@ -23213,41 +23766,45 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "useraccess")]
         "ScopedAccess" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ScopedAccess),
+                    schemars::schema_for!(crate ::metadata::useraccess::ScopedAccess),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "useraccess")]
         "ScopedAccessRule" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ScopedAccessRule),
+                    schemars::schema_for!(crate ::metadata::useraccess::ScopedAccessRule),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "ScoreCategory" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::ScoreCategory),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "ScoreCategoryCalcInsight" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ScoreCategoryCalcInsight
+                        crate ::metadata::genaiassessmentquestions::ScoreCategory
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "genaiassessmentquestions")]
+        "ScoreCategoryCalcInsight" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::genaiassessmentquestions::ScoreCategoryCalcInsight
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "genaiassessmentquestions")]
         "ScoreRangeClassification" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::ScoreRangeClassification
+                        crate
+                        ::metadata::genaiassessmentquestions::ScoreRangeClassification
                     ),
                 )
                 .ok()
@@ -23455,10 +24012,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "securitycenter")]
         "SecurityCustomBaseline" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SecurityCustomBaseline),
+                    schemars::schema_for!(
+                        crate ::metadata::securitycenter::SecurityCustomBaseline
+                    ),
                 )
                 .ok()
         }
@@ -23480,24 +24039,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "securitycenter")]
         "SecuritySignalSourceDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SecuritySignalSourceDef),
+                    schemars::schema_for!(
+                        crate ::metadata::securitycenter::SecuritySignalSourceDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "securitycenter")]
         "SecuritySignalStatus" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SecuritySignalStatus),
+                    schemars::schema_for!(
+                        crate ::metadata::securitycenter::SecuritySignalStatus
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "securitycenter")]
         "SecuritySignalWorkspace" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SecuritySignalWorkspace),
+                    schemars::schema_for!(
+                        crate ::metadata::securitycenter::SecuritySignalWorkspace
+                    ),
                 )
                 .ok()
         }
@@ -23510,29 +24075,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "benefitmanagement")]
         "SelfSvcPortalTopic" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::SelfSvcPortalTopic
+                        crate ::metadata::benefitmanagement::SelfSvcPortalTopic
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "benefitmanagement")]
         "SelfSvcPortalTopicItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::SelfSvcPortalTopicItem
+                        crate ::metadata::benefitmanagement::SelfSvcPortalTopicItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "benefitmanagement")]
         "SelfSvcPortalTopicProfile" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::SelfSvcPortalTopicProfile
+                        crate ::metadata::benefitmanagement::SelfSvcPortalTopicProfile
                     ),
                 )
                 .ok()
@@ -23589,19 +24154,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "billingadvanced")]
         "SequenceServiceSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SequenceServiceSettings
+                        crate ::metadata::billingadvanced::SequenceServiceSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "messaging")]
+        #[cfg(feature = "agentforceforpartnersonwhatsapp")]
         "ServerAuthMode" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::messaging::ServerAuthMode),
+                    schemars::schema_for!(
+                        crate ::metadata::agentforceforpartnersonwhatsapp::ServerAuthMode
+                    ),
                 )
                 .ok()
         }
@@ -23705,12 +24272,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "multichannelnotificationsfeature")]
         "ServiceCloudNotificationOrchestratorSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::ServiceCloudNotificationOrchestratorSettings
+                        ::metadata::multichannelnotificationsfeature::ServiceCloudNotificationOrchestratorSettings
                     ),
                 )
                 .ok()
@@ -23789,39 +24356,41 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "ServiceLegalStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ServiceLegalStatus
+                        crate ::metadata::fslmpsettingsdeployment::ServiceLegalStatus
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "ServiceLegalStatusesSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ServiceLegalStatusesSettings
+                        crate
+                        ::metadata::fslmpsettingsdeployment::ServiceLegalStatusesSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "emergencymanagement")]
         "ServiceMgmtKnwlgArtclConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::ServiceMgmtKnwlgArtclConfig
+                        crate
+                        ::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "emergencymanagement")]
         "ServiceMgmtKnwlgArtclConfigSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate
-                        ::settings::org_settings::ServiceMgmtKnwlgArtclConfigSettings
+                        ::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfigSettings
                     ),
                 )
                 .ok()
@@ -23835,20 +24404,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ServiceProcess" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::ServiceProcess
+                        crate ::metadata::b2cloyaltymanagementplus::ServiceProcess
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ServiceProcessAttribute" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::ServiceProcessAttribute
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ServiceProcessAttribute
                     ),
                 )
                 .ok()
@@ -23863,20 +24433,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ServiceProcessDependency" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::ServiceProcessDependency
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ServiceProcessDependency
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ServiceProcessItemGroup" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::ServiceProcessItemGroup
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ServiceProcessItemGroup
                     ),
                 )
                 .ok()
@@ -23891,11 +24463,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "ServiceProcessSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::ServiceProcessSettings
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::ServiceProcessSettings
                     ),
                 )
                 .ok()
@@ -23909,11 +24482,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "sfscoremigration")]
         "ServiceScheduleConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::ServiceScheduleConfig
+                        crate ::metadata::sfscoremigration::ServiceScheduleConfig
                     ),
                 )
                 .ok()
@@ -24095,10 +24668,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "digitalexperience")]
+        #[cfg(feature = "communities")]
         "Site" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::digitalexperience::Site),
+                    schemars::schema_for!(crate ::metadata::communities::Site),
                 )
                 .ok()
         }
@@ -24150,12 +24723,9 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "common")]
         "SiteType" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::experience::SiteType),
-                )
-                .ok()
+            serde_json::to_value(schemars::schema_for!(crate ::common::SiteType)).ok()
         }
         #[cfg(feature = "experience")]
         "SiteWebAddress" => {
@@ -24164,11 +24734,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "experience")]
+        #[cfg(feature = "communities")]
         "SitesArchiveStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::experience::SitesArchiveStatus
+                        crate ::metadata::communities::SitesArchiveStatus
                     ),
                 )
                 .ok()
@@ -24214,18 +24784,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "SoFieldMapping" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::SoFieldMapping),
+                    schemars::schema_for!(
+                        crate ::metadata::fslmpsettingsdeployment::SoFieldMapping
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "SoFieldMappingSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SoFieldMappingSettings
+                        crate ::metadata::fslmpsettingsdeployment::SoFieldMappingSettings
                     ),
                 )
                 .ok()
@@ -24250,11 +24822,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "SourceSystemFieldRole" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::SourceSystemFieldRole
+                        crate ::metadata::genaiassessmentquestions::SourceSystemFieldRole
                     ),
                 )
                 .ok()
@@ -24275,43 +24847,52 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "teamsintegrationfeature")]
         "SrvcMgmtCollabAppChannelType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::SrvcMgmtCollabAppChannelType
+                        crate
+                        ::metadata::teamsintegrationfeature::SrvcMgmtCollabAppChannelType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "servicemanagementcollaboration")]
         "SrvcMgmtCollabAppFldDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SrvcMgmtCollabAppFldDef),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::servicemanagementcollaboration::SrvcMgmtCollabAppFldDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "servicemanagementcollaboration")]
         "SrvcMgmtCollabAppObjDef" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SrvcMgmtCollabAppObjDef),
+                    schemars::schema_for!(
+                        crate
+                        ::metadata::servicemanagementcollaboration::SrvcMgmtCollabAppObjDef
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "teamsintegrationfeature")]
         "SrvcMgmtCollabAppRefObjType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::SrvcMgmtCollabAppRefObjType
+                        crate
+                        ::metadata::teamsintegrationfeature::SrvcMgmtCollabAppRefObjType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "teamsintegrationfeature")]
         "SrvcMgmtObjCollabAppCnfg" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::SrvcMgmtObjCollabAppCnfg
+                        crate
+                        ::metadata::teamsintegrationfeature::SrvcMgmtObjCollabAppCnfg
                     ),
                 )
                 .ok()
@@ -24387,10 +24968,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "StationaryAssetType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::StationaryAssetType),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::StationaryAssetType
+                    ),
                 )
                 .ok()
         }
@@ -24462,18 +25045,20 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "StnryAssetEnvSrcCnfg" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::StnryAssetEnvSrcCnfg),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::StnryAssetEnvSrcCnfg
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "stockrotation")]
         "StockRotationSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::StockRotationSettings
+                        crate ::metadata::stockrotation::StockRotationSettings
                     ),
                 )
                 .ok()
@@ -24831,28 +25416,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "SupervisorAgentConfigSkills" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::SupervisorAgentConfigSkills
+                        crate ::metadata::liveagent::SupervisorAgentConfigSkills
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecloud")]
+        #[cfg(feature = "liveagent")]
         "SupervisorAgentStatusFilter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecloud::SupervisorAgentStatusFilter
+                        crate ::metadata::liveagent::SupervisorAgentStatusFilter
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uiconfig")]
+        #[cfg(feature = "commercebuyermessaging")]
         "SupportedChannel" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::uiconfig::SupportedChannel),
+                    schemars::schema_for!(
+                        crate ::metadata::commercebuyermessaging::SupportedChannel
+                    ),
                 )
                 .ok()
         }
@@ -24863,11 +25450,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "businessrules")]
+        #[cfg(feature = "surveyadvancedfeatures")]
         "SurveyQuestionType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::businessrules::SurveyQuestionType
+                        crate ::metadata::surveyadvancedfeatures::SurveyQuestionType
                     ),
                 )
                 .ok()
@@ -24879,124 +25466,137 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "SustainabilityUom" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SustainabilityUom),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::SustainabilityUom
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "SustnUomConversion" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::SustnUomConversion),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::SustnUomConversion
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "SvcCatalogCategory" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogCategory
+                        crate ::metadata::customerservicecatalog::SvcCatalogCategory
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "SvcCatalogFilterCondition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogFilterCondition
+                        crate
+                        ::metadata::customerservicecatalog::SvcCatalogFilterCondition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "SvcCatalogFilterCriteria" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogFilterCriteria
+                        crate
+                        ::metadata::customerservicecatalog::SvcCatalogFilterCriteria
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "SvcCatalogFulfillFlowItem" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogFulfillFlowItem
+                        crate
+                        ::metadata::customerservicecatalog::SvcCatalogFulfillFlowItem
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "customerservicecatalog")]
         "SvcCatalogFulfillmentFlow" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogFulfillmentFlow
+                        crate
+                        ::metadata::customerservicecatalog::SvcCatalogFulfillmentFlow
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "SvcCatalogItemAttrDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogItemAttrDataType
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::SvcCatalogItemAttrDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "SvcCatalogItemDependencyType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogItemDependencyType
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::SvcCatalogItemDependencyType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "SvcCatalogItemUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCatalogItemUsageType
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::SvcCatalogItemUsageType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "SvcCtlgItemAttrAttributeType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCtlgItemAttrAttributeType
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::SvcCtlgItemAttrAttributeType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "servicecatalog")]
+        #[cfg(feature = "b2cloyaltymanagementplus")]
         "SvcCtlgItemDpndProcType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::servicecatalog::SvcCtlgItemDpndProcType
+                        crate
+                        ::metadata::b2cloyaltymanagementplus::SvcCtlgItemDpndProcType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "SynchronizeSetting" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SynchronizeSetting
+                        crate ::metadata::fslmpsettingsdeployment::SynchronizeSetting
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "SynchronizeSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::SynchronizeSettings
+                        crate ::metadata::fslmpsettingsdeployment::SynchronizeSettings
                     ),
                 )
                 .ok()
@@ -25036,25 +25636,30 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "tagging")]
         "Tag" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::Tag)).ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "TagOption" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::TagOption))
+            serde_json::to_value(schemars::schema_for!(crate ::metadata::tagging::Tag))
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
-        "TagProperty" => {
+        #[cfg(feature = "tagging")]
+        "TagOption" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::TagProperty),
+                    schemars::schema_for!(crate ::metadata::tagging::TagOption),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "tagging")]
+        "TagProperty" => {
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::tagging::TagProperty),
+                )
+                .ok()
+        }
+        #[cfg(feature = "tagging")]
         "TagSet" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::TagSet))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::tagging::TagSet),
+                )
                 .ok()
         }
         #[cfg(feature = "cpq")]
@@ -25064,19 +25669,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "TargetTokenItemObject" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::TargetTokenItemObject
+                        crate ::metadata::benefitmanagement::TargetTokenItemObject
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "TargetTokenObject" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::documents::TargetTokenObject),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::TargetTokenObject
+                    ),
                 )
                 .ok()
         }
@@ -25085,90 +25692,94 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
             serde_json::to_value(schemars::schema_for!(crate ::metadata::lwc::Targets))
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "common")]
         "TaxLocaleType" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::TaxLocaleType),
-                )
+            serde_json::to_value(schemars::schema_for!(crate ::common::TaxLocaleType))
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "embeddedaiformfg")]
         "TeamMemberHierarchyType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::TeamMemberHierarchyType
+                        crate ::metadata::embeddedaiformfg::TeamMemberHierarchyType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelActnDefStepAttrDataType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelActnDefStepAttrDataType
+                        crate
+                        ::metadata::assetconnectedservices::TelActnDefStepAttrDataType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelemetryActionDefStep" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelemetryActionDefStep
+                        crate ::metadata::assetconnectedservices::TelemetryActionDefStep
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelemetryActionDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelemetryActionDefinition
+                        crate
+                        ::metadata::assetconnectedservices::TelemetryActionDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelemetryActnDefStepAttr" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelemetryActnDefStepAttr
+                        crate
+                        ::metadata::assetconnectedservices::TelemetryActnDefStepAttr
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelemetryActnDefStepAttrType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelemetryActnDefStepAttrType
+                        crate
+                        ::metadata::assetconnectedservices::TelemetryActnDefStepAttrType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelemetryActnDefStepOpType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelemetryActnDefStepOpType
+                        crate
+                        ::metadata::assetconnectedservices::TelemetryActnDefStepOpType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelemetryDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelemetryDefinition
+                        crate ::metadata::assetconnectedservices::TelemetryDefinition
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "telemetry")]
+        #[cfg(feature = "assetconnectedservices")]
         "TelemetryDefinitionVersion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::telemetry::TelemetryDefinitionVersion
+                        crate
+                        ::metadata::assetconnectedservices::TelemetryDefinitionVersion
                     ),
                 )
                 .ok()
@@ -25234,10 +25845,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "scheduling")]
+        #[cfg(feature = "territorymanagement")]
         "Territory" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::scheduling::Territory),
+                    schemars::schema_for!(
+                        crate ::metadata::territorymanagement::Territory
+                    ),
                 )
                 .ok()
         }
@@ -25376,11 +25989,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "actionableeventorchestration")]
         "TimelineObjectDefinition" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::TimelineObjectDefinition
+                        crate
+                        ::metadata::actionableeventorchestration::TimelineObjectDefinition
                     ),
                 )
                 .ok()
@@ -25404,37 +26018,39 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "commscloud")]
         "TmfOutboundNotificationSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::TmfOutboundNotificationSettings
+                        crate ::metadata::commscloud::TmfOutboundNotificationSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "eanduagentforce")]
         "TmshtLaborCostOptimAiSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::TmshtLaborCostOptimAiSettings
+                        crate ::metadata::eanduagentforce::TmshtLaborCostOptimAiSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "TokenMappingMethodType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::documents::TokenMappingMethodType
+                        crate ::metadata::benefitmanagement::TokenMappingMethodType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "documents")]
+        #[cfg(feature = "benefitmanagement")]
         "TokenMappingType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::documents::TokenMappingType),
+                    schemars::schema_for!(
+                        crate ::metadata::benefitmanagement::TokenMappingType
+                    ),
                 )
                 .ok()
         }
@@ -25534,20 +26150,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "TriggerConfiguration" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::TriggerConfiguration
+                        crate ::metadata::fslmpsettingsdeployment::TriggerConfiguration
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "fslmpsettingsdeployment")]
         "TriggerConfigurationsSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::TriggerConfigurationsSettings
+                        crate
+                        ::metadata::fslmpsettingsdeployment::TriggerConfigurationsSettings
                     ),
                 )
                 .ok()
@@ -25600,20 +26217,22 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uiconfig")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "UIObjectRelationConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::uiconfig::UIObjectRelationConfig
+                        crate
+                        ::metadata::genaiassessmentquestions::UIObjectRelationConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uiconfig")]
+        #[cfg(feature = "genaiassessmentquestions")]
         "UIObjectRelationFieldConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::uiconfig::UIObjectRelationFieldConfig
+                        crate
+                        ::metadata::genaiassessmentquestions::UIObjectRelationFieldConfig
                     ),
                 )
                 .ok()
@@ -25659,18 +26278,18 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uiconfig")]
+        #[cfg(feature = "uiplugin")]
         "UiPlugin" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::uiconfig::UiPlugin),
+                    schemars::schema_for!(crate ::metadata::uiplugin::UiPlugin),
                 )
                 .ok()
         }
-        #[cfg(feature = "uiconfig")]
+        #[cfg(feature = "commercebuyermessaging")]
         "UiPreviewMessageTabDef" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::uiconfig::UiPreviewMessageTabDef
+                        crate ::metadata::commercebuyermessaging::UiPreviewMessageTabDef
                     ),
                 )
                 .ok()
@@ -25691,31 +26310,40 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "dealintelligence")]
         "UnifiedSalesIntelligenceSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::UnifiedSalesIntelligenceSettings
+                        crate
+                        ::metadata::dealintelligence::UnifiedSalesIntelligenceSettings
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "materialityassessment")]
         "UnitType" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::UnitType))
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "UnsubscribeActionType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::UnsubscribeActionType),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::UnitType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "dataprivacy")]
+        "UnsubscribeActionType" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::dataprivacy::UnsubscribeActionType
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "dataprivacy")]
         "UnsubscribeInputType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::uncategorized::UnsubscribeInputType),
+                    schemars::schema_for!(
+                        crate ::metadata::dataprivacy::UnsubscribeInputType
+                    ),
                 )
                 .ok()
         }
@@ -25760,10 +26388,10 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "useraccess")]
+        #[cfg(feature = "communities")]
         "UserCriteria" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::useraccess::UserCriteria),
+                    schemars::schema_for!(crate ::metadata::communities::UserCriteria),
                 )
                 .ok()
         }
@@ -25822,11 +26450,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
             serde_json::to_value(schemars::schema_for!(crate ::metadata::batch::Users))
                 .ok()
         }
-        #[cfg(feature = "scheduling")]
+        #[cfg(feature = "assetscheduling")]
         "UtilizationFactor" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::scheduling::UtilizationFactor
+                        crate ::metadata::assetscheduling::UtilizationFactor
                     ),
                 )
                 .ok()
@@ -25884,25 +26512,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "materialityassessment")]
         "VehicleAssetEmssnSrcCnfg" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::VehicleAssetEmssnSrcCnfg
+                        crate ::metadata::materialityassessment::VehicleAssetEmssnSrcCnfg
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "materialityassessment")]
         "VehicleAssetType" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::industries::VehicleAssetType),
+                    schemars::schema_for!(
+                        crate ::metadata::materialityassessment::VehicleAssetType
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "benefitmanagement")]
         "Vendor" => {
-            serde_json::to_value(schemars::schema_for!(crate ::uncategorized::Vendor))
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::benefitmanagement::Vendor),
+                )
                 .ok()
         }
         #[cfg(feature = "callcenter")]
@@ -25923,38 +26555,39 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "einsteindocreader")]
         "VirtualVisitComprehendServiceType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::VirtualVisitComprehendServiceType
+                        crate
+                        ::metadata::einsteindocreader::VirtualVisitComprehendServiceType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "einsteindocreader")]
         "VirtualVisitConfig" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::VirtualVisitConfig
+                        crate ::metadata::einsteindocreader::VirtualVisitConfig
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "einsteindocreader")]
         "VirtualVisitUsageType" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::VirtualVisitUsageType
+                        crate ::metadata::einsteindocreader::VirtualVisitUsageType
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "industries")]
+        #[cfg(feature = "einsteindocreader")]
         "VirtualVisitVisitRegion" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::industries::VirtualVisitVisitRegion
+                        crate ::metadata::einsteindocreader::VirtualVisitVisitRegion
                     ),
                 )
                 .ok()
@@ -26005,11 +26638,11 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "voice")]
         "VoceEngmtMediaLblObjAsgnt" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::VoceEngmtMediaLblObjAsgnt
+                        crate ::metadata::voice::VoceEngmtMediaLblObjAsgnt
                     ),
                 )
                 .ok()
@@ -26064,11 +26697,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "claimmgmtfoundation")]
         "WarrantyLifecycleMgmtSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::WarrantyLifecycleMgmtSettings
+                        crate
+                        ::metadata::claimmgmtfoundation::WarrantyLifecycleMgmtSettings
                     ),
                 )
                 .ok()
@@ -26249,10 +26883,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "nftcloudentities")]
         "Web3Settings" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::settings::org_settings::Web3Settings),
+                    schemars::schema_for!(
+                        crate ::metadata::nftcloudentities::Web3Settings
+                    ),
                 )
                 .ok()
         }
@@ -26300,25 +26936,27 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "webstoredefinitionenabled")]
         "WebStoreBundle" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::WebStoreBundle),
+                    schemars::schema_for!(
+                        crate ::metadata::webstoredefinitionenabled::WebStoreBundle
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "b2ccommercegmv")]
         "WebStoreTemplate" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::WebStoreTemplate),
+                    schemars::schema_for!(
+                        crate ::metadata::b2ccommercegmv::WebStoreTemplate
+                    ),
                 )
                 .ok()
         }
-        #[cfg(feature = "commerce")]
+        #[cfg(feature = "common")]
         "WebStoreType" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::commerce::WebStoreType),
-                )
+            serde_json::to_value(schemars::schema_for!(crate ::common::WebStoreType))
                 .ok()
         }
         #[cfg(feature = "settings")]
@@ -26346,27 +26984,29 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "bots")]
+        #[cfg(feature = "chatbot")]
         "WelcomeRecommendation" => {
             serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::bots::WelcomeRecommendation),
-                )
-                .ok()
-        }
-        #[cfg(feature = "uncategorized")]
-        "WinProbabilityScoringSetup" => {
-            serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::WinProbabilityScoringSetup
+                        crate ::metadata::chatbot::WelcomeRecommendation
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "uncategorized")]
+        #[cfg(feature = "forecasting")]
+        "WinProbabilityScoringSetup" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::forecasting::WinProbabilityScoringSetup
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "forecasting")]
         "WinProbabilityScoringStatus" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::uncategorized::WinProbabilityScoringStatus
+                        crate ::metadata::forecasting::WinProbabilityScoringStatus
                     ),
                 )
                 .ok()
@@ -26396,11 +27036,9 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "automation")]
+        #[cfg(feature = "common")]
         "WorkflowAction" => {
-            serde_json::to_value(
-                    schemars::schema_for!(crate ::metadata::automation::WorkflowAction),
-                )
+            serde_json::to_value(schemars::schema_for!(crate ::common::WorkflowAction))
                 .ok()
         }
         #[cfg(feature = "common")]
@@ -26442,20 +27080,21 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "automation")]
+        #[cfg(feature = "workflowflowactionfeature")]
         "WorkflowFlowAction" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::automation::WorkflowFlowAction
+                        crate ::metadata::workflowflowactionfeature::WorkflowFlowAction
                     ),
                 )
                 .ok()
         }
-        #[cfg(feature = "automation")]
+        #[cfg(feature = "workflowflowactionfeature")]
         "WorkflowFlowActionParameter" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::metadata::automation::WorkflowFlowActionParameter
+                        crate
+                        ::metadata::workflowflowactionfeature::WorkflowFlowActionParameter
                     ),
                 )
                 .ok()
@@ -26553,11 +27192,12 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
-        #[cfg(feature = "settings")]
+        #[cfg(feature = "serviceworkforcemanagement")]
         "WorkforceEngagementSettings" => {
             serde_json::to_value(
                     schemars::schema_for!(
-                        crate ::settings::org_settings::WorkforceEngagementSettings
+                        crate
+                        ::metadata::serviceworkforcemanagement::WorkforceEngagementSettings
                     ),
                 )
                 .ok()

@@ -17,6 +17,19 @@
 //!   --omissions <file>       the hand-maintained types, elements and enumeration values that
 //!                            no source declares, merged after the additions (default
 //!                            sf-typegen/schema/omissions.toml; used when the file exists)
+//!   --requirements <file>    the scratch org features each metadata type needs, which place a
+//!                            component in a category before any name pattern (default
+//!                            sf-typegen/schema/type-requirements.json; used when the file
+//!                            exists)
+//!   --requirement-categories <file>
+//!                            the features that place no component in a category, each with a
+//!                            reason (default sf-typegen/schema/requirement-categories.toml;
+//!                            used when the file exists)
+//!   --baseline <file>        the types and settings that an org with no added feature
+//!                            supports; a component it lists is never assigned by requirement
+//!                            (default sf-typegen/schema/baseline-types.json; used when the
+//!                            file exists, and without it no component is assigned by
+//!                            requirement)
 //!   --output-dir <dir>       generated sources (default crates/sf-types/src)
 //!   --manifest <file>        the manifest whose [features] table is rewritten
 //!                            (default crates/sf-types/Cargo.toml)
@@ -31,10 +44,10 @@
 
 use anyhow::{bail, Context, Result};
 use serde::Deserialize;
-use sf_typegen::categories::find_category;
+use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, Generation, OutputCrate, PackageName,
-    TypeKind,
+    TypeKind, BASELINE_FILE, REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
 };
 use sf_typegen::graph::{RelationshipType, TypeGraph};
 use sf_typegen::registry::read_registry;
@@ -52,6 +65,9 @@ struct Options {
     registry: PathBuf,
     additions: PathBuf,
     omissions: PathBuf,
+    requirements: PathBuf,
+    requirement_categories: PathBuf,
+    baseline: PathBuf,
     output_dir: PathBuf,
     manifest: PathBuf,
     graph: PathBuf,
@@ -68,6 +84,9 @@ impl Options {
             registry: PathBuf::from("sf-typegen/registry/source-deploy-retrieve"),
             additions: PathBuf::from("sf-typegen/schema/wsdl-additions.json"),
             omissions: PathBuf::from("sf-typegen/schema/omissions.toml"),
+            requirements: PathBuf::from(REQUIREMENTS_FILE),
+            requirement_categories: PathBuf::from(REQUIREMENT_CATEGORIES_FILE),
+            baseline: PathBuf::from(BASELINE_FILE),
             output_dir: PathBuf::from("crates/sf-types/src"),
             manifest: PathBuf::from("crates/sf-types/Cargo.toml"),
             graph: PathBuf::from("assets/type-graph.json"),
@@ -94,6 +113,9 @@ impl Options {
                 "--registry" => options.registry = value,
                 "--additions" => options.additions = value,
                 "--omissions" => options.omissions = value,
+                "--requirements" => options.requirements = value,
+                "--requirement-categories" => options.requirement_categories = value,
+                "--baseline" => options.baseline = value,
                 "--output-dir" => options.output_dir = value,
                 "--manifest" => options.manifest = value,
                 "--graph" => options.graph = value,
@@ -157,15 +179,27 @@ fn main() -> Result<()> {
             .with_context(|| format!("{} is not an omissions file", options.omissions.display()))?;
         sources = sources.with_omissions(omissions);
     }
+    sources = sources.with_requirement_files(
+        &options.requirements,
+        &options.requirement_categories,
+        &options.baseline,
+    )?;
     let output = OutputCrate::new(&options.output_dir).with_manifest(&options.manifest);
     let generation = sources.generate(&output)?;
+    let dropped: BTreeSet<String> = generation
+        .requirements
+        .cycle_exclusions
+        .iter()
+        .map(|exclusion| exclusion.component.clone())
+        .collect();
+    let categorizer = sources.categorizer()?.without(&dropped);
     format(&generation)?;
     summarize(&generation);
     if let Some(path) = &options.report {
         write_text(path, &json(&serde_json::to_value(&generation.unresolved)?)?)?;
     }
-    write_reports(&generation, &options.overlays)?;
-    let graph = graph(&generation)?;
+    write_reports(&generation, &options.overlays, &categorizer)?;
+    let graph = graph(&generation, &categorizer)?;
     write_text(&options.graph, &json(&serde_json::to_value(&graph)?)?)?;
     write_text(&options.graph.with_extension("dot"), &graph.to_dot())?;
     Ok(())
@@ -213,6 +247,9 @@ fn summarize(generation: &Generation) {
         generation.uncategorized_components.len(),
         generation.shared_rust_names.len()
     );
+    for name in &generation.uncategorized_components {
+        println!("  uncategorized: {name}");
+    }
     println!(
         "{} document types; {} registry child types left out",
         generation.document_types.len(),
@@ -230,6 +267,42 @@ fn summarize(generation: &Generation) {
             child.name, child.parent, child.reason
         );
     }
+    let requirements = &generation.requirements;
+    if requirements.requirements_given && !requirements.baseline_given {
+        println!("no baseline file was given: no component is assigned by requirement");
+    }
+    println!(
+        "{} components are in a requirement category; the baseline returned {} to their name patterns",
+        requirements.gated_components,
+        requirements.baseline_listed.len()
+    );
+    println!(
+        "{} assignments dropped because two Cargo features would depend on each other",
+        requirements.cycle_exclusions.len()
+    );
+    for exclusion in &requirements.cycle_exclusions {
+        println!(
+            "  {}: {} and {}",
+            exclusion.component, exclusion.feature, exclusion.other_feature
+        );
+    }
+    println!(
+        "{} requirement categories merged with a category of the same Cargo feature",
+        requirements.merges.len()
+    );
+    for merge in &requirements.merges {
+        println!(
+            "  {} -> {} ({} types)",
+            merge.scratch_feature, merge.category, merge.types
+        );
+    }
+    println!(
+        "{} stale generated files removed",
+        generation.files_removed.len()
+    );
+    for file in &generation.files_removed {
+        println!("  removed {}", file.display());
+    }
     let merged: Vec<&String> = generation
         .features
         .keys()
@@ -240,7 +313,11 @@ fn summarize(generation: &Generation) {
 
 /// Writes `missing_categories.json` and `missing_overlays.json` in the working directory,
 /// each a sorted JSON array of type names, when it has any.
-fn write_reports(generation: &Generation, overlays: &Path) -> Result<()> {
+fn write_reports(
+    generation: &Generation,
+    overlays: &Path,
+    categorizer: &Categorizer,
+) -> Result<()> {
     let overlaid: BTreeSet<String> = if overlays.is_file() {
         let document: toml_edit::DocumentMut = std::fs::read_to_string(overlays)?.parse()?;
         document.iter().map(|(name, _)| name.to_owned()).collect()
@@ -253,7 +330,7 @@ fn write_reports(generation: &Generation, overlays: &Path) -> Result<()> {
         .filter_map(|t| Some((t, t.salesforce_name.as_deref()?)));
     let missing_categories: BTreeSet<&str> = named
         .clone()
-        .filter(|(_, name)| find_category(name).is_none())
+        .filter(|(_, name)| categorizer.find(name).is_none())
         .map(|(_, name)| name)
         .collect();
     let missing_overlays: BTreeSet<&str> = named
@@ -285,7 +362,10 @@ struct RelationshipSpec {
 
 /// The type graph of the generation: containment and base edges from the descriptors,
 /// reference edges from `sf-typegen/metadata_relationships.json`, each node's category.
-fn graph(generation: &Generation) -> Result<sf_typegen::graph::GraphExport> {
+fn graph(
+    generation: &Generation,
+    categorizer: &Categorizer,
+) -> Result<sf_typegen::graph::GraphExport> {
     let name = |module: &str, rust_name: &str| {
         generation
             .types
@@ -332,8 +412,10 @@ fn graph(generation: &Generation) -> Result<sf_typegen::graph::GraphExport> {
     }
     let mut export = graph.export();
     for node in &export.nodes {
-        let category = find_category(node).map_or("uncategorized", |c| c.name);
-        export.categories.insert(node.clone(), category.to_owned());
+        let category = categorizer
+            .find(node)
+            .map_or_else(|| "uncategorized".to_owned(), |c| c.name);
+        export.categories.insert(node.clone(), category);
     }
     Ok(export)
 }

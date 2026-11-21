@@ -9,27 +9,33 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub ai_reply_recommendations_settings:
-        Option<crate::settings::org_settings::AIReplyRecommendationsSettings>,
+    pub ai_reply_recommendations_settings: Option<
+        crate::metadata::genreplyrecommendations::AIReplyRecommendationsSettings,
+    >,
     #[serde(
         rename = "accountForecastSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub account_forecast_settings: Option<crate::settings::org_settings::AccountForecastSettings>,
+    pub account_forecast_settings: Option<
+        crate::metadata::embeddedaiformfg::AccountForecastSettings,
+    >,
     #[serde(
         rename = "accountIntelligenceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub account_intelligence_settings:
-        Option<crate::settings::org_settings::AccountIntelligenceSettings>,
+    pub account_intelligence_settings: Option<
+        crate::settings::org_settings::AccountIntelligenceSettings,
+    >,
     #[serde(
         rename = "accountPlanSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub account_plan_settings: Option<crate::settings::org_settings::AccountPlanSettings>,
+    pub account_plan_settings: Option<
+        crate::metadata::accountplans::AccountPlanSettings,
+    >,
     #[serde(
         rename = "accountSettings",
         default,
@@ -41,13 +47,17 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub accounting_settings: Option<crate::settings::org_settings::AccountingSettings>,
+    pub accounting_settings: Option<
+        crate::metadata::accountingsubledgergrowthedition::AccountingSettings,
+    >,
     #[serde(
         rename = "acctMgrTargetSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub acct_mgr_target_settings: Option<crate::settings::org_settings::AcctMgrTargetSettings>,
+    pub acct_mgr_target_settings: Option<
+        crate::metadata::embeddedaiformfg::AcctMgrTargetSettings,
+    >,
     #[serde(
         rename = "actionsSettings",
         default,
@@ -71,53 +81,58 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub admin_success_settings: Option<crate::settings::org_settings::AdminSuccessSettings>,
+    pub admin_success_settings: Option<
+        crate::settings::org_settings::AdminSuccessSettings,
+    >,
     #[serde(
         rename = "agentPlatformSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub agent_platform_settings: Option<crate::settings::org_settings::AgentPlatformSettings>,
+    pub agent_platform_settings: Option<
+        crate::settings::org_settings::AgentPlatformSettings,
+    >,
     #[serde(
         rename = "agentforceAccountManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub agentforce_account_management_settings:
-        Option<crate::settings::org_settings::AgentforceAccountManagementSettings>,
+    pub agentforce_account_management_settings: Option<
+        crate::metadata::salesaccountmanagement::AgentforceAccountManagementSettings,
+    >,
     #[serde(
         rename = "agentforceForDevelopersSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub agentforce_for_developers_settings:
-        Option<crate::settings::org_settings::AgentforceForDevelopersSettings>,
+    pub agentforce_for_developers_settings: Option<
+        crate::settings::org_settings::AgentforceForDevelopersSettings,
+    >,
     #[serde(
         rename = "agentforcePlatformTracingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub agentforce_platform_tracing_settings:
-        Option<crate::settings::org_settings::AgentforcePlatformTracingSettings>,
+    pub agentforce_platform_tracing_settings: Option<
+        crate::settings::org_settings::AgentforcePlatformTracingSettings,
+    >,
     #[serde(
         rename = "agentforceProspectingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub agentforce_prospecting_settings:
-        Option<crate::settings::org_settings::AgentforceProspectingSettings>,
+    pub agentforce_prospecting_settings: Option<
+        crate::settings::org_settings::AgentforceProspectingSettings,
+    >,
     #[serde(
         rename = "agentforceSessionTracingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub agentforce_session_tracing_settings:
-        Option<crate::settings::org_settings::AgentforceSessionTracingSettings>,
-    #[serde(
-        rename = "ai4MSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub agentforce_session_tracing_settings: Option<
+        crate::settings::org_settings::AgentforceSessionTracingSettings,
+    >,
+    #[serde(rename = "ai4MSettings", default, skip_serializing_if = "Option::is_none")]
     pub ai_4_m_settings: Option<crate::settings::org_settings::Ai4mSettings>,
     #[serde(
         rename = "analyticsSettings",
@@ -130,25 +145,27 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub apex_limit_settings: Option<crate::settings::org_settings::ApexLimitSettings>,
-    #[serde(
-        rename = "apexSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub apex_limit_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::ApexLimitSettings,
+    >,
+    #[serde(rename = "apexSettings", default, skip_serializing_if = "Option::is_none")]
     pub apex_settings: Option<crate::settings::org_settings::ApexSettings>,
     #[serde(
         rename = "appAnalyticsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub app_analytics_settings: Option<crate::settings::org_settings::AppAnalyticsSettings>,
+    pub app_analytics_settings: Option<
+        crate::settings::org_settings::AppAnalyticsSettings,
+    >,
     #[serde(
         rename = "appExperienceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub app_experience_settings: Option<crate::settings::org_settings::AppExperienceSettings>,
+    pub app_experience_settings: Option<
+        crate::settings::org_settings::AppExperienceSettings,
+    >,
     #[serde(
         rename = "appStudioSettings",
         default,
@@ -160,71 +177,77 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub appointment_booking_settings:
-        Option<crate::settings::org_settings::AppointmentBookingSettings>,
+    pub appointment_booking_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::AppointmentBookingSettings,
+    >,
     #[serde(
         rename = "associationEngineSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub association_engine_settings:
-        Option<crate::settings::org_settings::AssociationEngineSettings>,
+    pub association_engine_settings: Option<
+        crate::metadata::actionableeventorchestration::AssociationEngineSettings,
+    >,
     #[serde(
         rename = "automatedContactsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub automated_contacts_settings:
-        Option<crate::settings::org_settings::AutomatedContactsSettings>,
+    pub automated_contacts_settings: Option<
+        crate::settings::org_settings::AutomatedContactsSettings,
+    >,
     #[serde(
         rename = "automatorConfigSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub automator_config_settings: Option<crate::settings::org_settings::AutomatorConfigSettings>,
+    pub automator_config_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::AutomatorConfigSettings,
+    >,
     #[serde(
         rename = "billingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub billing_settings: Option<crate::settings::org_settings::BillingSettings>,
+    pub billing_settings: Option<crate::metadata::billingadvanced::BillingSettings>,
     #[serde(
         rename = "blockchainSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub blockchain_settings: Option<crate::settings::org_settings::BlockchainSettings>,
-    #[serde(
-        rename = "botSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "botSettings", default, skip_serializing_if = "Option::is_none")]
     pub bot_settings: Option<crate::settings::org_settings::BotSettings>,
     #[serde(
         rename = "branchManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub branch_management_settings: Option<crate::settings::org_settings::BranchManagementSettings>,
+    pub branch_management_settings: Option<
+        crate::metadata::actionableeventorchestration::BranchManagementSettings,
+    >,
     #[serde(
         rename = "brandKitSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub brand_kit_settings: Option<crate::settings::org_settings::BrandKitSettings>,
+    pub brand_kit_settings: Option<crate::metadata::brandkit::BrandKitSettings>,
     #[serde(
         rename = "businessHoursSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub business_hours_settings: Option<crate::settings::org_settings::BusinessHoursSettings>,
+    pub business_hours_settings: Option<
+        crate::settings::org_settings::BusinessHoursSettings,
+    >,
     #[serde(
         rename = "businessValueMetricsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub business_value_metrics_settings:
-        Option<crate::settings::org_settings::BusinessValueMetricsSettings>,
+    pub business_value_metrics_settings: Option<
+        crate::settings::org_settings::BusinessValueMetricsSettings,
+    >,
     #[serde(
         rename = "campaignSettings",
         default,
@@ -236,32 +259,35 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub care_benefit_verify_settings:
-        Option<crate::settings::org_settings::CareBenefitVerifySettings>,
-    #[serde(
-        rename = "caseSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub care_benefit_verify_settings: Option<
+        crate::metadata::genaiassessmentquestions::CareBenefitVerifySettings,
+    >,
+    #[serde(rename = "caseSettings", default, skip_serializing_if = "Option::is_none")]
     pub case_settings: Option<crate::settings::org_settings::CaseSettings>,
     #[serde(
         rename = "channelRevMgmtSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub channel_rev_mgmt_settings: Option<crate::settings::org_settings::ChannelRevMgmtSettings>,
+    pub channel_rev_mgmt_settings: Option<
+        crate::metadata::industriesmanufacturing::ChannelRevMgmtSettings,
+    >,
     #[serde(
         rename = "chatterAnswersSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub chatter_answers_settings: Option<crate::settings::org_settings::ChatterAnswersSettings>,
+    pub chatter_answers_settings: Option<
+        crate::metadata::chatteranswers::ChatterAnswersSettings,
+    >,
     #[serde(
         rename = "chatterEmailsMdSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub chatter_emails_md_settings: Option<crate::settings::org_settings::ChatterEmailsMDSettings>,
+    pub chatter_emails_md_settings: Option<
+        crate::settings::org_settings::ChatterEmailsMDSettings,
+    >,
     #[serde(
         rename = "chatterSettings",
         default,
@@ -273,27 +299,33 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub claim_financial_settings: Option<crate::settings::org_settings::ClaimFinancialSettings>,
+    pub claim_financial_settings: Option<
+        crate::metadata::associationengine::ClaimFinancialSettings,
+    >,
     #[serde(
         rename = "claimMgmtFoundationEnabledSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub claim_mgmt_foundation_enabled_settings:
-        Option<crate::settings::org_settings::ClaimMgmtFoundationEnabledSettings>,
+    pub claim_mgmt_foundation_enabled_settings: Option<
+        crate::metadata::claimmgmtfoundation::ClaimMgmtFoundationEnabledSettings,
+    >,
     #[serde(
         rename = "codeBuilderSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub code_builder_settings: Option<crate::settings::org_settings::CodeBuilderSettings>,
+    pub code_builder_settings: Option<
+        crate::settings::org_settings::CodeBuilderSettings,
+    >,
     #[serde(
         rename = "collectionsDashboardSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub collections_dashboard_settings:
-        Option<crate::settings::org_settings::CollectionsDashboardSettings>,
+    pub collections_dashboard_settings: Option<
+        crate::metadata::revsubscriptionmanagement::CollectionsDashboardSettings,
+    >,
     #[serde(
         rename = "commerceSettings",
         default,
@@ -305,8 +337,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub comms_service_console_settings:
-        Option<crate::settings::org_settings::CommsServiceConsoleSettings>,
+    pub comms_service_console_settings: Option<
+        crate::metadata::commsb2cserviceconsole::CommsServiceConsoleSettings,
+    >,
     #[serde(
         rename = "communitiesSettings",
         default,
@@ -324,7 +357,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub connected_app_settings: Option<crate::settings::org_settings::ConnectedAppSettings>,
+    pub connected_app_settings: Option<
+        crate::settings::org_settings::ConnectedAppSettings,
+    >,
     #[serde(
         rename = "contentSettings",
         default,
@@ -342,21 +377,25 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub conversation_service_integration_settings:
-        Option<crate::settings::org_settings::ConversationServiceIntegrationSettings>,
+    pub conversation_service_integration_settings: Option<
+        crate::settings::org_settings::ConversationServiceIntegrationSettings,
+    >,
     #[serde(
         rename = "conversationalIntelligenceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub conversational_intelligence_settings:
-        Option<crate::settings::org_settings::ConversationalIntelligenceSettings>,
+    pub conversational_intelligence_settings: Option<
+        crate::settings::org_settings::ConversationalIntelligenceSettings,
+    >,
     #[serde(
         rename = "criteriaSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub criteria_settings: Option<crate::settings::org_settings::CriteriaSettings>,
+    pub criteria_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::CriteriaSettings,
+    >,
     #[serde(
         rename = "currencySettings",
         default,
@@ -368,43 +407,49 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub custom_address_field_settings:
-        Option<crate::settings::org_settings::CustomAddressFieldSettings>,
+    pub custom_address_field_settings: Option<
+        crate::settings::org_settings::CustomAddressFieldSettings,
+    >,
     #[serde(
         rename = "customPreferencePageSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub custom_preference_page_settings:
-        Option<crate::settings::org_settings::CustomPreferencePageSettings>,
+    pub custom_preference_page_settings: Option<
+        crate::settings::org_settings::CustomPreferencePageSettings,
+    >,
     #[serde(
         rename = "customerDataPlatformSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub customer_data_platform_settings:
-        Option<crate::settings::org_settings::CustomerDataPlatformSettings>,
+    pub customer_data_platform_settings: Option<
+        crate::settings::org_settings::CustomerDataPlatformSettings,
+    >,
     #[serde(
         rename = "customerIntelligenceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub customer_intelligence_settings:
-        Option<crate::settings::org_settings::CustomerIntelligenceSettings>,
+    pub customer_intelligence_settings: Option<
+        crate::settings::org_settings::CustomerIntelligenceSettings,
+    >,
     #[serde(
         rename = "customizablePropensityScoringSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub customizable_propensity_scoring_settings:
-        Option<crate::settings::org_settings::CustomizablePropensityScoringSettings>,
+    pub customizable_propensity_scoring_settings: Option<
+        crate::settings::org_settings::CustomizablePropensityScoringSettings,
+    >,
     #[serde(
         rename = "dcOpportunityScoringSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub dc_opportunity_scoring_settings:
-        Option<crate::settings::org_settings::DCOpportunityScoringSettings>,
+    pub dc_opportunity_scoring_settings: Option<
+        crate::settings::org_settings::DCOpportunityScoringSettings,
+    >,
     #[serde(
         rename = "dataDotComSettings",
         default,
@@ -416,8 +461,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub data_import_management_settings:
-        Option<crate::settings::org_settings::DataImportManagementSettings>,
+    pub data_import_management_settings: Option<
+        crate::settings::org_settings::DataImportManagementSettings,
+    >,
     #[serde(
         rename = "dataMaskSettings",
         default,
@@ -430,29 +476,25 @@ pub struct ScratchOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub deployment_settings: Option<crate::settings::org_settings::DeploymentSettings>,
-    #[serde(
-        rename = "devHubSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "devHubSettings", default, skip_serializing_if = "Option::is_none")]
     pub dev_hub_settings: Option<crate::settings::org_settings::DevHubSettings>,
     #[serde(
         rename = "dictionariesSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub dictionaries_settings: Option<crate::settings::org_settings::DictionariesSettings>,
+    pub dictionaries_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::DictionariesSettings,
+    >,
     #[serde(
         rename = "digitalWalletSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub digital_wallet_settings: Option<crate::settings::org_settings::DigitalWalletSettings>,
-    #[serde(
-        rename = "discoSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub digital_wallet_settings: Option<
+        crate::settings::org_settings::DigitalWalletSettings,
+    >,
+    #[serde(rename = "discoSettings", default, skip_serializing_if = "Option::is_none")]
     pub disco_settings: Option<crate::settings::org_settings::DiscoSettings>,
     #[serde(
         rename = "discoverySettings",
@@ -465,187 +507,227 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub document_checklist_settings:
-        Option<crate::settings::org_settings::DocumentChecklistSettings>,
+    pub document_checklist_settings: Option<
+        crate::settings::org_settings::DocumentChecklistSettings,
+    >,
     #[serde(
         rename = "dripFeedConfigSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub drip_feed_config_settings: Option<crate::settings::org_settings::DripFeedConfigSettings>,
+    pub drip_feed_config_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::DripFeedConfigSettings,
+    >,
     #[serde(
         rename = "dxGlobalTermsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub dx_global_terms_settings: Option<crate::settings::org_settings::DxGlobalTermsSettings>,
+    pub dx_global_terms_settings: Option<
+        crate::settings::org_settings::DxGlobalTermsSettings,
+    >,
     #[serde(
         rename = "dynamicFormsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub dynamic_forms_settings: Option<crate::settings::org_settings::DynamicFormsSettings>,
+    pub dynamic_forms_settings: Option<
+        crate::settings::org_settings::DynamicFormsSettings,
+    >,
     #[serde(
         rename = "dynamicFulfillmentOrchestratorSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub dynamic_fulfillment_orchestrator_settings:
-        Option<crate::settings::org_settings::DynamicFulfillmentOrchestratorSettings>,
+    pub dynamic_fulfillment_orchestrator_settings: Option<
+        crate::metadata::commercerlmsubscription::DynamicFulfillmentOrchestratorSettings,
+    >,
     #[serde(
         rename = "dynamicGanttSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub dynamic_gantt_settings: Option<crate::settings::org_settings::DynamicGanttSettings>,
-    #[serde(
-        rename = "eacSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub dynamic_gantt_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::DynamicGanttSettings,
+    >,
+    #[serde(rename = "eacSettings", default, skip_serializing_if = "Option::is_none")]
     pub eac_settings: Option<crate::settings::org_settings::EACSettings>,
     #[serde(
         rename = "easyFreemiumSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub easy_freemium_settings: Option<crate::settings::org_settings::EasyFreemiumSettings>,
+    pub easy_freemium_settings: Option<
+        crate::settings::org_settings::EasyFreemiumSettings,
+    >,
     #[serde(
         rename = "easySuitesInvoicingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub easy_suites_invoicing_settings:
-        Option<crate::settings::org_settings::EasySuitesInvoicingSettings>,
+    pub easy_suites_invoicing_settings: Option<
+        crate::settings::org_settings::EasySuitesInvoicingSettings,
+    >,
     #[serde(
         rename = "einsteinAiSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_ai_settings: Option<crate::settings::org_settings::EinsteinAISettings>,
+    pub einstein_ai_settings: Option<
+        crate::metadata::agentforceforhealthcloudaddon::EinsteinAISettings,
+    >,
     #[serde(
         rename = "einsteinAgentSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_agent_settings: Option<crate::settings::org_settings::EinsteinAgentSettings>,
+    pub einstein_agent_settings: Option<
+        crate::metadata::caseclassification::EinsteinAgentSettings,
+    >,
     #[serde(
         rename = "einsteinAssistantSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_assistant_settings:
-        Option<crate::settings::org_settings::EinsteinAssistantSettings>,
+    pub einstein_assistant_settings: Option<
+        crate::metadata::einsteinassistant::EinsteinAssistantSettings,
+    >,
     #[serde(
         rename = "einsteinCopilotSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_copilot_settings: Option<crate::settings::org_settings::EinsteinCopilotSettings>,
+    pub einstein_copilot_settings: Option<
+        crate::settings::org_settings::EinsteinCopilotSettings,
+    >,
     #[serde(
         rename = "einsteinDealInsightsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_deal_insights_settings:
-        Option<crate::settings::org_settings::EinsteinDealInsightsSettings>,
+    pub einstein_deal_insights_settings: Option<
+        crate::metadata::chatbot::EinsteinDealInsightsSettings,
+    >,
     #[serde(
         rename = "einsteinDocumentCaptureSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_document_capture_settings:
-        Option<crate::settings::org_settings::EinsteinDocumentCaptureSettings>,
+    pub einstein_document_capture_settings: Option<
+        crate::settings::org_settings::EinsteinDocumentCaptureSettings,
+    >,
     #[serde(
         rename = "einsteinGptSalesEmailsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_gpt_sales_emails_settings:
-        Option<crate::settings::org_settings::EinsteinGPTSalesEmailsSettings>,
+    pub einstein_gpt_sales_emails_settings: Option<
+        crate::settings::org_settings::EinsteinGPTSalesEmailsSettings,
+    >,
     #[serde(
         rename = "einsteinGptSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub einstein_gpt_settings: Option<crate::settings::org_settings::EinsteinGptSettings>,
+    pub einstein_gpt_settings: Option<
+        crate::metadata::agentforceforhealthcloudaddon::EinsteinGptSettings,
+    >,
     #[serde(
         rename = "emailAdministrationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub email_administration_settings:
-        Option<crate::settings::org_settings::EmailAdministrationSettings>,
+    pub email_administration_settings: Option<
+        crate::settings::org_settings::EmailAdministrationSettings,
+    >,
     #[serde(
         rename = "emailAuthorizationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub email_authorization_settings:
-        Option<crate::settings::org_settings::EmailAuthorizationSettings>,
+    pub email_authorization_settings: Option<
+        crate::settings::org_settings::EmailAuthorizationSettings,
+    >,
     #[serde(
         rename = "emailIntegrationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub email_integration_settings: Option<crate::settings::org_settings::EmailIntegrationSettings>,
+    pub email_integration_settings: Option<
+        crate::settings::org_settings::EmailIntegrationSettings,
+    >,
     #[serde(
         rename = "emailTemplateSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub email_template_settings: Option<crate::settings::org_settings::EmailTemplateSettings>,
+    pub email_template_settings: Option<
+        crate::settings::org_settings::EmailTemplateSettings,
+    >,
     #[serde(
         rename = "embeddedServiceMenuSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub embedded_service_menu_settings:
-        Option<crate::settings::org_settings::EmbeddedServiceMenuSettings>,
+    pub embedded_service_menu_settings: Option<
+        crate::settings::org_settings::EmbeddedServiceMenuSettings,
+    >,
     #[serde(
         rename = "emergencySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub emergency_settings: Option<crate::settings::org_settings::EmergencySettings>,
+    pub emergency_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::EmergencySettings,
+    >,
     #[serde(
         rename = "employeeFieldAccessSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub employee_field_access_settings:
-        Option<crate::settings::org_settings::EmployeeFieldAccessSettings>,
+    pub employee_field_access_settings: Option<
+        crate::settings::org_settings::EmployeeFieldAccessSettings,
+    >,
     #[serde(
         rename = "employeeUserSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub employee_user_settings: Option<crate::settings::org_settings::EmployeeUserSettings>,
+    pub employee_user_settings: Option<
+        crate::settings::org_settings::EmployeeUserSettings,
+    >,
     #[serde(
         rename = "encryptionKeySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub encryption_key_settings: Option<crate::settings::org_settings::EncryptionKeySettings>,
+    pub encryption_key_settings: Option<
+        crate::settings::org_settings::EncryptionKeySettings,
+    >,
     #[serde(
         rename = "enhancedNotesSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub enhanced_notes_settings: Option<crate::settings::org_settings::EnhancedNotesSettings>,
+    pub enhanced_notes_settings: Option<
+        crate::settings::org_settings::EnhancedNotesSettings,
+    >,
     #[serde(
         rename = "enhancedServiceWfmSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub enhanced_service_wfm_settings:
-        Option<crate::settings::org_settings::EnhancedServiceWFMSettings>,
+    pub enhanced_service_wfm_settings: Option<
+        crate::settings::org_settings::EnhancedServiceWFMSettings,
+    >,
     #[serde(
         rename = "enterpriseApiSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub enterprise_api_settings: Option<crate::settings::org_settings::EnterpriseApiSettings>,
+    pub enterprise_api_settings: Option<
+        crate::settings::org_settings::EnterpriseApiSettings,
+    >,
     #[serde(
         rename = "entitlementSettings",
         default,
@@ -663,118 +745,127 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub event_log_object_settings: Option<crate::settings::org_settings::EventLogObjectSettings>,
-    #[serde(
-        rename = "eventSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub event_log_object_settings: Option<
+        crate::metadata::eventlogfile::EventLogObjectSettings,
+    >,
+    #[serde(rename = "eventSettings", default, skip_serializing_if = "Option::is_none")]
     pub event_settings: Option<crate::settings::org_settings::EventSettings>,
-    #[serde(
-        rename = "evfSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "evfSettings", default, skip_serializing_if = "Option::is_none")]
     pub evf_settings: Option<crate::settings::org_settings::EvfSettings>,
     #[serde(
         rename = "evidenceMgmtSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub evidence_mgmt_settings: Option<crate::settings::org_settings::EvidenceMgmtSettings>,
+    pub evidence_mgmt_settings: Option<
+        crate::settings::org_settings::EvidenceMgmtSettings,
+    >,
     #[serde(
         rename = "experienceBundleSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub experience_bundle_settings: Option<crate::settings::org_settings::ExperienceBundleSettings>,
+    pub experience_bundle_settings: Option<
+        crate::settings::org_settings::ExperienceBundleSettings,
+    >,
     #[serde(
         rename = "externalClientAppSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub external_client_app_settings:
-        Option<crate::settings::org_settings::ExternalClientAppSettings>,
+    pub external_client_app_settings: Option<
+        crate::settings::org_settings::ExternalClientAppSettings,
+    >,
     #[serde(
         rename = "extlClntAppCanvasSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub extl_clnt_app_canvas_settings:
-        Option<crate::settings::org_settings::ExtlClntAppCanvasSettings>,
+    pub extl_clnt_app_canvas_settings: Option<
+        crate::settings::org_settings::ExtlClntAppCanvasSettings,
+    >,
     #[serde(
         rename = "extlClntAppGlobalOauthSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub extl_clnt_app_global_oauth_settings:
-        Option<crate::settings::org_settings::ExtlClntAppGlobalOauthSettings>,
+    pub extl_clnt_app_global_oauth_settings: Option<
+        crate::settings::org_settings::ExtlClntAppGlobalOauthSettings,
+    >,
     #[serde(
         rename = "extlClntAppMobileSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub extl_clnt_app_mobile_settings:
-        Option<crate::settings::org_settings::ExtlClntAppMobileSettings>,
+    pub extl_clnt_app_mobile_settings: Option<
+        crate::settings::org_settings::ExtlClntAppMobileSettings,
+    >,
     #[serde(
         rename = "extlClntAppNotificationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub extl_clnt_app_notification_settings:
-        Option<crate::settings::org_settings::ExtlClntAppNotificationSettings>,
+    pub extl_clnt_app_notification_settings: Option<
+        crate::settings::org_settings::ExtlClntAppNotificationSettings,
+    >,
     #[serde(
         rename = "extlClntAppOauthSecuritySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub extl_clnt_app_oauth_security_settings:
-        Option<crate::settings::org_settings::ExtlClntAppOauthSecuritySettings>,
+    pub extl_clnt_app_oauth_security_settings: Option<
+        crate::settings::org_settings::ExtlClntAppOauthSecuritySettings,
+    >,
     #[serde(
         rename = "extlClntAppOauthSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub extl_clnt_app_oauth_settings:
-        Option<crate::settings::org_settings::ExtlClntAppOauthSettings>,
+    pub extl_clnt_app_oauth_settings: Option<
+        crate::settings::org_settings::ExtlClntAppOauthSettings,
+    >,
     #[serde(
         rename = "extlClntAppPushSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub extl_clnt_app_push_settings: Option<crate::settings::org_settings::ExtlClntAppPushSettings>,
+    pub extl_clnt_app_push_settings: Option<
+        crate::settings::org_settings::ExtlClntAppPushSettings,
+    >,
     #[serde(
         rename = "fieldServiceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub field_service_settings: Option<crate::settings::org_settings::FieldServiceSettings>,
+    pub field_service_settings: Option<
+        crate::settings::org_settings::FieldServiceSettings,
+    >,
     #[serde(
         rename = "fileUploadAndDownloadSecuritySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub file_upload_and_download_security_settings:
-        Option<crate::settings::org_settings::FileUploadAndDownloadSecuritySettings>,
+    pub file_upload_and_download_security_settings: Option<
+        crate::settings::org_settings::FileUploadAndDownloadSecuritySettings,
+    >,
     #[serde(
         rename = "filesConnectSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub files_connect_settings: Option<crate::settings::org_settings::FilesConnectSettings>,
-    #[serde(
-        rename = "flowSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub files_connect_settings: Option<
+        crate::settings::org_settings::FilesConnectSettings,
+    >,
+    #[serde(rename = "flowSettings", default, skip_serializing_if = "Option::is_none")]
     pub flow_settings: Option<crate::settings::org_settings::FlowSettings>,
     #[serde(
         rename = "forecastingObjectListSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub forecasting_object_list_settings:
-        Option<crate::settings::org_settings::ForecastingObjectListSettings>,
+    pub forecasting_object_list_settings: Option<
+        crate::settings::org_settings::ForecastingObjectListSettings,
+    >,
     #[serde(
         rename = "forecastingSettings",
         default,
@@ -792,237 +883,267 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub grc_intelligence_udd_settings:
-        Option<crate::settings::org_settings::GRCIntelligenceUddSettings>,
+    pub grc_intelligence_udd_settings: Option<
+        crate::settings::org_settings::GRCIntelligenceUddSettings,
+    >,
     #[serde(
         rename = "generalConfigSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub general_config_settings: Option<crate::settings::org_settings::GeneralConfigSettings>,
+    pub general_config_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::GeneralConfigSettings,
+    >,
     #[serde(
         rename = "generativeCampaignsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub generative_campaigns_settings:
-        Option<crate::settings::org_settings::GenerativeCampaignsSettings>,
+    pub generative_campaigns_settings: Option<
+        crate::settings::org_settings::GenerativeCampaignsSettings,
+    >,
     #[serde(
         rename = "geocodeSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub geocode_settings: Option<crate::settings::org_settings::GeocodeSettings>,
+    pub geocode_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::GeocodeSettings,
+    >,
     #[serde(
         rename = "googleAppsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub google_apps_settings: Option<crate::settings::org_settings::GoogleAppsSettings>,
-    #[serde(
-        rename = "helpSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "helpSettings", default, skip_serializing_if = "Option::is_none")]
     pub help_settings: Option<crate::settings::org_settings::HelpSettings>,
     #[serde(
         rename = "herokuAppLinkSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub heroku_app_link_settings: Option<crate::settings::org_settings::HerokuAppLinkSettings>,
+    pub heroku_app_link_settings: Option<
+        crate::settings::org_settings::HerokuAppLinkSettings,
+    >,
     #[serde(
         rename = "highVelocitySalesSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub high_velocity_sales_settings:
-        Option<crate::settings::org_settings::HighVelocitySalesSettings>,
-    #[serde(
-        rename = "ideasSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub high_velocity_sales_settings: Option<
+        crate::metadata::crmuser::HighVelocitySalesSettings,
+    >,
+    #[serde(rename = "ideasSettings", default, skip_serializing_if = "Option::is_none")]
     pub ideas_settings: Option<crate::settings::org_settings::IdeasSettings>,
     #[serde(
         rename = "identityProviderSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub identity_provider_settings: Option<crate::settings::org_settings::IdentityProviderSettings>,
+    pub identity_provider_settings: Option<
+        crate::settings::org_settings::IdentityProviderSettings,
+    >,
     #[serde(
         rename = "iframeWhiteListUrlSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub iframe_white_list_url_settings:
-        Option<crate::settings::org_settings::IframeWhiteListUrlSettings>,
+    pub iframe_white_list_url_settings: Option<
+        crate::settings::org_settings::IframeWhiteListUrlSettings,
+    >,
     #[serde(
         rename = "incidentMgmtSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub incident_mgmt_settings: Option<crate::settings::org_settings::IncidentMgmtSettings>,
+    pub incident_mgmt_settings: Option<
+        crate::settings::org_settings::IncidentMgmtSettings,
+    >,
     #[serde(
         rename = "includeEstTaxInQuoteCpqSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub include_est_tax_in_quote_cpq_settings:
-        Option<crate::settings::org_settings::IncludeEstTaxInQuoteCPQSettings>,
+    pub include_est_tax_in_quote_cpq_settings: Option<
+        crate::metadata::commercerlmsubscription::IncludeEstTaxInQuoteCPQSettings,
+    >,
     #[serde(
         rename = "includeEstTaxInQuoteSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub include_est_tax_in_quote_settings:
-        Option<crate::settings::org_settings::IncludeEstTaxInQuoteSettings>,
+    pub include_est_tax_in_quote_settings: Option<
+        crate::metadata::revsubscriptionmanagement::IncludeEstTaxInQuoteSettings,
+    >,
     #[serde(
         rename = "industriesAutomotiveSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_automotive_settings:
-        Option<crate::settings::org_settings::IndustriesAutomotiveSettings>,
+    pub industries_automotive_settings: Option<
+        crate::metadata::automotivedealeressentials::IndustriesAutomotiveSettings,
+    >,
     #[serde(
         rename = "industriesChannelPartnerInventorySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_channel_partner_inventory_settings:
-        Option<crate::settings::org_settings::IndustriesChannelPartnerInventorySettings>,
+    pub industries_channel_partner_inventory_settings: Option<
+        crate::metadata::channelpartnerinventory::IndustriesChannelPartnerInventorySettings,
+    >,
     #[serde(
         rename = "industriesCommunicationsSalesSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_communications_sales_settings:
-        Option<crate::settings::org_settings::IndustriesCommunicationsSalesSettings>,
+    pub industries_communications_sales_settings: Option<
+        crate::settings::org_settings::IndustriesCommunicationsSalesSettings,
+    >,
     #[serde(
         rename = "industriesConnectedServiceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_connected_service_settings:
-        Option<crate::settings::org_settings::IndustriesConnectedServiceSettings>,
+    pub industries_connected_service_settings: Option<
+        crate::metadata::assetconnectedservices::IndustriesConnectedServiceSettings,
+    >,
     #[serde(
         rename = "industriesConstraintsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_constraints_settings:
-        Option<crate::settings::org_settings::IndustriesConstraintsSettings>,
+    pub industries_constraints_settings: Option<
+        crate::metadata::commercerlmsubscription::IndustriesConstraintsSettings,
+    >,
     #[serde(
         rename = "industriesContextSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_context_settings:
-        Option<crate::settings::org_settings::IndustriesContextSettings>,
+    pub industries_context_settings: Option<
+        crate::metadata::actionableeventorchestration::IndustriesContextSettings,
+    >,
     #[serde(
         rename = "industriesEinsteinFeatureSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_einstein_feature_settings:
-        Option<crate::settings::org_settings::IndustriesEinsteinFeatureSettings>,
+    pub industries_einstein_feature_settings: Option<
+        crate::settings::org_settings::IndustriesEinsteinFeatureSettings,
+    >,
     #[serde(
         rename = "industriesEnergyUtilitiesMultiSiteSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_energy_utilities_multi_site_settings:
-        Option<crate::settings::org_settings::IndustriesEnergyUtilitiesMultiSiteSettings>,
+    pub industries_energy_utilities_multi_site_settings: Option<
+        crate::settings::org_settings::IndustriesEnergyUtilitiesMultiSiteSettings,
+    >,
     #[serde(
         rename = "industriesEventOrchSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_event_orch_settings:
-        Option<crate::settings::org_settings::IndustriesEventOrchSettings>,
+    pub industries_event_orch_settings: Option<
+        crate::metadata::actionableeventorchestration::IndustriesEventOrchSettings,
+    >,
     #[serde(
         rename = "industriesFieldServiceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_field_service_settings:
-        Option<crate::settings::org_settings::IndustriesFieldServiceSettings>,
+    pub industries_field_service_settings: Option<
+        crate::metadata::industriesfieldservice::IndustriesFieldServiceSettings,
+    >,
     #[serde(
         rename = "industriesGamificationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_gamification_settings:
-        Option<crate::settings::org_settings::IndustriesGamificationSettings>,
+    pub industries_gamification_settings: Option<
+        crate::metadata::b2bloyaltymanagement::IndustriesGamificationSettings,
+    >,
     #[serde(
         rename = "industriesInsuranceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_insurance_settings:
-        Option<crate::settings::org_settings::IndustriesInsuranceSettings>,
+    pub industries_insurance_settings: Option<
+        crate::settings::org_settings::IndustriesInsuranceSettings,
+    >,
     #[serde(
         rename = "industriesLoyaltySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_loyalty_settings:
-        Option<crate::settings::org_settings::IndustriesLoyaltySettings>,
+    pub industries_loyalty_settings: Option<
+        crate::metadata::b2bloyaltymanagement::IndustriesLoyaltySettings,
+    >,
     #[serde(
         rename = "industriesLsCommercialSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_ls_commercial_settings:
-        Option<crate::settings::org_settings::IndustriesLsCommercialSettings>,
+    pub industries_ls_commercial_settings: Option<
+        crate::metadata::genaiassessmentquestions::IndustriesLsCommercialSettings,
+    >,
     #[serde(
         rename = "industriesMaczPricingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_macz_pricing_settings:
-        Option<crate::settings::org_settings::IndustriesMaczPricingSettings>,
+    pub industries_macz_pricing_settings: Option<
+        crate::settings::org_settings::IndustriesMaczPricingSettings,
+    >,
     #[serde(
         rename = "industriesManufacturingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_manufacturing_settings:
-        Option<crate::settings::org_settings::IndustriesManufacturingSettings>,
+    pub industries_manufacturing_settings: Option<
+        crate::metadata::fleetmanagement::IndustriesManufacturingSettings,
+    >,
     #[serde(
         rename = "industriesMfgAdvnOrderSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_mfg_advn_order_settings:
-        Option<crate::settings::org_settings::IndustriesMfgAdvnOrderSettings>,
+    pub industries_mfg_advn_order_settings: Option<
+        crate::settings::org_settings::IndustriesMfgAdvnOrderSettings,
+    >,
     #[serde(
         rename = "industriesMfgSampleManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_mfg_sample_management_settings:
-        Option<crate::settings::org_settings::IndustriesMfgSampleManagementSettings>,
+    pub industries_mfg_sample_management_settings: Option<
+        crate::metadata::actionableeventorchestration::IndustriesMfgSampleManagementSettings,
+    >,
     #[serde(
         rename = "industriesPricingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_pricing_settings:
-        Option<crate::settings::org_settings::IndustriesPricingSettings>,
+    pub industries_pricing_settings: Option<
+        crate::metadata::brokerage::IndustriesPricingSettings,
+    >,
     #[serde(
         rename = "industriesRatingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_rating_settings: Option<crate::settings::org_settings::IndustriesRatingSettings>,
+    pub industries_rating_settings: Option<
+        crate::metadata::commercerlmsubscription::IndustriesRatingSettings,
+    >,
     #[serde(
         rename = "industriesRepossessionSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_repossession_settings:
-        Option<crate::settings::org_settings::IndustriesRepossessionSettings>,
+    pub industries_repossession_settings: Option<
+        crate::settings::org_settings::IndustriesRepossessionSettings,
+    >,
     #[serde(
         rename = "industriesSettings",
         default,
@@ -1034,94 +1155,105 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_unified_inventory_settings:
-        Option<crate::settings::org_settings::IndustriesUnifiedInventorySettings>,
+    pub industries_unified_inventory_settings: Option<
+        crate::settings::org_settings::IndustriesUnifiedInventorySettings,
+    >,
     #[serde(
         rename = "industriesUnifiedPromotionsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_unified_promotions_settings:
-        Option<crate::settings::org_settings::IndustriesUnifiedPromotionsSettings>,
+    pub industries_unified_promotions_settings: Option<
+        crate::metadata::globalpromotionsmgmtbasic::IndustriesUnifiedPromotionsSettings,
+    >,
     #[serde(
         rename = "industriesUsageSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub industries_usage_settings: Option<crate::settings::org_settings::IndustriesUsageSettings>,
+    pub industries_usage_settings: Option<
+        crate::metadata::insurancebrokerage::IndustriesUsageSettings,
+    >,
     #[serde(
         rename = "insuranceBrokerageSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub insurance_brokerage_settings:
-        Option<crate::settings::org_settings::InsuranceBrokerageSettings>,
+    pub insurance_brokerage_settings: Option<
+        crate::settings::org_settings::InsuranceBrokerageSettings,
+    >,
     #[serde(
         rename = "insuranceUnderwriterSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub insurance_underwriter_settings:
-        Option<crate::settings::org_settings::InsuranceUnderwriterSettings>,
+    pub insurance_underwriter_settings: Option<
+        crate::settings::org_settings::InsuranceUnderwriterSettings,
+    >,
     #[serde(
         rename = "interestTaggingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub interest_tagging_settings: Option<crate::settings::org_settings::InterestTaggingSettings>,
+    pub interest_tagging_settings: Option<
+        crate::metadata::actionableeventorchestration::InterestTaggingSettings,
+    >,
     #[serde(
         rename = "invLatePymntRiskCalcSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub inv_late_pymnt_risk_calc_settings:
-        Option<crate::settings::org_settings::InvLatePymntRiskCalcSettings>,
+    pub inv_late_pymnt_risk_calc_settings: Option<
+        crate::metadata::revsubscriptionmanagement::InvLatePymntRiskCalcSettings,
+    >,
     #[serde(
         rename = "invMgmtForUnusableQtySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub inv_mgmt_for_unusable_qty_settings:
-        Option<crate::settings::org_settings::InvMgmtForUnusableQtySettings>,
+    pub inv_mgmt_for_unusable_qty_settings: Option<
+        crate::settings::org_settings::InvMgmtForUnusableQtySettings,
+    >,
     #[serde(
         rename = "inventoryAllocationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub inventory_allocation_settings:
-        Option<crate::settings::org_settings::InventoryAllocationSettings>,
+    pub inventory_allocation_settings: Option<
+        crate::metadata::inventoryallocation::InventoryAllocationSettings,
+    >,
     #[serde(
         rename = "inventoryReplenishmentSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub inventory_replenishment_settings:
-        Option<crate::settings::org_settings::InventoryReplenishmentSettings>,
+    pub inventory_replenishment_settings: Option<
+        crate::metadata::inventoryreplenishment::InventoryReplenishmentSettings,
+    >,
     #[serde(
         rename = "inventorySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub inventory_settings: Option<crate::settings::org_settings::InventorySettings>,
+    pub inventory_settings: Option<crate::metadata::b2bcommerce::InventorySettings>,
     #[serde(
         rename = "invocableActionSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub invocable_action_settings: Option<crate::settings::org_settings::InvocableActionSettings>,
-    #[serde(
-        rename = "ioTSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub invocable_action_settings: Option<
+        crate::settings::org_settings::InvocableActionSettings,
+    >,
+    #[serde(rename = "ioTSettings", default, skip_serializing_if = "Option::is_none")]
     pub io_t_settings: Option<crate::settings::org_settings::IoTSettings>,
     #[serde(
         rename = "knowledgeGenerationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub knowledge_generation_settings:
-        Option<crate::settings::org_settings::KnowledgeGenerationSettings>,
+    pub knowledge_generation_settings: Option<
+        crate::settings::org_settings::KnowledgeGenerationSettings,
+    >,
     #[serde(
         rename = "knowledgeSettings",
         default,
@@ -1133,15 +1265,17 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub labor_cost_optim_crew_mgmt_settings:
-        Option<crate::settings::org_settings::LaborCostOptimCrewMgmtSettings>,
+    pub labor_cost_optim_crew_mgmt_settings: Option<
+        crate::metadata::eanducoretimesheetservice::LaborCostOptimCrewMgmtSettings,
+    >,
     #[serde(
         rename = "laborCostOptimizationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub labor_cost_optimization_settings:
-        Option<crate::settings::org_settings::LaborCostOptimizationSettings>,
+    pub labor_cost_optimization_settings: Option<
+        crate::metadata::eanducoretimesheetservice::LaborCostOptimizationSettings,
+    >,
     #[serde(
         rename = "languageSettings",
         default,
@@ -1153,8 +1287,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub large_quotesand_orders_for_rlm_settings:
-        Option<crate::settings::org_settings::LargeQuotesandOrdersForRlmSettings>,
+    pub large_quotesand_orders_for_rlm_settings: Option<
+        crate::metadata::commercerlmsubscription::LargeQuotesandOrdersForRlmSettings,
+    >,
     #[serde(
         rename = "leadConfigSettings",
         default,
@@ -1166,7 +1301,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub lead_convert_settings: Option<crate::settings::org_settings::LeadConvertSettings>,
+    pub lead_convert_settings: Option<
+        crate::settings::org_settings::LeadConvertSettings,
+    >,
     #[serde(
         rename = "leadScoreSettings",
         default,
@@ -1178,14 +1315,17 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub licensing_settings: Option<crate::settings::org_settings::LicensingSettings>,
+    pub licensing_settings: Option<
+        crate::metadata::licensingsettings::LicensingSettings,
+    >,
     #[serde(
         rename = "lightningExperienceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub lightning_experience_settings:
-        Option<crate::settings::org_settings::LightningExperienceSettings>,
+    pub lightning_experience_settings: Option<
+        crate::settings::org_settings::LightningExperienceSettings,
+    >,
     #[serde(
         rename = "liveAgentSettings",
         default,
@@ -1197,25 +1337,20 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub live_message_settings: Option<crate::settings::org_settings::LiveMessageSettings>,
-    #[serde(
-        rename = "logicSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub logic_settings: Option<crate::settings::org_settings::LogicSettings>,
+    pub live_message_settings: Option<
+        crate::metadata::agentforceforpartnersonwhatsapp::LiveMessageSettings,
+    >,
+    #[serde(rename = "logicSettings", default, skip_serializing_if = "Option::is_none")]
+    pub logic_settings: Option<crate::metadata::fslmpsettingsdeployment::LogicSettings>,
     #[serde(
         rename = "mceTransformationsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub mce_transformations_settings:
-        Option<crate::settings::org_settings::MCETransformationsSettings>,
-    #[serde(
-        rename = "macroSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub mce_transformations_settings: Option<
+        crate::settings::org_settings::MCETransformationsSettings,
+    >,
+    #[serde(rename = "macroSettings", default, skip_serializing_if = "Option::is_none")]
     pub macro_settings: Option<crate::settings::org_settings::MacroSettings>,
     #[serde(
         rename = "mailMergeSettings",
@@ -1228,25 +1363,31 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub map_report_settings: Option<crate::settings::org_settings::MapReportSettings>,
+    pub map_report_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::MapReportSettings,
+    >,
     #[serde(
         rename = "mapsAndLocationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub maps_and_location_settings: Option<crate::settings::org_settings::MapsAndLocationSettings>,
+    pub maps_and_location_settings: Option<
+        crate::settings::org_settings::MapsAndLocationSettings,
+    >,
     #[serde(
         rename = "mediaAdSalesSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub media_ad_sales_settings: Option<crate::settings::org_settings::MediaAdSalesSettings>,
+    pub media_ad_sales_settings: Option<
+        crate::metadata::mediacloud::MediaAdSalesSettings,
+    >,
     #[serde(
         rename = "mediaAgentSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub media_agent_settings: Option<crate::settings::org_settings::MediaAgentSettings>,
+    pub media_agent_settings: Option<crate::metadata::mediacloud::MediaAgentSettings>,
     #[serde(
         rename = "meetingsSettings",
         default,
@@ -1258,32 +1399,34 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub mfg_service_console_settings:
-        Option<crate::settings::org_settings::MfgServiceConsoleSettings>,
+    pub mfg_service_console_settings: Option<
+        crate::metadata::mfgserviceconsole::MfgServiceConsoleSettings,
+    >,
     #[serde(
         rename = "missionforceLogisticsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub missionforce_logistics_settings:
-        Option<crate::settings::org_settings::MissionforceLogisticsSettings>,
+    pub missionforce_logistics_settings: Option<
+        crate::settings::org_settings::MissionforceLogisticsSettings,
+    >,
     #[serde(
         rename = "missionforceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub missionforce_settings: Option<crate::settings::org_settings::MissionforceSettings>,
+    pub missionforce_settings: Option<
+        crate::settings::org_settings::MissionforceSettings,
+    >,
     #[serde(
         rename = "mktPlanningOpsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub mkt_planning_ops_settings: Option<crate::settings::org_settings::MktPlanningOpsSettings>,
-    #[serde(
-        rename = "mobileSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub mkt_planning_ops_settings: Option<
+        crate::settings::org_settings::MktPlanningOpsSettings,
+    >,
+    #[serde(rename = "mobileSettings", default, skip_serializing_if = "Option::is_none")]
     pub mobile_settings: Option<crate::settings::org_settings::MobileSettings>,
     #[serde(
         rename = "msTeamsAppSettings",
@@ -1297,18 +1440,16 @@ pub struct ScratchOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub my_domain_settings: Option<crate::settings::org_settings::MyDomainSettings>,
-    #[serde(
-        rename = "nameSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "nameSettings", default, skip_serializing_if = "Option::is_none")]
     pub name_settings: Option<crate::settings::org_settings::NameSettings>,
     #[serde(
         rename = "notificationsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub notifications_settings: Option<crate::settings::org_settings::NotificationsSettings>,
+    pub notifications_settings: Option<
+        crate::settings::org_settings::NotificationsSettings,
+    >,
     #[serde(
         rename = "oauthOidcSettings",
         default,
@@ -1320,26 +1461,33 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub object_linking_settings: Option<crate::settings::org_settings::ObjectLinkingSettings>,
+    pub object_linking_settings: Option<
+        crate::settings::org_settings::ObjectLinkingSettings,
+    >,
     #[serde(
         rename = "objectMappingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub object_mapping_settings: Option<crate::settings::org_settings::ObjectMappingSettings>,
+    pub object_mapping_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::ObjectMappingSettings,
+    >,
     #[serde(
         rename = "omniChannelPricingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub omni_channel_pricing_settings:
-        Option<crate::settings::org_settings::OmniChannelPricingSettings>,
+    pub omni_channel_pricing_settings: Option<
+        crate::settings::org_settings::OmniChannelPricingSettings,
+    >,
     #[serde(
         rename = "omniChannelSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub omni_channel_settings: Option<crate::settings::org_settings::OmniChannelSettings>,
+    pub omni_channel_settings: Option<
+        crate::settings::org_settings::OmniChannelSettings,
+    >,
     #[serde(
         rename = "omniStudioSettings",
         default,
@@ -1351,13 +1499,17 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub online_sales_settings: Option<crate::settings::org_settings::OnlineSalesSettings>,
+    pub online_sales_settings: Option<
+        crate::settings::org_settings::OnlineSalesSettings,
+    >,
     #[serde(
         rename = "opportunityScoreSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub opportunity_score_settings: Option<crate::settings::org_settings::OpportunityScoreSettings>,
+    pub opportunity_score_settings: Option<
+        crate::metadata::mediaanalytics::OpportunityScoreSettings,
+    >,
     #[serde(
         rename = "opportunitySettings",
         default,
@@ -1369,56 +1521,55 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub optimization_settings: Option<crate::settings::org_settings::OptimizationSettings>,
+    pub optimization_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::OptimizationSettings,
+    >,
     #[serde(
         rename = "orderManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub order_management_settings: Option<crate::settings::org_settings::OrderManagementSettings>,
-    #[serde(
-        rename = "orderSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub order_management_settings: Option<
+        crate::settings::org_settings::OrderManagementSettings,
+    >,
+    #[serde(rename = "orderSettings", default, skip_serializing_if = "Option::is_none")]
     pub order_settings: Option<crate::settings::org_settings::OrderSettings>,
-    #[serde(
-        rename = "orgSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "orgSettings", default, skip_serializing_if = "Option::is_none")]
     pub org_settings: Option<crate::settings::org_settings::OrgSettings>,
     #[serde(
         rename = "pardotEinsteinSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub pardot_einstein_settings: Option<crate::settings::org_settings::PardotEinsteinSettings>,
-    #[serde(
-        rename = "pardotSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub pardot_einstein_settings: Option<
+        crate::settings::org_settings::PardotEinsteinSettings,
+    >,
+    #[serde(rename = "pardotSettings", default, skip_serializing_if = "Option::is_none")]
     pub pardot_settings: Option<crate::settings::org_settings::PardotSettings>,
     #[serde(
         rename = "partyDataModelSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub party_data_model_settings: Option<crate::settings::org_settings::PartyDataModelSettings>,
+    pub party_data_model_settings: Option<
+        crate::settings::org_settings::PartyDataModelSettings,
+    >,
     #[serde(
         rename = "pathAssistantSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub path_assistant_settings: Option<crate::settings::org_settings::PathAssistantSettings>,
+    pub path_assistant_settings: Option<
+        crate::settings::org_settings::PathAssistantSettings,
+    >,
     #[serde(
         rename = "paymentsManagementEnabledSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub payments_management_enabled_settings:
-        Option<crate::settings::org_settings::PaymentsManagementEnabledSettings>,
+    pub payments_management_enabled_settings: Option<
+        crate::settings::org_settings::PaymentsManagementEnabledSettings,
+    >,
     #[serde(
         rename = "paymentsSettings",
         default,
@@ -1430,14 +1581,17 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub payments_sharing_settings: Option<crate::settings::org_settings::PaymentsSharingSettings>,
+    pub payments_sharing_settings: Option<
+        crate::metadata::billingadvanced::PaymentsSharingSettings,
+    >,
     #[serde(
         rename = "paynowStarterUpgradeEnabledSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub paynow_starter_upgrade_enabled_settings:
-        Option<crate::settings::org_settings::PaynowStarterUpgradeEnabledSettings>,
+    pub paynow_starter_upgrade_enabled_settings: Option<
+        crate::metadata::easytrialheaderallowed::PaynowStarterUpgradeEnabledSettings,
+    >,
     #[serde(
         rename = "picklistSettings",
         default,
@@ -1449,26 +1603,33 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub platform_encryption_settings:
-        Option<crate::settings::org_settings::PlatformEncryptionSettings>,
+    pub platform_encryption_settings: Option<
+        crate::settings::org_settings::PlatformEncryptionSettings,
+    >,
     #[serde(
         rename = "platformEventSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub platform_event_settings: Option<crate::settings::org_settings::PlatformEventSettings>,
+    pub platform_event_settings: Option<
+        crate::settings::org_settings::PlatformEventSettings,
+    >,
     #[serde(
         rename = "platformSlackSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub platform_slack_settings: Option<crate::settings::org_settings::PlatformSlackSettings>,
+    pub platform_slack_settings: Option<
+        crate::settings::org_settings::PlatformSlackSettings,
+    >,
     #[serde(
         rename = "platformWebIdeSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub platform_web_ide_settings: Option<crate::settings::org_settings::PlatformWebIdeSettings>,
+    pub platform_web_ide_settings: Option<
+        crate::settings::org_settings::PlatformWebIdeSettings,
+    >,
     #[serde(
         rename = "portalsSettings",
         default,
@@ -1480,14 +1641,17 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub prediction_builder_settings:
-        Option<crate::settings::org_settings::PredictionBuilderSettings>,
+    pub prediction_builder_settings: Option<
+        crate::settings::org_settings::PredictionBuilderSettings,
+    >,
     #[serde(
         rename = "privacyAgentSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub privacy_agent_settings: Option<crate::settings::org_settings::PrivacyAgentSettings>,
+    pub privacy_agent_settings: Option<
+        crate::settings::org_settings::PrivacyAgentSettings,
+    >,
     #[serde(
         rename = "privacySettings",
         default,
@@ -1505,21 +1669,25 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub product_catalog_management_settings:
-        Option<crate::settings::org_settings::ProductCatalogManagementSettings>,
+    pub product_catalog_management_settings: Option<
+        crate::metadata::b2bloyaltymanagement::ProductCatalogManagementSettings,
+    >,
     #[serde(
         rename = "productConfiguratorSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub product_configurator_settings:
-        Option<crate::settings::org_settings::ProductConfiguratorSettings>,
+    pub product_configurator_settings: Option<
+        crate::metadata::commercerlmsubscription::ProductConfiguratorSettings,
+    >,
     #[serde(
         rename = "productDiscoverySettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub product_discovery_settings: Option<crate::settings::org_settings::ProductDiscoverySettings>,
+    pub product_discovery_settings: Option<
+        crate::settings::org_settings::ProductDiscoverySettings,
+    >,
     #[serde(
         rename = "productSettings",
         default,
@@ -1531,53 +1699,57 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub purchase_order_mgmt_settings:
-        Option<crate::settings::org_settings::PurchaseOrderMgmtSettings>,
+    pub purchase_order_mgmt_settings: Option<
+        crate::settings::org_settings::PurchaseOrderMgmtSettings,
+    >,
     #[serde(
         rename = "qualityManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub quality_management_settings:
-        Option<crate::settings::org_settings::QualityManagementSettings>,
+    pub quality_management_settings: Option<
+        crate::settings::org_settings::QualityManagementSettings,
+    >,
     #[serde(
         rename = "quickTextSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_text_settings: Option<crate::settings::org_settings::QuickTextSettings>,
-    #[serde(
-        rename = "quoteSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "quoteSettings", default, skip_serializing_if = "Option::is_none")]
     pub quote_settings: Option<crate::settings::org_settings::QuoteSettings>,
     #[serde(
         rename = "realTimeEventSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub real_time_event_settings: Option<crate::settings::org_settings::RealTimeEventSettings>,
+    pub real_time_event_settings: Option<
+        crate::settings::org_settings::RealTimeEventSettings,
+    >,
     #[serde(
         rename = "rebateAndAccrualMgmtAdvncdSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub rebate_and_accrual_mgmt_advncd_settings:
-        Option<crate::settings::org_settings::RebateAndAccrualMgmtAdvncdSettings>,
+    pub rebate_and_accrual_mgmt_advncd_settings: Option<
+        crate::metadata::rebateandaccrualmgmtadvncd::RebateAndAccrualMgmtAdvncdSettings,
+    >,
     #[serde(
         rename = "recommendationBuilderSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub recommendation_builder_settings:
-        Option<crate::settings::org_settings::RecommendationBuilderSettings>,
+    pub recommendation_builder_settings: Option<
+        crate::settings::org_settings::RecommendationBuilderSettings,
+    >,
     #[serde(
         rename = "recordCompanionSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub record_companion_settings: Option<crate::settings::org_settings::RecordCompanionSettings>,
+    pub record_companion_settings: Option<
+        crate::settings::org_settings::RecordCompanionSettings,
+    >,
     #[serde(
         rename = "recordPageSettings",
         default,
@@ -1589,34 +1761,41 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub referral_management_settings:
-        Option<crate::settings::org_settings::ReferralManagementSettings>,
+    pub referral_management_settings: Option<
+        crate::settings::org_settings::ReferralManagementSettings,
+    >,
     #[serde(
         rename = "referralMarketingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub referral_marketing_settings:
-        Option<crate::settings::org_settings::ReferralMarketingSettings>,
+    pub referral_marketing_settings: Option<
+        crate::metadata::referralmarketing::ReferralMarketingSettings,
+    >,
     #[serde(
         rename = "releaseMgmtSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub release_mgmt_settings: Option<crate::settings::org_settings::ReleaseMgmtSettings>,
+    pub release_mgmt_settings: Option<
+        crate::settings::org_settings::ReleaseMgmtSettings,
+    >,
     #[serde(
         rename = "retailExecutionSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub retail_execution_settings: Option<crate::settings::org_settings::RetailExecutionSettings>,
+    pub retail_execution_settings: Option<
+        crate::settings::org_settings::RetailExecutionSettings,
+    >,
     #[serde(
         rename = "revenueManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub revenue_management_settings:
-        Option<crate::settings::org_settings::RevenueManagementSettings>,
+    pub revenue_management_settings: Option<
+        crate::metadata::commercerlmsubscription::RevenueManagementSettings,
+    >,
     #[serde(
         rename = "riskMgmtSettings",
         default,
@@ -1628,7 +1807,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sales_agreement_settings: Option<crate::settings::org_settings::SalesAgreementSettings>,
+    pub sales_agreement_settings: Option<
+        crate::metadata::consumergoods::SalesAgreementSettings,
+    >,
     #[serde(
         rename = "salesBotsSettings",
         default,
@@ -1640,27 +1821,33 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sales_cloud_surfaces_settings:
-        Option<crate::settings::org_settings::SalesCloudSurfacesSettings>,
+    pub sales_cloud_surfaces_settings: Option<
+        crate::settings::org_settings::SalesCloudSurfacesSettings,
+    >,
     #[serde(
         rename = "salesDealAgentSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sales_deal_agent_settings: Option<crate::settings::org_settings::SalesDealAgentSettings>,
+    pub sales_deal_agent_settings: Option<
+        crate::metadata::salesaccountmanagement::SalesDealAgentSettings,
+    >,
     #[serde(
         rename = "salesEmailAssistantSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sales_email_assistant_settings:
-        Option<crate::settings::org_settings::SalesEmailAssistantSettings>,
+    pub sales_email_assistant_settings: Option<
+        crate::settings::org_settings::SalesEmailAssistantSettings,
+    >,
     #[serde(
         rename = "salesWorkQueueSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sales_work_queue_settings: Option<crate::settings::org_settings::SalesWorkQueueSettings>,
+    pub sales_work_queue_settings: Option<
+        crate::metadata::crmuser::SalesWorkQueueSettings,
+    >,
     #[serde(
         rename = "sandboxSettings",
         default,
@@ -1672,38 +1859,37 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sce_global_model_opt_out_settings:
-        Option<crate::settings::org_settings::SceGlobalModelOptOutSettings>,
+    pub sce_global_model_opt_out_settings: Option<
+        crate::settings::org_settings::SceGlobalModelOptOutSettings,
+    >,
     #[serde(
         rename = "schedulingRecipeSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub scheduling_recipe_settings: Option<crate::settings::org_settings::SchedulingRecipeSettings>,
-    #[serde(
-        rename = "schemaSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub scheduling_recipe_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::SchedulingRecipeSettings,
+    >,
+    #[serde(rename = "schemaSettings", default, skip_serializing_if = "Option::is_none")]
     pub schema_settings: Option<crate::settings::org_settings::SchemaSettings>,
-    #[serde(
-        rename = "searchSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "searchSettings", default, skip_serializing_if = "Option::is_none")]
     pub search_settings: Option<crate::settings::org_settings::SearchSettings>,
     #[serde(
         rename = "securityAgentSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub security_agent_settings: Option<crate::settings::org_settings::SecurityAgentSettings>,
+    pub security_agent_settings: Option<
+        crate::settings::org_settings::SecurityAgentSettings,
+    >,
     #[serde(
         rename = "securityHubSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub security_hub_settings: Option<crate::settings::org_settings::SecurityHubSettings>,
+    pub security_hub_settings: Option<
+        crate::settings::org_settings::SecurityHubSettings,
+    >,
     #[serde(
         rename = "securitySettings",
         default,
@@ -1715,40 +1901,49 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub self_service_settings: Option<crate::settings::org_settings::SelfServiceSettings>,
+    pub self_service_settings: Option<
+        crate::settings::org_settings::SelfServiceSettings,
+    >,
     #[serde(
         rename = "sequenceServiceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_service_settings: Option<crate::settings::org_settings::SequenceServiceSettings>,
+    pub sequence_service_settings: Option<
+        crate::metadata::billingadvanced::SequenceServiceSettings,
+    >,
     #[serde(
         rename = "serviceAiRecommendationsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_ai_recommendations_settings:
-        Option<crate::settings::org_settings::ServiceAIRecommendationsSettings>,
+    pub service_ai_recommendations_settings: Option<
+        crate::settings::org_settings::ServiceAIRecommendationsSettings,
+    >,
     #[serde(
         rename = "serviceCatalogSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_catalog_settings: Option<crate::settings::org_settings::ServiceCatalogSettings>,
+    pub service_catalog_settings: Option<
+        crate::settings::org_settings::ServiceCatalogSettings,
+    >,
     #[serde(
         rename = "serviceCloudNotificationOrchestratorSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_cloud_notification_orchestrator_settings:
-        Option<crate::settings::org_settings::ServiceCloudNotificationOrchestratorSettings>,
+    pub service_cloud_notification_orchestrator_settings: Option<
+        crate::metadata::multichannelnotificationsfeature::ServiceCloudNotificationOrchestratorSettings,
+    >,
     #[serde(
         rename = "serviceCloudVoiceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_cloud_voice_settings:
-        Option<crate::settings::org_settings::ServiceCloudVoiceSettings>,
+    pub service_cloud_voice_settings: Option<
+        crate::settings::org_settings::ServiceCloudVoiceSettings,
+    >,
     #[serde(
         rename = "serviceHamSettings",
         default,
@@ -1760,156 +1955,173 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_helios_settings: Option<crate::settings::org_settings::ServiceHeliosSettings>,
+    pub service_helios_settings: Option<
+        crate::settings::org_settings::ServiceHeliosSettings,
+    >,
     #[serde(
         rename = "serviceIssueManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_issue_management_settings:
-        Option<crate::settings::org_settings::ServiceIssueManagementSettings>,
+    pub service_issue_management_settings: Option<
+        crate::settings::org_settings::ServiceIssueManagementSettings,
+    >,
     #[serde(
         rename = "serviceItamSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_itam_settings: Option<crate::settings::org_settings::ServiceItamSettings>,
+    pub service_itam_settings: Option<
+        crate::settings::org_settings::ServiceItamSettings,
+    >,
     #[serde(
         rename = "serviceItomSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_itom_settings: Option<crate::settings::org_settings::ServiceItomSettings>,
+    pub service_itom_settings: Option<
+        crate::settings::org_settings::ServiceItomSettings,
+    >,
     #[serde(
         rename = "serviceItsmChangeManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_itsm_change_management_settings:
-        Option<crate::settings::org_settings::ServiceItsmChangeManagementSettings>,
+    pub service_itsm_change_management_settings: Option<
+        crate::settings::org_settings::ServiceItsmChangeManagementSettings,
+    >,
     #[serde(
         rename = "serviceItsmIntelligenceUddSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_itsm_intelligence_udd_settings:
-        Option<crate::settings::org_settings::ServiceItsmIntelligenceUddSettings>,
+    pub service_itsm_intelligence_udd_settings: Option<
+        crate::settings::org_settings::ServiceItsmIntelligenceUddSettings,
+    >,
     #[serde(
         rename = "serviceLegalStatusesSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_legal_statuses_settings:
-        Option<crate::settings::org_settings::ServiceLegalStatusesSettings>,
+    pub service_legal_statuses_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::ServiceLegalStatusesSettings,
+    >,
     #[serde(
         rename = "serviceMgmtKnwlgArtclConfigSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_mgmt_knwlg_artcl_config_settings:
-        Option<crate::settings::org_settings::ServiceMgmtKnwlgArtclConfigSettings>,
+    pub service_mgmt_knwlg_artcl_config_settings: Option<
+        crate::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfigSettings,
+    >,
     #[serde(
         rename = "serviceProcessSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_process_settings: Option<crate::settings::org_settings::ServiceProcessSettings>,
+    pub service_process_settings: Option<
+        crate::metadata::b2cloyaltymanagementplus::ServiceProcessSettings,
+    >,
     #[serde(
         rename = "serviceRepAssistantSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_rep_assistant_settings:
-        Option<crate::settings::org_settings::ServiceRepAssistantSettings>,
+    pub service_rep_assistant_settings: Option<
+        crate::settings::org_settings::ServiceRepAssistantSettings,
+    >,
     #[serde(
         rename = "serviceSetupAssistantSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_setup_assistant_settings:
-        Option<crate::settings::org_settings::ServiceSetupAssistantSettings>,
+    pub service_setup_assistant_settings: Option<
+        crate::settings::org_settings::ServiceSetupAssistantSettings,
+    >,
     #[serde(
         rename = "setupCopilotSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub setup_copilot_settings: Option<crate::settings::org_settings::SetupCopilotSettings>,
+    pub setup_copilot_settings: Option<
+        crate::settings::org_settings::SetupCopilotSettings,
+    >,
     #[serde(
         rename = "sharingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub sharing_settings: Option<crate::settings::org_settings::SharingSettings>,
-    #[serde(
-        rename = "siteSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "siteSettings", default, skip_serializing_if = "Option::is_none")]
     pub site_settings: Option<crate::settings::org_settings::SiteSettings>,
     #[serde(
         rename = "soFieldMappingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub so_field_mapping_settings: Option<crate::settings::org_settings::SoFieldMappingSettings>,
+    pub so_field_mapping_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::SoFieldMappingSettings,
+    >,
     #[serde(
         rename = "socialCustomerServiceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub social_customer_service_settings:
-        Option<crate::settings::org_settings::SocialCustomerServiceSettings>,
+    pub social_customer_service_settings: Option<
+        crate::settings::org_settings::SocialCustomerServiceSettings,
+    >,
     #[serde(
         rename = "sourceTrackingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub source_tracking_settings: Option<crate::settings::org_settings::SourceTrackingSettings>,
-    #[serde(
-        rename = "spiffSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub source_tracking_settings: Option<
+        crate::settings::org_settings::SourceTrackingSettings,
+    >,
+    #[serde(rename = "spiffSettings", default, skip_serializing_if = "Option::is_none")]
     pub spiff_settings: Option<crate::settings::org_settings::SpiffSettings>,
     #[serde(
         rename = "statisticalDealInsightsSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub statistical_deal_insights_settings:
-        Option<crate::settings::org_settings::StatisticalDealInsightsSettings>,
+    pub statistical_deal_insights_settings: Option<
+        crate::settings::org_settings::StatisticalDealInsightsSettings,
+    >,
     #[serde(
         rename = "stockRotationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub stock_rotation_settings: Option<crate::settings::org_settings::StockRotationSettings>,
+    pub stock_rotation_settings: Option<
+        crate::metadata::stockrotation::StockRotationSettings,
+    >,
     #[serde(
         rename = "subscriptionManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub subscription_management_settings:
-        Option<crate::settings::org_settings::SubscriptionManagementSettings>,
-    #[serde(
-        rename = "surveySettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub subscription_management_settings: Option<
+        crate::settings::org_settings::SubscriptionManagementSettings,
+    >,
+    #[serde(rename = "surveySettings", default, skip_serializing_if = "Option::is_none")]
     pub survey_settings: Option<crate::settings::org_settings::SurveySettings>,
     #[serde(
         rename = "synchronizeSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub synchronize_settings: Option<crate::settings::org_settings::SynchronizeSettings>,
+    pub synchronize_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::SynchronizeSettings,
+    >,
     #[serde(
         rename = "systemNotificationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub system_notification_settings:
-        Option<crate::settings::org_settings::SystemNotificationSettings>,
+    pub system_notification_settings: Option<
+        crate::settings::org_settings::SystemNotificationSettings,
+    >,
     #[serde(
         rename = "territory2Settings",
         default,
@@ -1921,21 +2133,25 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub thunderbird_voice_settings: Option<crate::settings::org_settings::ThunderbirdVoiceSettings>,
+    pub thunderbird_voice_settings: Option<
+        crate::settings::org_settings::ThunderbirdVoiceSettings,
+    >,
     #[serde(
         rename = "tmfOutboundNotificationSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub tmf_outbound_notification_settings:
-        Option<crate::settings::org_settings::TmfOutboundNotificationSettings>,
+    pub tmf_outbound_notification_settings: Option<
+        crate::metadata::commscloud::TmfOutboundNotificationSettings,
+    >,
     #[serde(
         rename = "tmshtLaborCostOptimAiSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub tmsht_labor_cost_optim_ai_settings:
-        Option<crate::settings::org_settings::TmshtLaborCostOptimAiSettings>,
+    pub tmsht_labor_cost_optim_ai_settings: Option<
+        crate::metadata::eanduagentforce::TmshtLaborCostOptimAiSettings,
+    >,
     #[serde(
         rename = "trailheadSettings",
         default,
@@ -1947,8 +2163,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub transactable_marketplace_private_offer_settings:
-        Option<crate::settings::org_settings::TransactableMarketplacePrivateOfferSettings>,
+    pub transactable_marketplace_private_offer_settings: Option<
+        crate::settings::org_settings::TransactableMarketplacePrivateOfferSettings,
+    >,
     #[serde(
         rename = "trialOrgSettings",
         default,
@@ -1960,8 +2177,9 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub trigger_configurations_settings:
-        Option<crate::settings::org_settings::TriggerConfigurationsSettings>,
+    pub trigger_configurations_settings: Option<
+        crate::metadata::fslmpsettingsdeployment::TriggerConfigurationsSettings,
+    >,
     #[serde(
         rename = "uiBundleSettings",
         default,
@@ -1979,50 +2197,46 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub unified_sales_intelligence_settings:
-        Option<crate::settings::org_settings::UnifiedSalesIntelligenceSettings>,
+    pub unified_sales_intelligence_settings: Option<
+        crate::metadata::dealintelligence::UnifiedSalesIntelligenceSettings,
+    >,
     #[serde(
         rename = "userEngagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub user_engagement_settings: Option<crate::settings::org_settings::UserEngagementSettings>,
+    pub user_engagement_settings: Option<
+        crate::settings::org_settings::UserEngagementSettings,
+    >,
     #[serde(
         rename = "userInterfaceSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub user_interface_settings: Option<crate::settings::org_settings::UserInterfaceSettings>,
+    pub user_interface_settings: Option<
+        crate::settings::org_settings::UserInterfaceSettings,
+    >,
     #[serde(
         rename = "userManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub user_management_settings: Option<crate::settings::org_settings::UserManagementSettings>,
-    #[serde(
-        rename = "voiceSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub user_management_settings: Option<
+        crate::settings::org_settings::UserManagementSettings,
+    >,
+    #[serde(rename = "voiceSettings", default, skip_serializing_if = "Option::is_none")]
     pub voice_settings: Option<crate::settings::org_settings::VoiceSettings>,
     #[serde(
         rename = "warrantyLifecycleMgmtSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub warranty_lifecycle_mgmt_settings:
-        Option<crate::settings::org_settings::WarrantyLifecycleMgmtSettings>,
-    #[serde(
-        rename = "web3Settings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub web_3_settings: Option<crate::settings::org_settings::Web3Settings>,
-    #[serde(
-        rename = "webToXSettings",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    pub warranty_lifecycle_mgmt_settings: Option<
+        crate::metadata::claimmgmtfoundation::WarrantyLifecycleMgmtSettings,
+    >,
+    #[serde(rename = "web3Settings", default, skip_serializing_if = "Option::is_none")]
+    pub web_3_settings: Option<crate::metadata::nftcloudentities::Web3Settings>,
+    #[serde(rename = "webToXSettings", default, skip_serializing_if = "Option::is_none")]
     pub web_to_x_settings: Option<crate::settings::org_settings::WebToXSettings>,
     #[serde(
         rename = "workDotComSettings",
@@ -2035,22 +2249,25 @@ pub struct ScratchOrgSettings {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub workforce_engagement_settings:
-        Option<crate::settings::org_settings::WorkforceEngagementSettings>,
+    pub workforce_engagement_settings: Option<
+        crate::metadata::serviceworkforcemanagement::WorkforceEngagementSettings,
+    >,
     #[serde(
         rename = "workforceManagementSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub workforce_management_settings:
-        Option<crate::settings::org_settings::WorkforceManagementSettings>,
+    pub workforce_management_settings: Option<
+        crate::settings::org_settings::WorkforceManagementSettings,
+    >,
     #[serde(
         rename = "workforceSchedulingSettings",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub workforce_scheduling_settings:
-        Option<crate::settings::org_settings::WorkforceSchedulingSettings>,
+    pub workforce_scheduling_settings: Option<
+        crate::settings::org_settings::WorkforceSchedulingSettings,
+    >,
 }
 /// The descriptor of [`ScratchOrgSettings`].
 pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2058,7 +2275,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
     salesforce_name: None,
     kind: crate::descriptor::TypeKind::NestedValue,
     module: "settings::scratch_def",
-    feature: "settings",
+    feature: "scratch-org-settings",
     bases: &[],
     fields: &[
         crate::descriptor::FieldDescriptor {
@@ -2068,7 +2285,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::genreplyrecommendations::AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2079,7 +2296,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::embeddedaiformfg::ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2101,7 +2318,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ACCOUNT_PLAN_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::accountplans::ACCOUNT_PLAN_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2123,7 +2340,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ACCOUNTING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::accountingsubledgergrowthedition::ACCOUNTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2134,7 +2351,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::embeddedaiformfg::ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2200,7 +2417,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::salesaccountmanagement::AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2277,7 +2494,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::APEX_LIMIT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::APEX_LIMIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2332,7 +2549,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2343,7 +2560,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2365,7 +2582,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::AUTOMATOR_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::AUTOMATOR_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2376,7 +2593,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::BILLING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::BILLING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2409,7 +2626,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2420,7 +2637,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::BRAND_KIT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::brandkit::BRAND_KIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2464,7 +2681,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2486,7 +2703,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::industriesmanufacturing::CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2497,7 +2714,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CHATTER_ANSWERS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::chatteranswers::CHATTER_ANSWERS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2530,7 +2747,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::associationengine::CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2541,7 +2758,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::claimmgmtfoundation::CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2563,7 +2780,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::revsubscriptionmanagement::COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2585,7 +2802,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commsb2cserviceconsole::COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2673,7 +2890,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CRITERIA_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::CRITERIA_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2816,7 +3033,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DICTIONARIES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DICTIONARIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2871,7 +3088,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2904,7 +3121,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2915,7 +3132,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DYNAMIC_GANTT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DYNAMIC_GANTT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2959,7 +3176,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_AI_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2970,7 +3187,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_AGENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::caseclassification::EINSTEIN_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -2981,7 +3198,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::einsteinassistant::EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3003,7 +3220,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::chatbot::EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3036,7 +3253,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_GPT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_GPT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3102,7 +3319,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EMERGENCY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::EMERGENCY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3201,7 +3418,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eventlogfile::EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3432,7 +3649,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::GENERAL_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::GENERAL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3454,7 +3671,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::GEOCODE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::GEOCODE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3498,7 +3715,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::crmuser::HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3553,7 +3770,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3564,7 +3781,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::revsubscriptionmanagement::INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3575,7 +3792,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::automotivedealeressentials::INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3586,7 +3803,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::channelpartnerinventory::INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3608,7 +3825,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3619,7 +3836,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3630,7 +3847,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3663,7 +3880,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3674,7 +3891,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::industriesfieldservice::INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3685,7 +3902,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3707,7 +3924,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3718,7 +3935,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3740,7 +3957,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fleetmanagement::INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3762,7 +3979,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3773,7 +3990,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::brokerage::INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3784,7 +4001,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_RATING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::INDUSTRIES_RATING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3828,7 +4045,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::globalpromotionsmgmtbasic::INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3839,7 +4056,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3872,7 +4089,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INTEREST_TAGGING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INTEREST_TAGGING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3883,7 +4100,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::revsubscriptionmanagement::INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3905,7 +4122,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::inventoryallocation::INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3916,7 +4133,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::inventoryreplenishment::INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3927,7 +4144,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INVENTORY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bcommerce::INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3982,7 +4199,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -3993,7 +4210,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4015,7 +4232,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4059,7 +4276,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LICENSING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::licensingsettings::LICENSING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4092,7 +4309,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LIVE_MESSAGE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::LIVE_MESSAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4103,7 +4320,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LOGIC_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::LOGIC_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4147,7 +4364,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MAP_REPORT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::MAP_REPORT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4169,7 +4386,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MEDIA_AD_SALES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mediacloud::MEDIA_AD_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4180,7 +4397,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MEDIA_AGENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mediacloud::MEDIA_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4202,7 +4419,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mfgserviceconsole::MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4323,7 +4540,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OBJECT_MAPPING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::OBJECT_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4378,7 +4595,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mediaanalytics::OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4400,7 +4617,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OPTIMIZATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4510,7 +4727,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PAYMENTS_SHARING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::PAYMENTS_SHARING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4521,7 +4738,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::easytrialheaderallowed::PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4642,7 +4859,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4653,7 +4870,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4741,7 +4958,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::rebateandaccrualmgmtadvncd::REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4796,7 +5013,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::REFERRAL_MARKETING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::referralmarketing::REFERRAL_MARKETING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4829,7 +5046,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4851,7 +5068,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SALES_AGREEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::consumergoods::SALES_AGREEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4884,7 +5101,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::salesaccountmanagement::SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4906,7 +5123,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::crmuser::SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -4939,7 +5156,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SCHEDULING_RECIPE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SCHEDULING_RECIPE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5016,7 +5233,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5049,7 +5266,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::multichannelnotificationsfeature::SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5148,7 +5365,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_LEGAL_STATUSES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SERVICE_LEGAL_STATUSES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5159,7 +5376,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::emergencymanagement::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5170,7 +5387,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_PROCESS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2cloyaltymanagementplus::SERVICE_PROCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5236,7 +5453,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SO_FIELD_MAPPING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SO_FIELD_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5291,7 +5508,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::STOCK_ROTATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::stockrotation::STOCK_ROTATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5324,7 +5541,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SYNCHRONIZE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SYNCHRONIZE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5368,7 +5585,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commscloud::TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5379,7 +5596,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5423,7 +5640,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::TRIGGER_CONFIGURATIONS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::TRIGGER_CONFIGURATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5456,7 +5673,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::dealintelligence::UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5511,7 +5728,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::claimmgmtfoundation::WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5522,7 +5739,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::WEB_3_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::nftcloudentities::WEB_3_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -5555,7 +5772,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::serviceworkforcemanagement::WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },

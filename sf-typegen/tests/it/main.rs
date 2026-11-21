@@ -10,6 +10,7 @@
 //! a small declarations fixture; `type_requirements` reads small coverage-report pages and the
 //! committed requirements file.
 
+mod baseline_types;
 mod committed_crate;
 mod committed_omissions;
 mod committed_sobjects;

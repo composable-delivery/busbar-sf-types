@@ -1283,6 +1283,67 @@ impl crate::descriptor::Described for LetterheadVerticalAlignment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct MailAppOwaWhitelist {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "domain", default)]
+    pub domain: String,
+    #[serde(rename = "label", default)]
+    pub label: String,
+}
+/// The descriptor of [`MailAppOwaWhitelist`].
+pub(crate) static MAIL_APP_OWA_WHITELIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "MailAppOwaWhitelist",
+        salesforce_name: Some("MailAppOwaWhitelist"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::email",
+        feature: "email",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "domain",
+                wire_name: "domain",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for MailAppOwaWhitelist {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &MAIL_APP_OWA_WHITELIST_DESCRIPTOR;
+}
+impl crate::component::MetadataType for MailAppOwaWhitelist {
+    const METADATA_TYPE_NAME: &'static str = "MailAppOwaWhitelist";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReplyEmailConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

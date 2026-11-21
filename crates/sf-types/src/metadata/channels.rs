@@ -3,50 +3,6 @@
 //! Channel Definitions, Channel Layouts.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum ActionForNoRecordFound {
-    #[default]
-    CreateNewRecordAndLink,
-    PromptAgent,
-}
-/// The descriptor of [`ActionForNoRecordFound`].
-pub(crate) static ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "ActionForNoRecordFound",
-        salesforce_name: Some("ActionForNoRecordFound"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::channels",
-        feature: "channels",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for ActionForNoRecordFound {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum ActionForSingleRecordFound {
-    #[default]
-    AutoLink,
-    PromptAgent,
-}
-/// The descriptor of [`ActionForSingleRecordFound`].
-pub(crate) static ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "ActionForSingleRecordFound",
-        salesforce_name: Some("ActionForSingleRecordFound"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::channels",
-        feature: "channels",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for ActionForSingleRecordFound {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum AggregatorName {
     #[default]
     Bandwidth,
@@ -216,172 +172,6 @@ pub(crate) static CHANNEL_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
     };
 impl crate::descriptor::Described for ChannelLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_LAYOUT_ITEM_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct ChannelObjectLinkingRule {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "actionForNoRecordFound", default)]
-    pub action_for_no_record_found: ActionForNoRecordFound,
-    #[serde(rename = "actionForSingleRecordFound", default)]
-    pub action_for_single_record_found: ActionForSingleRecordFound,
-    #[serde(rename = "channelType", default)]
-    pub channel_type: ChannelType,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[serde(rename = "isLinkedRecordOpenedAsSubTab", default)]
-    pub is_linked_record_opened_as_sub_tab: bool,
-    #[serde(rename = "isRuleActive", default)]
-    pub is_rule_active: bool,
-    #[serde(rename = "masterLabel", default)]
-    pub master_label: String,
-    #[serde(rename = "objectToLink", default)]
-    pub object_to_link: ObjectToLink,
-    #[serde(rename = "ruleName", default)]
-    pub rule_name: String,
-}
-/// The descriptor of [`ChannelObjectLinkingRule`].
-pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "ChannelObjectLinkingRule",
-        salesforce_name: Some("ChannelObjectLinkingRule"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::channels",
-        feature: "channels",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "action_for_no_record_found",
-                wire_name: "actionForNoRecordFound",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "action_for_single_record_found",
-                wire_name: "actionForSingleRecordFound",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "channel_type",
-                wire_name: "channelType",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &CHANNEL_TYPE_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_linked_record_opened_as_sub_tab",
-                wire_name: "isLinkedRecordOpenedAsSubTab",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_rule_active",
-                wire_name: "isRuleActive",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "master_label",
-                wire_name: "masterLabel",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "object_to_link",
-                wire_name: "objectToLink",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &OBJECT_TO_LINK_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "rule_name",
-                wire_name: "ruleName",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for ChannelObjectLinkingRule {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR;
-}
-impl crate::component::MetadataType for ChannelObjectLinkingRule {
-    const METADATA_TYPE_NAME: &'static str = "ChannelObjectLinkingRule";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum ChannelType {
-    #[default]
-    FacebookMessenger,
-    Text,
-    WeChat,
-    WhatsApp,
-    Phone,
-}
-/// The descriptor of [`ChannelType`].
-pub(crate) static CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "ChannelType",
-        salesforce_name: Some("ChannelType"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::channels",
-        feature: "channels",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for ChannelType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -565,6 +355,166 @@ pub(crate) static CODE_SUB_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     };
 impl crate::descriptor::Described for CodeSubType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_SUB_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct CommBlockOutTime {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "blockoutEndTime", default)]
+    pub blockout_end_time: String,
+    #[serde(rename = "blockoutName", default)]
+    pub blockout_name: String,
+    #[serde(rename = "blockoutStartTime", default)]
+    pub blockout_start_time: String,
+    #[serde(
+        rename = "communicationSubscription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub communication_subscription: Option<String>,
+    #[serde(rename = "engagementChannelType", default)]
+    pub engagement_channel_type: String,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(
+        rename = "messagePurpose",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_purpose: Option<String>,
+    #[serde(
+        rename = "timeZoneSidKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_zone_sid_key: Option<String>,
+    #[serde(rename = "timezoneCalculationMethod", default)]
+    pub timezone_calculation_method: String,
+}
+/// The descriptor of [`CommBlockOutTime`].
+pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "CommBlockOutTime",
+        salesforce_name: Some("CommBlockOutTime"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::channels",
+        feature: "channels",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "blockout_end_time",
+                wire_name: "blockoutEndTime",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "blockout_name",
+                wire_name: "blockoutName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "blockout_start_time",
+                wire_name: "blockoutStartTime",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "communication_subscription",
+                wire_name: "communicationSubscription",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "engagement_channel_type",
+                wire_name: "engagementChannelType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "message_purpose",
+                wire_name: "messagePurpose",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "time_zone_sid_key",
+                wire_name: "timeZoneSidKey",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "timezone_calculation_method",
+                wire_name: "timezoneCalculationMethod",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for CommBlockOutTime {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMM_BLOCK_OUT_TIME_DESCRIPTOR;
+}
+impl crate::component::MetadataType for CommBlockOutTime {
+    const METADATA_TYPE_NAME: &'static str = "CommBlockOutTime";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1213,19 +1163,23 @@ impl crate::descriptor::Described for CommunicationChannelLineType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct CommunicationChannelType {
+pub struct EngmtChannelTypeConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "channelName", default)]
-    pub channel_name: String,
-    #[serde(rename = "masterLabel", default)]
-    pub master_label: String,
+    #[serde(rename = "engagementChannelType", default)]
+    pub engagement_channel_type: String,
+    #[serde(rename = "isSettingEnabled", default)]
+    pub is_setting_enabled: String,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "settingKey", default)]
+    pub setting_key: String,
 }
-/// The descriptor of [`CommunicationChannelType`].
-pub(crate) static COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+/// The descriptor of [`EngmtChannelTypeConfig`].
+pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
-        rust_name: "CommunicationChannelType",
-        salesforce_name: Some("CommunicationChannelType"),
+        rust_name: "EngmtChannelTypeConfig",
+        salesforce_name: Some("EngmtChannelTypeConfig"),
         kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::channels",
         feature: "channels",
@@ -1243,8 +1197,8 @@ pub(crate) static COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
             crate::descriptor::FieldDescriptor {
-                rust_name: "channel_name",
-                wire_name: "channelName",
+                rust_name: "engagement_channel_type",
+                wire_name: "engagementChannelType",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -1252,8 +1206,26 @@ pub(crate) static COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
             crate::descriptor::FieldDescriptor {
-                rust_name: "master_label",
-                wire_name: "masterLabel",
+                rust_name: "is_setting_enabled",
+                wire_name: "isSettingEnabled",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "setting_key",
+                wire_name: "settingKey",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -1262,35 +1234,15 @@ pub(crate) static COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Type
             },
         ],
     };
-impl crate::descriptor::Described for CommunicationChannelType {
+impl crate::descriptor::Described for EngmtChannelTypeConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR;
+        &ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR;
 }
-impl crate::component::MetadataType for CommunicationChannelType {
-    const METADATA_TYPE_NAME: &'static str = "CommunicationChannelType";
+impl crate::component::MetadataType for EngmtChannelTypeConfig {
+    const METADATA_TYPE_NAME: &'static str = "EngmtChannelTypeConfig";
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum ObjectToLink {
-    #[default]
-    Contact,
-}
-/// The descriptor of [`ObjectToLink`].
-pub(crate) static OBJECT_TO_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "ObjectToLink",
-        salesforce_name: Some("ObjectToLink"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::channels",
-        feature: "channels",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for ObjectToLink {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_TO_LINK_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

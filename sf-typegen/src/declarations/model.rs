@@ -5,7 +5,8 @@ use super::naming::{field_ident_name, pascal_case, snake_case, type_ident_name};
 use super::resolution::{Binding, DeclarationId, Program, ResolveError};
 use super::typescript::{Definition, Member, TsKind, TsType};
 use super::{GenerationError, Multiplicity, Presence, ScalarKind, TypeKind, UnresolvedReason};
-use crate::categories::{find_category, TypeCategory, ABSTRACT_METADATA_BASES, INDEX_TYPES};
+use crate::categories::{ABSTRACT_METADATA_BASES, INDEX_TYPES};
+use crate::categorizer::{Categorizer, Category};
 use crate::schema_additions::NumericKind;
 use petgraph::algo::{has_path_connecting, tarjan_scc};
 use petgraph::graph::{DiGraph, NodeIndex};
@@ -20,12 +21,13 @@ const METADATA: &str = "Metadata";
 const METADATA_WITH_CONTENT: &str = "MetadataWithContent";
 /// The category name whose structs are Tooling records.
 const PACKAGING_CATEGORY: &str = "packaging";
-/// The category name of the scratch-org settings.
-const SETTINGS_CATEGORY: &str = "settings";
 /// The module that holds the scratch-org settings container.
 pub(super) const SCRATCH_DEF_MODULE: &str = "settings::scratch_def";
 /// The scratch-org settings container's name.
 pub(super) const SCRATCH_ORG_SETTINGS: &str = "ScratchOrgSettings";
+/// The Cargo feature of the scratch-org settings container. It enables `settings` and the
+/// feature of every settings type the container holds.
+pub const SCRATCH_ORG_SETTINGS_FEATURE: &str = "scratch-org-settings";
 
 /// The fields declared `any` that the generator writes as the generated crate's `XsiValue`,
 /// each as the TypeScript name of the type that declares it and the field's name.
@@ -45,6 +47,8 @@ pub const XSI_VALUE_FIELDS: &[(&str, &str)] = &[("CustomMetadataValue", "value")
 pub(super) struct Model {
     /// The types, declared ones first in file and name order, then inline ones.
     pub types: Vec<GenType>,
+    /// The categories the types were placed by.
+    pub categorizer: Categorizer,
 }
 
 /// One generated struct or enum.
@@ -108,9 +112,10 @@ pub(super) enum Target {
 }
 
 impl Model {
-    /// Builds every type from the program's declarations.
-    pub fn build(program: &Program) -> Result<Self, GenerationError> {
-        Builder::new(program)?.finish()
+    /// Builds every type from the program's declarations, each placed in the category that
+    /// `categorizer` gives it.
+    pub fn build(program: &Program, categorizer: Categorizer) -> Result<Self, GenerationError> {
+        Builder::new(program, categorizer)?.finish()
     }
 
     /// The struct fields of `id`, empty for an enum.
@@ -159,6 +164,7 @@ struct Owner {
 
 struct Builder<'p> {
     program: &'p Program,
+    categorizer: Categorizer,
     shapes: BTreeMap<DeclarationId, Shape<'p>>,
     ids: BTreeMap<DeclarationId, TypeId>,
     decls: Vec<DeclarationId>,
@@ -170,13 +176,14 @@ struct Builder<'p> {
 }
 
 impl<'p> Builder<'p> {
-    fn new(program: &'p Program) -> Result<Self, GenerationError> {
+    fn new(program: &'p Program, categorizer: Categorizer) -> Result<Self, GenerationError> {
         let mut shapes = BTreeMap::new();
         for (id, definition) in program.declarations() {
             shapes.insert(id, shape_of(definition));
         }
         let mut builder = Self {
             program,
+            categorizer,
             shapes,
             ids: BTreeMap::new(),
             decls: Vec::new(),
@@ -311,7 +318,7 @@ impl<'p> Builder<'p> {
                 _ => continue,
             };
             let name = id.name().to_owned();
-            let category = find_category(&name);
+            let category = self.categorizer.find(&name);
             let type_id = self.types.len();
             self.ids.insert(id.clone(), type_id);
             self.decls.push(id.clone());
@@ -319,8 +326,8 @@ impl<'p> Builder<'p> {
             self.types.push(GenType {
                 rust_name: type_ident_name(&name),
                 salesforce_name: Some(name),
-                feature: category_feature(category),
-                module: category_module(category),
+                feature: category_feature(category.as_ref()),
+                module: category_module(category.as_ref()),
                 kind: if matches!(body, Body::Enum(_)) {
                     TypeKind::Enum
                 } else {
@@ -368,11 +375,14 @@ impl<'p> Builder<'p> {
             .filter(|(_, t)| t.module == SCRATCH_DEF_MODULE && t.salesforce_name.is_none())
             .map(|(id, _)| id)
             .collect();
-        super::placement::place(&mut self.types, &fixed);
+        super::placement::place(&mut self.types, &fixed, &self.categorizer);
         self.place_same_named_types();
         self.box_cycles();
         self.mark_defaults();
-        Ok(Model { types: self.types })
+        Ok(Model {
+            types: self.types,
+            categorizer: self.categorizer,
+        })
     }
 
     /// Gives distinct Rust names to types that would share one in a module: two or more such
@@ -820,7 +830,9 @@ impl<'p> Builder<'p> {
             let reaches_metadata = self.reaches(id, &metadata);
             let reaches_content = !with_content.contains(&id) && self.reaches(id, &with_content);
             let t = &self.types[id];
-            let packaging = find_category(t.salesforce_name.as_deref().unwrap_or_default())
+            let packaging = self
+                .categorizer
+                .find(t.salesforce_name.as_deref().unwrap_or_default())
                 .is_some_and(|c| c.name == PACKAGING_CATEGORY);
             let index = t
                 .salesforce_name
@@ -865,17 +877,15 @@ impl<'p> Builder<'p> {
         false
     }
 
-    /// Adds the scratch-org settings container when the settings category has types: one
-    /// optional field per settings type that no other settings type holds.
+    /// Adds the scratch-org settings container when there are settings types: one optional
+    /// field per settings type that no other settings type holds, whatever category the type
+    /// is in. The container's feature enables the feature of each type it holds.
     fn add_scratch_org_settings(&mut self) {
         let settings: Vec<TypeId> = self
             .types
             .iter()
             .enumerate()
-            .filter(|(_, t)| {
-                t.kind == TypeKind::Settings
-                    && t.feature == category_feature(category_named(SETTINGS_CATEGORY))
-            })
+            .filter(|(_, t)| t.kind == TypeKind::Settings)
             .map(|(id, _)| id)
             .collect();
         if settings.is_empty() || self.declared_names.contains(SCRATCH_ORG_SETTINGS) {
@@ -912,7 +922,7 @@ impl<'p> Builder<'p> {
         self.types.push(GenType {
             rust_name: SCRATCH_ORG_SETTINGS.to_owned(),
             salesforce_name: None,
-            feature: category_feature(category_named(SETTINGS_CATEGORY)),
+            feature: SCRATCH_ORG_SETTINGS_FEATURE.to_owned(),
             module: SCRATCH_DEF_MODULE.to_owned(),
             kind: TypeKind::NestedValue,
             bases: Vec::new(),
@@ -1114,22 +1124,12 @@ pub(super) fn scratch_def_key(rust_name: &str) -> String {
     super::naming::camel_case(rust_name)
 }
 
-fn category_named(name: &str) -> Option<&'static TypeCategory> {
-    crate::categories::CATEGORIES
-        .iter()
-        .find(|c| c.name == name)
-}
-
 /// The feature of a category; `uncategorized` for none.
-pub(super) fn category_feature(category: Option<&'static TypeCategory>) -> String {
-    category.map_or_else(|| "uncategorized".to_owned(), |c| c.feature.to_owned())
+pub(super) fn category_feature(category: Option<&Category>) -> String {
+    category.map_or_else(|| "uncategorized".to_owned(), |c| c.feature.clone())
 }
 
-/// The module path of a category (`metadata/apex.rs` -> `metadata::apex`); `uncategorized`
-/// for none.
-pub(super) fn category_module(category: Option<&'static TypeCategory>) -> String {
-    category.map_or_else(
-        || "uncategorized".to_owned(),
-        |c| c.module_path.trim_end_matches(".rs").replace('/', "::"),
-    )
+/// The module path of a category (`metadata::apex`); `uncategorized` for none.
+pub(super) fn category_module(category: Option<&Category>) -> String {
+    category.map_or_else(|| "uncategorized".to_owned(), |c| c.module.clone())
 }

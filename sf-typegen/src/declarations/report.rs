@@ -141,3 +141,41 @@ pub enum UnparsedReason {
         parent: String,
     },
 }
+
+/// A component whose requirement category was not kept, because it would make two Cargo
+/// features depend on each other.
+///
+/// A component outside the feature holds the component, or the component extends or holds a
+/// type of that other feature, so the two features would enable each other and the generator
+/// would have to merge them. The component is categorized by its name instead.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub struct CycleExclusion {
+    /// The Salesforce name of the component.
+    pub component: String,
+    /// The Cargo feature of the requirement category the component would have.
+    pub feature: String,
+    /// The Cargo feature that would depend on `feature` while `feature` depends on it.
+    pub other_feature: String,
+}
+
+/// What the generator did with the scratch org requirements of the components.
+///
+/// See [`DeclarationSources::with_requirements`](super::DeclarationSources::with_requirements).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RequirementsReport {
+    /// Whether requirements were given.
+    pub requirements_given: bool,
+    /// Whether a baseline was given. Requirements without a baseline assign no component to a
+    /// requirement category.
+    pub baseline_given: bool,
+    /// The number of components that are in a requirement category.
+    pub gated_components: usize,
+    /// The components that name a feature to assign and that the baseline lists, so their names
+    /// alone categorize them, in ascending order.
+    pub baseline_listed: Vec<String>,
+    /// The components whose requirement category was not kept, in ascending order of name.
+    pub cycle_exclusions: Vec<CycleExclusion>,
+    /// Every requirement category that is a category of
+    /// [`CATEGORIES`](crate::categories::CATEGORIES), ordered by scratch org feature.
+    pub merges: Vec<crate::categorizer::CategoryMerge>,
+}

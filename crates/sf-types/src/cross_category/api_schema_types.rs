@@ -63,55 +63,43 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ActionLinkExecutionsAllowed", default)]
     pub action_link_executions_allowed: crate::metadata::quickactions::ActionLinkExecutionsAllowed,
     #[serde(rename = "ActionPlanTemplateType", default)]
-    pub action_plan_template_type: crate::metadata::quickactions::ActionPlanTemplateType,
+    pub action_plan_template_type: crate::metadata::admissionsconnectuser::ActionPlanTemplateType,
     #[serde(rename = "ActivationFlowType", default)]
     pub activation_flow_type: crate::metadata::activation::ActivationFlowType,
     #[serde(rename = "ActivationPlatformConnectorType", default)]
-    pub activation_platform_connector_type:
-        crate::metadata::activation::ActivationPlatformConnectorType,
+    pub activation_platform_connector_type: crate::metadata::activation::ActivationPlatformConnectorType,
     #[serde(rename = "ActivationPlatformCreationType", default)]
-    pub activation_platform_creation_type:
-        crate::metadata::activation::ActivationPlatformCreationType,
+    pub activation_platform_creation_type: crate::metadata::activation::ActivationPlatformCreationType,
     #[serde(rename = "ActivationPlatformFileOutputFormat", default)]
-    pub activation_platform_file_output_format:
-        crate::metadata::activation::ActivationPlatformFileOutputFormat,
+    pub activation_platform_file_output_format: crate::metadata::activation::ActivationPlatformFileOutputFormat,
     #[serde(rename = "ActivationPlatformFileOutputGrouping", default)]
-    pub activation_platform_file_output_grouping:
-        crate::metadata::activation::ActivationPlatformFileOutputGrouping,
+    pub activation_platform_file_output_grouping: crate::metadata::activation::ActivationPlatformFileOutputGrouping,
     #[serde(rename = "ActivationPlatformPeriodicFullRefresh", default)]
-    pub activation_platform_periodic_full_refresh:
-        crate::metadata::activation::ActivationPlatformPeriodicFullRefresh,
+    pub activation_platform_periodic_full_refresh: crate::metadata::activation::ActivationPlatformPeriodicFullRefresh,
     #[serde(rename = "ActivationPlatformProcessingType", default)]
-    pub activation_platform_processing_type:
-        crate::metadata::activation::ActivationPlatformProcessingType,
+    pub activation_platform_processing_type: crate::metadata::activation::ActivationPlatformProcessingType,
     #[serde(rename = "ActivationPlatformType", default)]
     pub activation_platform_type: crate::metadata::activation::ActivationPlatformType,
     #[serde(rename = "ActivationPlatformRefreshFrequency", default)]
-    pub activation_platform_refresh_frequency:
-        crate::metadata::activation::ActivationPlatformRefreshFrequency,
+    pub activation_platform_refresh_frequency: crate::metadata::activation::ActivationPlatformRefreshFrequency,
     #[serde(rename = "ActivationPlatformRefreshMode", default)]
-    pub activation_platform_refresh_mode:
-        crate::metadata::activation::ActivationPlatformRefreshMode,
+    pub activation_platform_refresh_mode: crate::metadata::activation::ActivationPlatformRefreshMode,
     #[serde(rename = "ActivationPlatformFieldDataType", default)]
-    pub activation_platform_field_data_type:
-        crate::metadata::activation::ActivationPlatformFieldDataType,
+    pub activation_platform_field_data_type: crate::metadata::activation::ActivationPlatformFieldDataType,
     #[serde(rename = "ActionableListKPIAggType", default)]
-    pub actionable_list_kpi_agg_type: crate::uncategorized::ActionableListKPIAggType,
+    pub actionable_list_kpi_agg_type: crate::metadata::consentbannersettings::ActionableListKPIAggType,
     #[serde(rename = "ActionableListKPIStType", default)]
-    pub actionable_list_kpi_st_type: crate::uncategorized::ActionableListKPIStType,
+    pub actionable_list_kpi_st_type: crate::metadata::consentbannersettings::ActionableListKPIStType,
     #[serde(rename = "ActivationPlatformIdentifierHashMethod", default)]
-    pub activation_platform_identifier_hash_method:
-        crate::metadata::activation::ActivationPlatformIdentifierHashMethod,
+    pub activation_platform_identifier_hash_method: crate::metadata::activation::ActivationPlatformIdentifierHashMethod,
     #[serde(rename = "ActivationPlatformIdentifierType", default)]
-    pub activation_platform_identifier_type:
-        crate::metadata::activation::ActivationPlatformIdentifierType,
+    pub activation_platform_identifier_type: crate::metadata::activation::ActivationPlatformIdentifierType,
     #[serde(rename = "OAuthProviderType", default)]
     pub o_auth_provider_type: crate::metadata::activation::OAuthProviderType,
     #[serde(rename = "AgenticContextDecoratorType", default)]
-    pub agentic_context_decorator_type: crate::uncategorized::AgenticContextDecoratorType,
+    pub agentic_context_decorator_type: crate::metadata::benefitmanagement::AgenticContextDecoratorType,
     #[serde(rename = "AgenticCtxtDecorDefinitionStatus", default)]
-    pub agentic_ctxt_decor_definition_status:
-        crate::uncategorized::AgenticCtxtDecorDefinitionStatus,
+    pub agentic_ctxt_decor_definition_status: crate::metadata::benefitmanagement::AgenticCtxtDecorDefinitionStatus,
     #[serde(rename = "GenAiAgentType", default)]
     pub gen_ai_agent_type: String,
     #[serde(rename = "MessageType", default)]
@@ -153,8 +141,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "BotStepConditionOperatorType", default)]
     pub bot_step_condition_operator_type: crate::common::BotStepConditionOperatorType,
     #[serde(rename = "ConversationVariableOperandSourceType", default)]
-    pub conversation_variable_operand_source_type:
-        crate::common::ConversationVariableOperandSourceType,
+    pub conversation_variable_operand_source_type: crate::common::ConversationVariableOperandSourceType,
     #[serde(rename = "ConversationMessageExecutionType", default)]
     pub conversation_message_execution_type: crate::common::ConversationMessageExecutionType,
     #[serde(rename = "BotQuickReplyType", default)]
@@ -164,8 +151,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "BotVariableOperationType", default)]
     pub bot_variable_operation_type: crate::common::BotVariableOperationType,
     #[serde(rename = "ConversationDefinitionLogicalOperatorType", default)]
-    pub conversation_definition_logical_operator_type:
-        crate::common::ConversationDefinitionLogicalOperatorType,
+    pub conversation_definition_logical_operator_type: crate::common::ConversationDefinitionLogicalOperatorType,
     #[serde(rename = "SortOrder", default)]
     pub sort_order: crate::common::SortOrder,
     #[serde(rename = "ConversationMappingType", default)]
@@ -191,8 +177,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AvatarReplicaKeyType", default)]
     pub avatar_replica_key_type: crate::metadata::ai::AvatarReplicaKeyType,
     #[serde(rename = "ResponseFormatInvocableActionType", default)]
-    pub response_format_invocable_action_type:
-        crate::metadata::ai::ResponseFormatInvocableActionType,
+    pub response_format_invocable_action_type: crate::metadata::ai::ResponseFormatInvocableActionType,
     #[serde(rename = "ReportSummaryType", default)]
     pub report_summary_type: crate::common::ReportSummaryType,
     #[serde(rename = "ReportJobSourceTypes", default)]
@@ -212,29 +197,25 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AnalyticsWorkspaceAssetType", default)]
     pub analytics_workspace_asset_type: crate::metadata::analytics::AnalyticsWorkspaceAssetType,
     #[serde(rename = "AnalyticsWorkspaceAssetUsageType", default)]
-    pub analytics_workspace_asset_usage_type:
-        crate::metadata::analytics::AnalyticsWorkspaceAssetUsageType,
+    pub analytics_workspace_asset_usage_type: crate::metadata::analytics::AnalyticsWorkspaceAssetUsageType,
     #[serde(rename = "AnalyticsWorkspaceAssetMetadataSourceType", default)]
-    pub analytics_workspace_asset_metadata_source_type:
-        crate::metadata::analytics::AnalyticsWorkspaceAssetMetadataSourceType,
+    pub analytics_workspace_asset_metadata_source_type: crate::metadata::analytics::AnalyticsWorkspaceAssetMetadataSourceType,
     #[serde(rename = "AnalyticsVizCreationSource", default)]
     pub analytics_viz_creation_source: String,
     #[serde(rename = "VisualizationFieldDisplayCategoryType", default)]
-    pub visualization_field_display_category_type:
-        crate::metadata::analytics::VisualizationFieldDisplayCategoryType,
+    pub visualization_field_display_category_type: crate::metadata::analytics::VisualizationFieldDisplayCategoryType,
     #[serde(rename = "VisualizationFieldFunctionType", default)]
-    pub visualization_field_function_type:
-        crate::metadata::analytics::VisualizationFieldFunctionType,
+    pub visualization_field_function_type: crate::metadata::analytics::VisualizationFieldFunctionType,
     #[serde(rename = "VisualizationFieldRoleType", default)]
     pub visualization_field_role_type: crate::metadata::analytics::VisualizationFieldRoleType,
     #[serde(rename = "VisualizationFieldType", default)]
     pub visualization_field_type: crate::metadata::analytics::VisualizationFieldType,
     #[serde(rename = "PolicyApplicableDuration", default)]
-    pub policy_applicable_duration: crate::metadata::scheduling::PolicyApplicableDuration,
+    pub policy_applicable_duration: crate::metadata::assetscheduling::PolicyApplicableDuration,
     #[serde(rename = "AssignmentPolicyType", default)]
-    pub assignment_policy_type: crate::metadata::scheduling::AssignmentPolicyType,
+    pub assignment_policy_type: crate::metadata::assetscheduling::AssignmentPolicyType,
     #[serde(rename = "UtilizationFactor", default)]
-    pub utilization_factor: crate::metadata::scheduling::UtilizationFactor,
+    pub utilization_factor: crate::metadata::assetscheduling::UtilizationFactor,
     #[serde(rename = "ProcessSubmitterType", default)]
     pub process_submitter_type: crate::metadata::automation::ProcessSubmitterType,
     #[serde(rename = "WorkflowActionType", default)]
@@ -260,11 +241,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EscalationStartTimeType", default)]
     pub escalation_start_time_type: crate::metadata::automation::EscalationStartTimeType,
     #[serde(rename = "AudienceCriterionOperator", default)]
-    pub audience_criterion_operator: crate::metadata::marketing::AudienceCriterionOperator,
+    pub audience_criterion_operator: crate::metadata::communities::AudienceCriterionOperator,
     #[serde(rename = "AudienceCriterionType", default)]
-    pub audience_criterion_type: crate::metadata::marketing::AudienceCriterionType,
+    pub audience_criterion_type: crate::metadata::communities::AudienceCriterionType,
     #[serde(rename = "FormulaFilterType", default)]
-    pub formula_filter_type: crate::metadata::marketing::FormulaFilterType,
+    pub formula_filter_type: crate::metadata::communities::FormulaFilterType,
     #[serde(rename = "AuraBundleType", default)]
     pub aura_bundle_type: crate::metadata::lwc::AuraBundleType,
     #[serde(rename = "MuleSoftControlPlane", default)]
@@ -272,22 +253,21 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AuthProviderType", default)]
     pub auth_provider_type: crate::metadata::identity::AuthProviderType,
     #[serde(rename = "AutomationPipelineStatus", default)]
-    pub automation_pipeline_status: crate::uncategorized::AutomationPipelineStatus,
+    pub automation_pipeline_status: crate::metadata::automation::AutomationPipelineStatus,
     #[serde(rename = "AutomationPipelineTrigType", default)]
-    pub automation_pipeline_trig_type: crate::uncategorized::AutomationPipelineTrigType,
+    pub automation_pipeline_trig_type: crate::metadata::automation::AutomationPipelineTrigType,
     #[serde(rename = "MlSlotClassDataType", default)]
-    pub ml_slot_class_data_type: crate::common::MlSlotClassDataType,
+    pub ml_slot_class_data_type: crate::metadata::chatbot::MlSlotClassDataType,
     #[serde(rename = "MlSlotClassExtractionType", default)]
-    pub ml_slot_class_extraction_type: crate::common::MlSlotClassExtractionType,
+    pub ml_slot_class_extraction_type: crate::metadata::chatbot::MlSlotClassExtractionType,
     #[serde(rename = "BotSourceType", default)]
-    pub bot_source_type: crate::metadata::bots::BotSourceType,
+    pub bot_source_type: crate::metadata::chatbot::BotSourceType,
     #[serde(rename = "ConversationSystemDialogType", default)]
-    pub conversation_system_dialog_type: crate::metadata::bots::ConversationSystemDialogType,
+    pub conversation_system_dialog_type: crate::metadata::chatbot::ConversationSystemDialogType,
     #[serde(rename = "ConversationDefinitionNlpProviderType", default)]
-    pub conversation_definition_nlp_provider_type:
-        crate::metadata::bots::ConversationDefinitionNlpProviderType,
+    pub conversation_definition_nlp_provider_type: crate::metadata::chatbot::ConversationDefinitionNlpProviderType,
     #[serde(rename = "ConvDefBlockVersionStatus", default)]
-    pub conv_def_block_version_status: crate::metadata::bots::ConvDefBlockVersionStatus,
+    pub conv_def_block_version_status: crate::metadata::chatbot::ConvDefBlockVersionStatus,
     #[serde(rename = "BriefcaseFilterOperator", default)]
     pub briefcase_filter_operator: crate::metadata::briefcase::BriefcaseFilterOperator,
     #[serde(rename = "FilterScope", default)]
@@ -297,25 +277,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ForecastCategories", default)]
     pub forecast_categories: crate::common::ForecastCategories,
     #[serde(rename = "ExpFeedbackCollType", default)]
-    pub exp_feedback_coll_type: crate::metadata::businessrules::ExpFeedbackCollType,
+    pub exp_feedback_coll_type: crate::metadata::surveyadvancedfeatures::ExpFeedbackCollType,
     #[serde(rename = "SurveyQuestionType", default)]
-    pub survey_question_type: crate::metadata::businessrules::SurveyQuestionType,
+    pub survey_question_type: crate::metadata::surveyadvancedfeatures::SurveyQuestionType,
     #[serde(rename = "CMSSourceConnectionType", default)]
-    pub cms_source_connection_type: crate::metadata::managedcontent::CMSSourceConnectionType,
+    pub cms_source_connection_type: crate::metadata::communities::CMSSourceConnectionType,
     #[serde(rename = "CMSConnectionStatus", default)]
-    pub cms_connection_status: crate::metadata::managedcontent::CMSConnectionStatus,
+    pub cms_connection_status: crate::metadata::communities::CMSConnectionStatus,
     #[serde(rename = "CMSConnectionSourceType", default)]
-    pub cms_connection_source_type: crate::metadata::managedcontent::CMSConnectionSourceType,
+    pub cms_connection_source_type: crate::metadata::communities::CMSConnectionSourceType,
     #[serde(rename = "FeedItemDisplayFormat", default)]
     pub feed_item_display_format: crate::settings::org_settings::FeedItemDisplayFormat,
     #[serde(rename = "FeedItemType", default)]
     pub feed_item_type: crate::common::FeedItemType,
     #[serde(rename = "EmailToCaseOnFailureActionType", default)]
-    pub email_to_case_on_failure_action_type:
-        crate::settings::org_settings::EmailToCaseOnFailureActionType,
+    pub email_to_case_on_failure_action_type: crate::settings::org_settings::EmailToCaseOnFailureActionType,
     #[serde(rename = "EmailToCaseRoutingAddressType", default)]
-    pub email_to_case_routing_address_type:
-        crate::settings::org_settings::EmailToCaseRoutingAddressType,
+    pub email_to_case_routing_address_type: crate::settings::org_settings::EmailToCaseRoutingAddressType,
     #[serde(rename = "CaseSubjectParticleType", default)]
     pub case_subject_particle_type: crate::metadata::servicecloud::CaseSubjectParticleType,
     #[serde(rename = "APIInstanceAccessStatus", default)]
@@ -325,18 +303,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "APIInstanceEndpointType", default)]
     pub api_instance_endpoint_type: crate::metadata::integration::APIInstanceEndpointType,
     #[serde(rename = "ExternalServiceRegistrationProviderType", default)]
-    pub external_service_registration_provider_type:
-        crate::metadata::integration::ExternalServiceRegistrationProviderType,
+    pub external_service_registration_provider_type: crate::metadata::integration::ExternalServiceRegistrationProviderType,
     #[serde(rename = "APIType", default)]
     pub api_type: crate::metadata::integration::APIType,
     #[serde(rename = "ActionForNoRecordFound", default)]
-    pub action_for_no_record_found: crate::metadata::channels::ActionForNoRecordFound,
+    pub action_for_no_record_found: crate::metadata::objectlinking::ActionForNoRecordFound,
     #[serde(rename = "ActionForSingleRecordFound", default)]
-    pub action_for_single_record_found: crate::metadata::channels::ActionForSingleRecordFound,
+    pub action_for_single_record_found: crate::metadata::objectlinking::ActionForSingleRecordFound,
     #[serde(rename = "ChannelType", default)]
-    pub channel_type: crate::metadata::channels::ChannelType,
+    pub channel_type: crate::metadata::objectlinking::ChannelType,
     #[serde(rename = "ObjectToLink", default)]
-    pub object_to_link: crate::metadata::channels::ObjectToLink,
+    pub object_to_link: crate::metadata::objectlinking::ObjectToLink,
     #[serde(rename = "ChatterExtensionType", default)]
     pub chatter_extension_type: crate::metadata::messaging::ChatterExtensionType,
     #[serde(rename = "EmbeddedServiceFeature", default)]
@@ -352,13 +329,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CnfgUsageStatus", default)]
     pub cnfg_usage_status: crate::metadata::configmanagement::CnfgUsageStatus,
     #[serde(rename = "IdentificationRuleAttributePurpose", default)]
-    pub identification_rule_attribute_purpose:
-        crate::metadata::configmanagement::IdentificationRuleAttributePurpose,
+    pub identification_rule_attribute_purpose: crate::metadata::configmanagement::IdentificationRuleAttributePurpose,
     #[serde(rename = "CnfgComplianceCondType", default)]
     pub cnfg_compliance_cond_type: crate::metadata::configmanagement::CnfgComplianceCondType,
     #[serde(rename = "CnfgComplianceCondOperator", default)]
-    pub cnfg_compliance_cond_operator:
-        crate::metadata::configmanagement::CnfgComplianceCondOperator,
+    pub cnfg_compliance_cond_operator: crate::metadata::configmanagement::CnfgComplianceCondOperator,
     #[serde(rename = "CnfgComplianceRuleLogic", default)]
     pub cnfg_compliance_rule_logic: crate::metadata::configmanagement::CnfgComplianceRuleLogic,
     #[serde(rename = "CnfgComplianceRuleStatus", default)]
@@ -366,13 +341,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CnfgMgmtDataBndlType", default)]
     pub cnfg_mgmt_data_bndl_type: crate::metadata::configmanagement::CnfgMgmtDataBndlType,
     #[serde(rename = "CnfgMgmtDataBndlNonBaseType", default)]
-    pub cnfg_mgmt_data_bndl_non_base_type:
-        crate::metadata::configmanagement::CnfgMgmtDataBndlNonBaseType,
+    pub cnfg_mgmt_data_bndl_non_base_type: crate::metadata::configmanagement::CnfgMgmtDataBndlNonBaseType,
     #[serde(rename = "CnfgItmSyncObjectType", default)]
     pub cnfg_itm_sync_object_type: crate::metadata::configmanagement::CnfgItmSyncObjectType,
     #[serde(rename = "CnfgItmObjSourceOfTruthType", default)]
-    pub cnfg_itm_obj_source_of_truth_type:
-        crate::metadata::configmanagement::CnfgItmObjSourceOfTruthType,
+    pub cnfg_itm_obj_source_of_truth_type: crate::metadata::configmanagement::CnfgItmObjSourceOfTruthType,
     #[serde(rename = "AggregatorName", default)]
     pub aggregator_name: crate::metadata::channels::AggregatorName,
     #[serde(rename = "CliStatus", default)]
@@ -396,14 +369,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SourceCountryCode", default)]
     pub source_country_code: crate::metadata::channels::SourceCountryCode,
     #[serde(rename = "CommunityBaseTemplate", default)]
-    pub community_base_template: crate::metadata::experience::CommunityBaseTemplate,
+    pub community_base_template: crate::metadata::communities::CommunityBaseTemplate,
     #[serde(rename = "CommunityTemplateBundleInfoType", default)]
-    pub community_template_bundle_info_type:
-        crate::metadata::experience::CommunityTemplateBundleInfoType,
+    pub community_template_bundle_info_type: crate::metadata::communities::CommunityTemplateBundleInfoType,
     #[serde(rename = "CommunityTemplateCategory", default)]
-    pub community_template_category: crate::metadata::experience::CommunityTemplateCategory,
+    pub community_template_category: crate::metadata::communities::CommunityTemplateCategory,
     #[serde(rename = "CommunityThemeLayoutType", default)]
-    pub community_theme_layout_type: crate::metadata::experience::CommunityThemeLayoutType,
+    pub community_theme_layout_type: crate::metadata::communities::CommunityThemeLayoutType,
     #[serde(rename = "AccessMethod", default)]
     pub access_method: crate::common::AccessMethod,
     #[serde(rename = "CanvasLocationOptions", default)]
@@ -417,8 +389,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DeviceType", default)]
     pub device_type: crate::metadata::integration::DeviceType,
     #[serde(rename = "ConnectedAppOauthAccessScope", default)]
-    pub connected_app_oauth_access_scope:
-        crate::metadata::integration::ConnectedAppOauthAccessScope,
+    pub connected_app_oauth_access_scope: crate::metadata::integration::ConnectedAppOauthAccessScope,
     #[serde(rename = "SamlEncryptionType", default)]
     pub saml_encryption_type: crate::metadata::integration::SamlEncryptionType,
     #[serde(rename = "SamlIdpSLOBinding", default)]
@@ -430,16 +401,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SamlSubjectType", default)]
     pub saml_subject_type: crate::metadata::integration::SamlSubjectType,
     #[serde(rename = "ConsentTemplateFilterOperator", default)]
-    pub consent_template_filter_operator:
-        crate::metadata::dataprivacy::ConsentTemplateFilterOperator,
+    pub consent_template_filter_operator: crate::metadata::dataprivacy::ConsentTemplateFilterOperator,
     #[serde(rename = "ContactPointEntityType", default)]
     pub contact_point_entity_type: crate::metadata::dataprivacy::ContactPointEntityType,
     #[serde(rename = "ConsentTemplateType", default)]
     pub consent_template_type: crate::metadata::dataprivacy::ConsentTemplateType,
     #[serde(rename = "ConstraintOptIOType", default)]
-    pub constraint_opt_io_type: crate::uncategorized::ConstraintOptIOType,
+    pub constraint_opt_io_type: crate::metadata::ai::ConstraintOptIOType,
     #[serde(rename = "ConstraintOptSolverType", default)]
-    pub constraint_opt_solver_type: crate::uncategorized::ConstraintOptSolverType,
+    pub constraint_opt_solver_type: crate::metadata::ai::ConstraintOptSolverType,
     #[serde(rename = "WsPermType", default)]
     pub ws_perm_type: crate::metadata::documents::WsPermType,
     #[serde(rename = "ConvIntelligenceActionType", default)]
@@ -453,72 +423,57 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ConvIntelligenceType", default)]
     pub conv_intelligence_type: crate::metadata::messaging::ConvIntelligenceType,
     #[serde(rename = "CustomChannelConnectedAppType", default)]
-    pub custom_channel_connected_app_type:
-        crate::metadata::messaging::CustomChannelConnectedAppType,
+    pub custom_channel_connected_app_type: crate::metadata::agentforceforpartnersonwhatsapp::CustomChannelConnectedAppType,
     #[serde(rename = "ConsentOwner", default)]
-    pub consent_owner: crate::metadata::messaging::ConsentOwner,
+    pub consent_owner: crate::metadata::agentforceforpartnersonwhatsapp::ConsentOwner,
     #[serde(rename = "RoutingOwner", default)]
-    pub routing_owner: crate::metadata::messaging::RoutingOwner,
+    pub routing_owner: crate::metadata::agentforceforpartnersonwhatsapp::RoutingOwner,
     #[serde(rename = "ConversationMessageConstantType", default)]
-    pub conversation_message_constant_type:
-        crate::metadata::messaging::ConversationMessageConstantType,
+    pub conversation_message_constant_type: crate::metadata::messaging::ConversationMessageConstantType,
     #[serde(rename = "ConversationMessageConstantValueType", default)]
-    pub conversation_message_constant_value_type:
-        crate::metadata::messaging::ConversationMessageConstantValueType,
+    pub conversation_message_constant_value_type: crate::metadata::messaging::ConversationMessageConstantValueType,
     #[serde(rename = "ConversationMessageValueType", default)]
     pub conversation_message_value_type: crate::metadata::messaging::ConversationMessageValueType,
     #[serde(rename = "ConversationMessageContentCategory", default)]
-    pub conversation_message_content_category:
-        crate::metadata::messaging::ConversationMessageContentCategory,
+    pub conversation_message_content_category: crate::metadata::messaging::ConversationMessageContentCategory,
     #[serde(rename = "ConversationMessageHandlerType", default)]
-    pub conversation_message_handler_type:
-        crate::metadata::messaging::ConversationMessageHandlerType,
+    pub conversation_message_handler_type: crate::metadata::messaging::ConversationMessageHandlerType,
     #[serde(rename = "ConvMsgExternalErrorCode", default)]
     pub conv_msg_external_error_code: crate::metadata::messaging::ConvMsgExternalErrorCode,
     #[serde(rename = "ConvMsgExternalRejectionReason", default)]
-    pub conv_msg_external_rejection_reason:
-        crate::metadata::messaging::ConvMsgExternalRejectionReason,
+    pub conv_msg_external_rejection_reason: crate::metadata::messaging::ConvMsgExternalRejectionReason,
     #[serde(rename = "ConvMsgExternalTemplateVersionStatus", default)]
-    pub conv_msg_external_template_version_status:
-        crate::metadata::messaging::ConvMsgExternalTemplateVersionStatus,
+    pub conv_msg_external_template_version_status: crate::metadata::messaging::ConvMsgExternalTemplateVersionStatus,
     #[serde(rename = "ConvMsgExternalTemplateVersionType", default)]
-    pub conv_msg_external_template_version_type:
-        crate::metadata::messaging::ConvMsgExternalTemplateVersionType,
+    pub conv_msg_external_template_version_type: crate::metadata::messaging::ConvMsgExternalTemplateVersionType,
     #[serde(rename = "ConversationMessageFormatType", default)]
     pub conversation_message_format_type: crate::metadata::messaging::ConversationMessageFormatType,
     #[serde(rename = "ConversationMessageCollectionType", default)]
-    pub conversation_message_collection_type:
-        crate::metadata::messaging::ConversationMessageCollectionType,
+    pub conversation_message_collection_type: crate::metadata::messaging::ConversationMessageCollectionType,
     #[serde(rename = "ConversationMessageMergeFieldType", default)]
-    pub conversation_message_merge_field_type:
-        crate::metadata::messaging::ConversationMessageMergeFieldType,
+    pub conversation_message_merge_field_type: crate::metadata::messaging::ConversationMessageMergeFieldType,
     #[serde(rename = "ConversationMessageLayoutValueType", default)]
-    pub conversation_message_layout_value_type:
-        crate::metadata::messaging::ConversationMessageLayoutValueType,
+    pub conversation_message_layout_value_type: crate::metadata::messaging::ConversationMessageLayoutValueType,
     #[serde(rename = "ConversationMessageLayoutVariant", default)]
-    pub conversation_message_layout_variant:
-        crate::metadata::messaging::ConversationMessageLayoutVariant,
+    pub conversation_message_layout_variant: crate::metadata::messaging::ConversationMessageLayoutVariant,
     #[serde(rename = "ConversationMessageType", default)]
     pub conversation_message_type: crate::metadata::messaging::ConversationMessageType,
     #[serde(rename = "ConversationMessageOptionsParameterType", default)]
-    pub conversation_message_options_parameter_type:
-        crate::metadata::messaging::ConversationMessageOptionsParameterType,
+    pub conversation_message_options_parameter_type: crate::metadata::messaging::ConversationMessageOptionsParameterType,
     #[serde(rename = "ConversationMessageParameterType", default)]
-    pub conversation_message_parameter_type:
-        crate::metadata::messaging::ConversationMessageParameterType,
+    pub conversation_message_parameter_type: crate::metadata::messaging::ConversationMessageParameterType,
     #[serde(rename = "ConversationMessageDefinitionType", default)]
-    pub conversation_message_definition_type:
-        crate::metadata::messaging::ConversationMessageDefinitionType,
+    pub conversation_message_definition_type: crate::metadata::messaging::ConversationMessageDefinitionType,
     #[serde(rename = "ClientAuthMode", default)]
-    pub client_auth_mode: crate::metadata::messaging::ClientAuthMode,
+    pub client_auth_mode: crate::metadata::agentforceforpartnersonwhatsapp::ClientAuthMode,
     #[serde(rename = "ServerAuthMode", default)]
-    pub server_auth_mode: crate::metadata::messaging::ServerAuthMode,
+    pub server_auth_mode: crate::metadata::agentforceforpartnersonwhatsapp::ServerAuthMode,
     #[serde(rename = "ConversationVendorType", default)]
-    pub conversation_vendor_type: crate::metadata::messaging::ConversationVendorType,
+    pub conversation_vendor_type: crate::metadata::agentforceforpartnersonwhatsapp::ConversationVendorType,
     #[serde(rename = "CourseWaitlistConfigSortOrder", default)]
-    pub course_waitlist_config_sort_order: crate::uncategorized::CourseWaitlistConfigSortOrder,
+    pub course_waitlist_config_sort_order: crate::metadata::educationcloud::CourseWaitlistConfigSortOrder,
     #[serde(rename = "CourseWaitlistConfigType", default)]
-    pub course_waitlist_config_type: crate::uncategorized::CourseWaitlistConfigType,
+    pub course_waitlist_config_type: crate::metadata::educationcloud::CourseWaitlistConfigType,
     #[serde(rename = "CspTrustedSiteContext", default)]
     pub csp_trusted_site_context: crate::metadata::integration::CspTrustedSiteContext,
     #[serde(rename = "FormFactor", default)]
@@ -604,7 +559,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SiteRedirect", default)]
     pub site_redirect: crate::metadata::experience::SiteRedirect,
     #[serde(rename = "SiteType", default)]
-    pub site_type: crate::metadata::experience::SiteType,
+    pub site_type: crate::common::SiteType,
     #[serde(rename = "ChartBackgroundDirection", default)]
     pub chart_background_direction: crate::metadata::reports::ChartBackgroundDirection,
     #[serde(rename = "ChartTheme", default)]
@@ -640,8 +595,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CalculatedInsightCreationType", default)]
     pub calculated_insight_creation_type: crate::common::CalculatedInsightCreationType,
     #[serde(rename = "CalculatedInsightDefinitionType", default)]
-    pub calculated_insight_definition_type:
-        crate::metadata::datacloud::CalculatedInsightDefinitionType,
+    pub calculated_insight_definition_type: crate::metadata::datacloud::CalculatedInsightDefinitionType,
     #[serde(rename = "DataConnectorCapability", default)]
     pub data_connector_capability: crate::metadata::datacloud::DataConnectorCapability,
     #[serde(rename = "DataConnectorDataType", default)]
@@ -655,21 +609,21 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CleanResponseCacheType", default)]
     pub clean_response_cache_type: String,
     #[serde(rename = "DMItemFilterDataType", default)]
-    pub dm_item_filter_data_type: crate::metadata::datacloud::DMItemFilterDataType,
+    pub dm_item_filter_data_type: crate::metadata::interactionplatformpilot::DMItemFilterDataType,
     #[serde(rename = "DMItemFilterOperator", default)]
-    pub dm_item_filter_operator: crate::metadata::datacloud::DMItemFilterOperator,
+    pub dm_item_filter_operator: crate::metadata::interactionplatformpilot::DMItemFilterOperator,
     #[serde(rename = "DataMapperInputType", default)]
-    pub data_mapper_input_type: crate::metadata::datacloud::DataMapperInputType,
+    pub data_mapper_input_type: crate::metadata::interactionplatformpilot::DataMapperInputType,
     #[serde(rename = "DataMapperOutputType", default)]
-    pub data_mapper_output_type: crate::metadata::datacloud::DataMapperOutputType,
+    pub data_mapper_output_type: crate::metadata::interactionplatformpilot::DataMapperOutputType,
     #[serde(rename = "DataMapperType", default)]
-    pub data_mapper_type: crate::metadata::datacloud::DataMapperType,
+    pub data_mapper_type: crate::metadata::interactionplatformpilot::DataMapperType,
     #[serde(rename = "DataMaskLocale", default)]
-    pub data_mask_locale: crate::metadata::datacloud::DataMaskLocale,
+    pub data_mask_locale: crate::metadata::datamaskuser::DataMaskLocale,
     #[serde(rename = "DataMaskPolicyType", default)]
-    pub data_mask_policy_type: crate::metadata::datacloud::DataMaskPolicyType,
+    pub data_mask_policy_type: crate::metadata::datamaskuser::DataMaskPolicyType,
     #[serde(rename = "DataMaskRunFrequency", default)]
-    pub data_mask_run_frequency: crate::metadata::datacloud::DataMaskRunFrequency,
+    pub data_mask_run_frequency: crate::metadata::datamaskuser::DataMaskRunFrequency,
     #[serde(rename = "AccelerationEnabled", default)]
     pub acceleration_enabled: crate::metadata::datacloud::AccelerationEnabled,
     #[serde(rename = "DataObjectType", default)]
@@ -687,108 +641,97 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "StreamType", default)]
     pub stream_type: crate::metadata::datacloud::StreamType,
     #[serde(rename = "StreamingAppDataConnectorType", default)]
-    pub streaming_app_data_connector_type:
-        crate::metadata::datacloud::StreamingAppDataConnectorType,
+    pub streaming_app_data_connector_type: crate::metadata::datacloud::StreamingAppDataConnectorType,
     #[serde(rename = "ApexLogLevel", default)]
     pub apex_log_level: crate::metadata::apex::ApexLogLevel,
     #[serde(rename = "PipelineInspectionMetric", default)]
-    pub pipeline_inspection_metric: crate::metadata::forecasting::PipelineInspectionMetric,
+    pub pipeline_inspection_metric: crate::metadata::mediaanalytics::PipelineInspectionMetric,
     #[serde(rename = "VirtualVisitComprehendServiceType", default)]
-    pub virtual_visit_comprehend_service_type:
-        crate::metadata::industries::VirtualVisitComprehendServiceType,
+    pub virtual_visit_comprehend_service_type: crate::metadata::einsteindocreader::VirtualVisitComprehendServiceType,
     #[serde(rename = "VirtualVisitUsageType", default)]
-    pub virtual_visit_usage_type: crate::metadata::industries::VirtualVisitUsageType,
+    pub virtual_visit_usage_type: crate::metadata::einsteindocreader::VirtualVisitUsageType,
     #[serde(rename = "VirtualVisitVisitRegion", default)]
-    pub virtual_visit_visit_region: crate::metadata::industries::VirtualVisitVisitRegion,
+    pub virtual_visit_visit_region: crate::metadata::einsteindocreader::VirtualVisitVisitRegion,
     #[serde(rename = "MobileSecurityMobilePlatform", default)]
-    pub mobile_security_mobile_platform:
-        crate::metadata::mobilesecurity::MobileSecurityMobilePlatform,
+    pub mobile_security_mobile_platform: crate::metadata::mobilesecurity::MobileSecurityMobilePlatform,
     #[serde(rename = "MobileSecurityPolicyRuleValueType", default)]
-    pub mobile_security_policy_rule_value_type:
-        crate::metadata::mobilesecurity::MobileSecurityPolicyRuleValueType,
+    pub mobile_security_policy_rule_value_type: crate::metadata::mobilesecurity::MobileSecurityPolicyRuleValueType,
     #[serde(rename = "MobileSecurityPolicySeverityLevel", default)]
-    pub mobile_security_policy_severity_level:
-        crate::metadata::mobilesecurity::MobileSecurityPolicySeverityLevel,
+    pub mobile_security_policy_severity_level: crate::metadata::mobilesecurity::MobileSecurityPolicySeverityLevel,
     #[serde(rename = "MobileSecurityPolicyType", default)]
     pub mobile_security_policy_type: crate::metadata::mobilesecurity::MobileSecurityPolicyType,
     #[serde(rename = "LearningAchievementType", default)]
-    pub learning_achievement_type: crate::uncategorized::LearningAchievementType,
+    pub learning_achievement_type: crate::metadata::educationcloud::LearningAchievementType,
     #[serde(rename = "RecordAlertDataSourceType", default)]
-    pub record_alert_data_source_type: crate::metadata::recordactions::RecordAlertDataSourceType,
+    pub record_alert_data_source_type: crate::metadata::associationengine::RecordAlertDataSourceType,
     #[serde(rename = "ServicePlanSourceType", default)]
     pub service_plan_source_type: String,
     #[serde(rename = "ExtensionPointName", default)]
-    pub extension_point_name: crate::metadata::integration::ExtensionPointName,
+    pub extension_point_name: crate::metadata::highscaleorders::ExtensionPointName,
     #[serde(rename = "RegistryProviderType", default)]
-    pub registry_provider_type: crate::metadata::integration::RegistryProviderType,
+    pub registry_provider_type: crate::metadata::highscaleorders::RegistryProviderType,
     #[serde(rename = "CustomFieldDisplayType", default)]
-    pub custom_field_display_type: crate::metadata::objects::CustomFieldDisplayType,
+    pub custom_field_display_type: crate::metadata::b2ccommercegmv::CustomFieldDisplayType,
     #[serde(rename = "SupportedChannel", default)]
-    pub supported_channel: crate::metadata::uiconfig::SupportedChannel,
+    pub supported_channel: crate::metadata::commercebuyermessaging::SupportedChannel,
     #[serde(rename = "MappingBehaviorType", default)]
-    pub mapping_behavior_type: crate::metadata::fieldmappings::MappingBehaviorType,
+    pub mapping_behavior_type: crate::metadata::accountingsubledgergrowthedition::MappingBehaviorType,
     #[serde(rename = "RRADJctObjFilterLogic", default)]
-    pub rrad_jct_obj_filter_logic: crate::metadata::relatedrecords::RRADJctObjFilterLogic,
+    pub rrad_jct_obj_filter_logic: crate::metadata::accesspropagation::RRADJctObjFilterLogic,
     #[serde(rename = "RelatedRecordAccessDefShareTo", default)]
-    pub related_record_access_def_share_to:
-        crate::metadata::relatedrecords::RelatedRecordAccessDefShareTo,
+    pub related_record_access_def_share_to: crate::metadata::accesspropagation::RelatedRecordAccessDefShareTo,
     #[serde(rename = "RRADSourceObjFilterLogic", default)]
-    pub rrad_source_obj_filter_logic: crate::metadata::relatedrecords::RRADSourceObjFilterLogic,
+    pub rrad_source_obj_filter_logic: crate::metadata::accesspropagation::RRADSourceObjFilterLogic,
     #[serde(rename = "RelatedRecordAccessDefStatus", default)]
-    pub related_record_access_def_status:
-        crate::metadata::relatedrecords::RelatedRecordAccessDefStatus,
+    pub related_record_access_def_status: crate::metadata::accesspropagation::RelatedRecordAccessDefStatus,
     #[serde(rename = "RRADTargetObjFilterLogic", default)]
-    pub rrad_target_obj_filter_logic: crate::metadata::relatedrecords::RRADTargetObjFilterLogic,
+    pub rrad_target_obj_filter_logic: crate::metadata::accesspropagation::RRADTargetObjFilterLogic,
     #[serde(rename = "RRAFObjectType", default)]
-    pub rraf_object_type: crate::metadata::relatedrecords::RRAFObjectType,
+    pub rraf_object_type: crate::metadata::accesspropagation::RRAFObjectType,
     #[serde(rename = "RRAFOperator", default)]
-    pub rraf_operator: crate::metadata::relatedrecords::RRAFOperator,
+    pub rraf_operator: crate::metadata::accesspropagation::RRAFOperator,
     #[serde(rename = "ObjectAccessLevel", default)]
-    pub object_access_level: crate::metadata::relatedrecords::ObjectAccessLevel,
+    pub object_access_level: crate::metadata::accesspropagation::ObjectAccessLevel,
     #[serde(rename = "MobileSecurityCertPinType", default)]
     pub mobile_security_cert_pin_type: crate::metadata::mobilesecurity::MobileSecurityCertPinType,
     #[serde(rename = "ActionableListSourceType", default)]
-    pub actionable_list_source_type: crate::metadata::analytics::ActionableListSourceType,
+    pub actionable_list_source_type: crate::metadata::consentbannersettings::ActionableListSourceType,
     #[serde(rename = "ActionableListType", default)]
-    pub actionable_list_type: crate::metadata::analytics::ActionableListType,
+    pub actionable_list_type: crate::metadata::consentbannersettings::ActionableListType,
     #[serde(rename = "DatasetColumnDataType", default)]
-    pub dataset_column_data_type: crate::metadata::analytics::DatasetColumnDataType,
+    pub dataset_column_data_type: crate::metadata::consentbannersettings::DatasetColumnDataType,
     #[serde(rename = "DatatableDataType", default)]
-    pub datatable_data_type: crate::metadata::analytics::DatatableDataType,
+    pub datatable_data_type: crate::metadata::consentbannersettings::DatatableDataType,
     #[serde(rename = "ProviderSearchObjectMapping", default)]
-    pub provider_search_object_mapping: crate::metadata::industries::ProviderSearchObjectMapping,
+    pub provider_search_object_mapping: crate::metadata::genaiassessmentquestions::ProviderSearchObjectMapping,
     #[serde(rename = "SourceSystemFieldRole", default)]
-    pub source_system_field_role: crate::metadata::industries::SourceSystemFieldRole,
+    pub source_system_field_role: crate::metadata::genaiassessmentquestions::SourceSystemFieldRole,
     #[serde(rename = "CareLimitTypeMetricType", default)]
-    pub care_limit_type_metric_type: crate::metadata::industries::CareLimitTypeMetricType,
+    pub care_limit_type_metric_type: crate::metadata::genaiassessmentquestions::CareLimitTypeMetricType,
     #[serde(rename = "AssessmentConfigurationOption", default)]
-    pub assessment_configuration_option:
-        crate::metadata::assessments::AssessmentConfigurationOption,
+    pub assessment_configuration_option: crate::metadata::assessments::AssessmentConfigurationOption,
     #[serde(rename = "AssessmentType", default)]
     pub assessment_type: crate::metadata::assessments::AssessmentType,
     #[serde(rename = "CareProviderAfflType", default)]
-    pub care_provider_affl_type: crate::metadata::industries::CareProviderAfflType,
+    pub care_provider_affl_type: crate::metadata::genaiassessmentquestions::CareProviderAfflType,
     #[serde(rename = "AssociationType", default)]
-    pub association_type: crate::metadata::relatedrecords::AssociationType,
+    pub association_type: crate::metadata::actionableeventorchestration::AssociationType,
     #[serde(rename = "AssociationEventType", default)]
-    pub association_event_type: crate::metadata::relatedrecords::AssociationEventType,
+    pub association_event_type: crate::metadata::actionableeventorchestration::AssociationEventType,
     #[serde(rename = "AssociationStatusType", default)]
-    pub association_status_type: crate::metadata::relatedrecords::AssociationStatusType,
+    pub association_status_type: crate::metadata::actionableeventorchestration::AssociationStatusType,
     #[serde(rename = "DelegateAccessDataSetUsageType", default)]
     pub delegate_access_data_set_usage_type: String,
     #[serde(rename = "DelegateAccessDefStatus", default)]
-    pub delegate_access_def_status: crate::metadata::delegateaccess::DelegateAccessDefStatus,
+    pub delegate_access_def_status: crate::metadata::educationcloud::DelegateAccessDefStatus,
     #[serde(rename = "DelegateAccsDataSetObjAccessLevel", default)]
-    pub delegate_accs_data_set_obj_access_level:
-        crate::metadata::delegateaccess::DelegateAccsDataSetObjAccessLevel,
+    pub delegate_accs_data_set_obj_access_level: crate::metadata::educationcloud::DelegateAccsDataSetObjAccessLevel,
     #[serde(rename = "DelegateAccsDataSetObjFieldType", default)]
-    pub delegate_accs_data_set_obj_field_type:
-        crate::metadata::delegateaccess::DelegateAccsDataSetObjFieldType,
+    pub delegate_accs_data_set_obj_field_type: crate::metadata::educationcloud::DelegateAccsDataSetObjFieldType,
     #[serde(rename = "DgtAssetMgmtPrvdLghtCpntType", default)]
-    pub dgt_asset_mgmt_prvd_lght_cpnt_type: crate::uncategorized::DgtAssetMgmtPrvdLghtCpntType,
+    pub dgt_asset_mgmt_prvd_lght_cpnt_type: crate::metadata::digitalassetmanagement::DgtAssetMgmtPrvdLghtCpntType,
     #[serde(rename = "ManagedContentSpaceModuleStatusEnum", default)]
-    pub managed_content_space_module_status_enum:
-        crate::metadata::digitalexperience::ManagedContentSpaceModuleStatusEnum,
+    pub managed_content_space_module_status_enum: crate::metadata::digitalexperience::ManagedContentSpaceModuleStatusEnum,
     #[serde(rename = "ApexCodeUnitStatus", default)]
     pub apex_code_unit_status: crate::metadata::apex::ApexCodeUnitStatus,
     #[serde(rename = "ContentAssetFormat", default)]
@@ -796,17 +739,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ContentAssetAccess", default)]
     pub content_asset_access: crate::metadata::documents::ContentAssetAccess,
     #[serde(rename = "DiscoveryAlgorithmType", default)]
-    pub discovery_algorithm_type: crate::metadata::discovery::DiscoveryAlgorithmType,
+    pub discovery_algorithm_type: crate::metadata::cganalytics::DiscoveryAlgorithmType,
     #[serde(rename = "DiscoveryModelFieldType", default)]
-    pub discovery_model_field_type: crate::metadata::discovery::DiscoveryModelFieldType,
+    pub discovery_model_field_type: crate::metadata::cganalytics::DiscoveryModelFieldType,
     #[serde(rename = "DiscoveryModelRuntimeType", default)]
-    pub discovery_model_runtime_type: crate::metadata::discovery::DiscoveryModelRuntimeType,
+    pub discovery_model_runtime_type: crate::metadata::cganalytics::DiscoveryModelRuntimeType,
     #[serde(rename = "DiscoveryPredictionType", default)]
-    pub discovery_prediction_type: crate::metadata::discovery::DiscoveryPredictionType,
+    pub discovery_prediction_type: crate::metadata::cganalytics::DiscoveryPredictionType,
     #[serde(rename = "DiscoveryModelSourceType", default)]
-    pub discovery_model_source_type: crate::metadata::discovery::DiscoveryModelSourceType,
+    pub discovery_model_source_type: crate::metadata::cganalytics::DiscoveryModelSourceType,
     #[serde(rename = "DiscoveryAIModelStatus", default)]
-    pub discovery_ai_model_status: crate::metadata::discovery::DiscoveryAIModelStatus,
+    pub discovery_ai_model_status: crate::metadata::cganalytics::DiscoveryAIModelStatus,
     #[serde(rename = "DiscoveryAIModelTransformationType", default)]
     pub discovery_ai_model_transformation_type: String,
     #[serde(rename = "DiscoveryStoryAutopilotStatus", default)]
@@ -828,49 +771,49 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "StaticResourceCacheControl", default)]
     pub static_resource_cache_control: crate::metadata::apex::StaticResourceCacheControl,
     #[serde(rename = "DiscoveryFieldMapSourceType", default)]
-    pub discovery_field_map_source_type: crate::metadata::discovery::DiscoveryFieldMapSourceType,
+    pub discovery_field_map_source_type: crate::metadata::cganalytics::DiscoveryFieldMapSourceType,
     #[serde(rename = "DiscoveryFilterOperator", default)]
-    pub discovery_filter_operator: crate::metadata::discovery::DiscoveryFilterOperator,
+    pub discovery_filter_operator: crate::metadata::cganalytics::DiscoveryFilterOperator,
     #[serde(rename = "DiscoveryFilterFieldType", default)]
-    pub discovery_filter_field_type: crate::metadata::discovery::DiscoveryFilterFieldType,
+    pub discovery_filter_field_type: crate::metadata::cganalytics::DiscoveryFilterFieldType,
     #[serde(rename = "DiscoveryFilterValueType", default)]
-    pub discovery_filter_value_type: crate::metadata::discovery::DiscoveryFilterValueType,
+    pub discovery_filter_value_type: crate::metadata::cganalytics::DiscoveryFilterValueType,
     #[serde(rename = "DiscoveryOutcomeGoal", default)]
-    pub discovery_outcome_goal: crate::metadata::discovery::DiscoveryOutcomeGoal,
+    pub discovery_outcome_goal: crate::metadata::cganalytics::DiscoveryOutcomeGoal,
     #[serde(rename = "DiscoveryPushbackType", default)]
-    pub discovery_pushback_type: crate::metadata::discovery::DiscoveryPushbackType,
+    pub discovery_pushback_type: crate::metadata::cganalytics::DiscoveryPushbackType,
     #[serde(rename = "DocProcDefinitionVerStatus", default)]
     pub doc_proc_definition_ver_status: crate::metadata::documents::DocProcDefinitionVerStatus,
     #[serde(rename = "DocProcDefinitionType", default)]
     pub doc_proc_definition_type: crate::metadata::documents::DocProcDefinitionType,
     #[serde(rename = "DocExtractReqStepType", default)]
-    pub doc_extract_req_step_type: crate::metadata::documents::DocExtractReqStepType,
+    pub doc_extract_req_step_type: crate::metadata::agentforceforhealthcloudaddon::DocExtractReqStepType,
     #[serde(rename = "DocExtractDefFldrType", default)]
-    pub doc_extract_def_fldr_type: crate::metadata::documents::DocExtractDefFldrType,
+    pub doc_extract_def_fldr_type: crate::metadata::agentforceforhealthcloudaddon::DocExtractDefFldrType,
     #[serde(rename = "DocumentExtractionDefStatus", default)]
-    pub document_extraction_def_status: crate::metadata::documents::DocumentExtractionDefStatus,
+    pub document_extraction_def_status: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefStatus,
     #[serde(rename = "DocumentExtractionDefType", default)]
-    pub document_extraction_def_type: crate::metadata::documents::DocumentExtractionDefType,
+    pub document_extraction_def_type: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefType,
     #[serde(rename = "DupeActionType", default)]
     pub dupe_action_type: crate::metadata::automation::DupeActionType,
     #[serde(rename = "DupeSecurityOptionType", default)]
     pub dupe_security_option_type: crate::metadata::automation::DupeSecurityOptionType,
     #[serde(rename = "DynamicUiCardDatasourceType", default)]
-    pub dynamic_ui_card_datasource_type: crate::uncategorized::DynamicUiCardDatasourceType,
+    pub dynamic_ui_card_datasource_type: crate::metadata::uiconfig::DynamicUiCardDatasourceType,
     #[serde(rename = "DynamicUiCardBaseElementType", default)]
-    pub dynamic_ui_card_base_element_type: crate::uncategorized::DynamicUiCardBaseElementType,
+    pub dynamic_ui_card_base_element_type: crate::metadata::uiconfig::DynamicUiCardBaseElementType,
     #[serde(rename = "DynamicUiCardActionType", default)]
-    pub dynamic_ui_card_action_type: crate::uncategorized::DynamicUiCardActionType,
+    pub dynamic_ui_card_action_type: crate::metadata::uiconfig::DynamicUiCardActionType,
     #[serde(rename = "DynamicUiCardActionOpenIn", default)]
-    pub dynamic_ui_card_action_open_in: crate::uncategorized::DynamicUiCardActionOpenIn,
+    pub dynamic_ui_card_action_open_in: crate::metadata::uiconfig::DynamicUiCardActionOpenIn,
     #[serde(rename = "DynamicUiCardEventType", default)]
-    pub dynamic_ui_card_event_type: crate::uncategorized::DynamicUiCardEventType,
+    pub dynamic_ui_card_event_type: crate::metadata::uiconfig::DynamicUiCardEventType,
     #[serde(rename = "DynamicUiCardTargetType", default)]
-    pub dynamic_ui_card_target_type: crate::uncategorized::DynamicUiCardTargetType,
+    pub dynamic_ui_card_target_type: crate::metadata::uiconfig::DynamicUiCardTargetType,
     #[serde(rename = "DynamicUiCardSelectableMode", default)]
-    pub dynamic_ui_card_selectable_mode: crate::uncategorized::DynamicUiCardSelectableMode,
+    pub dynamic_ui_card_selectable_mode: crate::metadata::uiconfig::DynamicUiCardSelectableMode,
     #[serde(rename = "DynamicUiCardType", default)]
-    pub dynamic_ui_card_type: crate::uncategorized::DynamicUiCardType,
+    pub dynamic_ui_card_type: crate::metadata::uiconfig::DynamicUiCardType,
     #[serde(rename = "EmailServicesAttOptions", default)]
     pub email_services_att_options: crate::metadata::email::EmailServicesAttOptions,
     #[serde(rename = "EmailServicesErrorAction", default)]
@@ -878,50 +821,39 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EmbeddedServiceAuthMethod", default)]
     pub embedded_service_auth_method: crate::metadata::servicecloud::EmbeddedServiceAuthMethod,
     #[serde(rename = "EmbeddedServiceClientVersion", default)]
-    pub embedded_service_client_version:
-        crate::metadata::servicecloud::EmbeddedServiceClientVersion,
+    pub embedded_service_client_version: crate::metadata::servicecloud::EmbeddedServiceClientVersion,
     #[serde(rename = "EmbeddedServiceDeploymentFeature", default)]
-    pub embedded_service_deployment_feature:
-        crate::metadata::servicecloud::EmbeddedServiceDeploymentFeature,
+    pub embedded_service_deployment_feature: crate::metadata::servicecloud::EmbeddedServiceDeploymentFeature,
     #[serde(rename = "EmbeddedServiceDeploymentType", default)]
-    pub embedded_service_deployment_type:
-        crate::metadata::servicecloud::EmbeddedServiceDeploymentType,
+    pub embedded_service_deployment_type: crate::metadata::servicecloud::EmbeddedServiceDeploymentType,
     #[serde(rename = "EmbeddedServiceComponentBundleType", default)]
-    pub embedded_service_component_bundle_type:
-        crate::metadata::servicecloud::EmbeddedServiceComponentBundleType,
+    pub embedded_service_component_bundle_type: crate::metadata::servicecloud::EmbeddedServiceComponentBundleType,
     #[serde(rename = "EmbeddedServiceCustomComponentType", default)]
-    pub embedded_service_custom_component_type:
-        crate::metadata::servicecloud::EmbeddedServiceCustomComponentType,
+    pub embedded_service_custom_component_type: crate::metadata::servicecloud::EmbeddedServiceCustomComponentType,
     #[serde(rename = "EmbeddedServiceResourceType", default)]
     pub embedded_service_resource_type: crate::common::EmbeddedServiceResourceType,
     #[serde(rename = "EmbeddedServiceFlowType", default)]
     pub embedded_service_flow_type: crate::metadata::servicecloud::EmbeddedServiceFlowType,
     #[serde(rename = "EmbeddedServiceFormDisplayContext", default)]
-    pub embedded_service_form_display_context:
-        crate::metadata::servicecloud::EmbeddedServiceFormDisplayContext,
+    pub embedded_service_form_display_context: crate::metadata::servicecloud::EmbeddedServiceFormDisplayContext,
     #[serde(rename = "EmbeddedServiceFormFieldType", default)]
-    pub embedded_service_form_field_type:
-        crate::metadata::servicecloud::EmbeddedServiceFormFieldType,
+    pub embedded_service_form_field_type: crate::metadata::servicecloud::EmbeddedServiceFormFieldType,
     #[serde(rename = "MessagingChannelParameterType", default)]
-    pub messaging_channel_parameter_type:
-        crate::metadata::servicecloud::MessagingChannelParameterType,
+    pub messaging_channel_parameter_type: crate::metadata::servicecloud::MessagingChannelParameterType,
     #[serde(rename = "EmbeddedServiceFormType", default)]
     pub embedded_service_form_type: crate::metadata::servicecloud::EmbeddedServiceFormType,
     #[serde(rename = "EmbeddedServiceLayoutType", default)]
     pub embedded_service_layout_type: crate::metadata::servicecloud::EmbeddedServiceLayoutType,
     #[serde(rename = "EswInvitationConditionResource", default)]
-    pub esw_invitation_condition_resource:
-        crate::metadata::servicecloud::EswInvitationConditionResource,
+    pub esw_invitation_condition_resource: crate::metadata::servicecloud::EswInvitationConditionResource,
     #[serde(rename = "EswInvitationConditionOperator", default)]
-    pub esw_invitation_condition_operator:
-        crate::metadata::servicecloud::EswInvitationConditionOperator,
+    pub esw_invitation_condition_operator: crate::metadata::servicecloud::EswInvitationConditionOperator,
     #[serde(rename = "EmbeddedServiceQuickActionType", default)]
-    pub embedded_service_quick_action_type:
-        crate::metadata::servicecloud::EmbeddedServiceQuickActionType,
+    pub embedded_service_quick_action_type: crate::metadata::liveagent::EmbeddedServiceQuickActionType,
     #[serde(rename = "EmbeddedServiceFontSize", default)]
-    pub embedded_service_font_size: crate::metadata::servicecloud::EmbeddedServiceFontSize,
+    pub embedded_service_font_size: crate::metadata::liveagent::EmbeddedServiceFontSize,
     #[serde(rename = "EmbeddedServiceScenario", default)]
-    pub embedded_service_scenario: crate::metadata::servicecloud::EmbeddedServiceScenario,
+    pub embedded_service_scenario: crate::metadata::liveagent::EmbeddedServiceScenario,
     #[serde(rename = "EmbeddedServiceChannelType", default)]
     pub embedded_service_channel_type: crate::settings::org_settings::EmbeddedServiceChannelType,
     #[serde(rename = "EmployeeUseCaseMethod", default)]
@@ -943,16 +875,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ExternalBotType", default)]
     pub external_bot_type: crate::metadata::messaging::ExternalBotType,
     #[serde(rename = "ExtConvParticipantIntegDefStatus", default)]
-    pub ext_conv_participant_integ_def_status:
-        crate::metadata::messaging::ExtConvParticipantIntegDefStatus,
+    pub ext_conv_participant_integ_def_status: crate::metadata::messaging::ExtConvParticipantIntegDefStatus,
     #[serde(rename = "IdentityProviderAuthFlow", default)]
     pub identity_provider_auth_flow: crate::metadata::externalapps::IdentityProviderAuthFlow,
     #[serde(rename = "IdentityProviderAuthProtocol", default)]
-    pub identity_provider_auth_protocol:
-        crate::metadata::externalapps::IdentityProviderAuthProtocol,
+    pub identity_provider_auth_protocol: crate::metadata::externalapps::IdentityProviderAuthProtocol,
     #[serde(rename = "ExtlIdentityProviderParmType", default)]
-    pub extl_identity_provider_parm_type:
-        crate::metadata::externalapps::ExtlIdentityProviderParmType,
+    pub extl_identity_provider_parm_type: crate::metadata::externalapps::ExtlIdentityProviderParmType,
     #[serde(rename = "ExtlClntAppDistState", default)]
     pub extl_clnt_app_dist_state: crate::metadata::externalapps::ExtlClntAppDistState,
     #[serde(rename = "ExtlClntAppManagedType", default)]
@@ -998,11 +927,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ExtlClntAppSamlEncryptType", default)]
     pub extl_clnt_app_saml_encrypt_type: crate::metadata::externalapps::ExtlClntAppSamlEncryptType,
     #[serde(rename = "ExtlClntAppNameIdFormatType", default)]
-    pub extl_clnt_app_name_id_format_type:
-        crate::metadata::externalapps::ExtlClntAppNameIdFormatType,
+    pub extl_clnt_app_name_id_format_type: crate::metadata::externalapps::ExtlClntAppNameIdFormatType,
     #[serde(rename = "ExtlClntAppSamlSignAlgoType", default)]
-    pub extl_clnt_app_saml_sign_algo_type:
-        crate::metadata::externalapps::ExtlClntAppSamlSignAlgoType,
+    pub extl_clnt_app_saml_sign_algo_type: crate::metadata::externalapps::ExtlClntAppSamlSignAlgoType,
     #[serde(rename = "ExtlClntAppSamlBindingType", default)]
     pub extl_clnt_app_saml_binding_type: crate::metadata::externalapps::ExtlClntAppSamlBindingType,
     #[serde(rename = "ExtlClntAppSamlSubjectType", default)]
@@ -1028,8 +955,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "WorkOrderDurationSource", default)]
     pub work_order_duration_source: crate::settings::org_settings::WorkOrderDurationSource,
     #[serde(rename = "FieldSrcTrgtRelationshipOwner", default)]
-    pub field_src_trgt_relationship_owner:
-        crate::metadata::fieldmappings::FieldSrcTrgtRelationshipOwner,
+    pub field_src_trgt_relationship_owner: crate::metadata::fieldmappings::FieldSrcTrgtRelationshipOwner,
     #[serde(rename = "RelationshipCardinality", default)]
     pub relationship_cardinality: crate::metadata::fieldmappings::RelationshipCardinality,
     #[serde(rename = "FileDownloadBehavior", default)]
@@ -1047,7 +973,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FinancialAppTabType", default)]
     pub financial_app_tab_type: crate::metadata::financialservices::FinancialAppTabType,
     #[serde(rename = "FlexcardType", default)]
-    pub flexcard_type: crate::metadata::omnistudio::FlexcardType,
+    pub flexcard_type: crate::metadata::interactionplatformpilot::FlexcardType,
     #[serde(rename = "FlexipageEventSourceTypeEnum", default)]
     pub flexipage_event_source_type_enum: crate::metadata::omnistudio::FlexipageEventSourceTypeEnum,
     #[serde(rename = "FlexipageEventTargetTypeEnum", default)]
@@ -1055,8 +981,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "RegionFlagStatus", default)]
     pub region_flag_status: crate::metadata::omnistudio::RegionFlagStatus,
     #[serde(rename = "ComponentInstancePropertyTypeEnum", default)]
-    pub component_instance_property_type_enum:
-        crate::metadata::omnistudio::ComponentInstancePropertyTypeEnum,
+    pub component_instance_property_type_enum: crate::metadata::omnistudio::ComponentInstancePropertyTypeEnum,
     #[serde(rename = "FlexiPageRegionMode", default)]
     pub flexi_page_region_mode: crate::metadata::omnistudio::FlexiPageRegionMode,
     #[serde(rename = "FlexiPageRegionType", default)]
@@ -1162,12 +1087,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PeriodTypes", default)]
     pub period_types: crate::common::PeriodTypes,
     #[serde(rename = "PlannerFunctionInvocableTargetType", default)]
-    pub planner_function_invocable_target_type:
-        crate::metadata::ai::PlannerFunctionInvocableTargetType,
+    pub planner_function_invocable_target_type: crate::metadata::ai::PlannerFunctionInvocableTargetType,
     #[serde(rename = "PlannerAttrMappingType", default)]
     pub planner_attr_mapping_type: crate::metadata::ai::PlannerAttrMappingType,
     #[serde(rename = "GenOpFeature", default)]
-    pub gen_op_feature: crate::metadata::servicecatalog::GenOpFeature,
+    pub gen_op_feature: crate::metadata::serviceplanner::GenOpFeature,
     #[serde(rename = "HealthInsExecutionType", default)]
     pub health_ins_execution_type: crate::metadata::industries::HealthInsExecutionType,
     #[serde(rename = "HealthInsDataSyncDefnStatus", default)]
@@ -1183,29 +1107,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "IPAddressUsageScope", default)]
     pub ip_address_usage_scope: crate::metadata::networksecurity::IPAddressUsageScope,
     #[serde(rename = "IntegrationDataObjectType", default)]
-    pub integration_data_object_type: crate::metadata::identity::IntegrationDataObjectType,
+    pub integration_data_object_type: crate::metadata::einsteinforfinancialservices::IntegrationDataObjectType,
     #[serde(rename = "IntegrationDataProcessorType", default)]
-    pub integration_data_processor_type: crate::metadata::identity::IntegrationDataProcessorType,
+    pub integration_data_processor_type: crate::metadata::einsteinforfinancialservices::IntegrationDataProcessorType,
     #[serde(rename = "IntegrationDataStatus", default)]
-    pub integration_data_status: crate::metadata::identity::IntegrationDataStatus,
+    pub integration_data_status: crate::metadata::einsteinforfinancialservices::IntegrationDataStatus,
     #[serde(rename = "IdentityVerificationDataSourceType", default)]
-    pub identity_verification_data_source_type:
-        crate::metadata::identity::IdentityVerificationDataSourceType,
+    pub identity_verification_data_source_type: crate::metadata::identity::IdentityVerificationDataSourceType,
     #[serde(rename = "IdentityVerificationProcFldDataSourceType", default)]
-    pub identity_verification_proc_fld_data_source_type:
-        crate::metadata::identity::IdentityVerificationProcFldDataSourceType,
+    pub identity_verification_proc_fld_data_source_type: crate::metadata::identity::IdentityVerificationProcFldDataSourceType,
     #[serde(rename = "IdentityVerificationProcFldFieldDataType", default)]
-    pub identity_verification_proc_fld_field_data_type:
-        crate::metadata::identity::IdentityVerificationProcFldFieldDataType,
+    pub identity_verification_proc_fld_field_data_type: crate::metadata::identity::IdentityVerificationProcFldFieldDataType,
     #[serde(rename = "IdentityVerificationProcFldFieldType", default)]
-    pub identity_verification_proc_fld_field_type:
-        crate::metadata::identity::IdentityVerificationProcFldFieldType,
+    pub identity_verification_proc_fld_field_type: crate::metadata::identity::IdentityVerificationProcFldFieldType,
     #[serde(rename = "IdentityVerificationSearchType", default)]
-    pub identity_verification_search_type:
-        crate::metadata::identity::IdentityVerificationSearchType,
+    pub identity_verification_search_type: crate::metadata::identity::IdentityVerificationSearchType,
     #[serde(rename = "IdentityVerificationSearchLayoutType", default)]
-    pub identity_verification_search_layout_type:
-        crate::metadata::identity::IdentityVerificationSearchLayoutType,
+    pub identity_verification_search_layout_type: crate::metadata::b2cloyaltymanagementplus::IdentityVerificationSearchLayoutType,
     #[serde(rename = "IdpConfigurationStatus", default)]
     pub idp_configuration_status: crate::metadata::datacloud::IdpConfigurationStatus,
     #[serde(rename = "CDPEntityOffCoreSyncStatus", default)]
@@ -1221,26 +1139,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ExternalConnectionStatus", default)]
     pub external_connection_status: crate::metadata::networksecurity::ExternalConnectionStatus,
     #[serde(rename = "RecordSourceType", default)]
-    pub record_source_type: crate::metadata::industries::RecordSourceType,
+    pub record_source_type: crate::metadata::associationengine::RecordSourceType,
     #[serde(rename = "InsPolicyLifecycleProcess", default)]
-    pub ins_policy_lifecycle_process: crate::metadata::industries::InsPolicyLifecycleProcess,
+    pub ins_policy_lifecycle_process: crate::metadata::contextservice::InsPolicyLifecycleProcess,
     #[serde(rename = "InsRatePlanCmsnConfigCalcType", default)]
-    pub ins_rate_plan_cmsn_config_calc_type:
-        crate::metadata::industries::InsRatePlanCmsnConfigCalcType,
+    pub ins_rate_plan_cmsn_config_calc_type: crate::metadata::insurancebrokerage::InsRatePlanCmsnConfigCalcType,
     #[serde(rename = "IntegProcdElementType", default)]
     pub integ_procd_element_type: String,
     #[serde(rename = "IntegrationProcedureType", default)]
     pub integration_procedure_type: String,
     #[serde(rename = "InvocableActionExtAttributeDataType", default)]
-    pub invocable_action_ext_attribute_data_type:
-        crate::metadata::invocable::InvocableActionExtAttributeDataType,
+    pub invocable_action_ext_attribute_data_type: crate::metadata::invocable::InvocableActionExtAttributeDataType,
     #[serde(rename = "InvocableActionExtTargetType", default)]
     pub invocable_action_ext_target_type: crate::metadata::invocable::InvocableActionExtTargetType,
     #[serde(rename = "KnowledgeCaseEditor", default)]
     pub knowledge_case_editor: crate::settings::org_settings::KnowledgeCaseEditor,
     #[serde(rename = "KnowledgeLanguageLookupValueType", default)]
-    pub knowledge_language_lookup_value_type:
-        crate::settings::org_settings::KnowledgeLanguageLookupValueType,
+    pub knowledge_language_lookup_value_type: crate::settings::org_settings::KnowledgeLanguageLookupValueType,
     #[serde(rename = "FeedLayoutFilterPosition", default)]
     pub feed_layout_filter_position: crate::metadata::layouts::FeedLayoutFilterPosition,
     #[serde(rename = "FeedLayoutFilterType", default)]
@@ -1270,19 +1185,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "LightningOutAppRuntimeType", default)]
     pub lightning_out_app_runtime_type: crate::metadata::lightning::LightningOutAppRuntimeType,
     #[serde(rename = "SupervisorAgentStatusFilter", default)]
-    pub supervisor_agent_status_filter: crate::metadata::servicecloud::SupervisorAgentStatusFilter,
+    pub supervisor_agent_status_filter: crate::metadata::liveagent::SupervisorAgentStatusFilter,
     #[serde(rename = "LiveChatButtonPresentation", default)]
-    pub live_chat_button_presentation: crate::metadata::servicecloud::LiveChatButtonPresentation,
+    pub live_chat_button_presentation: crate::metadata::liveagent::LiveChatButtonPresentation,
     #[serde(rename = "LiveChatButtonInviteEndPosition", default)]
-    pub live_chat_button_invite_end_position:
-        crate::metadata::servicecloud::LiveChatButtonInviteEndPosition,
+    pub live_chat_button_invite_end_position: crate::metadata::liveagent::LiveChatButtonInviteEndPosition,
     #[serde(rename = "LiveChatButtonInviteStartPosition", default)]
-    pub live_chat_button_invite_start_position:
-        crate::metadata::servicecloud::LiveChatButtonInviteStartPosition,
+    pub live_chat_button_invite_start_position: crate::metadata::liveagent::LiveChatButtonInviteStartPosition,
     #[serde(rename = "LiveChatButtonRoutingType", default)]
-    pub live_chat_button_routing_type: crate::metadata::servicecloud::LiveChatButtonRoutingType,
+    pub live_chat_button_routing_type: crate::metadata::liveagent::LiveChatButtonRoutingType,
     #[serde(rename = "LiveChatButtonType", default)]
-    pub live_chat_button_type: crate::metadata::servicecloud::LiveChatButtonType,
+    pub live_chat_button_type: crate::metadata::liveagent::LiveChatButtonType,
     #[serde(rename = "SensitiveDataActionType", default)]
     pub sensitive_data_action_type: crate::metadata::servicecloud::SensitiveDataActionType,
     #[serde(rename = "SensitiveDataRuleProcessing", default)]
@@ -1310,11 +1223,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MCNodeType", default)]
     pub mc_node_type: crate::metadata::managedcontent::MCNodeType,
     #[serde(rename = "EventSubscriptionReplayPreset", default)]
-    pub event_subscription_replay_preset:
-        crate::metadata::managedcontent::EventSubscriptionReplayPreset,
+    pub event_subscription_replay_preset: crate::metadata::managedcontent::EventSubscriptionReplayPreset,
     #[serde(rename = "EventSubscriptionAdminState", default)]
-    pub event_subscription_admin_state:
-        crate::metadata::managedcontent::EventSubscriptionAdminState,
+    pub event_subscription_admin_state: crate::metadata::managedcontent::EventSubscriptionAdminState,
     #[serde(rename = "MarketSegmentType", default)]
     pub market_segment_type: crate::metadata::marketing::MarketSegmentType,
     #[serde(rename = "MktHierarchyGroupUsageType", default)]
@@ -1328,9 +1239,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ApiSource", default)]
     pub api_source: crate::metadata::ai::ApiSource,
     #[serde(rename = "MeetingPlaybookStageTextType", default)]
-    pub meeting_playbook_stage_text_type: crate::metadata::stages::MeetingPlaybookStageTextType,
+    pub meeting_playbook_stage_text_type: crate::metadata::einsteinforfinancialservices::MeetingPlaybookStageTextType,
     #[serde(rename = "MeetingPlaybookStageType", default)]
-    pub meeting_playbook_stage_type: crate::metadata::stages::MeetingPlaybookStageType,
+    pub meeting_playbook_stage_type: crate::metadata::einsteinforfinancialservices::MeetingPlaybookStageType,
     #[serde(rename = "AutoResponseContentType", default)]
     pub auto_response_content_type: crate::metadata::messaging::AutoResponseContentType,
     #[serde(rename = "MessagingAutoResponseType", default)]
@@ -1338,8 +1249,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MessagingChannelConsentType", default)]
     pub messaging_channel_consent_type: crate::metadata::messaging::MessagingChannelConsentType,
     #[serde(rename = "MessagingChannelUsageDeploymentType", default)]
-    pub messaging_channel_usage_deployment_type:
-        crate::metadata::messaging::MessagingChannelUsageDeploymentType,
+    pub messaging_channel_usage_deployment_type: crate::metadata::messaging::MessagingChannelUsageDeploymentType,
     #[serde(rename = "EmbeddedServiceAuthModeType", default)]
     pub embedded_service_auth_mode_type: String,
     #[serde(rename = "MessagingAuthorizationType", default)]
@@ -1355,8 +1265,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MessagingSessionHandlerType", default)]
     pub messaging_session_handler_type: crate::metadata::messaging::MessagingSessionHandlerType,
     #[serde(rename = "MessagingChannelStandardParameterType", default)]
-    pub messaging_channel_standard_parameter_type:
-        crate::metadata::messaging::MessagingChannelStandardParameterType,
+    pub messaging_channel_standard_parameter_type: crate::metadata::messaging::MessagingChannelStandardParameterType,
     #[serde(rename = "MilestoneTypeRecurrenceType", default)]
     pub milestone_type_recurrence_type: crate::metadata::servicecloud::MilestoneTypeRecurrenceType,
     #[serde(rename = "MktDataConnectionAccessType", default)]
@@ -1374,11 +1283,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MlInferenceFormat", default)]
     pub ml_inference_format: crate::metadata::ai::MlInferenceFormat,
     #[serde(rename = "ModerationRuleAction", default)]
-    pub moderation_rule_action: crate::metadata::experience::ModerationRuleAction,
+    pub moderation_rule_action: crate::metadata::communities::ModerationRuleAction,
     #[serde(rename = "RateLimitTimePeriod", default)]
-    pub rate_limit_time_period: crate::metadata::experience::RateLimitTimePeriod,
+    pub rate_limit_time_period: crate::metadata::communities::RateLimitTimePeriod,
     #[serde(rename = "ModerationRuleType", default)]
-    pub moderation_rule_type: crate::metadata::experience::ModerationRuleType,
+    pub moderation_rule_type: crate::metadata::communities::ModerationRuleType,
     #[serde(rename = "OrgDomainShard", default)]
     pub org_domain_shard: crate::settings::org_settings::OrgDomainShard,
     #[serde(rename = "EdgeRoutingOption", default)]
@@ -1394,53 +1303,53 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "NamedCredentialType", default)]
     pub named_credential_type: crate::metadata::integration::NamedCredentialType,
     #[serde(rename = "NetworkPageOverrideSetting", default)]
-    pub network_page_override_setting: crate::metadata::experience::NetworkPageOverrideSetting,
+    pub network_page_override_setting: crate::metadata::communities::NetworkPageOverrideSetting,
     #[serde(rename = "AudienceCriteriaType", default)]
-    pub audience_criteria_type: crate::metadata::experience::AudienceCriteriaType,
+    pub audience_criteria_type: crate::metadata::communities::AudienceCriteriaType,
     #[serde(rename = "RecommendationChannel", default)]
-    pub recommendation_channel: crate::metadata::experience::RecommendationChannel,
+    pub recommendation_channel: crate::metadata::communities::RecommendationChannel,
     #[serde(rename = "SitesArchiveStatus", default)]
-    pub sites_archive_status: crate::metadata::experience::SitesArchiveStatus,
+    pub sites_archive_status: crate::metadata::communities::SitesArchiveStatus,
     #[serde(rename = "NetworkStatus", default)]
-    pub network_status: crate::metadata::experience::NetworkStatus,
+    pub network_status: crate::metadata::communities::NetworkStatus,
     #[serde(rename = "ConnectedAppType", default)]
     pub connected_app_type: crate::metadata::platformevents::ConnectedAppType,
     #[serde(rename = "OmniAutoLoginOption", default)]
     pub omni_auto_login_option: crate::settings::org_settings::OmniAutoLoginOption,
     #[serde(rename = "OmniDataTransformInputType", default)]
-    pub omni_data_transform_input_type: crate::metadata::omnistudio::OmniDataTransformInputType,
+    pub omni_data_transform_input_type: crate::metadata::omnistudioorgperm::OmniDataTransformInputType,
     #[serde(rename = "ODTItemFilterDataType", default)]
-    pub odt_item_filter_data_type: crate::metadata::omnistudio::ODTItemFilterDataType,
+    pub odt_item_filter_data_type: crate::metadata::omnistudioorgperm::ODTItemFilterDataType,
     #[serde(rename = "OmniAnalyticsComponentType", default)]
     pub omni_analytics_component_type: crate::metadata::omnistudio::OmniAnalyticsComponentType,
     #[serde(rename = "ExternalTrackingVendor", default)]
-    pub external_tracking_vendor: crate::metadata::omnistudio::ExternalTrackingVendor,
+    pub external_tracking_vendor: crate::metadata::admissionsconnectuser::ExternalTrackingVendor,
     #[serde(rename = "OmniProcessType", default)]
-    pub omni_process_type: crate::metadata::omnistudio::OmniProcessType,
+    pub omni_process_type: crate::metadata::omnistudioorgperm::OmniProcessType,
     #[serde(rename = "OmniSupervisorActionName", default)]
-    pub omni_supervisor_action_name: crate::metadata::omnistudio::OmniSupervisorActionName,
+    pub omni_supervisor_action_name: crate::metadata::eanduagentforce::OmniSupervisorActionName,
     #[serde(rename = "OmniSupervisorActionTab", default)]
-    pub omni_supervisor_action_tab: crate::metadata::omnistudio::OmniSupervisorActionTab,
+    pub omni_supervisor_action_tab: crate::metadata::eanduagentforce::OmniSupervisorActionTab,
     #[serde(rename = "OmniSupervisorTabType", default)]
-    pub omni_supervisor_tab_type: crate::metadata::omnistudio::OmniSupervisorTabType,
+    pub omni_supervisor_tab_type: crate::metadata::eanduagentforce::OmniSupervisorTabType,
     #[serde(rename = "OmniSuperSkillVisibilityType", default)]
-    pub omni_super_skill_visibility_type: crate::metadata::omnistudio::OmniSuperSkillVisibilityType,
+    pub omni_super_skill_visibility_type: crate::metadata::eanduagentforce::OmniSuperSkillVisibilityType,
     #[serde(rename = "OmniTrackingGroupType", default)]
-    pub omni_tracking_group_type: crate::metadata::omnistudio::OmniTrackingGroupType,
+    pub omni_tracking_group_type: crate::metadata::admissionsconnectuser::OmniTrackingGroupType,
     #[serde(rename = "OmniUiCardType", default)]
-    pub omni_ui_card_type: crate::metadata::omnistudio::OmniUiCardType,
+    pub omni_ui_card_type: crate::metadata::omnistudioorgperm::OmniUiCardType,
     #[serde(rename = "OmniscriptElementType", default)]
-    pub omniscript_element_type: crate::metadata::omnistudio::OmniscriptElementType,
+    pub omniscript_element_type: crate::metadata::financialservicesuser::OmniscriptElementType,
     #[serde(rename = "OmniscriptUsageType", default)]
-    pub omniscript_usage_type: crate::metadata::omnistudio::OmniscriptUsageType,
+    pub omniscript_usage_type: crate::metadata::financialservicesuser::OmniscriptUsageType,
     #[serde(rename = "PlanUsageType", default)]
-    pub plan_usage_type: crate::metadata::orchestration::PlanUsageType,
+    pub plan_usage_type: crate::metadata::billingadvanced::PlanUsageType,
     #[serde(rename = "OutboundConnPropertyName", default)]
     pub outbound_conn_property_name: crate::metadata::networksecurity::OutboundConnPropertyName,
     #[serde(rename = "APIAccessLevel", default)]
     pub api_access_level: crate::packaging::packages::APIAccessLevel,
     #[serde(rename = "ParticipantRoleAccessLevel", default)]
-    pub participant_role_access_level: crate::uncategorized::ParticipantRoleAccessLevel,
+    pub participant_role_access_level: crate::metadata::actionableeventorchestration::ParticipantRoleAccessLevel,
     #[serde(rename = "GatewayType", default)]
     pub gateway_type: crate::metadata::commerce::GatewayType,
     #[serde(rename = "IdempotencySupportStatus", default)]
@@ -1454,25 +1363,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PlatformEventChannelType", default)]
     pub platform_event_channel_type: crate::metadata::integration::PlatformEventChannelType,
     #[serde(rename = "PlatformEventChannelEventType", default)]
-    pub platform_event_channel_event_type:
-        crate::metadata::integration::PlatformEventChannelEventType,
+    pub platform_event_channel_event_type: crate::metadata::integration::PlatformEventChannelEventType,
     #[serde(rename = "PlatformEventsMigrationStatus", default)]
-    pub platform_events_migration_status:
-        crate::metadata::platformevents::PlatformEventsMigrationStatus,
+    pub platform_events_migration_status: crate::metadata::platformevents::PlatformEventsMigrationStatus,
     #[serde(rename = "Category", default)]
-    pub category: crate::metadata::policies::Category,
+    pub category: crate::metadata::enforceomatic::Category,
     #[serde(rename = "Effect", default)]
-    pub effect: crate::metadata::policies::Effect,
+    pub effect: crate::metadata::enforceomatic::Effect,
     #[serde(rename = "PrincipalAuthenticationLevel", default)]
-    pub principal_authentication_level: crate::metadata::policies::PrincipalAuthenticationLevel,
+    pub principal_authentication_level: crate::metadata::enforceomatic::PrincipalAuthenticationLevel,
     #[serde(rename = "RulePrincipalScopeType", default)]
-    pub rule_principal_scope_type: crate::metadata::policies::RulePrincipalScopeType,
+    pub rule_principal_scope_type: crate::metadata::enforceomatic::RulePrincipalScopeType,
     #[serde(rename = "RuleResourceScopeType", default)]
-    pub rule_resource_scope_type: crate::metadata::policies::RuleResourceScopeType,
+    pub rule_resource_scope_type: crate::metadata::enforceomatic::RuleResourceScopeType,
     #[serde(rename = "ResourceTransform", default)]
-    pub resource_transform: crate::metadata::policies::ResourceTransform,
+    pub resource_transform: crate::metadata::enforceomatic::ResourceTransform,
     #[serde(rename = "RuleConsumer", default)]
-    pub rule_consumer: crate::metadata::policies::RuleConsumer,
+    pub rule_consumer: crate::metadata::enforceomatic::RuleConsumer,
     #[serde(rename = "PortalRoles", default)]
     pub portal_roles: crate::metadata::portals::PortalRoles,
     #[serde(rename = "PortalType", default)]
@@ -1530,7 +1437,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PromptUserProfileAccess", default)]
     pub prompt_user_profile_access: crate::metadata::ai::PromptUserProfileAccess,
     #[serde(rename = "SampleLimitDiscAlertType", default)]
-    pub sample_limit_disc_alert_type: crate::uncategorized::SampleLimitDiscAlertType,
+    pub sample_limit_disc_alert_type: crate::metadata::industriesunifiedinventory::SampleLimitDiscAlertType,
     #[serde(rename = "PublicKeyCertificateSetType", default)]
     pub public_key_certificate_set_type: crate::metadata::folders::PublicKeyCertificateSetType,
     #[serde(rename = "CapacityType", default)]
@@ -1616,14 +1523,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SchedulingRuleType", default)]
     pub scheduling_rule_type: crate::metadata::scheduling::SchedulingRuleType,
     #[serde(rename = "SearchCriteriaConfigurationConfigurationType", default)]
-    pub search_criteria_configuration_configuration_type:
-        crate::metadata::search::SearchCriteriaConfigurationConfigurationType,
+    pub search_criteria_configuration_configuration_type: crate::metadata::search::SearchCriteriaConfigurationConfigurationType,
     #[serde(rename = "SearchCriteriaConfigurationFilterType", default)]
-    pub search_criteria_configuration_filter_type:
-        crate::metadata::search::SearchCriteriaConfigurationFilterType,
+    pub search_criteria_configuration_filter_type: crate::metadata::search::SearchCriteriaConfigurationFilterType,
     #[serde(rename = "SearchCriteriaConfigurationResultDisplayFormat", default)]
-    pub search_criteria_configuration_result_display_format:
-        crate::metadata::search::SearchCriteriaConfigurationResultDisplayFormat,
+    pub search_criteria_configuration_result_display_format: crate::metadata::search::SearchCriteriaConfigurationResultDisplayFormat,
     #[serde(rename = "Complexity", default)]
     pub complexity: crate::settings::org_settings::Complexity,
     #[serde(rename = "Expiration", default)]
@@ -1641,7 +1545,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "VfInlineScriptInjection", default)]
     pub vf_inline_script_injection: crate::settings::org_settings::VfInlineScriptInjection,
     #[serde(rename = "SecuritySignalStatus", default)]
-    pub security_signal_status: crate::uncategorized::SecuritySignalStatus,
+    pub security_signal_status: crate::metadata::securitycenter::SecuritySignalStatus,
     #[serde(rename = "ApplicationSourceType", default)]
     pub application_source_type: crate::common::ApplicationSourceType,
     #[serde(rename = "ServiceAISetupDefStatus", default)]
@@ -1655,17 +1559,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CaseSubjectOption", default)]
     pub case_subject_option: crate::settings::org_settings::CaseSubjectOption,
     #[serde(rename = "CriterionOperator", default)]
-    pub criterion_operator: crate::metadata::servicecatalog::CriterionOperator,
+    pub criterion_operator: crate::metadata::customerservicecatalog::CriterionOperator,
     #[serde(rename = "CriteriaRelationshipType", default)]
-    pub criteria_relationship_type: crate::metadata::servicecatalog::CriteriaRelationshipType,
+    pub criteria_relationship_type: crate::metadata::customerservicecatalog::CriteriaRelationshipType,
     #[serde(rename = "PropertyDisplayType", default)]
-    pub property_display_type: crate::metadata::servicecatalog::PropertyDisplayType,
+    pub property_display_type: crate::metadata::customerservicecatalog::PropertyDisplayType,
     #[serde(rename = "TelemetryActnDefStepOpType", default)]
-    pub telemetry_actn_def_step_op_type: crate::metadata::telemetry::TelemetryActnDefStepOpType,
+    pub telemetry_actn_def_step_op_type: crate::metadata::assetconnectedservices::TelemetryActnDefStepOpType,
     #[serde(rename = "TelActnDefStepAttrDataType", default)]
-    pub tel_actn_def_step_attr_data_type: crate::metadata::telemetry::TelActnDefStepAttrDataType,
+    pub tel_actn_def_step_attr_data_type: crate::metadata::assetconnectedservices::TelActnDefStepAttrDataType,
     #[serde(rename = "TelemetryActnDefStepAttrType", default)]
-    pub telemetry_actn_def_step_attr_type: crate::metadata::telemetry::TelemetryActnDefStepAttrType,
+    pub telemetry_actn_def_step_attr_type: crate::metadata::assetconnectedservices::TelemetryActnDefStepAttrType,
     #[serde(rename = "TelemetryDefinitionUsageType", default)]
     pub telemetry_definition_usage_type: String,
     #[serde(rename = "ByocCountryCode", default)]
@@ -1685,8 +1589,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DaysOfWeek", default)]
     pub days_of_week: crate::metadata::scheduling::DaysOfWeek,
     #[serde(rename = "TransactionSecurityEventName", default)]
-    pub transaction_security_event_name:
-        crate::metadata::transactionsecurity::TransactionSecurityEventName,
+    pub transaction_security_event_name: crate::metadata::transactionsecurity::TransactionSecurityEventName,
     #[serde(rename = "MonitoredEvents", default)]
     pub monitored_events: crate::metadata::transactionsecurity::MonitoredEvents,
     #[serde(rename = "TxnSecurityPolicyType", default)]
@@ -1694,29 +1597,29 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ByocTrustedAggregator", default)]
     pub byoc_trusted_aggregator: crate::metadata::callcenter::ByocTrustedAggregator,
     #[serde(rename = "ObjectRelationshipType", default)]
-    pub object_relationship_type: crate::metadata::uiconfig::ObjectRelationshipType,
+    pub object_relationship_type: crate::metadata::genaiassessmentquestions::ObjectRelationshipType,
     #[serde(rename = "FormatType", default)]
     pub format_type: crate::metadata::uiconfig::FormatType,
     #[serde(rename = "NetworkUserType", default)]
-    pub network_user_type: crate::metadata::useraccess::NetworkUserType,
+    pub network_user_type: crate::metadata::communities::NetworkUserType,
     #[serde(rename = "UploadStatus", default)]
     pub upload_status: crate::metadata::voice::UploadStatus,
     #[serde(rename = "AssignmentType", default)]
     pub assignment_type: crate::metadata::voice::AssignmentType,
     #[serde(rename = "CountryIsoCode", default)]
-    pub country_iso_code: crate::metadata::commerce::CountryIsoCode,
+    pub country_iso_code: crate::common::CountryIsoCode,
     #[serde(rename = "TaxLocaleType", default)]
-    pub tax_locale_type: crate::metadata::commerce::TaxLocaleType,
+    pub tax_locale_type: crate::common::TaxLocaleType,
     #[serde(rename = "OrderLifeCycleType", default)]
-    pub order_life_cycle_type: crate::metadata::commerce::OrderLifeCycleType,
+    pub order_life_cycle_type: crate::common::OrderLifeCycleType,
     #[serde(rename = "PricingStrategy", default)]
-    pub pricing_strategy: crate::metadata::commerce::PricingStrategy,
+    pub pricing_strategy: crate::common::PricingStrategy,
     #[serde(rename = "ProductGrouping", default)]
-    pub product_grouping: crate::metadata::commerce::ProductGrouping,
+    pub product_grouping: crate::common::ProductGrouping,
     #[serde(rename = "WebStoreType", default)]
-    pub web_store_type: crate::metadata::commerce::WebStoreType,
+    pub web_store_type: crate::common::WebStoreType,
     #[serde(rename = "WinProbabilityScoringStatus", default)]
-    pub win_probability_scoring_status: crate::uncategorized::WinProbabilityScoringStatus,
+    pub win_probability_scoring_status: crate::metadata::forecasting::WinProbabilityScoringStatus,
     #[serde(rename = "LookupValueType", default)]
     pub lookup_value_type: crate::metadata::automation::LookupValueType,
     #[serde(rename = "FieldUpdateOperation", default)]
@@ -1756,7 +1659,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "LogCategoryLevel", default)]
     pub log_category_level: crate::metadata::metadata_api::LogCategoryLevel,
     #[serde(rename = "LogType", default)]
-    pub log_type: crate::uncategorized::LogType,
+    pub log_type: crate::metadata::apex::LogType,
     #[serde(rename = "ID", default)]
     pub id: String,
     #[serde(rename = "StatusCode", default)]
@@ -1874,8 +1777,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AIApplicationConfig", default)]
     pub ai_application_config: crate::metadata::ai::AIApplicationConfig,
     #[serde(rename = "AIReplyRecommendationsSettings", default)]
-    pub ai_reply_recommendations_settings:
-        crate::settings::org_settings::AIReplyRecommendationsSettings,
+    pub ai_reply_recommendations_settings: crate::metadata::genreplyrecommendations::AIReplyRecommendationsSettings,
     #[serde(rename = "AIScoringModelDefVersion", default)]
     pub ai_scoring_model_def_version: crate::metadata::ai::AIScoringModelDefVersion,
     #[serde(rename = "AIScoringStep", default)]
@@ -1897,11 +1799,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AccountIntelligenceSettings", default)]
     pub account_intelligence_settings: crate::settings::org_settings::AccountIntelligenceSettings,
     #[serde(rename = "AccountPlanObjMeasCalcDef", default)]
-    pub account_plan_obj_meas_calc_def: crate::uncategorized::AccountPlanObjMeasCalcDef,
+    pub account_plan_obj_meas_calc_def: crate::metadata::accountplans::AccountPlanObjMeasCalcDef,
     #[serde(rename = "AccountPlanObjMeasCalcCond", default)]
-    pub account_plan_obj_meas_calc_cond: crate::uncategorized::AccountPlanObjMeasCalcCond,
+    pub account_plan_obj_meas_calc_cond: crate::metadata::accountplans::AccountPlanObjMeasCalcCond,
     #[serde(rename = "AccountRelationshipShareRule", default)]
-    pub account_relationship_share_rule: crate::metadata::permissions::AccountRelationshipShareRule,
+    pub account_relationship_share_rule: crate::metadata::commonprm::AccountRelationshipShareRule,
     #[serde(rename = "AccountSettings", default)]
     pub account_settings: crate::settings::org_settings::AccountSettings,
     #[serde(rename = "ActionLauncherItemDef", default)]
@@ -1911,14 +1813,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ActionLinkTemplate", default)]
     pub action_link_template: crate::metadata::quickactions::ActionLinkTemplate,
     #[serde(rename = "ActionPlanTemplate", default)]
-    pub action_plan_template: crate::metadata::quickactions::ActionPlanTemplate,
+    pub action_plan_template: crate::metadata::admissionsconnectuser::ActionPlanTemplate,
     #[serde(rename = "ActionPlanTemplateItem", default)]
-    pub action_plan_template_item: crate::metadata::quickactions::ActionPlanTemplateItem,
+    pub action_plan_template_item: crate::metadata::admissionsconnectuser::ActionPlanTemplateItem,
     #[serde(rename = "ActionPlanTemplateItemValue", default)]
-    pub action_plan_template_item_value: crate::metadata::quickactions::ActionPlanTemplateItemValue,
+    pub action_plan_template_item_value: crate::metadata::admissionsconnectuser::ActionPlanTemplateItemValue,
     #[serde(rename = "ActionPlanTemplateItemDependency", default)]
-    pub action_plan_template_item_dependency:
-        crate::metadata::quickactions::ActionPlanTemplateItemDependency,
+    pub action_plan_template_item_dependency: crate::metadata::admissionsconnectuser::ActionPlanTemplateItemDependency,
     #[serde(rename = "ActionsSettings", default)]
     pub actions_settings: crate::settings::org_settings::ActionsSettings,
     #[serde(rename = "ActivationPlatform", default)]
@@ -1930,7 +1831,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ActivitiesSettings", default)]
     pub activities_settings: crate::settings::org_settings::ActivitiesSettings,
     #[serde(rename = "ActnblListKeyPrfmIndDef", default)]
-    pub actnbl_list_key_prfm_ind_def: crate::uncategorized::ActnblListKeyPrfmIndDef,
+    pub actnbl_list_key_prfm_ind_def: crate::metadata::consentbannersettings::ActnblListKeyPrfmIndDef,
     #[serde(rename = "ActvPfrmDataConnectorS3", default)]
     pub actv_pfrm_data_connector_s_3: crate::metadata::activation::ActvPfrmDataConnectorS3,
     #[serde(rename = "ActvPlatformAdncIdentifier", default)]
@@ -1948,16 +1849,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "State", default)]
     pub state: crate::settings::org_settings::State,
     #[serde(rename = "AgentforcePlatformTracingSettings", default)]
-    pub agentforce_platform_tracing_settings:
-        crate::settings::org_settings::AgentforcePlatformTracingSettings,
+    pub agentforce_platform_tracing_settings: crate::settings::org_settings::AgentforcePlatformTracingSettings,
     #[serde(rename = "AgentforceProspectingSettings", default)]
-    pub agentforce_prospecting_settings:
-        crate::settings::org_settings::AgentforceProspectingSettings,
+    pub agentforce_prospecting_settings: crate::settings::org_settings::AgentforceProspectingSettings,
     #[serde(rename = "AgentforceSessionTracingSettings", default)]
-    pub agentforce_session_tracing_settings:
-        crate::settings::org_settings::AgentforceSessionTracingSettings,
+    pub agentforce_session_tracing_settings: crate::settings::org_settings::AgentforceSessionTracingSettings,
     #[serde(rename = "AgenticCtxtDecorDefinition", default)]
-    pub agentic_ctxt_decor_definition: crate::uncategorized::AgenticCtxtDecorDefinition,
+    pub agentic_ctxt_decor_definition: crate::metadata::benefitmanagement::AgenticCtxtDecorDefinition,
     #[serde(rename = "Ai4mSettings", default)]
     pub ai_4_m_settings: crate::settings::org_settings::Ai4mSettings,
     #[serde(rename = "AiAgentDefinition", default)]
@@ -1993,8 +1891,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AiAgentDefinitionVersion", default)]
     pub ai_agent_definition_version: crate::metadata::ai::AiAgentDefinitionVersion,
     #[serde(rename = "AiAgentDefinitionFieldLevelRecordAccess", default)]
-    pub ai_agent_definition_field_level_record_access:
-        crate::metadata::ai::AiAgentDefinitionFieldLevelRecordAccess,
+    pub ai_agent_definition_field_level_record_access: crate::metadata::ai::AiAgentDefinitionFieldLevelRecordAccess,
     #[serde(rename = "BotDialog", default)]
     pub bot_dialog: crate::common::BotDialog,
     #[serde(rename = "BotStep", default)]
@@ -2026,8 +1923,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ConversationRecordLookupField", default)]
     pub conversation_record_lookup_field: crate::common::ConversationRecordLookupField,
     #[serde(rename = "ConversationDefinitionStepGoalMapping", default)]
-    pub conversation_definition_step_goal_mapping:
-        crate::common::ConversationDefinitionStepGoalMapping,
+    pub conversation_definition_step_goal_mapping: crate::common::ConversationDefinitionStepGoalMapping,
     #[serde(rename = "ConversationSystemMessage", default)]
     pub conversation_system_message: crate::common::ConversationSystemMessage,
     #[serde(rename = "ConversationSystemMessageMapping", default)]
@@ -2093,7 +1989,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AnalyticsWorkspaceAsset", default)]
     pub analytics_workspace_asset: crate::metadata::analytics::AnalyticsWorkspaceAsset,
     #[serde(rename = "AnalyticsDatasetDefinition", default)]
-    pub analytics_dataset_definition: crate::metadata::analytics::AnalyticsDatasetDefinition,
+    pub analytics_dataset_definition: crate::metadata::cganalytics::AnalyticsDatasetDefinition,
     #[serde(rename = "AnalyticsLlmOverride", default)]
     pub analytics_llm_override: crate::metadata::analytics::AnalyticsLlmOverride,
     #[serde(rename = "AnalyticsSettings", default)]
@@ -2107,7 +2003,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AnalyticsWorkspace", default)]
     pub analytics_workspace: crate::metadata::analytics::AnalyticsWorkspace,
     #[serde(rename = "AnimationRule", default)]
-    pub animation_rule: crate::uncategorized::AnimationRule,
+    pub animation_rule: crate::metadata::stages::AnimationRule,
     #[serde(rename = "AnlytAgntFlbkSmntcModel", default)]
     pub anlyt_agnt_flbk_smntc_model: crate::metadata::bots::AnlytAgntFlbkSmntcModel,
     #[serde(rename = "ApexEmailNotifications", default)]
@@ -2115,17 +2011,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ApexEmailNotification", default)]
     pub apex_email_notification: crate::metadata::apex::ApexEmailNotification,
     #[serde(rename = "ApexLimitSettings", default)]
-    pub apex_limit_settings: crate::settings::org_settings::ApexLimitSettings,
+    pub apex_limit_settings: crate::metadata::fslmpsettingsdeployment::ApexLimitSettings,
     #[serde(rename = "ApexLimit", default)]
-    pub apex_limit: crate::settings::org_settings::ApexLimit,
+    pub apex_limit: crate::metadata::fslmpsettingsdeployment::ApexLimit,
     #[serde(rename = "ApexSettings", default)]
     pub apex_settings: crate::settings::org_settings::ApexSettings,
     #[serde(rename = "ApexTestSuite", default)]
     pub apex_test_suite: crate::metadata::apex::ApexTestSuite,
     #[serde(rename = "ApiNamedQuery", default)]
-    pub api_named_query: crate::uncategorized::ApiNamedQuery,
+    pub api_named_query: crate::metadata::integration::ApiNamedQuery,
     #[serde(rename = "ApiNamedQueryParameter", default)]
-    pub api_named_query_parameter: crate::uncategorized::ApiNamedQueryParameter,
+    pub api_named_query_parameter: crate::metadata::integration::ApiNamedQueryParameter,
     #[serde(rename = "AppExperienceSettings", default)]
     pub app_experience_settings: crate::settings::org_settings::AppExperienceSettings,
     #[serde(rename = "AppFrameworkApp", default)]
@@ -2139,11 +2035,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AppMenuItem", default)]
     pub app_menu_item: crate::metadata::applications::AppMenuItem,
     #[serde(rename = "AppointmentAssignmentPolicy", default)]
-    pub appointment_assignment_policy: crate::metadata::scheduling::AppointmentAssignmentPolicy,
+    pub appointment_assignment_policy: crate::metadata::assetscheduling::AppointmentAssignmentPolicy,
     #[serde(rename = "AppointmentBookingSettings", default)]
-    pub appointment_booking_settings: crate::settings::org_settings::AppointmentBookingSettings,
+    pub appointment_booking_settings: crate::metadata::fslmpsettingsdeployment::AppointmentBookingSettings,
     #[serde(rename = "AppointmentSchedulingPolicy", default)]
-    pub appointment_scheduling_policy: crate::metadata::scheduling::AppointmentSchedulingPolicy,
+    pub appointment_scheduling_policy: crate::metadata::assetscheduling::AppointmentSchedulingPolicy,
     #[serde(rename = "ApprovalProcess", default)]
     pub approval_process: crate::metadata::automation::ApprovalProcess,
     #[serde(rename = "ApprovalSubmitter", default)]
@@ -2183,13 +2079,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AssignmentRules", default)]
     pub assignment_rules: crate::metadata::automation::AssignmentRules,
     #[serde(rename = "Audience", default)]
-    pub audience: crate::metadata::marketing::Audience,
+    pub audience: crate::metadata::communities::Audience,
     #[serde(rename = "AudienceCriteria", default)]
-    pub audience_criteria: crate::metadata::marketing::AudienceCriteria,
+    pub audience_criteria: crate::metadata::communities::AudienceCriteria,
     #[serde(rename = "AudienceCriterion", default)]
-    pub audience_criterion: crate::metadata::marketing::AudienceCriterion,
+    pub audience_criterion: crate::metadata::communities::AudienceCriterion,
     #[serde(rename = "AudienceCriteriaValue", default)]
-    pub audience_criteria_value: crate::metadata::marketing::AudienceCriteriaValue,
+    pub audience_criteria_value: crate::metadata::communities::AudienceCriteriaValue,
     #[serde(rename = "AuraDefinitionBundle", default)]
     pub aura_definition_bundle: crate::metadata::lwc::AuraDefinitionBundle,
     #[serde(rename = "AuraDefinitions", default)]
@@ -2209,63 +2105,61 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "AutomatedContactsSettings", default)]
     pub automated_contacts_settings: crate::settings::org_settings::AutomatedContactsSettings,
     #[serde(rename = "AutomationPipeline", default)]
-    pub automation_pipeline: crate::uncategorized::AutomationPipeline,
+    pub automation_pipeline: crate::metadata::automation::AutomationPipeline,
     #[serde(rename = "AutomatorConfigSettings", default)]
-    pub automator_config_settings: crate::settings::org_settings::AutomatorConfigSettings,
+    pub automator_config_settings: crate::metadata::fslmpsettingsdeployment::AutomatorConfigSettings,
     #[serde(rename = "AutomatorConfig", default)]
-    pub automator_config: crate::settings::org_settings::AutomatorConfig,
+    pub automator_config: crate::metadata::fslmpsettingsdeployment::AutomatorConfig,
     #[serde(rename = "BillingSettings", default)]
-    pub billing_settings: crate::settings::org_settings::BillingSettings,
+    pub billing_settings: crate::metadata::billingadvanced::BillingSettings,
     #[serde(rename = "BlacklistedConsumer", default)]
     pub blacklisted_consumer: crate::metadata::networksecurity::BlacklistedConsumer,
     #[serde(rename = "BlockchainSettings", default)]
     pub blockchain_settings: crate::settings::org_settings::BlockchainSettings,
     #[serde(rename = "Bot", default)]
-    pub bot: crate::metadata::bots::Bot,
+    pub bot: crate::metadata::chatbot::Bot,
     #[serde(rename = "LocalMlDomain", default)]
-    pub local_ml_domain: crate::metadata::bots::LocalMlDomain,
+    pub local_ml_domain: crate::metadata::chatbot::LocalMlDomain,
     #[serde(rename = "MlIntent", default)]
-    pub ml_intent: crate::common::MlIntent,
+    pub ml_intent: crate::metadata::chatbot::MlIntent,
     #[serde(rename = "MlIntentUtterance", default)]
-    pub ml_intent_utterance: crate::common::MlIntentUtterance,
+    pub ml_intent_utterance: crate::metadata::chatbot::MlIntentUtterance,
     #[serde(rename = "MlRelatedIntent", default)]
-    pub ml_related_intent: crate::common::MlRelatedIntent,
+    pub ml_related_intent: crate::metadata::chatbot::MlRelatedIntent,
     #[serde(rename = "MlSlotClass", default)]
-    pub ml_slot_class: crate::common::MlSlotClass,
+    pub ml_slot_class: crate::metadata::chatbot::MlSlotClass,
     #[serde(rename = "MlSlotClassValue", default)]
-    pub ml_slot_class_value: crate::common::MlSlotClassValue,
+    pub ml_slot_class_value: crate::metadata::chatbot::MlSlotClassValue,
     #[serde(rename = "SynonymGroup", default)]
     pub synonym_group: crate::common::SynonymGroup,
     #[serde(rename = "BotVersion", default)]
-    pub bot_version: crate::metadata::bots::BotVersion,
+    pub bot_version: crate::metadata::chatbot::BotVersion,
     #[serde(rename = "BotDialogGroup", default)]
-    pub bot_dialog_group: crate::metadata::bots::BotDialogGroup,
+    pub bot_dialog_group: crate::metadata::chatbot::BotDialogGroup,
     #[serde(rename = "ConversationDefinitionPlanner", default)]
-    pub conversation_definition_planner: crate::metadata::bots::ConversationDefinitionPlanner,
+    pub conversation_definition_planner: crate::metadata::chatbot::ConversationDefinitionPlanner,
     #[serde(rename = "ConversationDefinitionGoal", default)]
-    pub conversation_definition_goal: crate::metadata::bots::ConversationDefinitionGoal,
+    pub conversation_definition_goal: crate::metadata::chatbot::ConversationDefinitionGoal,
     #[serde(rename = "ConversationSystemDialog", default)]
-    pub conversation_system_dialog: crate::metadata::bots::ConversationSystemDialog,
+    pub conversation_system_dialog: crate::metadata::chatbot::ConversationSystemDialog,
     #[serde(rename = "ConversationDefinitionNlpProvider", default)]
-    pub conversation_definition_nlp_provider:
-        crate::metadata::bots::ConversationDefinitionNlpProvider,
+    pub conversation_definition_nlp_provider: crate::metadata::chatbot::ConversationDefinitionNlpProvider,
     #[serde(rename = "WelcomeRecommendation", default)]
-    pub welcome_recommendation: crate::metadata::bots::WelcomeRecommendation,
+    pub welcome_recommendation: crate::metadata::chatbot::WelcomeRecommendation,
     #[serde(rename = "ConversationDefinitionChannelProvider", default)]
-    pub conversation_definition_channel_provider:
-        crate::metadata::bots::ConversationDefinitionChannelProvider,
+    pub conversation_definition_channel_provider: crate::metadata::chatbot::ConversationDefinitionChannelProvider,
     #[serde(rename = "PageContextVariable", default)]
-    pub page_context_variable: crate::metadata::bots::PageContextVariable,
+    pub page_context_variable: crate::metadata::chatbot::PageContextVariable,
     #[serde(rename = "BotBlock", default)]
-    pub bot_block: crate::metadata::bots::BotBlock,
+    pub bot_block: crate::metadata::chatbot::BotBlock,
     #[serde(rename = "BotBlockVersion", default)]
-    pub bot_block_version: crate::metadata::bots::BotBlockVersion,
+    pub bot_block_version: crate::metadata::chatbot::BotBlockVersion,
     #[serde(rename = "BotEmailDefinition", default)]
     pub bot_email_definition: crate::metadata::bots::BotEmailDefinition,
     #[serde(rename = "BotSettings", default)]
     pub bot_settings: crate::settings::org_settings::BotSettings,
     #[serde(rename = "BotTemplate", default)]
-    pub bot_template: crate::metadata::bots::BotTemplate,
+    pub bot_template: crate::metadata::chatbot::BotTemplate,
     #[serde(rename = "BrandingSet", default)]
     pub branding_set: crate::metadata::experience::BrandingSet,
     #[serde(rename = "BrandingSetProperty", default)]
@@ -2287,27 +2181,25 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PicklistValue", default)]
     pub picklist_value: crate::metadata::picklists::PicklistValue,
     #[serde(rename = "BusinessProcessGroup", default)]
-    pub business_process_group: crate::metadata::businessrules::BusinessProcessGroup,
+    pub business_process_group: crate::metadata::surveyadvancedfeatures::BusinessProcessGroup,
     #[serde(rename = "BusinessProcessDefinition", default)]
-    pub business_process_definition: crate::metadata::businessrules::BusinessProcessDefinition,
+    pub business_process_definition: crate::metadata::surveyadvancedfeatures::BusinessProcessDefinition,
     #[serde(rename = "BusinessProcessFeedback", default)]
-    pub business_process_feedback: crate::metadata::businessrules::BusinessProcessFeedback,
+    pub business_process_feedback: crate::metadata::surveyadvancedfeatures::BusinessProcessFeedback,
     #[serde(rename = "BusinessValueMetricsSettings", default)]
-    pub business_value_metrics_settings:
-        crate::settings::org_settings::BusinessValueMetricsSettings,
+    pub business_value_metrics_settings: crate::settings::org_settings::BusinessValueMetricsSettings,
     #[serde(rename = "CMSConnectSource", default)]
-    pub cms_connect_source: crate::metadata::managedcontent::CMSConnectSource,
+    pub cms_connect_source: crate::metadata::communities::CMSConnectSource,
     #[serde(rename = "CMSConnectAsset", default)]
-    pub cms_connect_asset: crate::metadata::managedcontent::CMSConnectAsset,
+    pub cms_connect_asset: crate::metadata::communities::CMSConnectAsset,
     #[serde(rename = "CMSConnectLanguage", default)]
-    pub cms_connect_language: crate::metadata::managedcontent::CMSConnectLanguage,
+    pub cms_connect_language: crate::metadata::communities::CMSConnectLanguage,
     #[serde(rename = "CMSConnectPersonalization", default)]
-    pub cms_connect_personalization: crate::metadata::managedcontent::CMSConnectPersonalization,
+    pub cms_connect_personalization: crate::metadata::communities::CMSConnectPersonalization,
     #[serde(rename = "CMSConnectResourceType", default)]
-    pub cms_connect_resource_type: crate::metadata::managedcontent::CMSConnectResourceType,
+    pub cms_connect_resource_type: crate::metadata::communities::CMSConnectResourceType,
     #[serde(rename = "CMSConnectResourceDefinition", default)]
-    pub cms_connect_resource_definition:
-        crate::metadata::managedcontent::CMSConnectResourceDefinition,
+    pub cms_connect_resource_definition: crate::metadata::communities::CMSConnectResourceDefinition,
     #[serde(rename = "CallCenter", default)]
     pub call_center: crate::metadata::callcenter::CallCenter,
     #[serde(rename = "ContactCenterChannel", default)]
@@ -2319,7 +2211,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "VendorCallCenterStatusMap", default)]
     pub vendor_call_center_status_map: crate::metadata::callcenter::VendorCallCenterStatusMap,
     #[serde(rename = "CallCenterRoutingMap", default)]
-    pub call_center_routing_map: crate::metadata::callcenter::CallCenterRoutingMap,
+    pub call_center_routing_map: crate::metadata::byotexternaltelephonyplatformlicense::CallCenterRoutingMap,
     #[serde(rename = "CallCoachingMediaProvider", default)]
     pub call_coaching_media_provider: crate::metadata::callcenter::CallCoachingMediaProvider,
     #[serde(rename = "CallCtrAgentFavTrfrDest", default)]
@@ -2331,11 +2223,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CanvasMetadata", default)]
     pub canvas_metadata: crate::metadata::externalapps::CanvasMetadata,
     #[serde(rename = "CareBenefitVerifySettings", default)]
-    pub care_benefit_verify_settings: crate::settings::org_settings::CareBenefitVerifySettings,
+    pub care_benefit_verify_settings: crate::metadata::genaiassessmentquestions::CareBenefitVerifySettings,
     #[serde(rename = "CareRequestConfiguration", default)]
-    pub care_request_configuration: crate::metadata::industries::CareRequestConfiguration,
+    pub care_request_configuration: crate::metadata::healthcloudstarter::CareRequestConfiguration,
     #[serde(rename = "CareRequestRecords", default)]
-    pub care_request_records: crate::metadata::industries::CareRequestRecords,
+    pub care_request_records: crate::metadata::healthcloudstarter::CareRequestRecords,
     #[serde(rename = "CaseSettings", default)]
     pub case_settings: crate::settings::org_settings::CaseSettings,
     #[serde(rename = "FeedItemSettings", default)]
@@ -2353,8 +2245,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CatalogedApiInstance", default)]
     pub cataloged_api_instance: crate::metadata::integration::CatalogedApiInstance,
     #[serde(rename = "CatalogedApiArtifactVersionInfo", default)]
-    pub cataloged_api_artifact_version_info:
-        crate::metadata::integration::CatalogedApiArtifactVersionInfo,
+    pub cataloged_api_artifact_version_info: crate::metadata::integration::CatalogedApiArtifactVersionInfo,
     #[serde(rename = "CatalogedApiVersion", default)]
     pub cataloged_api_version: crate::metadata::integration::CatalogedApiVersion,
     #[serde(rename = "ChannelLayout", default)]
@@ -2362,11 +2253,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ChannelLayoutItem", default)]
     pub channel_layout_item: crate::metadata::channels::ChannelLayoutItem,
     #[serde(rename = "ChannelObjectLinkingRule", default)]
-    pub channel_object_linking_rule: crate::metadata::channels::ChannelObjectLinkingRule,
+    pub channel_object_linking_rule: crate::metadata::objectlinking::ChannelObjectLinkingRule,
     #[serde(rename = "ChannelRevMgmtSettings", default)]
-    pub channel_rev_mgmt_settings: crate::settings::org_settings::ChannelRevMgmtSettings,
+    pub channel_rev_mgmt_settings: crate::metadata::industriesmanufacturing::ChannelRevMgmtSettings,
     #[serde(rename = "ChatterAnswersSettings", default)]
-    pub chatter_answers_settings: crate::settings::org_settings::ChatterAnswersSettings,
+    pub chatter_answers_settings: crate::metadata::chatteranswers::ChatterAnswersSettings,
     #[serde(rename = "ChatterEmailsMDSettings", default)]
     pub chatter_emails_md_settings: crate::settings::org_settings::ChatterEmailsMDSettings,
     #[serde(rename = "ChatterExtension", default)]
@@ -2390,9 +2281,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FieldMappingField", default)]
     pub field_mapping_field: crate::metadata::automation::FieldMappingField,
     #[serde(rename = "CmsnStmtLineItemConfig", default)]
-    pub cmsn_stmt_line_item_config: crate::metadata::industries::CmsnStmtLineItemConfig,
+    pub cmsn_stmt_line_item_config: crate::metadata::insurancebrokerage::CmsnStmtLineItemConfig,
     #[serde(rename = "CmsnStmtLineItemTypConfig", default)]
-    pub cmsn_stmt_line_item_typ_config: crate::metadata::industries::CmsnStmtLineItemTypConfig,
+    pub cmsn_stmt_line_item_typ_config: crate::metadata::insurancebrokerage::CmsnStmtLineItemTypConfig,
     #[serde(rename = "CnfgItemAttrDef", default)]
     pub cnfg_item_attr_def: crate::metadata::configmanagement::CnfgItemAttrDef,
     #[serde(rename = "CnfgItemAttrPcklstValDef", default)]
@@ -2410,8 +2301,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CnfgItemTypeDef", default)]
     pub cnfg_item_type_def: crate::metadata::configmanagement::CnfgItemTypeDef,
     #[serde(rename = "CnfgItemTypeIdentFieldMap", default)]
-    pub cnfg_item_type_ident_field_map:
-        crate::metadata::configmanagement::CnfgItemTypeIdentFieldMap,
+    pub cnfg_item_type_ident_field_map: crate::metadata::configmanagement::CnfgItemTypeIdentFieldMap,
     #[serde(rename = "CnfgItemTypeIdentRule", default)]
     pub cnfg_item_type_ident_rule: crate::metadata::configmanagement::CnfgItemTypeIdentRule,
     #[serde(rename = "CnfgItemTypeRelationDef", default)]
@@ -2439,23 +2329,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CnfgMgmtSvcMapLyot", default)]
     pub cnfg_mgmt_svc_map_lyot: crate::metadata::configmanagement::CnfgMgmtSvcMapLyot,
     #[serde(rename = "CommandAction", default)]
-    pub command_action: crate::uncategorized::CommandAction,
+    pub command_action: crate::metadata::einsteincommanderpilotfeature::CommandAction,
     #[serde(rename = "CommandActionIntent", default)]
-    pub command_action_intent: crate::uncategorized::CommandActionIntent,
+    pub command_action_intent: crate::metadata::einsteincommanderpilotfeature::CommandActionIntent,
     #[serde(rename = "CommandActionResponse", default)]
-    pub command_action_response: crate::uncategorized::CommandActionResponse,
+    pub command_action_response: crate::metadata::einsteincommanderpilotfeature::CommandActionResponse,
     #[serde(rename = "CommandActionParam", default)]
-    pub command_action_param: crate::uncategorized::CommandActionParam,
+    pub command_action_param: crate::metadata::einsteincommanderpilotfeature::CommandActionParam,
     #[serde(rename = "CommerceSettings", default)]
     pub commerce_settings: crate::settings::org_settings::CommerceSettings,
     #[serde(rename = "CommissionStatementConfig", default)]
-    pub commission_statement_config: crate::metadata::industries::CommissionStatementConfig,
+    pub commission_statement_config: crate::metadata::insurancebrokerage::CommissionStatementConfig,
     #[serde(rename = "CommsServiceConsoleSettings", default)]
-    pub comms_service_console_settings: crate::settings::org_settings::CommsServiceConsoleSettings,
+    pub comms_service_console_settings: crate::metadata::commsb2cserviceconsole::CommsServiceConsoleSettings,
     #[serde(rename = "CommunicationChannelLine", default)]
     pub communication_channel_line: crate::metadata::channels::CommunicationChannelLine,
     #[serde(rename = "CommunicationChannelType", default)]
-    pub communication_channel_type: crate::metadata::channels::CommunicationChannelType,
+    pub communication_channel_type: crate::metadata::referralmarketing::CommunicationChannelType,
     #[serde(rename = "CommunitiesSettings", default)]
     pub communities_settings: crate::settings::org_settings::CommunitiesSettings,
     #[serde(rename = "Community", default)]
@@ -2463,35 +2353,33 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ReputationLevels", default)]
     pub reputation_levels: crate::metadata::experience::ReputationLevels,
     #[serde(rename = "ChatterAnswersReputationLevel", default)]
-    pub chatter_answers_reputation_level:
-        crate::metadata::experience::ChatterAnswersReputationLevel,
+    pub chatter_answers_reputation_level: crate::metadata::experience::ChatterAnswersReputationLevel,
     #[serde(rename = "IdeaReputationLevel", default)]
     pub idea_reputation_level: crate::metadata::experience::IdeaReputationLevel,
     #[serde(rename = "CommunityTemplateDefinition", default)]
-    pub community_template_definition: crate::metadata::experience::CommunityTemplateDefinition,
+    pub community_template_definition: crate::metadata::communities::CommunityTemplateDefinition,
     #[serde(rename = "CommunityTemplateBundleInfo", default)]
-    pub community_template_bundle_info: crate::metadata::experience::CommunityTemplateBundleInfo,
+    pub community_template_bundle_info: crate::metadata::communities::CommunityTemplateBundleInfo,
     #[serde(rename = "CommunityThemeBundleInfo", default)]
-    pub community_theme_bundle_info: crate::metadata::experience::CommunityThemeBundleInfo,
+    pub community_theme_bundle_info: crate::metadata::communities::CommunityThemeBundleInfo,
     #[serde(rename = "NavigationLinkSet", default)]
-    pub navigation_link_set: crate::metadata::experience::NavigationLinkSet,
+    pub navigation_link_set: crate::metadata::communities::NavigationLinkSet,
     #[serde(rename = "NavigationMenuItem", default)]
-    pub navigation_menu_item: crate::common::NavigationMenuItem,
+    pub navigation_menu_item: crate::metadata::communities::NavigationMenuItem,
     #[serde(rename = "NavigationMenuItemBranding", default)]
-    pub navigation_menu_item_branding: crate::common::NavigationMenuItemBranding,
+    pub navigation_menu_item_branding: crate::metadata::communities::NavigationMenuItemBranding,
     #[serde(rename = "NavigationSubMenu", default)]
-    pub navigation_sub_menu: crate::common::NavigationSubMenu,
+    pub navigation_sub_menu: crate::metadata::communities::NavigationSubMenu,
     #[serde(rename = "CommunityTemplatePageSetting", default)]
-    pub community_template_page_setting: crate::metadata::experience::CommunityTemplatePageSetting,
+    pub community_template_page_setting: crate::metadata::communities::CommunityTemplatePageSetting,
     #[serde(rename = "CommunityThemeDefinition", default)]
-    pub community_theme_definition: crate::metadata::experience::CommunityThemeDefinition,
+    pub community_theme_definition: crate::metadata::communities::CommunityThemeDefinition,
     #[serde(rename = "CommunityCustomThemeLayoutType", default)]
-    pub community_custom_theme_layout_type:
-        crate::metadata::experience::CommunityCustomThemeLayoutType,
+    pub community_custom_theme_layout_type: crate::metadata::communities::CommunityCustomThemeLayoutType,
     #[serde(rename = "CommunityThemeRouteOverride", default)]
-    pub community_theme_route_override: crate::metadata::experience::CommunityThemeRouteOverride,
+    pub community_theme_route_override: crate::metadata::communities::CommunityThemeRouteOverride,
     #[serde(rename = "CommunityThemeSetting", default)]
-    pub community_theme_setting: crate::metadata::experience::CommunityThemeSetting,
+    pub community_theme_setting: crate::metadata::communities::CommunityThemeSetting,
     #[serde(rename = "CompactLayout", default)]
     pub compact_layout: crate::metadata::objects::CompactLayout,
     #[serde(rename = "CompanySettings", default)]
@@ -2507,8 +2395,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ConnectedAppIpRange", default)]
     pub connected_app_ip_range: crate::metadata::integration::ConnectedAppIpRange,
     #[serde(rename = "ConnectedAppMobileDetailConfig", default)]
-    pub connected_app_mobile_detail_config:
-        crate::metadata::integration::ConnectedAppMobileDetailConfig,
+    pub connected_app_mobile_detail_config: crate::metadata::integration::ConnectedAppMobileDetailConfig,
     #[serde(rename = "ConnectedAppOauthConfig", default)]
     pub connected_app_oauth_config: crate::metadata::integration::ConnectedAppOauthConfig,
     #[serde(rename = "ConnectedAppOauthAssetToken", default)]
@@ -2530,17 +2417,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ConsentTemplateBasicFilter", default)]
     pub consent_template_basic_filter: crate::metadata::dataprivacy::ConsentTemplateBasicFilter,
     #[serde(rename = "ConsentTemplateContactPointFilter", default)]
-    pub consent_template_contact_point_filter:
-        crate::metadata::dataprivacy::ConsentTemplateContactPointFilter,
+    pub consent_template_contact_point_filter: crate::metadata::dataprivacy::ConsentTemplateContactPointFilter,
     #[serde(rename = "ConsentTemplateObjectFieldFilter", default)]
-    pub consent_template_object_field_filter:
-        crate::metadata::dataprivacy::ConsentTemplateObjectFieldFilter,
+    pub consent_template_object_field_filter: crate::metadata::dataprivacy::ConsentTemplateObjectFieldFilter,
     #[serde(rename = "ConstraintOptDef", default)]
-    pub constraint_opt_def: crate::uncategorized::ConstraintOptDef,
+    pub constraint_opt_def: crate::metadata::ai::ConstraintOptDef,
     #[serde(rename = "ConstraintOptDefAiModel", default)]
-    pub constraint_opt_def_ai_model: crate::uncategorized::ConstraintOptDefAiModel,
+    pub constraint_opt_def_ai_model: crate::metadata::ai::ConstraintOptDefAiModel,
     #[serde(rename = "ConstraintOptDefDataObj", default)]
-    pub constraint_opt_def_data_obj: crate::uncategorized::ConstraintOptDefDataObj,
+    pub constraint_opt_def_data_obj: crate::metadata::ai::ConstraintOptDefDataObj,
     #[serde(rename = "ContentSettings", default)]
     pub content_settings: crate::settings::org_settings::ContentSettings,
     #[serde(rename = "ContentTypeBundle", default)]
@@ -2556,61 +2441,51 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ConvIntelligenceSignalRule", default)]
     pub conv_intelligence_signal_rule: crate::metadata::messaging::ConvIntelligenceSignalRule,
     #[serde(rename = "ConvIntelligenceSignalSubRule", default)]
-    pub conv_intelligence_signal_sub_rule:
-        crate::metadata::messaging::ConvIntelligenceSignalSubRule,
+    pub conv_intelligence_signal_sub_rule: crate::metadata::messaging::ConvIntelligenceSignalSubRule,
     #[serde(rename = "ConversationChannelDefinition", default)]
-    pub conversation_channel_definition: crate::metadata::messaging::ConversationChannelDefinition,
+    pub conversation_channel_definition: crate::metadata::agentforceforpartnersonwhatsapp::ConversationChannelDefinition,
     #[serde(rename = "ConversationMessageDefinition", default)]
     pub conversation_message_definition: crate::metadata::messaging::ConversationMessageDefinition,
     #[serde(rename = "ConversationMessageConstant", default)]
     pub conversation_message_constant: crate::metadata::messaging::ConversationMessageConstant,
     #[serde(rename = "ConversationMessageConstantCompositeValue", default)]
-    pub conversation_message_constant_composite_value:
-        crate::metadata::messaging::ConversationMessageConstantCompositeValue,
+    pub conversation_message_constant_composite_value: crate::metadata::messaging::ConversationMessageConstantCompositeValue,
     #[serde(rename = "ConversationMessageConstantPrimitiveValue", default)]
-    pub conversation_message_constant_primitive_value:
-        crate::metadata::messaging::ConversationMessageConstantPrimitiveValue,
+    pub conversation_message_constant_primitive_value: crate::metadata::messaging::ConversationMessageConstantPrimitiveValue,
     #[serde(rename = "ConversationMessageHandler", default)]
     pub conversation_message_handler: crate::metadata::messaging::ConversationMessageHandler,
     #[serde(rename = "ConversationMessageLayout", default)]
     pub conversation_message_layout: crate::metadata::messaging::ConversationMessageLayout,
     #[serde(rename = "ConvMsgExternalTemplateVersion", default)]
-    pub conv_msg_external_template_version:
-        crate::metadata::messaging::ConvMsgExternalTemplateVersion,
+    pub conv_msg_external_template_version: crate::metadata::messaging::ConvMsgExternalTemplateVersion,
     #[serde(rename = "ConversationMessageLayoutItem", default)]
     pub conversation_message_layout_item: crate::metadata::messaging::ConversationMessageLayoutItem,
     #[serde(rename = "ConversationMessageLayoutCompositeValue", default)]
-    pub conversation_message_layout_composite_value:
-        crate::metadata::messaging::ConversationMessageLayoutCompositeValue,
+    pub conversation_message_layout_composite_value: crate::metadata::messaging::ConversationMessageLayoutCompositeValue,
     #[serde(rename = "ConversationMessageLayoutPrimitiveValue", default)]
-    pub conversation_message_layout_primitive_value:
-        crate::metadata::messaging::ConversationMessageLayoutPrimitiveValue,
+    pub conversation_message_layout_primitive_value: crate::metadata::messaging::ConversationMessageLayoutPrimitiveValue,
     #[serde(rename = "ConversationMessageMergeField", default)]
     pub conversation_message_merge_field: crate::metadata::messaging::ConversationMessageMergeField,
     #[serde(rename = "ConversationMessageOptionsParameter", default)]
-    pub conversation_message_options_parameter:
-        crate::metadata::messaging::ConversationMessageOptionsParameter,
+    pub conversation_message_options_parameter: crate::metadata::messaging::ConversationMessageOptionsParameter,
     #[serde(rename = "ConversationMessageParameterCompositeDetails", default)]
-    pub conversation_message_parameter_composite_details:
-        crate::metadata::messaging::ConversationMessageParameterCompositeDetails,
+    pub conversation_message_parameter_composite_details: crate::metadata::messaging::ConversationMessageParameterCompositeDetails,
     #[serde(rename = "ConversationMessageParameterPrimitiveDetails", default)]
-    pub conversation_message_parameter_primitive_details:
-        crate::metadata::messaging::ConversationMessageParameterPrimitiveDetails,
+    pub conversation_message_parameter_primitive_details: crate::metadata::messaging::ConversationMessageParameterPrimitiveDetails,
     #[serde(rename = "ConversationMessageParameter", default)]
     pub conversation_message_parameter: crate::metadata::messaging::ConversationMessageParameter,
     #[serde(rename = "ConversationVendorInfo", default)]
-    pub conversation_vendor_info: crate::metadata::messaging::ConversationVendorInfo,
+    pub conversation_vendor_info: crate::metadata::agentforceforpartnersonwhatsapp::ConversationVendorInfo,
     #[serde(rename = "ConversationalIntelligenceSettings", default)]
-    pub conversational_intelligence_settings:
-        crate::settings::org_settings::ConversationalIntelligenceSettings,
+    pub conversational_intelligence_settings: crate::settings::org_settings::ConversationalIntelligenceSettings,
     #[serde(rename = "CorsWhitelistOrigin", default)]
     pub cors_whitelist_origin: crate::metadata::networksecurity::CorsWhitelistOrigin,
     #[serde(rename = "CourseWaitlistConfig", default)]
-    pub course_waitlist_config: crate::uncategorized::CourseWaitlistConfig,
+    pub course_waitlist_config: crate::metadata::educationcloud::CourseWaitlistConfig,
     #[serde(rename = "CriteriaSettings", default)]
-    pub criteria_settings: crate::settings::org_settings::CriteriaSettings,
+    pub criteria_settings: crate::metadata::fslmpsettingsdeployment::CriteriaSettings,
     #[serde(rename = "CriteriaSetting", default)]
-    pub criteria_setting: crate::settings::org_settings::CriteriaSetting,
+    pub criteria_setting: crate::metadata::fslmpsettingsdeployment::CriteriaSetting,
     #[serde(rename = "CspTrustedSite", default)]
     pub csp_trusted_site: crate::metadata::integration::CspTrustedSite,
     #[serde(rename = "CurrencySettings", default)]
@@ -2696,11 +2571,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CustomNotificationType", default)]
     pub custom_notification_type: crate::metadata::custommetadata::CustomNotificationType,
     #[serde(rename = "CustomNotificationActionGroup", default)]
-    pub custom_notification_action_group:
-        crate::metadata::custommetadata::CustomNotificationActionGroup,
+    pub custom_notification_action_group: crate::metadata::custommetadata::CustomNotificationActionGroup,
     #[serde(rename = "CustomNotificationActionDefinition", default)]
-    pub custom_notification_action_definition:
-        crate::metadata::custommetadata::CustomNotificationActionDefinition,
+    pub custom_notification_action_definition: crate::metadata::custommetadata::CustomNotificationActionDefinition,
     #[serde(rename = "CustomObject", default)]
     pub custom_object: crate::metadata::objects::CustomObject,
     #[serde(rename = "ArticleTypeChannelDisplay", default)]
@@ -2790,11 +2663,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CustomPermission", default)]
     pub custom_permission: crate::metadata::custommetadata::CustomPermission,
     #[serde(rename = "CustomPermissionDependencyRequired", default)]
-    pub custom_permission_dependency_required:
-        crate::metadata::custommetadata::CustomPermissionDependencyRequired,
+    pub custom_permission_dependency_required: crate::metadata::custommetadata::CustomPermissionDependencyRequired,
     #[serde(rename = "CustomPreferencePageSettings", default)]
-    pub custom_preference_page_settings:
-        crate::settings::org_settings::CustomPreferencePageSettings,
+    pub custom_preference_page_settings: crate::settings::org_settings::CustomPreferencePageSettings,
     #[serde(rename = "CustomSite", default)]
     pub custom_site: crate::metadata::experience::CustomSite,
     #[serde(rename = "SiteWebAddress", default)]
@@ -2806,11 +2677,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "CustomTab", default)]
     pub custom_tab: crate::metadata::custommetadata::CustomTab,
     #[serde(rename = "CustomerDataPlatformSettings", default)]
-    pub customer_data_platform_settings:
-        crate::settings::org_settings::CustomerDataPlatformSettings,
+    pub customer_data_platform_settings: crate::settings::org_settings::CustomerDataPlatformSettings,
     #[serde(rename = "CustomizablePropensityScoringSettings", default)]
-    pub customizable_propensity_scoring_settings:
-        crate::settings::org_settings::CustomizablePropensityScoringSettings,
+    pub customizable_propensity_scoring_settings: crate::settings::org_settings::CustomizablePropensityScoringSettings,
     #[serde(rename = "Dashboard", default)]
     pub dashboard: crate::metadata::reports::Dashboard,
     #[serde(rename = "DashboardFilter", default)]
@@ -2834,15 +2703,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DashboardTableColumn", default)]
     pub dashboard_table_column: crate::metadata::reports::DashboardTableColumn,
     #[serde(rename = "DashboardFlexTableComponentProperties", default)]
-    pub dashboard_flex_table_component_properties:
-        crate::metadata::reports::DashboardFlexTableComponentProperties,
+    pub dashboard_flex_table_component_properties: crate::metadata::reports::DashboardFlexTableComponentProperties,
     #[serde(rename = "DashboardComponentColumn", default)]
     pub dashboard_component_column: crate::metadata::reports::DashboardComponentColumn,
     #[serde(rename = "DashboardComponentSortInfo", default)]
     pub dashboard_component_sort_info: crate::metadata::reports::DashboardComponentSortInfo,
     #[serde(rename = "DashboardComponentGroupingSortProperties", default)]
-    pub dashboard_component_grouping_sort_properties:
-        crate::metadata::reports::DashboardComponentGroupingSortProperties,
+    pub dashboard_component_grouping_sort_properties: crate::metadata::reports::DashboardComponentGroupingSortProperties,
     #[serde(rename = "DashboardComponentGroupingSort", default)]
     pub dashboard_component_grouping_sort: crate::metadata::reports::DashboardComponentGroupingSort,
     #[serde(rename = "DashboardComponentSection", default)]
@@ -2880,11 +2747,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DataKitObjectTemplate", default)]
     pub data_kit_object_template: crate::metadata::datacloud::DataKitObjectTemplate,
     #[serde(rename = "DataMapperDefinition", default)]
-    pub data_mapper_definition: crate::metadata::datacloud::DataMapperDefinition,
+    pub data_mapper_definition: crate::metadata::interactionplatformpilot::DataMapperDefinition,
     #[serde(rename = "DataMapperDefinitionItem", default)]
-    pub data_mapper_definition_item: crate::metadata::datacloud::DataMapperDefinitionItem,
+    pub data_mapper_definition_item: crate::metadata::interactionplatformpilot::DataMapperDefinitionItem,
     #[serde(rename = "DataMaskPolicy", default)]
-    pub data_mask_policy: crate::metadata::datacloud::DataMaskPolicy,
+    pub data_mask_policy: crate::metadata::datamaskuser::DataMaskPolicy,
     #[serde(rename = "DataMaskSettings", default)]
     pub data_mask_settings: crate::settings::org_settings::DataMaskSettings,
     #[serde(rename = "DataObjectBuildOrgTemplate", default)]
@@ -2916,111 +2783,101 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DebugLevel", default)]
     pub debug_level: crate::metadata::apex::DebugLevel,
     #[serde(rename = "PlatformEventSubscriberConfig", default)]
-    pub platform_event_subscriber_config:
-        crate::metadata::platformevents::PlatformEventSubscriberConfig,
+    pub platform_event_subscriber_config: crate::metadata::platformevents::PlatformEventSubscriberConfig,
     #[serde(rename = "PipelineInspMetricConfig", default)]
-    pub pipeline_insp_metric_config: crate::metadata::forecasting::PipelineInspMetricConfig,
+    pub pipeline_insp_metric_config: crate::metadata::mediaanalytics::PipelineInspMetricConfig,
     #[serde(rename = "VirtualVisitConfig", default)]
-    pub virtual_visit_config: crate::metadata::industries::VirtualVisitConfig,
+    pub virtual_visit_config: crate::metadata::einsteindocreader::VirtualVisitConfig,
     #[serde(rename = "MobileSecurityPolicy", default)]
     pub mobile_security_policy: crate::metadata::mobilesecurity::MobileSecurityPolicy,
     #[serde(rename = "LearningAchievementConfig", default)]
-    pub learning_achievement_config: crate::uncategorized::LearningAchievementConfig,
+    pub learning_achievement_config: crate::metadata::educationcloud::LearningAchievementConfig,
     #[serde(rename = "RecordAlertDataSource", default)]
-    pub record_alert_data_source: crate::metadata::recordactions::RecordAlertDataSource,
+    pub record_alert_data_source: crate::metadata::associationengine::RecordAlertDataSource,
     #[serde(rename = "DocumentCategory", default)]
-    pub document_category: crate::metadata::documents::DocumentCategory,
+    pub document_category: crate::metadata::benefitmanagement::DocumentCategory,
     #[serde(rename = "RecAlrtDataSrcExpSetDef", default)]
-    pub rec_alrt_data_src_exp_set_def: crate::metadata::recordactions::RecAlrtDataSrcExpSetDef,
+    pub rec_alrt_data_src_exp_set_def: crate::metadata::associationengine::RecAlrtDataSrcExpSetDef,
     #[serde(rename = "GenOpPlanEligibilityConfig", default)]
-    pub gen_op_plan_eligibility_config: crate::metadata::servicecatalog::GenOpPlanEligibilityConfig,
+    pub gen_op_plan_eligibility_config: crate::metadata::serviceplanner::GenOpPlanEligibilityConfig,
     #[serde(rename = "EmployeeDataSyncProfile", default)]
-    pub employee_data_sync_profile: crate::uncategorized::EmployeeDataSyncProfile,
+    pub employee_data_sync_profile: crate::metadata::employeemanagement::EmployeeDataSyncProfile,
     #[serde(rename = "EmployeeDataSyncField", default)]
-    pub employee_data_sync_field: crate::uncategorized::EmployeeDataSyncField,
+    pub employee_data_sync_field: crate::metadata::employeemanagement::EmployeeDataSyncField,
     #[serde(rename = "RegisteredExternalService", default)]
-    pub registered_external_service: crate::metadata::integration::RegisteredExternalService,
+    pub registered_external_service: crate::metadata::highscaleorders::RegisteredExternalService,
     #[serde(rename = "CustomFieldDisplay", default)]
-    pub custom_field_display: crate::metadata::objects::CustomFieldDisplay,
+    pub custom_field_display: crate::metadata::b2ccommercegmv::CustomFieldDisplay,
     #[serde(rename = "UiPreviewMessageTabDef", default)]
-    pub ui_preview_message_tab_def: crate::metadata::uiconfig::UiPreviewMessageTabDef,
+    pub ui_preview_message_tab_def: crate::metadata::commercebuyermessaging::UiPreviewMessageTabDef,
     #[serde(rename = "AccountingFieldMapping", default)]
-    pub accounting_field_mapping: crate::metadata::fieldmappings::AccountingFieldMapping,
+    pub accounting_field_mapping: crate::metadata::accountingsubledgergrowthedition::AccountingFieldMapping,
     #[serde(rename = "ServiceMgmtKnwlgArtclConfig", default)]
-    pub service_mgmt_knwlg_artcl_config: crate::metadata::servicecloud::ServiceMgmtKnwlgArtclConfig,
+    pub service_mgmt_knwlg_artcl_config: crate::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfig,
     #[serde(rename = "RecordAlertTemplate", default)]
-    pub record_alert_template: crate::metadata::recordactions::RecordAlertTemplate,
+    pub record_alert_template: crate::metadata::associationengine::RecordAlertTemplate,
     #[serde(rename = "RelatedRecordAccessDef", default)]
-    pub related_record_access_def: crate::metadata::relatedrecords::RelatedRecordAccessDef,
+    pub related_record_access_def: crate::metadata::accesspropagation::RelatedRecordAccessDef,
     #[serde(rename = "RelatedRecordAccessFltr", default)]
-    pub related_record_access_fltr: crate::metadata::relatedrecords::RelatedRecordAccessFltr,
+    pub related_record_access_fltr: crate::metadata::accesspropagation::RelatedRecordAccessFltr,
     #[serde(rename = "RelatedRecordAccessMap", default)]
-    pub related_record_access_map: crate::metadata::relatedrecords::RelatedRecordAccessMap,
+    pub related_record_access_map: crate::metadata::accesspropagation::RelatedRecordAccessMap,
     #[serde(rename = "MobSecurityCertPinConfig", default)]
     pub mob_security_cert_pin_config: crate::metadata::mobilesecurity::MobSecurityCertPinConfig,
     #[serde(rename = "ActionableListDefinition", default)]
-    pub actionable_list_definition: crate::metadata::analytics::ActionableListDefinition,
+    pub actionable_list_definition: crate::metadata::consentbannersettings::ActionableListDefinition,
     #[serde(rename = "ActionableListDatasetColumn", default)]
-    pub actionable_list_dataset_column: crate::metadata::analytics::ActionableListDatasetColumn,
+    pub actionable_list_dataset_column: crate::metadata::consentbannersettings::ActionableListDatasetColumn,
     #[serde(rename = "ActionableListMemberStatus", default)]
-    pub actionable_list_member_status: crate::metadata::analytics::ActionableListMemberStatus,
+    pub actionable_list_member_status: crate::metadata::consentbannersettings::ActionableListMemberStatus,
     #[serde(rename = "CareProviderSearchConfig", default)]
-    pub care_provider_search_config: crate::metadata::industries::CareProviderSearchConfig,
+    pub care_provider_search_config: crate::metadata::genaiassessmentquestions::CareProviderSearchConfig,
     #[serde(rename = "CareSystemFieldMapping", default)]
-    pub care_system_field_mapping: crate::metadata::industries::CareSystemFieldMapping,
+    pub care_system_field_mapping: crate::metadata::genaiassessmentquestions::CareSystemFieldMapping,
     #[serde(rename = "CareLimitType", default)]
-    pub care_limit_type: crate::metadata::industries::CareLimitType,
+    pub care_limit_type: crate::metadata::genaiassessmentquestions::CareLimitType,
     #[serde(rename = "AssessmentConfiguration", default)]
     pub assessment_configuration: crate::metadata::assessments::AssessmentConfiguration,
     #[serde(rename = "CareProviderAfflRoleConfig", default)]
-    pub care_provider_affl_role_config: crate::metadata::industries::CareProviderAfflRoleConfig,
+    pub care_provider_affl_role_config: crate::metadata::genaiassessmentquestions::CareProviderAfflRoleConfig,
     #[serde(rename = "PortalDelegablePermissionSet", default)]
-    pub portal_delegable_permission_set: crate::metadata::portals::PortalDelegablePermissionSet,
+    pub portal_delegable_permission_set: crate::metadata::commonprm::PortalDelegablePermissionSet,
     #[serde(rename = "RelatedRecordAssocCriteria", default)]
-    pub related_record_assoc_criteria: crate::metadata::relatedrecords::RelatedRecordAssocCriteria,
+    pub related_record_assoc_criteria: crate::metadata::actionableeventorchestration::RelatedRecordAssocCriteria,
     #[serde(rename = "DocumentCategoryDocumentType", default)]
-    pub document_category_document_type: crate::metadata::documents::DocumentCategoryDocumentType,
+    pub document_category_document_type: crate::metadata::benefitmanagement::DocumentCategoryDocumentType,
     #[serde(rename = "StatisticalDealInsightsSettings", default)]
-    pub statistical_deal_insights_settings:
-        crate::settings::org_settings::StatisticalDealInsightsSettings,
+    pub statistical_deal_insights_settings: crate::settings::org_settings::StatisticalDealInsightsSettings,
     #[serde(rename = "ProductConfiguratorSettings", default)]
-    pub product_configurator_settings: crate::settings::org_settings::ProductConfiguratorSettings,
+    pub product_configurator_settings: crate::metadata::commercerlmsubscription::ProductConfiguratorSettings,
     #[serde(rename = "DataImportManagementSettings", default)]
-    pub data_import_management_settings:
-        crate::settings::org_settings::DataImportManagementSettings,
+    pub data_import_management_settings: crate::settings::org_settings::DataImportManagementSettings,
     #[serde(rename = "UnifiedSalesIntelligenceSettings", default)]
-    pub unified_sales_intelligence_settings:
-        crate::settings::org_settings::UnifiedSalesIntelligenceSettings,
+    pub unified_sales_intelligence_settings: crate::metadata::dealintelligence::UnifiedSalesIntelligenceSettings,
     #[serde(rename = "WorkforceEngagementSettings", default)]
-    pub workforce_engagement_settings: crate::settings::org_settings::WorkforceEngagementSettings,
+    pub workforce_engagement_settings: crate::metadata::serviceworkforcemanagement::WorkforceEngagementSettings,
     #[serde(rename = "ServiceMgmtKnwlgArtclConfigSettings", default)]
-    pub service_mgmt_knwlg_artcl_config_settings:
-        crate::settings::org_settings::ServiceMgmtKnwlgArtclConfigSettings,
+    pub service_mgmt_knwlg_artcl_config_settings: crate::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfigSettings,
     #[serde(rename = "ClaimMgmtFoundationEnabledSettings", default)]
-    pub claim_mgmt_foundation_enabled_settings:
-        crate::settings::org_settings::ClaimMgmtFoundationEnabledSettings,
+    pub claim_mgmt_foundation_enabled_settings: crate::metadata::claimmgmtfoundation::ClaimMgmtFoundationEnabledSettings,
     #[serde(rename = "PaynowStarterUpgradeEnabledSettings", default)]
-    pub paynow_starter_upgrade_enabled_settings:
-        crate::settings::org_settings::PaynowStarterUpgradeEnabledSettings,
+    pub paynow_starter_upgrade_enabled_settings: crate::metadata::easytrialheaderallowed::PaynowStarterUpgradeEnabledSettings,
     #[serde(rename = "EinsteinCopilotSettings", default)]
     pub einstein_copilot_settings: crate::settings::org_settings::EinsteinCopilotSettings,
     #[serde(rename = "MsTeamsAppSettings", default)]
     pub ms_teams_app_settings: crate::settings::org_settings::MsTeamsAppSettings,
     #[serde(rename = "ServiceCloudNotificationOrchestratorSettings", default)]
-    pub service_cloud_notification_orchestrator_settings:
-        crate::settings::org_settings::ServiceCloudNotificationOrchestratorSettings,
+    pub service_cloud_notification_orchestrator_settings: crate::metadata::multichannelnotificationsfeature::ServiceCloudNotificationOrchestratorSettings,
     #[serde(rename = "IndustriesConstraintsSettings", default)]
-    pub industries_constraints_settings:
-        crate::settings::org_settings::IndustriesConstraintsSettings,
+    pub industries_constraints_settings: crate::metadata::commercerlmsubscription::IndustriesConstraintsSettings,
     #[serde(rename = "ServiceItsmChangeManagementSettings", default)]
-    pub service_itsm_change_management_settings:
-        crate::settings::org_settings::ServiceItsmChangeManagementSettings,
+    pub service_itsm_change_management_settings: crate::settings::org_settings::ServiceItsmChangeManagementSettings,
     #[serde(rename = "MediaAdSalesSettings", default)]
-    pub media_ad_sales_settings: crate::settings::org_settings::MediaAdSalesSettings,
+    pub media_ad_sales_settings: crate::metadata::mediacloud::MediaAdSalesSettings,
     #[serde(rename = "IndustriesPricingSettings", default)]
-    pub industries_pricing_settings: crate::settings::org_settings::IndustriesPricingSettings,
+    pub industries_pricing_settings: crate::metadata::brokerage::IndustriesPricingSettings,
     #[serde(rename = "BranchManagementSettings", default)]
-    pub branch_management_settings: crate::settings::org_settings::BranchManagementSettings,
+    pub branch_management_settings: crate::metadata::actionableeventorchestration::BranchManagementSettings,
     #[serde(rename = "DynamicFormsSettings", default)]
     pub dynamic_forms_settings: crate::settings::org_settings::DynamicFormsSettings,
     #[serde(rename = "CodeBuilderSettings", default)]
@@ -3028,66 +2885,57 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ServiceRepAssistantSettings", default)]
     pub service_rep_assistant_settings: crate::settings::org_settings::ServiceRepAssistantSettings,
     #[serde(rename = "IndustriesContextSettings", default)]
-    pub industries_context_settings: crate::settings::org_settings::IndustriesContextSettings,
+    pub industries_context_settings: crate::metadata::actionableeventorchestration::IndustriesContextSettings,
     #[serde(rename = "IndustriesLsCommercialSettings", default)]
-    pub industries_ls_commercial_settings:
-        crate::settings::org_settings::IndustriesLsCommercialSettings,
+    pub industries_ls_commercial_settings: crate::metadata::genaiassessmentquestions::IndustriesLsCommercialSettings,
     #[serde(rename = "IncludeEstTaxInQuoteCPQSettings", default)]
-    pub include_est_tax_in_quote_cpq_settings:
-        crate::settings::org_settings::IncludeEstTaxInQuoteCPQSettings,
+    pub include_est_tax_in_quote_cpq_settings: crate::metadata::commercerlmsubscription::IncludeEstTaxInQuoteCPQSettings,
     #[serde(rename = "ConversationServiceIntegrationSettings", default)]
-    pub conversation_service_integration_settings:
-        crate::settings::org_settings::ConversationServiceIntegrationSettings,
+    pub conversation_service_integration_settings: crate::settings::org_settings::ConversationServiceIntegrationSettings,
     #[serde(rename = "EinsteinAISettings", default)]
-    pub einstein_ai_settings: crate::settings::org_settings::EinsteinAISettings,
+    pub einstein_ai_settings: crate::metadata::agentforceforhealthcloudaddon::EinsteinAISettings,
     #[serde(rename = "IndustriesGamificationSettings", default)]
-    pub industries_gamification_settings:
-        crate::settings::org_settings::IndustriesGamificationSettings,
+    pub industries_gamification_settings: crate::metadata::b2bloyaltymanagement::IndustriesGamificationSettings,
     #[serde(rename = "PlatformEventSettings", default)]
     pub platform_event_settings: crate::settings::org_settings::PlatformEventSettings,
     #[serde(rename = "ReferralManagementSettings", default)]
     pub referral_management_settings: crate::settings::org_settings::ReferralManagementSettings,
     #[serde(rename = "AssociationEngineSettings", default)]
-    pub association_engine_settings: crate::settings::org_settings::AssociationEngineSettings,
+    pub association_engine_settings: crate::metadata::actionableeventorchestration::AssociationEngineSettings,
     #[serde(rename = "SecurityHubSettings", default)]
     pub security_hub_settings: crate::settings::org_settings::SecurityHubSettings,
     #[serde(rename = "IndustriesUsageSettings", default)]
-    pub industries_usage_settings: crate::settings::org_settings::IndustriesUsageSettings,
+    pub industries_usage_settings: crate::metadata::insurancebrokerage::IndustriesUsageSettings,
     #[serde(rename = "MediaAgentSettings", default)]
-    pub media_agent_settings: crate::settings::org_settings::MediaAgentSettings,
+    pub media_agent_settings: crate::metadata::mediacloud::MediaAgentSettings,
     #[serde(rename = "OrgSettings", default)]
     pub org_settings: crate::settings::org_settings::OrgSettings,
     #[serde(rename = "AgentforceForDevelopersSettings", default)]
-    pub agentforce_for_developers_settings:
-        crate::settings::org_settings::AgentforceForDevelopersSettings,
+    pub agentforce_for_developers_settings: crate::settings::org_settings::AgentforceForDevelopersSettings,
     #[serde(rename = "IncludeEstTaxInQuoteSettings", default)]
-    pub include_est_tax_in_quote_settings:
-        crate::settings::org_settings::IncludeEstTaxInQuoteSettings,
+    pub include_est_tax_in_quote_settings: crate::metadata::revsubscriptionmanagement::IncludeEstTaxInQuoteSettings,
     #[serde(rename = "SalesDealAgentSettings", default)]
-    pub sales_deal_agent_settings: crate::settings::org_settings::SalesDealAgentSettings,
+    pub sales_deal_agent_settings: crate::metadata::salesaccountmanagement::SalesDealAgentSettings,
     #[serde(rename = "ReferralMarketingSettings", default)]
-    pub referral_marketing_settings: crate::settings::org_settings::ReferralMarketingSettings,
+    pub referral_marketing_settings: crate::metadata::referralmarketing::ReferralMarketingSettings,
     #[serde(rename = "SequenceServiceSettings", default)]
-    pub sequence_service_settings: crate::settings::org_settings::SequenceServiceSettings,
+    pub sequence_service_settings: crate::metadata::billingadvanced::SequenceServiceSettings,
     #[serde(rename = "AccountPlanSettings", default)]
-    pub account_plan_settings: crate::settings::org_settings::AccountPlanSettings,
+    pub account_plan_settings: crate::metadata::accountplans::AccountPlanSettings,
     #[serde(rename = "AgentPlatformSettings", default)]
     pub agent_platform_settings: crate::settings::org_settings::AgentPlatformSettings,
     #[serde(rename = "PaymentsManagementEnabledSettings", default)]
-    pub payments_management_enabled_settings:
-        crate::settings::org_settings::PaymentsManagementEnabledSettings,
+    pub payments_management_enabled_settings: crate::settings::org_settings::PaymentsManagementEnabledSettings,
     #[serde(rename = "BrandKitSettings", default)]
-    pub brand_kit_settings: crate::settings::org_settings::BrandKitSettings,
+    pub brand_kit_settings: crate::metadata::brandkit::BrandKitSettings,
     #[serde(rename = "AgentforceAccountManagementSettings", default)]
-    pub agentforce_account_management_settings:
-        crate::settings::org_settings::AgentforceAccountManagementSettings,
+    pub agentforce_account_management_settings: crate::metadata::salesaccountmanagement::AgentforceAccountManagementSettings,
     #[serde(rename = "EinsteinGptSettings", default)]
-    pub einstein_gpt_settings: crate::settings::org_settings::EinsteinGptSettings,
+    pub einstein_gpt_settings: crate::metadata::agentforceforhealthcloudaddon::EinsteinGptSettings,
     #[serde(rename = "PlatformWebIdeSettings", default)]
     pub platform_web_ide_settings: crate::settings::org_settings::PlatformWebIdeSettings,
     #[serde(rename = "ServiceAIRecommendationsSettings", default)]
-    pub service_ai_recommendations_settings:
-        crate::settings::org_settings::ServiceAIRecommendationsSettings,
+    pub service_ai_recommendations_settings: crate::settings::org_settings::ServiceAIRecommendationsSettings,
     #[serde(rename = "InsuranceUnderwriterSettings", default)]
     pub insurance_underwriter_settings: crate::settings::org_settings::InsuranceUnderwriterSettings,
     #[serde(rename = "PlatformSlackSettings", default)]
@@ -3095,34 +2943,31 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MissionforceSettings", default)]
     pub missionforce_settings: crate::settings::org_settings::MissionforceSettings,
     #[serde(rename = "RevenueManagementSettings", default)]
-    pub revenue_management_settings: crate::settings::org_settings::RevenueManagementSettings,
+    pub revenue_management_settings: crate::metadata::commercerlmsubscription::RevenueManagementSettings,
     #[serde(rename = "KnowledgeGenerationSettings", default)]
     pub knowledge_generation_settings: crate::settings::org_settings::KnowledgeGenerationSettings,
     #[serde(rename = "DynamicFulfillmentOrchestratorSettings", default)]
-    pub dynamic_fulfillment_orchestrator_settings:
-        crate::settings::org_settings::DynamicFulfillmentOrchestratorSettings,
+    pub dynamic_fulfillment_orchestrator_settings: crate::metadata::commercerlmsubscription::DynamicFulfillmentOrchestratorSettings,
     #[serde(rename = "MailMergeSettings", default)]
     pub mail_merge_settings: crate::settings::org_settings::MailMergeSettings,
     #[serde(rename = "AccountingSettings", default)]
-    pub accounting_settings: crate::settings::org_settings::AccountingSettings,
+    pub accounting_settings: crate::metadata::accountingsubledgergrowthedition::AccountingSettings,
     #[serde(rename = "CollectionsDashboardSettings", default)]
-    pub collections_dashboard_settings: crate::settings::org_settings::CollectionsDashboardSettings,
+    pub collections_dashboard_settings: crate::metadata::revsubscriptionmanagement::CollectionsDashboardSettings,
     #[serde(rename = "SetupCopilotSettings", default)]
     pub setup_copilot_settings: crate::settings::org_settings::SetupCopilotSettings,
     #[serde(rename = "InvLatePymntRiskCalcSettings", default)]
-    pub inv_late_pymnt_risk_calc_settings:
-        crate::settings::org_settings::InvLatePymntRiskCalcSettings,
+    pub inv_late_pymnt_risk_calc_settings: crate::metadata::revsubscriptionmanagement::InvLatePymntRiskCalcSettings,
     #[serde(rename = "ThunderbirdVoiceSettings", default)]
     pub thunderbird_voice_settings: crate::settings::org_settings::ThunderbirdVoiceSettings,
     #[serde(rename = "ServiceProcessSettings", default)]
-    pub service_process_settings: crate::settings::org_settings::ServiceProcessSettings,
+    pub service_process_settings: crate::metadata::b2cloyaltymanagementplus::ServiceProcessSettings,
     #[serde(rename = "MCETransformationsSettings", default)]
     pub mce_transformations_settings: crate::settings::org_settings::MCETransformationsSettings,
     #[serde(rename = "SalesCloudSurfacesSettings", default)]
     pub sales_cloud_surfaces_settings: crate::settings::org_settings::SalesCloudSurfacesSettings,
     #[serde(rename = "SceGlobalModelOptOutSettings", default)]
-    pub sce_global_model_opt_out_settings:
-        crate::settings::org_settings::SceGlobalModelOptOutSettings,
+    pub sce_global_model_opt_out_settings: crate::settings::org_settings::SceGlobalModelOptOutSettings,
     #[serde(rename = "AdminSuccessSettings", default)]
     pub admin_success_settings: crate::settings::org_settings::AdminSuccessSettings,
     #[serde(rename = "SandboxSettings", default)]
@@ -3132,15 +2977,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DxGlobalTermsSettings", default)]
     pub dx_global_terms_settings: crate::settings::org_settings::DxGlobalTermsSettings,
     #[serde(rename = "RebateAndAccrualMgmtAdvncdSettings", default)]
-    pub rebate_and_accrual_mgmt_advncd_settings:
-        crate::settings::org_settings::RebateAndAccrualMgmtAdvncdSettings,
+    pub rebate_and_accrual_mgmt_advncd_settings: crate::metadata::rebateandaccrualmgmtadvncd::RebateAndAccrualMgmtAdvncdSettings,
     #[serde(rename = "InterestTaggingSettings", default)]
-    pub interest_tagging_settings: crate::settings::org_settings::InterestTaggingSettings,
+    pub interest_tagging_settings: crate::metadata::actionableeventorchestration::InterestTaggingSettings,
     #[serde(rename = "DCOpportunityScoringSettings", default)]
-    pub dc_opportunity_scoring_settings:
-        crate::settings::org_settings::DCOpportunityScoringSettings,
+    pub dc_opportunity_scoring_settings: crate::settings::org_settings::DCOpportunityScoringSettings,
     #[serde(rename = "IndustriesRatingSettings", default)]
-    pub industries_rating_settings: crate::settings::org_settings::IndustriesRatingSettings,
+    pub industries_rating_settings: crate::metadata::commercerlmsubscription::IndustriesRatingSettings,
     #[serde(rename = "EvfSettings", default)]
     pub evf_settings: crate::settings::org_settings::EvfSettings,
     #[serde(rename = "SecurityAgentSettings", default)]
@@ -3154,55 +2997,49 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DevHubSettings", default)]
     pub dev_hub_settings: crate::settings::org_settings::DevHubSettings,
     #[serde(rename = "IndustriesLoyaltySettings", default)]
-    pub industries_loyalty_settings: crate::settings::org_settings::IndustriesLoyaltySettings,
+    pub industries_loyalty_settings: crate::metadata::b2bloyaltymanagement::IndustriesLoyaltySettings,
     #[serde(rename = "Web3Settings", default)]
-    pub web_3_settings: crate::settings::org_settings::Web3Settings,
+    pub web_3_settings: crate::metadata::nftcloudentities::Web3Settings,
     #[serde(rename = "IndustriesUnifiedPromotionsSettings", default)]
-    pub industries_unified_promotions_settings:
-        crate::settings::org_settings::IndustriesUnifiedPromotionsSettings,
+    pub industries_unified_promotions_settings: crate::metadata::globalpromotionsmgmtbasic::IndustriesUnifiedPromotionsSettings,
     #[serde(rename = "AppAnalyticsSettings", default)]
     pub app_analytics_settings: crate::settings::org_settings::AppAnalyticsSettings,
     #[serde(rename = "TmfOutboundNotificationSettings", default)]
-    pub tmf_outbound_notification_settings:
-        crate::settings::org_settings::TmfOutboundNotificationSettings,
+    pub tmf_outbound_notification_settings: crate::metadata::commscloud::TmfOutboundNotificationSettings,
     #[serde(rename = "MapsAndLocationSettings", default)]
     pub maps_and_location_settings: crate::settings::org_settings::MapsAndLocationSettings,
     #[serde(rename = "LargeQuotesandOrdersForRlmSettings", default)]
-    pub large_quotesand_orders_for_rlm_settings:
-        crate::settings::org_settings::LargeQuotesandOrdersForRlmSettings,
+    pub large_quotesand_orders_for_rlm_settings: crate::metadata::commercerlmsubscription::LargeQuotesandOrdersForRlmSettings,
     #[serde(rename = "OnlineSalesSettings", default)]
     pub online_sales_settings: crate::settings::org_settings::OnlineSalesSettings,
     #[serde(rename = "DelegateAccessDataSet", default)]
-    pub delegate_access_data_set: crate::metadata::delegateaccess::DelegateAccessDataSet,
+    pub delegate_access_data_set: crate::metadata::educationcloud::DelegateAccessDataSet,
     #[serde(rename = "DelegateAccessDef", default)]
-    pub delegate_access_def: crate::metadata::delegateaccess::DelegateAccessDef,
+    pub delegate_access_def: crate::metadata::educationcloud::DelegateAccessDef,
     #[serde(rename = "DelegateAccsDataSetObj", default)]
-    pub delegate_accs_data_set_obj: crate::metadata::delegateaccess::DelegateAccsDataSetObj,
+    pub delegate_accs_data_set_obj: crate::metadata::educationcloud::DelegateAccsDataSetObj,
     #[serde(rename = "DelegateGroup", default)]
     pub delegate_group: crate::metadata::delegateaccess::DelegateGroup,
     #[serde(rename = "DeploymentSettings", default)]
     pub deployment_settings: crate::settings::org_settings::DeploymentSettings,
     #[serde(rename = "DgtAssetMgmtProvider", default)]
-    pub dgt_asset_mgmt_provider: crate::uncategorized::DgtAssetMgmtProvider,
+    pub dgt_asset_mgmt_provider: crate::metadata::digitalassetmanagement::DgtAssetMgmtProvider,
     #[serde(rename = "DgtAssetMgmtPrvdLghtCpnt", default)]
-    pub dgt_asset_mgmt_prvd_lght_cpnt: crate::uncategorized::DgtAssetMgmtPrvdLghtCpnt,
+    pub dgt_asset_mgmt_prvd_lght_cpnt: crate::metadata::digitalassetmanagement::DgtAssetMgmtPrvdLghtCpnt,
     #[serde(rename = "DictionariesSettings", default)]
-    pub dictionaries_settings: crate::settings::org_settings::DictionariesSettings,
+    pub dictionaries_settings: crate::metadata::fslmpsettingsdeployment::DictionariesSettings,
     #[serde(rename = "Dictionary", default)]
-    pub dictionary: crate::settings::org_settings::Dictionary,
+    pub dictionary: crate::metadata::fslmpsettingsdeployment::Dictionary,
     #[serde(rename = "DigitalExperienceBundle", default)]
     pub digital_experience_bundle: crate::metadata::digitalexperience::DigitalExperienceBundle,
     #[serde(rename = "DigitalExperienceFolderShares", default)]
-    pub digital_experience_folder_shares:
-        crate::metadata::digitalexperience::DigitalExperienceFolderShares,
+    pub digital_experience_folder_shares: crate::metadata::digitalexperience::DigitalExperienceFolderShares,
     #[serde(rename = "DigitalExperienceFolderShare", default)]
-    pub digital_experience_folder_share:
-        crate::metadata::digitalexperience::DigitalExperienceFolderShare,
+    pub digital_experience_folder_share: crate::metadata::digitalexperience::DigitalExperienceFolderShare,
     #[serde(rename = "SharedWith", default)]
     pub shared_with: crate::metadata::digitalexperience::SharedWith,
     #[serde(rename = "DigitalExperienceModuleCollection", default)]
-    pub digital_experience_module_collection:
-        crate::metadata::digitalexperience::DigitalExperienceModuleCollection,
+    pub digital_experience_module_collection: crate::metadata::digitalexperience::DigitalExperienceModuleCollection,
     #[serde(rename = "DigitalExperienceModule", default)]
     pub digital_experience_module: crate::metadata::digitalexperience::DigitalExperienceModule,
     #[serde(rename = "DigitalExperience", default)]
@@ -3218,7 +3055,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ApexTrigger", default)]
     pub apex_trigger: crate::metadata::apex::ApexTrigger,
     #[serde(rename = "Certificate", default)]
-    pub certificate: crate::uncategorized::Certificate,
+    pub certificate: crate::metadata::identity::Certificate,
     #[serde(rename = "ContentAsset", default)]
     pub content_asset: crate::metadata::documents::ContentAsset,
     #[serde(rename = "ContentAssetRelationships", default)]
@@ -3232,29 +3069,29 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DataWeaveResource", default)]
     pub data_weave_resource: crate::metadata::datacloud::DataWeaveResource,
     #[serde(rename = "DiscoveryAIModel", default)]
-    pub discovery_ai_model: crate::metadata::discovery::DiscoveryAIModel,
+    pub discovery_ai_model: crate::metadata::cganalytics::DiscoveryAIModel,
     #[serde(rename = "DiscoveryModelField", default)]
-    pub discovery_model_field: crate::metadata::discovery::DiscoveryModelField,
+    pub discovery_model_field: crate::metadata::cganalytics::DiscoveryModelField,
     #[serde(rename = "DiscoveryModelTransform", default)]
-    pub discovery_model_transform: crate::metadata::discovery::DiscoveryModelTransform,
+    pub discovery_model_transform: crate::metadata::cganalytics::DiscoveryModelTransform,
     #[serde(rename = "DiscoveryStory", default)]
-    pub discovery_story: crate::metadata::discovery::DiscoveryStory,
+    pub discovery_story: crate::metadata::cganalytics::DiscoveryStory,
     #[serde(rename = "DiscoveryStoryOutcome", default)]
-    pub discovery_story_outcome: crate::metadata::discovery::DiscoveryStoryOutcome,
+    pub discovery_story_outcome: crate::metadata::cganalytics::DiscoveryStoryOutcome,
     #[serde(rename = "Document", default)]
     pub document: crate::metadata::documents::Document,
     #[serde(rename = "EclairGeoData", default)]
-    pub eclair_geo_data: crate::uncategorized::EclairGeoData,
+    pub eclair_geo_data: crate::metadata::visualization::EclairGeoData,
     #[serde(rename = "EclairMap", default)]
-    pub eclair_map: crate::uncategorized::EclairMap,
+    pub eclair_map: crate::metadata::visualization::EclairMap,
     #[serde(rename = "EmailTemplate", default)]
     pub email_template: crate::metadata::email::EmailTemplate,
     #[serde(rename = "Attachment", default)]
     pub attachment: crate::metadata::email::Attachment,
     #[serde(rename = "FieldServiceMobileExtension", default)]
-    pub field_service_mobile_extension: crate::metadata::scheduling::FieldServiceMobileExtension,
+    pub field_service_mobile_extension: crate::metadata::fieldservicemobileextension::FieldServiceMobileExtension,
     #[serde(rename = "InboundCertificate")]
-    pub inbound_certificate: crate::metadata::networksecurity::InboundCertificate,
+    pub inbound_certificate: crate::metadata::mutualauthentication::InboundCertificate,
     #[serde(rename = "NetworkBranding", default)]
     pub network_branding: crate::metadata::experience::NetworkBranding,
     #[serde(rename = "Orchestration", default)]
@@ -3266,7 +3103,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "StaticResource", default)]
     pub static_resource: crate::metadata::apex::StaticResource,
     #[serde(rename = "UiPlugin", default)]
-    pub ui_plugin: crate::metadata::uiconfig::UiPlugin,
+    pub ui_plugin: crate::metadata::uiplugin::UiPlugin,
     #[serde(rename = "UserAuthCertificate", default)]
     pub user_auth_certificate: crate::metadata::useraccess::UserAuthCertificate,
     #[serde(rename = "WaveDashboard", default)]
@@ -3284,24 +3121,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DiscoSettings", default)]
     pub disco_settings: crate::settings::org_settings::DiscoSettings,
     #[serde(rename = "DiscoveryGoal", default)]
-    pub discovery_goal: crate::metadata::discovery::DiscoveryGoal,
+    pub discovery_goal: crate::metadata::cganalytics::DiscoveryGoal,
     #[serde(rename = "DiscoveryDeployedModel", default)]
-    pub discovery_deployed_model: crate::metadata::discovery::DiscoveryDeployedModel,
+    pub discovery_deployed_model: crate::metadata::cganalytics::DiscoveryDeployedModel,
     #[serde(rename = "DiscoveryFieldMap", default)]
-    pub discovery_field_map: crate::metadata::discovery::DiscoveryFieldMap,
+    pub discovery_field_map: crate::metadata::cganalytics::DiscoveryFieldMap,
     #[serde(rename = "DiscoveryFilter", default)]
-    pub discovery_filter: crate::metadata::discovery::DiscoveryFilter,
+    pub discovery_filter: crate::metadata::cganalytics::DiscoveryFilter,
     #[serde(rename = "DiscoveryFilterValue", default)]
-    pub discovery_filter_value: crate::metadata::discovery::DiscoveryFilterValue,
+    pub discovery_filter_value: crate::metadata::cganalytics::DiscoveryFilterValue,
     #[serde(rename = "DiscoveryPrescribableField", default)]
-    pub discovery_prescribable_field: crate::metadata::discovery::DiscoveryPrescribableField,
+    pub discovery_prescribable_field: crate::metadata::cganalytics::DiscoveryPrescribableField,
     #[serde(rename = "DiscoveryCustomPrescribableFieldDefinition", default)]
-    pub discovery_custom_prescribable_field_definition:
-        crate::metadata::discovery::DiscoveryCustomPrescribableFieldDefinition,
+    pub discovery_custom_prescribable_field_definition: crate::metadata::cganalytics::DiscoveryCustomPrescribableFieldDefinition,
     #[serde(rename = "DiscoveryModelCard", default)]
-    pub discovery_model_card: crate::metadata::discovery::DiscoveryModelCard,
+    pub discovery_model_card: crate::metadata::cganalytics::DiscoveryModelCard,
     #[serde(rename = "DiscoveryGoalOutcome", default)]
-    pub discovery_goal_outcome: crate::metadata::discovery::DiscoveryGoalOutcome,
+    pub discovery_goal_outcome: crate::metadata::cganalytics::DiscoveryGoalOutcome,
     #[serde(rename = "DiscoverySettings", default)]
     pub discovery_settings: crate::settings::org_settings::DiscoverySettings,
     #[serde(rename = "DocProcDefinition", default)]
@@ -3311,19 +3147,19 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DocumentChecklistSettings", default)]
     pub document_checklist_settings: crate::settings::org_settings::DocumentChecklistSettings,
     #[serde(rename = "DocumentExtractionDef", default)]
-    pub document_extraction_def: crate::metadata::documents::DocumentExtractionDef,
+    pub document_extraction_def: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDef,
     #[serde(rename = "DocumentExtractionDefVer", default)]
-    pub document_extraction_def_ver: crate::metadata::documents::DocumentExtractionDefVer,
+    pub document_extraction_def_ver: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefVer,
     #[serde(rename = "DocumentExtractionDefStep", default)]
-    pub document_extraction_def_step: crate::metadata::documents::DocumentExtractionDefStep,
+    pub document_extraction_def_step: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefStep,
     #[serde(rename = "DocumentExtrctDefProcFldr", default)]
-    pub document_extrct_def_proc_fldr: crate::metadata::documents::DocumentExtrctDefProcFldr,
+    pub document_extrct_def_proc_fldr: crate::metadata::agentforceforhealthcloudaddon::DocumentExtrctDefProcFldr,
     #[serde(rename = "DocumentType", default)]
-    pub document_type: crate::metadata::documents::DocumentType,
+    pub document_type: crate::metadata::actionableeventorchestration::DocumentType,
     #[serde(rename = "DripFeedConfigSettings", default)]
-    pub drip_feed_config_settings: crate::settings::org_settings::DripFeedConfigSettings,
+    pub drip_feed_config_settings: crate::metadata::fslmpsettingsdeployment::DripFeedConfigSettings,
     #[serde(rename = "DsarPolicy", default)]
-    pub dsar_policy: crate::uncategorized::DsarPolicy,
+    pub dsar_policy: crate::metadata::dataprivacy::DsarPolicy,
     #[serde(rename = "DuplicateRule", default)]
     pub duplicate_rule: crate::metadata::automation::DuplicateRule,
     #[serde(rename = "DuplicateRuleFilter", default)]
@@ -3335,31 +3171,31 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ObjectMappingField", default)]
     pub object_mapping_field: crate::common::ObjectMappingField,
     #[serde(rename = "DynamicGanttSettings", default)]
-    pub dynamic_gantt_settings: crate::settings::org_settings::DynamicGanttSettings,
+    pub dynamic_gantt_settings: crate::metadata::fslmpsettingsdeployment::DynamicGanttSettings,
     #[serde(rename = "DynamicGantt", default)]
-    pub dynamic_gantt: crate::settings::org_settings::DynamicGantt,
+    pub dynamic_gantt: crate::metadata::fslmpsettingsdeployment::DynamicGantt,
     #[serde(rename = "DynamicUiCardDefinition", default)]
-    pub dynamic_ui_card_definition: crate::uncategorized::DynamicUiCardDefinition,
+    pub dynamic_ui_card_definition: crate::metadata::uiconfig::DynamicUiCardDefinition,
     #[serde(rename = "DynamicUiCardVersion", default)]
-    pub dynamic_ui_card_version: crate::uncategorized::DynamicUiCardVersion,
+    pub dynamic_ui_card_version: crate::metadata::uiconfig::DynamicUiCardVersion,
     #[serde(rename = "DynamicUiCardDataSource", default)]
-    pub dynamic_ui_card_data_source: crate::uncategorized::DynamicUiCardDataSource,
+    pub dynamic_ui_card_data_source: crate::metadata::uiconfig::DynamicUiCardDataSource,
     #[serde(rename = "DynamicUiCardElementDef", default)]
-    pub dynamic_ui_card_element_def: crate::uncategorized::DynamicUiCardElementDef,
+    pub dynamic_ui_card_element_def: crate::metadata::uiconfig::DynamicUiCardElementDef,
     #[serde(rename = "DynUiCardElmntActionDef", default)]
-    pub dyn_ui_card_elmnt_action_def: crate::uncategorized::DynUiCardElmntActionDef,
+    pub dyn_ui_card_elmnt_action_def: crate::metadata::uiconfig::DynUiCardElmntActionDef,
     #[serde(rename = "DynUiCardElmntActnDtasrc", default)]
-    pub dyn_ui_card_elmnt_actn_dtasrc: crate::uncategorized::DynUiCardElmntActnDtasrc,
+    pub dyn_ui_card_elmnt_actn_dtasrc: crate::metadata::uiconfig::DynUiCardElmntActnDtasrc,
     #[serde(rename = "DynamicUiCardEventDef", default)]
-    pub dynamic_ui_card_event_def: crate::uncategorized::DynamicUiCardEventDef,
+    pub dynamic_ui_card_event_def: crate::metadata::uiconfig::DynamicUiCardEventDef,
     #[serde(rename = "DynUiCardEventActionDef", default)]
-    pub dyn_ui_card_event_action_def: crate::uncategorized::DynUiCardEventActionDef,
+    pub dyn_ui_card_event_action_def: crate::metadata::uiconfig::DynUiCardEventActionDef,
     #[serde(rename = "DynUiCardEvntActionDtasrc", default)]
-    pub dyn_ui_card_evnt_action_dtasrc: crate::uncategorized::DynUiCardEvntActionDtasrc,
+    pub dyn_ui_card_evnt_action_dtasrc: crate::metadata::uiconfig::DynUiCardEvntActionDtasrc,
     #[serde(rename = "DynamicUiCardTarget", default)]
-    pub dynamic_ui_card_target: crate::uncategorized::DynamicUiCardTarget,
+    pub dynamic_ui_card_target: crate::metadata::uiconfig::DynamicUiCardTarget,
     #[serde(rename = "DynamicUiCardVariable", default)]
-    pub dynamic_ui_card_variable: crate::uncategorized::DynamicUiCardVariable,
+    pub dynamic_ui_card_variable: crate::metadata::uiconfig::DynamicUiCardVariable,
     #[serde(rename = "EACSettings", default)]
     pub eac_settings: crate::settings::org_settings::EACSettings,
     #[serde(rename = "EasyFreemiumSettings", default)]
@@ -3367,18 +3203,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EasySuitesInvoicingSettings", default)]
     pub easy_suites_invoicing_settings: crate::settings::org_settings::EasySuitesInvoicingSettings,
     #[serde(rename = "EinsteinAgentSettings", default)]
-    pub einstein_agent_settings: crate::settings::org_settings::EinsteinAgentSettings,
+    pub einstein_agent_settings: crate::metadata::caseclassification::EinsteinAgentSettings,
     #[serde(rename = "EinsteinAssistantSettings", default)]
-    pub einstein_assistant_settings: crate::settings::org_settings::EinsteinAssistantSettings,
+    pub einstein_assistant_settings: crate::metadata::einsteinassistant::EinsteinAssistantSettings,
     #[serde(rename = "EinsteinDealInsightsSettings", default)]
-    pub einstein_deal_insights_settings:
-        crate::settings::org_settings::EinsteinDealInsightsSettings,
+    pub einstein_deal_insights_settings: crate::metadata::chatbot::EinsteinDealInsightsSettings,
     #[serde(rename = "EinsteinDocumentCaptureSettings", default)]
-    pub einstein_document_capture_settings:
-        crate::settings::org_settings::EinsteinDocumentCaptureSettings,
+    pub einstein_document_capture_settings: crate::settings::org_settings::EinsteinDocumentCaptureSettings,
     #[serde(rename = "EinsteinGPTSalesEmailsSettings", default)]
-    pub einstein_gpt_sales_emails_settings:
-        crate::settings::org_settings::EinsteinGPTSalesEmailsSettings,
+    pub einstein_gpt_sales_emails_settings: crate::settings::org_settings::EinsteinGPTSalesEmailsSettings,
     #[serde(rename = "EmailAdministrationSettings", default)]
     pub email_administration_settings: crate::settings::org_settings::EmailAdministrationSettings,
     #[serde(rename = "EmailAuthorizationSettings", default)]
@@ -3396,11 +3229,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EmbeddedServiceConfig", default)]
     pub embedded_service_config: crate::metadata::servicecloud::EmbeddedServiceConfig,
     #[serde(rename = "EmbeddedServiceAppointmentSettings", default)]
-    pub embedded_service_appointment_settings:
-        crate::metadata::servicecloud::EmbeddedServiceAppointmentSettings,
+    pub embedded_service_appointment_settings: crate::metadata::servicecloud::EmbeddedServiceAppointmentSettings,
     #[serde(rename = "EmbeddedServiceCustomComponent", default)]
-    pub embedded_service_custom_component:
-        crate::metadata::servicecloud::EmbeddedServiceCustomComponent,
+    pub embedded_service_custom_component: crate::metadata::servicecloud::EmbeddedServiceCustomComponent,
     #[serde(rename = "EmbeddedServiceCustomization", default)]
     pub embedded_service_customization: crate::common::EmbeddedServiceCustomization,
     #[serde(rename = "EmbeddedServiceResource", default)]
@@ -3418,21 +3249,19 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EmbeddedServiceLayoutRule", default)]
     pub embedded_service_layout_rule: crate::metadata::servicecloud::EmbeddedServiceLayoutRule,
     #[serde(rename = "EmbeddedServiceMessagingChannel", default)]
-    pub embedded_service_messaging_channel:
-        crate::metadata::servicecloud::EmbeddedServiceMessagingChannel,
+    pub embedded_service_messaging_channel: crate::metadata::servicecloud::EmbeddedServiceMessagingChannel,
     #[serde(rename = "EmbdMsgChannelInvitationCondition", default)]
-    pub embd_msg_channel_invitation_condition:
-        crate::metadata::servicecloud::EmbdMsgChannelInvitationCondition,
+    pub embd_msg_channel_invitation_condition: crate::metadata::servicecloud::EmbdMsgChannelInvitationCondition,
     #[serde(rename = "EmbeddedServiceLiveAgent", default)]
-    pub embedded_service_live_agent: crate::metadata::servicecloud::EmbeddedServiceLiveAgent,
+    pub embedded_service_live_agent: crate::metadata::liveagent::EmbeddedServiceLiveAgent,
     #[serde(rename = "EmbeddedServiceQuickAction", default)]
-    pub embedded_service_quick_action: crate::metadata::servicecloud::EmbeddedServiceQuickAction,
+    pub embedded_service_quick_action: crate::metadata::liveagent::EmbeddedServiceQuickAction,
     #[serde(rename = "EmbeddedServiceMenuSettings", default)]
     pub embedded_service_menu_settings: crate::settings::org_settings::EmbeddedServiceMenuSettings,
     #[serde(rename = "EmbeddedServiceMenuItem", default)]
     pub embedded_service_menu_item: crate::settings::org_settings::EmbeddedServiceMenuItem,
     #[serde(rename = "EmergencySettings", default)]
-    pub emergency_settings: crate::settings::org_settings::EmergencySettings,
+    pub emergency_settings: crate::metadata::fslmpsettingsdeployment::EmergencySettings,
     #[serde(rename = "EmpSvcInvocableActionDef", default)]
     pub emp_svc_invocable_action_def: crate::metadata::invocable::EmpSvcInvocableActionDef,
     #[serde(rename = "EmployeeFieldAccessSettings", default)]
@@ -3442,7 +3271,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EncryptionKeySettings", default)]
     pub encryption_key_settings: crate::settings::org_settings::EncryptionKeySettings,
     #[serde(rename = "EngmtChannelTypeConfig", default)]
-    pub engmt_channel_type_config: crate::uncategorized::EngmtChannelTypeConfig,
+    pub engmt_channel_type_config: crate::metadata::channels::EngmtChannelTypeConfig,
     #[serde(rename = "EnhancedNotesSettings", default)]
     pub enhanced_notes_settings: crate::settings::org_settings::EnhancedNotesSettings,
     #[serde(rename = "EnterpriseApiSettings", default)]
@@ -3452,15 +3281,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EntitlementRule", default)]
     pub entitlement_rule: crate::metadata::servicecloud::EntitlementRule,
     #[serde(rename = "EntitlementProcessMilestoneItem", default)]
-    pub entitlement_process_milestone_item:
-        crate::metadata::servicecloud::EntitlementProcessMilestoneItem,
+    pub entitlement_process_milestone_item: crate::metadata::servicecloud::EntitlementProcessMilestoneItem,
     #[serde(rename = "MilestoneCompletionCriteria", default)]
     pub milestone_completion_criteria: crate::metadata::servicecloud::MilestoneCompletionCriteria,
     #[serde(rename = "MilestonePauseCriteria", default)]
     pub milestone_pause_criteria: crate::metadata::servicecloud::MilestonePauseCriteria,
     #[serde(rename = "EntitlementProcessMilestoneTimeTrigger", default)]
-    pub entitlement_process_milestone_time_trigger:
-        crate::metadata::servicecloud::EntitlementProcessMilestoneTimeTrigger,
+    pub entitlement_process_milestone_time_trigger: crate::metadata::servicecloud::EntitlementProcessMilestoneTimeTrigger,
     #[serde(rename = "EntitlementSettings", default)]
     pub entitlement_settings: crate::settings::org_settings::EntitlementSettings,
     #[serde(rename = "EntitlementTemplate", default)]
@@ -3472,9 +3299,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EssentialsSettings", default)]
     pub essentials_settings: crate::settings::org_settings::EssentialsSettings,
     #[serde(rename = "EventLogObjectSettings", default)]
-    pub event_log_object_settings: crate::settings::org_settings::EventLogObjectSettings,
+    pub event_log_object_settings: crate::metadata::eventlogfile::EventLogObjectSettings,
     #[serde(rename = "EventLogObject", default)]
-    pub event_log_object: crate::settings::org_settings::EventLogObject,
+    pub event_log_object: crate::metadata::eventlogfile::EventLogObject,
     #[serde(rename = "EventRelayConfig", default)]
     pub event_relay_config: crate::metadata::integration::EventRelayConfig,
     #[serde(rename = "EventSettings", default)]
@@ -3482,11 +3309,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "EvidenceMgmtSettings", default)]
     pub evidence_mgmt_settings: crate::settings::org_settings::EvidenceMgmtSettings,
     #[serde(rename = "ExperienceBundle", default)]
-    pub experience_bundle: crate::metadata::experience::ExperienceBundle,
+    pub experience_bundle: crate::metadata::communities::ExperienceBundle,
     #[serde(rename = "ExperienceResources", default)]
-    pub experience_resources: crate::metadata::experience::ExperienceResources,
+    pub experience_resources: crate::metadata::communities::ExperienceResources,
     #[serde(rename = "ExperienceResource", default)]
-    pub experience_resource: crate::metadata::experience::ExperienceResource,
+    pub experience_resource: crate::metadata::communities::ExperienceResource,
     #[serde(rename = "ExperienceBundleSettings", default)]
     pub experience_bundle_settings: crate::settings::org_settings::ExperienceBundleSettings,
     #[serde(rename = "ExperienceContainer", default)]
@@ -3494,8 +3321,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ExperiencePropertyTypeBundle", default)]
     pub experience_property_type_bundle: crate::metadata::experience::ExperiencePropertyTypeBundle,
     #[serde(rename = "ExperiencePropertyTypeBundleResource", default)]
-    pub experience_property_type_bundle_resource:
-        crate::metadata::experience::ExperiencePropertyTypeBundleResource,
+    pub experience_property_type_bundle_resource: crate::metadata::experience::ExperiencePropertyTypeBundleResource,
     #[serde(rename = "ExtConvParticipantIntegDef", default)]
     pub ext_conv_participant_integ_def: crate::metadata::messaging::ExtConvParticipantIntegDef,
     #[serde(rename = "ExternalConversationBotDef", default)]
@@ -3505,11 +3331,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ExtDataTranObjectTemplate", default)]
     pub ext_data_tran_object_template: crate::metadata::datacloud::ExtDataTranObjectTemplate,
     #[serde(rename = "ExternalAuthIdentityProvider", default)]
-    pub external_auth_identity_provider:
-        crate::metadata::externalapps::ExternalAuthIdentityProvider,
+    pub external_auth_identity_provider: crate::metadata::externalapps::ExternalAuthIdentityProvider,
     #[serde(rename = "ExternalAuthIdentityProviderParameter", default)]
-    pub external_auth_identity_provider_parameter:
-        crate::metadata::externalapps::ExternalAuthIdentityProviderParameter,
+    pub external_auth_identity_provider_parameter: crate::metadata::externalapps::ExternalAuthIdentityProviderParameter,
     #[serde(rename = "ExternalClientAppSettings", default)]
     pub external_client_app_settings: crate::settings::org_settings::ExternalClientAppSettings,
     #[serde(rename = "ExternalClientApplication", default)]
@@ -3537,58 +3361,45 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ExtlClntAppCanvasSettings", default)]
     pub extl_clnt_app_canvas_settings: crate::settings::org_settings::ExtlClntAppCanvasSettings,
     #[serde(rename = "ExtlClntAppConfigurablePolicies", default)]
-    pub extl_clnt_app_configurable_policies:
-        crate::metadata::externalapps::ExtlClntAppConfigurablePolicies,
+    pub extl_clnt_app_configurable_policies: crate::metadata::externalapps::ExtlClntAppConfigurablePolicies,
     #[serde(rename = "ExtlClntAppGlobalOauthSettings", default)]
-    pub extl_clnt_app_global_oauth_settings:
-        crate::settings::org_settings::ExtlClntAppGlobalOauthSettings,
+    pub extl_clnt_app_global_oauth_settings: crate::settings::org_settings::ExtlClntAppGlobalOauthSettings,
     #[serde(rename = "ExternalAppIdTokenConfig", default)]
     pub external_app_id_token_config: crate::settings::org_settings::ExternalAppIdTokenConfig,
     #[serde(rename = "ExtlClntAppMobileConfigurablePolicies", default)]
-    pub extl_clnt_app_mobile_configurable_policies:
-        crate::metadata::externalapps::ExtlClntAppMobileConfigurablePolicies,
+    pub extl_clnt_app_mobile_configurable_policies: crate::metadata::externalapps::ExtlClntAppMobileConfigurablePolicies,
     #[serde(rename = "ExtlClntAppMobileSettings", default)]
     pub extl_clnt_app_mobile_settings: crate::settings::org_settings::ExtlClntAppMobileSettings,
     #[serde(rename = "ExtlClntAppNotificationSettings", default)]
-    pub extl_clnt_app_notification_settings:
-        crate::settings::org_settings::ExtlClntAppNotificationSettings,
+    pub extl_clnt_app_notification_settings: crate::settings::org_settings::ExtlClntAppNotificationSettings,
     #[serde(rename = "ExtlClntAppNotificationType", default)]
     pub extl_clnt_app_notification_type: crate::settings::org_settings::ExtlClntAppNotificationType,
     #[serde(rename = "ExtlClntAppOauthConfigurablePolicies", default)]
-    pub extl_clnt_app_oauth_configurable_policies:
-        crate::metadata::externalapps::ExtlClntAppOauthConfigurablePolicies,
+    pub extl_clnt_app_oauth_configurable_policies: crate::metadata::externalapps::ExtlClntAppOauthConfigurablePolicies,
     #[serde(rename = "ExtlClntAppOauthPoliciesAttribute", default)]
-    pub extl_clnt_app_oauth_policies_attribute:
-        crate::metadata::externalapps::ExtlClntAppOauthPoliciesAttribute,
+    pub extl_clnt_app_oauth_policies_attribute: crate::metadata::externalapps::ExtlClntAppOauthPoliciesAttribute,
     #[serde(rename = "ExtlClntAppOauthSecuritySettings", default)]
-    pub extl_clnt_app_oauth_security_settings:
-        crate::settings::org_settings::ExtlClntAppOauthSecuritySettings,
+    pub extl_clnt_app_oauth_security_settings: crate::settings::org_settings::ExtlClntAppOauthSecuritySettings,
     #[serde(rename = "ExtlClntAppOauthSecurityTokenIpRange", default)]
-    pub extl_clnt_app_oauth_security_token_ip_range:
-        crate::settings::org_settings::ExtlClntAppOauthSecurityTokenIpRange,
+    pub extl_clnt_app_oauth_security_token_ip_range: crate::settings::org_settings::ExtlClntAppOauthSecurityTokenIpRange,
     #[serde(rename = "ExtlClntAppOauthSettings", default)]
     pub extl_clnt_app_oauth_settings: crate::settings::org_settings::ExtlClntAppOauthSettings,
     #[serde(rename = "ExtlClntAppOauthSettingsAttribute", default)]
-    pub extl_clnt_app_oauth_settings_attribute:
-        crate::settings::org_settings::ExtlClntAppOauthSettingsAttribute,
+    pub extl_clnt_app_oauth_settings_attribute: crate::settings::org_settings::ExtlClntAppOauthSettingsAttribute,
     #[serde(rename = "ExtlClntAppOauthIpRange", default)]
     pub extl_clnt_app_oauth_ip_range: crate::settings::org_settings::ExtlClntAppOauthIpRange,
     #[serde(rename = "ExtlClntAppPushConfigurablePolicies", default)]
-    pub extl_clnt_app_push_configurable_policies:
-        crate::metadata::externalapps::ExtlClntAppPushConfigurablePolicies,
+    pub extl_clnt_app_push_configurable_policies: crate::metadata::externalapps::ExtlClntAppPushConfigurablePolicies,
     #[serde(rename = "ExtlClntAppPushSettings", default)]
     pub extl_clnt_app_push_settings: crate::settings::org_settings::ExtlClntAppPushSettings,
     #[serde(rename = "ExtlClntAppAndroidPushConfig", default)]
-    pub extl_clnt_app_android_push_config:
-        crate::settings::org_settings::ExtlClntAppAndroidPushConfig,
+    pub extl_clnt_app_android_push_config: crate::settings::org_settings::ExtlClntAppAndroidPushConfig,
     #[serde(rename = "ExtlClntAppApplePushConfig", default)]
     pub extl_clnt_app_apple_push_config: crate::settings::org_settings::ExtlClntAppApplePushConfig,
     #[serde(rename = "ExtlClntAppSamlConfigurablePolicies", default)]
-    pub extl_clnt_app_saml_configurable_policies:
-        crate::metadata::externalapps::ExtlClntAppSamlConfigurablePolicies,
+    pub extl_clnt_app_saml_configurable_policies: crate::metadata::externalapps::ExtlClntAppSamlConfigurablePolicies,
     #[serde(rename = "ExtlClntAppSamlConfigurablePoliciesAttribute", default)]
-    pub extl_clnt_app_saml_configurable_policies_attribute:
-        crate::metadata::externalapps::ExtlClntAppSamlConfigurablePoliciesAttribute,
+    pub extl_clnt_app_saml_configurable_policies_attribute: crate::metadata::externalapps::ExtlClntAppSamlConfigurablePoliciesAttribute,
     #[serde(rename = "FieldRestrictionRule", default)]
     pub field_restriction_rule: crate::metadata::fieldmappings::FieldRestrictionRule,
     #[serde(rename = "FieldServiceMobileConfig", default)]
@@ -3600,11 +3411,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FieldSrcTrgtRelationship", default)]
     pub field_src_trgt_relationship: crate::metadata::fieldmappings::FieldSrcTrgtRelationship,
     #[serde(rename = "FileUploadAndDownloadSecuritySettings", default)]
-    pub file_upload_and_download_security_settings:
-        crate::settings::org_settings::FileUploadAndDownloadSecuritySettings,
+    pub file_upload_and_download_security_settings: crate::settings::org_settings::FileUploadAndDownloadSecuritySettings,
     #[serde(rename = "FileTypeDispositionAssignmentBean", default)]
-    pub file_type_disposition_assignment_bean:
-        crate::settings::org_settings::FileTypeDispositionAssignmentBean,
+    pub file_type_disposition_assignment_bean: crate::settings::org_settings::FileTypeDispositionAssignmentBean,
     #[serde(rename = "FilesConnectSettings", default)]
     pub files_connect_settings: crate::settings::org_settings::FilesConnectSettings,
     #[serde(rename = "FinancialAppUiConfig", default)]
@@ -3612,25 +3421,21 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FinancialAppUiTabConfig", default)]
     pub financial_app_ui_tab_config: crate::metadata::financialservices::FinancialAppUiTabConfig,
     #[serde(rename = "FinancialAppUiTabCpntConfig", default)]
-    pub financial_app_ui_tab_cpnt_config:
-        crate::metadata::financialservices::FinancialAppUiTabCpntConfig,
+    pub financial_app_ui_tab_cpnt_config: crate::metadata::financialservices::FinancialAppUiTabCpntConfig,
     #[serde(rename = "FinancialEvaluationDef", default)]
     pub financial_evaluation_def: crate::metadata::financialservices::FinancialEvaluationDef,
     #[serde(rename = "FinancialPortfolioUiConfig", default)]
-    pub financial_portfolio_ui_config:
-        crate::metadata::financialservices::FinancialPortfolioUiConfig,
+    pub financial_portfolio_ui_config: crate::metadata::einsteinforfinancialservices::FinancialPortfolioUiConfig,
     #[serde(rename = "FlexcardDefinition", default)]
-    pub flexcard_definition: crate::metadata::omnistudio::FlexcardDefinition,
+    pub flexcard_definition: crate::metadata::interactionplatformpilot::FlexcardDefinition,
     #[serde(rename = "FlexcardPropertySetConfig", default)]
-    pub flexcard_property_set_config: crate::metadata::omnistudio::FlexcardPropertySetConfig,
+    pub flexcard_property_set_config: crate::metadata::interactionplatformpilot::FlexcardPropertySetConfig,
     #[serde(rename = "IntegrationProcedurePropertySetConfig", default)]
-    pub integration_procedure_property_set_config:
-        crate::metadata::omnistudio::IntegrationProcedurePropertySetConfig,
+    pub integration_procedure_property_set_config: crate::metadata::interactionplatformpilot::IntegrationProcedurePropertySetConfig,
     #[serde(rename = "OmniScriptPropertySetConfig", default)]
-    pub omni_script_property_set_config: crate::metadata::omnistudio::OmniScriptPropertySetConfig,
+    pub omni_script_property_set_config: crate::common::OmniScriptPropertySetConfig,
     #[serde(rename = "FlexcardStatePropertySetConfig", default)]
-    pub flexcard_state_property_set_config:
-        crate::metadata::omnistudio::FlexcardStatePropertySetConfig,
+    pub flexcard_state_property_set_config: crate::metadata::interactionplatformpilot::FlexcardStatePropertySetConfig,
     #[serde(rename = "FlexiPage", default)]
     pub flexi_page: crate::metadata::omnistudio::FlexiPage,
     #[serde(rename = "FlexiPageEvent", default)]
@@ -3640,8 +3445,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FlexiPageEventTarget", default)]
     pub flexi_page_event_target: crate::metadata::omnistudio::FlexiPageEventTarget,
     #[serde(rename = "FlexiPageEventPropertyMapping", default)]
-    pub flexi_page_event_property_mapping:
-        crate::metadata::omnistudio::FlexiPageEventPropertyMapping,
+    pub flexi_page_event_property_mapping: crate::metadata::omnistudio::FlexiPageEventPropertyMapping,
     #[serde(rename = "FlexiPageEventTargetProperty", default)]
     pub flexi_page_event_target_property: crate::metadata::omnistudio::FlexiPageEventTargetProperty,
     #[serde(rename = "FlexiPageRegion", default)]
@@ -3653,11 +3457,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ComponentInstanceProperty", default)]
     pub component_instance_property: crate::metadata::omnistudio::ComponentInstanceProperty,
     #[serde(rename = "ComponentInstancePropertyList", default)]
-    pub component_instance_property_list:
-        crate::metadata::omnistudio::ComponentInstancePropertyList,
+    pub component_instance_property_list: crate::metadata::omnistudio::ComponentInstancePropertyList,
     #[serde(rename = "ComponentInstancePropertyListItem", default)]
-    pub component_instance_property_list_item:
-        crate::metadata::omnistudio::ComponentInstancePropertyListItem,
+    pub component_instance_property_list_item: crate::metadata::omnistudio::ComponentInstancePropertyListItem,
     #[serde(rename = "UiFormulaRule", default)]
     pub ui_formula_rule: crate::common::UiFormulaRule,
     #[serde(rename = "UiFormulaCriterion", default)]
@@ -3697,8 +3499,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FlowTransformValueAction", default)]
     pub flow_transform_value_action: crate::metadata::flows::FlowTransformValueAction,
     #[serde(rename = "FlowTransformValueActionInputParameter", default)]
-    pub flow_transform_value_action_input_parameter:
-        crate::metadata::flows::FlowTransformValueActionInputParameter,
+    pub flow_transform_value_action_input_parameter: crate::metadata::flows::FlowTransformValueActionInputParameter,
     #[serde(rename = "FlowActionCallInputParameter", default)]
     pub flow_action_call_input_parameter: crate::metadata::flows::FlowActionCallInputParameter,
     #[serde(rename = "FlowActionCallOutputParameter", default)]
@@ -3708,11 +3509,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FlowConnector", default)]
     pub flow_connector: crate::metadata::flows::FlowConnector,
     #[serde(rename = "FlowApexPluginCallInputParameter", default)]
-    pub flow_apex_plugin_call_input_parameter:
-        crate::metadata::flows::FlowApexPluginCallInputParameter,
+    pub flow_apex_plugin_call_input_parameter: crate::metadata::flows::FlowApexPluginCallInputParameter,
     #[serde(rename = "FlowApexPluginCallOutputParameter", default)]
-    pub flow_apex_plugin_call_output_parameter:
-        crate::metadata::flows::FlowApexPluginCallOutputParameter,
+    pub flow_apex_plugin_call_output_parameter: crate::metadata::flows::FlowApexPluginCallOutputParameter,
     #[serde(rename = "FlowAssignmentItem", default)]
     pub flow_assignment_item: crate::metadata::flows::FlowAssignmentItem,
     #[serde(rename = "FlowAttribute", default)]
@@ -3770,23 +3569,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FlowStageStepAssignee", default)]
     pub flow_stage_step_assignee: crate::metadata::flows::FlowStageStepAssignee,
     #[serde(rename = "FlowStageStepAutoApprovalActionInputParameter", default)]
-    pub flow_stage_step_auto_approval_action_input_parameter:
-        crate::metadata::flows::FlowStageStepAutoApprovalActionInputParameter,
+    pub flow_stage_step_auto_approval_action_input_parameter: crate::metadata::flows::FlowStageStepAutoApprovalActionInputParameter,
     #[serde(rename = "FlowStageStepAutoApprovalActionOutputParameter", default)]
-    pub flow_stage_step_auto_approval_action_output_parameter:
-        crate::metadata::flows::FlowStageStepAutoApprovalActionOutputParameter,
+    pub flow_stage_step_auto_approval_action_output_parameter: crate::metadata::flows::FlowStageStepAutoApprovalActionOutputParameter,
     #[serde(rename = "FlowStageStepEntryActionInputParameter", default)]
-    pub flow_stage_step_entry_action_input_parameter:
-        crate::metadata::flows::FlowStageStepEntryActionInputParameter,
+    pub flow_stage_step_entry_action_input_parameter: crate::metadata::flows::FlowStageStepEntryActionInputParameter,
     #[serde(rename = "FlowStageStepEntryActionOutputParameter", default)]
-    pub flow_stage_step_entry_action_output_parameter:
-        crate::metadata::flows::FlowStageStepEntryActionOutputParameter,
+    pub flow_stage_step_entry_action_output_parameter: crate::metadata::flows::FlowStageStepEntryActionOutputParameter,
     #[serde(rename = "FlowStageStepExitActionInputParameter", default)]
-    pub flow_stage_step_exit_action_input_parameter:
-        crate::metadata::flows::FlowStageStepExitActionInputParameter,
+    pub flow_stage_step_exit_action_input_parameter: crate::metadata::flows::FlowStageStepExitActionInputParameter,
     #[serde(rename = "FlowStageStepExitActionOutputParameter", default)]
-    pub flow_stage_step_exit_action_output_parameter:
-        crate::metadata::flows::FlowStageStepExitActionOutputParameter,
+    pub flow_stage_step_exit_action_output_parameter: crate::metadata::flows::FlowStageStepExitActionOutputParameter,
     #[serde(rename = "FlowStageStepInputParameter", default)]
     pub flow_stage_step_input_parameter: crate::metadata::flows::FlowStageStepInputParameter,
     #[serde(rename = "FlowStageStepOutputConfigParam", default)]
@@ -3950,20 +3743,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ForecastingGroupItem", default)]
     pub forecasting_group_item: crate::metadata::forecasting::ForecastingGroupItem,
     #[serde(rename = "ForecastingObjectListSettings", default)]
-    pub forecasting_object_list_settings:
-        crate::settings::org_settings::ForecastingObjectListSettings,
+    pub forecasting_object_list_settings: crate::settings::org_settings::ForecastingObjectListSettings,
     #[serde(rename = "ForecastingTypeObjectListSettings", default)]
-    pub forecasting_type_object_list_settings:
-        crate::settings::org_settings::ForecastingTypeObjectListSettings,
+    pub forecasting_type_object_list_settings: crate::settings::org_settings::ForecastingTypeObjectListSettings,
     #[serde(rename = "ForecastingObjectListLabelMapping", default)]
-    pub forecasting_object_list_label_mapping:
-        crate::settings::org_settings::ForecastingObjectListLabelMapping,
+    pub forecasting_object_list_label_mapping: crate::settings::org_settings::ForecastingObjectListLabelMapping,
     #[serde(rename = "ForecastingObjectListSelectedSettings", default)]
-    pub forecasting_object_list_selected_settings:
-        crate::settings::org_settings::ForecastingObjectListSelectedSettings,
+    pub forecasting_object_list_selected_settings: crate::settings::org_settings::ForecastingObjectListSelectedSettings,
     #[serde(rename = "ForecastingObjectListUnselectedSettings", default)]
-    pub forecasting_object_list_unselected_settings:
-        crate::settings::org_settings::ForecastingObjectListUnselectedSettings,
+    pub forecasting_object_list_unselected_settings: crate::settings::org_settings::ForecastingObjectListUnselectedSettings,
     #[serde(rename = "ForecastingSettings", default)]
     pub forecasting_settings: crate::settings::org_settings::ForecastingSettings,
     #[serde(rename = "ForecastingCategoryMapping", default)]
@@ -3971,22 +3759,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "WeightedSourceCategory", default)]
     pub weighted_source_category: crate::settings::org_settings::WeightedSourceCategory,
     #[serde(rename = "ForecastingDisplayedFamilySettings", default)]
-    pub forecasting_displayed_family_settings:
-        crate::settings::org_settings::ForecastingDisplayedFamilySettings,
+    pub forecasting_displayed_family_settings: crate::settings::org_settings::ForecastingDisplayedFamilySettings,
     #[serde(rename = "ForecastingSubmissionSettings", default)]
-    pub forecasting_submission_settings:
-        crate::settings::org_settings::ForecastingSubmissionSettings,
+    pub forecasting_submission_settings: crate::settings::org_settings::ForecastingSubmissionSettings,
     #[serde(rename = "ForecastingTypeSettings", default)]
     pub forecasting_type_settings: crate::settings::org_settings::ForecastingTypeSettings,
     #[serde(rename = "OpportunityListFieldsLabelMapping", default)]
-    pub opportunity_list_fields_label_mapping:
-        crate::settings::org_settings::OpportunityListFieldsLabelMapping,
+    pub opportunity_list_fields_label_mapping: crate::settings::org_settings::OpportunityListFieldsLabelMapping,
     #[serde(rename = "OpportunityListFieldsSelectedSettings", default)]
-    pub opportunity_list_fields_selected_settings:
-        crate::settings::org_settings::OpportunityListFieldsSelectedSettings,
+    pub opportunity_list_fields_selected_settings: crate::settings::org_settings::OpportunityListFieldsSelectedSettings,
     #[serde(rename = "OpportunityListFieldsUnselectedSettings", default)]
-    pub opportunity_list_fields_unselected_settings:
-        crate::settings::org_settings::OpportunityListFieldsUnselectedSettings,
+    pub opportunity_list_fields_unselected_settings: crate::settings::org_settings::OpportunityListFieldsUnselectedSettings,
     #[serde(rename = "AdjustmentsSettings", default)]
     pub adjustments_settings: crate::settings::org_settings::AdjustmentsSettings,
     #[serde(rename = "ForecastRangeSettings", default)]
@@ -4006,8 +3789,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "GRCIntelligenceUddSettings", default)]
     pub grc_intelligence_udd_settings: crate::settings::org_settings::GRCIntelligenceUddSettings,
     #[serde(rename = "GatewayProviderPaymentMethodType", default)]
-    pub gateway_provider_payment_method_type:
-        crate::metadata::commerce::GatewayProviderPaymentMethodType,
+    pub gateway_provider_payment_method_type: crate::metadata::commerce::GatewayProviderPaymentMethodType,
     #[serde(rename = "GenAiFunction", default)]
     pub gen_ai_function: crate::metadata::ai::GenAiFunction,
     #[serde(rename = "GenAiPlannerAttr", default)]
@@ -4015,17 +3797,17 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "GenAiPlugin", default)]
     pub gen_ai_plugin: crate::metadata::ai::GenAiPlugin,
     #[serde(rename = "GenComputingSummaryDef", default)]
-    pub gen_computing_summary_def: crate::metadata::ai::GenComputingSummaryDef,
+    pub gen_computing_summary_def: crate::metadata::unifiedsummary::GenComputingSummaryDef,
     #[serde(rename = "GenOpAgentConfig", default)]
-    pub gen_op_agent_config: crate::metadata::servicecatalog::GenOpAgentConfig,
+    pub gen_op_agent_config: crate::metadata::serviceplanner::GenOpAgentConfig,
     #[serde(rename = "GeneralConfigSettings", default)]
-    pub general_config_settings: crate::settings::org_settings::GeneralConfigSettings,
+    pub general_config_settings: crate::metadata::fslmpsettingsdeployment::GeneralConfigSettings,
     #[serde(rename = "GeneralConfig", default)]
-    pub general_config: crate::settings::org_settings::GeneralConfig,
+    pub general_config: crate::metadata::fslmpsettingsdeployment::GeneralConfig,
     #[serde(rename = "GenerativeCampaignsSettings", default)]
     pub generative_campaigns_settings: crate::settings::org_settings::GenerativeCampaignsSettings,
     #[serde(rename = "GeocodeSettings", default)]
-    pub geocode_settings: crate::settings::org_settings::GeocodeSettings,
+    pub geocode_settings: crate::metadata::fslmpsettingsdeployment::GeocodeSettings,
     #[serde(rename = "GlobalValueSet", default)]
     pub global_value_set: crate::metadata::objects::GlobalValueSet,
     #[serde(rename = "GlobalValueSetTranslation", default)]
@@ -4043,7 +3825,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "HerokuAppLinkSettings", default)]
     pub heroku_app_link_settings: crate::settings::org_settings::HerokuAppLinkSettings,
     #[serde(rename = "HighVelocitySalesSettings", default)]
-    pub high_velocity_sales_settings: crate::settings::org_settings::HighVelocitySalesSettings,
+    pub high_velocity_sales_settings: crate::metadata::crmuser::HighVelocitySalesSettings,
     #[serde(rename = "HomePageComponent", default)]
     pub home_page_component: crate::metadata::homepage::HomePageComponent,
     #[serde(rename = "HomePageLayout", default)]
@@ -4055,9 +3837,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "IdentityProviderSettings", default)]
     pub identity_provider_settings: crate::settings::org_settings::IdentityProviderSettings,
     #[serde(rename = "IdentityRsolDataSyncDef", default)]
-    pub identity_rsol_data_sync_def: crate::metadata::identity::IdentityRsolDataSyncDef,
+    pub identity_rsol_data_sync_def: crate::metadata::einsteinforfinancialservices::IdentityRsolDataSyncDef,
     #[serde(rename = "IdentityVerificationProcDef", default)]
-    pub identity_verification_proc_def: crate::metadata::identity::IdentityVerificationProcDef,
+    pub identity_verification_proc_def: crate::metadata::b2cloyaltymanagementplus::IdentityVerificationProcDef,
     #[serde(rename = "IdentityVerificationProcDtl", default)]
     pub identity_verification_proc_dtl: crate::metadata::identity::IdentityVerificationProcDtl,
     #[serde(rename = "IdentityVerificationProcFld", default)]
@@ -4075,104 +3857,87 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "IncidentMgmtSettings", default)]
     pub incident_mgmt_settings: crate::settings::org_settings::IncidentMgmtSettings,
     #[serde(rename = "IndustriesAutomotiveSettings", default)]
-    pub industries_automotive_settings: crate::settings::org_settings::IndustriesAutomotiveSettings,
+    pub industries_automotive_settings: crate::metadata::automotivedealeressentials::IndustriesAutomotiveSettings,
     #[serde(rename = "IndustriesChannelPartnerInventorySettings", default)]
-    pub industries_channel_partner_inventory_settings:
-        crate::settings::org_settings::IndustriesChannelPartnerInventorySettings,
+    pub industries_channel_partner_inventory_settings: crate::metadata::channelpartnerinventory::IndustriesChannelPartnerInventorySettings,
     #[serde(rename = "IndustriesCommunicationsSalesSettings", default)]
-    pub industries_communications_sales_settings:
-        crate::settings::org_settings::IndustriesCommunicationsSalesSettings,
+    pub industries_communications_sales_settings: crate::settings::org_settings::IndustriesCommunicationsSalesSettings,
     #[serde(rename = "IndustriesConnectedServiceSettings", default)]
-    pub industries_connected_service_settings:
-        crate::settings::org_settings::IndustriesConnectedServiceSettings,
+    pub industries_connected_service_settings: crate::metadata::assetconnectedservices::IndustriesConnectedServiceSettings,
     #[serde(rename = "IndustriesEinsteinFeatureSettings", default)]
-    pub industries_einstein_feature_settings:
-        crate::settings::org_settings::IndustriesEinsteinFeatureSettings,
+    pub industries_einstein_feature_settings: crate::settings::org_settings::IndustriesEinsteinFeatureSettings,
     #[serde(rename = "IndustriesEnergyUtilitiesMultiSiteSettings", default)]
-    pub industries_energy_utilities_multi_site_settings:
-        crate::settings::org_settings::IndustriesEnergyUtilitiesMultiSiteSettings,
+    pub industries_energy_utilities_multi_site_settings: crate::settings::org_settings::IndustriesEnergyUtilitiesMultiSiteSettings,
     #[serde(rename = "IndustriesEventOrchSettings", default)]
-    pub industries_event_orch_settings: crate::settings::org_settings::IndustriesEventOrchSettings,
+    pub industries_event_orch_settings: crate::metadata::actionableeventorchestration::IndustriesEventOrchSettings,
     #[serde(rename = "IndustriesFieldServiceSettings", default)]
-    pub industries_field_service_settings:
-        crate::settings::org_settings::IndustriesFieldServiceSettings,
+    pub industries_field_service_settings: crate::metadata::industriesfieldservice::IndustriesFieldServiceSettings,
     #[serde(rename = "IndustriesInsuranceSettings", default)]
     pub industries_insurance_settings: crate::settings::org_settings::IndustriesInsuranceSettings,
     #[serde(rename = "IndustriesMaczPricingSettings", default)]
-    pub industries_macz_pricing_settings:
-        crate::settings::org_settings::IndustriesMaczPricingSettings,
+    pub industries_macz_pricing_settings: crate::settings::org_settings::IndustriesMaczPricingSettings,
     #[serde(rename = "IndustriesManufacturingSettings", default)]
-    pub industries_manufacturing_settings:
-        crate::settings::org_settings::IndustriesManufacturingSettings,
+    pub industries_manufacturing_settings: crate::metadata::fleetmanagement::IndustriesManufacturingSettings,
     #[serde(rename = "IndustriesMfgAdvnOrderSettings", default)]
-    pub industries_mfg_advn_order_settings:
-        crate::settings::org_settings::IndustriesMfgAdvnOrderSettings,
+    pub industries_mfg_advn_order_settings: crate::settings::org_settings::IndustriesMfgAdvnOrderSettings,
     #[serde(rename = "IndustriesMfgSampleManagementSettings", default)]
-    pub industries_mfg_sample_management_settings:
-        crate::settings::org_settings::IndustriesMfgSampleManagementSettings,
+    pub industries_mfg_sample_management_settings: crate::metadata::actionableeventorchestration::IndustriesMfgSampleManagementSettings,
     #[serde(rename = "IndustriesRepossessionSettings", default)]
-    pub industries_repossession_settings:
-        crate::settings::org_settings::IndustriesRepossessionSettings,
+    pub industries_repossession_settings: crate::settings::org_settings::IndustriesRepossessionSettings,
     #[serde(rename = "IndustriesSettings", default)]
     pub industries_settings: crate::settings::org_settings::IndustriesSettings,
     #[serde(rename = "IndustriesUnifiedInventorySettings", default)]
-    pub industries_unified_inventory_settings:
-        crate::settings::org_settings::IndustriesUnifiedInventorySettings,
+    pub industries_unified_inventory_settings: crate::settings::org_settings::IndustriesUnifiedInventorySettings,
     #[serde(rename = "InsBillingConfig", default)]
-    pub ins_billing_config: crate::metadata::industries::InsBillingConfig,
+    pub ins_billing_config: crate::metadata::associationengine::InsBillingConfig,
     #[serde(rename = "InsPlcyCoverageSpecConfig", default)]
-    pub ins_plcy_coverage_spec_config: crate::metadata::industries::InsPlcyCoverageSpecConfig,
+    pub ins_plcy_coverage_spec_config: crate::metadata::brokerage::InsPlcyCoverageSpecConfig,
     #[serde(rename = "InsPlcyLineOfBusConfig", default)]
-    pub ins_plcy_line_of_bus_config: crate::metadata::industries::InsPlcyLineOfBusConfig,
+    pub ins_plcy_line_of_bus_config: crate::metadata::insurancebrokerage::InsPlcyLineOfBusConfig,
     #[serde(rename = "InsPolicyLifecycleConfig", default)]
-    pub ins_policy_lifecycle_config: crate::metadata::industries::InsPolicyLifecycleConfig,
+    pub ins_policy_lifecycle_config: crate::metadata::contextservice::InsPolicyLifecycleConfig,
     #[serde(rename = "InsPolicyManagementConfig", default)]
-    pub ins_policy_management_config: crate::metadata::industries::InsPolicyManagementConfig,
+    pub ins_policy_management_config: crate::metadata::insurancebrokerage::InsPolicyManagementConfig,
     #[serde(rename = "InsRatePlanCmsnConfig", default)]
-    pub ins_rate_plan_cmsn_config: crate::metadata::industries::InsRatePlanCmsnConfig,
+    pub ins_rate_plan_cmsn_config: crate::metadata::insurancebrokerage::InsRatePlanCmsnConfig,
     #[serde(rename = "InsRatePlanTypeConfig", default)]
-    pub ins_rate_plan_type_config: crate::metadata::industries::InsRatePlanTypeConfig,
+    pub ins_rate_plan_type_config: crate::metadata::insurancebrokerage::InsRatePlanTypeConfig,
     #[serde(rename = "InstalledPackage", default)]
     pub installed_package: crate::packaging::packages::InstalledPackage,
     #[serde(rename = "InsuranceBrokerageSettings", default)]
     pub insurance_brokerage_settings: crate::settings::org_settings::InsuranceBrokerageSettings,
     #[serde(rename = "IntegArtifactDef", default)]
-    pub integ_artifact_def: crate::metadata::integration::IntegArtifactDef,
+    pub integ_artifact_def: crate::metadata::easytrialheaderallowed::IntegArtifactDef,
     #[serde(rename = "IntegrationProcdDefinition", default)]
-    pub integration_procd_definition: crate::metadata::omnistudio::IntegrationProcdDefinition,
+    pub integration_procd_definition: crate::metadata::interactionplatformpilot::IntegrationProcdDefinition,
     #[serde(rename = "IntegrationProcdDefElmnt", default)]
-    pub integration_procd_def_elmnt: crate::metadata::omnistudio::IntegrationProcdDefElmnt,
+    pub integration_procd_def_elmnt: crate::metadata::interactionplatformpilot::IntegrationProcdDefElmnt,
     #[serde(rename = "IntegrationProcedureElementPropertySetConfig", default)]
-    pub integration_procedure_element_property_set_config:
-        crate::metadata::omnistudio::IntegrationProcedureElementPropertySetConfig,
+    pub integration_procedure_element_property_set_config: crate::metadata::interactionplatformpilot::IntegrationProcedureElementPropertySetConfig,
     #[serde(rename = "InternalDataConnector", default)]
     pub internal_data_connector: crate::metadata::datacloud::InternalDataConnector,
     #[serde(rename = "InvMgmtForUnusableQtySettings", default)]
-    pub inv_mgmt_for_unusable_qty_settings:
-        crate::settings::org_settings::InvMgmtForUnusableQtySettings,
+    pub inv_mgmt_for_unusable_qty_settings: crate::settings::org_settings::InvMgmtForUnusableQtySettings,
     #[serde(rename = "InventoryAllocationSettings", default)]
-    pub inventory_allocation_settings: crate::settings::org_settings::InventoryAllocationSettings,
+    pub inventory_allocation_settings: crate::metadata::inventoryallocation::InventoryAllocationSettings,
     #[serde(rename = "InventoryReplenishmentSettings", default)]
-    pub inventory_replenishment_settings:
-        crate::settings::org_settings::InventoryReplenishmentSettings,
+    pub inventory_replenishment_settings: crate::metadata::inventoryreplenishment::InventoryReplenishmentSettings,
     #[serde(rename = "InventorySettings", default)]
-    pub inventory_settings: crate::settings::org_settings::InventorySettings,
+    pub inventory_settings: crate::metadata::b2bcommerce::InventorySettings,
     #[serde(rename = "InvocableActionExtension", default)]
     pub invocable_action_extension: crate::metadata::invocable::InvocableActionExtension,
     #[serde(rename = "InvocableActionExtensionTarget", default)]
-    pub invocable_action_extension_target:
-        crate::metadata::invocable::InvocableActionExtensionTarget,
+    pub invocable_action_extension_target: crate::metadata::invocable::InvocableActionExtensionTarget,
     #[serde(rename = "InvocableActionExtensionTargetAttribute", default)]
-    pub invocable_action_extension_target_attribute:
-        crate::metadata::invocable::InvocableActionExtensionTargetAttribute,
+    pub invocable_action_extension_target_attribute: crate::metadata::invocable::InvocableActionExtensionTargetAttribute,
     #[serde(rename = "InvocableActionSettings", default)]
     pub invocable_action_settings: crate::settings::org_settings::InvocableActionSettings,
     #[serde(rename = "IoTSettings", default)]
     pub io_t_settings: crate::settings::org_settings::IoTSettings,
     #[serde(rename = "KeywordList", default)]
-    pub keyword_list: crate::metadata::experience::KeywordList,
+    pub keyword_list: crate::metadata::communities::KeywordList,
     #[serde(rename = "Keyword", default)]
-    pub keyword: crate::metadata::experience::Keyword,
+    pub keyword: crate::metadata::communities::Keyword,
     #[serde(rename = "KnowledgeSettings", default)]
     pub knowledge_settings: crate::settings::org_settings::KnowledgeSettings,
     #[serde(rename = "KnowledgeAnswerSettings", default)]
@@ -4188,29 +3953,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "KnowledgeLanguage", default)]
     pub knowledge_language: crate::settings::org_settings::KnowledgeLanguage,
     #[serde(rename = "KnowledgeSuggestedArticlesSettings", default)]
-    pub knowledge_suggested_articles_settings:
-        crate::settings::org_settings::KnowledgeSuggestedArticlesSettings,
+    pub knowledge_suggested_articles_settings: crate::settings::org_settings::KnowledgeSuggestedArticlesSettings,
     #[serde(rename = "KnowledgeCaseFieldsSettings", default)]
     pub knowledge_case_fields_settings: crate::settings::org_settings::KnowledgeCaseFieldsSettings,
     #[serde(rename = "KnowledgeCaseField", default)]
     pub knowledge_case_field: crate::settings::org_settings::KnowledgeCaseField,
     #[serde(rename = "KnowledgeWorkOrderFieldsSettings", default)]
-    pub knowledge_work_order_fields_settings:
-        crate::settings::org_settings::KnowledgeWorkOrderFieldsSettings,
+    pub knowledge_work_order_fields_settings: crate::settings::org_settings::KnowledgeWorkOrderFieldsSettings,
     #[serde(rename = "KnowledgeWorkOrderField", default)]
     pub knowledge_work_order_field: crate::settings::org_settings::KnowledgeWorkOrderField,
     #[serde(rename = "KnowledgeWorkOrderLineItemFieldsSettings", default)]
-    pub knowledge_work_order_line_item_fields_settings:
-        crate::settings::org_settings::KnowledgeWorkOrderLineItemFieldsSettings,
+    pub knowledge_work_order_line_item_fields_settings: crate::settings::org_settings::KnowledgeWorkOrderLineItemFieldsSettings,
     #[serde(rename = "KnowledgeWorkOrderLineItemField", default)]
-    pub knowledge_work_order_line_item_field:
-        crate::settings::org_settings::KnowledgeWorkOrderLineItemField,
+    pub knowledge_work_order_line_item_field: crate::settings::org_settings::KnowledgeWorkOrderLineItemField,
     #[serde(rename = "LaborCostOptimCrewMgmtSettings", default)]
-    pub labor_cost_optim_crew_mgmt_settings:
-        crate::settings::org_settings::LaborCostOptimCrewMgmtSettings,
+    pub labor_cost_optim_crew_mgmt_settings: crate::metadata::eanducoretimesheetservice::LaborCostOptimCrewMgmtSettings,
     #[serde(rename = "LaborCostOptimizationSettings", default)]
-    pub labor_cost_optimization_settings:
-        crate::settings::org_settings::LaborCostOptimizationSettings,
+    pub labor_cost_optimization_settings: crate::metadata::eanducoretimesheetservice::LaborCostOptimizationSettings,
     #[serde(rename = "LanguageSettings", default)]
     pub language_settings: crate::settings::org_settings::LanguageSettings,
     #[serde(rename = "Layout", default)]
@@ -4240,11 +3999,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "LayoutItem", default)]
     pub layout_item: crate::metadata::layouts::LayoutItem,
     #[serde(rename = "AnalyticsCloudComponentLayoutItem", default)]
-    pub analytics_cloud_component_layout_item:
-        crate::metadata::layouts::AnalyticsCloudComponentLayoutItem,
+    pub analytics_cloud_component_layout_item: crate::metadata::layouts::AnalyticsCloudComponentLayoutItem,
     #[serde(rename = "ReportChartComponentLayoutItem", default)]
-    pub report_chart_component_layout_item:
-        crate::metadata::layouts::ReportChartComponentLayoutItem,
+    pub report_chart_component_layout_item: crate::metadata::layouts::ReportChartComponentLayoutItem,
     #[serde(rename = "MiniLayout", default)]
     pub mini_layout: crate::metadata::layouts::MiniLayout,
     #[serde(rename = "RelatedListItem", default)]
@@ -4270,11 +4027,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "LetterheadHeaderFooter", default)]
     pub letterhead_header_footer: crate::metadata::email::LetterheadHeaderFooter,
     #[serde(rename = "LicenseDefinition", default)]
-    pub license_definition: crate::uncategorized::LicenseDefinition,
+    pub license_definition: crate::metadata::permissions::LicenseDefinition,
     #[serde(rename = "LicensedCustomPermissions", default)]
-    pub licensed_custom_permissions: crate::uncategorized::LicensedCustomPermissions,
+    pub licensed_custom_permissions: crate::metadata::permissions::LicensedCustomPermissions,
     #[serde(rename = "LicensingSettings", default)]
-    pub licensing_settings: crate::settings::org_settings::LicensingSettings,
+    pub licensing_settings: crate::metadata::licensingsettings::LicensingSettings,
     #[serde(rename = "LightningBolt", default)]
     pub lightning_bolt: crate::metadata::lightning::LightningBolt,
     #[serde(rename = "LightningBoltFeatures", default)]
@@ -4320,37 +4077,35 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "LiveAgentSettings", default)]
     pub live_agent_settings: crate::settings::org_settings::LiveAgentSettings,
     #[serde(rename = "LiveChatAgentConfig", default)]
-    pub live_chat_agent_config: crate::metadata::servicecloud::LiveChatAgentConfig,
+    pub live_chat_agent_config: crate::metadata::liveagent::LiveChatAgentConfig,
     #[serde(rename = "AgentConfigAssignments", default)]
-    pub agent_config_assignments: crate::metadata::servicecloud::AgentConfigAssignments,
+    pub agent_config_assignments: crate::metadata::liveagent::AgentConfigAssignments,
     #[serde(rename = "AgentConfigProfileAssignments", default)]
-    pub agent_config_profile_assignments:
-        crate::metadata::servicecloud::AgentConfigProfileAssignments,
+    pub agent_config_profile_assignments: crate::metadata::liveagent::AgentConfigProfileAssignments,
     #[serde(rename = "AgentConfigUserAssignments", default)]
-    pub agent_config_user_assignments: crate::metadata::servicecloud::AgentConfigUserAssignments,
+    pub agent_config_user_assignments: crate::metadata::liveagent::AgentConfigUserAssignments,
     #[serde(rename = "SupervisorAgentConfigSkills", default)]
-    pub supervisor_agent_config_skills: crate::metadata::servicecloud::SupervisorAgentConfigSkills,
+    pub supervisor_agent_config_skills: crate::metadata::liveagent::SupervisorAgentConfigSkills,
     #[serde(rename = "AgentConfigButtons", default)]
-    pub agent_config_buttons: crate::metadata::servicecloud::AgentConfigButtons,
+    pub agent_config_buttons: crate::metadata::liveagent::AgentConfigButtons,
     #[serde(rename = "AgentConfigSkills", default)]
-    pub agent_config_skills: crate::metadata::servicecloud::AgentConfigSkills,
+    pub agent_config_skills: crate::metadata::liveagent::AgentConfigSkills,
     #[serde(rename = "LiveChatButton", default)]
-    pub live_chat_button: crate::metadata::servicecloud::LiveChatButton,
+    pub live_chat_button: crate::metadata::liveagent::LiveChatButton,
     #[serde(rename = "LiveChatButtonDeployments", default)]
-    pub live_chat_button_deployments: crate::metadata::servicecloud::LiveChatButtonDeployments,
+    pub live_chat_button_deployments: crate::metadata::liveagent::LiveChatButtonDeployments,
     #[serde(rename = "LiveChatButtonSkills", default)]
-    pub live_chat_button_skills: crate::metadata::servicecloud::LiveChatButtonSkills,
+    pub live_chat_button_skills: crate::metadata::liveagent::LiveChatButtonSkills,
     #[serde(rename = "LiveChatDeployment", default)]
-    pub live_chat_deployment: crate::metadata::servicecloud::LiveChatDeployment,
+    pub live_chat_deployment: crate::metadata::liveagent::LiveChatDeployment,
     #[serde(rename = "LiveChatDeploymentDomainWhitelist", default)]
-    pub live_chat_deployment_domain_whitelist:
-        crate::metadata::servicecloud::LiveChatDeploymentDomainWhitelist,
+    pub live_chat_deployment_domain_whitelist: crate::metadata::liveagent::LiveChatDeploymentDomainWhitelist,
     #[serde(rename = "LiveChatSensitiveDataRule", default)]
     pub live_chat_sensitive_data_rule: crate::metadata::servicecloud::LiveChatSensitiveDataRule,
     #[serde(rename = "LiveMessageSettings", default)]
-    pub live_message_settings: crate::settings::org_settings::LiveMessageSettings,
+    pub live_message_settings: crate::metadata::agentforceforpartnersonwhatsapp::LiveMessageSettings,
     #[serde(rename = "LogicSettings", default)]
-    pub logic_settings: crate::settings::org_settings::LogicSettings,
+    pub logic_settings: crate::metadata::fslmpsettingsdeployment::LogicSettings,
     #[serde(rename = "MLDataDefinition", default)]
     pub ml_data_definition: crate::metadata::ai::MLDataDefinition,
     #[serde(rename = "MLField", default)]
@@ -4372,16 +4127,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ManagedTopic", default)]
     pub managed_topic: crate::metadata::managedcontent::ManagedTopic,
     #[serde(rename = "ManagedTopics", default)]
-    pub managed_topics: crate::metadata::managedcontent::ManagedTopics,
+    pub managed_topics: crate::metadata::communities::ManagedTopics,
     #[serde(rename = "MapReportSettings", default)]
-    pub map_report_settings: crate::settings::org_settings::MapReportSettings,
+    pub map_report_settings: crate::metadata::fslmpsettingsdeployment::MapReportSettings,
     #[serde(rename = "MarketSegmentDefinition", default)]
     pub market_segment_definition: crate::metadata::marketing::MarketSegmentDefinition,
     #[serde(rename = "MarketingHierarchyGroupDef", default)]
     pub marketing_hierarchy_group_def: crate::metadata::marketing::MarketingHierarchyGroupDef,
     #[serde(rename = "MarketingHierarchyGroupNodeDef", default)]
-    pub marketing_hierarchy_group_node_def:
-        crate::metadata::marketing::MarketingHierarchyGroupNodeDef,
+    pub marketing_hierarchy_group_node_def: crate::metadata::marketing::MarketingHierarchyGroupNodeDef,
     #[serde(rename = "MktHierGrpNodeRuleDef", default)]
     pub mkt_hier_grp_node_rule_def: crate::metadata::marketing::MktHierGrpNodeRuleDef,
     #[serde(rename = "MarketingHierarchyNodeDef", default)]
@@ -4403,13 +4157,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "McpServerToolApiDefinition", default)]
     pub mcp_server_tool_api_definition: crate::metadata::ai::McpServerToolApiDefinition,
     #[serde(rename = "MeetingPlaybookDefinition", default)]
-    pub meeting_playbook_definition: crate::metadata::stages::MeetingPlaybookDefinition,
+    pub meeting_playbook_definition: crate::metadata::einsteinforfinancialservices::MeetingPlaybookDefinition,
     #[serde(rename = "MeetingPlaybookDefPermSet", default)]
-    pub meeting_playbook_def_perm_set: crate::metadata::stages::MeetingPlaybookDefPermSet,
+    pub meeting_playbook_def_perm_set: crate::metadata::einsteinforfinancialservices::MeetingPlaybookDefPermSet,
     #[serde(rename = "MeetingPlaybookDefStage", default)]
-    pub meeting_playbook_def_stage: crate::metadata::stages::MeetingPlaybookDefStage,
+    pub meeting_playbook_def_stage: crate::metadata::einsteinforfinancialservices::MeetingPlaybookDefStage,
     #[serde(rename = "MtgPlbkDefStgCapability", default)]
-    pub mtg_plbk_def_stg_capability: crate::metadata::stages::MtgPlbkDefStgCapability,
+    pub mtg_plbk_def_stg_capability: crate::metadata::einsteinforfinancialservices::MtgPlbkDefStgCapability,
     #[serde(rename = "MeetingsSettings", default)]
     pub meetings_settings: crate::settings::org_settings::MeetingsSettings,
     #[serde(rename = "MessagingChannel", default)]
@@ -4419,11 +4173,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MessagingChannelUsage", default)]
     pub messaging_channel_usage: crate::metadata::messaging::MessagingChannelUsage,
     #[serde(rename = "MessagingChannelCustomParameter", default)]
-    pub messaging_channel_custom_parameter:
-        crate::metadata::messaging::MessagingChannelCustomParameter,
+    pub messaging_channel_custom_parameter: crate::metadata::messaging::MessagingChannelCustomParameter,
     #[serde(rename = "MessagingChannelActionParameterMapping", default)]
-    pub messaging_channel_action_parameter_mapping:
-        crate::metadata::messaging::MessagingChannelActionParameterMapping,
+    pub messaging_channel_action_parameter_mapping: crate::metadata::messaging::MessagingChannelActionParameterMapping,
     #[serde(rename = "EmbeddedMessagingChannel", default)]
     pub embedded_messaging_channel: crate::metadata::messaging::EmbeddedMessagingChannel,
     #[serde(rename = "MessagingAuthorization", default)]
@@ -4431,18 +4183,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MessagingKeyword", default)]
     pub messaging_keyword: crate::metadata::messaging::MessagingKeyword,
     #[serde(rename = "MessagingChannelStandardParameter", default)]
-    pub messaging_channel_standard_parameter:
-        crate::metadata::messaging::MessagingChannelStandardParameter,
+    pub messaging_channel_standard_parameter: crate::metadata::messaging::MessagingChannelStandardParameter,
     #[serde(rename = "MessagingMobileAppChannel", default)]
     pub messaging_mobile_app_channel: crate::metadata::messaging::MessagingMobileAppChannel,
     #[serde(rename = "MessagingMobileAppChannelButton", default)]
-    pub messaging_mobile_app_channel_button:
-        crate::metadata::messaging::MessagingMobileAppChannelButton,
+    pub messaging_mobile_app_channel_button: crate::metadata::messaging::MessagingMobileAppChannelButton,
     #[serde(rename = "MessagingMobileAppChannelButtonSet", default)]
-    pub messaging_mobile_app_channel_button_set:
-        crate::metadata::messaging::MessagingMobileAppChannelButtonSet,
+    pub messaging_mobile_app_channel_button_set: crate::metadata::messaging::MessagingMobileAppChannelButtonSet,
     #[serde(rename = "MfgServiceConsoleSettings", default)]
-    pub mfg_service_console_settings: crate::settings::org_settings::MfgServiceConsoleSettings,
+    pub mfg_service_console_settings: crate::metadata::mfgserviceconsole::MfgServiceConsoleSettings,
     #[serde(rename = "MilestoneType", default)]
     pub milestone_type: crate::metadata::servicecloud::MilestoneType,
     #[serde(rename = "MktCalcInsightObjectDef", default)]
@@ -4462,7 +4211,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "MktPlanningOpsSettings", default)]
     pub mkt_planning_ops_settings: crate::settings::org_settings::MktPlanningOpsSettings,
     #[serde(rename = "MlDomain", default)]
-    pub ml_domain: crate::metadata::ai::MlDomain,
+    pub ml_domain: crate::metadata::chatbot::MlDomain,
     #[serde(rename = "MlModelConnection", default)]
     pub ml_model_connection: crate::metadata::ai::MlModelConnection,
     #[serde(rename = "MlModelEndpoint", default)]
@@ -4482,9 +4231,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "DashboardMobileSettings", default)]
     pub dashboard_mobile_settings: crate::settings::org_settings::DashboardMobileSettings,
     #[serde(rename = "ModerationRule", default)]
-    pub moderation_rule: crate::metadata::experience::ModerationRule,
+    pub moderation_rule: crate::metadata::communities::ModerationRule,
     #[serde(rename = "ModeratedEntityField", default)]
-    pub moderated_entity_field: crate::metadata::experience::ModeratedEntityField,
+    pub moderated_entity_field: crate::metadata::communities::ModeratedEntityField,
     #[serde(rename = "MyDomainDiscoverableLogin", default)]
     pub my_domain_discoverable_login: crate::metadata::identity::MyDomainDiscoverableLogin,
     #[serde(rename = "MyDomainSettings", default)]
@@ -4496,44 +4245,43 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "NamedCredentialParameter", default)]
     pub named_credential_parameter: crate::metadata::integration::NamedCredentialParameter,
     #[serde(rename = "NavigationMenu", default)]
-    pub navigation_menu: crate::metadata::navigation::NavigationMenu,
+    pub navigation_menu: crate::metadata::communities::NavigationMenu,
     #[serde(rename = "Network", default)]
-    pub network: crate::metadata::experience::Network,
+    pub network: crate::metadata::communities::Network,
     #[serde(rename = "CommunityRoles", default)]
-    pub community_roles: crate::metadata::experience::CommunityRoles,
+    pub community_roles: crate::metadata::communities::CommunityRoles,
     #[serde(rename = "NetworkAuthApiSettings", default)]
-    pub network_auth_api_settings: crate::metadata::experience::NetworkAuthApiSettings,
+    pub network_auth_api_settings: crate::metadata::communities::NetworkAuthApiSettings,
     #[serde(rename = "NetworkEmailTmplAllowlist", default)]
-    pub network_email_tmpl_allowlist: crate::metadata::experience::NetworkEmailTmplAllowlist,
+    pub network_email_tmpl_allowlist: crate::metadata::communities::NetworkEmailTmplAllowlist,
     #[serde(rename = "NetworkMemberGroup", default)]
-    pub network_member_group: crate::metadata::experience::NetworkMemberGroup,
+    pub network_member_group: crate::metadata::communities::NetworkMemberGroup,
     #[serde(rename = "NetworkPageOverride", default)]
-    pub network_page_override: crate::metadata::experience::NetworkPageOverride,
+    pub network_page_override: crate::metadata::communities::NetworkPageOverride,
     #[serde(rename = "RecommendationAudience", default)]
-    pub recommendation_audience: crate::metadata::experience::RecommendationAudience,
+    pub recommendation_audience: crate::metadata::communities::RecommendationAudience,
     #[serde(rename = "RecommendationAudienceDetail", default)]
-    pub recommendation_audience_detail: crate::metadata::experience::RecommendationAudienceDetail,
+    pub recommendation_audience_detail: crate::metadata::communities::RecommendationAudienceDetail,
     #[serde(rename = "RecommendationDefinition", default)]
-    pub recommendation_definition: crate::metadata::experience::RecommendationDefinition,
+    pub recommendation_definition: crate::metadata::communities::RecommendationDefinition,
     #[serde(rename = "RecommendationDefinitionDetail", default)]
-    pub recommendation_definition_detail:
-        crate::metadata::experience::RecommendationDefinitionDetail,
+    pub recommendation_definition_detail: crate::metadata::communities::RecommendationDefinitionDetail,
     #[serde(rename = "ScheduledRecommendation", default)]
-    pub scheduled_recommendation: crate::metadata::experience::ScheduledRecommendation,
+    pub scheduled_recommendation: crate::metadata::communities::ScheduledRecommendation,
     #[serde(rename = "ScheduledRecommendationDetail", default)]
-    pub scheduled_recommendation_detail: crate::metadata::experience::ScheduledRecommendationDetail,
+    pub scheduled_recommendation_detail: crate::metadata::communities::ScheduledRecommendationDetail,
     #[serde(rename = "ReputationLevelDefinitions", default)]
-    pub reputation_level_definitions: crate::metadata::experience::ReputationLevelDefinitions,
+    pub reputation_level_definitions: crate::metadata::communities::ReputationLevelDefinitions,
     #[serde(rename = "ReputationLevel", default)]
-    pub reputation_level: crate::metadata::experience::ReputationLevel,
+    pub reputation_level: crate::metadata::communities::ReputationLevel,
     #[serde(rename = "ReputationBranding", default)]
-    pub reputation_branding: crate::metadata::experience::ReputationBranding,
+    pub reputation_branding: crate::metadata::communities::ReputationBranding,
     #[serde(rename = "ReputationPointsRules", default)]
-    pub reputation_points_rules: crate::metadata::experience::ReputationPointsRules,
+    pub reputation_points_rules: crate::metadata::communities::ReputationPointsRules,
     #[serde(rename = "ReputationPointsRule", default)]
-    pub reputation_points_rule: crate::metadata::experience::ReputationPointsRule,
+    pub reputation_points_rule: crate::metadata::communities::ReputationPointsRule,
     #[serde(rename = "NetworkTabSet", default)]
-    pub network_tab_set: crate::metadata::experience::NetworkTabSet,
+    pub network_tab_set: crate::metadata::communities::NetworkTabSet,
     #[serde(rename = "NotificationTypeConfig", default)]
     pub notification_type_config: crate::metadata::platformevents::NotificationTypeConfig,
     #[serde(rename = "NotificationTypeSettings", default)]
@@ -4557,9 +4305,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ObjectLinkingSettings", default)]
     pub object_linking_settings: crate::settings::org_settings::ObjectLinkingSettings,
     #[serde(rename = "ObjectMappingSettings", default)]
-    pub object_mapping_settings: crate::settings::org_settings::ObjectMappingSettings,
+    pub object_mapping_settings: crate::metadata::fslmpsettingsdeployment::ObjectMappingSettings,
     #[serde(rename = "ObjectMappingSetting", default)]
-    pub object_mapping_setting: crate::settings::org_settings::ObjectMappingSetting,
+    pub object_mapping_setting: crate::metadata::fslmpsettingsdeployment::ObjectMappingSetting,
     #[serde(rename = "ObjectSourceTargetMap", default)]
     pub object_source_target_map: crate::metadata::objectmappings::ObjectSourceTargetMap,
     #[serde(rename = "FieldSourceTargetMap", default)]
@@ -4569,66 +4317,65 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "OmniChannelSettings", default)]
     pub omni_channel_settings: crate::settings::org_settings::OmniChannelSettings,
     #[serde(rename = "OmniDataTransform", default)]
-    pub omni_data_transform: crate::metadata::omnistudio::OmniDataTransform,
+    pub omni_data_transform: crate::metadata::omnistudioorgperm::OmniDataTransform,
     #[serde(rename = "OmniDataTransformItem", default)]
-    pub omni_data_transform_item: crate::metadata::omnistudio::OmniDataTransformItem,
+    pub omni_data_transform_item: crate::metadata::omnistudioorgperm::OmniDataTransformItem,
     #[serde(rename = "OmniExtTrackingDef", default)]
-    pub omni_ext_tracking_def: crate::metadata::omnistudio::OmniExtTrackingDef,
+    pub omni_ext_tracking_def: crate::metadata::admissionsconnectuser::OmniExtTrackingDef,
     #[serde(rename = "OmniExtTrackingEventDef", default)]
     pub omni_ext_tracking_event_def: crate::metadata::omnistudio::OmniExtTrackingEventDef,
     #[serde(rename = "OmniIntegrationProcedure", default)]
-    pub omni_integration_procedure: crate::metadata::omnistudio::OmniIntegrationProcedure,
+    pub omni_integration_procedure: crate::metadata::omnistudioorgperm::OmniIntegrationProcedure,
     #[serde(rename = "OmniProcessElement", default)]
-    pub omni_process_element: crate::metadata::omnistudio::OmniProcessElement,
+    pub omni_process_element: crate::metadata::omnistudioorgperm::OmniProcessElement,
     #[serde(rename = "OmniScript", default)]
-    pub omni_script: crate::metadata::omnistudio::OmniScript,
+    pub omni_script: crate::metadata::omnistudioorgperm::OmniScript,
     #[serde(rename = "AssessmentDefinitionMetadata", default)]
-    pub assessment_definition_metadata: crate::metadata::omnistudio::AssessmentDefinitionMetadata,
+    pub assessment_definition_metadata: crate::metadata::omnistudioorgperm::AssessmentDefinitionMetadata,
     #[serde(rename = "OmniAssessmentTaskMetadata", default)]
-    pub omni_assessment_task_metadata: crate::metadata::omnistudio::OmniAssessmentTaskMetadata,
+    pub omni_assessment_task_metadata: crate::metadata::omnistudioorgperm::OmniAssessmentTaskMetadata,
     #[serde(rename = "OmniStudioSettings", default)]
     pub omni_studio_settings: crate::settings::org_settings::OmniStudioSettings,
     #[serde(rename = "OmniSupervisorConfig", default)]
-    pub omni_supervisor_config: crate::metadata::omnistudio::OmniSupervisorConfig,
+    pub omni_supervisor_config: crate::metadata::eanduagentforce::OmniSupervisorConfig,
     #[serde(rename = "OmniSpvsrConfigAIAgent", default)]
-    pub omni_spvsr_config_ai_agent: crate::metadata::omnistudio::OmniSpvsrConfigAIAgent,
+    pub omni_spvsr_config_ai_agent: crate::metadata::eanduagentforce::OmniSpvsrConfigAIAgent,
     #[serde(rename = "OmniSupervisorConfigAction", default)]
-    pub omni_supervisor_config_action: crate::metadata::omnistudio::OmniSupervisorConfigAction,
+    pub omni_supervisor_config_action: crate::metadata::eanduagentforce::OmniSupervisorConfigAction,
     #[serde(rename = "OmniSupervisorConfigGroup", default)]
-    pub omni_supervisor_config_group: crate::metadata::omnistudio::OmniSupervisorConfigGroup,
+    pub omni_supervisor_config_group: crate::metadata::eanduagentforce::OmniSupervisorConfigGroup,
     #[serde(rename = "OmniSupervisorConfigProfile", default)]
-    pub omni_supervisor_config_profile: crate::metadata::omnistudio::OmniSupervisorConfigProfile,
+    pub omni_supervisor_config_profile: crate::metadata::eanduagentforce::OmniSupervisorConfigProfile,
     #[serde(rename = "OmniSupervisorConfigQueue", default)]
-    pub omni_supervisor_config_queue: crate::metadata::omnistudio::OmniSupervisorConfigQueue,
+    pub omni_supervisor_config_queue: crate::metadata::eanduagentforce::OmniSupervisorConfigQueue,
     #[serde(rename = "OmniSupervisorConfigSkill", default)]
-    pub omni_supervisor_config_skill: crate::metadata::omnistudio::OmniSupervisorConfigSkill,
+    pub omni_supervisor_config_skill: crate::metadata::eanduagentforce::OmniSupervisorConfigSkill,
     #[serde(rename = "OmniSupervisorConfigTab", default)]
-    pub omni_supervisor_config_tab: crate::metadata::omnistudio::OmniSupervisorConfigTab,
+    pub omni_supervisor_config_tab: crate::metadata::eanduagentforce::OmniSupervisorConfigTab,
     #[serde(rename = "OmniSupervisorConfigUser", default)]
-    pub omni_supervisor_config_user: crate::metadata::omnistudio::OmniSupervisorConfigUser,
+    pub omni_supervisor_config_user: crate::metadata::eanduagentforce::OmniSupervisorConfigUser,
     #[serde(rename = "OmniTrackingComponentDef", default)]
     pub omni_tracking_component_def: crate::metadata::omnistudio::OmniTrackingComponentDef,
     #[serde(rename = "OmniTrackingGroup", default)]
-    pub omni_tracking_group: crate::metadata::omnistudio::OmniTrackingGroup,
+    pub omni_tracking_group: crate::metadata::admissionsconnectuser::OmniTrackingGroup,
     #[serde(rename = "OmniUiCard", default)]
-    pub omni_ui_card: crate::metadata::omnistudio::OmniUiCard,
+    pub omni_ui_card: crate::metadata::omnistudioorgperm::OmniUiCard,
     #[serde(rename = "OmniscriptDefinition", default)]
-    pub omniscript_definition: crate::metadata::omnistudio::OmniscriptDefinition,
+    pub omniscript_definition: crate::metadata::financialservicesuser::OmniscriptDefinition,
     #[serde(rename = "OmniscriptDefinitionElement", default)]
-    pub omniscript_definition_element: crate::metadata::omnistudio::OmniscriptDefinitionElement,
+    pub omniscript_definition_element: crate::metadata::financialservicesuser::OmniscriptDefinitionElement,
     #[serde(rename = "OmniScriptElementPropertySetConfig", default)]
-    pub omni_script_element_property_set_config:
-        crate::metadata::omnistudio::OmniScriptElementPropertySetConfig,
+    pub omni_script_element_property_set_config: crate::metadata::financialservicesuser::OmniScriptElementPropertySetConfig,
     #[serde(rename = "OpportunityScoreSettings", default)]
-    pub opportunity_score_settings: crate::settings::org_settings::OpportunityScoreSettings,
+    pub opportunity_score_settings: crate::metadata::mediaanalytics::OpportunityScoreSettings,
     #[serde(rename = "OpportunitySettings", default)]
     pub opportunity_settings: crate::settings::org_settings::OpportunitySettings,
     #[serde(rename = "FindSimilarOppFilter", default)]
     pub find_similar_opp_filter: crate::settings::org_settings::FindSimilarOppFilter,
     #[serde(rename = "OptimizationSettings", default)]
-    pub optimization_settings: crate::settings::org_settings::OptimizationSettings,
+    pub optimization_settings: crate::metadata::fslmpsettingsdeployment::OptimizationSettings,
     #[serde(rename = "OptimizationSetting", default)]
-    pub optimization_setting: crate::settings::org_settings::OptimizationSetting,
+    pub optimization_setting: crate::metadata::fslmpsettingsdeployment::OptimizationSetting,
     #[serde(rename = "OrchestrationContext", default)]
     pub orchestration_context: crate::metadata::orchestration::OrchestrationContext,
     #[serde(rename = "OrchestrationContextDataset", default)]
@@ -4636,7 +4383,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "OrchestrationContextEvent", default)]
     pub orchestration_context_event: crate::metadata::orchestration::OrchestrationContextEvent,
     #[serde(rename = "OrchestrationPlanCtxMapping", default)]
-    pub orchestration_plan_ctx_mapping: crate::metadata::orchestration::OrchestrationPlanCtxMapping,
+    pub orchestration_plan_ctx_mapping: crate::metadata::billingadvanced::OrchestrationPlanCtxMapping,
     #[serde(rename = "OrderManagementSettings", default)]
     pub order_management_settings: crate::settings::org_settings::OrderManagementSettings,
     #[serde(rename = "OrderSettings", default)]
@@ -4644,8 +4391,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "OutboundNetworkConnection", default)]
     pub outbound_network_connection: crate::metadata::networksecurity::OutboundNetworkConnection,
     #[serde(rename = "OutboundNetworkConnProperty", default)]
-    pub outbound_network_conn_property:
-        crate::metadata::networksecurity::OutboundNetworkConnProperty,
+    pub outbound_network_conn_property: crate::metadata::networksecurity::OutboundNetworkConnProperty,
     #[serde(rename = "Package", default)]
     pub package: crate::packaging::packages::Package,
     #[serde(rename = "ProfileObjectPermissions", default)]
@@ -4657,7 +4403,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PardotSettings", default)]
     pub pardot_settings: crate::settings::org_settings::PardotSettings,
     #[serde(rename = "ParticipantRole", default)]
-    pub participant_role: crate::uncategorized::ParticipantRole,
+    pub participant_role: crate::metadata::actionableeventorchestration::ParticipantRole,
     #[serde(rename = "PartyDataModelSettings", default)]
     pub party_data_model_settings: crate::settings::org_settings::PartyDataModelSettings,
     #[serde(rename = "PathAssistant", default)]
@@ -4671,54 +4417,41 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PaymentsSettings", default)]
     pub payments_settings: crate::settings::org_settings::PaymentsSettings,
     #[serde(rename = "PaymentsSharingSettings", default)]
-    pub payments_sharing_settings: crate::settings::org_settings::PaymentsSharingSettings,
+    pub payments_sharing_settings: crate::metadata::billingadvanced::PaymentsSharingSettings,
     #[serde(rename = "PermissionSet", default)]
     pub permission_set: crate::metadata::permissions::PermissionSet,
     #[serde(rename = "PermissionSetAgentAccess", default)]
     pub permission_set_agent_access: crate::metadata::permissions::PermissionSetAgentAccess,
     #[serde(rename = "PermissionSetApplicationVisibility", default)]
-    pub permission_set_application_visibility:
-        crate::metadata::permissions::PermissionSetApplicationVisibility,
+    pub permission_set_application_visibility: crate::metadata::permissions::PermissionSetApplicationVisibility,
     #[serde(rename = "PermissionSetApexClassAccess", default)]
-    pub permission_set_apex_class_access:
-        crate::metadata::permissions::PermissionSetApexClassAccess,
+    pub permission_set_apex_class_access: crate::metadata::permissions::PermissionSetApexClassAccess,
     #[serde(rename = "PermissionSetCustomMetadataTypeAccess", default)]
-    pub permission_set_custom_metadata_type_access:
-        crate::metadata::permissions::PermissionSetCustomMetadataTypeAccess,
+    pub permission_set_custom_metadata_type_access: crate::metadata::permissions::PermissionSetCustomMetadataTypeAccess,
     #[serde(rename = "PermissionSetCustomPermissions", default)]
-    pub permission_set_custom_permissions:
-        crate::metadata::permissions::PermissionSetCustomPermissions,
+    pub permission_set_custom_permissions: crate::metadata::permissions::PermissionSetCustomPermissions,
     #[serde(rename = "PermissionSetCustomSettingAccess", default)]
-    pub permission_set_custom_setting_access:
-        crate::metadata::permissions::PermissionSetCustomSettingAccess,
+    pub permission_set_custom_setting_access: crate::metadata::permissions::PermissionSetCustomSettingAccess,
     #[serde(rename = "PermissionSetEmailRoutingAddressAccess", default)]
-    pub permission_set_email_routing_address_access:
-        crate::metadata::permissions::PermissionSetEmailRoutingAddressAccess,
+    pub permission_set_email_routing_address_access: crate::metadata::permissions::PermissionSetEmailRoutingAddressAccess,
     #[serde(rename = "PermissionSetExternalCredentialPrincipalAccess", default)]
-    pub permission_set_external_credential_principal_access:
-        crate::metadata::permissions::PermissionSetExternalCredentialPrincipalAccess,
+    pub permission_set_external_credential_principal_access: crate::metadata::permissions::PermissionSetExternalCredentialPrincipalAccess,
     #[serde(rename = "PermissionSetExternalDataSourceAccess", default)]
-    pub permission_set_external_data_source_access:
-        crate::metadata::permissions::PermissionSetExternalDataSourceAccess,
+    pub permission_set_external_data_source_access: crate::metadata::permissions::PermissionSetExternalDataSourceAccess,
     #[serde(rename = "PermissionSetFieldPermissions", default)]
-    pub permission_set_field_permissions:
-        crate::metadata::permissions::PermissionSetFieldPermissions,
+    pub permission_set_field_permissions: crate::metadata::permissions::PermissionSetFieldPermissions,
     #[serde(rename = "PermissionSetFlowAccess", default)]
     pub permission_set_flow_access: crate::metadata::permissions::PermissionSetFlowAccess,
     #[serde(rename = "PermissionSetGenComputingSummaryDefAccess", default)]
-    pub permission_set_gen_computing_summary_def_access:
-        crate::metadata::permissions::PermissionSetGenComputingSummaryDefAccess,
+    pub permission_set_gen_computing_summary_def_access: crate::metadata::permissions::PermissionSetGenComputingSummaryDefAccess,
     #[serde(rename = "PermissionSetObjectPermissions", default)]
-    pub permission_set_object_permissions:
-        crate::metadata::permissions::PermissionSetObjectPermissions,
+    pub permission_set_object_permissions: crate::metadata::permissions::PermissionSetObjectPermissions,
     #[serde(rename = "PermissionSetApexPageAccess", default)]
     pub permission_set_apex_page_access: crate::metadata::permissions::PermissionSetApexPageAccess,
     #[serde(rename = "PermissionSetRecordTypeVisibility", default)]
-    pub permission_set_record_type_visibility:
-        crate::metadata::permissions::PermissionSetRecordTypeVisibility,
+    pub permission_set_record_type_visibility: crate::metadata::permissions::PermissionSetRecordTypeVisibility,
     #[serde(rename = "PermissionSetServicePresenceStatusAccess", default)]
-    pub permission_set_service_presence_status_access:
-        crate::metadata::permissions::PermissionSetServicePresenceStatusAccess,
+    pub permission_set_service_presence_status_access: crate::metadata::permissions::PermissionSetServicePresenceStatusAccess,
     #[serde(rename = "PermissionSetTabSetting", default)]
     pub permission_set_tab_setting: crate::metadata::permissions::PermissionSetTabSetting,
     #[serde(rename = "PermissionSetUserPermission", default)]
@@ -4728,16 +4461,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PermissionSetGroup", default)]
     pub permission_set_group: crate::metadata::permissions::PermissionSetGroup,
     #[serde(rename = "PermissionSetLicenseDefinition", default)]
-    pub permission_set_license_definition:
-        crate::metadata::permissions::PermissionSetLicenseDefinition,
+    pub permission_set_license_definition: crate::metadata::permissions::PermissionSetLicenseDefinition,
     #[serde(rename = "PermissionSetLicenseDefinitionCustomObject", default)]
-    pub permission_set_license_definition_custom_object:
-        crate::metadata::permissions::PermissionSetLicenseDefinitionCustomObject,
+    pub permission_set_license_definition_custom_object: crate::metadata::permissions::PermissionSetLicenseDefinitionCustomObject,
     #[serde(rename = "PermissionSetLicenseDefinitionCustomPermission", default)]
-    pub permission_set_license_definition_custom_permission:
-        crate::metadata::permissions::PermissionSetLicenseDefinitionCustomPermission,
+    pub permission_set_license_definition_custom_permission: crate::metadata::permissions::PermissionSetLicenseDefinitionCustomPermission,
     #[serde(rename = "PersonAccountOwnerPowerUser", default)]
-    pub person_account_owner_power_user: crate::metadata::portals::PersonAccountOwnerPowerUser,
+    pub person_account_owner_power_user: crate::metadata::commonprm::PersonAccountOwnerPowerUser,
     #[serde(rename = "PicklistSettings", default)]
     pub picklist_settings: crate::settings::org_settings::PicklistSettings,
     #[serde(rename = "PlatformCachePartition", default)]
@@ -4745,7 +4475,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PlatformCachePartitionType", default)]
     pub platform_cache_partition_type: crate::metadata::platformevents::PlatformCachePartitionType,
     #[serde(rename = "PlatformComputeApp", default)]
-    pub platform_compute_app: crate::uncategorized::PlatformComputeApp,
+    pub platform_compute_app: crate::metadata::platformcompute::PlatformComputeApp,
     #[serde(rename = "PlatformEncryptionSettings", default)]
     pub platform_encryption_settings: crate::settings::org_settings::PlatformEncryptionSettings,
     #[serde(rename = "PlatformEventChannel", default)]
@@ -4757,15 +4487,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PlatformEventMigration", default)]
     pub platform_event_migration: crate::metadata::platformevents::PlatformEventMigration,
     #[serde(rename = "PolicyRuleDefinition", default)]
-    pub policy_rule_definition: crate::metadata::policies::PolicyRuleDefinition,
+    pub policy_rule_definition: crate::metadata::enforceomatic::PolicyRuleDefinition,
     #[serde(rename = "PolicyRuleDefinitionSet", default)]
-    pub policy_rule_definition_set: crate::metadata::policies::PolicyRuleDefinitionSet,
+    pub policy_rule_definition_set: crate::metadata::enforceomatic::PolicyRuleDefinitionSet,
     #[serde(rename = "Portal", default)]
     pub portal: crate::metadata::portals::Portal,
     #[serde(rename = "PortalsSettings", default)]
     pub portals_settings: crate::settings::org_settings::PortalsSettings,
     #[serde(rename = "PostTemplate", default)]
-    pub post_template: crate::uncategorized::PostTemplate,
+    pub post_template: crate::metadata::feed::PostTemplate,
     #[serde(rename = "PredictionBuilderSettings", default)]
     pub prediction_builder_settings: crate::settings::org_settings::PredictionBuilderSettings,
     #[serde(rename = "PresenceDeclineReason", default)]
@@ -4775,11 +4505,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PresenceConfigAssignments", default)]
     pub presence_config_assignments: crate::metadata::omnichannel::PresenceConfigAssignments,
     #[serde(rename = "PresenceConfigProfileAssignments", default)]
-    pub presence_config_profile_assignments:
-        crate::metadata::omnichannel::PresenceConfigProfileAssignments,
+    pub presence_config_profile_assignments: crate::metadata::omnichannel::PresenceConfigProfileAssignments,
     #[serde(rename = "PresenceConfigUserAssignments", default)]
-    pub presence_config_user_assignments:
-        crate::metadata::omnichannel::PresenceConfigUserAssignments,
+    pub presence_config_user_assignments: crate::metadata::omnichannel::PresenceConfigUserAssignments,
     #[serde(rename = "PriceRule", default)]
     pub price_rule: crate::metadata::cpq::PriceRule,
     #[serde(rename = "PriceRuleAction", default)]
@@ -4801,22 +4529,21 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ProcessFlowMigration", default)]
     pub process_flow_migration: crate::metadata::flows::ProcessFlowMigration,
     #[serde(rename = "ProductAttrDisplayConfig", default)]
-    pub product_attr_display_config: crate::metadata::commerce::ProductAttrDisplayConfig,
+    pub product_attr_display_config: crate::metadata::industriesepcmvpnext::ProductAttrDisplayConfig,
     #[serde(rename = "ProductAttributeSet", default)]
-    pub product_attribute_set: crate::metadata::commerce::ProductAttributeSet,
+    pub product_attribute_set: crate::metadata::highscaleorders::ProductAttributeSet,
     #[serde(rename = "ProductAttributeSetItem", default)]
-    pub product_attribute_set_item: crate::metadata::commerce::ProductAttributeSetItem,
+    pub product_attribute_set_item: crate::metadata::highscaleorders::ProductAttributeSetItem,
     #[serde(rename = "ProductCatalogManagementSettings", default)]
-    pub product_catalog_management_settings:
-        crate::settings::org_settings::ProductCatalogManagementSettings,
+    pub product_catalog_management_settings: crate::metadata::b2bloyaltymanagement::ProductCatalogManagementSettings,
     #[serde(rename = "ProductDiscoverySettings", default)]
     pub product_discovery_settings: crate::settings::org_settings::ProductDiscoverySettings,
     #[serde(rename = "ProductSettings", default)]
     pub product_settings: crate::settings::org_settings::ProductSettings,
     #[serde(rename = "ProductSpecificationRecType", default)]
-    pub product_specification_rec_type: crate::metadata::commerce::ProductSpecificationRecType,
+    pub product_specification_rec_type: crate::metadata::b2bloyaltymanagement::ProductSpecificationRecType,
     #[serde(rename = "ProductSpecificationType", default)]
-    pub product_specification_type: crate::metadata::commerce::ProductSpecificationType,
+    pub product_specification_type: crate::metadata::b2bloyaltymanagement::ProductSpecificationType,
     #[serde(rename = "Profile", default)]
     pub profile: crate::metadata::permissions::Profile,
     #[serde(rename = "ProfileAgentAccess", default)]
@@ -4824,27 +4551,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ProfileApplicationVisibility", default)]
     pub profile_application_visibility: crate::metadata::permissions::ProfileApplicationVisibility,
     #[serde(rename = "ProfileCategoryGroupVisibility", default)]
-    pub profile_category_group_visibility:
-        crate::metadata::permissions::ProfileCategoryGroupVisibility,
+    pub profile_category_group_visibility: crate::metadata::permissions::ProfileCategoryGroupVisibility,
     #[serde(rename = "ProfileApexClassAccess", default)]
     pub profile_apex_class_access: crate::metadata::permissions::ProfileApexClassAccess,
     #[serde(rename = "ProfileCustomMetadataTypeAccess", default)]
-    pub profile_custom_metadata_type_access:
-        crate::metadata::permissions::ProfileCustomMetadataTypeAccess,
+    pub profile_custom_metadata_type_access: crate::metadata::permissions::ProfileCustomMetadataTypeAccess,
     #[serde(rename = "ProfileCustomPermissions", default)]
     pub profile_custom_permissions: crate::metadata::permissions::ProfileCustomPermissions,
     #[serde(rename = "ProfileCustomSettingAccess", default)]
     pub profile_custom_setting_access: crate::metadata::permissions::ProfileCustomSettingAccess,
     #[serde(rename = "ProfileExternalDataSourceAccess", default)]
-    pub profile_external_data_source_access:
-        crate::metadata::permissions::ProfileExternalDataSourceAccess,
+    pub profile_external_data_source_access: crate::metadata::permissions::ProfileExternalDataSourceAccess,
     #[serde(rename = "ProfileFieldLevelSecurity", default)]
     pub profile_field_level_security: crate::metadata::permissions::ProfileFieldLevelSecurity,
     #[serde(rename = "ProfileFlowAccess", default)]
     pub profile_flow_access: crate::metadata::permissions::ProfileFlowAccess,
     #[serde(rename = "ProfileGenComputingSummaryDefAccess", default)]
-    pub profile_gen_computing_summary_def_access:
-        crate::metadata::permissions::ProfileGenComputingSummaryDefAccess,
+    pub profile_gen_computing_summary_def_access: crate::metadata::permissions::ProfileGenComputingSummaryDefAccess,
     #[serde(rename = "ProfileLayoutAssignment", default)]
     pub profile_layout_assignment: crate::metadata::permissions::ProfileLayoutAssignment,
     #[serde(rename = "LoginFlow", default)]
@@ -4858,8 +4581,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ProfileRecordTypeVisibility", default)]
     pub profile_record_type_visibility: crate::metadata::permissions::ProfileRecordTypeVisibility,
     #[serde(rename = "ProfileServicePresenceStatusAccess", default)]
-    pub profile_service_presence_status_access:
-        crate::metadata::permissions::ProfileServicePresenceStatusAccess,
+    pub profile_service_presence_status_access: crate::metadata::permissions::ProfileServicePresenceStatusAccess,
     #[serde(rename = "ProfileTabVisibility", default)]
     pub profile_tab_visibility: crate::metadata::permissions::ProfileTabVisibility,
     #[serde(rename = "ProfileUserPermission", default)]
@@ -4873,7 +4595,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "PromptVersion", default)]
     pub prompt_version: crate::metadata::ai::PromptVersion,
     #[serde(rename = "ProviderSampleLimitTemplate", default)]
-    pub provider_sample_limit_template: crate::uncategorized::ProviderSampleLimitTemplate,
+    pub provider_sample_limit_template: crate::metadata::industriesunifiedinventory::ProviderSampleLimitTemplate,
     #[serde(rename = "PublicKeyCertificate", default)]
     pub public_key_certificate: crate::metadata::folders::PublicKeyCertificate,
     #[serde(rename = "PublicKeyCertificateSet", default)]
@@ -4925,12 +4647,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "RealTimeEvent", default)]
     pub real_time_event: crate::settings::org_settings::RealTimeEvent,
     #[serde(rename = "RecLifecyclCompanCpblDef", default)]
-    pub rec_lifecycl_compan_cpbl_def: crate::uncategorized::RecLifecyclCompanCpblDef,
+    pub rec_lifecycl_compan_cpbl_def: crate::metadata::recordlifecyclecompanion::RecLifecyclCompanCpblDef,
     #[serde(rename = "RecLifecyclCompanDef", default)]
-    pub rec_lifecycl_compan_def: crate::uncategorized::RecLifecyclCompanDef,
+    pub rec_lifecycl_compan_def: crate::metadata::recordlifecyclecompanion::RecLifecyclCompanDef,
     #[serde(rename = "RecommendationBuilderSettings", default)]
-    pub recommendation_builder_settings:
-        crate::settings::org_settings::RecommendationBuilderSettings,
+    pub recommendation_builder_settings: crate::settings::org_settings::RecommendationBuilderSettings,
     #[serde(rename = "RecommendationStrategy", default)]
     pub recommendation_strategy: crate::metadata::nba::RecommendationStrategy,
     #[serde(rename = "StrategyAction", default)]
@@ -4978,33 +4699,31 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "RecordActionDeployment", default)]
     pub record_action_deployment: crate::metadata::recordactions::RecordActionDeployment,
     #[serde(rename = "RecordActionDeploymentChannel", default)]
-    pub record_action_deployment_channel:
-        crate::metadata::recordactions::RecordActionDeploymentChannel,
+    pub record_action_deployment_channel: crate::metadata::recordactions::RecordActionDeploymentChannel,
     #[serde(rename = "RecordActionDefaultItem", default)]
     pub record_action_default_item: crate::metadata::recordactions::RecordActionDefaultItem,
     #[serde(rename = "RecordActionDeploymentContext", default)]
-    pub record_action_deployment_context:
-        crate::metadata::recordactions::RecordActionDeploymentContext,
+    pub record_action_deployment_context: crate::metadata::recordactions::RecordActionDeploymentContext,
     #[serde(rename = "RecordActionRecommendation", default)]
     pub record_action_recommendation: crate::metadata::recordactions::RecordActionRecommendation,
     #[serde(rename = "RecordActionSelectableItem", default)]
     pub record_action_selectable_item: crate::metadata::recordactions::RecordActionSelectableItem,
     #[serde(rename = "RecordAlertCategory", default)]
-    pub record_alert_category: crate::metadata::recordactions::RecordAlertCategory,
+    pub record_alert_category: crate::metadata::associationengine::RecordAlertCategory,
     #[serde(rename = "RecordPageSettings", default)]
     pub record_page_settings: crate::settings::org_settings::RecordPageSettings,
     #[serde(rename = "RedirectWhitelistUrl", default)]
     pub redirect_whitelist_url: crate::metadata::networksecurity::RedirectWhitelistUrl,
     #[serde(rename = "ReferencedDashboard", default)]
-    pub referenced_dashboard: crate::uncategorized::ReferencedDashboard,
+    pub referenced_dashboard: crate::metadata::analytics::ReferencedDashboard,
     #[serde(rename = "ReferralIntakeConfiguration", default)]
-    pub referral_intake_configuration: crate::uncategorized::ReferralIntakeConfiguration,
+    pub referral_intake_configuration: crate::metadata::referralmanagement::ReferralIntakeConfiguration,
     #[serde(rename = "ReferralMarketingConfig", default)]
-    pub referral_marketing_config: crate::uncategorized::ReferralMarketingConfig,
+    pub referral_marketing_config: crate::metadata::referralmarketing::ReferralMarketingConfig,
     #[serde(rename = "RelationshipGraphDefinition", default)]
-    pub relationship_graph_definition: crate::uncategorized::RelationshipGraphDefinition,
+    pub relationship_graph_definition: crate::metadata::actionableeventorchestration::RelationshipGraphDefinition,
     #[serde(rename = "RelationshipGraphDefVersion", default)]
-    pub relationship_graph_def_version: crate::uncategorized::RelationshipGraphDefVersion,
+    pub relationship_graph_def_version: crate::metadata::actionableeventorchestration::RelationshipGraphDefVersion,
     #[serde(rename = "ReleaseMgmtSettings", default)]
     pub release_mgmt_settings: crate::settings::org_settings::ReleaseMgmtSettings,
     #[serde(rename = "RemoteSiteSetting", default)]
@@ -5076,7 +4795,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "Role", default)]
     pub role: crate::metadata::permissions::Role,
     #[serde(rename = "Territory", default)]
-    pub territory: crate::metadata::scheduling::Territory,
+    pub territory: crate::metadata::territorymanagement::Territory,
     #[serde(rename = "RuleLibraryDefinition", default)]
     pub rule_library_definition: crate::metadata::businessrules::RuleLibraryDefinition,
     #[serde(rename = "RulesetDefinition", default)]
@@ -5088,7 +4807,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SalesEmailAssistantSettings", default)]
     pub sales_email_assistant_settings: crate::settings::org_settings::SalesEmailAssistantSettings,
     #[serde(rename = "SalesWorkQueueSettings", default)]
-    pub sales_work_queue_settings: crate::settings::org_settings::SalesWorkQueueSettings,
+    pub sales_work_queue_settings: crate::metadata::crmuser::SalesWorkQueueSettings,
     #[serde(rename = "SamlSsoConfig", default)]
     pub saml_sso_config: crate::metadata::identity::SamlSsoConfig,
     #[serde(rename = "SchedulingObjective", default)]
@@ -5096,9 +4815,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SchedulingObjectiveParameter", default)]
     pub scheduling_objective_parameter: crate::metadata::scheduling::SchedulingObjectiveParameter,
     #[serde(rename = "SchedulingRecipeSettings", default)]
-    pub scheduling_recipe_settings: crate::settings::org_settings::SchedulingRecipeSettings,
+    pub scheduling_recipe_settings: crate::metadata::fslmpsettingsdeployment::SchedulingRecipeSettings,
     #[serde(rename = "SchedulingRecipeSetting", default)]
-    pub scheduling_recipe_setting: crate::settings::org_settings::SchedulingRecipeSetting,
+    pub scheduling_recipe_setting: crate::metadata::fslmpsettingsdeployment::SchedulingRecipeSetting,
     #[serde(rename = "SchedulingRule", default)]
     pub scheduling_rule: crate::metadata::scheduling::SchedulingRule,
     #[serde(rename = "SchedulingRuleParameter", default)]
@@ -5108,22 +4827,19 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ScndTelephPrvdOtbdDtl", default)]
     pub scnd_teleph_prvd_otbd_dtl: crate::metadata::callcenter::ScndTelephPrvdOtbdDtl,
     #[serde(rename = "ScopedAccess", default)]
-    pub scoped_access: crate::uncategorized::ScopedAccess,
+    pub scoped_access: crate::metadata::useraccess::ScopedAccess,
     #[serde(rename = "ScopedAccessRule", default)]
-    pub scoped_access_rule: crate::uncategorized::ScopedAccessRule,
+    pub scoped_access_rule: crate::metadata::useraccess::ScopedAccessRule,
     #[serde(rename = "SearchCriteriaConfiguration", default)]
     pub search_criteria_configuration: crate::metadata::search::SearchCriteriaConfiguration,
     #[serde(rename = "SearchCustomization", default)]
     pub search_customization: crate::metadata::search::SearchCustomization,
     #[serde(rename = "SearchCustomizationObjectOverride", default)]
-    pub search_customization_object_override:
-        crate::metadata::search::SearchCustomizationObjectOverride,
+    pub search_customization_object_override: crate::metadata::search::SearchCustomizationObjectOverride,
     #[serde(rename = "SearchCustomizationExplicitFilter", default)]
-    pub search_customization_explicit_filter:
-        crate::metadata::search::SearchCustomizationExplicitFilter,
+    pub search_customization_explicit_filter: crate::metadata::search::SearchCustomizationExplicitFilter,
     #[serde(rename = "SearchCustomizationFieldOverride", default)]
-    pub search_customization_field_override:
-        crate::metadata::search::SearchCustomizationFieldOverride,
+    pub search_customization_field_override: crate::metadata::search::SearchCustomizationFieldOverride,
     #[serde(rename = "SearchCustomizationRule", default)]
     pub search_customization_rule: crate::metadata::search::SearchCustomizationRule,
     #[serde(rename = "SearchCustomizationRuleValue", default)]
@@ -5141,7 +4857,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SecondaryTelephonyProvider", default)]
     pub secondary_telephony_provider: crate::metadata::callcenter::SecondaryTelephonyProvider,
     #[serde(rename = "SecurityCustomBaseline", default)]
-    pub security_custom_baseline: crate::uncategorized::SecurityCustomBaseline,
+    pub security_custom_baseline: crate::metadata::securitycenter::SecurityCustomBaseline,
     #[serde(rename = "SecuritySettings", default)]
     pub security_settings: crate::settings::org_settings::SecuritySettings,
     #[serde(rename = "NetworkAccess", default)]
@@ -5155,15 +4871,15 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SingleSignOnSettings", default)]
     pub single_sign_on_settings: crate::settings::org_settings::SingleSignOnSettings,
     #[serde(rename = "SecuritySignalWorkspace", default)]
-    pub security_signal_workspace: crate::uncategorized::SecuritySignalWorkspace,
+    pub security_signal_workspace: crate::metadata::securitycenter::SecuritySignalWorkspace,
     #[serde(rename = "SecuritySignalSourceDef", default)]
-    pub security_signal_source_def: crate::uncategorized::SecuritySignalSourceDef,
+    pub security_signal_source_def: crate::metadata::securitycenter::SecuritySignalSourceDef,
     #[serde(rename = "SelfSvcPortalTopic", default)]
-    pub self_svc_portal_topic: crate::metadata::experience::SelfSvcPortalTopic,
+    pub self_svc_portal_topic: crate::metadata::benefitmanagement::SelfSvcPortalTopic,
     #[serde(rename = "SelfSvcPortalTopicItem", default)]
-    pub self_svc_portal_topic_item: crate::metadata::experience::SelfSvcPortalTopicItem,
+    pub self_svc_portal_topic_item: crate::metadata::benefitmanagement::SelfSvcPortalTopicItem,
     #[serde(rename = "SelfSvcPortalTopicProfile", default)]
-    pub self_svc_portal_topic_profile: crate::metadata::experience::SelfSvcPortalTopicProfile,
+    pub self_svc_portal_topic_profile: crate::metadata::benefitmanagement::SelfSvcPortalTopicProfile,
     #[serde(rename = "SensitiveDataRuleElmnt", default)]
     pub sensitive_data_rule_elmnt: crate::metadata::dataprivacy::SensitiveDataRuleElmnt,
     #[serde(rename = "SensitiveDataRuleElmntGrp", default)]
@@ -5177,11 +4893,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ServiceChannel", default)]
     pub service_channel: crate::metadata::servicecatalog::ServiceChannel,
     #[serde(rename = "ServiceChannelFieldPriority", default)]
-    pub service_channel_field_priority:
-        crate::metadata::servicecatalog::ServiceChannelFieldPriority,
+    pub service_channel_field_priority: crate::metadata::servicecatalog::ServiceChannelFieldPriority,
     #[serde(rename = "ServiceChannelStatusFieldMapping", default)]
-    pub service_channel_status_field_mapping:
-        crate::metadata::servicecatalog::ServiceChannelStatusFieldMapping,
+    pub service_channel_status_field_mapping: crate::metadata::servicecatalog::ServiceChannelStatusFieldMapping,
     #[serde(rename = "ServiceCloudVoiceSettings", default)]
     pub service_cloud_voice_settings: crate::settings::org_settings::ServiceCloudVoiceSettings,
     #[serde(rename = "ServiceHamSettings", default)]
@@ -5189,27 +4903,23 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ServiceHeliosSettings", default)]
     pub service_helios_settings: crate::settings::org_settings::ServiceHeliosSettings,
     #[serde(rename = "ServiceIssueManagementSettings", default)]
-    pub service_issue_management_settings:
-        crate::settings::org_settings::ServiceIssueManagementSettings,
+    pub service_issue_management_settings: crate::settings::org_settings::ServiceIssueManagementSettings,
     #[serde(rename = "ServiceItamSettings", default)]
     pub service_itam_settings: crate::settings::org_settings::ServiceItamSettings,
     #[serde(rename = "ServiceItomSettings", default)]
     pub service_itom_settings: crate::settings::org_settings::ServiceItomSettings,
     #[serde(rename = "ServiceItsmIntelligenceUddSettings", default)]
-    pub service_itsm_intelligence_udd_settings:
-        crate::settings::org_settings::ServiceItsmIntelligenceUddSettings,
+    pub service_itsm_intelligence_udd_settings: crate::settings::org_settings::ServiceItsmIntelligenceUddSettings,
     #[serde(rename = "ServiceLegalStatusesSettings", default)]
-    pub service_legal_statuses_settings:
-        crate::settings::org_settings::ServiceLegalStatusesSettings,
+    pub service_legal_statuses_settings: crate::metadata::fslmpsettingsdeployment::ServiceLegalStatusesSettings,
     #[serde(rename = "ServiceLegalStatus", default)]
-    pub service_legal_status: crate::settings::org_settings::ServiceLegalStatus,
+    pub service_legal_status: crate::metadata::fslmpsettingsdeployment::ServiceLegalStatus,
     #[serde(rename = "ServicePresenceStatus", default)]
     pub service_presence_status: crate::metadata::servicecatalog::ServicePresenceStatus,
     #[serde(rename = "ServiceChannelStatus", default)]
     pub service_channel_status: crate::metadata::servicecatalog::ServiceChannelStatus,
     #[serde(rename = "ServiceSetupAssistantSettings", default)]
-    pub service_setup_assistant_settings:
-        crate::settings::org_settings::ServiceSetupAssistantSettings,
+    pub service_setup_assistant_settings: crate::settings::org_settings::ServiceSetupAssistantSettings,
     #[serde(rename = "SharingBaseRule", default)]
     pub sharing_base_rule: crate::metadata::permissions::SharingBaseRule,
     #[serde(rename = "AccountSharingRuleSettings", default)]
@@ -5243,12 +4953,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "SkillType", default)]
     pub skill_type: crate::metadata::omnichannel::SkillType,
     #[serde(rename = "SoFieldMappingSettings", default)]
-    pub so_field_mapping_settings: crate::settings::org_settings::SoFieldMappingSettings,
+    pub so_field_mapping_settings: crate::metadata::fslmpsettingsdeployment::SoFieldMappingSettings,
     #[serde(rename = "SoFieldMapping", default)]
-    pub so_field_mapping: crate::settings::org_settings::SoFieldMapping,
+    pub so_field_mapping: crate::metadata::fslmpsettingsdeployment::SoFieldMapping,
     #[serde(rename = "SocialCustomerServiceSettings", default)]
-    pub social_customer_service_settings:
-        crate::settings::org_settings::SocialCustomerServiceSettings,
+    pub social_customer_service_settings: crate::settings::org_settings::SocialCustomerServiceSettings,
     #[serde(rename = "StandardValueSet", default)]
     pub standard_value_set: crate::metadata::objects::StandardValueSet,
     #[serde(rename = "StandardValueSetTranslation", default)]
@@ -5256,60 +4965,57 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "StaticDynamicValMapping", default)]
     pub static_dynamic_val_mapping: crate::metadata::mappings::StaticDynamicValMapping,
     #[serde(rename = "StockRotationSettings", default)]
-    pub stock_rotation_settings: crate::settings::org_settings::StockRotationSettings,
+    pub stock_rotation_settings: crate::metadata::stockrotation::StockRotationSettings,
     #[serde(rename = "StreamingAppDataConnector", default)]
     pub streaming_app_data_connector: crate::metadata::datacloud::StreamingAppDataConnector,
     #[serde(rename = "SubscriptionManagementSettings", default)]
-    pub subscription_management_settings:
-        crate::settings::org_settings::SubscriptionManagementSettings,
+    pub subscription_management_settings: crate::settings::org_settings::SubscriptionManagementSettings,
     #[serde(rename = "SurveySettings", default)]
     pub survey_settings: crate::settings::org_settings::SurveySettings,
     #[serde(rename = "SvcCatalogCategory", default)]
-    pub svc_catalog_category: crate::metadata::servicecatalog::SvcCatalogCategory,
+    pub svc_catalog_category: crate::metadata::customerservicecatalog::SvcCatalogCategory,
     #[serde(rename = "SvcCatalogFilterCriteria", default)]
-    pub svc_catalog_filter_criteria: crate::metadata::servicecatalog::SvcCatalogFilterCriteria,
+    pub svc_catalog_filter_criteria: crate::metadata::customerservicecatalog::SvcCatalogFilterCriteria,
     #[serde(rename = "SvcCatalogFilterCondition", default)]
-    pub svc_catalog_filter_condition: crate::metadata::servicecatalog::SvcCatalogFilterCondition,
+    pub svc_catalog_filter_condition: crate::metadata::customerservicecatalog::SvcCatalogFilterCondition,
     #[serde(rename = "SvcCatalogFulfillmentFlow", default)]
-    pub svc_catalog_fulfillment_flow: crate::metadata::servicecatalog::SvcCatalogFulfillmentFlow,
+    pub svc_catalog_fulfillment_flow: crate::metadata::customerservicecatalog::SvcCatalogFulfillmentFlow,
     #[serde(rename = "SvcCatalogFulfillFlowItem", default)]
-    pub svc_catalog_fulfill_flow_item: crate::metadata::servicecatalog::SvcCatalogFulfillFlowItem,
+    pub svc_catalog_fulfill_flow_item: crate::metadata::customerservicecatalog::SvcCatalogFulfillFlowItem,
     #[serde(rename = "SynchronizeSettings", default)]
-    pub synchronize_settings: crate::settings::org_settings::SynchronizeSettings,
+    pub synchronize_settings: crate::metadata::fslmpsettingsdeployment::SynchronizeSettings,
     #[serde(rename = "SynchronizeSetting", default)]
-    pub synchronize_setting: crate::settings::org_settings::SynchronizeSetting,
+    pub synchronize_setting: crate::metadata::fslmpsettingsdeployment::SynchronizeSetting,
     #[serde(rename = "SynonymDictionary", default)]
     pub synonym_dictionary: crate::metadata::search::SynonymDictionary,
     #[serde(rename = "SystemNotificationSettings", default)]
     pub system_notification_settings: crate::settings::org_settings::SystemNotificationSettings,
     #[serde(rename = "Tag", default)]
-    pub tag: crate::uncategorized::Tag,
+    pub tag: crate::metadata::tagging::Tag,
     #[serde(rename = "TagOption", default)]
-    pub tag_option: crate::uncategorized::TagOption,
+    pub tag_option: crate::metadata::tagging::TagOption,
     #[serde(rename = "TagProperty", default)]
-    pub tag_property: crate::uncategorized::TagProperty,
+    pub tag_property: crate::metadata::tagging::TagProperty,
     #[serde(rename = "TagSet", default)]
-    pub tag_set: crate::uncategorized::TagSet,
+    pub tag_set: crate::metadata::tagging::TagSet,
     #[serde(rename = "TelemetryActionDefStep", default)]
-    pub telemetry_action_def_step: crate::metadata::telemetry::TelemetryActionDefStep,
+    pub telemetry_action_def_step: crate::metadata::assetconnectedservices::TelemetryActionDefStep,
     #[serde(rename = "TelemetryActionDefinition", default)]
-    pub telemetry_action_definition: crate::metadata::telemetry::TelemetryActionDefinition,
+    pub telemetry_action_definition: crate::metadata::assetconnectedservices::TelemetryActionDefinition,
     #[serde(rename = "TelemetryActnDefStepAttr", default)]
-    pub telemetry_actn_def_step_attr: crate::metadata::telemetry::TelemetryActnDefStepAttr,
+    pub telemetry_actn_def_step_attr: crate::metadata::assetconnectedservices::TelemetryActnDefStepAttr,
     #[serde(rename = "TelemetryDefinition", default)]
-    pub telemetry_definition: crate::metadata::telemetry::TelemetryDefinition,
+    pub telemetry_definition: crate::metadata::assetconnectedservices::TelemetryDefinition,
     #[serde(rename = "TelemetryDefinitionVersion", default)]
-    pub telemetry_definition_version: crate::metadata::telemetry::TelemetryDefinitionVersion,
+    pub telemetry_definition_version: crate::metadata::assetconnectedservices::TelemetryDefinitionVersion,
     #[serde(rename = "TelephonyProvider", default)]
     pub telephony_provider: crate::metadata::callcenter::TelephonyProvider,
     #[serde(rename = "TenantSecurityPlaybookDef", default)]
     pub tenant_security_playbook_def: crate::metadata::tenantsecurity::TenantSecurityPlaybookDef,
     #[serde(rename = "TenantSecurityPlaybookDefStep", default)]
-    pub tenant_security_playbook_def_step:
-        crate::metadata::tenantsecurity::TenantSecurityPlaybookDefStep,
+    pub tenant_security_playbook_def_step: crate::metadata::tenantsecurity::TenantSecurityPlaybookDefStep,
     #[serde(rename = "TenantSecurityPlaybookDefVer", default)]
-    pub tenant_security_playbook_def_ver:
-        crate::metadata::tenantsecurity::TenantSecurityPlaybookDefVer,
+    pub tenant_security_playbook_def_ver: crate::metadata::tenantsecurity::TenantSecurityPlaybookDefVer,
     #[serde(rename = "TenantSecurityStepDef", default)]
     pub tenant_security_step_def: crate::metadata::tenantsecurity::TenantSecurityStepDef,
     #[serde(rename = "TenantSecurityStepDefVer", default)]
@@ -5331,8 +5037,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "Territory2Settings", default)]
     pub territory_2_settings: crate::settings::org_settings::Territory2Settings,
     #[serde(rename = "Territory2SettingsOpportunityFilter", default)]
-    pub territory_2_settings_opportunity_filter:
-        crate::settings::org_settings::Territory2SettingsOpportunityFilter,
+    pub territory_2_settings_opportunity_filter: crate::settings::org_settings::Territory2SettingsOpportunityFilter,
     #[serde(rename = "Territory2SupportedObject", default)]
     pub territory_2_supported_object: crate::settings::org_settings::Territory2SupportedObject,
     #[serde(rename = "Territory2Type", default)]
@@ -5342,31 +5047,25 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "TimeSheetTemplateAssignment", default)]
     pub time_sheet_template_assignment: crate::metadata::scheduling::TimeSheetTemplateAssignment,
     #[serde(rename = "TimelineObjectDefinition", default)]
-    pub timeline_object_definition: crate::uncategorized::TimelineObjectDefinition,
+    pub timeline_object_definition: crate::metadata::actionableeventorchestration::TimelineObjectDefinition,
     #[serde(rename = "TmshtLaborCostOptimAiSettings", default)]
-    pub tmsht_labor_cost_optim_ai_settings:
-        crate::settings::org_settings::TmshtLaborCostOptimAiSettings,
+    pub tmsht_labor_cost_optim_ai_settings: crate::metadata::eanduagentforce::TmshtLaborCostOptimAiSettings,
     #[serde(rename = "TopicsForObjects", default)]
     pub topics_for_objects: crate::metadata::managedcontent::TopicsForObjects,
     #[serde(rename = "TrailheadSettings", default)]
     pub trailhead_settings: crate::settings::org_settings::TrailheadSettings,
     #[serde(rename = "TransactableMarketplacePrivateOfferSettings", default)]
-    pub transactable_marketplace_private_offer_settings:
-        crate::settings::org_settings::TransactableMarketplacePrivateOfferSettings,
+    pub transactable_marketplace_private_offer_settings: crate::settings::org_settings::TransactableMarketplacePrivateOfferSettings,
     #[serde(rename = "TransactionSecurityPolicy", default)]
-    pub transaction_security_policy:
-        crate::metadata::transactionsecurity::TransactionSecurityPolicy,
+    pub transaction_security_policy: crate::metadata::transactionsecurity::TransactionSecurityPolicy,
     #[serde(rename = "TransactionSecurityAction", default)]
-    pub transaction_security_action:
-        crate::metadata::transactionsecurity::TransactionSecurityAction,
+    pub transaction_security_action: crate::metadata::transactionsecurity::TransactionSecurityAction,
     #[serde(rename = "TransactionSecurityNotification", default)]
-    pub transaction_security_notification:
-        crate::metadata::transactionsecurity::TransactionSecurityNotification,
+    pub transaction_security_notification: crate::metadata::transactionsecurity::TransactionSecurityNotification,
     #[serde(rename = "Translations", default)]
     pub translations: crate::metadata::translations::Translations,
     #[serde(rename = "AiCoachAgentScnrDefTranslation", default)]
-    pub ai_coach_agent_scnr_def_translation:
-        crate::metadata::translations::AiCoachAgentScnrDefTranslation,
+    pub ai_coach_agent_scnr_def_translation: crate::metadata::translations::AiCoachAgentScnrDefTranslation,
     #[serde(rename = "BotBlockTranslation", default)]
     pub bot_block_translation: crate::metadata::translations::BotBlockTranslation,
     #[serde(rename = "BotBlockVersionTranslation", default)]
@@ -5378,11 +5077,9 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "BotMessageTranslation", default)]
     pub bot_message_translation: crate::metadata::translations::BotMessageTranslation,
     #[serde(rename = "BotVariableOperationTranslation", default)]
-    pub bot_variable_operation_translation:
-        crate::metadata::translations::BotVariableOperationTranslation,
+    pub bot_variable_operation_translation: crate::metadata::translations::BotVariableOperationTranslation,
     #[serde(rename = "BotQuickReplyOptionTranslation", default)]
-    pub bot_quick_reply_option_translation:
-        crate::metadata::translations::BotQuickReplyOptionTranslation,
+    pub bot_quick_reply_option_translation: crate::metadata::translations::BotQuickReplyOptionTranslation,
     #[serde(rename = "BotTemplateTranslation", default)]
     pub bot_template_translation: crate::metadata::translations::BotTemplateTranslation,
     #[serde(rename = "BotTranslation", default)]
@@ -5392,39 +5089,31 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ContextDefinitionTranslation", default)]
     pub context_definition_translation: crate::metadata::translations::ContextDefinitionTranslation,
     #[serde(rename = "ConversationMessageDefinitionTranslation", default)]
-    pub conversation_message_definition_translation:
-        crate::metadata::translations::ConversationMessageDefinitionTranslation,
+    pub conversation_message_definition_translation: crate::metadata::translations::ConversationMessageDefinitionTranslation,
     #[serde(rename = "ConversationMessageConstantValueTranslation", default)]
-    pub conversation_message_constant_value_translation:
-        crate::metadata::translations::ConversationMessageConstantValueTranslation,
+    pub conversation_message_constant_value_translation: crate::metadata::translations::ConversationMessageConstantValueTranslation,
     #[serde(rename = "CustomApplicationTranslation", default)]
     pub custom_application_translation: crate::metadata::translations::CustomApplicationTranslation,
     #[serde(rename = "CustomLabelTranslation", default)]
     pub custom_label_translation: crate::metadata::translations::CustomLabelTranslation,
     #[serde(rename = "CustomPageWebLinkTranslation", default)]
-    pub custom_page_web_link_translation:
-        crate::metadata::translations::CustomPageWebLinkTranslation,
+    pub custom_page_web_link_translation: crate::metadata::translations::CustomPageWebLinkTranslation,
     #[serde(rename = "CustomTabTranslation", default)]
     pub custom_tab_translation: crate::metadata::translations::CustomTabTranslation,
     #[serde(rename = "DashboardComponentTranslation", default)]
-    pub dashboard_component_translation:
-        crate::metadata::translations::DashboardComponentTranslation,
+    pub dashboard_component_translation: crate::metadata::translations::DashboardComponentTranslation,
     #[serde(rename = "DashboardTranslation", default)]
     pub dashboard_translation: crate::metadata::translations::DashboardTranslation,
     #[serde(rename = "DataConnectorTranslation", default)]
     pub data_connector_translation: crate::metadata::translations::DataConnectorTranslation,
     #[serde(rename = "DataConnectorAttributeTranslation", default)]
-    pub data_connector_attribute_translation:
-        crate::metadata::translations::DataConnectorAttributeTranslation,
+    pub data_connector_attribute_translation: crate::metadata::translations::DataConnectorAttributeTranslation,
     #[serde(rename = "DataConnectorAttributeOptTranslation", default)]
-    pub data_connector_attribute_opt_translation:
-        crate::metadata::translations::DataConnectorAttributeOptTranslation,
+    pub data_connector_attribute_opt_translation: crate::metadata::translations::DataConnectorAttributeOptTranslation,
     #[serde(rename = "DataConnectorErrorTranslation", default)]
-    pub data_connector_error_translation:
-        crate::metadata::translations::DataConnectorErrorTranslation,
+    pub data_connector_error_translation: crate::metadata::translations::DataConnectorErrorTranslation,
     #[serde(rename = "ExplainabilityMsgTemplateFieldTranslation", default)]
-    pub explainability_msg_template_field_translation:
-        crate::metadata::translations::ExplainabilityMsgTemplateFieldTranslation,
+    pub explainability_msg_template_field_translation: crate::metadata::translations::ExplainabilityMsgTemplateFieldTranslation,
     #[serde(rename = "FlowDefinitionTranslation", default)]
     pub flow_definition_translation: crate::metadata::translations::FlowDefinitionTranslation,
     #[serde(rename = "FlowTranslation", default)]
@@ -5432,76 +5121,59 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "FlowChoiceTranslation", default)]
     pub flow_choice_translation: crate::metadata::translations::FlowChoiceTranslation,
     #[serde(rename = "FlowChoiceUserInputTranslation", default)]
-    pub flow_choice_user_input_translation:
-        crate::metadata::translations::FlowChoiceUserInputTranslation,
+    pub flow_choice_user_input_translation: crate::metadata::translations::FlowChoiceUserInputTranslation,
     #[serde(rename = "FlowInputValidationRuleTranslation", default)]
-    pub flow_input_validation_rule_translation:
-        crate::metadata::translations::FlowInputValidationRuleTranslation,
+    pub flow_input_validation_rule_translation: crate::metadata::translations::FlowInputValidationRuleTranslation,
     #[serde(rename = "FlowCustomErrorMessageTranslation", default)]
-    pub flow_custom_error_message_translation:
-        crate::metadata::translations::FlowCustomErrorMessageTranslation,
+    pub flow_custom_error_message_translation: crate::metadata::translations::FlowCustomErrorMessageTranslation,
     #[serde(rename = "FlowOrchestrationStageTranslation", default)]
-    pub flow_orchestration_stage_translation:
-        crate::metadata::translations::FlowOrchestrationStageTranslation,
+    pub flow_orchestration_stage_translation: crate::metadata::translations::FlowOrchestrationStageTranslation,
     #[serde(rename = "FlowOrchestrationStepTranslation", default)]
-    pub flow_orchestration_step_translation:
-        crate::metadata::translations::FlowOrchestrationStepTranslation,
+    pub flow_orchestration_step_translation: crate::metadata::translations::FlowOrchestrationStepTranslation,
     #[serde(rename = "FlowScreenTranslation", default)]
     pub flow_screen_translation: crate::metadata::translations::FlowScreenTranslation,
     #[serde(rename = "FlowScreenFieldTranslation", default)]
     pub flow_screen_field_translation: crate::metadata::translations::FlowScreenFieldTranslation,
     #[serde(rename = "FlowInputParameterTranslation", default)]
-    pub flow_input_parameter_translation:
-        crate::metadata::translations::FlowInputParameterTranslation,
+    pub flow_input_parameter_translation: crate::metadata::translations::FlowInputParameterTranslation,
     #[serde(rename = "FlowFerovTranslation", default)]
     pub flow_ferov_translation: crate::metadata::translations::FlowFerovTranslation,
     #[serde(rename = "FlowComplexLiteralTranslation", default)]
-    pub flow_complex_literal_translation:
-        crate::metadata::translations::FlowComplexLiteralTranslation,
+    pub flow_complex_literal_translation: crate::metadata::translations::FlowComplexLiteralTranslation,
     #[serde(rename = "FlowStageTranslation", default)]
     pub flow_stage_translation: crate::metadata::translations::FlowStageTranslation,
     #[serde(rename = "FlowTextTemplateTranslation", default)]
     pub flow_text_template_translation: crate::metadata::translations::FlowTextTemplateTranslation,
     #[serde(rename = "IdentityVerificationFieldTranslation", default)]
-    pub identity_verification_field_translation:
-        crate::metadata::translations::IdentityVerificationFieldTranslation,
+    pub identity_verification_field_translation: crate::metadata::translations::IdentityVerificationFieldTranslation,
     #[serde(rename = "LifeSciConfigCategoryTranslation", default)]
-    pub life_sci_config_category_translation:
-        crate::metadata::translations::LifeSciConfigCategoryTranslation,
+    pub life_sci_config_category_translation: crate::metadata::translations::LifeSciConfigCategoryTranslation,
     #[serde(rename = "LifeSciConfigRecordTranslation", default)]
-    pub life_sci_config_record_translation:
-        crate::metadata::translations::LifeSciConfigRecordTranslation,
+    pub life_sci_config_record_translation: crate::metadata::translations::LifeSciConfigRecordTranslation,
     #[serde(rename = "PipelineInspMetricConfigTranslation", default)]
-    pub pipeline_insp_metric_config_translation:
-        crate::metadata::translations::PipelineInspMetricConfigTranslation,
+    pub pipeline_insp_metric_config_translation: crate::metadata::translations::PipelineInspMetricConfigTranslation,
     #[serde(rename = "ProductSpecificationTypeTranslation", default)]
-    pub product_specification_type_translation:
-        crate::metadata::translations::ProductSpecificationTypeTranslation,
+    pub product_specification_type_translation: crate::metadata::translations::ProductSpecificationTypeTranslation,
     #[serde(rename = "PromptTranslation", default)]
     pub prompt_translation: crate::metadata::translations::PromptTranslation,
     #[serde(rename = "PromptVersionTranslation", default)]
     pub prompt_version_translation: crate::metadata::translations::PromptVersionTranslation,
     #[serde(rename = "GlobalQuickActionTranslation", default)]
-    pub global_quick_action_translation:
-        crate::metadata::translations::GlobalQuickActionTranslation,
+    pub global_quick_action_translation: crate::metadata::translations::GlobalQuickActionTranslation,
     #[serde(rename = "RecordAlertCategoryTranslation", default)]
-    pub record_alert_category_translation:
-        crate::metadata::translations::RecordAlertCategoryTranslation,
+    pub record_alert_category_translation: crate::metadata::translations::RecordAlertCategoryTranslation,
     #[serde(rename = "RecordAlertTemplateTranslation", default)]
-    pub record_alert_template_translation:
-        crate::metadata::translations::RecordAlertTemplateTranslation,
+    pub record_alert_template_translation: crate::metadata::translations::RecordAlertTemplateTranslation,
     #[serde(rename = "ReportAggregateTranslation", default)]
     pub report_aggregate_translation: crate::metadata::translations::ReportAggregateTranslation,
     #[serde(rename = "ReportBucketFieldTranslation", default)]
-    pub report_bucket_field_translation:
-        crate::metadata::translations::ReportBucketFieldTranslation,
+    pub report_bucket_field_translation: crate::metadata::translations::ReportBucketFieldTranslation,
     #[serde(rename = "ReportChartTranslation", default)]
     pub report_chart_translation: crate::metadata::translations::ReportChartTranslation,
     #[serde(rename = "ReportTypeTranslation", default)]
     pub report_type_translation: crate::metadata::translations::ReportTypeTranslation,
     #[serde(rename = "ReportTypeSectionTranslation", default)]
-    pub report_type_section_translation:
-        crate::metadata::translations::ReportTypeSectionTranslation,
+    pub report_type_section_translation: crate::metadata::translations::ReportTypeSectionTranslation,
     #[serde(rename = "ReportTypeColumnTranslation", default)]
     pub report_type_column_translation: crate::metadata::translations::ReportTypeColumnTranslation,
     #[serde(rename = "ReportTranslation", default)]
@@ -5509,29 +5181,25 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ScontrolTranslation", default)]
     pub scontrol_translation: crate::metadata::translations::ScontrolTranslation,
     #[serde(rename = "ServiceProcessAttributeTranslation", default)]
-    pub service_process_attribute_translation:
-        crate::metadata::translations::ServiceProcessAttributeTranslation,
+    pub service_process_attribute_translation: crate::metadata::translations::ServiceProcessAttributeTranslation,
     #[serde(rename = "ServiceProcessItemGroupTranslation", default)]
-    pub service_process_item_group_translation:
-        crate::metadata::translations::ServiceProcessItemGroupTranslation,
+    pub service_process_item_group_translation: crate::metadata::translations::ServiceProcessItemGroupTranslation,
     #[serde(rename = "TimelineObjectDefinitionTranslation", default)]
-    pub timeline_object_definition_translation:
-        crate::metadata::translations::TimelineObjectDefinitionTranslation,
+    pub timeline_object_definition_translation: crate::metadata::translations::TimelineObjectDefinitionTranslation,
     #[serde(rename = "TrialOrgSettings", default)]
     pub trial_org_settings: crate::settings::org_settings::TrialOrgSettings,
     #[serde(rename = "TriggerConfigurationsSettings", default)]
-    pub trigger_configurations_settings:
-        crate::settings::org_settings::TriggerConfigurationsSettings,
+    pub trigger_configurations_settings: crate::metadata::fslmpsettingsdeployment::TriggerConfigurationsSettings,
     #[serde(rename = "TriggerConfiguration", default)]
-    pub trigger_configuration: crate::settings::org_settings::TriggerConfiguration,
+    pub trigger_configuration: crate::metadata::fslmpsettingsdeployment::TriggerConfiguration,
     #[serde(rename = "TrustedTelephonyProvider", default)]
     pub trusted_telephony_provider: crate::metadata::callcenter::TrustedTelephonyProvider,
     #[serde(rename = "UIBundle", default)]
     pub ui_bundle: crate::metadata::uiconfig::UIBundle,
     #[serde(rename = "UIObjectRelationConfig", default)]
-    pub ui_object_relation_config: crate::metadata::uiconfig::UIObjectRelationConfig,
+    pub ui_object_relation_config: crate::metadata::genaiassessmentquestions::UIObjectRelationConfig,
     #[serde(rename = "UIObjectRelationFieldConfig", default)]
-    pub ui_object_relation_field_config: crate::metadata::uiconfig::UIObjectRelationFieldConfig,
+    pub ui_object_relation_field_config: crate::metadata::genaiassessmentquestions::UIObjectRelationFieldConfig,
     #[serde(rename = "UiFormatSpecificationSet", default)]
     pub ui_format_specification_set: crate::metadata::uiconfig::UiFormatSpecificationSet,
     #[serde(rename = "UiFormatSpecification", default)]
@@ -5539,7 +5207,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "UiWidgetSettings", default)]
     pub ui_widget_settings: crate::settings::org_settings::UiWidgetSettings,
     #[serde(rename = "UserCriteria", default)]
-    pub user_criteria: crate::metadata::useraccess::UserCriteria,
+    pub user_criteria: crate::metadata::communities::UserCriteria,
     #[serde(rename = "UserEngagementSettings", default)]
     pub user_engagement_settings: crate::settings::org_settings::UserEngagementSettings,
     #[serde(rename = "UserInterfaceSettings", default)]
@@ -5559,13 +5227,11 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "VoiceWorkflowDefinition", default)]
     pub voice_workflow_definition: crate::metadata::voice::VoiceWorkflowDefinition,
     #[serde(rename = "WarrantyLifecycleMgmtSettings", default)]
-    pub warranty_lifecycle_mgmt_settings:
-        crate::settings::org_settings::WarrantyLifecycleMgmtSettings,
+    pub warranty_lifecycle_mgmt_settings: crate::metadata::claimmgmtfoundation::WarrantyLifecycleMgmtSettings,
     #[serde(rename = "WaveAnalyticAssetCollection", default)]
     pub wave_analytic_asset_collection: crate::metadata::analytics::WaveAnalyticAssetCollection,
     #[serde(rename = "WaveAnalyticAssetCollectionItem", default)]
-    pub wave_analytic_asset_collection_item:
-        crate::metadata::analytics::WaveAnalyticAssetCollectionItem,
+    pub wave_analytic_asset_collection_item: crate::metadata::analytics::WaveAnalyticAssetCollectionItem,
     #[serde(rename = "WaveApplication", default)]
     pub wave_application: crate::metadata::analytics::WaveApplication,
     #[serde(rename = "WaveDataset", default)]
@@ -5591,20 +5257,19 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "WaveXmdRecordDisplayLookup", default)]
     pub wave_xmd_record_display_lookup: crate::metadata::analytics::WaveXmdRecordDisplayLookup,
     #[serde(rename = "WaveXmdDimensionSalesforceAction", default)]
-    pub wave_xmd_dimension_salesforce_action:
-        crate::metadata::analytics::WaveXmdDimensionSalesforceAction,
+    pub wave_xmd_dimension_salesforce_action: crate::metadata::analytics::WaveXmdDimensionSalesforceAction,
     #[serde(rename = "WaveXmdMeasure", default)]
     pub wave_xmd_measure: crate::metadata::analytics::WaveXmdMeasure,
     #[serde(rename = "WaveXmdOrganization", default)]
     pub wave_xmd_organization: crate::metadata::analytics::WaveXmdOrganization,
     #[serde(rename = "WebStoreBundle", default)]
-    pub web_store_bundle: crate::metadata::commerce::WebStoreBundle,
+    pub web_store_bundle: crate::metadata::webstoredefinitionenabled::WebStoreBundle,
     #[serde(rename = "WebStoreTemplate", default)]
-    pub web_store_template: crate::metadata::commerce::WebStoreTemplate,
+    pub web_store_template: crate::metadata::b2ccommercegmv::WebStoreTemplate,
     #[serde(rename = "WebToXSettings", default)]
     pub web_to_x_settings: crate::settings::org_settings::WebToXSettings,
     #[serde(rename = "WinProbabilityScoringSetup", default)]
-    pub win_probability_scoring_setup: crate::uncategorized::WinProbabilityScoringSetup,
+    pub win_probability_scoring_setup: crate::metadata::forecasting::WinProbabilityScoringSetup,
     #[serde(rename = "WorkDotComSettings", default)]
     pub work_dot_com_settings: crate::settings::org_settings::WorkDotComSettings,
     #[serde(rename = "Workflow", default)]
@@ -5612,13 +5277,13 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "WorkflowAlert", default)]
     pub workflow_alert: crate::metadata::automation::WorkflowAlert,
     #[serde(rename = "WorkflowAction", default)]
-    pub workflow_action: crate::metadata::automation::WorkflowAction,
+    pub workflow_action: crate::common::WorkflowAction,
     #[serde(rename = "WorkflowFieldUpdate", default)]
     pub workflow_field_update: crate::metadata::automation::WorkflowFieldUpdate,
     #[serde(rename = "WorkflowFlowAction", default)]
-    pub workflow_flow_action: crate::metadata::automation::WorkflowFlowAction,
+    pub workflow_flow_action: crate::metadata::workflowflowactionfeature::WorkflowFlowAction,
     #[serde(rename = "WorkflowFlowActionParameter", default)]
-    pub workflow_flow_action_parameter: crate::metadata::automation::WorkflowFlowActionParameter,
+    pub workflow_flow_action_parameter: crate::metadata::workflowflowactionfeature::WorkflowFlowActionParameter,
     #[serde(rename = "WorkflowFlowAutomation", default)]
     pub workflow_flow_automation: crate::metadata::automation::WorkflowFlowAutomation,
     #[serde(rename = "WorkflowKnowledgePublish", default)]
@@ -6007,7 +5672,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -6139,7 +5804,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -6150,7 +5815,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -6194,7 +5859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::AGENTIC_CONTEXT_DECORATOR_TYPE_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::AGENTIC_CONTEXT_DECORATOR_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -6205,7 +5870,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::AGENTIC_CTXT_DECOR_DEFINITION_STATUS_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::AGENTIC_CTXT_DECOR_DEFINITION_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -6803,7 +6468,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::scheduling::POLICY_APPLICABLE_DURATION_DESCRIPTOR,
+                    &crate::metadata::assetscheduling::POLICY_APPLICABLE_DURATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -6814,7 +6479,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::scheduling::ASSIGNMENT_POLICY_TYPE_DESCRIPTOR,
+                    &crate::metadata::assetscheduling::ASSIGNMENT_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -6825,7 +6490,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::scheduling::UTILIZATION_FACTOR_DESCRIPTOR,
+                    &crate::metadata::assetscheduling::UTILIZATION_FACTOR_DESCRIPTOR,
                 ),
             ),
         },
@@ -6968,7 +6633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::marketing::AUDIENCE_CRITERION_OPERATOR_DESCRIPTOR,
+                    &crate::metadata::communities::AUDIENCE_CRITERION_OPERATOR_DESCRIPTOR,
                 ),
             ),
         },
@@ -6979,7 +6644,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::marketing::AUDIENCE_CRITERION_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::AUDIENCE_CRITERION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -6990,7 +6655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::marketing::FORMULA_FILTER_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::FORMULA_FILTER_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7034,7 +6699,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::AUTOMATION_PIPELINE_STATUS_DESCRIPTOR,
+                    &crate::metadata::automation::AUTOMATION_PIPELINE_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -7045,7 +6710,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR,
+                    &crate::metadata::automation::AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7056,7 +6721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR,
+                    &crate::metadata::chatbot::ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7067,7 +6732,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR,
+                    &crate::metadata::chatbot::ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7078,7 +6743,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::BOT_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::chatbot::BOT_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7089,7 +6754,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7100,7 +6765,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7111,7 +6776,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -7164,7 +6829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::businessrules::EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR,
+                    &crate::metadata::surveyadvancedfeatures::EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7175,7 +6840,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::businessrules::SURVEY_QUESTION_TYPE_DESCRIPTOR,
+                    &crate::metadata::surveyadvancedfeatures::SURVEY_QUESTION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7186,7 +6851,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_SOURCE_CONNECTION_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_SOURCE_CONNECTION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7197,7 +6862,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECTION_STATUS_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECTION_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -7208,7 +6873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECTION_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECTION_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7329,7 +6994,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::channels::ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR,
+                    &crate::metadata::objectlinking::ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR,
                 ),
             ),
         },
@@ -7340,7 +7005,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::channels::ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR,
+                    &crate::metadata::objectlinking::ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR,
                 ),
             ),
         },
@@ -7351,7 +7016,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::channels::CHANNEL_TYPE_DESCRIPTOR,
+                    &crate::metadata::objectlinking::CHANNEL_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7362,7 +7027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::channels::OBJECT_TO_LINK_DESCRIPTOR,
+                    &crate::metadata::objectlinking::OBJECT_TO_LINK_DESCRIPTOR,
                 ),
             ),
         },
@@ -7670,7 +7335,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_BASE_TEMPLATE_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_BASE_TEMPLATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7681,7 +7346,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_TEMPLATE_BUNDLE_INFO_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_TEMPLATE_BUNDLE_INFO_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7692,7 +7357,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_TEMPLATE_CATEGORY_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_TEMPLATE_CATEGORY_DESCRIPTOR,
                 ),
             ),
         },
@@ -7703,7 +7368,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_THEME_LAYOUT_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_THEME_LAYOUT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7877,7 +7542,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR,
+                    &crate::metadata::ai::CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7888,7 +7553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR,
+                    &crate::metadata::ai::CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7965,7 +7630,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::CUSTOM_CHANNEL_CONNECTED_APP_TYPE_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::CUSTOM_CHANNEL_CONNECTED_APP_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -7976,7 +7641,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::CONSENT_OWNER_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::CONSENT_OWNER_DESCRIPTOR,
                 ),
             ),
         },
@@ -7987,7 +7652,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::ROUTING_OWNER_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::ROUTING_OWNER_DESCRIPTOR,
                 ),
             ),
         },
@@ -8196,7 +7861,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::CLIENT_AUTH_MODE_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::CLIENT_AUTH_MODE_DESCRIPTOR,
                 ),
             ),
         },
@@ -8207,7 +7872,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::SERVER_AUTH_MODE_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::SERVER_AUTH_MODE_DESCRIPTOR,
                 ),
             ),
         },
@@ -8218,7 +7883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::CONVERSATION_VENDOR_TYPE_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::CONVERSATION_VENDOR_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -8229,7 +7894,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR,
+                    &crate::metadata::educationcloud::COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR,
                 ),
             ),
         },
@@ -8240,7 +7905,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR,
+                    &crate::metadata::educationcloud::COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -8704,9 +8369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
-                crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::SITE_TYPE_DESCRIPTOR,
-                ),
+                crate::descriptor::TypeRef::new(&crate::common::SITE_TYPE_DESCRIPTOR),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -8970,7 +8633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DM_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::DM_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -8981,7 +8644,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DM_ITEM_FILTER_OPERATOR_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::DM_ITEM_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
         },
@@ -8992,7 +8655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MAPPER_INPUT_TYPE_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::DATA_MAPPER_INPUT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9003,7 +8666,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MAPPER_OUTPUT_TYPE_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::DATA_MAPPER_OUTPUT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9014,7 +8677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MAPPER_TYPE_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::DATA_MAPPER_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9025,7 +8688,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MASK_LOCALE_DESCRIPTOR,
+                    &crate::metadata::datamaskuser::DATA_MASK_LOCALE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9036,7 +8699,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MASK_POLICY_TYPE_DESCRIPTOR,
+                    &crate::metadata::datamaskuser::DATA_MASK_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9047,7 +8710,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MASK_RUN_FREQUENCY_DESCRIPTOR,
+                    &crate::metadata::datamaskuser::DATA_MASK_RUN_FREQUENCY_DESCRIPTOR,
                 ),
             ),
         },
@@ -9168,7 +8831,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::forecasting::PIPELINE_INSPECTION_METRIC_DESCRIPTOR,
+                    &crate::metadata::mediaanalytics::PIPELINE_INSPECTION_METRIC_DESCRIPTOR,
                 ),
             ),
         },
@@ -9179,7 +8842,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR,
+                    &crate::metadata::einsteindocreader::VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9190,7 +8853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::VIRTUAL_VISIT_USAGE_TYPE_DESCRIPTOR,
+                    &crate::metadata::einsteindocreader::VIRTUAL_VISIT_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9201,7 +8864,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::VIRTUAL_VISIT_VISIT_REGION_DESCRIPTOR,
+                    &crate::metadata::einsteindocreader::VIRTUAL_VISIT_VISIT_REGION_DESCRIPTOR,
                 ),
             ),
         },
@@ -9256,7 +8919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR,
+                    &crate::metadata::educationcloud::LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9267,7 +8930,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::recordactions::RECORD_ALERT_DATA_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::associationengine::RECORD_ALERT_DATA_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9287,7 +8950,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::integration::EXTENSION_POINT_NAME_DESCRIPTOR,
+                    &crate::metadata::highscaleorders::EXTENSION_POINT_NAME_DESCRIPTOR,
                 ),
             ),
         },
@@ -9298,7 +8961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::integration::REGISTRY_PROVIDER_TYPE_DESCRIPTOR,
+                    &crate::metadata::highscaleorders::REGISTRY_PROVIDER_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9309,7 +8972,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::objects::CUSTOM_FIELD_DISPLAY_TYPE_DESCRIPTOR,
+                    &crate::metadata::b2ccommercegmv::CUSTOM_FIELD_DISPLAY_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9320,7 +8983,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::uiconfig::SUPPORTED_CHANNEL_DESCRIPTOR,
+                    &crate::metadata::commercebuyermessaging::SUPPORTED_CHANNEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -9331,7 +8994,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::fieldmappings::MAPPING_BEHAVIOR_TYPE_DESCRIPTOR,
+                    &crate::metadata::accountingsubledgergrowthedition::MAPPING_BEHAVIOR_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9342,7 +9005,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 ),
             ),
         },
@@ -9353,7 +9016,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR,
                 ),
             ),
         },
@@ -9364,7 +9027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 ),
             ),
         },
@@ -9375,7 +9038,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -9386,7 +9049,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 ),
             ),
         },
@@ -9397,7 +9060,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RRAF_OBJECT_TYPE_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RRAF_OBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9408,7 +9071,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RRAF_OPERATOR_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RRAF_OPERATOR_DESCRIPTOR,
                 ),
             ),
         },
@@ -9419,7 +9082,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::OBJECT_ACCESS_LEVEL_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::OBJECT_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -9441,7 +9104,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9452,7 +9115,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::ACTIONABLE_LIST_TYPE_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTIONABLE_LIST_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9463,7 +9126,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::DATASET_COLUMN_DATA_TYPE_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::DATASET_COLUMN_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9474,7 +9137,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::DATATABLE_DATA_TYPE_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::DATATABLE_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9485,7 +9148,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::PROVIDER_SEARCH_OBJECT_MAPPING_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::PROVIDER_SEARCH_OBJECT_MAPPING_DESCRIPTOR,
                 ),
             ),
         },
@@ -9496,7 +9159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9507,7 +9170,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_LIMIT_TYPE_METRIC_TYPE_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_LIMIT_TYPE_METRIC_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9540,7 +9203,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_PROVIDER_AFFL_TYPE_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_PROVIDER_AFFL_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9551,7 +9214,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::ASSOCIATION_TYPE_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::ASSOCIATION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9562,7 +9225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::ASSOCIATION_EVENT_TYPE_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::ASSOCIATION_EVENT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9573,7 +9236,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::ASSOCIATION_STATUS_TYPE_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::ASSOCIATION_STATUS_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9593,7 +9256,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::delegateaccess::DELEGATE_ACCESS_DEF_STATUS_DESCRIPTOR,
+                    &crate::metadata::educationcloud::DELEGATE_ACCESS_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -9604,7 +9267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::delegateaccess::DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR,
+                    &crate::metadata::educationcloud::DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -9615,7 +9278,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::delegateaccess::DELEGATE_ACCS_DATA_SET_OBJ_FIELD_TYPE_DESCRIPTOR,
+                    &crate::metadata::educationcloud::DELEGATE_ACCS_DATA_SET_OBJ_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9626,7 +9289,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR,
+                    &crate::metadata::digitalassetmanagement::DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9681,7 +9344,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9692,7 +9355,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9703,7 +9366,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9714,7 +9377,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_PREDICTION_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_PREDICTION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9725,7 +9388,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9736,7 +9399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -9847,7 +9510,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9858,7 +9521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_FILTER_OPERATOR_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
         },
@@ -9869,7 +9532,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9880,7 +9543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9891,7 +9554,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_OUTCOME_GOAL_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_OUTCOME_GOAL_DESCRIPTOR,
                 ),
             ),
         },
@@ -9902,7 +9565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9935,7 +9598,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOC_EXTRACT_REQ_STEP_TYPE_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOC_EXTRACT_REQ_STEP_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9946,7 +9609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOC_EXTRACT_DEF_FLDR_TYPE_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOC_EXTRACT_DEF_FLDR_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -9957,7 +9620,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_EXTRACTION_DEF_STATUS_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -9968,7 +9631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_EXTRACTION_DEF_TYPE_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10001,7 +9664,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10012,7 +9675,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10023,7 +9686,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10034,7 +9697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR,
                 ),
             ),
         },
@@ -10045,7 +9708,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10056,7 +9719,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10067,7 +9730,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10078,7 +9741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_TYPE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10276,7 +9939,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR,
+                    &crate::metadata::liveagent::EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10287,7 +9950,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR,
+                    &crate::metadata::liveagent::EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR,
                 ),
             ),
         },
@@ -10298,7 +9961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR,
+                    &crate::metadata::liveagent::EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR,
                 ),
             ),
         },
@@ -10956,7 +10619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::FLEXCARD_TYPE_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::FLEXCARD_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -11601,7 +11264,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::GEN_OP_FEATURE_DESCRIPTOR,
+                    &crate::metadata::serviceplanner::GEN_OP_FEATURE_DESCRIPTOR,
                 ),
             ),
         },
@@ -11689,7 +11352,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::identity::INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -11700,7 +11363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::identity::INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -11711,7 +11374,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::identity::INTEGRATION_DATA_STATUS_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::INTEGRATION_DATA_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -11777,7 +11440,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::identity::IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR,
+                    &crate::metadata::b2cloyaltymanagementplus::IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -11865,7 +11528,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::RECORD_SOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::associationengine::RECORD_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -11876,7 +11539,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_POLICY_LIFECYCLE_PROCESS_DESCRIPTOR,
+                    &crate::metadata::contextservice::INS_POLICY_LIFECYCLE_PROCESS_DESCRIPTOR,
                 ),
             ),
         },
@@ -11887,7 +11550,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_RATE_PLAN_CMSN_CONFIG_CALC_TYPE_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::INS_RATE_PLAN_CMSN_CONFIG_CALC_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12110,7 +11773,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR,
+                    &crate::metadata::liveagent::SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR,
                 ),
             ),
         },
@@ -12121,7 +11784,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -12132,7 +11795,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -12143,7 +11806,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -12154,7 +11817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12165,7 +11828,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12407,7 +12070,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::stages::MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12418,7 +12081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::stages::MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12645,7 +12308,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::MODERATION_RULE_ACTION_DESCRIPTOR,
+                    &crate::metadata::communities::MODERATION_RULE_ACTION_DESCRIPTOR,
                 ),
             ),
         },
@@ -12656,7 +12319,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::RATE_LIMIT_TIME_PERIOD_DESCRIPTOR,
+                    &crate::metadata::communities::RATE_LIMIT_TIME_PERIOD_DESCRIPTOR,
                 ),
             ),
         },
@@ -12667,7 +12330,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::MODERATION_RULE_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::MODERATION_RULE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12755,7 +12418,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_PAGE_OVERRIDE_SETTING_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_PAGE_OVERRIDE_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -12766,7 +12429,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::AUDIENCE_CRITERIA_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::AUDIENCE_CRITERIA_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12777,7 +12440,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::RECOMMENDATION_CHANNEL_DESCRIPTOR,
+                    &crate::metadata::communities::RECOMMENDATION_CHANNEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -12788,7 +12451,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::SITES_ARCHIVE_STATUS_DESCRIPTOR,
+                    &crate::metadata::communities::SITES_ARCHIVE_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -12799,7 +12462,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_STATUS_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -12832,7 +12495,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_DATA_TRANSFORM_INPUT_TYPE_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_DATA_TRANSFORM_INPUT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12843,7 +12506,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::ODT_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::ODT_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12865,7 +12528,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::EXTERNAL_TRACKING_VENDOR_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::EXTERNAL_TRACKING_VENDOR_DESCRIPTOR,
                 ),
             ),
         },
@@ -12876,7 +12539,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_PROCESS_TYPE_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_PROCESS_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12887,7 +12550,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR,
                 ),
             ),
         },
@@ -12898,7 +12561,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_ACTION_TAB_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_ACTION_TAB_DESCRIPTOR,
                 ),
             ),
         },
@@ -12909,7 +12572,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_TAB_TYPE_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_TAB_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12920,7 +12583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12931,7 +12594,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_TRACKING_GROUP_TYPE_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::OMNI_TRACKING_GROUP_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12942,7 +12605,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_UI_CARD_TYPE_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_UI_CARD_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12953,7 +12616,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR,
+                    &crate::metadata::financialservicesuser::OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12964,7 +12627,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNISCRIPT_USAGE_TYPE_DESCRIPTOR,
+                    &crate::metadata::financialservicesuser::OMNISCRIPT_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -12975,7 +12638,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::orchestration::PLAN_USAGE_TYPE_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::PLAN_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -13008,7 +12671,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::PARTICIPANT_ROLE_ACCESS_LEVEL_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::PARTICIPANT_ROLE_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -13107,7 +12770,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::CATEGORY_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::CATEGORY_DESCRIPTOR,
                 ),
             ),
         },
@@ -13118,7 +12781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::EFFECT_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::EFFECT_DESCRIPTOR,
                 ),
             ),
         },
@@ -13129,7 +12792,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -13140,7 +12803,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -13151,7 +12814,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -13162,7 +12825,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::RESOURCE_TRANSFORM_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::RESOURCE_TRANSFORM_DESCRIPTOR,
                 ),
             ),
         },
@@ -13173,7 +12836,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::RULE_CONSUMER_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::RULE_CONSUMER_DESCRIPTOR,
                 ),
             ),
         },
@@ -13490,7 +13153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::SAMPLE_LIMIT_DISC_ALERT_TYPE_DESCRIPTOR,
+                    &crate::metadata::industriesunifiedinventory::SAMPLE_LIMIT_DISC_ALERT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14084,7 +13747,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::SECURITY_SIGNAL_STATUS_DESCRIPTOR,
+                    &crate::metadata::securitycenter::SECURITY_SIGNAL_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -14161,7 +13824,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::CRITERION_OPERATOR_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::CRITERION_OPERATOR_DESCRIPTOR,
                 ),
             ),
         },
@@ -14172,7 +13835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::CRITERIA_RELATIONSHIP_TYPE_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::CRITERIA_RELATIONSHIP_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14183,7 +13846,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::PROPERTY_DISPLAY_TYPE_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::PROPERTY_DISPLAY_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14194,7 +13857,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TELEMETRY_ACTN_DEF_STEP_OP_TYPE_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TELEMETRY_ACTN_DEF_STEP_OP_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14205,7 +13868,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14216,7 +13879,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14368,7 +14031,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::uiconfig::OBJECT_RELATIONSHIP_TYPE_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::OBJECT_RELATIONSHIP_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14390,7 +14053,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::useraccess::NETWORK_USER_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_USER_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14423,7 +14086,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::COUNTRY_ISO_CODE_DESCRIPTOR,
+                    &crate::common::COUNTRY_ISO_CODE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14434,7 +14097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::TAX_LOCALE_TYPE_DESCRIPTOR,
+                    &crate::common::TAX_LOCALE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14445,7 +14108,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::ORDER_LIFE_CYCLE_TYPE_DESCRIPTOR,
+                    &crate::common::ORDER_LIFE_CYCLE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14456,7 +14119,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::PRICING_STRATEGY_DESCRIPTOR,
+                    &crate::common::PRICING_STRATEGY_DESCRIPTOR,
                 ),
             ),
         },
@@ -14467,7 +14130,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::PRODUCT_GROUPING_DESCRIPTOR,
+                    &crate::common::PRODUCT_GROUPING_DESCRIPTOR,
                 ),
             ),
         },
@@ -14478,7 +14141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::WEB_STORE_TYPE_DESCRIPTOR,
+                    &crate::common::WEB_STORE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -14489,7 +14152,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::WIN_PROBABILITY_SCORING_STATUS_DESCRIPTOR,
+                    &crate::metadata::forecasting::WIN_PROBABILITY_SCORING_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -14709,7 +14372,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::LOG_TYPE_DESCRIPTOR,
+                    &crate::metadata::apex::LOG_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -15282,7 +14945,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::genreplyrecommendations::AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -15403,7 +15066,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR,
+                    &crate::metadata::accountplans::ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -15414,7 +15077,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR,
+                    &crate::metadata::accountplans::ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR,
                 ),
             ),
         },
@@ -15425,7 +15088,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::permissions::ACCOUNT_RELATIONSHIP_SHARE_RULE_DESCRIPTOR,
+                    &crate::metadata::commonprm::ACCOUNT_RELATIONSHIP_SHARE_RULE_DESCRIPTOR,
                 ),
             ),
         },
@@ -15480,7 +15143,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -15491,7 +15154,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR,
                 ),
             ),
         },
@@ -15502,7 +15165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR,
                 ),
             ),
         },
@@ -15513,7 +15176,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR,
                 ),
             ),
         },
@@ -15579,7 +15242,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -15711,7 +15374,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::AGENTIC_CTXT_DECOR_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::AGENTIC_CTXT_DECOR_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -16442,7 +16105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::ANALYTICS_DATASET_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::cganalytics::ANALYTICS_DATASET_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -16519,7 +16182,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ANIMATION_RULE_DESCRIPTOR,
+                    &crate::metadata::stages::ANIMATION_RULE_DESCRIPTOR,
                 ),
             ),
         },
@@ -16563,7 +16226,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::APEX_LIMIT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::APEX_LIMIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -16574,7 +16237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::APEX_LIMIT_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::APEX_LIMIT_DESCRIPTOR,
                 ),
             ),
         },
@@ -16607,7 +16270,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::API_NAMED_QUERY_DESCRIPTOR,
+                    &crate::metadata::integration::API_NAMED_QUERY_DESCRIPTOR,
                 ),
             ),
         },
@@ -16618,7 +16281,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::API_NAMED_QUERY_PARAMETER_DESCRIPTOR,
+                    &crate::metadata::integration::API_NAMED_QUERY_PARAMETER_DESCRIPTOR,
                 ),
             ),
         },
@@ -16695,7 +16358,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::scheduling::APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR,
+                    &crate::metadata::assetscheduling::APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR,
                 ),
             ),
         },
@@ -16706,7 +16369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -16717,7 +16380,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::scheduling::APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR,
+                    &crate::metadata::assetscheduling::APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR,
                 ),
             ),
         },
@@ -16935,7 +16598,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::marketing::AUDIENCE_DESCRIPTOR,
+                    &crate::metadata::communities::AUDIENCE_DESCRIPTOR,
                 ),
             ),
         },
@@ -16946,7 +16609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::marketing::AUDIENCE_CRITERIA_DESCRIPTOR,
+                    &crate::metadata::communities::AUDIENCE_CRITERIA_DESCRIPTOR,
                 ),
             ),
         },
@@ -16957,7 +16620,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::marketing::AUDIENCE_CRITERION_DESCRIPTOR,
+                    &crate::metadata::communities::AUDIENCE_CRITERION_DESCRIPTOR,
                 ),
             ),
         },
@@ -16968,7 +16631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::marketing::AUDIENCE_CRITERIA_VALUE_DESCRIPTOR,
+                    &crate::metadata::communities::AUDIENCE_CRITERIA_VALUE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17078,7 +16741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::AUTOMATION_PIPELINE_DESCRIPTOR,
+                    &crate::metadata::automation::AUTOMATION_PIPELINE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17089,7 +16752,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::AUTOMATOR_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::AUTOMATOR_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -17100,7 +16763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::AUTOMATOR_CONFIG_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::AUTOMATOR_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -17111,7 +16774,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::BILLING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::BILLING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -17143,7 +16806,9 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
-                crate::descriptor::TypeRef::new(&crate::metadata::bots::BOT_DESCRIPTOR),
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::chatbot::BOT_DESCRIPTOR,
+                ),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -17153,7 +16818,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::LOCAL_ML_DOMAIN_DESCRIPTOR,
+                    &crate::metadata::chatbot::LOCAL_ML_DOMAIN_DESCRIPTOR,
                 ),
             ),
         },
@@ -17163,7 +16828,9 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
-                crate::descriptor::TypeRef::new(&crate::common::ML_INTENT_DESCRIPTOR),
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::chatbot::ML_INTENT_DESCRIPTOR,
+                ),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -17173,7 +16840,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::ML_INTENT_UTTERANCE_DESCRIPTOR,
+                    &crate::metadata::chatbot::ML_INTENT_UTTERANCE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17184,7 +16851,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::ML_RELATED_INTENT_DESCRIPTOR,
+                    &crate::metadata::chatbot::ML_RELATED_INTENT_DESCRIPTOR,
                 ),
             ),
         },
@@ -17194,7 +16861,9 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
-                crate::descriptor::TypeRef::new(&crate::common::ML_SLOT_CLASS_DESCRIPTOR),
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::chatbot::ML_SLOT_CLASS_DESCRIPTOR,
+                ),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -17204,7 +16873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::ML_SLOT_CLASS_VALUE_DESCRIPTOR,
+                    &crate::metadata::chatbot::ML_SLOT_CLASS_VALUE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17224,7 +16893,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::BOT_VERSION_DESCRIPTOR,
+                    &crate::metadata::chatbot::BOT_VERSION_DESCRIPTOR,
                 ),
             ),
         },
@@ -17235,7 +16904,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::BOT_DIALOG_GROUP_DESCRIPTOR,
+                    &crate::metadata::chatbot::BOT_DIALOG_GROUP_DESCRIPTOR,
                 ),
             ),
         },
@@ -17246,7 +16915,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR,
                 ),
             ),
         },
@@ -17257,7 +16926,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONVERSATION_DEFINITION_GOAL_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONVERSATION_DEFINITION_GOAL_DESCRIPTOR,
                 ),
             ),
         },
@@ -17268,7 +16937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR,
                 ),
             ),
         },
@@ -17279,7 +16948,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR,
                 ),
             ),
         },
@@ -17290,7 +16959,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::WELCOME_RECOMMENDATION_DESCRIPTOR,
+                    &crate::metadata::chatbot::WELCOME_RECOMMENDATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -17301,7 +16970,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR,
+                    &crate::metadata::chatbot::CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR,
                 ),
             ),
         },
@@ -17312,7 +16981,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::PAGE_CONTEXT_VARIABLE_DESCRIPTOR,
+                    &crate::metadata::chatbot::PAGE_CONTEXT_VARIABLE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17323,7 +16992,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::BOT_BLOCK_DESCRIPTOR,
+                    &crate::metadata::chatbot::BOT_BLOCK_DESCRIPTOR,
                 ),
             ),
         },
@@ -17334,7 +17003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::BOT_BLOCK_VERSION_DESCRIPTOR,
+                    &crate::metadata::chatbot::BOT_BLOCK_VERSION_DESCRIPTOR,
                 ),
             ),
         },
@@ -17367,7 +17036,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::bots::BOT_TEMPLATE_DESCRIPTOR,
+                    &crate::metadata::chatbot::BOT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17488,7 +17157,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::businessrules::BUSINESS_PROCESS_GROUP_DESCRIPTOR,
+                    &crate::metadata::surveyadvancedfeatures::BUSINESS_PROCESS_GROUP_DESCRIPTOR,
                 ),
             ),
         },
@@ -17499,7 +17168,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::businessrules::BUSINESS_PROCESS_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::surveyadvancedfeatures::BUSINESS_PROCESS_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -17510,7 +17179,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::businessrules::BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR,
+                    &crate::metadata::surveyadvancedfeatures::BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR,
                 ),
             ),
         },
@@ -17532,7 +17201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECT_SOURCE_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECT_SOURCE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17543,7 +17212,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECT_ASSET_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECT_ASSET_DESCRIPTOR,
                 ),
             ),
         },
@@ -17554,7 +17223,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECT_LANGUAGE_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECT_LANGUAGE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17565,7 +17234,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECT_PERSONALIZATION_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECT_PERSONALIZATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -17576,7 +17245,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECT_RESOURCE_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECT_RESOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17587,7 +17256,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::CMS_CONNECT_RESOURCE_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::communities::CMS_CONNECT_RESOURCE_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -17653,7 +17322,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::callcenter::CALL_CENTER_ROUTING_MAP_DESCRIPTOR,
+                    &crate::metadata::byotexternaltelephonyplatformlicense::CALL_CENTER_ROUTING_MAP_DESCRIPTOR,
                 ),
             ),
         },
@@ -17719,7 +17388,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -17730,7 +17399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_REQUEST_CONFIGURATION_DESCRIPTOR,
+                    &crate::metadata::healthcloudstarter::CARE_REQUEST_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -17741,7 +17410,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_REQUEST_RECORDS_DESCRIPTOR,
+                    &crate::metadata::healthcloudstarter::CARE_REQUEST_RECORDS_DESCRIPTOR,
                 ),
             ),
         },
@@ -17884,7 +17553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::channels::CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR,
+                    &crate::metadata::objectlinking::CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR,
                 ),
             ),
         },
@@ -17895,7 +17564,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::industriesmanufacturing::CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -17906,7 +17575,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CHATTER_ANSWERS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::chatteranswers::CHATTER_ANSWERS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -18038,7 +17707,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CMSN_STMT_LINE_ITEM_CONFIG_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::CMSN_STMT_LINE_ITEM_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -18049,7 +17718,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CMSN_STMT_LINE_ITEM_TYP_CONFIG_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::CMSN_STMT_LINE_ITEM_TYP_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -18302,7 +17971,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::COMMAND_ACTION_DESCRIPTOR,
+                    &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_DESCRIPTOR,
                 ),
             ),
         },
@@ -18313,7 +17982,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::COMMAND_ACTION_INTENT_DESCRIPTOR,
+                    &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_INTENT_DESCRIPTOR,
                 ),
             ),
         },
@@ -18324,7 +17993,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::COMMAND_ACTION_RESPONSE_DESCRIPTOR,
+                    &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_RESPONSE_DESCRIPTOR,
                 ),
             ),
         },
@@ -18335,7 +18004,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::COMMAND_ACTION_PARAM_DESCRIPTOR,
+                    &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_PARAM_DESCRIPTOR,
                 ),
             ),
         },
@@ -18357,7 +18026,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::COMMISSION_STATEMENT_CONFIG_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::COMMISSION_STATEMENT_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -18368,7 +18037,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commsb2cserviceconsole::COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -18390,7 +18059,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::channels::COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR,
+                    &crate::metadata::referralmarketing::COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -18456,7 +18125,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_TEMPLATE_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_TEMPLATE_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -18467,7 +18136,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_TEMPLATE_BUNDLE_INFO_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_TEMPLATE_BUNDLE_INFO_DESCRIPTOR,
                 ),
             ),
         },
@@ -18478,7 +18147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_THEME_BUNDLE_INFO_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_THEME_BUNDLE_INFO_DESCRIPTOR,
                 ),
             ),
         },
@@ -18489,7 +18158,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NAVIGATION_LINK_SET_DESCRIPTOR,
+                    &crate::metadata::communities::NAVIGATION_LINK_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -18500,7 +18169,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::NAVIGATION_MENU_ITEM_DESCRIPTOR,
+                    &crate::metadata::communities::NAVIGATION_MENU_ITEM_DESCRIPTOR,
                 ),
             ),
         },
@@ -18511,7 +18180,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::NAVIGATION_MENU_ITEM_BRANDING_DESCRIPTOR,
+                    &crate::metadata::communities::NAVIGATION_MENU_ITEM_BRANDING_DESCRIPTOR,
                 ),
             ),
         },
@@ -18522,7 +18191,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::common::NAVIGATION_SUB_MENU_DESCRIPTOR,
+                    &crate::metadata::communities::NAVIGATION_SUB_MENU_DESCRIPTOR,
                 ),
             ),
         },
@@ -18533,7 +18202,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_TEMPLATE_PAGE_SETTING_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_TEMPLATE_PAGE_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -18544,7 +18213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_THEME_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_THEME_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -18555,7 +18224,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_CUSTOM_THEME_LAYOUT_TYPE_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_CUSTOM_THEME_LAYOUT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -18566,7 +18235,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_THEME_ROUTE_OVERRIDE_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_THEME_ROUTE_OVERRIDE_DESCRIPTOR,
                 ),
             ),
         },
@@ -18577,7 +18246,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_THEME_SETTING_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_THEME_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -18808,7 +18477,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::CONSTRAINT_OPT_DEF_DESCRIPTOR,
+                    &crate::metadata::ai::CONSTRAINT_OPT_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -18819,7 +18488,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR,
+                    &crate::metadata::ai::CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -18830,7 +18499,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR,
+                    &crate::metadata::ai::CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR,
                 ),
             ),
         },
@@ -18929,7 +18598,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -19105,7 +18774,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::messaging::CONVERSATION_VENDOR_INFO_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::CONVERSATION_VENDOR_INFO_DESCRIPTOR,
                 ),
             ),
         },
@@ -19138,7 +18807,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::COURSE_WAITLIST_CONFIG_DESCRIPTOR,
+                    &crate::metadata::educationcloud::COURSE_WAITLIST_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -19149,7 +18818,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CRITERIA_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::CRITERIA_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -19160,7 +18829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CRITERIA_SETTING_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::CRITERIA_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -20599,7 +20268,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MAPPER_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::DATA_MAPPER_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -20610,7 +20279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR,
                 ),
             ),
         },
@@ -20621,7 +20290,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::datacloud::DATA_MASK_POLICY_DESCRIPTOR,
+                    &crate::metadata::datamaskuser::DATA_MASK_POLICY_DESCRIPTOR,
                 ),
             ),
         },
@@ -20808,7 +20477,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::forecasting::PIPELINE_INSP_METRIC_CONFIG_DESCRIPTOR,
+                    &crate::metadata::mediaanalytics::PIPELINE_INSP_METRIC_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -20819,7 +20488,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::VIRTUAL_VISIT_CONFIG_DESCRIPTOR,
+                    &crate::metadata::einsteindocreader::VIRTUAL_VISIT_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -20841,7 +20510,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR,
+                    &crate::metadata::educationcloud::LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -20852,7 +20521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::recordactions::RECORD_ALERT_DATA_SOURCE_DESCRIPTOR,
+                    &crate::metadata::associationengine::RECORD_ALERT_DATA_SOURCE_DESCRIPTOR,
                 ),
             ),
         },
@@ -20863,7 +20532,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_CATEGORY_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::DOCUMENT_CATEGORY_DESCRIPTOR,
                 ),
             ),
         },
@@ -20874,7 +20543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::recordactions::REC_ALRT_DATA_SRC_EXP_SET_DEF_DESCRIPTOR,
+                    &crate::metadata::associationengine::REC_ALRT_DATA_SRC_EXP_SET_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -20885,7 +20554,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR,
+                    &crate::metadata::serviceplanner::GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -20896,7 +20565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::EMPLOYEE_DATA_SYNC_PROFILE_DESCRIPTOR,
+                    &crate::metadata::employeemanagement::EMPLOYEE_DATA_SYNC_PROFILE_DESCRIPTOR,
                 ),
             ),
         },
@@ -20907,7 +20576,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::EMPLOYEE_DATA_SYNC_FIELD_DESCRIPTOR,
+                    &crate::metadata::employeemanagement::EMPLOYEE_DATA_SYNC_FIELD_DESCRIPTOR,
                 ),
             ),
         },
@@ -20918,7 +20587,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::integration::REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR,
+                    &crate::metadata::highscaleorders::REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR,
                 ),
             ),
         },
@@ -20929,7 +20598,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::objects::CUSTOM_FIELD_DISPLAY_DESCRIPTOR,
+                    &crate::metadata::b2ccommercegmv::CUSTOM_FIELD_DISPLAY_DESCRIPTOR,
                 ),
             ),
         },
@@ -20940,7 +20609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::uiconfig::UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR,
+                    &crate::metadata::commercebuyermessaging::UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -20951,7 +20620,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::fieldmappings::ACCOUNTING_FIELD_MAPPING_DESCRIPTOR,
+                    &crate::metadata::accountingsubledgergrowthedition::ACCOUNTING_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
         },
@@ -20962,7 +20631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR,
+                    &crate::metadata::emergencymanagement::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -20973,7 +20642,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::recordactions::RECORD_ALERT_TEMPLATE_DESCRIPTOR,
+                    &crate::metadata::associationengine::RECORD_ALERT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -20984,7 +20653,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RELATED_RECORD_ACCESS_DEF_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -20995,7 +20664,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR,
                 ),
             ),
         },
@@ -21006,7 +20675,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RELATED_RECORD_ACCESS_MAP_DESCRIPTOR,
+                    &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_MAP_DESCRIPTOR,
                 ),
             ),
         },
@@ -21028,7 +20697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::ACTIONABLE_LIST_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTIONABLE_LIST_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -21039,7 +20708,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR,
                 ),
             ),
         },
@@ -21050,7 +20719,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::analytics::ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR,
+                    &crate::metadata::consentbannersettings::ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21061,7 +20730,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_PROVIDER_SEARCH_CONFIG_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_PROVIDER_SEARCH_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -21072,7 +20741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_SYSTEM_FIELD_MAPPING_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_SYSTEM_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
         },
@@ -21083,7 +20752,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_LIMIT_TYPE_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_LIMIT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -21105,7 +20774,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::CARE_PROVIDER_AFFL_ROLE_CONFIG_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::CARE_PROVIDER_AFFL_ROLE_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -21116,7 +20785,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::portals::PORTAL_DELEGABLE_PERMISSION_SET_DESCRIPTOR,
+                    &crate::metadata::commonprm::PORTAL_DELEGABLE_PERMISSION_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -21127,7 +20796,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::relatedrecords::RELATED_RECORD_ASSOC_CRITERIA_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::RELATED_RECORD_ASSOC_CRITERIA_DESCRIPTOR,
                 ),
             ),
         },
@@ -21138,7 +20807,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_CATEGORY_DOCUMENT_TYPE_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::DOCUMENT_CATEGORY_DOCUMENT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -21160,7 +20829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21182,7 +20851,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::dealintelligence::UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21193,7 +20862,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::serviceworkforcemanagement::WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21204,7 +20873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::emergencymanagement::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21215,7 +20884,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::claimmgmtfoundation::CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21226,7 +20895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::easytrialheaderallowed::PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21259,7 +20928,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::multichannelnotificationsfeature::SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21270,7 +20939,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21292,7 +20961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MEDIA_AD_SALES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mediacloud::MEDIA_AD_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21303,7 +20972,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::brokerage::INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21314,7 +20983,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21358,7 +21027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21369,7 +21038,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21380,7 +21049,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21402,7 +21071,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_AI_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21413,7 +21082,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21446,7 +21115,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21468,7 +21137,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21479,7 +21148,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MEDIA_AGENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mediacloud::MEDIA_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21512,7 +21181,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::revsubscriptionmanagement::INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21523,7 +21192,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::salesaccountmanagement::SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21534,7 +21203,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::REFERRAL_MARKETING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::referralmarketing::REFERRAL_MARKETING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21545,7 +21214,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21556,7 +21225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ACCOUNT_PLAN_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::accountplans::ACCOUNT_PLAN_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21589,7 +21258,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::BRAND_KIT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::brandkit::BRAND_KIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21600,7 +21269,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::salesaccountmanagement::AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21611,7 +21280,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_GPT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_GPT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21677,7 +21346,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21699,7 +21368,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21721,7 +21390,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::ACCOUNTING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::accountingsubledgergrowthedition::ACCOUNTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21732,7 +21401,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::revsubscriptionmanagement::COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21754,7 +21423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::revsubscriptionmanagement::INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21776,7 +21445,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_PROCESS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2cloyaltymanagementplus::SERVICE_PROCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21864,7 +21533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::rebateandaccrualmgmtadvncd::REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21875,7 +21544,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INTEREST_TAGGING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INTEREST_TAGGING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21897,7 +21566,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_RATING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::INDUSTRIES_RATING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21974,7 +21643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21985,7 +21654,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::WEB_3_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::nftcloudentities::WEB_3_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -21996,7 +21665,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::globalpromotionsmgmtbasic::INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -22018,7 +21687,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commscloud::TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -22040,7 +21709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::commercerlmsubscription::LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -22062,7 +21731,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::delegateaccess::DELEGATE_ACCESS_DATA_SET_DESCRIPTOR,
+                    &crate::metadata::educationcloud::DELEGATE_ACCESS_DATA_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -22073,7 +21742,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::delegateaccess::DELEGATE_ACCESS_DEF_DESCRIPTOR,
+                    &crate::metadata::educationcloud::DELEGATE_ACCESS_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -22084,7 +21753,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::delegateaccess::DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR,
+                    &crate::metadata::educationcloud::DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR,
                 ),
             ),
         },
@@ -22117,7 +21786,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR,
+                    &crate::metadata::digitalassetmanagement::DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR,
                 ),
             ),
         },
@@ -22128,7 +21797,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR,
+                    &crate::metadata::digitalassetmanagement::DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR,
                 ),
             ),
         },
@@ -22139,7 +21808,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DICTIONARIES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DICTIONARIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -22150,7 +21819,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DICTIONARY_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DICTIONARY_DESCRIPTOR,
                 ),
             ),
         },
@@ -22293,7 +21962,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::CERTIFICATE_DESCRIPTOR,
+                    &crate::metadata::identity::CERTIFICATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -22370,7 +22039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_AI_MODEL_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_AI_MODEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -22381,7 +22050,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_MODEL_FIELD_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_MODEL_FIELD_DESCRIPTOR,
                 ),
             ),
         },
@@ -22392,7 +22061,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR,
                 ),
             ),
         },
@@ -22403,7 +22072,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_STORY_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_STORY_DESCRIPTOR,
                 ),
             ),
         },
@@ -22414,7 +22083,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_STORY_OUTCOME_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_STORY_OUTCOME_DESCRIPTOR,
                 ),
             ),
         },
@@ -22436,7 +22105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ECLAIR_GEO_DATA_DESCRIPTOR,
+                    &crate::metadata::visualization::ECLAIR_GEO_DATA_DESCRIPTOR,
                 ),
             ),
         },
@@ -22447,7 +22116,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ECLAIR_MAP_DESCRIPTOR,
+                    &crate::metadata::visualization::ECLAIR_MAP_DESCRIPTOR,
                 ),
             ),
         },
@@ -22480,7 +22149,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::scheduling::FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR,
+                    &crate::metadata::fieldservicemobileextension::FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR,
                 ),
             ),
         },
@@ -22491,7 +22160,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::networksecurity::INBOUND_CERTIFICATE_DESCRIPTOR,
+                    &crate::metadata::mutualauthentication::INBOUND_CERTIFICATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -22557,7 +22226,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::uiconfig::UI_PLUGIN_DESCRIPTOR,
+                    &crate::metadata::uiplugin::UI_PLUGIN_DESCRIPTOR,
                 ),
             ),
         },
@@ -22656,7 +22325,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_GOAL_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_GOAL_DESCRIPTOR,
                 ),
             ),
         },
@@ -22667,7 +22336,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -22678,7 +22347,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_FIELD_MAP_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_FIELD_MAP_DESCRIPTOR,
                 ),
             ),
         },
@@ -22689,7 +22358,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_FILTER_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_FILTER_DESCRIPTOR,
                 ),
             ),
         },
@@ -22700,7 +22369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_FILTER_VALUE_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_FILTER_VALUE_DESCRIPTOR,
                 ),
             ),
         },
@@ -22711,7 +22380,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR,
                 ),
             ),
         },
@@ -22722,7 +22391,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -22733,7 +22402,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_MODEL_CARD_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_MODEL_CARD_DESCRIPTOR,
                 ),
             ),
         },
@@ -22744,7 +22413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::discovery::DISCOVERY_GOAL_OUTCOME_DESCRIPTOR,
+                    &crate::metadata::cganalytics::DISCOVERY_GOAL_OUTCOME_DESCRIPTOR,
                 ),
             ),
         },
@@ -22799,7 +22468,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_EXTRACTION_DEF_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -22810,7 +22479,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR,
                 ),
             ),
         },
@@ -22821,7 +22490,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_EXTRACTION_DEF_STEP_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_STEP_DESCRIPTOR,
                 ),
             ),
         },
@@ -22832,7 +22501,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR,
+                    &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR,
                 ),
             ),
         },
@@ -22843,7 +22512,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::documents::DOCUMENT_TYPE_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::DOCUMENT_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -22854,7 +22523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -22865,7 +22534,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DSAR_POLICY_DESCRIPTOR,
+                    &crate::metadata::dataprivacy::DSAR_POLICY_DESCRIPTOR,
                 ),
             ),
         },
@@ -22931,7 +22600,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DYNAMIC_GANTT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DYNAMIC_GANTT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -22942,7 +22611,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::DYNAMIC_GANTT_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::DYNAMIC_GANTT_DESCRIPTOR,
                 ),
             ),
         },
@@ -22953,7 +22622,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -22964,7 +22633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_VERSION_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_VERSION_DESCRIPTOR,
                 ),
             ),
         },
@@ -22975,7 +22644,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR,
                 ),
             ),
         },
@@ -22986,7 +22655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -22997,7 +22666,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -23008,7 +22677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR,
                 ),
             ),
         },
@@ -23019,7 +22688,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -23030,7 +22699,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -23041,7 +22710,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR,
                 ),
             ),
         },
@@ -23052,7 +22721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_TARGET_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_TARGET_DESCRIPTOR,
                 ),
             ),
         },
@@ -23063,7 +22732,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR,
+                    &crate::metadata::uiconfig::DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR,
                 ),
             ),
         },
@@ -23107,7 +22776,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_AGENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::caseclassification::EINSTEIN_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -23118,7 +22787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::einsteinassistant::EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -23129,7 +22798,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::chatbot::EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -23382,7 +23051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR,
+                    &crate::metadata::liveagent::EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR,
                 ),
             ),
         },
@@ -23393,7 +23062,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR,
+                    &crate::metadata::liveagent::EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR,
                 ),
             ),
         },
@@ -23426,7 +23095,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EMERGENCY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::EMERGENCY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -23481,7 +23150,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR,
+                    &crate::metadata::channels::ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -23635,7 +23304,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eventlogfile::EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -23646,7 +23315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::EVENT_LOG_OBJECT_DESCRIPTOR,
+                    &crate::metadata::eventlogfile::EVENT_LOG_OBJECT_DESCRIPTOR,
                 ),
             ),
         },
@@ -23690,7 +23359,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::EXPERIENCE_BUNDLE_DESCRIPTOR,
+                    &crate::metadata::communities::EXPERIENCE_BUNDLE_DESCRIPTOR,
                 ),
             ),
         },
@@ -23701,7 +23370,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::EXPERIENCE_RESOURCES_DESCRIPTOR,
+                    &crate::metadata::communities::EXPERIENCE_RESOURCES_DESCRIPTOR,
                 ),
             ),
         },
@@ -23712,7 +23381,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::EXPERIENCE_RESOURCE_DESCRIPTOR,
+                    &crate::metadata::communities::EXPERIENCE_RESOURCE_DESCRIPTOR,
                 ),
             ),
         },
@@ -24328,7 +23997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::financialservices::FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -24339,7 +24008,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::FLEXCARD_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::FLEXCARD_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -24350,7 +24019,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -24361,7 +24030,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -24372,7 +24041,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SCRIPT_PROPERTY_SET_CONFIG_DESCRIPTOR,
+                    &crate::common::OMNI_SCRIPT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -24383,7 +24052,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26370,7 +26039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::ai::GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR,
+                    &crate::metadata::unifiedsummary::GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -26381,7 +26050,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::GEN_OP_AGENT_CONFIG_DESCRIPTOR,
+                    &crate::metadata::serviceplanner::GEN_OP_AGENT_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26392,7 +26061,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::GENERAL_CONFIG_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::GENERAL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26403,7 +26072,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::GENERAL_CONFIG_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::GENERAL_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26425,7 +26094,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::GEOCODE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::GEOCODE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26524,7 +26193,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::crmuser::HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26590,7 +26259,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::identity::IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -26601,7 +26270,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::identity::IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR,
+                    &crate::metadata::b2cloyaltymanagementplus::IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -26700,7 +26369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::automotivedealeressentials::INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26711,7 +26380,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::channelpartnerinventory::INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26733,7 +26402,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26766,7 +26435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26777,7 +26446,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::industriesfieldservice::INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26810,7 +26479,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fleetmanagement::INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26832,7 +26501,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -26876,7 +26545,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_BILLING_CONFIG_DESCRIPTOR,
+                    &crate::metadata::associationengine::INS_BILLING_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26887,7 +26556,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR,
+                    &crate::metadata::brokerage::INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26898,7 +26567,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_PLCY_LINE_OF_BUS_CONFIG_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::INS_PLCY_LINE_OF_BUS_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26909,7 +26578,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_POLICY_LIFECYCLE_CONFIG_DESCRIPTOR,
+                    &crate::metadata::contextservice::INS_POLICY_LIFECYCLE_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26920,7 +26589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_POLICY_MANAGEMENT_CONFIG_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::INS_POLICY_MANAGEMENT_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26931,7 +26600,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_RATE_PLAN_CMSN_CONFIG_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::INS_RATE_PLAN_CMSN_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26942,7 +26611,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::industries::INS_RATE_PLAN_TYPE_CONFIG_DESCRIPTOR,
+                    &crate::metadata::insurancebrokerage::INS_RATE_PLAN_TYPE_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -26975,7 +26644,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::integration::INTEG_ARTIFACT_DEF_DESCRIPTOR,
+                    &crate::metadata::easytrialheaderallowed::INTEG_ARTIFACT_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -26986,7 +26655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::INTEGRATION_PROCD_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::INTEGRATION_PROCD_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -26997,7 +26666,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR,
                 ),
             ),
         },
@@ -27008,7 +26677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
+                    &crate::metadata::interactionplatformpilot::INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -27041,7 +26710,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::inventoryallocation::INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27052,7 +26721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::inventoryreplenishment::INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27063,7 +26732,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::INVENTORY_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bcommerce::INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27129,7 +26798,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::KEYWORD_LIST_DESCRIPTOR,
+                    &crate::metadata::communities::KEYWORD_LIST_DESCRIPTOR,
                 ),
             ),
         },
@@ -27140,7 +26809,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::KEYWORD_DESCRIPTOR,
+                    &crate::metadata::communities::KEYWORD_DESCRIPTOR,
                 ),
             ),
         },
@@ -27305,7 +26974,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27316,7 +26985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27635,7 +27304,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::LICENSE_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::permissions::LICENSE_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -27646,7 +27315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR,
+                    &crate::metadata::permissions::LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27657,7 +27326,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LICENSING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::licensingsettings::LICENSING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27910,7 +27579,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -27921,7 +27590,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR,
+                    &crate::metadata::liveagent::AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27932,7 +27601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR,
+                    &crate::metadata::liveagent::AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27943,7 +27612,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR,
+                    &crate::metadata::liveagent::AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27954,7 +27623,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR,
+                    &crate::metadata::liveagent::SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27965,7 +27634,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::AGENT_CONFIG_BUTTONS_DESCRIPTOR,
+                    &crate::metadata::liveagent::AGENT_CONFIG_BUTTONS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27976,7 +27645,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::AGENT_CONFIG_SKILLS_DESCRIPTOR,
+                    &crate::metadata::liveagent::AGENT_CONFIG_SKILLS_DESCRIPTOR,
                 ),
             ),
         },
@@ -27987,7 +27656,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_DESCRIPTOR,
                 ),
             ),
         },
@@ -27998,7 +27667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28009,7 +27678,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28020,7 +27689,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_DEPLOYMENT_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_DEPLOYMENT_DESCRIPTOR,
                 ),
             ),
         },
@@ -28031,7 +27700,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecloud::LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR,
+                    &crate::metadata::liveagent::LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR,
                 ),
             ),
         },
@@ -28053,7 +27722,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LIVE_MESSAGE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::agentforceforpartnersonwhatsapp::LIVE_MESSAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28064,7 +27733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::LOGIC_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::LOGIC_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28185,7 +27854,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::managedcontent::MANAGED_TOPICS_DESCRIPTOR,
+                    &crate::metadata::communities::MANAGED_TOPICS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28196,7 +27865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MAP_REPORT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::MAP_REPORT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28350,7 +28019,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::stages::MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -28361,7 +28030,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::stages::MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -28372,7 +28041,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::stages::MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR,
                 ),
             ),
         },
@@ -28383,7 +28052,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::stages::MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR,
+                    &crate::metadata::einsteinforfinancialservices::MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR,
                 ),
             ),
         },
@@ -28537,7 +28206,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mfgserviceconsole::MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28647,7 +28316,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::ai::ML_DOMAIN_DESCRIPTOR,
+                    &crate::metadata::chatbot::ML_DOMAIN_DESCRIPTOR,
                 ),
             ),
         },
@@ -28757,7 +28426,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::MODERATION_RULE_DESCRIPTOR,
+                    &crate::metadata::communities::MODERATION_RULE_DESCRIPTOR,
                 ),
             ),
         },
@@ -28768,7 +28437,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::MODERATED_ENTITY_FIELD_DESCRIPTOR,
+                    &crate::metadata::communities::MODERATED_ENTITY_FIELD_DESCRIPTOR,
                 ),
             ),
         },
@@ -28834,7 +28503,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::navigation::NAVIGATION_MENU_DESCRIPTOR,
+                    &crate::metadata::communities::NAVIGATION_MENU_DESCRIPTOR,
                 ),
             ),
         },
@@ -28845,7 +28514,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_DESCRIPTOR,
                 ),
             ),
         },
@@ -28856,7 +28525,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::COMMUNITY_ROLES_DESCRIPTOR,
+                    &crate::metadata::communities::COMMUNITY_ROLES_DESCRIPTOR,
                 ),
             ),
         },
@@ -28867,7 +28536,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_AUTH_API_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_AUTH_API_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28878,7 +28547,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_EMAIL_TMPL_ALLOWLIST_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_EMAIL_TMPL_ALLOWLIST_DESCRIPTOR,
                 ),
             ),
         },
@@ -28889,7 +28558,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_MEMBER_GROUP_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_MEMBER_GROUP_DESCRIPTOR,
                 ),
             ),
         },
@@ -28900,7 +28569,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_PAGE_OVERRIDE_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_PAGE_OVERRIDE_DESCRIPTOR,
                 ),
             ),
         },
@@ -28911,7 +28580,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::RECOMMENDATION_AUDIENCE_DESCRIPTOR,
+                    &crate::metadata::communities::RECOMMENDATION_AUDIENCE_DESCRIPTOR,
                 ),
             ),
         },
@@ -28922,7 +28591,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::RECOMMENDATION_AUDIENCE_DETAIL_DESCRIPTOR,
+                    &crate::metadata::communities::RECOMMENDATION_AUDIENCE_DETAIL_DESCRIPTOR,
                 ),
             ),
         },
@@ -28933,7 +28602,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::RECOMMENDATION_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::communities::RECOMMENDATION_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -28944,7 +28613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::RECOMMENDATION_DEFINITION_DETAIL_DESCRIPTOR,
+                    &crate::metadata::communities::RECOMMENDATION_DEFINITION_DETAIL_DESCRIPTOR,
                 ),
             ),
         },
@@ -28955,7 +28624,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::SCHEDULED_RECOMMENDATION_DESCRIPTOR,
+                    &crate::metadata::communities::SCHEDULED_RECOMMENDATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -28966,7 +28635,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR,
+                    &crate::metadata::communities::SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR,
                 ),
             ),
         },
@@ -28977,7 +28646,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::REPUTATION_LEVEL_DEFINITIONS_DESCRIPTOR,
+                    &crate::metadata::communities::REPUTATION_LEVEL_DEFINITIONS_DESCRIPTOR,
                 ),
             ),
         },
@@ -28988,7 +28657,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::REPUTATION_LEVEL_DESCRIPTOR,
+                    &crate::metadata::communities::REPUTATION_LEVEL_DESCRIPTOR,
                 ),
             ),
         },
@@ -28999,7 +28668,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::REPUTATION_BRANDING_DESCRIPTOR,
+                    &crate::metadata::communities::REPUTATION_BRANDING_DESCRIPTOR,
                 ),
             ),
         },
@@ -29010,7 +28679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::REPUTATION_POINTS_RULES_DESCRIPTOR,
+                    &crate::metadata::communities::REPUTATION_POINTS_RULES_DESCRIPTOR,
                 ),
             ),
         },
@@ -29021,7 +28690,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::REPUTATION_POINTS_RULE_DESCRIPTOR,
+                    &crate::metadata::communities::REPUTATION_POINTS_RULE_DESCRIPTOR,
                 ),
             ),
         },
@@ -29032,7 +28701,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::NETWORK_TAB_SET_DESCRIPTOR,
+                    &crate::metadata::communities::NETWORK_TAB_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -29164,7 +28833,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OBJECT_MAPPING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::OBJECT_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -29175,7 +28844,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OBJECT_MAPPING_SETTING_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::OBJECT_MAPPING_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -29230,7 +28899,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_DATA_TRANSFORM_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_DATA_TRANSFORM_DESCRIPTOR,
                 ),
             ),
         },
@@ -29241,7 +28910,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR,
                 ),
             ),
         },
@@ -29252,7 +28921,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_EXT_TRACKING_DEF_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::OMNI_EXT_TRACKING_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -29274,7 +28943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR,
                 ),
             ),
         },
@@ -29285,7 +28954,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_PROCESS_ELEMENT_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_PROCESS_ELEMENT_DESCRIPTOR,
                 ),
             ),
         },
@@ -29296,7 +28965,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SCRIPT_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_SCRIPT_DESCRIPTOR,
                 ),
             ),
         },
@@ -29307,7 +28976,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR,
                 ),
             ),
         },
@@ -29318,7 +28987,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_ASSESSMENT_TASK_METADATA_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_ASSESSMENT_TASK_METADATA_DESCRIPTOR,
                 ),
             ),
         },
@@ -29340,7 +29009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -29351,7 +29020,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR,
                 ),
             ),
         },
@@ -29362,7 +29031,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR,
                 ),
             ),
         },
@@ -29373,7 +29042,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR,
                 ),
             ),
         },
@@ -29384,7 +29053,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR,
                 ),
             ),
         },
@@ -29395,7 +29064,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR,
                 ),
             ),
         },
@@ -29406,7 +29075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR,
                 ),
             ),
         },
@@ -29417,7 +29086,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR,
                 ),
             ),
         },
@@ -29428,7 +29097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR,
                 ),
             ),
         },
@@ -29450,7 +29119,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_TRACKING_GROUP_DESCRIPTOR,
+                    &crate::metadata::admissionsconnectuser::OMNI_TRACKING_GROUP_DESCRIPTOR,
                 ),
             ),
         },
@@ -29461,7 +29130,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_UI_CARD_DESCRIPTOR,
+                    &crate::metadata::omnistudioorgperm::OMNI_UI_CARD_DESCRIPTOR,
                 ),
             ),
         },
@@ -29472,7 +29141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNISCRIPT_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::financialservicesuser::OMNISCRIPT_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -29483,7 +29152,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR,
+                    &crate::metadata::financialservicesuser::OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR,
                 ),
             ),
         },
@@ -29494,7 +29163,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::omnistudio::OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
+                    &crate::metadata::financialservicesuser::OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -29505,7 +29174,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::mediaanalytics::OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -29538,7 +29207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OPTIMIZATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -29549,7 +29218,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::OPTIMIZATION_SETTING_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::OPTIMIZATION_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -29593,7 +29262,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::orchestration::ORCHESTRATION_PLAN_CTX_MAPPING_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::ORCHESTRATION_PLAN_CTX_MAPPING_DESCRIPTOR,
                 ),
             ),
         },
@@ -29703,7 +29372,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::PARTICIPANT_ROLE_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::PARTICIPANT_ROLE_DESCRIPTOR,
                 ),
             ),
         },
@@ -29780,7 +29449,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PAYMENTS_SHARING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::billingadvanced::PAYMENTS_SHARING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -30055,7 +29724,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::portals::PERSON_ACCOUNT_OWNER_POWER_USER_DESCRIPTOR,
+                    &crate::metadata::commonprm::PERSON_ACCOUNT_OWNER_POWER_USER_DESCRIPTOR,
                 ),
             ),
         },
@@ -30099,7 +29768,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::PLATFORM_COMPUTE_APP_DESCRIPTOR,
+                    &crate::metadata::platformcompute::PLATFORM_COMPUTE_APP_DESCRIPTOR,
                 ),
             ),
         },
@@ -30165,7 +29834,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::POLICY_RULE_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::POLICY_RULE_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -30176,7 +29845,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::policies::POLICY_RULE_DEFINITION_SET_DESCRIPTOR,
+                    &crate::metadata::enforceomatic::POLICY_RULE_DEFINITION_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -30209,7 +29878,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::POST_TEMPLATE_DESCRIPTOR,
+                    &crate::metadata::feed::POST_TEMPLATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -30396,7 +30065,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR,
+                    &crate::metadata::industriesepcmvpnext::PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -30407,7 +30076,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::PRODUCT_ATTRIBUTE_SET_DESCRIPTOR,
+                    &crate::metadata::highscaleorders::PRODUCT_ATTRIBUTE_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -30418,7 +30087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR,
+                    &crate::metadata::highscaleorders::PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR,
                 ),
             ),
         },
@@ -30429,7 +30098,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -30462,7 +30131,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -30473,7 +30142,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR,
+                    &crate::metadata::b2bloyaltymanagement::PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR,
                 ),
             ),
         },
@@ -30757,7 +30426,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR,
+                    &crate::metadata::industriesunifiedinventory::PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -31043,7 +30712,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::REC_LIFECYCL_COMPAN_CPBL_DEF_DESCRIPTOR,
+                    &crate::metadata::recordlifecyclecompanion::REC_LIFECYCL_COMPAN_CPBL_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -31054,7 +30723,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::REC_LIFECYCL_COMPAN_DEF_DESCRIPTOR,
+                    &crate::metadata::recordlifecyclecompanion::REC_LIFECYCL_COMPAN_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -31384,7 +31053,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::recordactions::RECORD_ALERT_CATEGORY_DESCRIPTOR,
+                    &crate::metadata::associationengine::RECORD_ALERT_CATEGORY_DESCRIPTOR,
                 ),
             ),
         },
@@ -31417,7 +31086,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::REFERENCED_DASHBOARD_DESCRIPTOR,
+                    &crate::metadata::analytics::REFERENCED_DASHBOARD_DESCRIPTOR,
                 ),
             ),
         },
@@ -31428,7 +31097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR,
+                    &crate::metadata::referralmanagement::REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -31439,7 +31108,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::REFERRAL_MARKETING_CONFIG_DESCRIPTOR,
+                    &crate::metadata::referralmarketing::REFERRAL_MARKETING_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -31450,7 +31119,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::RELATIONSHIP_GRAPH_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::RELATIONSHIP_GRAPH_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -31461,7 +31130,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::RELATIONSHIP_GRAPH_DEF_VERSION_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::RELATIONSHIP_GRAPH_DEF_VERSION_DESCRIPTOR,
                 ),
             ),
         },
@@ -31857,7 +31526,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::scheduling::TERRITORY_DESCRIPTOR,
+                    &crate::metadata::territorymanagement::TERRITORY_DESCRIPTOR,
                 ),
             ),
         },
@@ -31923,7 +31592,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::crmuser::SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -31967,7 +31636,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SCHEDULING_RECIPE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SCHEDULING_RECIPE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -31978,7 +31647,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SCHEDULING_RECIPE_SETTING_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SCHEDULING_RECIPE_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -32033,7 +31702,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::SCOPED_ACCESS_DESCRIPTOR,
+                    &crate::metadata::useraccess::SCOPED_ACCESS_DESCRIPTOR,
                 ),
             ),
         },
@@ -32044,7 +31713,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::SCOPED_ACCESS_RULE_DESCRIPTOR,
+                    &crate::metadata::useraccess::SCOPED_ACCESS_RULE_DESCRIPTOR,
                 ),
             ),
         },
@@ -32198,7 +31867,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::SECURITY_CUSTOM_BASELINE_DESCRIPTOR,
+                    &crate::metadata::securitycenter::SECURITY_CUSTOM_BASELINE_DESCRIPTOR,
                 ),
             ),
         },
@@ -32275,7 +31944,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::SECURITY_SIGNAL_WORKSPACE_DESCRIPTOR,
+                    &crate::metadata::securitycenter::SECURITY_SIGNAL_WORKSPACE_DESCRIPTOR,
                 ),
             ),
         },
@@ -32286,7 +31955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::SECURITY_SIGNAL_SOURCE_DEF_DESCRIPTOR,
+                    &crate::metadata::securitycenter::SECURITY_SIGNAL_SOURCE_DEF_DESCRIPTOR,
                 ),
             ),
         },
@@ -32297,7 +31966,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::SELF_SVC_PORTAL_TOPIC_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::SELF_SVC_PORTAL_TOPIC_DESCRIPTOR,
                 ),
             ),
         },
@@ -32308,7 +31977,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::SELF_SVC_PORTAL_TOPIC_ITEM_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::SELF_SVC_PORTAL_TOPIC_ITEM_DESCRIPTOR,
                 ),
             ),
         },
@@ -32319,7 +31988,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::experience::SELF_SVC_PORTAL_TOPIC_PROFILE_DESCRIPTOR,
+                    &crate::metadata::benefitmanagement::SELF_SVC_PORTAL_TOPIC_PROFILE_DESCRIPTOR,
                 ),
             ),
         },
@@ -32495,7 +32164,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_LEGAL_STATUSES_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SERVICE_LEGAL_STATUSES_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -32506,7 +32175,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SERVICE_LEGAL_STATUS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SERVICE_LEGAL_STATUS_DESCRIPTOR,
                 ),
             ),
         },
@@ -32726,7 +32395,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SO_FIELD_MAPPING_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SO_FIELD_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -32737,7 +32406,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SO_FIELD_MAPPING_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SO_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
         },
@@ -32792,7 +32461,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::STOCK_ROTATION_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::stockrotation::STOCK_ROTATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -32836,7 +32505,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::SVC_CATALOG_CATEGORY_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::SVC_CATALOG_CATEGORY_DESCRIPTOR,
                 ),
             ),
         },
@@ -32847,7 +32516,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR,
                 ),
             ),
         },
@@ -32858,7 +32527,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -32869,7 +32538,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR,
                 ),
             ),
         },
@@ -32880,7 +32549,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::servicecatalog::SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR,
+                    &crate::metadata::customerservicecatalog::SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR,
                 ),
             ),
         },
@@ -32891,7 +32560,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SYNCHRONIZE_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SYNCHRONIZE_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -32902,7 +32571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::SYNCHRONIZE_SETTING_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::SYNCHRONIZE_SETTING_DESCRIPTOR,
                 ),
             ),
         },
@@ -32934,7 +32603,9 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
-                crate::descriptor::TypeRef::new(&crate::uncategorized::TAG_DESCRIPTOR),
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::tagging::TAG_DESCRIPTOR,
+                ),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -32944,7 +32615,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::TAG_OPTION_DESCRIPTOR,
+                    &crate::metadata::tagging::TAG_OPTION_DESCRIPTOR,
                 ),
             ),
         },
@@ -32955,7 +32626,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::TAG_PROPERTY_DESCRIPTOR,
+                    &crate::metadata::tagging::TAG_PROPERTY_DESCRIPTOR,
                 ),
             ),
         },
@@ -32966,7 +32637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::TAG_SET_DESCRIPTOR,
+                    &crate::metadata::tagging::TAG_SET_DESCRIPTOR,
                 ),
             ),
         },
@@ -32977,7 +32648,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TELEMETRY_ACTION_DEF_STEP_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TELEMETRY_ACTION_DEF_STEP_DESCRIPTOR,
                 ),
             ),
         },
@@ -32988,7 +32659,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TELEMETRY_ACTION_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TELEMETRY_ACTION_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -32999,7 +32670,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TELEMETRY_ACTN_DEF_STEP_ATTR_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TELEMETRY_ACTN_DEF_STEP_ATTR_DESCRIPTOR,
                 ),
             ),
         },
@@ -33010,7 +32681,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TELEMETRY_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TELEMETRY_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -33021,7 +32692,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::telemetry::TELEMETRY_DEFINITION_VERSION_DESCRIPTOR,
+                    &crate::metadata::assetconnectedservices::TELEMETRY_DEFINITION_VERSION_DESCRIPTOR,
                 ),
             ),
         },
@@ -33241,7 +32912,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::TIMELINE_OBJECT_DEFINITION_DESCRIPTOR,
+                    &crate::metadata::actionableeventorchestration::TIMELINE_OBJECT_DEFINITION_DESCRIPTOR,
                 ),
             ),
         },
@@ -33252,7 +32923,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::eanduagentforce::TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -34022,7 +33693,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::TRIGGER_CONFIGURATIONS_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::TRIGGER_CONFIGURATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -34033,7 +33704,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::TRIGGER_CONFIGURATION_DESCRIPTOR,
+                    &crate::metadata::fslmpsettingsdeployment::TRIGGER_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
         },
@@ -34066,7 +33737,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::uiconfig::UI_OBJECT_RELATION_CONFIG_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::UI_OBJECT_RELATION_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -34077,7 +33748,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::uiconfig::UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR,
+                    &crate::metadata::genaiassessmentquestions::UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR,
                 ),
             ),
         },
@@ -34121,7 +33792,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::useraccess::USER_CRITERIA_DESCRIPTOR,
+                    &crate::metadata::communities::USER_CRITERIA_DESCRIPTOR,
                 ),
             ),
         },
@@ -34231,7 +33902,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::settings::org_settings::WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR,
+                    &crate::metadata::claimmgmtfoundation::WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
         },
@@ -34429,7 +34100,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::WEB_STORE_BUNDLE_DESCRIPTOR,
+                    &crate::metadata::webstoredefinitionenabled::WEB_STORE_BUNDLE_DESCRIPTOR,
                 ),
             ),
         },
@@ -34440,7 +34111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::commerce::WEB_STORE_TEMPLATE_DESCRIPTOR,
+                    &crate::metadata::b2ccommercegmv::WEB_STORE_TEMPLATE_DESCRIPTOR,
                 ),
             ),
         },
@@ -34462,7 +34133,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::uncategorized::WIN_PROBABILITY_SCORING_SETUP_DESCRIPTOR,
+                    &crate::metadata::forecasting::WIN_PROBABILITY_SCORING_SETUP_DESCRIPTOR,
                 ),
             ),
         },
@@ -34506,7 +34177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::automation::WORKFLOW_ACTION_DESCRIPTOR,
+                    &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
                 ),
             ),
         },
@@ -34528,7 +34199,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::automation::WORKFLOW_FLOW_ACTION_DESCRIPTOR,
+                    &crate::metadata::workflowflowactionfeature::WORKFLOW_FLOW_ACTION_DESCRIPTOR,
                 ),
             ),
         },
@@ -34539,7 +34210,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(
-                    &crate::metadata::automation::WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR,
+                    &crate::metadata::workflowflowactionfeature::WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR,
                 ),
             ),
         },

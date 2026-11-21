@@ -584,6 +584,143 @@ impl crate::descriptor::Described for AuthProviderType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct Certificate {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(rename = "caSigned", default)]
+    pub ca_signed: bool,
+    #[serde(
+        rename = "encryptedWithPlatformEncryption",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encrypted_with_platform_encryption: Option<bool>,
+    #[serde(
+        rename = "expirationDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expiration_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    #[serde(
+        rename = "keySize",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_size: Option<i32>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "privateKeyExportable",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_key_exportable: Option<bool>,
+}
+/// The descriptor of [`Certificate`].
+pub(crate) static CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "Certificate",
+        salesforce_name: Some("Certificate"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::identity",
+        feature: "identity",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_WITH_CONTENT_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "content",
+                wire_name: "content",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "ca_signed",
+                wire_name: "caSigned",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "encrypted_with_platform_encryption",
+                wire_name: "encryptedWithPlatformEncryption",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "expiration_date",
+                wire_name: "expirationDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "key_size",
+                wire_name: "keySize",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "private_key_exportable",
+                wire_name: "privateKeyExportable",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for Certificate {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CERTIFICATE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for Certificate {
+    const METADATA_TYPE_NAME: &'static str = "Certificate";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+impl crate::component::WithContent for Certificate {
+    fn content(&self) -> Option<&str> {
+        self.content.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityResolution {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -616,146 +753,6 @@ impl crate::component::MetadataType for IdentityResolution {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct IdentityRsolDataSyncDef {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "dataspace", default)]
-    pub dataspace: String,
-    #[serde(
-        rename = "flowDefinitionReference",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub flow_definition_reference: Option<String>,
-    #[serde(rename = "identityResolutionIdentifier", default)]
-    pub identity_resolution_identifier: String,
-    #[serde(rename = "label", default)]
-    pub label: String,
-    #[serde(rename = "objectType", default)]
-    pub object_type: IntegrationDataObjectType,
-    #[serde(
-        rename = "processorRecordIdentifier",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub processor_record_identifier: Option<String>,
-    #[serde(
-        rename = "processorType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub processor_type: Option<IntegrationDataProcessorType>,
-    #[serde(rename = "status", default)]
-    pub status: IntegrationDataStatus,
-}
-/// The descriptor of [`IdentityRsolDataSyncDef`].
-pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "IdentityRsolDataSyncDef",
-        salesforce_name: Some("IdentityRsolDataSyncDef"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::identity",
-        feature: "identity",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "dataspace",
-                wire_name: "dataspace",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "flow_definition_reference",
-                wire_name: "flowDefinitionReference",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "identity_resolution_identifier",
-                wire_name: "identityResolutionIdentifier",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "label",
-                wire_name: "label",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "object_type",
-                wire_name: "objectType",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "processor_record_identifier",
-                wire_name: "processorRecordIdentifier",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "processor_type",
-                wire_name: "processorType",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "status",
-                wire_name: "status",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &INTEGRATION_DATA_STATUS_DESCRIPTOR,
-                )),
-            },
-        ],
-    };
-impl crate::descriptor::Described for IdentityRsolDataSyncDef {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR;
-}
-impl crate::component::MetadataType for IdentityRsolDataSyncDef {
-    const METADATA_TYPE_NAME: &'static str = "IdentityRsolDataSyncDef";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum IdentityVerificationDataSourceType {
@@ -777,78 +774,6 @@ pub(crate) static IDENTITY_VERIFICATION_DATA_SOURCE_TYPE_DESCRIPTOR:
 impl crate::descriptor::Described for IdentityVerificationDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTITY_VERIFICATION_DATA_SOURCE_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct IdentityVerificationProcDef {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "identityVerificationProcDtls", default)]
-    pub identity_verification_proc_dtls: Vec<IdentityVerificationProcDtl>,
-    #[serde(rename = "masterLabel", default)]
-    pub master_label: String,
-    #[serde(rename = "searchLayoutType", default)]
-    pub search_layout_type: IdentityVerificationSearchLayoutType,
-}
-/// The descriptor of [`IdentityVerificationProcDef`].
-pub(crate) static IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "IdentityVerificationProcDef",
-        salesforce_name: Some("IdentityVerificationProcDef"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::identity",
-        feature: "identity",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "identity_verification_proc_dtls",
-                wire_name: "identityVerificationProcDtls",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::List,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &IDENTITY_VERIFICATION_PROC_DTL_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "master_label",
-                wire_name: "masterLabel",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "search_layout_type",
-                wire_name: "searchLayoutType",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR,
-                )),
-            },
-        ],
-    };
-impl crate::descriptor::Described for IdentityVerificationProcDef {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR;
-}
-impl crate::component::MetadataType for IdentityVerificationProcDef {
-    const METADATA_TYPE_NAME: &'static str = "IdentityVerificationProcDef";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1401,28 +1326,6 @@ impl crate::descriptor::Described for IdentityVerificationProcFldFieldType {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum IdentityVerificationSearchLayoutType {
-    #[default]
-    Tab,
-    Stack,
-}
-/// The descriptor of [`IdentityVerificationSearchLayoutType`].
-pub(crate) static IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR:
-    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
-    rust_name: "IdentityVerificationSearchLayoutType",
-    salesforce_name: Some("IdentityVerificationSearchLayoutType"),
-    kind: crate::descriptor::TypeKind::Enum,
-    module: "metadata::identity",
-    feature: "identity",
-    bases: &[],
-    fields: &[],
-};
-impl crate::descriptor::Described for IdentityVerificationSearchLayoutType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum IdentityVerificationSearchType {
     #[default]
     #[serde(rename = "Text-Based")]
@@ -1444,71 +1347,6 @@ pub(crate) static IDENTITY_VERIFICATION_SEARCH_TYPE_DESCRIPTOR: crate::descripto
 impl crate::descriptor::Described for IdentityVerificationSearchType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTITY_VERIFICATION_SEARCH_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum IntegrationDataObjectType {
-    #[default]
-    FinancialAccount,
-    Individual,
-}
-/// The descriptor of [`IntegrationDataObjectType`].
-pub(crate) static INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "IntegrationDataObjectType",
-        salesforce_name: Some("IntegrationDataObjectType"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::identity",
-        feature: "identity",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for IntegrationDataObjectType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum IntegrationDataProcessorType {
-    #[default]
-    Flow,
-}
-/// The descriptor of [`IntegrationDataProcessorType`].
-pub(crate) static INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "IntegrationDataProcessorType",
-        salesforce_name: Some("IntegrationDataProcessorType"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::identity",
-        feature: "identity",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for IntegrationDataProcessorType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum IntegrationDataStatus {
-    #[default]
-    Active,
-    Inactive,
-}
-/// The descriptor of [`IntegrationDataStatus`].
-pub(crate) static INTEGRATION_DATA_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "IntegrationDataStatus",
-        salesforce_name: Some("IntegrationDataStatus"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::identity",
-        feature: "identity",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for IntegrationDataStatus {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &INTEGRATION_DATA_STATUS_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

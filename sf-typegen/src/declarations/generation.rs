@@ -3,18 +3,20 @@
 use super::declared_records::declared_records;
 use super::documents::{self, Documents};
 use super::emit;
-use super::features::Features;
+use super::features::{self, Features};
 use super::manifest;
 use super::model::{Model, Target, TypeId};
 use super::overlays;
 use super::resolution::Program;
 use super::{
-    AdditionsError, DeclarationSources, DocumentType, FieldDescriptor, FieldTarget,
-    ModuleDescriptor, OmissionsError, OutputCrate, SharedRustName, TypeDescriptor, TypeKind,
-    TypePath, UnparsedChild, UnresolvedField,
+    AdditionsError, CycleExclusion, DeclarationSources, DocumentType, FieldDescriptor, FieldTarget,
+    ModuleDescriptor, OmissionsError, OutputCrate, RequirementsReport, SharedRustName,
+    TypeDescriptor, TypeKind, TypePath, UnparsedChild, UnresolvedField,
 };
+use crate::categorizer::CategorizerError;
 use crate::sobjects::declared_record::DeclaredRecord;
 use crate::sobjects::{DescribeSObject, SObjectApi};
+use crate::type_requirements::{BaselineReadError, RequirementsReadError};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -68,6 +70,8 @@ fn describe(
     features: &Features,
     documents: &Documents,
     files_written: Vec<PathBuf>,
+    files_removed: Vec<PathBuf>,
+    requirements: RequirementsReport,
 ) -> Generation {
     let path_of = |id: usize| {
         model.types.get(id).map(|t| TypePath {
@@ -158,19 +162,119 @@ fn describe(
         .collect();
     Generation {
         files_written,
+        files_removed,
         features: features.table.clone(),
         unresolved,
         uncategorized_components,
         shared_rust_names,
         types,
         modules: modules.into_iter().collect(),
+        requirements,
         document_types: documents.facts(model),
         unparsed_children: documents.unparsed.clone(),
     }
 }
 
+/// The components of `model` whose feature would be a requirement category and that sit on a
+/// reference between two features that enable each other: a component in one feature that
+/// has a base or a field whose type is in the other, or the other way round.
+fn cycle_culprits(model: &Model) -> Vec<CycleExclusion> {
+    let is_component = |t: &super::model::GenType| {
+        matches!(t.kind, TypeKind::MetadataComponent | TypeKind::Settings)
+    };
+    let mut culprits = Vec::new();
+    for cycle in features::cyclic_features(model) {
+        for from in &model.types {
+            if !cycle.contains(&from.feature) {
+                continue;
+            }
+            let mut targets: Vec<usize> = from.bases.clone();
+            if let super::model::Body::Struct(fields) = &from.body {
+                targets.extend(fields.iter().filter_map(|f| match f.target {
+                    Target::Type(id) => Some(id),
+                    _ => None,
+                }));
+            }
+            for to in targets.into_iter().filter_map(|id| model.types.get(id)) {
+                if to.feature == from.feature || !cycle.contains(&to.feature) {
+                    continue;
+                }
+                for (this, other) in [(from, to), (to, from)] {
+                    if let Some(component) =
+                        this.salesforce_name.as_ref().filter(|_| is_component(this))
+                    {
+                        culprits.push(CycleExclusion {
+                            component: component.clone(),
+                            feature: this.feature.clone(),
+                            other_feature: other.feature.clone(),
+                        });
+                    }
+                }
+            }
+        }
+    }
+    culprits.sort();
+    culprits.dedup_by(|a, b| a.component == b.component);
+    culprits
+}
+
+/// Deletes every generated file under `source_dir` that is not in `written`, and the
+/// directories that this leaves empty, and returns the files in ascending order.
+fn remove_stale_files(
+    source_dir: &Path,
+    written: &[PathBuf],
+) -> Result<Vec<PathBuf>, GenerationError> {
+    let io = |path: &Path, source| GenerationError::Io {
+        path: path.to_path_buf(),
+        source,
+    };
+    let kept: BTreeSet<&PathBuf> = written.iter().collect();
+    let mut found = Vec::new();
+    let mut directories = vec![source_dir.to_path_buf()];
+    let mut all_directories = Vec::new();
+    while let Some(directory) = directories.pop() {
+        let Ok(entries) = std::fs::read_dir(&directory) else {
+            continue;
+        };
+        all_directories.push(directory.clone());
+        for entry in entries {
+            let path = entry.map_err(|e| io(&directory, e))?.path();
+            if path.is_dir() {
+                directories.push(path);
+            } else if path.extension().is_some_and(|e| e == "rs") && !kept.contains(&path) {
+                let text = std::fs::read_to_string(&path).map_err(|e| io(&path, e))?;
+                if emit::is_generated(&text) {
+                    found.push(path);
+                }
+            }
+        }
+    }
+    found.sort();
+    for path in &found {
+        std::fs::remove_file(path).map_err(|e| io(path, e))?;
+    }
+    all_directories.sort_by_key(|d| std::cmp::Reverse(d.as_os_str().len()));
+    for directory in all_directories.iter().filter(|d| d.as_path() != source_dir) {
+        if std::fs::read_dir(directory).is_ok_and(|mut entries| entries.next().is_none()) {
+            std::fs::remove_dir(directory).map_err(|e| io(directory, e))?;
+        }
+    }
+    Ok(found)
+}
+
 /// The module, and feature, of the components that match no category.
 const UNCATEGORIZED: &str = "uncategorized";
+
+/// The default path, under the workspace, of the file of what each metadata type needs.
+pub const REQUIREMENTS_FILE: &str = "sf-typegen/schema/type-requirements.json";
+
+/// The default path, under the workspace, of the file of the types and settings that an org
+/// with no added feature supports.
+pub const BASELINE_FILE: &str = "sf-typegen/schema/baseline-types.json";
+
+/// The default path, under the workspace, of the file of the scratch org features that place
+/// no type in a category.
+pub const REQUIREMENT_CATEGORIES_FILE: &str = "sf-typegen/schema/requirement-categories.toml";
 
 /// The longest name, in characters, a merged feature may have.
 ///
@@ -185,6 +289,11 @@ pub const MAX_MERGED_FEATURE_NAME_LEN: usize = 64;
 pub struct Generation {
     /// Every file written, the manifest included when one was rewritten.
     pub files_written: Vec<PathBuf>,
+    /// Every generated file under the output's source directory that an earlier generation
+    /// wrote and this one does not, deleted, in ascending order. A file is generated when its
+    /// first line is the one every generated file starts with; a hand-written module is never
+    /// removed.
+    pub files_removed: Vec<PathBuf>,
     /// The generated crate's Cargo `[features]` table: each feature the generator owns,
     /// mapped to the features it enables.
     ///
@@ -239,6 +348,13 @@ pub struct Generation {
     pub types: Vec<TypeDescriptor>,
     /// Every generated module, ordered by path.
     pub modules: Vec<ModuleDescriptor>,
+    /// What the generator did with the scratch org requirements: whether it had a baseline,
+    /// how many components are in a requirement category, the components the baseline returned
+    /// to their name patterns, the assignments dropped for making two features depend on each
+    /// other, and the merges with categories of
+    /// [`CATEGORIES`](crate::categories::CATEGORIES). See
+    /// [`DeclarationSources::with_requirements`].
+    pub requirements: RequirementsReport,
     /// Every type made a document type for a child type of the registry, ordered by document
     /// name; empty without a registry. See [`DeclarationSources::with_registry`].
     pub document_types: Vec<DocumentType>,
@@ -302,7 +418,9 @@ impl DeclarationSources {
     ///    and so is a *root*: a type that is not a home, that no home's walk passes through,
     ///    and that no other such type refers to (of a cycle of such types, the member with the
     ///    smallest Salesforce name), such as `DeployResult`. A home's *category* is the one its
-    ///    name matches, or `uncategorized`; a home lives in its category's module. The *walk*
+    ///    requirement gives it (see [`with_requirements`](DeclarationSources::with_requirements)),
+    ///    else the one its name matches, else `uncategorized`; a home lives in its category's
+    ///    module. The *walk*
     ///    from a type follows its field targets and bases, passing through types that are not
     ///    homes and stopping at, without entering, a home.
     /// 2. **Above and below.** For a type `T` that is not a home, *above* is the set of
@@ -378,11 +496,11 @@ impl DeclarationSources {
     pub fn generate(&self, output: &OutputCrate) -> Result<Generation, GenerationError> {
         let overlays = overlays::read(self.overlays())?;
         let program = Program::read(self)?;
-        let model = Model::build(&program)?;
+        let (model, cycle_exclusions) = self.build_model(&program)?;
         let features = Features::of(&model)?;
         let manifest = output
             .manifest()
-            .map(|path| manifest::read(path).map(|document| (path, document)))
+            .map(|path| manifest::read(path).map(|text| (path, text)))
             .transpose()?;
         let declared = declared_items(&model)?;
         let documents = self
@@ -397,7 +515,8 @@ impl DeclarationSources {
             write(&path, &text)?;
             files_written.push(path);
         }
-        if let Some((path, document)) = manifest {
+        let files_removed = remove_stale_files(output.source_dir(), &files_written)?;
+        if let Some((path, text)) = manifest {
             // A declared type that holds a secret makes its feature pull `secrecy`.
             let mut table = features.table.clone();
             for (id, items) in &declared {
@@ -410,10 +529,72 @@ impl DeclarationSources {
                     }
                 }
             }
-            write(path, &manifest::with_features(document, &table))?;
+            write(path, &manifest::with_features(path, &text, &table)?)?;
             files_written.push(path.to_path_buf());
         }
-        Ok(describe(&model, &features, &documents, files_written))
+        let requirements = self.requirements_report(&model, cycle_exclusions);
+        Ok(describe(
+            &model,
+            &features,
+            &documents,
+            files_written,
+            files_removed,
+            requirements,
+        ))
+    }
+
+    /// The model of `program`, placed by the categories of [`categorizer`](Self::categorizer)
+    /// less the requirement categories that would make two Cargo features depend on each other,
+    /// and those exclusions.
+    pub(super) fn build_model(
+        &self,
+        program: &Program,
+    ) -> Result<(Model, Vec<CycleExclusion>), GenerationError> {
+        let mut categorizer = self.categorizer()?;
+        let mut excluded: BTreeMap<String, CycleExclusion> = BTreeMap::new();
+        loop {
+            let model = Model::build(program, categorizer.clone())?;
+            let culprits = cycle_culprits(&model);
+            let names: BTreeSet<String> = culprits
+                .into_iter()
+                .filter(|culprit| categorizer.is_assigned(&culprit.component))
+                .map(|culprit| {
+                    let name = culprit.component.clone();
+                    excluded.entry(name.clone()).or_insert(culprit);
+                    name
+                })
+                .collect();
+            if names.is_empty() {
+                return Ok((model, excluded.into_values().collect()));
+            }
+            categorizer = categorizer.without(&names);
+        }
+    }
+
+    /// The report of what `model`'s categorizer did with the requirements.
+    fn requirements_report(
+        &self,
+        model: &Model,
+        cycle_exclusions: Vec<CycleExclusion>,
+    ) -> RequirementsReport {
+        let gated_components = model
+            .types
+            .iter()
+            .filter(|t| matches!(t.kind, TypeKind::MetadataComponent | TypeKind::Settings))
+            .filter(|t| {
+                t.salesforce_name
+                    .as_deref()
+                    .is_some_and(|name| model.categorizer.is_assigned(name))
+            })
+            .count();
+        RequirementsReport {
+            requirements_given: self.has_requirements(),
+            baseline_given: model.categorizer.baseline_given(),
+            gated_components,
+            baseline_listed: model.categorizer.baseline_listed().to_vec(),
+            cycle_exclusions,
+            merges: model.categorizer.merges(),
+        }
     }
 
     /// Returns the descriptor of every type [`generate`](Self::generate) would write and the
@@ -423,7 +604,7 @@ impl DeclarationSources {
         describes: &[(SObjectApi, &DescribeSObject)],
     ) -> Result<(Vec<TypeDescriptor>, Vec<DeclaredRecord>), GenerationError> {
         let program = Program::read(self)?;
-        let model = Model::build(&program)?;
+        let (model, _) = self.build_model(&program)?;
         let features = Features::of(&model)?;
         let records = declared_records(&model, describes)
             .into_iter()
@@ -431,7 +612,15 @@ impl DeclarationSources {
             .collect();
         let documents = Documents::default();
         Ok((
-            describe(&model, &features, &documents, Vec::new()).types,
+            describe(
+                &model,
+                &features,
+                &documents,
+                Vec::new(),
+                Vec::new(),
+                RequirementsReport::default(),
+            )
+            .types,
             records,
         ))
     }
@@ -466,10 +655,16 @@ impl DeclarationSources {
                 declarations,
             ));
         }
-        DeclarationSources::new(sources).map_err(|error| GenerationError::Io {
-            path: root.to_path_buf(),
-            source: std::io::Error::other(error.to_string()),
-        })
+        DeclarationSources::new(sources)
+            .map_err(|error| GenerationError::Io {
+                path: root.to_path_buf(),
+                source: std::io::Error::other(error.to_string()),
+            })?
+            .with_requirement_files(
+                &root.join(REQUIREMENTS_FILE),
+                &root.join(REQUIREMENT_CATEGORIES_FILE),
+                &root.join(BASELINE_FILE),
+            )
     }
 }
 
@@ -549,6 +744,57 @@ pub enum GenerationError {
         /// The type that has the base.
         owner: String,
     },
+    /// The baseline file is not a baseline file.
+    #[error("{} is not a baseline types file", path.display())]
+    Baseline {
+        /// The baseline file.
+        path: PathBuf,
+        /// The reader's error.
+        #[source]
+        source: BaselineReadError,
+    },
+    /// The manifest does not have the two marker comments around its generated features.
+    #[error(
+        "{} must have the line `{}` and, after it, the line `{}`, each once",
+        path.display(),
+        manifest::BEGIN,
+        manifest::END
+    )]
+    ManifestMarkers {
+        /// The manifest.
+        path: PathBuf,
+    },
+    /// A feature that the manifest keeps by hand enables a feature the manifest does not define.
+    #[error("{}: the feature `{feature}` enables `{enables}`, which no feature of the manifest defines", path.display())]
+    UnknownFeature {
+        /// The manifest.
+        path: PathBuf,
+        /// The hand-kept feature.
+        feature: String,
+        /// The feature it enables that does not exist.
+        enables: String,
+    },
+    /// The requirements file is not a requirements file.
+    #[error("{} is not a type requirements file", path.display())]
+    Requirements {
+        /// The requirements file.
+        path: PathBuf,
+        /// The reader's error.
+        #[source]
+        source: RequirementsReadError,
+    },
+    /// The file of ignored features is not one.
+    #[error("{} is not a requirement categories file", path.display())]
+    IgnoredFeatures {
+        /// The file.
+        path: PathBuf,
+        /// The reader's error.
+        #[source]
+        source: CategorizerError,
+    },
+    /// The requirements do not give categories.
+    #[error(transparent)]
+    Categories(#[from] CategorizerError),
     /// The schema additions do not apply to the declarations.
     #[error(transparent)]
     Additions(#[from] AdditionsError),

@@ -2,8 +2,8 @@
 //!
 //! The `settings` modules.
 #[cfg(feature = "settings")]
-/// Org settings types (~227 types) for org context and scratch org definitions.
+/// Org settings types that an org with no added feature supports, for org context and scratch org definitions.
 pub mod org_settings;
-#[cfg(feature = "settings")]
+#[cfg(feature = "scratch-org-settings")]
 /// The `settings` object of a scratch org definition, typed.
 pub mod scratch_def;

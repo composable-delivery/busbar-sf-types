@@ -3,6 +3,147 @@
 //! Sales Stages, Path Assistant, Stage Definitions.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AnimationRule {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "animationFrequency", default)]
+    pub animation_frequency: String,
+    #[serde(rename = "developerName", default)]
+    pub developer_name: String,
+    #[serde(rename = "isActive", default)]
+    pub is_active: bool,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(rename = "recordTypeContext", default)]
+    pub record_type_context: String,
+    #[serde(
+        rename = "recordTypeName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_type_name: Option<String>,
+    #[serde(rename = "sobjectType", default)]
+    pub sobject_type: String,
+    #[serde(rename = "targetField", default)]
+    pub target_field: String,
+    #[serde(rename = "targetFieldChangeToValues", default)]
+    pub target_field_change_to_values: String,
+}
+/// The descriptor of [`AnimationRule`].
+pub(crate) static ANIMATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "AnimationRule",
+        salesforce_name: Some("AnimationRule"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::stages",
+        feature: "stages",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "animation_frequency",
+                wire_name: "animationFrequency",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "developer_name",
+                wire_name: "developerName",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_active",
+                wire_name: "isActive",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_type_context",
+                wire_name: "recordTypeContext",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "record_type_name",
+                wire_name: "recordTypeName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "sobject_type",
+                wire_name: "sobjectType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_field",
+                wire_name: "targetField",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "target_field_change_to_values",
+                wire_name: "targetFieldChangeToValues",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for AnimationRule {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ANIMATION_RULE_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AnimationRule {
+    const METADATA_TYPE_NAME: &'static str = "AnimationRule";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FulfillmentStepType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -83,432 +224,6 @@ impl crate::component::MetadataType for FulfillmentStepType {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct MeetingPlaybookDefPermSet {
-    #[serde(rename = "meetingPlaybookDefinition", default)]
-    pub meeting_playbook_definition: String,
-    #[serde(rename = "permissionSet", default)]
-    pub permission_set: String,
-}
-/// The descriptor of [`MeetingPlaybookDefPermSet`].
-pub(crate) static MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "MeetingPlaybookDefPermSet",
-        salesforce_name: Some("MeetingPlaybookDefPermSet"),
-        kind: crate::descriptor::TypeKind::NestedValue,
-        module: "metadata::stages",
-        feature: "stages",
-        bases: &[],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "meeting_playbook_definition",
-                wire_name: "meetingPlaybookDefinition",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "permission_set",
-                wire_name: "permissionSet",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for MeetingPlaybookDefPermSet {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct MeetingPlaybookDefStage {
-    #[serde(
-        rename = "actionPlanTmplPkgConfig",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub action_plan_tmpl_pkg_config: Option<String>,
-    #[serde(rename = "mtgPlbkDefStgCapability", default)]
-    pub mtg_plbk_def_stg_capability: Vec<MtgPlbkDefStgCapability>,
-    #[serde(rename = "stageOrder", default)]
-    pub stage_order: i32,
-    #[serde(rename = "stageType", default)]
-    pub stage_type: MeetingPlaybookStageType,
-}
-/// The descriptor of [`MeetingPlaybookDefStage`].
-pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "MeetingPlaybookDefStage",
-        salesforce_name: Some("MeetingPlaybookDefStage"),
-        kind: crate::descriptor::TypeKind::NestedValue,
-        module: "metadata::stages",
-        feature: "stages",
-        bases: &[],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "action_plan_tmpl_pkg_config",
-                wire_name: "actionPlanTmplPkgConfig",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "mtg_plbk_def_stg_capability",
-                wire_name: "mtgPlbkDefStgCapability",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::List,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "stage_order",
-                wire_name: "stageOrder",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "stage_type",
-                wire_name: "stageType",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR,
-                )),
-            },
-        ],
-    };
-impl crate::descriptor::Described for MeetingPlaybookDefStage {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct MeetingPlaybookDefinition {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(
-        rename = "clonedFrom",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cloned_from: Option<String>,
-    #[serde(
-        rename = "compatibleObject",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub compatible_object: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[serde(rename = "isActive", default)]
-    pub is_active: bool,
-    #[serde(rename = "label", default)]
-    pub label: String,
-    #[serde(rename = "meetingPlaybookDefPermSet", default)]
-    pub meeting_playbook_def_perm_set: Vec<MeetingPlaybookDefPermSet>,
-    #[serde(rename = "meetingPlaybookDefStage", default)]
-    pub meeting_playbook_def_stage: Vec<MeetingPlaybookDefStage>,
-}
-/// The descriptor of [`MeetingPlaybookDefinition`].
-pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "MeetingPlaybookDefinition",
-        salesforce_name: Some("MeetingPlaybookDefinition"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::stages",
-        feature: "stages",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "cloned_from",
-                wire_name: "clonedFrom",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "compatible_object",
-                wire_name: "compatibleObject",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_active",
-                wire_name: "isActive",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "label",
-                wire_name: "label",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "meeting_playbook_def_perm_set",
-                wire_name: "meetingPlaybookDefPermSet",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::List,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "meeting_playbook_def_stage",
-                wire_name: "meetingPlaybookDefStage",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::List,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR,
-                )),
-            },
-        ],
-    };
-impl crate::descriptor::Described for MeetingPlaybookDefinition {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR;
-}
-impl crate::component::MetadataType for MeetingPlaybookDefinition {
-    const METADATA_TYPE_NAME: &'static str = "MeetingPlaybookDefinition";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum MeetingPlaybookStageTextType {
-    #[default]
-    MeetingSummaryPrompt,
-    AgendaPrompt,
-    PreMeetingActionPrompt,
-    MeetingTalkingPointsPrompt,
-    FollowupSummaryPrompt,
-    ClientSummary,
-    MeetingPrepBrief,
-    ClientEmailDraft,
-    DocumentSummaryPrompt,
-    AttendeesPrompt,
-    VoiceRecordPrompt,
-    TakeMeetingNotesPrompt,
-    MeetingDiscussionGuide,
-    PostMeetingActionPrompt,
-    MeetingFollowup,
-}
-/// The descriptor of [`MeetingPlaybookStageTextType`].
-pub(crate) static MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "MeetingPlaybookStageTextType",
-        salesforce_name: Some("MeetingPlaybookStageTextType"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::stages",
-        feature: "stages",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for MeetingPlaybookStageTextType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub enum MeetingPlaybookStageType {
-    #[default]
-    PreMeeting,
-    InSession,
-    PostMeeting,
-}
-/// The descriptor of [`MeetingPlaybookStageType`].
-pub(crate) static MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "MeetingPlaybookStageType",
-        salesforce_name: Some("MeetingPlaybookStageType"),
-        kind: crate::descriptor::TypeKind::Enum,
-        module: "metadata::stages",
-        feature: "stages",
-        bases: &[],
-        fields: &[],
-    };
-impl crate::descriptor::Described for MeetingPlaybookStageType {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct MtgPlbkDefStgCapability {
-    #[serde(rename = "capabilityOrder", default)]
-    pub capability_order: i32,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[serde(rename = "flow", default, skip_serializing_if = "Option::is_none")]
-    pub flow: Option<String>,
-    #[serde(
-        rename = "isAllowMultipleUse",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_allow_multiple_use: Option<bool>,
-    #[serde(
-        rename = "masterLabel",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub master_label: Option<String>,
-    #[serde(
-        rename = "promptGeneratedTextType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub prompt_generated_text_type: Option<MeetingPlaybookStageTextType>,
-    #[serde(
-        rename = "promptTemplate",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub prompt_template: Option<String>,
-    #[serde(
-        rename = "referenceRecord",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub reference_record: Option<String>,
-}
-/// The descriptor of [`MtgPlbkDefStgCapability`].
-pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "MtgPlbkDefStgCapability",
-        salesforce_name: Some("MtgPlbkDefStgCapability"),
-        kind: crate::descriptor::TypeKind::NestedValue,
-        module: "metadata::stages",
-        feature: "stages",
-        bases: &[],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "capability_order",
-                wire_name: "capabilityOrder",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "flow",
-                wire_name: "flow",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_allow_multiple_use",
-                wire_name: "isAllowMultipleUse",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "master_label",
-                wire_name: "masterLabel",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "prompt_generated_text_type",
-                wire_name: "promptGeneratedTextType",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "prompt_template",
-                wire_name: "promptTemplate",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "reference_record",
-                wire_name: "referenceRecord",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for MtgPlbkDefStgCapability {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

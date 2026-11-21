@@ -1,0 +1,28 @@
+{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "005cf00000P2bL5AAJ",
+      "createdByName": "Jane Placeholder",
+      "createdDate": "2031-04-05T06:07:08.000Z",
+      "fileName": "settings/Account.settings",
+      "fullName": "Account",
+      "id": "09Hcf0000000ABCDEF",
+      "lastModifiedById": "005cf00000P2bL5AAJ",
+      "lastModifiedByName": "Jane Placeholder",
+      "lastModifiedDate": "2031-04-05T06:07:08.000Z",
+      "namespacePrefix": "ns",
+      "type": "Settings"
+    },
+    {
+      "fullName": "Activities",
+      "createdByName": "Jane Placeholder",
+      "id": "09Hcf0000000GHIJKL"
+    },
+    {
+      "fullName": "Account",
+      "id": "09Hcf0000000MNOPQR"
+    }
+  ],
+  "warnings": []
+}

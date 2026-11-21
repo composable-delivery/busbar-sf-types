@@ -26,6 +26,29 @@ impl crate::descriptor::Described for AssignmentType {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ReferenceWorkflowType {
+    #[default]
+    IVR,
+    #[serde(rename = "VOICE_INTEGRATION")]
+    VOICEINTEGRATION,
+}
+/// The descriptor of [`ReferenceWorkflowType`].
+pub(crate) static REFERENCE_WORKFLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ReferenceWorkflowType",
+        salesforce_name: Some("ReferenceWorkflowType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::voice",
+        feature: "voice",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ReferenceWorkflowType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &REFERENCE_WORKFLOW_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum UploadStatus {
     #[default]
     #[serde(rename = "complete")]
@@ -46,6 +69,134 @@ pub(crate) static UPLOAD_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     };
 impl crate::descriptor::Described for UploadStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UPLOAD_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct VoceEngmtMediaLblObjAsgnt {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "masterLabel", default)]
+    pub master_label: String,
+    #[serde(
+        rename = "referenceObject",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_object: Option<String>,
+    #[serde(
+        rename = "referencePageUrl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_page_url: Option<String>,
+    #[serde(
+        rename = "referenceWorkflowName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reference_workflow_name: Option<String>,
+    #[serde(rename = "referenceWorkflowType", default)]
+    pub reference_workflow_type: ReferenceWorkflowType,
+    #[serde(rename = "voiceEngagementMediaUsage", default)]
+    pub voice_engagement_media_usage: String,
+}
+/// The descriptor of [`VoceEngmtMediaLblObjAsgnt`].
+pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "VoceEngmtMediaLblObjAsgnt",
+        salesforce_name: Some("VoceEngmtMediaLblObjAsgnt"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::voice",
+        feature: "voice",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "id",
+                wire_name: "id",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_object",
+                wire_name: "referenceObject",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_page_url",
+                wire_name: "referencePageUrl",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_workflow_name",
+                wire_name: "referenceWorkflowName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "reference_workflow_type",
+                wire_name: "referenceWorkflowType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &REFERENCE_WORKFLOW_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "voice_engagement_media_usage",
+                wire_name: "voiceEngagementMediaUsage",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for VoceEngmtMediaLblObjAsgnt {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for VoceEngmtMediaLblObjAsgnt {
+    const METADATA_TYPE_NAME: &'static str = "VoceEngmtMediaLblObjAsgnt";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

@@ -15,12 +15,20 @@
 //! definition. Nothing else of a page is kept. The output is deterministic: the same pages give
 //! the same bytes. Reading the file is strict: it carries a `format` version, and a key that is
 //! not a field of the file is refused.
+//!
+//! The sample definitions list features that appear beside a type as well as features it needs.
+//! [`BaselineTypes`] is the second file: the types and settings that an org with no added
+//! feature supports, written by [`BaselineTypesCommand`]. A type in it needs nothing.
 
+mod baseline;
+mod baseline_command;
 mod command;
 mod html;
 mod page;
 mod requirements;
 
+pub use baseline::{BaselineReadError, BaselineTypes};
+pub use baseline_command::{BaselineTypesCommand, BaselineTypesError, BaselineTypesSummary};
 pub use command::{
     TypeRequirementsCommand, TypeRequirementsError, TypeRequirementsSummary, UsageProblem,
 };

@@ -9,10 +9,13 @@
 //! followed, because it hides which module defines the name. A `type` alias resolves to its
 //! target.
 
+use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, Generation, GenerationError, OutputCrate,
-    PackageName, TypeDescriptor, TypeKind,
+    PackageName, TypeDescriptor, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
+    REQUIREMENT_CATEGORIES_FILE,
 };
+use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -155,6 +158,74 @@ pub fn generate_error_from(sources: DeclarationSources) -> GenerationError {
         Ok(generation) => panic!("generating succeeded: {generation:?}"),
         Err(error) => error,
     }
+}
+
+/// The workspace root.
+fn workspace_root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
+}
+
+/// The sources `generate_from_typescript` reads by default: the declarations, the schema
+/// additions and omissions, and the requirements, ignored features and baseline.
+fn committed_sources() -> DeclarationSources {
+    let root = workspace_root();
+    let types_root = root.join("node_modules/@salesforce/types/lib");
+    let listed = DeclarationSource::listed(
+        package("@salesforce/types"),
+        &types_root,
+        [PathBuf::from("metadata.d.ts")],
+    )
+    .with_export("metadata", "metadata.d.ts");
+    let packaging = DeclarationSource::all_under_root(
+        package("@salesforce/packaging"),
+        root.join("node_modules/@salesforce/packaging/lib/interfaces"),
+    );
+    let own = DeclarationSource::all_under_root(
+        package("sf-typegen-declarations"),
+        root.join("sf-typegen/declarations"),
+    );
+    let text = |file: &str| {
+        fs::read_to_string(root.join(file)).unwrap_or_else(|e| panic!("{file} is readable: {e}"))
+    };
+    let additions = SchemaAdditions::from_json(&text("sf-typegen/schema/wsdl-additions.json"))
+        .expect("the committed additions");
+    let omissions = Omissions::from_toml(&text("sf-typegen/schema/omissions.toml"))
+        .expect("the committed omissions");
+    sources([listed, packaging, own])
+        .with_additions(additions)
+        .with_omissions(omissions)
+        .with_requirement_files(
+            &root.join(REQUIREMENTS_FILE),
+            &root.join(REQUIREMENT_CATEGORIES_FILE),
+            &root.join(BASELINE_FILE),
+        )
+        .unwrap_or_else(|e| panic!("the committed requirement files are read: {e}"))
+}
+
+/// The generation of the committed inputs into a temporary crate, made once.
+pub fn committed_generation() -> &'static Generation {
+    static GENERATION: std::sync::OnceLock<Generation> = std::sync::OnceLock::new();
+    GENERATION.get_or_init(|| {
+        let output = tempfile::tempdir().expect("a temporary output directory");
+        committed_sources()
+            .generate(&OutputCrate::new(output.path()))
+            .unwrap_or_else(|e| panic!("generating the committed inputs failed: {e}"))
+    })
+}
+
+/// The categorizer the committed crate was generated with: the committed requirements, ignore
+/// file and baseline, less the assignments the cycle rule dropped.
+pub fn committed_categorizer() -> Categorizer {
+    let dropped: BTreeSet<String> = committed_generation()
+        .requirements
+        .cycle_exclusions
+        .iter()
+        .map(|exclusion| exclusion.component.clone())
+        .collect();
+    committed_sources()
+        .categorizer()
+        .unwrap_or_else(|e| panic!("the committed requirement files give categories: {e}"))
+        .without(&dropped)
 }
 
 /// The Rust field name the generator writes for the TypeScript member `name`

@@ -6,9 +6,11 @@ use std::path::{Path, PathBuf};
 /// Where [`DeclarationSources::generate`](super::DeclarationSources::generate) writes: the
 /// generated crate's source directory and, optionally, its Cargo manifest.
 ///
-/// When a manifest is given, the generator rewrites its `[features]` table in place with
-/// `toml_edit`, keeping the rest of the file, comments included, as it is. Without one, the
-/// table is only returned, as [`Generation::features`](super::Generation::features).
+/// When a manifest is given, the generator rewrites the lines between the two marker comments
+/// [`GENERATED_FEATURES_BEGIN`](super::GENERATED_FEATURES_BEGIN) and
+/// [`GENERATED_FEATURES_END`](super::GENERATED_FEATURES_END) of its `[features]` table, and
+/// keeps the rest of the file, comments included, as it is. Without one, the table is only
+/// returned, as [`Generation::features`](super::Generation::features).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OutputCrate {
     source_dir: PathBuf,

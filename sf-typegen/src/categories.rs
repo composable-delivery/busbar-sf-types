@@ -116,7 +116,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         name: "settings",
         feature: "settings",
         module_path: "settings/org_settings.rs",
-        description: "Org settings types (~227 types) for org context and scratch org definitions",
+        description: "Org settings types that an org with no added feature supports, for org context and scratch org definitions",
         patterns: &["*Settings"],
         explicit_types: &[],
     },
@@ -223,6 +223,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "MutingPermissionSet*",
         ],
         explicit_types: &[
+            "LicenseDefinition",
             "AccountRelationshipShareRule",
             "RestrictionRule",
             "Role",
@@ -317,6 +318,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         patterns: &["Apex*"],
         explicit_types: &[
             "DebugLevel",
+            "LogType",
             "Scontrol",
             "ApexClass",
             "ApexComponent",
@@ -348,6 +350,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Workflow rules, approval processes, and automation",
         patterns: &["Workflow*", "Approval*"],
         explicit_types: &[
+            "AutomationPipeline",
             "CleanDataService",
             "WorkflowRule",
             "WorkflowAction",
@@ -534,6 +537,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Email templates and configuration",
         patterns: &["Email*", "Letterhead*"],
         explicit_types: &[
+            "MailAppOwaWhitelist",
             "ReplyEmailConfig",
             "EmailTemplate",
             "EmailServicesAddress",
@@ -586,6 +590,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Connected apps, external services, and integrations",
         patterns: &["ConnectedApp*", "ExternalService*", "NamedCredential*"],
         explicit_types: &[
+            "ApiNamedQuery",
             "CatalogedApi",
             "CatalogedApiArtifactVersionInfo",
             "CatalogedApiVersion",
@@ -624,6 +629,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Dataflow*",
         ],
         explicit_types: &[
+            "ReferencedDashboard",
             "ActionableListDefinition",
             "WaveApplication",
             "WaveDataset",
@@ -705,6 +711,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Einstein*",
         ],
         explicit_types: &[
+            "AIGeneratedDescriptionEnrichment",
+            "ConstraintOptDef",
             "AIApplication",
             "AIApplicationConfig",
             "AIScoringModelDefVersion",
@@ -825,6 +833,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Data Cloud, CDP, Data Sources, Data Connections",
         patterns: &["Data*", "Cdp*", "Dataspace*"],
         explicit_types: &[
+            "CalculatedInsight",
+            "D360",
             "ExtDataTranFieldTemplate",
             "ExtDataTranObjectTemplate",
             "IdpConfiguration",
@@ -1046,6 +1056,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Identity, SAML, OAuth, Authentication, SSO",
         patterns: &["Identity*", "Saml*", "Sso*", "Auth*", "Login*", "Oauth*"],
         explicit_types: &[
+            "Certificate",
             "MyDomainDiscoverableLogin",
             "SamlSigningAlgoType",
             "IdentityProviderAuthProtocol",
@@ -1463,6 +1474,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "User Access Policies, User Provisioning, User Criteria",
         patterns: &["User*"],
         explicit_types: &[
+            "ScopedAccess",
             "UserAccessPolicyFilterOperation",
             "UserAccessPolicyTriggerType",
             "UserDateInterval",
@@ -1659,6 +1671,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Sales Forecasting, Advanced Account Forecasting",
         patterns: &["Forecasting*", "AdvAcct*", "AdvAcc*", "AdvAccount*", "Adv*"],
         explicit_types: &[
+            "WinProbabilityScoringSetup",
             "PipelineInspMetricConfig",
             "ForecastingDateType",
             "ForecastingCategoryMapping",
@@ -1783,6 +1796,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Sales Stages, Path Assistant, Stage Definitions",
         patterns: &["Stage*", "Path*", "Stg*"],
         explicit_types: &[
+            "AnimationRule",
             "FulfillmentStepType",
             "MeetingPlaybookDefinition",
             "StageConditionOperator",
@@ -1920,6 +1934,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Einstein Analytics Visualizations, Charts",
         patterns: &["Visualization*"],
         explicit_types: &[
+            "EclairGeoData",
             "VisualizationFieldType",
             "VisualizationFieldDisplayCategoryType",
             "VisualizationFieldFunctionType",
@@ -1994,6 +2009,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Channel Definitions, Channel Layouts",
         patterns: &["Channel*"],
         explicit_types: &[
+            "CommBlockOutTime",
+            "EngmtChannelTypeConfig",
             "CommunicationChannelLine",
             "CommunicationChannelType",
             "ChannelSource",
@@ -2159,6 +2176,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Feed Items, Feed Layouts, Chatter Feed",
         patterns: &["Feed*"],
         explicit_types: &[
+            "PostTemplate",
             "CustomFeedFilter",
             "FeedItemType",
             "FeedLayoutComponentType",
@@ -2268,6 +2286,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "UI Configuration, UI Formulas, UI Formats",
         patterns: &["Ui*"],
         explicit_types: &[
+            "DynamicUiCardDefinition",
             "UIBundle",
             "UIObjectRelationConfig",
             "UiType",
@@ -2420,7 +2439,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         module_path: "metadata/dataprivacy.rs",
         description: "Privacy configuration, consent templates, sensitive-data rules",
         patterns: &["Privacy*", "SensitiveData*"],
-        explicit_types: &["ConsentTemplate"],
+        explicit_types: &["ConsentTemplate", "ConsentPreferenceFormDef", "DsarPolicy"],
     },
     TypeCategory {
         name: "delegate_access",
@@ -2436,7 +2455,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         module_path: "metadata/voice.rs",
         description: "Voice engagement media files, their usage and assignment, voice workflows",
         patterns: &["Voice*"],
-        explicit_types: &[],
+        explicit_types: &["VoceEngmtMediaLblObjAsgnt"],
     },
     TypeCategory {
         name: "financial_services",
@@ -2453,6 +2472,100 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Orchestrations, their contexts and plan-context mappings",
         patterns: &["Orchestration*"],
         explicit_types: &[],
+    },
+    TypeCategory {
+        name: "global_consent",
+        feature: "globalconsent",
+        module_path: "metadata/globalconsent.rs",
+        description: "Global consent definitions, purposes, statuses, extended attributes and management layouts",
+        patterns: &["GlobalConsent*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "regulatory_content",
+        feature: "regulatorycontent",
+        module_path: "metadata/regulatorycontent.rs",
+        description: "Regulatory content actions, processes, policies, roles and statuses",
+        patterns: &["RegltCntnt*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "digital_asset_management",
+        feature: "digitalassetmanagement",
+        module_path: "metadata/digitalassetmanagement.rs",
+        description: "Digital asset management providers and their Lightning components",
+        patterns: &["DgtAssetMgmt*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "service_management_collaboration",
+        feature: "servicemanagementcollaboration",
+        module_path: "metadata/servicemanagementcollaboration.rs",
+        description: "Service management collaboration app objects and their fields",
+        patterns: &["SrvcMgmtCollab*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "record_lifecycle_companion",
+        feature: "recordlifecyclecompanion",
+        module_path: "metadata/recordlifecyclecompanion.rs",
+        description: "Record lifecycle companion definitions and their capabilities",
+        patterns: &["RecLifecyclCompan*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "referral_management",
+        feature: "referralmanagement",
+        module_path: "metadata/referralmanagement.rs",
+        description: "Referral intake and receiver configurations",
+        patterns: &[],
+        explicit_types: &["ReferralIntakeConfiguration", "ReferralReceiverConfiguration"],
+    },
+    TypeCategory {
+        name: "tagging",
+        feature: "tagging",
+        module_path: "metadata/tagging.rs",
+        description: "Tags and tag sets",
+        patterns: &[],
+        explicit_types: &["Tag", "TagSet"],
+    },
+    TypeCategory {
+        name: "platform_compute",
+        feature: "platformcompute",
+        module_path: "metadata/platformcompute.rs",
+        description: "Compute apps that run on the platform",
+        patterns: &[],
+        explicit_types: &["ComputeApp", "PlatformComputeApp"],
+    },
+    TypeCategory {
+        name: "security_center",
+        feature: "securitycenter",
+        module_path: "metadata/securitycenter.rs",
+        description: "Security Center custom baselines and signal workspaces",
+        patterns: &[],
+        explicit_types: &["SecurityCustomBaseline", "SecuritySignalWorkspace"],
+    },
+    TypeCategory {
+        name: "package_bundles",
+        feature: "packagebundles",
+        module_path: "packaging/bundles.rs",
+        description: "Package bundles, their versions, and the requests that create, install and uninstall them",
+        patterns: &["Bundle*", "PkgBundle*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "package_versions",
+        feature: "packageversions",
+        module_path: "packaging/versions.rs",
+        description: "Metadata packages and their versions, package ancestry and dependency graphs",
+        patterns: &[
+            "MetadataPackage*",
+            "IPackageVersion*",
+            "Ancestor*",
+            "Ancestry*",
+            "DependencyGraph*",
+        ],
+        explicit_types: &["MDFolderForArtifactOptions"],
     },
 ];
 

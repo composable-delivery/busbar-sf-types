@@ -8,7 +8,7 @@ pub(super) const XSD_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema";
 
 /// The XML Schema scalar names an [`Element`] may have as its type.
 ///
-/// A WSDL that gives an element another type of [`XSD_NAMESPACE`] is refused by
+/// A WSDL that gives an element another type of the XML Schema namespace is refused by
 /// [`Wsdl::parse`](super::Wsdl::parse).
 pub const XSD_SCALARS: &[&str] = &[
     "anyType",

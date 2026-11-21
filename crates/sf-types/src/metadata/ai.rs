@@ -472,6 +472,41 @@ pub(crate) static AI_FILTER_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for AIFilterUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FILTER_UNIT_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct AIGeneratedDescriptionEnrichment {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+}
+/// The descriptor of [`AIGeneratedDescriptionEnrichment`].
+pub(crate) static AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "AIGeneratedDescriptionEnrichment",
+    salesforce_name: Some("AIGeneratedDescriptionEnrichment"),
+    kind: crate::descriptor::TypeKind::MetadataComponent,
+    module: "metadata::ai",
+    feature: "ai",
+    bases: &[crate::descriptor::TypeRef::new(
+        &crate::common::METADATA_DESCRIPTOR,
+    )],
+    fields: &[crate::descriptor::FieldDescriptor {
+        rust_name: "full_name",
+        wire_name: "fullName",
+        presence: crate::descriptor::Presence::Optional,
+        multiplicity: crate::descriptor::Multiplicity::One,
+        target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+    }],
+};
+impl crate::descriptor::Described for AIGeneratedDescriptionEnrichment {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR;
+}
+impl crate::component::MetadataType for AIGeneratedDescriptionEnrichment {
+    const METADATA_TYPE_NAME: &'static str = "AIGeneratedDescriptionEnrichment";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum AIPredictionType {
@@ -5096,6 +5131,211 @@ pub(crate) static BOT_STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for BotStatusCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STATUS_CODE_DESCRIPTOR;
 }
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConstraintOptDef {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "constraintOptDefAiModel", default)]
+    pub constraint_opt_def_ai_model: Vec<ConstraintOptDefAiModel>,
+    #[serde(rename = "constraintOptDefDataObj", default)]
+    pub constraint_opt_def_data_obj: Vec<ConstraintOptDefDataObj>,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "optimizationLabel", default)]
+    pub optimization_label: String,
+    #[serde(rename = "solverType", default)]
+    pub solver_type: ConstraintOptSolverType,
+}
+/// The descriptor of [`ConstraintOptDef`].
+pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConstraintOptDef",
+        salesforce_name: Some("ConstraintOptDef"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "constraint_opt_def_ai_model",
+                wire_name: "constraintOptDefAiModel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "constraint_opt_def_data_obj",
+                wire_name: "constraintOptDefDataObj",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "optimization_label",
+                wire_name: "optimizationLabel",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "solver_type",
+                wire_name: "solverType",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConstraintOptDef {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONSTRAINT_OPT_DEF_DESCRIPTOR;
+}
+impl crate::component::MetadataType for ConstraintOptDef {
+    const METADATA_TYPE_NAME: &'static str = "ConstraintOptDef";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConstraintOptDefAiModel {
+    #[serde(rename = "model", default)]
+    pub model: String,
+}
+/// The descriptor of [`ConstraintOptDefAiModel`].
+pub(crate) static CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConstraintOptDefAiModel",
+        salesforce_name: Some("ConstraintOptDefAiModel"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "model",
+            wire_name: "model",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        }],
+    };
+impl crate::descriptor::Described for ConstraintOptDefAiModel {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct ConstraintOptDefDataObj {
+    #[serde(rename = "dataModelObject", default)]
+    pub data_model_object: String,
+    #[serde(rename = "type", default)]
+    pub r#type: ConstraintOptIOType,
+}
+/// The descriptor of [`ConstraintOptDefDataObj`].
+pub(crate) static CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConstraintOptDefDataObj",
+        salesforce_name: Some("ConstraintOptDefDataObj"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "data_model_object",
+                wire_name: "dataModelObject",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "r#type",
+                wire_name: "type",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR,
+                )),
+            },
+        ],
+    };
+impl crate::descriptor::Described for ConstraintOptDefDataObj {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConstraintOptIOType {
+    #[default]
+    Input,
+    Output,
+}
+/// The descriptor of [`ConstraintOptIOType`].
+pub(crate) static CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConstraintOptIOType",
+        salesforce_name: Some("ConstraintOptIOType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConstraintOptIOType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ConstraintOptSolverType {
+    #[default]
+    SimulatedAnnealing,
+}
+/// The descriptor of [`ConstraintOptSolverType`].
+pub(crate) static CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ConstraintOptSolverType",
+        salesforce_name: Some("ConstraintOptSolverType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::ai",
+        feature: "ai",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ConstraintOptSolverType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR;
+}
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum CreatorType {
@@ -6621,126 +6861,6 @@ impl crate::descriptor::Described for GenAiPluginInstructionDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct GenComputingSummaryDef {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "isActive", default)]
-    pub is_active: bool,
-    #[serde(rename = "isCommentPostEnabled", default)]
-    pub is_comment_post_enabled: bool,
-    #[serde(rename = "isFeedPostEnabled", default)]
-    pub is_feed_post_enabled: bool,
-    #[serde(rename = "isPublic", default)]
-    pub is_public: bool,
-    #[serde(rename = "masterLabel", default)]
-    pub master_label: String,
-    #[serde(rename = "prompt", default, skip_serializing_if = "Option::is_none")]
-    pub prompt: Option<String>,
-    #[serde(
-        rename = "relatedObject",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub related_object: Option<String>,
-}
-/// The descriptor of [`GenComputingSummaryDef`].
-pub(crate) static GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "GenComputingSummaryDef",
-        salesforce_name: Some("GenComputingSummaryDef"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::ai",
-        feature: "ai",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_active",
-                wire_name: "isActive",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_comment_post_enabled",
-                wire_name: "isCommentPostEnabled",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_feed_post_enabled",
-                wire_name: "isFeedPostEnabled",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "is_public",
-                wire_name: "isPublic",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Boolean,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "master_label",
-                wire_name: "masterLabel",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "prompt",
-                wire_name: "prompt",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "related_object",
-                wire_name: "relatedObject",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for GenComputingSummaryDef {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR;
-}
-impl crate::component::MetadataType for GenComputingSummaryDef {
-    const METADATA_TYPE_NAME: &'static str = "GenComputingSummaryDef";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MLDataDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -8135,92 +8255,6 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
 impl crate::descriptor::Described for McpServerToolDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR;
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct MlDomain {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[serde(rename = "label", default)]
-    pub label: String,
-    #[serde(rename = "mlIntents", default)]
-    pub ml_intents: Vec<crate::common::MlIntent>,
-    #[serde(rename = "mlSlotClasses", default)]
-    pub ml_slot_classes: Vec<crate::common::MlSlotClass>,
-}
-/// The descriptor of [`MlDomain`].
-pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "MlDomain",
-        salesforce_name: Some("MlDomain"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::ai",
-        feature: "ai",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "label",
-                wire_name: "label",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "ml_intents",
-                wire_name: "mlIntents",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::List,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &crate::common::ML_INTENT_DESCRIPTOR,
-                )),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "ml_slot_classes",
-                wire_name: "mlSlotClasses",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::List,
-                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
-                    &crate::common::ML_SLOT_CLASS_DESCRIPTOR,
-                )),
-            },
-        ],
-    };
-impl crate::descriptor::Described for MlDomain {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_DOMAIN_DESCRIPTOR;
-}
-impl crate::component::MetadataType for MlDomain {
-    const METADATA_TYPE_NAME: &'static str = "MlDomain";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

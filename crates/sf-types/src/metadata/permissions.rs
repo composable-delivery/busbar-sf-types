@@ -66,130 +66,6 @@ impl crate::descriptor::Described for AccessMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct AccountRelationshipShareRule {
-    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
-    pub full_name: Option<String>,
-    #[serde(rename = "accessLevel", default)]
-    pub access_level: String,
-    #[serde(rename = "accountToCriteriaField", default)]
-    pub account_to_criteria_field: String,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[serde(rename = "entityType", default)]
-    pub entity_type: String,
-    #[serde(rename = "masterLabel", default)]
-    pub master_label: String,
-    #[serde(
-        rename = "staticFormulaCriteria",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub static_formula_criteria: Option<String>,
-    #[serde(rename = "type", default)]
-    pub r#type: String,
-}
-/// The descriptor of [`AccountRelationshipShareRule`].
-pub(crate) static ACCOUNT_RELATIONSHIP_SHARE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
-    crate::descriptor::TypeDescriptor {
-        rust_name: "AccountRelationshipShareRule",
-        salesforce_name: Some("AccountRelationshipShareRule"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
-        module: "metadata::permissions",
-        feature: "permissions",
-        bases: &[crate::descriptor::TypeRef::new(
-            &crate::common::METADATA_DESCRIPTOR,
-        )],
-        fields: &[
-            crate::descriptor::FieldDescriptor {
-                rust_name: "full_name",
-                wire_name: "fullName",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "access_level",
-                wire_name: "accessLevel",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "account_to_criteria_field",
-                wire_name: "accountToCriteriaField",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "description",
-                wire_name: "description",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "entity_type",
-                wire_name: "entityType",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "master_label",
-                wire_name: "masterLabel",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "static_formula_criteria",
-                wire_name: "staticFormulaCriteria",
-                presence: crate::descriptor::Presence::Optional,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-            crate::descriptor::FieldDescriptor {
-                rust_name: "r#type",
-                wire_name: "type",
-                presence: crate::descriptor::Presence::Required,
-                multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
-            },
-        ],
-    };
-impl crate::descriptor::Described for AccountRelationshipShareRule {
-    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
-        &ACCOUNT_RELATIONSHIP_SHARE_RULE_DESCRIPTOR;
-}
-impl crate::component::MetadataType for AccountRelationshipShareRule {
-    const METADATA_TYPE_NAME: &'static str = "AccountRelationshipShareRule";
-    fn api_name(&self) -> Option<&str> {
-        self.full_name.as_deref()
-    }
-}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountSharingRuleSettings {
     #[serde(rename = "caseAccessLevel", default)]
     pub case_access_level: String,
@@ -263,6 +139,214 @@ pub(crate) static CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeD
 impl crate::descriptor::Described for CategoryGroupVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CATEGORY_GROUP_VISIBILITY_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct LicenseDefinition {
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(rename = "aggregationGroup", default)]
+    pub aggregation_group: String,
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[serde(rename = "isPublished", default)]
+    pub is_published: bool,
+    #[serde(rename = "label", default)]
+    pub label: String,
+    #[serde(rename = "licensedCustomPermissions", default)]
+    pub licensed_custom_permissions: Vec<LicensedCustomPermissions>,
+    #[serde(rename = "licensingAuthority", default)]
+    pub licensing_authority: String,
+    #[serde(rename = "licensingAuthorityProvider", default)]
+    pub licensing_authority_provider: String,
+    #[serde(rename = "minPlatformVersion", default)]
+    pub min_platform_version: i32,
+    #[serde(rename = "origin", default)]
+    pub origin: String,
+    #[serde(rename = "revision", default)]
+    pub revision: i32,
+    #[serde(rename = "trialLicenseDuration", default)]
+    pub trial_license_duration: i32,
+    #[serde(rename = "trialLicenseQuantity", default)]
+    pub trial_license_quantity: i32,
+}
+/// The descriptor of [`LicenseDefinition`].
+pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "LicenseDefinition",
+        salesforce_name: Some("LicenseDefinition"),
+        kind: crate::descriptor::TypeKind::MetadataComponent,
+        module: "metadata::permissions",
+        feature: "permissions",
+        bases: &[crate::descriptor::TypeRef::new(
+            &crate::common::METADATA_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "full_name",
+                wire_name: "fullName",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "aggregation_group",
+                wire_name: "aggregationGroup",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "description",
+                wire_name: "description",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "is_published",
+                wire_name: "isPublished",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "label",
+                wire_name: "label",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "licensed_custom_permissions",
+                wire_name: "licensedCustomPermissions",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "licensing_authority",
+                wire_name: "licensingAuthority",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "licensing_authority_provider",
+                wire_name: "licensingAuthorityProvider",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "min_platform_version",
+                wire_name: "minPlatformVersion",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "origin",
+                wire_name: "origin",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "revision",
+                wire_name: "revision",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "trial_license_duration",
+                wire_name: "trialLicenseDuration",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "trial_license_quantity",
+                wire_name: "trialLicenseQuantity",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            },
+        ],
+    };
+impl crate::descriptor::Described for LicenseDefinition {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LICENSE_DEFINITION_DESCRIPTOR;
+}
+impl crate::component::MetadataType for LicenseDefinition {
+    const METADATA_TYPE_NAME: &'static str = "LicenseDefinition";
+    fn api_name(&self) -> Option<&str> {
+        self.full_name.as_deref()
+    }
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct LicensedCustomPermissions {
+    #[serde(rename = "customPermission", default)]
+    pub custom_permission: String,
+    #[serde(rename = "licenseDefinition", default)]
+    pub license_definition: String,
+}
+/// The descriptor of [`LicensedCustomPermissions`].
+pub(crate) static LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "LicensedCustomPermissions",
+        salesforce_name: Some("LicensedCustomPermissions"),
+        kind: crate::descriptor::TypeKind::NestedValue,
+        module: "metadata::permissions",
+        feature: "permissions",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "custom_permission",
+                wire_name: "customPermission",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "license_definition",
+                wire_name: "licenseDefinition",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+        ],
+    };
+impl crate::descriptor::Described for LicensedCustomPermissions {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

@@ -69,7 +69,7 @@ impl DeclaredSchema {
     /// type with a name.
     pub fn read(sources: &DeclarationSources) -> Result<Self, GenerationError> {
         let program = Program::read(sources)?;
-        let model = Model::build(&program)?;
+        let (model, _) = sources.build_model(&program)?;
         Self::from_model(&model)
     }
 
@@ -152,6 +152,7 @@ fn declared_target(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::categorizer::Categorizer;
     use crate::declarations::model::GenType;
     use crate::declarations::TypeKind;
 
@@ -181,7 +182,10 @@ mod tests {
     }
 
     fn read(types: Vec<GenType>) -> Result<DeclaredSchema, GenerationError> {
-        DeclaredSchema::from_model(&Model { types })
+        DeclaredSchema::from_model(&Model {
+            types,
+            categorizer: Categorizer::default(),
+        })
     }
 
     #[test]

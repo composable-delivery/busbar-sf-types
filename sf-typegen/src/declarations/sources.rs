@@ -1,8 +1,11 @@
 //! [`DeclarationSources`]: the set of packages one generation reads.
 
-use super::{DeclarationSource, PackageName};
+use super::{DeclarationSource, GenerationError, PackageName};
+use crate::categorizer::{Categorizer, IgnoredFeatures};
 use crate::registry::RegistryFile;
 use crate::schema_additions::{Omissions, SchemaAdditions};
+use crate::type_requirements::{BaselineTypes, TypeRequirements};
+use std::path::Path;
 
 /// The packages one generation reads, at most one per [`PackageName`].
 ///
@@ -61,6 +64,9 @@ pub struct DeclarationSources {
     registry: Option<RegistryFile>,
     additions: Option<SchemaAdditions>,
     omissions: Option<Omissions>,
+    requirements: Option<TypeRequirements>,
+    ignored_features: Option<IgnoredFeatures>,
+    baseline: Option<BaselineTypes>,
 }
 
 impl DeclarationSources {
@@ -87,7 +93,137 @@ impl DeclarationSources {
             registry: None,
             additions: None,
             omissions: None,
+            requirements: None,
+            ignored_features: None,
+            baseline: None,
         })
+    }
+
+    /// The same set, with the scratch org features each metadata type needs, which place a
+    /// component in a category before any name pattern is tried.
+    ///
+    /// A component whose requirement names at least one feature that
+    /// [`with_ignored_features`](Self::with_ignored_features) does not ignore, and that the
+    /// [`with_baseline`](Self::with_baseline) file does not list, belongs to the category of
+    /// one such feature: the one that the fewest types of `requirements` name, and, among
+    /// features named by as many types, the one that sorts first. The category has the Cargo
+    /// feature named by the scratch org feature in lower case, and the module
+    /// `metadata::<that name>`; a scratch org feature whose lower-case name is the Cargo
+    /// feature of a category in [`CATEGORIES`](crate::categories::CATEGORIES) is that
+    /// category, and [`Generation::requirements`](super::Generation::requirements) lists it.
+    /// Settings types are placed in the same way as other components. A type that
+    /// `requirements` does not list, whose features are all ignored, or that the baseline
+    /// lists, is categorized by its name as before. Types that are not components follow the
+    /// components that use them, by the rule under "Placement" on
+    /// [`generate`](Self::generate).
+    ///
+    /// An assignment that would make two Cargo features depend on each other is not kept: the
+    /// component is categorized by its name, and the report lists it with the two features.
+    ///
+    /// Without requirements, or without a baseline, every type is categorized by its name.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::Categories`] when a scratch org
+    /// feature gives no valid Cargo feature and module name, or an ignored feature is not
+    /// named by `requirements`. See [`CategorizerError`](crate::categorizer::CategorizerError).
+    #[must_use]
+    pub fn with_requirements(mut self, requirements: TypeRequirements) -> Self {
+        self.requirements = Some(requirements);
+        self
+    }
+
+    /// The same set, with the scratch org features that do not place a component in a
+    /// category. Each is removed from every type's list before the rule of
+    /// [`with_requirements`](Self::with_requirements) is applied.
+    #[must_use]
+    pub fn with_ignored_features(mut self, ignored: IgnoredFeatures) -> Self {
+        self.ignored_features = Some(ignored);
+        self
+    }
+
+    /// The same set, with the types and settings that an org with no added feature supports.
+    /// A component the baseline lists needs no feature, so
+    /// [`with_requirements`](Self::with_requirements) does not assign it to a requirement
+    /// category.
+    #[must_use]
+    pub fn with_baseline(mut self, baseline: BaselineTypes) -> Self {
+        self.baseline = Some(baseline);
+        self
+    }
+
+    /// The same set, with the requirements read from the JSON file `requirements`, the
+    /// ignored features from the TOML file `ignored` and the baseline from the JSON file
+    /// `baseline`, each when the file exists.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`GenerationError::Requirements`] for a requirements file that is not one,
+    /// [`GenerationError::Baseline`] for a baseline file that is not one,
+    /// [`GenerationError::IgnoredFeatures`] for an ignore file that is not one, and
+    /// [`GenerationError::Io`] for a file that cannot be read.
+    pub fn with_requirement_files(
+        mut self,
+        requirements: &Path,
+        ignored: &Path,
+        baseline: &Path,
+    ) -> Result<Self, GenerationError> {
+        let read = |path: &Path| {
+            std::fs::read_to_string(path).map_err(|source| GenerationError::Io {
+                path: path.to_path_buf(),
+                source,
+            })
+        };
+        if requirements.is_file() {
+            let parsed = TypeRequirements::from_json(&read(requirements)?).map_err(|source| {
+                GenerationError::Requirements {
+                    path: requirements.to_path_buf(),
+                    source,
+                }
+            })?;
+            self.requirements = Some(parsed);
+        }
+        if ignored.is_file() {
+            let parsed = IgnoredFeatures::from_toml(&read(ignored)?).map_err(|source| {
+                GenerationError::IgnoredFeatures {
+                    path: ignored.to_path_buf(),
+                    source,
+                }
+            })?;
+            self.ignored_features = Some(parsed);
+        }
+        if baseline.is_file() {
+            let parsed = BaselineTypes::from_json(&read(baseline)?).map_err(|source| {
+                GenerationError::Baseline {
+                    path: baseline.to_path_buf(),
+                    source,
+                }
+            })?;
+            self.baseline = Some(parsed);
+        }
+        Ok(self)
+    }
+
+    /// The categorizer these sources place types by.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`GenerationError::Categories`] as [`with_requirements`](Self::with_requirements)
+    /// describes.
+    pub fn categorizer(&self) -> Result<Categorizer, GenerationError> {
+        let requirements = self.requirements.clone().unwrap_or_default();
+        let ignored = self.ignored_features.clone().unwrap_or_default();
+        Ok(Categorizer::new(
+            &requirements,
+            &ignored,
+            self.baseline.as_ref(),
+        )?)
+    }
+
+    /// Whether [`with_requirements`](Self::with_requirements) was given requirements.
+    #[must_use]
+    pub fn has_requirements(&self) -> bool {
+        self.requirements.is_some()
     }
 
     /// The same set, with the types, elements, enumerations and enumeration values of
@@ -187,7 +323,7 @@ impl DeclarationSources {
     ///    that gives the type's descriptor with its parser. `T` keeps its
     ///    [`TypeKind`](super::TypeKind).
     ///
-    /// A child type is left out, and listed in [`Generation::unparsed_children`], when `P`,
+    /// A child type is left out, and listed in [`Generation::unparsed_children`](super::Generation::unparsed_children), when `P`,
     /// the field or `T` is not found, when `T` is an enum, when `T` is already parsed under
     /// another name, when two children would make `T` a document type under two names, or when
     /// another type is already parsed under the name of `C`, or when children of different
