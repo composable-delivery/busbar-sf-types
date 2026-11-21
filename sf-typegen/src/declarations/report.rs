@@ -130,4 +130,14 @@ pub enum UnparsedReason {
     },
     /// Another generated type is already parsed under the child's name.
     NameTaken,
+    /// Another child of the registry that reaches a different generated type has the same name,
+    /// and a document's root element name identifies one generated type, so neither type is
+    /// parsed under it.
+    NameTakenByAnotherDocument,
+    /// The child's parent is itself a child that is left out, so there is no generated type of
+    /// the parent whose field could hold the child.
+    ParentLeftOut {
+        /// The name of the parent, which is also listed as left out.
+        parent: String,
+    },
 }

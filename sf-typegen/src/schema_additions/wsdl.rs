@@ -64,6 +64,13 @@ pub enum WsdlReadError {
         /// The name declared twice.
         name: String,
     },
+    /// The file declares a complex type or a simple type under the name of an XML Schema
+    /// scalar in [`XSD_SCALARS`], which an [`Element`] could not tell from the scalar.
+    #[error("the WSDL declares a type named {name}, the name of an XML Schema scalar")]
+    ScalarName {
+        /// The name of the declared type.
+        name: String,
+    },
     /// There is no SOAP address, or its path does not end in an API version.
     #[error("the WSDL has no SOAP address whose path ends in an API version such as 68.0")]
     NoApiVersion,
@@ -99,7 +106,8 @@ impl Wsdl {
     /// or `type`, has an `minOccurs` or `maxOccurs` that is not a number (or `unbounded`), has a
     /// type with a namespace prefix that is not declared, or has a type of the XML Schema
     /// namespace that is not in the list, [`WsdlReadError::DuplicateType`] for a name declared
-    /// twice, and [`WsdlReadError::NoApiVersion`] when no SOAP address ends in a version.
+    /// twice, [`WsdlReadError::ScalarName`] for a type declared under the name of a scalar in
+    /// [`XSD_SCALARS`](super::XSD_SCALARS), and [`WsdlReadError::NoApiVersion`] when no SOAP address ends in a version.
     pub fn parse(xml: &str, label: &str) -> Result<Self, WsdlReadError> {
         let mut parser = Parser::default();
         let mut reader = Reader::from_str(xml);
@@ -279,8 +287,14 @@ impl Parser {
         Ok(())
     }
 
-    /// Refuses a type name that a complex type, enumeration or simple type already holds.
+    /// Refuses the name of an XML Schema scalar, and a type name that a complex type,
+    /// enumeration or simple type already holds.
     fn refuse_declared(&self, name: &str) -> Result<(), WsdlReadError> {
+        if XSD_SCALARS.contains(&name) {
+            return Err(WsdlReadError::ScalarName {
+                name: name.to_owned(),
+            });
+        }
         if self.types.contains_key(name)
             || self.enums.contains_key(name)
             || self.simple_types.contains_key(name)

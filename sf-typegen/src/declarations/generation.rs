@@ -540,6 +540,27 @@ pub enum GenerationError {
         /// The struct name, the owner's name followed by the field's name in Pascal case.
         name: String,
     },
+    /// Two generated types have the name of one TypeScript declaration, so a
+    /// [`DeclaredSchema`](super::DeclaredSchema) cannot hold both under it.
+    #[error("two generated types have the name `{name}`")]
+    DuplicateDeclaredName {
+        /// The name.
+        name: String,
+    },
+    /// A field of a generated type holds a generated type that the model does not have.
+    #[error("{owner}.{field} holds a type that is not among the generated types")]
+    FieldTypeNotGenerated {
+        /// The type that declares the field.
+        owner: String,
+        /// The field's wire name.
+        field: String,
+    },
+    /// A base of a generated type is not a generated type with a TypeScript name.
+    #[error("{owner} has a base that is not a generated type with a declared name")]
+    BaseNotDeclared {
+        /// The type that has the base.
+        owner: String,
+    },
     /// The schema additions do not apply to the declarations.
     #[error(transparent)]
     Additions(#[from] AdditionsError),

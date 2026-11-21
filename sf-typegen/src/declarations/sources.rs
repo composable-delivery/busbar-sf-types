@@ -158,7 +158,9 @@ impl DeclarationSources {
     /// A child type is left out, and listed in [`Generation::unparsed_children`], when `P`,
     /// the field or `T` is not found, when `T` is an enum, when `T` is already parsed under
     /// another name, when two children would make `T` a document type under two names, or when
-    /// another type is already parsed under the name of `C`.
+    /// another type is already parsed under the name of `C`, or when children of different
+    /// registry types that have the name of `C` would make different generated types document
+    /// types under it; none of those children makes a document type.
     ///
     /// Without a registry no document type is generated.
     #[must_use]

@@ -5,7 +5,7 @@ use crate::generated::{fixture_source, parse_modules, reads_self_field, sources}
 use sf_typegen::declarations::{
     DocumentType, Generation, OutputCrate, TypeKind, TypePath, UnparsedChild, UnparsedReason,
 };
-use sf_typegen::registry::MetadataRegistry;
+use sf_typegen::registry::{MetadataRegistry, RegistryFile};
 use std::fs;
 use syn::{ImplItem, Item};
 
@@ -356,4 +356,107 @@ fn without_a_registry_no_type_is_a_document_type() {
 #[test]
 fn emitting_twice_gives_identical_text() {
     assert_eq!(generate().parser_table(), generate().parser_table());
+}
+
+/// A registry whose parents `ParentA` and `ParentB` each have a child `Item` held by a
+/// different generated type, and whose parent `ParentC` has the child `Missing`, which has no
+/// field and has the child `Deep`.
+const SHARED_NAME_REGISTRY: &str = r#"{
+  "types": {
+    "parenta": {
+      "id": "parenta", "name": "ParentA", "directoryName": "parentAs",
+      "children": {
+        "types": {"itema": {"id": "itema", "name": "Item", "directoryName": "items"}},
+        "suffixes": {}
+      }
+    },
+    "parentb": {
+      "id": "parentb", "name": "ParentB", "directoryName": "parentBs",
+      "children": {
+        "types": {"itemb": {"id": "itemb", "name": "Item", "directoryName": "items"}},
+        "suffixes": {}
+      }
+    },
+    "parentc": {
+      "id": "parentc", "name": "ParentC", "directoryName": "parentCs",
+      "children": {
+        "types": {
+          "missing": {
+            "id": "missing", "name": "Missing", "directoryName": "missing",
+            "children": {
+              "types": {"deep": {"id": "deep", "name": "Deep", "directoryName": "deep"}},
+              "suffixes": {}
+            }
+          }
+        },
+        "suffixes": {}
+      }
+    }
+  },
+  "suffixes": {},
+  "strictDirectoryNames": {},
+  "childTypes": {"itema": "parenta", "itemb": "parentb", "missing": "parentc", "deep": "missing"}
+}"#;
+
+/// The generation from the shared-name registry. [`MetadataRegistry::parse`] refuses two types
+/// of one name, so the file is deserialized directly, as a caller of
+/// [`DeclarationSources::with_registry`](sf_typegen::declarations::DeclarationSources::with_registry)
+/// may do.
+fn generate_shared_names() -> Generation {
+    let output = tempfile::tempdir().expect("a temporary output directory");
+    let registry: RegistryFile =
+        serde_json::from_str(SHARED_NAME_REGISTRY).expect("the registry file deserializes");
+    sources([fixture_source("registry_shared_child_name")])
+        .with_registry(registry)
+        .generate(&OutputCrate::new(output.path()))
+        .unwrap_or_else(|error| panic!("generating failed: {error}"))
+}
+
+#[test]
+fn a_name_that_two_types_would_take_makes_neither_a_document_type() {
+    let generation = generate_shared_names();
+    assert_eq!(generation.document_types, []);
+}
+
+#[test]
+fn a_name_that_two_types_would_take_is_reported_for_each_with_its_reason() {
+    let generation = generate_shared_names();
+    let taken: Vec<(&str, &str, &UnparsedReason)> = generation
+        .unparsed_children
+        .iter()
+        .filter(|child| child.name == "Item")
+        .map(|child| (child.name.as_str(), child.parent.as_str(), &child.reason))
+        .collect();
+    assert_eq!(
+        taken,
+        [
+            (
+                "Item",
+                "ParentA",
+                &UnparsedReason::NameTakenByAnotherDocument
+            ),
+            (
+                "Item",
+                "ParentB",
+                &UnparsedReason::NameTakenByAnotherDocument
+            ),
+        ]
+    );
+}
+
+#[test]
+fn a_child_of_a_child_that_is_left_out_is_reported_with_the_reason_naming_that_child() {
+    let generation = generate_shared_names();
+    let deep = generation
+        .unparsed_children
+        .iter()
+        .find(|child| child.name == "Deep")
+        .expect("Deep is left out");
+    assert_eq!(deep.parent, "Missing");
+    assert_eq!(
+        deep.reason,
+        UnparsedReason::ParentLeftOut {
+            parent: "Missing".to_owned()
+        }
+    );
 }

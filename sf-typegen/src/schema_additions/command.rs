@@ -30,7 +30,7 @@ const DEFAULT_OUT: &str = "sf-typegen/schema/wsdl-additions.json";
 /// are united, and where two files declare an element differently the first one given is kept.
 /// Files are identified by label, so a label is given once, and it does not start with `--`.
 /// `--declarations` is the `metadata.d.ts` of `@salesforce/types` and `--out` the additions
-/// file; each is given at most once. Their defaults are paths relative to the current
+/// file; each is given at most once, and its value does not start with `--`. Their defaults are paths relative to the current
 /// directory, not to the workspace root: `node_modules/@salesforce/types/lib/metadata.d.ts` and
 /// `sf-typegen/schema/wsdl-additions.json`.
 ///
@@ -98,7 +98,11 @@ impl SchemaAdditionsCommand {
                     if slot.is_some() {
                         return Err(UsageProblem::RepeatedOption { option }.into());
                     }
-                    *slot = Some(PathBuf::from(value()?));
+                    let path = value()?;
+                    if path.starts_with("--") {
+                        return Err(UsageProblem::MissingValue { option }.into());
+                    }
+                    *slot = Some(PathBuf::from(path));
                 }
                 _ => return Err(UsageProblem::UnknownOption { option }.into()),
             }
@@ -351,6 +355,26 @@ mod tests {
                     option: option.to_owned()
                 },
                 "{args:?}"
+            );
+            assert!(message.contains(option), "{message}");
+        }
+    }
+
+    #[test]
+    fn a_value_that_starts_with_two_dashes_is_refused_as_a_missing_value() {
+        for option in ["--declarations", "--out"] {
+            let other = if option == "--out" {
+                "--declarations"
+            } else {
+                "--out"
+            };
+            let (problem, message) = usage_problem(&["--wsdl", "a.wsdl", "L", option, other, "x"]);
+            assert_eq!(
+                problem,
+                UsageProblem::MissingValue {
+                    option: option.to_owned()
+                },
+                "{option}"
             );
             assert!(message.contains(option), "{message}");
         }

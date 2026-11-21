@@ -113,7 +113,11 @@ impl Resolver<'_> {
                 }),
             }
             if let Some(grandchildren) = &child.children {
-                let child_type = self.component_named(&child.name).or_else(|_| found.clone());
+                let child_type = self.component_named(&child.name).or_else(|_| {
+                    found.clone().map_err(|_| UnparsedReason::ParentLeftOut {
+                        parent: child.name.clone(),
+                    })
+                });
                 self.visit(child, child_type, grandchildren.types.values());
             }
         }
@@ -201,6 +205,26 @@ impl Resolver<'_> {
                 }
             }
         }
+        let mut taken: BTreeMap<&str, usize> = BTreeMap::new();
+        for document in types.values() {
+            *taken.entry(document.name.as_str()).or_default() += 1;
+        }
+        let shared: BTreeSet<String> = taken
+            .into_iter()
+            .filter(|(_, count)| *count > 1)
+            .map(|(name, _)| name.to_owned())
+            .collect();
+        types.retain(|_, document| {
+            if !shared.contains(&document.name) {
+                return true;
+            }
+            unparsed.push(UnparsedChild {
+                name: document.name.clone(),
+                parent: document.parent.clone(),
+                reason: UnparsedReason::NameTakenByAnotherDocument,
+            });
+            false
+        });
         unparsed.extend(self.unparsed.iter().cloned());
         unparsed.sort_by(|a, b| (&a.parent, &a.name).cmp(&(&b.parent, &b.name)));
         Documents { types, unparsed }

@@ -22,6 +22,21 @@ fn declared() -> DeclaredSchema {
     DeclaredSchema::read(&sources([source])).expect("the declarations fixture reads")
 }
 
+#[test]
+fn declarations_in_which_two_types_have_one_name_are_an_error_naming_it() {
+    let source = crate::generated::fixture_source("same_name_imported");
+    let error = DeclaredSchema::read(&sources([source]))
+        .expect_err("two declarations are named FlowShared");
+    assert!(
+        matches!(
+            &error,
+            sf_typegen::declarations::GenerationError::DuplicateDeclaredName { name }
+                if name == "FlowShared"
+        ),
+        "{error}"
+    );
+}
+
 fn wsdl(file: &str, label: &str) -> Wsdl {
     Wsdl::read(&fixture("schema_additions").join(file), label).expect("the WSDL fixture reads")
 }
@@ -394,6 +409,21 @@ fn a_file_that_ends_inside_an_open_element_is_refused() {
 fn a_type_declared_twice_in_one_file_is_an_error_naming_the_type() {
     let error = read_error("duplicate_type.wsdl");
     assert!(error.to_string().contains("Holder"), "{error}");
+}
+
+#[test]
+fn a_type_declared_under_the_name_of_an_xml_schema_scalar_is_an_error_naming_the_type() {
+    for (file, name) in [
+        ("scalar_named_complex_type.wsdl", "string"),
+        ("scalar_named_simple_type.wsdl", "int"),
+    ] {
+        let error = read_error(file);
+        assert!(
+            matches!(&error, WsdlReadError::ScalarName { name: found } if found == name),
+            "{file}: {error}"
+        );
+        assert!(error.to_string().contains(name), "{error}");
+    }
 }
 
 #[test]
