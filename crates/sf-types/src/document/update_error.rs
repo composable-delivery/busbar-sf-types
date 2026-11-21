@@ -32,6 +32,10 @@ pub enum UpdateError {
     /// nested deeper than [`Limits::DEFAULT`](super::Limits::DEFAULT) allows.
     #[error("the serialized value is not a document this crate reads")]
     Serialized(#[source] DocumentError),
+    /// The merge did not produce a document that reads as the value: reading the result as
+    /// the type of the value and serializing it does not give the serialization of the value.
+    #[error("the update did not produce a document that reads as the value")]
+    NotApplied,
     /// No enabled component type has the type of the value, so the document cannot be read as
     /// it. Only `dyn_component::update_component` returns it.
     #[error("no metadata component type is named {type_name}")]

@@ -4,7 +4,7 @@ use super::scan::{Sink, Token};
 use super::DocumentError;
 
 /// The index of a node in the node list of a document.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) struct NodeId(pub(super) usize);
 
 /// One node of a document: the text of its token as written, and its children.

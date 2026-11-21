@@ -300,7 +300,8 @@ pub fn parse_component_strict(
 /// is the component's, [`UpdateError::Read`] when the document does not read as the type,
 /// [`UpdateError::Serialize`] when a value does not serialize, and
 /// [`UpdateError::Serialized`] when the serialized component is not a document this crate
-/// reads. The document is unchanged when an error is returned.
+/// reads, and [`UpdateError::NotApplied`] when the result does not read back as the
+/// component. The document is unchanged when an error is returned.
 pub fn update_component(
     document: &mut Document,
     component: &dyn DynComponent,
@@ -328,5 +329,10 @@ pub fn update_component(
     let base = current
         .erased_to_metadata_xml()
         .map_err(UpdateError::Serialize)?;
-    document.update_with(&base, &new)
+    document.update_with(&base, &new, |result| {
+        read_component(&root, result)
+            .ok()?
+            .erased_to_metadata_xml()
+            .ok()
+    })
 }

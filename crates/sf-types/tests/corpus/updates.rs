@@ -1,4 +1,4 @@
-//! `update_component` over every fixture document that reads, and the four properties of an
+//! `update_component` over every fixture document that reads, and the six properties of an
 //! update.
 //!
 //! - P1: updating a document with its own value leaves its text byte for byte.
@@ -7,8 +7,19 @@
 //!   other gives a document that reads, and the value it reads equals the value read back from
 //!   the serialization of the other.
 //! - P3: updating again with the same value leaves the text.
-//! - P4: every comment that is not inside a removed or replaced element is still there, and the
-//!   root tag is the same, except for a namespace declaration added to it.
+//! - P4: every comment whose nearest enclosing element was not removed or replaced is still
+//!   there, and the root tag is the same, except for namespace declarations added to it that
+//!   the root of the value holds.
+//! - P5: every element the type does not declare (as `undeclared_elements` reports for the
+//!   document) that is not inside a removed or replaced element is still there.
+//! - P6: updating the updated document with the value of the first gives a document that reads
+//!   as that value and, when the first update changed only the text of leaf elements, has the
+//!   text of the first document byte for byte.
+//!
+//! P4 and P5 need to know which elements of the document the update kept. They run on a copy of
+//! the document in which every element carries an `id` attribute that no type declares; an
+//! element that the update kept keeps its attribute, and one that it removed, replaced or
+//! inserted has none.
 //!
 //! A failure prints paths, element paths and counts, never text of a document. A class of
 //! documents that a property fails for because of how the generated struct serializes is pinned
@@ -17,6 +28,7 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::LazyLock;
 
+use busbar_sf_types::descriptor::undeclared_elements;
 use busbar_sf_types::document::{Document, UpdateError};
 use busbar_sf_types::dyn_component::{read_component, update_component, DynComponent};
 use quick_xml::events::Event;
@@ -24,14 +36,16 @@ use quick_xml::Reader;
 
 use crate::documents::texts;
 
-/// `(corpus, [documents, pairs, pairs whose update changed the text, comments checked])`: the
-/// documents that read, which P1 updates with their own value; the pairs P2, P3 and P4
-/// update; the pairs of them whose update changed the text of the document; and the comments
-/// of the updated documents that P4 looked for in the result.
-const EXPECTED_TESTED: &[(&str, [usize; 4])] = &[
-    ("npsp-mdapi", [791, 779, 761, 11]),
-    ("npsp-source", [9623, 9611, 8660, 1226]),
-    ("sdr", [599, 597, 487, 213]),
+/// `(corpus, [documents, pairs, pairs whose update changed the text, comments checked,
+/// undeclared elements checked, pairs whose first update changed only leaf text])`: the
+/// documents that read, which P1 updates with their own value; the pairs P2, P3, P4, P5 and P6
+/// update; the pairs of them whose update changed the text of the document; the comments of the
+/// documents that P4 looked for in the result; the undeclared elements of the documents that
+/// P5 looked for in the result; and the pairs for which P6 compared the text byte for byte.
+const EXPECTED_TESTED: &[(&str, [usize; 6])] = &[
+    ("npsp-mdapi", [791, 779, 761, 11, 0, 336]),
+    ("npsp-source", [9623, 9611, 8660, 1226, 0, 6046]),
+    ("sdr", [599, 597, 487, 213, 3, 275]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property
@@ -70,8 +84,9 @@ fn items() -> Vec<Item> {
 /// What a run found.
 #[derive(Default)]
 struct Run {
-    /// `corpus -> [documents, pairs, pairs that changed the text, comments checked]`.
-    tested: BTreeMap<&'static str, [usize; 4]>,
+    /// `corpus -> [documents, pairs, pairs that changed the text, comments checked,
+    /// undeclared elements checked, pairs compared byte for byte by P6]`.
+    tested: BTreeMap<&'static str, [usize; 6]>,
     /// `(property, corpus, root, reason) -> details`, a detail being a path and, where it helps,
     /// an element path.
     failures: BTreeMap<(&'static str, &'static str, String, String), Vec<String>>,
@@ -140,7 +155,7 @@ fn run() -> Run {
     run
 }
 
-/// Checks P2, P3 and P4 for the update of the document `a` with the value of `b`.
+/// Checks P2 to P6 for the update of the document `a` with the value of `b`.
 fn pair(run: &mut Run, a: &Item, b: &Item) {
     let detail = format!("{} <- {}", a.path, b.path);
     let mut updated = a.document.clone();
@@ -200,56 +215,241 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
         Ok(()) => {}
     }
 
-    let before = shape(&a.document.to_xml());
-    run.tested.entry(a.corpus).or_default()[3] += before.comments.len();
-    let result = shape(&once);
-    let mut available: HashMap<&str, usize> = HashMap::new();
-    for (text, _) in &result.comments {
-        *available.entry(text.as_str()).or_default() += 1;
+    kept_content(run, a, b, &detail);
+
+    let written_root = b
+        .component
+        .erased_to_metadata_xml()
+        .map(|xml| root_tag(&xml))
+        .unwrap_or_default();
+    if !root_tag_kept(&a.document.to_xml(), &once, &written_root) {
+        run.fail("P4", a, "the root tag changed", detail.clone());
     }
-    for (text, ancestors) in &before.comments {
-        let present = available.get_mut(text.as_str()).filter(|count| **count > 0);
-        if let Some(count) = present {
+
+    round_trip(run, a, &updated, &detail);
+}
+
+/// Checks the part of P4 about comments, and P5, on a copy of `a` in which every element has an
+/// `id` attribute.
+fn kept_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
+    let Some(marked_text) = mark(&a.document.to_xml()) else {
+        run.fail("P4", a, "the elements cannot be marked", detail.to_owned());
+        return;
+    };
+    let Ok(mut marked) = Document::parse(&marked_text) else {
+        run.fail(
+            "P4",
+            a,
+            "the marked document does not parse",
+            detail.to_owned(),
+        );
+        return;
+    };
+    if let Err(error) = update_component(&mut marked, &*b.component) {
+        run.fail(
+            "P4",
+            a,
+            &format!("the marked {}", refusal(&error)),
+            detail.to_owned(),
+        );
+        return;
+    }
+    let before = facts(&marked_text);
+    let after = facts(&marked.to_xml());
+    let present: HashSet<u32> = after.elements.iter().filter_map(|e| e.id).collect();
+    // No update removes the root element, so its mark proves that marks survive.
+    if !present.contains(&0) {
+        run.fail("P4", a, "the marks did not survive", detail.to_owned());
+        return;
+    }
+
+    // P4: a comment stays when the element it is directly inside stays.
+    run.tested.entry(a.corpus).or_default()[3] += before.comments.len();
+    let mut available: HashMap<&(String, Option<u32>), usize> = HashMap::new();
+    for comment in &after.comments {
+        *available.entry(comment).or_default() += 1;
+    }
+    let leaf_text = |facts: &Facts, id: u32| -> Option<String> {
+        facts
+            .elements
+            .iter()
+            .find(|e| e.id == Some(id))
+            .and_then(|e| e.leaf_text.clone())
+    };
+    for comment in &before.comments {
+        if let Some(count) = available.get_mut(comment).filter(|count| **count > 0) {
             *count -= 1;
             continue;
         }
-        // A comment is excused when an element it is inside, below the root, is not in the
-        // updated document as it was: that element was removed or replaced, or changed.
-        let must_survive = ancestors.iter().all(|form| result.forms.contains(form));
-        if must_survive {
-            run.fail("P4", a, "a comment was lost", detail.clone());
+        // A comment goes with the element it is directly inside when the update removed or
+        // replaced that element, and with the text of that element when it is a leaf whose
+        // text the update replaced.
+        let excused = comment.1.is_some_and(|id| {
+            !present.contains(&id)
+                || leaf_text(&before, id).is_some_and(|text| leaf_text(&after, id) != Some(text))
+        });
+        if !excused {
+            run.fail("P4", a, "a comment was lost", detail.to_owned());
         }
     }
-    if !root_tag_kept(&a.document.to_xml(), &once) {
-        run.fail("P4", a, "the root tag changed", detail);
+
+    // P5: an undeclared element stays when none of its ancestors was removed.
+    let Ok(reported) = undeclared_elements(a.component.descriptor(), &marked_text) else {
+        run.fail(
+            "P5",
+            a,
+            "the undeclared elements cannot be listed",
+            detail.to_owned(),
+        );
+        return;
+    };
+    let located = locate(&before, reported.iter().map(|u| u.path()));
+    if located.len() != reported.len() {
+        run.fail(
+            "P5",
+            a,
+            "an undeclared element cannot be located",
+            detail.to_owned(),
+        );
+        return;
+    }
+    let parents: HashMap<u32, Option<u32>> = before
+        .elements
+        .iter()
+        .filter_map(|e| Some((e.id?, e.parent)))
+        .collect();
+    run.tested.entry(a.corpus).or_default()[4] += located.len();
+    for &undeclared in &located {
+        let mut chain = vec![undeclared];
+        let mut at = parents.get(&undeclared).copied().flatten();
+        while let Some(parent) = at {
+            chain.push(parent);
+            at = parents.get(&parent).copied().flatten();
+        }
+        let ancestors_stay = chain.iter().skip(1).all(|id| present.contains(id));
+        if ancestors_stay && !present.contains(&undeclared) {
+            let path = before
+                .elements
+                .iter()
+                .find(|e| e.id == Some(undeclared))
+                .map(|e| e.path.clone())
+                .unwrap_or_default();
+            run.fail(
+                "P5",
+                a,
+                "an undeclared element was lost",
+                format!("{detail} at {path}"),
+            );
+        }
     }
 }
 
-/// Whether the root tag of `after` is the root tag of `before` with only namespace
-/// declarations added, and with the end of an empty-element tag turned into the end of a
-/// start tag when the root received content.
-fn root_tag_kept(before: &str, after: &str) -> bool {
+/// Checks P6: the document updated with the value of `b` is updated with the value of `a`.
+fn round_trip(run: &mut Run, a: &Item, updated: &Document, detail: &str) {
+    let mut back = updated.clone();
+    if let Err(error) = update_component(&mut back, &*a.component) {
+        run.fail("P6", a, &refusal(&error), detail.to_owned());
+        return;
+    }
+    let reads_as_a = read_component(&a.root, &back)
+        .is_ok_and(|read| format!("{read:?}") == format!("{:?}", a.component));
+    if !reads_as_a {
+        run.fail(
+            "P6",
+            a,
+            "the document does not read as the first value",
+            detail.to_owned(),
+        );
+    }
+    let (original, once, restored) = (a.document.to_xml(), updated.to_xml(), back.to_xml());
+    let (Some(original), Some(once), Some(restored)) =
+        (shapes(&original), shapes(&once), shapes(&restored))
+    else {
+        run.fail("P6", a, "a text cannot be read", detail.to_owned());
+        return;
+    };
+    if original.skeleton != once.skeleton {
+        return;
+    }
+    // The first update changed only the text of leaf elements. Everything but the content of
+    // the leaf elements must come back byte for byte. A leaf whose content the first update
+    // left as written must come back as written; one that it changed comes back as the
+    // serializer spells the text, so it must decode to the text it had.
+    run.tested.entry(a.corpus).or_default()[5] += 1;
+    if restored.skeleton != original.skeleton || restored.leaves.len() != original.leaves.len() {
+        let at = first_divergence(&a.document.to_xml(), &back.to_xml());
+        run.fail(
+            "P6",
+            a,
+            "the text outside the leaf elements did not come back",
+            format!("{detail} at {at}"),
+        );
+        return;
+    }
+    for (index, leaf) in original.leaves.iter().enumerate() {
+        let changed = once.leaves.get(index).is_some_and(|l| l.raw != leaf.raw);
+        let came_back = restored.leaves.get(index).is_some_and(|l| {
+            if changed {
+                l.decoded == leaf.decoded
+            } else {
+                l.raw == leaf.raw
+            }
+        });
+        if !came_back {
+            run.fail(
+                "P6",
+                a,
+                "the text of a leaf element did not come back",
+                format!("{detail} at leaf {index}"),
+            );
+        }
+    }
+}
+
+/// Whether the root tag of `after` is the root tag of `before`, except that namespace
+/// declarations `xmlns:prefix="uri"` that the root tag `written` of the value holds were
+/// added, and that the end of an empty-element tag may have become the end of a start tag when
+/// the root received content.
+fn root_tag_kept(before: &str, after: &str, written: &str) -> bool {
     let (before, after) = (root_tag(before), root_tag(after));
     if before == after {
         return true;
     }
-    let expanded = before
-        .strip_suffix("/>")
-        .map(|open| format!("{}>", open.trim_end()));
-    let before = expanded.unwrap_or(before);
-    if before == after {
-        return true;
-    }
+    let before = match before.strip_suffix("/>") {
+        Some(open) => format!("{}>", open.trim_end()),
+        None => before,
+    };
     let Some(open) = before.strip_suffix('>') else {
         return false;
     };
-    let Some(added) = after
+    let Some(mut added) = after
         .strip_prefix(open)
         .and_then(|rest| rest.strip_suffix('>'))
     else {
         return false;
     };
-    added.split(" xmlns:").skip(1).count() > 0 && added.starts_with(" xmlns:")
+    while !added.is_empty() {
+        let Some((prefix, rest)) = added
+            .strip_prefix(" xmlns:")
+            .and_then(|rest| rest.split_once("=\""))
+        else {
+            return false;
+        };
+        let Some((uri, rest)) = rest.split_once('"') else {
+            return false;
+        };
+        let well_formed = !prefix.is_empty()
+            && prefix
+                .chars()
+                .all(|c| c.is_alphanumeric() || matches!(c, '_' | '-' | '.'))
+            && !uri.is_empty()
+            && !uri.contains(['<', '&']);
+        if !well_formed || !written.contains(&format!(" xmlns:{prefix}=\"{uri}\"")) {
+            return false;
+        }
+        added = rest;
+    }
+    true
 }
 
 /// The text of the first start tag of `xml`.
@@ -269,109 +469,289 @@ fn root_tag(xml: &str) -> String {
     }
 }
 
-/// The comments of a document, each with the forms of the elements it is inside, and the form
-/// of every element.
-struct Shape {
-    /// The text of each comment, with the form of each element it is inside except the root
-    /// element, innermost first. A comment outside the root element or directly in it has
-    /// none, because no update removes or replaces the root element.
-    comments: Vec<(String, Vec<String>)>,
-    /// The form of every element: its name, its attributes in sorted order, and its text and
-    /// child elements, without whitespace between elements and without comments.
-    forms: HashSet<String>,
-}
+/// The name of the attribute that [`mark`] adds to every element.
+const MARK: &str = "zz-mark";
 
-fn shape(xml: &str) -> Shape {
-    struct Frame {
-        open: String,
-        name: String,
-        body: String,
-        /// The comments inside the element, with the forms of the elements between each
-        /// and this one.
-        comments: Vec<(String, Vec<String>)>,
-    }
-    fn frame(start: &quick_xml::events::BytesStart<'_>) -> Frame {
-        let name = String::from_utf8_lossy(start.name().as_ref()).into_owned();
-        let mut attributes: Vec<String> = start
-            .attributes()
-            .flatten()
-            .map(|a| {
-                format!(
-                    "{}={}",
-                    String::from_utf8_lossy(a.key.as_ref()),
-                    String::from_utf8_lossy(&a.value)
-                )
-            })
-            .collect();
-        attributes.sort();
-        Frame {
-            open: format!("<{name} {}>", attributes.join(" ")),
-            name,
-            body: String::new(),
-            comments: Vec::new(),
+/// Returns `xml` with the attribute `id="N"` added to every start tag and empty-element tag,
+/// `N` being the position of the element in document order, or `None` when `xml` cannot be
+/// read.
+fn mark(xml: &str) -> Option<String> {
+    let (bom, body) = match xml.strip_prefix('\u{feff}') {
+        Some(rest) => ("\u{feff}", rest),
+        None => ("", xml),
+    };
+    let mut out = String::with_capacity(body.len() + body.len() / 8);
+    out.push_str(bom);
+    let mut reader = Reader::from_str(body);
+    let mut count = 0_u32;
+    loop {
+        let from = usize::try_from(reader.buffer_position()).ok()?;
+        let event = reader.read_event().ok()?;
+        let to = usize::try_from(reader.buffer_position()).ok()?;
+        let raw = body.get(from..to)?;
+        match event {
+            Event::Start(ref start) | Event::Empty(ref start) => {
+                let name_end = 1 + start.name().as_ref().len();
+                out.push_str(raw.get(..name_end)?);
+                out.push_str(&format!(" {MARK}=\"{count}\""));
+                out.push_str(raw.get(name_end..)?);
+                count += 1;
+            }
+            Event::Eof => return Some(out),
+            _ => out.push_str(raw),
         }
     }
-    let mut shape = Shape {
+}
+
+/// An element of a marked document.
+struct ElementFact {
+    /// The `id` the element carries, if it has one.
+    id: Option<u32>,
+    /// The `id` of its parent.
+    parent: Option<u32>,
+    /// The local names from the root to the element, joined by `/`.
+    path: String,
+    /// The text between the tags of the element as written, without its comments, when it has
+    /// no child element.
+    leaf_text: Option<String>,
+}
+
+/// What a marked document holds.
+struct Facts {
+    /// Every element, in document order.
+    elements: Vec<ElementFact>,
+    /// Each comment, with the `id` of the element it is directly inside.
+    comments: Vec<(String, Option<u32>)>,
+}
+
+/// Reads the elements and comments of the marked document `xml`.
+fn facts(xml: &str) -> Facts {
+    let mut facts = Facts {
+        elements: Vec::new(),
         comments: Vec::new(),
-        forms: HashSet::new(),
     };
-    let mut frames: Vec<Frame> = Vec::new();
+    let mut open: Vec<(Option<u32>, String)> = Vec::new();
     let mut reader = Reader::from_str(xml);
-    loop {
-        let event = match reader.read_event() {
-            Ok(event) => event,
-            Err(_) => return shape,
-        };
-        let mut closed: Option<Frame> = None;
+    let element = |start: &quick_xml::events::BytesStart<'_>,
+                   open: &[(Option<u32>, String)]|
+     -> ElementFact {
+        let id = start
+            .attributes()
+            .flatten()
+            .find(|a| a.key.as_ref() == MARK.as_bytes())
+            .and_then(|a| String::from_utf8_lossy(&a.value).parse().ok());
+        let local = String::from_utf8_lossy(start.local_name().as_ref()).into_owned();
+        let path = open
+            .iter()
+            .map(|(_, name)| name.as_str())
+            .chain(std::iter::once(local.as_str()))
+            .collect::<Vec<_>>()
+            .join("/");
+        ElementFact {
+            id,
+            parent: open.last().and_then(|(id, _)| *id),
+            path,
+            leaf_text: None,
+        }
+    };
+    // The open elements: the index of each in `facts.elements`, and its text so far; `None`
+    // once it has a child element.
+    let mut texts: Vec<(usize, Option<String>)> = Vec::new();
+    while let Ok(event) = reader.read_event() {
         match event {
-            Event::Start(start) => frames.push(frame(&start)),
-            Event::Empty(start) => closed = Some(frame(&start)),
-            Event::End(_) => closed = frames.pop(),
-            Event::Text(text) => {
-                let raw = String::from_utf8_lossy(&text).into_owned();
-                if let Some(top) = frames.last_mut() {
-                    if !raw.trim().is_empty() {
-                        top.body.push_str(&raw);
+            Event::Start(start) => {
+                let fact = element(&start, &open);
+                open.push((
+                    fact.id,
+                    String::from_utf8_lossy(start.local_name().as_ref()).into_owned(),
+                ));
+                if let Some(parent) = texts.last_mut() {
+                    parent.1 = None;
+                }
+                texts.push((facts.elements.len(), Some(String::new())));
+                facts.elements.push(fact);
+            }
+            Event::Empty(start) => {
+                let mut fact = element(&start, &open);
+                if let Some(parent) = texts.last_mut() {
+                    parent.1 = None;
+                }
+                fact.leaf_text = Some(String::new());
+                facts.elements.push(fact);
+            }
+            Event::End(_) => {
+                open.pop();
+                if let Some((index, text)) = texts.pop() {
+                    if let Some(element) = facts.elements.get_mut(index) {
+                        element.leaf_text = text;
                     }
+                }
+            }
+            Event::Text(text) => {
+                if let Some((_, Some(so_far))) = texts.last_mut() {
+                    so_far.push_str(&String::from_utf8_lossy(&text));
                 }
             }
             Event::GeneralRef(reference) => {
-                if let Some(top) = frames.last_mut() {
-                    top.body
-                        .push_str(&format!("&{};", String::from_utf8_lossy(&reference)));
+                if let Some((_, Some(so_far))) = texts.last_mut() {
+                    so_far.push_str(&format!("&{};", String::from_utf8_lossy(&reference)));
                 }
             }
             Event::CData(data) => {
-                if let Some(top) = frames.last_mut() {
-                    top.body.push_str(&String::from_utf8_lossy(&data));
+                if let Some((_, Some(so_far))) = texts.last_mut() {
+                    so_far.push_str(&format!("<![CDATA[{}]]>", String::from_utf8_lossy(&data)));
                 }
             }
-            Event::Comment(comment) => {
-                let text = String::from_utf8_lossy(&comment).into_owned();
-                match frames.last_mut() {
-                    Some(top) => top.comments.push((text, Vec::new())),
-                    None => shape.comments.push((text, Vec::new())),
-                }
-            }
-            Event::Eof => return shape,
+            Event::Comment(comment) => facts.comments.push((
+                String::from_utf8_lossy(&comment).into_owned(),
+                open.last().and_then(|(id, _)| *id),
+            )),
+            Event::Eof => break,
             _ => {}
         }
-        if let Some(done) = closed {
-            let form = format!("{}{}</{}>", done.open, done.body, done.name);
-            shape.forms.insert(form.clone());
-            match frames.last_mut() {
-                Some(parent) => {
-                    parent.body.push_str(&form);
-                    for (text, mut chain) in done.comments {
-                        chain.push(form.clone());
-                        parent.comments.push((text, chain));
-                    }
-                }
-                // The root element: its own form is not a condition of its comments.
-                None => shape.comments.extend(done.comments),
-            }
+    }
+    facts
+}
+
+/// The ids of the elements whose paths are `paths`, which are in document order: each path is
+/// matched to the first element after the previous match that has it.
+fn locate<'p>(facts: &Facts, paths: impl Iterator<Item = &'p str>) -> Vec<u32> {
+    let mut located = Vec::new();
+    let mut elements = facts.elements.iter();
+    for path in paths {
+        if let Some(found) = elements.find(|element| element.path == path) {
+            located.extend(found.id);
         }
     }
+    located
+}
+
+/// The content of a leaf element in a text.
+struct Leaf {
+    /// Everything between the tags as written, comments included.
+    raw: String,
+    /// The text between the tags with its references decoded, without comments.
+    decoded: String,
+}
+
+/// A text seen as its skeleton and its leaf elements.
+struct Shapes {
+    /// The text with the content of every leaf element replaced by a placeholder, and every
+    /// empty-element tag written as a start tag and an end tag, so that two texts that differ
+    /// only in the text of leaf elements have the same skeleton.
+    skeleton: String,
+    /// The leaf elements in document order.
+    leaves: Vec<Leaf>,
+}
+
+/// Reads the skeleton and the leaf elements of `xml`. `None` when `xml` cannot be read.
+fn shapes(xml: &str) -> Option<Shapes> {
+    enum Token {
+        Start(String, String),
+        End(String),
+        Empty(String, String),
+        /// Text, a reference or a CDATA section.
+        Content(String),
+        Other(String),
+    }
+    let (bom, body) = match xml.strip_prefix('\u{feff}') {
+        Some(rest) => ("\u{feff}", rest),
+        None => ("", xml),
+    };
+    let mut tokens = Vec::new();
+    let mut reader = Reader::from_str(body);
+    loop {
+        let from = usize::try_from(reader.buffer_position()).ok()?;
+        let event = reader.read_event().ok()?;
+        let to = usize::try_from(reader.buffer_position()).ok()?;
+        let raw = body.get(from..to)?.to_owned();
+        tokens.push(match event {
+            Event::Start(start) => Token::Start(
+                raw,
+                String::from_utf8_lossy(start.name().as_ref()).into_owned(),
+            ),
+            Event::End(end) => {
+                Token::End(String::from_utf8_lossy(end.name().as_ref()).into_owned())
+            }
+            Event::Empty(start) => Token::Empty(
+                raw,
+                String::from_utf8_lossy(start.name().as_ref()).into_owned(),
+            ),
+            Event::Eof => break,
+            Event::Text(_) | Event::GeneralRef(_) | Event::CData(_) => Token::Content(raw),
+            _ => Token::Other(raw),
+        });
+    }
+    // An element is a leaf when no start tag or empty-element tag stands between its start tag
+    // and its end tag.
+    let mut out = String::from(bom);
+    let mut leaves = Vec::new();
+    let mut at = 0;
+    while let Some(token) = tokens.get(at) {
+        match token {
+            Token::Start(raw, name) => {
+                let end = tokens
+                    .iter()
+                    .skip(at + 1)
+                    .position(|t| !matches!(t, Token::Content(_) | Token::Other(_)))?
+                    + at
+                    + 1;
+                if matches!(tokens.get(end), Some(Token::End(_))) {
+                    let inside = tokens.get(at + 1..end)?;
+                    let mut leaf = Leaf {
+                        raw: String::new(),
+                        decoded: String::new(),
+                    };
+                    for token in inside {
+                        match token {
+                            Token::Content(content) => {
+                                leaf.raw.push_str(content);
+                                match content
+                                    .strip_prefix("<![CDATA[")
+                                    .and_then(|inner| inner.strip_suffix("]]>"))
+                                {
+                                    Some(inner) => leaf.decoded.push_str(inner),
+                                    None => leaf.decoded.push_str(
+                                        &quick_xml::escape::unescape(content)
+                                            .map_or_else(|_| content.clone(), |c| c.into_owned()),
+                                    ),
+                                }
+                            }
+                            Token::Other(other) => leaf.raw.push_str(other),
+                            _ => {}
+                        }
+                    }
+                    leaves.push(leaf);
+                    out.push_str(raw);
+                    out.push('…');
+                    out.push_str(&format!("</{name}>"));
+                    at = end + 1;
+                    continue;
+                }
+                out.push_str(raw);
+            }
+            Token::Empty(raw, name) => {
+                leaves.push(Leaf {
+                    raw: String::new(),
+                    decoded: String::new(),
+                });
+                out.push_str(
+                    raw.strip_suffix("/>")
+                        .map(str::trim_end)
+                        .unwrap_or(raw.as_str()),
+                );
+                out.push_str(">…");
+                out.push_str(&format!("</{name}>"));
+            }
+            Token::End(name) => out.push_str(&format!("</{name}>")),
+            Token::Content(raw) | Token::Other(raw) => out.push_str(raw),
+        }
+        at += 1;
+    }
+    Some(Shapes {
+        skeleton: out,
+        leaves,
+    })
 }
 
 /// The element path at which the event streams of two texts first differ, or `none`.
@@ -489,13 +869,23 @@ fn p4_comments_outside_removed_elements_and_the_root_tag_are_kept() {
 }
 
 #[test]
+fn p5_undeclared_elements_outside_removed_elements_are_kept() {
+    check("P5");
+}
+
+#[test]
+fn p6_updating_with_the_value_of_another_and_back_restores_the_document() {
+    check("P6");
+}
+
+#[test]
 fn the_documents_and_pairs_tested_are_pinned() {
-    let computed: Vec<(String, [usize; 4])> = RUN
+    let computed: Vec<(String, [usize; 6])> = RUN
         .tested
         .iter()
         .map(|(corpus, &counts)| ((*corpus).to_owned(), counts))
         .collect();
-    let pinned: Vec<(String, [usize; 4])> = EXPECTED_TESTED
+    let pinned: Vec<(String, [usize; 6])> = EXPECTED_TESTED
         .iter()
         .map(|&(corpus, counts)| (corpus.to_owned(), counts))
         .collect();

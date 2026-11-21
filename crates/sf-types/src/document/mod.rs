@@ -41,6 +41,8 @@ mod node;
 mod scan;
 mod update;
 mod update_error;
+#[cfg(test)]
+mod update_tests;
 
 pub use error::DocumentError;
 pub use limits::Limits;
@@ -186,19 +188,61 @@ impl Document {
     /// Writes `value` into the document, changing only what differs from what `T` reads from
     /// the document now.
     ///
-    /// The document as `T` reads it is serialized, the value is serialized, and the difference
-    /// between the two texts is applied to the document. An element whose value is unchanged
-    /// keeps its place, comments, attributes, form (`<a/>` or `<a></a>`) and text as written,
-    /// and so do the elements `T` does not declare. A scalar changes the text of its element;
-    /// a list item is added or removed with the whitespace that precedes it; a new element is
-    /// inserted after the element that precedes it in the order of the serialized value, with
-    /// the indentation and newline style of its neighbours. The name and attributes of the
-    /// root element are kept, except that a namespace declaration is added to it when a
-    /// changed element uses a prefix that the root does not declare.
+    /// The document as `T` reads it (`base`) is serialized, the value (`new`) is serialized,
+    /// and the difference between the two is applied to the document. An element whose value
+    /// is unchanged keeps its place, comments, attributes, form (`<a/>` or `<a></a>`) and
+    /// text as written, and so do the elements `T` does not declare. A comment is content
+    /// that `T` does not declare, so it is never removed with the element it stands above or
+    /// beside; only the comments inside a removed, replaced or retexted element go with it.
     ///
-    /// Updating a document with the value it reads leaves [`to_xml`](Self::to_xml) unchanged,
-    /// and updating it twice with one value is the same as updating it once. The document is
-    /// unchanged when the call returns an error.
+    /// The child elements of an element are merged in groups of one local name, and a
+    /// namespace prefix does not make a name differ:
+    ///
+    /// - A group that is equal in `base` and `new` is not touched.
+    /// - When the document holds a number of items of the name other than `base` does, all of
+    ///   them are removed and the items of `new` are inserted where the first of them stood.
+    /// - Otherwise item `i` of the document stands for item `i` of `base`. Items of `base` and
+    ///   `new` are equal when their names, attributes (as decoded values, in any order) and,
+    ///   for an element with no child element, decoded text are equal, and their child
+    ///   elements are equal in pairs. The common prefix and the common suffix of equal items
+    ///   are matched, and the items between them are matched in order: each item of `new`
+    ///   takes the first equal item of `base` that stands after the previous match. A matched
+    ///   item keeps its nodes in the document, so what `T` does not declare inside it stays.
+    ///   An item of `base` that is not matched is removed, and an item of `new` that is not
+    ///   matched is inserted. An item that moved backward is not matched, so it is removed
+    ///   where it stood and inserted where it now belongs, as serialized. Between two matches,
+    ///   a run of unmatched items of `base` and a run of unmatched items of `new` of the same
+    ///   length are paired in order and each pair is merged: the attributes and the text
+    ///   change in place, and the child elements are merged by these same rules. Runs of
+    ///   different lengths are removed and inserted.
+    /// - An element that is a leaf in `base` and has children in `new`, or the reverse, is
+    ///   merged in place when the document's element holds a child element or a comment, so
+    ///   that the content `T` does not declare stays; otherwise it is replaced.
+    ///
+    /// An item is removed with the whitespace that precedes it, so a removal leaves no blank
+    /// line. A new item is inserted after a copy of the whitespace that precedes its
+    /// neighbour, after the element that precedes it in the order of the serialized value, or
+    /// before the first child element when no element of a preceding name exists, or after the
+    /// last comment or run of text of a parent that holds no child element. An inserted
+    /// subtree is laid out in the style of the document: the line ending and the indentation
+    /// unit are taken from the whitespace before the neighbour and the depth of the parent,
+    /// and each level of the subtree is one unit deeper. When there is no whitespace before
+    /// the neighbour, or its indentation is not a whole number of units for its depth, the
+    /// subtree is written in the serializer's compact form. An inserted element takes the
+    /// namespace prefix of the root element of the document, if the root has one. Two runs of
+    /// text that a removal leaves side by side become one.
+    ///
+    /// The name and attributes of the root element are kept, except that a namespace
+    /// declaration is added to it when a changed element uses a prefix that the root does not
+    /// declare, or when the value of an `xsi:type` attribute, whatever prefix the document
+    /// binds to the XML Schema instance namespace, uses one.
+    ///
+    /// The result is built apart from the document. It replaces the document only when it
+    /// reads as `T` and serializes to what `value` serializes to, so after `Ok` the document
+    /// reads as a value that serializes to the same text as `value`, and the document equals
+    /// the document parsed from its own text. Updating a document with the value it reads
+    /// leaves [`to_xml`](Self::to_xml) unchanged, and updating it twice with one value is the
+    /// same as updating it once. The document is unchanged when the call returns an error.
     ///
     /// # Examples
     ///
@@ -228,8 +272,10 @@ impl Document {
     /// Returns [`UpdateError::RootMismatch`] when the local name of the root element is not
     /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), [`UpdateError::Read`] when
     /// the document does not read as `T`, [`UpdateError::Serialize`] when a value does not
-    /// serialize, and [`UpdateError::Serialized`] when the serialized text is not a document
-    /// this crate reads.
+    /// serialize, [`UpdateError::Serialized`] when the serialized text is not a document
+    /// this crate reads, for instance because it is nested deeper than
+    /// [`Limits::DEFAULT`] allows, and [`UpdateError::NotApplied`] when the result does not
+    /// read back as the value.
     pub fn update<T: MetadataType>(&mut self, value: &T) -> Result<(), UpdateError> {
         if self.root_local_name() != T::XML_ROOT_ELEMENT {
             return Err(UpdateError::RootMismatch {
@@ -239,7 +285,9 @@ impl Document {
         let current: T = self.read().map_err(UpdateError::Read)?;
         let base = current.to_metadata_xml().map_err(UpdateError::Serialize)?;
         let new = value.to_metadata_xml().map_err(UpdateError::Serialize)?;
-        self.update_with(&base, &new)
+        self.update_with(&base, &new, |result| {
+            result.read::<T>().ok()?.to_metadata_xml().ok()
+        })
     }
 
     /// Reads the document with `read` after checking that the local name of the root element
