@@ -268,7 +268,7 @@ pub struct LightningBoltFeatures {
     )]
     pub description: Option<String>,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
     #[serde(rename = "title", default)]
     pub title: String,
 }
@@ -296,9 +296,7 @@ pub(crate) static LIGHTNING_BOLT_FEATURES_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -321,7 +319,7 @@ pub struct LightningBoltImages {
     #[serde(rename = "image", default)]
     pub image: String,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
 }
 /// The descriptor of [`LightningBoltImages`].
 pub(crate) static LIGHTNING_BOLT_IMAGES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -347,9 +345,7 @@ pub(crate) static LIGHTNING_BOLT_IMAGES_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

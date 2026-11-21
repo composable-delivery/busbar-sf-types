@@ -73,7 +73,7 @@ pub struct PicklistValue {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub probability: Option<f64>,
+    pub probability: Option<i32>,
     #[serde(
         rename = "reverseRole",
         default,
@@ -220,9 +220,7 @@ pub(crate) static PICKLIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "probability",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reverse_role",

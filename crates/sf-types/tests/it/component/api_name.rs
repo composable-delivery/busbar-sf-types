@@ -17,7 +17,7 @@ fn assert_api_name_is_full_name<T: MetadataType>(document: &Value) {
 fn api_name_of_a_component_with_a_full_name_is_some_full_name() {
     let trigger: ApexTrigger = serde_json::from_value(json!({
         "fullName": "OrderTrigger",
-        "apiVersion": 62.0,
+        "apiVersion": "62.0",
         "status": "Active"
     }))
     .expect("the document deserializes");

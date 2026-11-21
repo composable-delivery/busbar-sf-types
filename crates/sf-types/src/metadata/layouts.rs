@@ -18,7 +18,7 @@ pub struct AnalyticsCloudComponentLayoutItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(
         rename = "hideOnError",
         default,
@@ -93,7 +93,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             wire_name: "height",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "hide_on_error",
@@ -145,7 +145,7 @@ pub struct Container {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "isContainerAutoSizeEnabled", default)]
     pub is_container_auto_size_enabled: bool,
     #[serde(rename = "region", default)]
@@ -162,7 +162,7 @@ pub struct Container {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`Container`].
 pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -179,9 +179,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_container_auto_size_enabled",
@@ -233,9 +231,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -467,7 +463,7 @@ pub struct FeedLayoutComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
 }
@@ -495,9 +491,7 @@ pub(crate) static FEED_LAYOUT_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page",
@@ -1123,7 +1117,7 @@ pub struct LayoutItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
     #[serde(
@@ -1229,9 +1223,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page",
@@ -1844,7 +1836,7 @@ pub struct SidebarComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "lookup", default, skip_serializing_if = "Option::is_none")]
@@ -1867,7 +1859,7 @@ pub struct SidebarComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`SidebarComponent`].
 pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1911,9 +1903,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1974,9 +1964,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2017,21 +2005,21 @@ pub struct SummaryLayout {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "sizeX", default)]
-    pub size_x: f64,
+    pub size_x: i32,
     #[serde(
         rename = "sizeY",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub size_y: Option<f64>,
+    pub size_y: Option<i32>,
     #[serde(
         rename = "sizeZ",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub size_z: Option<f64>,
+    pub size_z: Option<i32>,
     #[serde(rename = "summaryLayoutItems", default)]
     pub summary_layout_items: Vec<SummaryLayoutItem>,
     #[serde(rename = "summaryLayoutStyle", default)]
@@ -2061,27 +2049,21 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "sizeX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "size_y",
                 wire_name: "sizeY",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "size_z",
                 wire_name: "sizeZ",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "summary_layout_items",
@@ -2118,21 +2100,21 @@ pub struct SummaryLayoutItem {
     #[serde(rename = "field", default, skip_serializing_if = "Option::is_none")]
     pub field: Option<String>,
     #[serde(rename = "posX", default)]
-    pub pos_x: f64,
+    pub pos_x: i32,
     #[serde(
         rename = "posY",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pos_y: Option<f64>,
+    pub pos_y: Option<i32>,
     #[serde(
         rename = "posZ",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pos_z: Option<f64>,
+    pub pos_z: Option<i32>,
 }
 /// The descriptor of [`SummaryLayoutItem`].
 pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2167,27 +2149,21 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "posX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pos_y",
                 wire_name: "posY",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pos_z",
                 wire_name: "posZ",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

@@ -211,7 +211,7 @@ pub struct ExplainabilityActionVersion {
     #[serde(rename = "active", default)]
     pub active: bool,
     #[serde(rename = "definitionVersion", default)]
-    pub definition_version: f64,
+    pub definition_version: i32,
     #[serde(
         rename = "description",
         default,
@@ -276,9 +276,7 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 wire_name: "definitionVersion",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",

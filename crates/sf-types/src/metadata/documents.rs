@@ -962,7 +962,7 @@ pub struct DocProcDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_used_version_number: Option<f64>,
+    pub last_used_version_number: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: DocProcDefinitionType,
 }
@@ -1019,9 +1019,7 @@ pub(crate) static DOC_PROC_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "lastUsedVersionNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1091,7 +1089,7 @@ pub struct DocProcDefinitionVer {
     #[serde(rename = "status", default)]
     pub status: DocProcDefinitionVerStatus,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: i32,
 }
 /// The descriptor of [`DocProcDefinitionVer`].
 pub(crate) static DOC_PROC_DEFINITION_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1153,9 +1151,7 @@ pub(crate) static DOC_PROC_DEFINITION_VER_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "versionNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1672,7 +1668,7 @@ pub struct DocumentExtractionDefStep {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub step_number: Option<f64>,
+    pub step_number: Option<i32>,
     #[serde(rename = "stepType", default)]
     pub step_type: DocExtractReqStepType,
 }
@@ -1700,9 +1696,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_STEP_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "stepNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_type",
@@ -1745,7 +1739,7 @@ impl crate::descriptor::Described for DocumentExtractionDefType {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentExtractionDefVer {
     #[serde(rename = "confidenceThreshold", default)]
-    pub confidence_threshold: f64,
+    pub confidence_threshold: i32,
     #[serde(
         rename = "contextMappingConfig",
         default,
@@ -1771,7 +1765,7 @@ pub struct DocumentExtractionDefVer {
     )]
     pub llm_input_prompt: Option<String>,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: i32,
 }
 /// The descriptor of [`DocumentExtractionDefVer`].
 pub(crate) static DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1788,9 +1782,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "confidenceThreshold",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_mapping_config",
@@ -1851,9 +1843,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "versionNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2069,7 +2059,7 @@ pub struct DocumentGenerationSetting {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub batch_doc_gnrn_pct_limit_per_hour: Option<f64>,
+    pub batch_doc_gnrn_pct_limit_per_hour: Option<crate::Decimal>,
     #[serde(rename = "documentTemplateLibraryName", default)]
     pub document_template_library_name: String,
     #[serde(
@@ -2091,7 +2081,7 @@ pub struct DocumentGenerationSetting {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub in_prog_doc_gen_rqst_tmot: Option<f64>,
+    pub in_prog_doc_gen_rqst_tmot: Option<i32>,
     #[serde(
         rename = "isBatchDocGnrnEnabled",
         default,
@@ -2150,7 +2140,7 @@ pub(crate) static DOCUMENT_GENERATION_SETTING_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -2185,9 +2175,7 @@ pub(crate) static DOCUMENT_GENERATION_SETTING_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "inProgDocGenRqstTmot",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_batch_doc_gnrn_enabled",
@@ -2896,14 +2884,14 @@ pub struct DocumentType {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub maximum_file_size: Option<f64>,
+    pub maximum_file_size: Option<i32>,
     #[serde(
         rename = "maximumFileUploadCount",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub maximum_file_upload_count: Option<f64>,
+    pub maximum_file_upload_count: Option<i32>,
 }
 /// The descriptor of [`DocumentType`].
 pub(crate) static DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2967,18 +2955,14 @@ pub(crate) static DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "maximumFileSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "maximum_file_upload_count",
                 wire_name: "maximumFileUploadCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

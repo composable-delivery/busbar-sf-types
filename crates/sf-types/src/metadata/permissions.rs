@@ -1679,9 +1679,9 @@ pub struct PermissionSetLicenseDefinition {
     #[serde(rename = "customPermissions", default)]
     pub custom_permissions: Vec<PermissionSetLicenseDefinitionCustomPermission>,
     #[serde(rename = "defaultTrialLengthInDays", default)]
-    pub default_trial_length_in_days: f64,
+    pub default_trial_length_in_days: i32,
     #[serde(rename = "defaultTrialLicenseCount", default)]
-    pub default_trial_license_count: f64,
+    pub default_trial_license_count: i32,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(
@@ -1744,18 +1744,14 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 wire_name: "defaultTrialLengthInDays",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_trial_license_count",
                 wire_name: "defaultTrialLicenseCount",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3432,11 +3428,11 @@ pub struct ProfilePasswordPolicy {
     )]
     pub is_disabled: Option<bool>,
     #[serde(rename = "lockoutInterval", default)]
-    pub lockout_interval: f64,
+    pub lockout_interval: i32,
     #[serde(rename = "maxLoginAttempts", default)]
-    pub max_login_attempts: f64,
+    pub max_login_attempts: i32,
     #[serde(rename = "minimumPasswordLength", default)]
-    pub minimum_password_length: f64,
+    pub minimum_password_length: i32,
     #[serde(
         rename = "minimumPasswordLifetime",
         default,
@@ -3452,13 +3448,13 @@ pub struct ProfilePasswordPolicy {
     )]
     pub obscure: Option<bool>,
     #[serde(rename = "passwordComplexity", default)]
-    pub password_complexity: f64,
+    pub password_complexity: i32,
     #[serde(rename = "passwordExpiration", default)]
-    pub password_expiration: f64,
+    pub password_expiration: i32,
     #[serde(rename = "passwordHistory", default)]
-    pub password_history: f64,
+    pub password_history: i32,
     #[serde(rename = "passwordQuestion", default)]
-    pub password_question: f64,
+    pub password_question: i32,
     #[serde(rename = "profile", default)]
     pub profile: String,
 }
@@ -3506,27 +3502,21 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "lockoutInterval",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_login_attempts",
                 wire_name: "maxLoginAttempts",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_password_length",
                 wire_name: "minimumPasswordLength",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_password_lifetime",
@@ -3551,36 +3541,28 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "passwordComplexity",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_expiration",
                 wire_name: "passwordExpiration",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_history",
                 wire_name: "passwordHistory",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_question",
                 wire_name: "passwordQuestion",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
@@ -3731,7 +3713,7 @@ pub struct ProfileSessionSetting {
     #[serde(rename = "sessionPersistence", default)]
     pub session_persistence: bool,
     #[serde(rename = "sessionTimeout", default)]
-    pub session_timeout: f64,
+    pub session_timeout: i32,
     #[serde(rename = "sessionTimeoutWarning", default)]
     pub session_timeout_warning: bool,
 }
@@ -3806,9 +3788,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "sessionTimeout",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_timeout_warning",
@@ -3971,7 +3951,7 @@ pub struct RestrictionRule {
     )]
     pub user_criteria: Option<String>,
     #[serde(rename = "version", default)]
-    pub version: f64,
+    pub version: i32,
 }
 /// The descriptor of [`RestrictionRule`].
 pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4071,9 +4051,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "version",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

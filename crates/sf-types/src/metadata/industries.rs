@@ -972,7 +972,7 @@ pub struct HealthInsDataSyncDefn {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub batch_size: Option<f64>,
+    pub batch_size: Option<i32>,
     #[serde(
         rename = "changeDetectionField",
         default,
@@ -991,14 +991,14 @@ pub struct HealthInsDataSyncDefn {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_retry_attempts: Option<f64>,
+    pub max_retry_attempts: Option<i32>,
     #[serde(
         rename = "retryDelaySeconds",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub retry_delay_seconds: Option<f64>,
+    pub retry_delay_seconds: Option<i32>,
     #[serde(rename = "sourceObjectApiName", default)]
     pub source_object_api_name: String,
     #[serde(rename = "status", default)]
@@ -1037,9 +1037,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "batchSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "change_detection_field",
@@ -1082,18 +1080,14 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "maxRetryAttempts",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_delay_seconds",
                 wire_name: "retryDelaySeconds",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_api_name",
@@ -2094,7 +2088,7 @@ pub struct MfgProgramTemplateItem {
     #[serde(rename = "templateItemName", default)]
     pub template_item_name: String,
     #[serde(rename = "transformationDisplayOrder", default)]
-    pub transformation_display_order: f64,
+    pub transformation_display_order: i32,
     #[serde(rename = "transformationType", default)]
     pub transformation_type: MfgProgramTransformationType,
 }
@@ -2167,9 +2161,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "transformationDisplayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transformation_type",

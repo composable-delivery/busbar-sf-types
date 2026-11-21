@@ -217,7 +217,7 @@ pub struct FieldRestrictionRule {
     #[serde(rename = "userCriteria", default)]
     pub user_criteria: String,
     #[serde(rename = "version", default)]
-    pub version: f64,
+    pub version: i32,
 }
 /// The descriptor of [`FieldRestrictionRule`].
 pub(crate) static FIELD_RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -326,9 +326,7 @@ pub(crate) static FIELD_RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "version",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

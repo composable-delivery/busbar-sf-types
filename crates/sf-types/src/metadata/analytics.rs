@@ -24,7 +24,7 @@ pub struct ActionableListDatasetColumn {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_order: Option<f64>,
+    pub display_order: Option<i32>,
     #[serde(
         rename = "isDefault",
         default,
@@ -105,9 +105,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -943,7 +941,7 @@ pub struct AnalyticsAssetAction {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<crate::Decimal>,
 }
 /// The descriptor of [`AnalyticsAssetAction`].
 pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -997,7 +995,7 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -1223,7 +1221,7 @@ pub struct AnalyticsDashboard {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<crate::Decimal>,
     #[serde(rename = "widgets", default)]
     pub widgets: Vec<AnalyticsDashboardWidget>,
     #[serde(rename = "workspaceAssetRelationships", default)]
@@ -1362,7 +1360,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1442,7 +1440,7 @@ pub struct AnalyticsDashboardLayout {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<crate::Decimal>,
     #[serde(rename = "minWidth", default, skip_serializing_if = "Option::is_none")]
     pub min_width: Option<String>,
 }
@@ -1543,7 +1541,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1570,7 +1568,7 @@ pub struct AnalyticsDashboardPage {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub index: Option<f64>,
+    pub index: Option<i32>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "pageName", default, skip_serializing_if = "Option::is_none")]
@@ -1593,9 +1591,7 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "index",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2168,7 +2164,7 @@ pub struct AnalyticsMetricWidgetDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<crate::Decimal>,
 }
 /// The descriptor of [`AnalyticsMetricWidgetDef`].
 pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2222,7 +2218,7 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -2411,7 +2407,7 @@ pub struct AnalyticsVisualization {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<crate::Decimal>,
     #[serde(rename = "views", default)]
     pub views: Vec<AnalyticsVizViewDef>,
     #[serde(rename = "visualSpecification", default)]
@@ -2545,7 +2541,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -2628,7 +2624,7 @@ pub struct AnalyticsVizField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub hierarchy_level: Option<f64>,
+    pub hierarchy_level: Option<i32>,
     #[serde(
         rename = "hierarchyName",
         default,
@@ -2760,9 +2756,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "hierarchyLevel",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_name",
@@ -2871,7 +2865,7 @@ pub struct AnalyticsVizViewDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<crate::Decimal>,
     #[serde(
         rename = "viewSpecification",
         default,
@@ -2931,7 +2925,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -3730,7 +3724,7 @@ pub struct WaveAnalyticAssetCollectionItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sort_order: Option<f64>,
+    pub sort_order: Option<i32>,
 }
 /// The descriptor of [`WaveAnalyticAssetCollectionItem`].
 pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
@@ -3761,7 +3755,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
             wire_name: "sortOrder",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -3911,7 +3905,7 @@ pub struct WaveComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub date_version: Option<f64>,
+    pub date_version: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -3969,9 +3963,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "dateVersion",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4031,7 +4023,7 @@ pub struct WaveDashboard {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub date_version: Option<f64>,
+    pub date_version: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -4091,9 +4083,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "dateVersion",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4366,7 +4356,7 @@ pub struct WaveLens {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub date_version: Option<f64>,
+    pub date_version: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -4437,9 +4427,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "dateVersion",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4653,7 +4641,7 @@ pub struct WaveTemplateBundle {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub asset_version: Option<f64>,
+    pub asset_version: Option<crate::Decimal>,
     #[serde(
         rename = "description",
         default,
@@ -4701,7 +4689,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5026,9 +5014,9 @@ pub struct WaveXmdDate {
     )]
     pub description: Option<String>,
     #[serde(rename = "firstDayOfWeek", default)]
-    pub first_day_of_week: f64,
+    pub first_day_of_week: i32,
     #[serde(rename = "fiscalMonthOffset", default)]
-    pub fiscal_month_offset: f64,
+    pub fiscal_month_offset: i32,
     #[serde(
         rename = "isYearEndFiscalYear",
         default,
@@ -5046,7 +5034,7 @@ pub struct WaveXmdDate {
     )]
     pub show_in_explorer: Option<bool>,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
@@ -5227,18 +5215,14 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "firstDayOfWeek",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fiscal_month_offset",
                 wire_name: "fiscalMonthOffset",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_year_end_fiscal_year",
@@ -5272,9 +5256,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -5399,7 +5381,7 @@ pub struct WaveXmdDimension {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub show_details_default_field_index: Option<f64>,
+    pub show_details_default_field_index: Option<i32>,
     #[serde(
         rename = "showInExplorer",
         default,
@@ -5408,7 +5390,7 @@ pub struct WaveXmdDimension {
     )]
     pub show_in_explorer: Option<bool>,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
 }
 /// The descriptor of [`WaveXmdDimension`].
 pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5623,9 +5605,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "showDetailsDefaultFieldIndex",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_in_explorer",
@@ -5641,9 +5621,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5662,7 +5640,7 @@ pub struct WaveXmdDimensionCustomAction {
     #[serde(rename = "method", default, skip_serializing_if = "Option::is_none")]
     pub method: Option<String>,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
     #[serde(rename = "target", default, skip_serializing_if = "Option::is_none")]
     pub target: Option<String>,
     #[serde(rename = "tooltip", default, skip_serializing_if = "Option::is_none")]
@@ -5721,9 +5699,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target",
@@ -5768,7 +5744,7 @@ pub struct WaveXmdDimensionMember {
     #[serde(rename = "member", default)]
     pub member: String,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
 }
 /// The descriptor of [`WaveXmdDimensionMember`].
 pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5812,9 +5788,7 @@ pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5830,7 +5804,7 @@ pub struct WaveXmdDimensionSalesforceAction {
     #[serde(rename = "salesforceActionName", default)]
     pub salesforce_action_name: String,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
 }
 /// The descriptor of [`WaveXmdDimensionSalesforceAction`].
 pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
@@ -5861,7 +5835,7 @@ pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
             wire_name: "sortIndex",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -5879,7 +5853,7 @@ pub struct WaveXmdFormattingBin {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
 }
 /// The descriptor of [`WaveXmdFormattingBin`].
 pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5923,9 +5897,7 @@ pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5941,7 +5913,7 @@ pub struct WaveXmdFormattingPredicate {
     #[serde(rename = "operator", default)]
     pub operator: String,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
     #[serde(rename = "value", default)]
     pub value: String,
 }
@@ -5978,9 +5950,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::T
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -6009,7 +5979,7 @@ pub struct WaveXmdFormattingProperty {
     #[serde(rename = "referenceField", default)]
     pub reference_field: String,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
@@ -6064,9 +6034,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -6122,7 +6090,7 @@ pub struct WaveXmdMeasure {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub format_decimal_digits: Option<f64>,
+    pub format_decimal_digits: Option<i32>,
     #[serde(
         rename = "formatDecimalSeparator",
         default,
@@ -6166,7 +6134,7 @@ pub struct WaveXmdMeasure {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub format_unit_multiplier: Option<f64>,
+    pub format_unit_multiplier: Option<crate::Decimal>,
     #[serde(
         rename = "fullyQualifiedName",
         default,
@@ -6192,7 +6160,7 @@ pub struct WaveXmdMeasure {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub show_details_default_field_index: Option<f64>,
+    pub show_details_default_field_index: Option<i32>,
     #[serde(
         rename = "showInExplorer",
         default,
@@ -6201,7 +6169,7 @@ pub struct WaveXmdMeasure {
     )]
     pub show_in_explorer: Option<bool>,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
 }
 /// The descriptor of [`WaveXmdMeasure`].
 pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6281,9 +6249,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "formatDecimalDigits",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_decimal_separator",
@@ -6345,7 +6311,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -6398,9 +6364,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "showDetailsDefaultFieldIndex",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_in_explorer",
@@ -6416,9 +6380,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -6435,7 +6397,7 @@ pub struct WaveXmdOrganization {
     #[serde(rename = "organizationIdentifier", default)]
     pub organization_identifier: String,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
 }
 /// The descriptor of [`WaveXmdOrganization`].
 pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6479,9 +6441,7 @@ pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -6495,7 +6455,7 @@ pub struct WaveXmdRecordDisplayLookup {
     #[serde(rename = "recordDisplayField", default)]
     pub record_display_field: String,
     #[serde(rename = "sortIndex", default)]
-    pub sort_index: f64,
+    pub sort_index: i32,
 }
 /// The descriptor of [`WaveXmdRecordDisplayLookup`].
 pub(crate) static WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6521,9 +6481,7 @@ pub(crate) static WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR: crate::descriptor::
                 wire_name: "sortIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

@@ -199,7 +199,7 @@ pub struct RecordActionDefaultItem {
     #[serde(rename = "pinned", default)]
     pub pinned: PinnedAction,
     #[serde(rename = "position", default)]
-    pub position: f64,
+    pub position: i32,
     #[serde(rename = "type", default)]
     pub r#type: RecordActionType,
 }
@@ -254,9 +254,7 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "position",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -573,7 +571,7 @@ pub struct RecordActionRecommendation {
     #[serde(rename = "hasTitle", default)]
     pub has_title: bool,
     #[serde(rename = "maxDisplayRecommendations", default)]
-    pub max_display_recommendations: f64,
+    pub max_display_recommendations: i32,
     #[serde(rename = "shouldLaunchActionOnReject", default)]
     pub should_launch_action_on_reject: bool,
 }
@@ -637,9 +635,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "maxDisplayRecommendations",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_launch_action_on_reject",
@@ -667,7 +663,7 @@ pub struct RecordActionSelectableItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub frequent_action_sequence_nbr: Option<f64>,
+    pub frequent_action_sequence_nbr: Option<i32>,
     #[serde(
         rename = "isFrequentAction",
         default,
@@ -702,9 +698,7 @@ pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::T
                 wire_name: "frequentActionSequenceNbr",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_frequent_action",
@@ -959,7 +953,7 @@ pub struct RecordAggregationJoinCondition {
     #[serde(rename = "joinField", default)]
     pub join_field: String,
     #[serde(rename = "navigationSequenceNumber", default)]
-    pub navigation_sequence_number: f64,
+    pub navigation_sequence_number: i32,
     #[serde(rename = "relatedJoinField", default)]
     pub related_join_field: String,
     #[serde(rename = "relatedRecordAggregationObject", default)]
@@ -991,9 +985,7 @@ pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR: crate::descripto
                 wire_name: "navigationSequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_join_field",

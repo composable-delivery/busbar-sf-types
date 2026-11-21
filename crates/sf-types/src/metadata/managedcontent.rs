@@ -9,7 +9,7 @@ pub struct CMSConnectAsset {
     #[serde(rename = "assetType", default)]
     pub asset_type: String,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`CMSConnectAsset`].
 pub(crate) static CMS_CONNECT_ASSET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -44,9 +44,7 @@ pub(crate) static CMS_CONNECT_ASSET_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -144,7 +142,7 @@ pub struct CMSConnectResourceDefinition {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "options", default)]
-    pub options: f64,
+    pub options: i32,
     #[serde(rename = "payloadType", default)]
     pub payload_type: String,
     #[serde(
@@ -201,9 +199,7 @@ pub(crate) static CMS_CONNECT_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor:
                 wire_name: "options",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "payload_type",
@@ -366,7 +362,7 @@ pub struct CMSConnectSource {
     #[serde(rename = "rootPath", default, skip_serializing_if = "Option::is_none")]
     pub root_path: Option<String>,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
     #[serde(rename = "status", default)]
     pub status: CMSConnectionStatus,
     #[serde(rename = "type", default)]
@@ -512,9 +508,7 @@ pub(crate) static CMS_CONNECT_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1041,7 +1035,7 @@ pub struct ManagedTopic {
     #[serde(rename = "parentName", default)]
     pub parent_name: String,
     #[serde(rename = "position", default)]
-    pub position: f64,
+    pub position: i32,
     #[serde(rename = "topicDescription", default)]
     pub topic_description: String,
 }
@@ -1098,9 +1092,7 @@ pub(crate) static MANAGED_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "position",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "topic_description",

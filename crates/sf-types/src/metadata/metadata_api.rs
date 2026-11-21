@@ -162,9 +162,9 @@ pub struct CodeCoverageResult {
     #[serde(rename = "namespace", default, skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
     #[serde(rename = "numLocations", default)]
-    pub num_locations: f64,
+    pub num_locations: i32,
     #[serde(rename = "numLocationsNotCovered", default)]
-    pub num_locations_not_covered: f64,
+    pub num_locations_not_covered: i32,
     #[serde(rename = "soqlInfo", default)]
     pub soql_info: Vec<CodeLocation>,
     #[serde(rename = "soslInfo", default)]
@@ -250,18 +250,14 @@ pub(crate) static CODE_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "numLocations",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "num_locations_not_covered",
                 wire_name: "numLocationsNotCovered",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "soql_info",
@@ -363,13 +359,13 @@ impl crate::descriptor::Described for CodeCoverageWarning {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CodeLocation {
     #[serde(rename = "column", default)]
-    pub column: f64,
+    pub column: i32,
     #[serde(rename = "line", default)]
-    pub line: f64,
+    pub line: i32,
     #[serde(rename = "numExecutions", default)]
-    pub num_executions: f64,
+    pub num_executions: i32,
     #[serde(rename = "time", default)]
-    pub time: f64,
+    pub time: crate::Decimal,
 }
 /// The descriptor of [`CodeLocation`].
 pub(crate) static CODE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -386,27 +382,21 @@ pub(crate) static CODE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "column",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "line",
                 wire_name: "line",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "num_executions",
                 wire_name: "numExecutions",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time",
@@ -414,7 +404,7 @@ pub(crate) static CODE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -633,7 +623,7 @@ pub struct DeployMessage {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub column_number: Option<f64>,
+    pub column_number: Option<i32>,
     #[serde(
         rename = "componentType",
         default,
@@ -658,7 +648,7 @@ pub struct DeployMessage {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub line_number: Option<f64>,
+    pub line_number: Option<i32>,
     #[serde(rename = "problem", default, skip_serializing_if = "Option::is_none")]
     pub problem: Option<String>,
     #[serde(
@@ -695,9 +685,7 @@ pub(crate) static DEPLOY_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "columnNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -767,9 +755,7 @@ pub(crate) static DEPLOY_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "lineNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "problem",
@@ -927,24 +913,24 @@ pub struct DeployResult {
     #[serde(rename = "notifications", default)]
     pub notifications: Vec<DeployNotification>,
     #[serde(rename = "numberComponentErrors", default)]
-    pub number_component_errors: f64,
+    pub number_component_errors: i32,
     #[serde(rename = "numberComponentsDeployed", default)]
-    pub number_components_deployed: f64,
+    pub number_components_deployed: i32,
     #[serde(rename = "numberComponentsTotal", default)]
-    pub number_components_total: f64,
+    pub number_components_total: i32,
     #[serde(
         rename = "numberFiles",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub number_files: Option<f64>,
+    pub number_files: Option<i32>,
     #[serde(rename = "numberTestErrors", default)]
-    pub number_test_errors: f64,
+    pub number_test_errors: i32,
     #[serde(rename = "numberTestsCompleted", default)]
-    pub number_tests_completed: f64,
+    pub number_tests_completed: i32,
     #[serde(rename = "numberTestsTotal", default)]
-    pub number_tests_total: f64,
+    pub number_tests_total: i32,
     #[serde(rename = "rollbackOnError", default)]
     pub rollback_on_error: bool,
     #[serde(rename = "runTestsEnabled", default)]
@@ -967,7 +953,7 @@ pub struct DeployResult {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub zip_size: Option<f64>,
+    pub zip_size: Option<i64>,
 }
 /// The descriptor of [`DeployResult`].
 pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1128,63 +1114,49 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "numberComponentErrors",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_components_deployed",
                 wire_name: "numberComponentsDeployed",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_components_total",
                 wire_name: "numberComponentsTotal",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_files",
                 wire_name: "numberFiles",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_test_errors",
                 wire_name: "numberTestErrors",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_tests_completed",
                 wire_name: "numberTestsCompleted",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_tests_total",
                 wire_name: "numberTestsTotal",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rollback_on_error",
@@ -1245,9 +1217,7 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "zipSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Long),
             },
         ],
     };
@@ -3923,9 +3893,9 @@ pub struct FlowCoverageResult {
     )]
     pub flow_namespace: Option<String>,
     #[serde(rename = "numElements", default)]
-    pub num_elements: f64,
+    pub num_elements: i32,
     #[serde(rename = "numElementsNotCovered", default)]
-    pub num_elements_not_covered: f64,
+    pub num_elements_not_covered: i32,
     #[serde(rename = "processType", default)]
     pub process_type: crate::common::FlowProcessType,
 }
@@ -3980,18 +3950,14 @@ pub(crate) static FLOW_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "numElements",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "num_elements_not_covered",
                 wire_name: "numElementsNotCovered",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -4415,7 +4381,7 @@ impl crate::descriptor::Described for RetrieveMessage {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RetrieveRequest {
     #[serde(rename = "apiVersion", default)]
-    pub api_version: f64,
+    pub api_version: crate::Decimal,
     #[serde(rename = "packageNames", default)]
     pub package_names: Vec<String>,
     #[serde(rename = "rootTypesWithDependencies", default)]
@@ -4447,7 +4413,7 @@ pub(crate) static RETRIEVE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4689,7 +4655,7 @@ pub struct RunTestFailure {
     )]
     pub test_category: Option<String>,
     #[serde(rename = "time", default)]
-    pub time: f64,
+    pub time: crate::Decimal,
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
@@ -4790,7 +4756,7 @@ pub(crate) static RUN_TEST_FAILURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4832,7 +4798,7 @@ pub struct RunTestSuccess {
     )]
     pub test_category: Option<String>,
     #[serde(rename = "time", default)]
-    pub time: f64,
+    pub time: crate::Decimal,
 }
 /// The descriptor of [`RunTestSuccess`].
 pub(crate) static RUN_TEST_SUCCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4904,7 +4870,7 @@ pub(crate) static RUN_TEST_SUCCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -4928,13 +4894,13 @@ pub struct RunTestsResult {
     #[serde(rename = "flowCoverageWarnings", default)]
     pub flow_coverage_warnings: Vec<FlowCoverageWarning>,
     #[serde(rename = "numFailures", default)]
-    pub num_failures: f64,
+    pub num_failures: i32,
     #[serde(rename = "numTestsRun", default)]
-    pub num_tests_run: f64,
+    pub num_tests_run: i32,
     #[serde(rename = "successes", default)]
     pub successes: Vec<RunTestSuccess>,
     #[serde(rename = "totalTime", default)]
-    pub total_time: f64,
+    pub total_time: crate::Decimal,
 }
 /// The descriptor of [`RunTestsResult`].
 pub(crate) static RUN_TESTS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5005,18 +4971,14 @@ pub(crate) static RUN_TESTS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "numFailures",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "num_tests_run",
                 wire_name: "numTestsRun",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "successes",
@@ -5033,7 +4995,7 @@ pub(crate) static RUN_TESTS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -6460,7 +6422,7 @@ pub struct ValueTypeField {
     #[serde(rename = "isNameField", default)]
     pub is_name_field: bool,
     #[serde(rename = "minOccurs", default)]
-    pub min_occurs: f64,
+    pub min_occurs: i32,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "picklistValues", default)]
@@ -6521,9 +6483,7 @@ pub(crate) static VALUE_TYPE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "minOccurs",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",

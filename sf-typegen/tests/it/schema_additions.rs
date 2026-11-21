@@ -8,6 +8,7 @@ use sf_typegen::schema_additions::{
     Comparison, Disagreement, Element, NumericKind, Redeclared, SchemaAdditions,
     SchemaAdditionsCommand, Source, Wsdl, WsdlReadError, WsdlUnion,
 };
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 const FIRST: &str = "first file";
@@ -328,9 +329,9 @@ fn an_element_with_a_different_type_or_cardinality_is_reported_and_not_written()
             },
             Disagreement::ElementCardinality {
                 owner: "Widget".to_owned(),
-                element: "sku".to_owned(),
-                declared_list: false,
-                wsdl_list: true,
+                element: "labels".to_owned(),
+                declared_list: true,
+                wsdl_list: false,
             },
         ]
     );
@@ -339,10 +340,36 @@ fn an_element_with_a_different_type_or_cardinality_is_reported_and_not_written()
         .elements
         .values()
         .flatten()
-        .all(|e| e.name != "name" && e.name != "sku"));
+        .all(|e| e.name != "name" && e.name != "labels"));
     let text = comparison.to_string();
     assert!(text.contains("Part.name: the declarations have string, the WSDL has xsd:boolean"));
-    assert!(text.contains("Widget.sku: the declarations have one value, the WSDL has a list"));
+    assert!(text.contains("Widget.labels: the declarations have a list, the WSDL has one value"));
+}
+
+#[test]
+fn an_element_declared_as_one_value_that_the_wsdl_has_as_a_list_is_written_under_lists() {
+    let comparison = compare(&[("first.wsdl", FIRST)]);
+    assert_eq!(
+        comparison.additions.lists,
+        BTreeMap::from([("Widget".to_owned(), BTreeSet::from(["sku".to_owned()]))])
+    );
+    assert!(comparison
+        .disagreements
+        .iter()
+        .all(|disagreement| !matches!(
+            disagreement,
+            Disagreement::ElementCardinality { element, .. } if element == "sku"
+        )));
+    assert!(comparison
+        .to_string()
+        .contains("lists: 1 types, 1 elements"));
+    let json = comparison
+        .additions
+        .to_json()
+        .expect("the additions serialize");
+    assert!(json.contains("\"lists\""), "{json}");
+    let read_back = SchemaAdditions::from_json(&json).expect("the file reads back");
+    assert_eq!(read_back.lists, comparison.additions.lists);
 }
 
 #[test]

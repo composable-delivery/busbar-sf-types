@@ -1701,7 +1701,7 @@ pub struct ContextDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub context_ttl: Option<f64>,
+    pub context_ttl: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -1820,9 +1820,7 @@ pub(crate) static CONTEXT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "contextTtl",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2166,7 +2164,7 @@ pub struct ContextDefinitionVersion {
     #[serde(rename = "startDate", default)]
     pub start_date: String,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: i32,
 }
 /// The descriptor of [`ContextDefinitionVersion`].
 pub(crate) static CONTEXT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2264,9 +2262,7 @@ pub(crate) static CONTEXT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "versionNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -3287,7 +3283,7 @@ pub struct EnablementMeasureFilterDefinition {
     #[serde(rename = "operator", default)]
     pub operator: EnablementFilterOperator,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
 }
 /// The descriptor of [`EnablementMeasureFilterDefinition`].
 pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
@@ -3327,7 +3323,7 @@ pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
             wire_name: "sequenceNumber",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -3667,7 +3663,7 @@ pub struct EnablementProgramSection {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(rename = "tasks", default, skip_serializing_if = "Option::is_none")]
     pub tasks: Option<Vec<EnablementProgramTask>>,
 }
@@ -3704,9 +3700,7 @@ pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tasks",
@@ -3733,7 +3727,7 @@ pub struct EnablementProgramTask {
     )]
     pub custom_sub_category_name: Option<String>,
     #[serde(rename = "day", default)]
-    pub day: f64,
+    pub day: i32,
     #[serde(rename = "description", default)]
     pub description: String,
     #[serde(rename = "developerName", default)]
@@ -3745,7 +3739,7 @@ pub struct EnablementProgramTask {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(rename = "taskCategory", default)]
     pub task_category: ProgramTaskDefCategory,
     #[serde(rename = "taskSubCategory", default)]
@@ -3775,9 +3769,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "day",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3829,9 +3821,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "task_category",
@@ -4055,7 +4045,7 @@ pub struct EnablementProgramTaskFeedbackContent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub invitee_count: Option<f64>,
+    pub invitee_count: Option<i32>,
     #[serde(
         rename = "promptTemplate",
         default,
@@ -4086,7 +4076,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
             wire_name: "inviteeCount",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_template",
@@ -4139,21 +4129,21 @@ pub struct EnablementProgramTaskMilestone {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub milestone_target: Option<f64>,
+    pub milestone_target: Option<crate::Decimal>,
     #[serde(
         rename = "minimumSampleSize",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub minimum_sample_size: Option<f64>,
+    pub minimum_sample_size: Option<i32>,
     #[serde(
         rename = "startDay",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub start_day: Option<f64>,
+    pub start_day: Option<i32>,
 }
 /// The descriptor of [`EnablementProgramTaskMilestone`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4198,7 +4188,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4206,18 +4196,14 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                 wire_name: "minimumSampleSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_day",
                 wire_name: "startDay",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4236,7 +4222,7 @@ pub struct EnablementProgramTaskMilestoneMeasure {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
 }
 /// The descriptor of [`EnablementProgramTaskMilestoneMeasure`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR:
@@ -4260,7 +4246,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR:
             wire_name: "sequenceNumber",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };

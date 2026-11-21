@@ -4820,9 +4820,9 @@ impl crate::traits::JsonSerializable for PackageUploadRequest {}
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageVersion {
     #[serde(rename = "majorNumber", default)]
-    pub major_number: f64,
+    pub major_number: i32,
     #[serde(rename = "minorNumber", default)]
-    pub minor_number: f64,
+    pub minor_number: i32,
     #[serde(rename = "namespace", default, skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
     #[serde(rename = "packageId", default, skip_serializing_if = "Option::is_none")]
@@ -4843,18 +4843,14 @@ pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "majorNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_number",
                 wire_name: "minorNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "namespace",

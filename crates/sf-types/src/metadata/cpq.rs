@@ -224,7 +224,7 @@ pub struct PriceRule {
     #[serde(rename = "priceRuleExecutionStages", default)]
     pub price_rule_execution_stages: Vec<PriceRuleExecutionStage>,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(rename = "status", default)]
     pub status: RuleStatus,
 }
@@ -326,9 +326,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -362,7 +360,7 @@ pub struct PriceRuleAction {
     #[serde(rename = "priceRuleActionItems", default)]
     pub price_rule_action_items: Vec<PriceRuleActionItem>,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(
         rename = "targetObject",
         default,
@@ -405,9 +403,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -442,7 +438,7 @@ pub struct PriceRuleActionItem {
     #[serde(rename = "fieldValueType", default)]
     pub field_value_type: InputValueType,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
 }
 /// The descriptor of [`PriceRuleActionItem`].
 pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -486,9 +482,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -545,7 +539,7 @@ pub struct PriceRuleCondition {
     #[serde(rename = "scope", default)]
     pub scope: ConditionType,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
 }
@@ -645,9 +639,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -684,7 +676,7 @@ pub struct PriceRuleConditionFilter {
     #[serde(rename = "operator", default)]
     pub operator: ConditionFilterOperator,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(rename = "variable", default, skip_serializing_if = "Option::is_none")]
     pub variable: Option<String>,
 }
@@ -739,9 +731,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variable",

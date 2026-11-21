@@ -334,7 +334,7 @@ pub struct ApprovalProcess {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub process_order: Option<f64>,
+    pub process_order: Option<i32>,
     #[serde(
         rename = "recallActions",
         default,
@@ -530,9 +530,7 @@ pub(crate) static APPROVAL_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "processOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recall_actions",
@@ -1509,7 +1507,7 @@ pub struct DuplicateRule {
     #[serde(rename = "securityOption", default)]
     pub security_option: DupeSecurityOptionType,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`DuplicateRule`].
 pub(crate) static DUPLICATE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1636,9 +1634,7 @@ pub(crate) static DUPLICATE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1713,7 +1709,7 @@ pub struct DuplicateRuleFilterItem {
     )]
     pub value_field: Option<String>,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
     #[serde(rename = "table", default)]
     pub table: String,
 }
@@ -1770,9 +1766,7 @@ pub(crate) static DUPLICATE_RULE_FILTER_ITEM_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "table",
@@ -1874,7 +1868,7 @@ pub struct EscalationAction {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub minutes_to_escalation: Option<f64>,
+    pub minutes_to_escalation: Option<i32>,
     #[serde(
         rename = "notifyCaseOwner",
         default,
@@ -1935,9 +1929,7 @@ pub(crate) static ESCALATION_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "minutesToEscalation",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notify_case_owner",
@@ -2187,7 +2179,7 @@ pub struct FieldMappingField {
     #[serde(rename = "dataServiceObjectName", default)]
     pub data_service_object_name: String,
     #[serde(rename = "priority", default)]
-    pub priority: f64,
+    pub priority: i32,
 }
 /// The descriptor of [`FieldMappingField`].
 pub(crate) static FIELD_MAPPING_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2222,9 +2214,7 @@ pub(crate) static FIELD_MAPPING_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4420,7 +4410,7 @@ pub struct WorkflowOutboundMessage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "apiVersion", default)]
-    pub api_version: f64,
+    pub api_version: crate::Decimal,
     #[serde(
         rename = "description",
         default,
@@ -4472,7 +4462,7 @@ pub(crate) static WORKFLOW_OUTBOUND_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4823,7 +4813,7 @@ pub struct WorkflowTask {
     )]
     pub description: Option<String>,
     #[serde(rename = "dueDateOffset", default)]
-    pub due_date_offset: f64,
+    pub due_date_offset: i32,
     #[serde(rename = "notifyAssignee", default)]
     pub notify_assignee: bool,
     #[serde(
@@ -4892,9 +4882,7 @@ pub(crate) static WORKFLOW_TASK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "dueDateOffset",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notify_assignee",

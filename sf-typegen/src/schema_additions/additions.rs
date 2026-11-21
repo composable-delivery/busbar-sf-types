@@ -1,7 +1,7 @@
 //! [`SchemaAdditions`]: the file that holds what the declarations lack.
 
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// The namespace of the XML Schema built-in types.
 pub(super) const XSD_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema";
@@ -55,6 +55,9 @@ pub struct SchemaAdditions {
     /// For each element the declarations have as `number`, its numeric kind, by type name and
     /// element name.
     pub numbers: BTreeMap<String, BTreeMap<String, NumericKind>>,
+    /// For each element the declarations have as one value and the WSDL has as a list, the
+    /// element names, by type name, in ascending order.
+    pub lists: BTreeMap<String, BTreeSet<String>>,
     /// Every type name that an element in [`types`](Self::types) or
     /// [`elements`](Self::elements) has as its type, and that no WSDL file read declares, in
     /// ascending order. The element is written with that name.
@@ -146,6 +149,7 @@ impl Default for SchemaAdditions {
             enums: BTreeMap::new(),
             enum_values: BTreeMap::new(),
             numbers: BTreeMap::new(),
+            lists: BTreeMap::new(),
             undeclared: Vec::new(),
         }
     }

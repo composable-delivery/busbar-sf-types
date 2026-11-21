@@ -150,7 +150,7 @@ pub struct Bot {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub session_timeout: Option<f64>,
+    pub session_timeout: Option<i32>,
     #[serde(
         rename = "type",
         default,
@@ -320,9 +320,7 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "sessionTimeout",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1088,7 +1086,7 @@ pub struct BotVersion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub intent_threshold: Option<f64>,
+    pub intent_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "intentV3Enabled",
         default,
@@ -1131,7 +1129,7 @@ pub struct BotVersion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub response_delay_milliseconds: Option<f64>,
+    pub response_delay_milliseconds: Option<i32>,
     #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
     pub role: Option<String>,
     #[serde(
@@ -1341,7 +1339,7 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1403,9 +1401,7 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "responseDelayMilliseconds",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role",

@@ -265,7 +265,7 @@ pub struct FinancialAppUiTabConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_order: Option<f64>,
+    pub display_order: Option<i32>,
     #[serde(rename = "tabLevel", default)]
     pub tab_level: FinancialAppTabLevel,
     #[serde(rename = "tabType", default)]
@@ -304,9 +304,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_level",
@@ -349,7 +347,7 @@ pub struct FinancialAppUiTabCpntConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_order: Option<f64>,
+    pub display_order: Option<i32>,
     #[serde(
         rename = "isVisible",
         default,
@@ -391,9 +389,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_visible",

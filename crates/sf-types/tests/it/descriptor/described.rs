@@ -62,11 +62,13 @@ fn assert_fields_agree_with_serde<T: Described + Serialize + DeserializeOwned>(d
         };
         for item in items {
             let agrees = match field.target() {
-                FieldTarget::Scalar(ScalarKind::String | ScalarKind::DateOrTimestamp) => {
-                    item.is_string()
-                }
+                FieldTarget::Scalar(
+                    ScalarKind::String | ScalarKind::DateOrTimestamp | ScalarKind::Decimal,
+                ) => item.is_string(),
                 FieldTarget::Scalar(ScalarKind::Boolean) => item.is_boolean(),
-                FieldTarget::Scalar(ScalarKind::Number) => item.is_number(),
+                FieldTarget::Scalar(ScalarKind::Number | ScalarKind::Int | ScalarKind::Long) => {
+                    item.is_number()
+                }
                 FieldTarget::Scalar(other) => {
                     panic!("{at}: the scalar kind {other:?} is new and needs a case here")
                 }

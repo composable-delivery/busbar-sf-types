@@ -357,7 +357,7 @@ pub struct LifeSciConfigFieldValue {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub integer_value: Option<f64>,
+    pub integer_value: Option<i32>,
     #[serde(
         rename = "longTextValue",
         default,
@@ -370,7 +370,7 @@ pub struct LifeSciConfigFieldValue {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub number_value: Option<f64>,
+    pub number_value: Option<crate::Decimal>,
     #[serde(
         rename = "objectValue",
         default,
@@ -463,9 +463,7 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "integerValue",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "long_text_value",
@@ -482,7 +480,7 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {

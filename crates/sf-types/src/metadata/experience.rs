@@ -161,7 +161,7 @@ pub struct ChatterAnswersReputationLevel {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default)]
-    pub value: f64,
+    pub value: i32,
 }
 /// The descriptor of [`ChatterAnswersReputationLevel`].
 pub(crate) static CHATTER_ANSWERS_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -187,9 +187,7 @@ pub(crate) static CHATTER_ANSWERS_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor
                 wire_name: "value",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -600,7 +598,7 @@ pub struct CommunityTemplateBundleInfo {
     #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
     pub image: Option<String>,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
     #[serde(rename = "title", default)]
     pub title: String,
     #[serde(rename = "type", default)]
@@ -639,9 +637,7 @@ pub(crate) static COMMUNITY_TEMPLATE_BUNDLE_INFO_DESCRIPTOR: crate::descriptor::
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -946,7 +942,7 @@ pub struct CommunityThemeBundleInfo {
     #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
     pub image: Option<String>,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
     #[serde(rename = "title", default)]
     pub title: String,
     #[serde(rename = "type", default)]
@@ -987,9 +983,7 @@ pub(crate) static COMMUNITY_THEME_BUNDLE_INFO_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -2410,7 +2404,7 @@ pub struct IdeaReputationLevel {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default)]
-    pub value: f64,
+    pub value: i32,
 }
 /// The descriptor of [`IdeaReputationLevel`].
 pub(crate) static IDEA_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2436,9 +2430,7 @@ pub(crate) static IDEA_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "value",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2617,7 +2609,7 @@ pub struct ModerationRule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub action_limit: Option<f64>,
+    pub action_limit: Option<i32>,
     #[serde(rename = "active", default)]
     pub active: bool,
     #[serde(
@@ -2636,7 +2628,7 @@ pub struct ModerationRule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub notify_limit: Option<f64>,
+    pub notify_limit: Option<i32>,
     #[serde(
         rename = "timePeriod",
         default,
@@ -2695,9 +2687,7 @@ pub(crate) static MODERATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "actionLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -2740,9 +2730,7 @@ pub(crate) static MODERATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "notifyLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_period",
@@ -3167,7 +3155,7 @@ pub struct Network {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_file_size_kb: Option<f64>,
+    pub max_file_size_kb: Option<i32>,
     #[serde(
         rename = "navigationLinkSet",
         default,
@@ -3750,9 +3738,7 @@ pub(crate) static NETWORK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "maxFileSizeKb",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "navigation_link_set",
@@ -4109,14 +4095,14 @@ pub struct NetworkAuthApiSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_password_reset_attempts: Option<f64>,
+    pub max_password_reset_attempts: Option<i32>,
     #[serde(
         rename = "recaptchaScoreThreshold",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub recaptcha_score_threshold: Option<f64>,
+    pub recaptcha_score_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "recaptchaSecretKey",
         default,
@@ -4319,9 +4305,7 @@ pub(crate) static NETWORK_AUTH_API_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "maxPasswordResetAttempts",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recaptcha_score_threshold",
@@ -4329,7 +4313,7 @@ pub(crate) static NETWORK_AUTH_API_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5250,7 +5234,7 @@ pub struct ReputationLevel {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "lowerThreshold", default)]
-    pub lower_threshold: f64,
+    pub lower_threshold: crate::Decimal,
 }
 /// The descriptor of [`ReputationLevel`].
 pub(crate) static REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5286,7 +5270,7 @@ pub(crate) static REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -5370,7 +5354,7 @@ pub struct ReputationPointsRule {
     #[serde(rename = "eventType", default)]
     pub event_type: String,
     #[serde(rename = "points", default)]
-    pub points: f64,
+    pub points: i32,
 }
 /// The descriptor of [`ReputationPointsRule`].
 pub(crate) static REPUTATION_POINTS_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5396,9 +5380,7 @@ pub(crate) static REPUTATION_POINTS_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "points",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5487,7 +5469,7 @@ pub struct ScheduledRecommendationDetail {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub rank: Option<f64>,
+    pub rank: Option<i32>,
     #[serde(
         rename = "recommendationAudience",
         default,
@@ -5528,9 +5510,7 @@ pub(crate) static SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR: crate::descriptor:
                 wire_name: "rank",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recommendation_audience",
@@ -5559,7 +5539,7 @@ pub struct SelfSvcPortalTopic {
     )]
     pub description: Option<String>,
     #[serde(rename = "displayOrder", default)]
-    pub display_order: f64,
+    pub display_order: i32,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,
     #[serde(rename = "isHomePage", default)]
@@ -5610,9 +5590,7 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -5699,7 +5677,7 @@ pub struct SelfSvcPortalTopicItem {
     )]
     pub description: Option<String>,
     #[serde(rename = "itemDisplayOrder", default)]
-    pub item_display_order: f64,
+    pub item_display_order: i32,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(
@@ -5733,9 +5711,7 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_ITEM_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "itemDisplayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",

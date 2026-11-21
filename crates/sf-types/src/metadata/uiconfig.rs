@@ -391,7 +391,7 @@ pub struct UIObjectRelationFieldConfig {
     #[serde(rename = "queryText", default)]
     pub query_text: String,
     #[serde(rename = "rowOrder", default)]
-    pub row_order: f64,
+    pub row_order: i32,
 }
 /// The descriptor of [`UIObjectRelationFieldConfig`].
 pub(crate) static UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -426,9 +426,7 @@ pub(crate) static UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR: crate::descriptor:
                 wire_name: "rowOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -444,7 +442,7 @@ pub struct UiFormatSpecification {
     #[serde(rename = "formatType", default)]
     pub format_type: FormatType,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
     #[serde(
         rename = "visibilityRule",
         default,
@@ -485,9 +483,7 @@ pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility_rule",

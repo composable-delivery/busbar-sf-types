@@ -625,7 +625,7 @@ pub struct StrategyNodeAiLoad {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "acceptanceLabel", default)]
     pub acceptance_label: String,
     #[serde(rename = "actionReference", default)]
@@ -696,9 +696,7 @@ pub(crate) static STRATEGY_NODE_AI_LOAD_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "acceptance_label",
@@ -781,7 +779,7 @@ pub struct StrategyNodeAiSort {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
 }
 /// The descriptor of [`StrategyNodeAiSort`].
 pub(crate) static STRATEGY_NODE_AI_SORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -836,9 +834,7 @@ pub(crate) static STRATEGY_NODE_AI_SORT_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -934,7 +930,7 @@ pub struct StrategyNodeExclusive {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
 }
 /// The descriptor of [`StrategyNodeExclusive`].
 pub(crate) static STRATEGY_NODE_EXCLUSIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -989,9 +985,7 @@ pub(crate) static STRATEGY_NODE_EXCLUSIVE_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1020,7 +1014,7 @@ pub struct StrategyNodeFilter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "expression", default)]
     pub expression: String,
 }
@@ -1077,9 +1071,7 @@ pub(crate) static STRATEGY_NODE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression",
@@ -1116,7 +1108,7 @@ pub struct StrategyNodeIf {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "childNodeExpression", default)]
     pub child_node_expression: Vec<IfExpression>,
     #[serde(
@@ -1180,9 +1172,7 @@ pub(crate) static STRATEGY_NODE_IF_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "child_node_expression",
@@ -1228,7 +1218,7 @@ pub struct StrategyNodeInvocableAction {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "action", default)]
     pub action: String,
     #[serde(rename = "argument", default)]
@@ -1291,9 +1281,7 @@ pub(crate) static STRATEGY_NODE_INVOCABLE_ACTION_DESCRIPTOR: crate::descriptor::
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action",
@@ -1400,7 +1388,7 @@ pub struct StrategyNodeMap {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "mapExpression", default)]
     pub map_expression: Vec<MapExpression>,
 }
@@ -1457,9 +1445,7 @@ pub(crate) static STRATEGY_NODE_MAP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "map_expression",
@@ -1496,7 +1482,7 @@ pub struct StrategyNodeRecommendationLimit {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(
         rename = "filterMode",
         default,
@@ -1509,14 +1495,14 @@ pub struct StrategyNodeRecommendationLimit {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub lookback_duration: Option<f64>,
+    pub lookback_duration: Option<i32>,
     #[serde(
         rename = "maxRecommendationCount",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_recommendation_count: Option<f64>,
+    pub max_recommendation_count: Option<i32>,
 }
 /// The descriptor of [`StrategyNodeRecommendationLimit`].
 pub(crate) static STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1571,9 +1557,7 @@ pub(crate) static STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR: crate::descript
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_mode",
@@ -1589,18 +1573,14 @@ pub(crate) static STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR: crate::descript
                 wire_name: "lookbackDuration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_recommendation_count",
                 wire_name: "maxRecommendationCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1629,7 +1609,7 @@ pub struct StrategyNodeRecommendationLoad {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "condition", default)]
     pub condition: Vec<RecommendationLoadCondition>,
     #[serde(
@@ -1696,9 +1676,7 @@ pub(crate) static STRATEGY_NODE_RECOMMENDATION_LOAD_DESCRIPTOR: crate::descripto
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition",
@@ -1763,7 +1741,7 @@ pub struct StrategyNodeSort {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "field", default)]
     pub field: Vec<StrategyNodeSortField>,
 }
@@ -1820,9 +1798,7 @@ pub(crate) static STRATEGY_NODE_SORT_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -1922,7 +1898,7 @@ pub struct StrategyNodeUnion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
 }
 /// The descriptor of [`StrategyNodeUnion`].
 pub(crate) static STRATEGY_NODE_UNION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1977,9 +1953,7 @@ pub(crate) static STRATEGY_NODE_UNION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2007,7 +1981,7 @@ pub struct StrategyNodeUnionBase {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
 }
 /// The descriptor of [`StrategyNodeUnionBase`].
 pub(crate) static STRATEGY_NODE_UNION_BASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2062,9 +2036,7 @@ pub(crate) static STRATEGY_NODE_UNION_BASE_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

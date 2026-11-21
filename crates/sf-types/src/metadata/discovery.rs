@@ -16,7 +16,7 @@ pub struct DiscoveryAIModel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub classification_threshold: Option<f64>,
+    pub classification_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "description",
         default,
@@ -91,7 +91,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -300,7 +300,7 @@ pub struct DiscoveryDeployedModel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub classification_threshold: Option<f64>,
+    pub classification_threshold: Option<crate::Decimal>,
     #[serde(rename = "fieldMappings", default)]
     pub field_mappings: Vec<DiscoveryFieldMap>,
     #[serde(rename = "filters", default)]
@@ -346,7 +346,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1362,7 +1362,7 @@ pub struct DiscoveryStory {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub classification_threshold: Option<f64>,
+    pub classification_threshold: Option<crate::Decimal>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "outcome", default)]
@@ -1432,7 +1432,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {

@@ -67,6 +67,7 @@
     "ActionPlanTemplateItem": "quick_actions",
     "ActionPlanTemplateItemDependency": "quick_actions",
     "ActionPlanTemplateItemValue": "quick_actions",
+    "ActionPlanTemplateType": "quick_actions",
     "ActionSubtype": "uncategorized",
     "ActionTaskAssignedToTypes": "common_enums",
     "ActionableListDatasetColumn": "uncategorized",
@@ -724,6 +725,7 @@
     "ContextNodeAttrDictionary": "activation",
     "ContextNodeMapping": "activation",
     "ContextRuleStatus": "activation",
+    "ContextRuleUsageType": "activation",
     "ContextTag": "activation",
     "ContextTfrmSourceType": "activation",
     "ContractSettings": "settings",
@@ -2392,6 +2394,7 @@
     "PkgBundleVersionCreateReq": "uncategorized",
     "PkgBundleVersionInstallReq": "uncategorized",
     "PkgBundleVersionInstallReqResult": "uncategorized",
+    "PlanUsageType": "uncategorized",
     "PlannerAttrMappingType": "uncategorized",
     "PlannerFunctionInvocableTargetType": "uncategorized",
     "PlannerType": "uncategorized",
@@ -5138,6 +5141,11 @@
     },
     {
       "relationship": "Contains",
+      "source": "ActionPlanTemplate",
+      "target": "ActionPlanTemplateType"
+    },
+    {
+      "relationship": "Contains",
       "source": "ActionPlanTemplateItem",
       "target": "ActionPlanTemplateItemValue"
     },
@@ -6265,6 +6273,11 @@
       "relationship": "Contains",
       "source": "ApiSchemaTypes",
       "target": "ActionLinkExecutionsAllowed"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ApiSchemaTypes",
+      "target": "ActionPlanTemplateType"
     },
     {
       "relationship": "Contains",
@@ -9349,6 +9362,11 @@
     {
       "relationship": "Contains",
       "source": "ApiSchemaTypes",
+      "target": "PlanUsageType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ApiSchemaTypes",
       "target": "OutboundConnPropertyName"
     },
     {
@@ -9735,6 +9753,11 @@
       "relationship": "Contains",
       "source": "ApiSchemaTypes",
       "target": "ExecutionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ApiSchemaTypes",
+      "target": "ContextRuleUsageType"
     },
     {
       "relationship": "Contains",
@@ -32592,6 +32615,11 @@
       "target": "Metadata"
     },
     {
+      "relationship": "Contains",
+      "source": "OrchestrationPlanCtxMapping",
+      "target": "PlanUsageType"
+    },
+    {
       "relationship": "Extends",
       "source": "OrderManagementSettings",
       "target": "Metadata"
@@ -34820,6 +34848,11 @@
       "relationship": "Contains",
       "source": "RuleLibraryDefinition",
       "target": "RulesetDefinition"
+    },
+    {
+      "relationship": "Contains",
+      "source": "RuleLibraryDefinition",
+      "target": "ContextRuleUsageType"
     },
     {
       "relationship": "Contains",
@@ -37511,6 +37544,7 @@
     "ActionPlanTemplateItem",
     "ActionPlanTemplateItemDependency",
     "ActionPlanTemplateItemValue",
+    "ActionPlanTemplateType",
     "ActionSubtype",
     "ActionTaskAssignedToTypes",
     "ActionableListDatasetColumn",
@@ -38164,6 +38198,7 @@
     "ContextNodeAttrDictionary",
     "ContextNodeMapping",
     "ContextRuleStatus",
+    "ContextRuleUsageType",
     "ContextTag",
     "ContextTfrmSourceType",
     "ContractSettings",
@@ -39813,6 +39848,7 @@
     "PkgBundleVersionCreateReq",
     "PkgBundleVersionInstallReq",
     "PkgBundleVersionInstallReqResult",
+    "PlanUsageType",
     "PlannerAttrMappingType",
     "PlannerFunctionInvocableTargetType",
     "PlannerType",

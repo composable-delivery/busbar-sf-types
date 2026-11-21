@@ -217,11 +217,6 @@ fn summarize(generation: &Generation) {
             child.name, child.parent, child.reason
         );
     }
-    println!(
-        "{} added enumerations skipped, their names being declared scalar aliases: {:?}",
-        generation.skipped_enums.len(),
-        generation.skipped_enums
-    );
     let merged: Vec<&String> = generation
         .features
         .keys()

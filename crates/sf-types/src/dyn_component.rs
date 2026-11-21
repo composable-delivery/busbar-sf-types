@@ -32,7 +32,7 @@
 //! let component = parse_component("ApexClass", xml)?;
 //! assert_eq!(component.descriptor().salesforce_name(), Some("ApexClass"));
 //! let class = component.as_any().downcast_ref::<ApexClass>().expect("an ApexClass");
-//! assert_eq!(class.api_version, 66.0);
+//! assert_eq!(class.api_version, "66.0".parse().expect("a decimal"));
 //! # }
 //! # Ok::<(), busbar_sf_types::dyn_component::ParseComponentError>(())
 //! ```

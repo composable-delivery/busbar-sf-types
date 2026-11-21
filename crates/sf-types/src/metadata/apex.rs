@@ -9,7 +9,7 @@ pub struct ApexClass {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
     #[serde(rename = "apiVersion", default)]
-    pub api_version: f64,
+    pub api_version: crate::Decimal,
     #[serde(rename = "packageVersions", default)]
     pub package_versions: Vec<crate::packaging::packages::PackageVersion>,
     #[serde(rename = "status", default)]
@@ -51,7 +51,7 @@ pub(crate) static APEX_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -124,7 +124,7 @@ pub struct ApexComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub api_version: Option<f64>,
+    pub api_version: Option<crate::Decimal>,
     #[serde(
         rename = "description",
         default,
@@ -172,7 +172,7 @@ pub(crate) static APEX_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -346,7 +346,7 @@ pub struct ApexPage {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
     #[serde(rename = "apiVersion", default)]
-    pub api_version: f64,
+    pub api_version: crate::Decimal,
     #[serde(
         rename = "availableInTouch",
         default,
@@ -408,7 +408,7 @@ pub(crate) static APEX_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -529,7 +529,7 @@ pub struct ApexTrigger {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
     #[serde(rename = "apiVersion", default)]
-    pub api_version: f64,
+    pub api_version: crate::Decimal,
     #[serde(rename = "packageVersions", default)]
     pub package_versions: Vec<crate::packaging::packages::PackageVersion>,
     #[serde(rename = "status", default)]
@@ -571,7 +571,7 @@ pub(crate) static APEX_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {

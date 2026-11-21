@@ -537,7 +537,7 @@ pub struct ConvIntelligenceSignalSubRule {
     #[serde(rename = "operator", default)]
     pub operator: ConvIntelligenceOperator,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
     #[serde(rename = "type", default)]
     pub r#type: ConvIntelligenceType,
 }
@@ -574,9 +574,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR: crate::descripto
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1042,7 +1040,7 @@ pub struct ConversationChannelDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_participants_for_cnfr_override: Option<f64>,
+    pub max_participants_for_cnfr_override: Option<i32>,
     #[serde(
         rename = "routingOwner",
         default,
@@ -1263,9 +1261,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 wire_name: "maxParticipantsForCnfrOverride",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_owner",
@@ -1871,7 +1867,7 @@ impl crate::descriptor::Described for ConversationMessageFormatType {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageHandler {
     #[serde(rename = "activeRequestDurationMinutes", default)]
-    pub active_request_duration_minutes: f64,
+    pub active_request_duration_minutes: i32,
     #[serde(rename = "handlerName", default)]
     pub handler_name: String,
     #[serde(rename = "handlerType", default)]
@@ -1892,9 +1888,7 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "activeRequestDurationMinutes",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "handler_name",
@@ -2587,7 +2581,7 @@ pub struct ConversationMessageParameterCompositeDetails {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_list_items: Option<f64>,
+    pub max_list_items: Option<i32>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "primitiveChildItems", default)]
@@ -2638,7 +2632,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             wire_name: "maxListItems",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2687,7 +2681,7 @@ pub struct ConversationMessageParameterPrimitiveDetails {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_list_items: Option<f64>,
+    pub max_list_items: Option<i32>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(
@@ -2740,7 +2734,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             wire_name: "maxListItems",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2881,7 +2875,7 @@ pub struct ConversationVendorInfo {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub aws_tenant_version: Option<f64>,
+    pub aws_tenant_version: Option<crate::Decimal>,
     #[serde(
         rename = "bridgeComponent",
         default,
@@ -3121,7 +3115,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -3599,7 +3593,7 @@ pub struct EmbeddedMessagingChannel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub anonymous_user_jwt_expiration_time: Option<f64>,
+    pub anonymous_user_jwt_expiration_time: Option<i32>,
     #[serde(rename = "authMode", default)]
     pub auth_mode: String,
     #[serde(
@@ -3608,7 +3602,7 @@ pub struct EmbeddedMessagingChannel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chat_abandonment_timeout: Option<f64>,
+    pub chat_abandonment_timeout: Option<i32>,
     #[serde(
         rename = "connectedApp",
         default,
@@ -3677,7 +3671,7 @@ pub struct EmbeddedMessagingChannel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_file_size: Option<f64>,
+    pub max_file_size: Option<i32>,
     #[serde(rename = "messagingAuthorizations", default)]
     pub messaging_authorizations: Vec<MessagingAuthorization>,
     #[serde(
@@ -3698,14 +3692,14 @@ pub struct EmbeddedMessagingChannel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub queue_threshold: Option<f64>,
+    pub queue_threshold: Option<i32>,
     #[serde(
         rename = "verifiedUserJwtExpirationTime",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub verified_user_jwt_expiration_time: Option<f64>,
+    pub verified_user_jwt_expiration_time: Option<i32>,
 }
 /// The descriptor of [`EmbeddedMessagingChannel`].
 pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3731,9 +3725,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "anonymousUserJwtExpirationTime",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auth_mode",
@@ -3749,9 +3741,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "chatAbandonmentTimeout",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connected_app",
@@ -3839,9 +3829,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "maxFileSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_authorizations",
@@ -3875,18 +3863,14 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "queueThreshold",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "verified_user_jwt_expiration_time",
                 wire_name: "verifiedUserJwtExpirationTime",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4411,7 +4395,7 @@ pub struct MessagingAutoResponse {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub response_timeout_in_mins: Option<f64>,
+    pub response_timeout_in_mins: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: MessagingAutoResponseType,
 }
@@ -4466,9 +4450,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "responseTimeoutInMins",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -4553,7 +4535,7 @@ pub struct MessagingChannel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub end_inactive_session_time_out: Option<f64>,
+    pub end_inactive_session_time_out: Option<i32>,
     #[serde(
         rename = "endUserIdleAction",
         default,
@@ -4567,7 +4549,7 @@ pub struct MessagingChannel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub end_user_idle_time_out: Option<f64>,
+    pub end_user_idle_time_out: Option<i32>,
     #[serde(
         rename = "externalAccountId",
         default,
@@ -4757,9 +4739,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "endInactiveSessionTimeOut",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_user_idle_action",
@@ -4775,9 +4755,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "endUserIdleTimeOut",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_account_id",
@@ -5035,7 +5013,7 @@ pub struct MessagingChannelCustomParameter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_length: Option<f64>,
+    pub max_length: Option<i32>,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "parameterDataType", default)]
@@ -5083,9 +5061,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                 wire_name: "maxLength",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",

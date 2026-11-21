@@ -533,7 +533,7 @@ pub struct RelatedRecordAccessFltr {
     #[serde(rename = "operator", default)]
     pub operator: RRAFOperator,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(rename = "value", default)]
     pub value: String,
 }
@@ -579,9 +579,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",

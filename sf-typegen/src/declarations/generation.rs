@@ -67,7 +67,6 @@ fn describe(
     model: &Model,
     features: &Features,
     documents: &Documents,
-    skipped_enums: Vec<String>,
     files_written: Vec<PathBuf>,
 ) -> Generation {
     let path_of = |id: usize| {
@@ -167,7 +166,6 @@ fn describe(
         modules: modules.into_iter().collect(),
         document_types: documents.facts(model),
         unparsed_children: documents.unparsed.clone(),
-        skipped_enums,
     }
 }
 
@@ -247,10 +245,6 @@ pub struct Generation {
     /// Every child type of the registry that has no document type, ordered by parent and name,
     /// each with the reason. See [`DeclarationSources::with_registry`].
     pub unparsed_children: Vec<UnparsedChild>,
-    /// Every added enumeration that was left out because a declaration gives its name to an
-    /// alias of a scalar (`type PlanUsageType = string`), in ascending order; the declared
-    /// fields of that type stay as they are. See [`DeclarationSources::with_additions`].
-    pub skipped_enums: Vec<String>,
 }
 
 impl DeclarationSources {
@@ -419,13 +413,7 @@ impl DeclarationSources {
             write(path, &manifest::with_features(document, &table))?;
             files_written.push(path.to_path_buf());
         }
-        Ok(describe(
-            &model,
-            &features,
-            &documents,
-            program.skipped_enums,
-            files_written,
-        ))
+        Ok(describe(&model, &features, &documents, files_written))
     }
 
     /// Returns the descriptor of every type [`generate`](Self::generate) would write and the
@@ -443,7 +431,7 @@ impl DeclarationSources {
             .collect();
         let documents = Documents::default();
         Ok((
-            describe(&model, &features, &documents, Vec::new(), Vec::new()).types,
+            describe(&model, &features, &documents, Vec::new()).types,
             records,
         ))
     }

@@ -314,7 +314,7 @@ pub struct BatchCalcJobAtomicWriteback {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub writeback_sequence: Option<f64>,
+    pub writeback_sequence: Option<i32>,
 }
 /// The descriptor of [`BatchCalcJobAtomicWriteback`].
 pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -369,9 +369,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 wire_name: "writebackSequence",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -409,7 +407,7 @@ pub struct BatchCalcJobAtomicWritebackRelationship {
     )]
     pub relationship_name: Option<String>,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
 }
 /// The descriptor of [`BatchCalcJobAtomicWritebackRelationship`].
 pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
@@ -461,7 +459,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             wire_name: "sequenceNumber",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -1594,7 +1592,7 @@ pub struct BatchCalcJobFilterCriteria {
     #[serde(rename = "operator", default)]
     pub operator: BatchCalcJobFilterOperator,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
@@ -1633,9 +1631,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -1732,7 +1728,7 @@ pub struct BatchCalcJobForecast {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub forecast_period_count: Option<f64>,
+    pub forecast_period_count: Option<i32>,
     #[serde(rename = "forecastPeriodType", default)]
     pub forecast_period_type: BatchCalcJobFrcstPeriodType,
     #[serde(
@@ -1826,9 +1822,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "forecastPeriodCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_period_type",
@@ -2842,7 +2836,7 @@ pub struct BatchCalcJobStepProcNode {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
 }
 /// The descriptor of [`BatchCalcJobStepProcNode`].
 pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2868,9 +2862,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::T
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -3049,14 +3041,14 @@ pub struct BatchCalcJobTransformAddedField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decimal_places: Option<f64>,
+    pub decimal_places: Option<i32>,
     #[serde(
         rename = "displayOrder",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_order: Option<f64>,
+    pub display_order: Option<i32>,
     #[serde(rename = "expression", default)]
     pub expression: String,
     #[serde(
@@ -3065,7 +3057,7 @@ pub struct BatchCalcJobTransformAddedField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub length: Option<f64>,
+    pub length: Option<i32>,
 }
 /// The descriptor of [`BatchCalcJobTransformAddedField`].
 pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
@@ -3098,14 +3090,14 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             wire_name: "decimalPlaces",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "display_order",
             wire_name: "displayOrder",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "expression",
@@ -3119,7 +3111,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             wire_name: "length",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -3571,14 +3563,14 @@ pub struct BatchCalcJobWritebackObject {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub writeback_record_max_limit: Option<f64>,
+    pub writeback_record_max_limit: Option<i32>,
     #[serde(
         rename = "writebackSequence",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub writeback_sequence: Option<f64>,
+    pub writeback_sequence: Option<i32>,
     #[serde(
         rename = "writebackUser",
         default,
@@ -3783,18 +3775,14 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 wire_name: "writebackRecordMaxLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_sequence",
                 wire_name: "writebackSequence",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_user",
@@ -4144,7 +4132,7 @@ pub struct BatchDataSrcFilterCriteria {
     #[serde(rename = "operator", default)]
     pub operator: String,
     #[serde(rename = "sequenceNo", default)]
-    pub sequence_no: f64,
+    pub sequence_no: i32,
 }
 /// The descriptor of [`BatchDataSrcFilterCriteria`].
 pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4224,9 +4212,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 wire_name: "sequenceNo",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4262,7 +4248,7 @@ pub struct BatchProcessJobDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "batchSize", default)]
-    pub batch_size: f64,
+    pub batch_size: i32,
     #[serde(rename = "dataSource", default)]
     pub data_source: BatchDataSource,
     #[serde(
@@ -4294,9 +4280,9 @@ pub struct BatchProcessJobDefinition {
     #[serde(rename = "processGroup", default)]
     pub process_group: String,
     #[serde(rename = "retryCount", default)]
-    pub retry_count: f64,
+    pub retry_count: i32,
     #[serde(rename = "retryInterval", default)]
-    pub retry_interval: f64,
+    pub retry_interval: i32,
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
@@ -4328,9 +4314,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "batchSize",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source",
@@ -4400,18 +4384,14 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "retryCount",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_interval",
                 wire_name: "retryInterval",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -4899,7 +4879,7 @@ pub struct QueueRoutingConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub capacity_percentage: Option<f64>,
+    pub capacity_percentage: Option<crate::Decimal>,
     #[serde(
         rename = "capacityType",
         default,
@@ -4913,14 +4893,14 @@ pub struct QueueRoutingConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub capacity_weight: Option<f64>,
+    pub capacity_weight: Option<crate::Decimal>,
     #[serde(
         rename = "dropAdditionalSkillsTimeout",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub drop_additional_skills_timeout: Option<f64>,
+    pub drop_additional_skills_timeout: Option<i32>,
     #[serde(
         rename = "isAttributeBased",
         default,
@@ -4936,21 +4916,21 @@ pub struct QueueRoutingConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub paused_capacity_percentage: Option<f64>,
+    pub paused_capacity_percentage: Option<crate::Decimal>,
     #[serde(
         rename = "pausedCapacityWeight",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub paused_capacity_weight: Option<f64>,
+    pub paused_capacity_weight: Option<crate::Decimal>,
     #[serde(
         rename = "pushTimeout",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub push_timeout: Option<f64>,
+    pub push_timeout: Option<i32>,
     #[serde(
         rename = "queueOverflowAssignee",
         default,
@@ -4960,7 +4940,7 @@ pub struct QueueRoutingConfig {
     #[serde(rename = "routingModel", default)]
     pub routing_model: RoutingModel,
     #[serde(rename = "routingPriority", default)]
-    pub routing_priority: f64,
+    pub routing_priority: i32,
     #[serde(rename = "skills", default)]
     pub skills: Vec<QueueRoutingConfigSkill>,
     #[serde(
@@ -4997,7 +4977,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5015,7 +4995,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5023,9 +5003,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "dropAdditionalSkillsTimeout",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_attribute_based",
@@ -5051,7 +5029,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5060,7 +5038,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5068,9 +5046,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "pushTimeout",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_overflow_assignee",
@@ -5095,9 +5071,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "routingPriority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skills",

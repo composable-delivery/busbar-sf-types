@@ -64,41 +64,35 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] =
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [2488, 5688, 1437, 0, 0]),
-    ("npsp-mdapi", [650, 111, 12, 0, 0]),
-    ("sdr", [433, 30, 109, 0, 0]),
+    ("npsp-source", [3688, 5699, 226, 0, 0]),
+    ("npsp-mdapi", [656, 111, 6, 0, 0]),
+    ("sdr", [484, 30, 58, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each
 /// row is a known loss.
 const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
-    ("npsp-mdapi", "ApexClass", 5),
-    ("npsp-mdapi", "ApexPage", 1),
     ("npsp-mdapi", "CompanySettings", 1),
     ("npsp-mdapi", "CustomMetadata", 1),
     ("npsp-mdapi", "CustomObject", 1),
     ("npsp-mdapi", "PermissionSet", 1),
     ("npsp-mdapi", "Report", 1),
     ("npsp-mdapi", "StandardValueSet", 1),
-    ("npsp-source", "ApexClass", 1035),
-    ("npsp-source", "ApexComponent", 19),
-    ("npsp-source", "ApexPage", 79),
-    ("npsp-source", "ApexTrigger", 26),
-    ("npsp-source", "AuraDefinitionBundle", 53),
+    ("npsp-source", "ApexClass", 79),
+    ("npsp-source", "ApexComponent", 1),
+    ("npsp-source", "ApexPage", 2),
+    ("npsp-source", "ApexTrigger", 1),
+    ("npsp-source", "AuraDefinitionBundle", 6),
     ("npsp-source", "CustomFieldTranslation", 1),
     ("npsp-source", "CustomMetadata", 1),
     ("npsp-source", "CustomObjectTranslation", 111),
-    ("npsp-source", "LightningComponentBundle", 112),
-    ("sdr", "ApexClass", 33),
-    ("sdr", "ApexPage", 6),
+    ("npsp-source", "LightningComponentBundle", 24),
     ("sdr", "CustomLabel", 3),
     ("sdr", "CustomObjectTranslation", 3),
-    ("sdr", "LightningComponentBundle", 3),
     ("sdr", "PermissionSet", 20),
     ("sdr", "SharingCriteriaRule", 20),
     ("sdr", "SharingRules", 10),
-    ("sdr", "Workflow", 9),
-    ("sdr", "WorkflowOutboundMessage", 2),
+    ("sdr", "Workflow", 2),
 ];
 
 fn describe(analysis: &Analysis) -> String {

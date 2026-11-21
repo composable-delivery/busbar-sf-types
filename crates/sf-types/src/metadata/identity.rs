@@ -903,14 +903,14 @@ pub struct IdentityVerificationProcDtl {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub optional_verifiers_min_verf_count: Option<f64>,
+    pub optional_verifiers_min_verf_count: Option<i32>,
     #[serde(
         rename = "retryLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub retry_limit: Option<f64>,
+    pub retry_limit: Option<i32>,
     #[serde(
         rename = "searchFilter",
         default,
@@ -930,7 +930,7 @@ pub struct IdentityVerificationProcDtl {
     )]
     pub search_result_sort_by: Option<String>,
     #[serde(rename = "searchSequenceNumber", default)]
-    pub search_sequence_number: f64,
+    pub search_sequence_number: i32,
     #[serde(rename = "searchType", default)]
     pub search_type: IdentityVerificationSearchType,
 }
@@ -1050,18 +1050,14 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DTL_DESCRIPTOR: crate::descriptor::
                 wire_name: "optionalVerifiersMinVerfCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_limit",
                 wire_name: "retryLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "search_filter",
@@ -1095,9 +1091,7 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DTL_DESCRIPTOR: crate::descriptor::
                 wire_name: "searchSequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "search_type",
@@ -1169,7 +1163,7 @@ pub struct IdentityVerificationProcFld {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
 }
 /// The descriptor of [`IdentityVerificationProcFld`].
 pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1287,9 +1281,7 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_DESCRIPTOR: crate::descriptor::
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

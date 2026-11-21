@@ -3,14 +3,15 @@
 //! `tests/fixtures/additions/` (`metadata.d.ts` and `additions.json`).
 
 use crate::generated::{
-    fixture, fixture_source, generate_error_from, generate_from, named, opt, sources, string,
+    fixture, fixture_source, generate_error_from, generate_from, list, named, opt, sources, string,
     Generated, Shape,
 };
 use sf_typegen::declarations::{
-    AdditionsError, DeclarationSources, GenerationError, OutputCrate, TypeKind,
+    AdditionsError, DeclarationSources, FieldDescriptor, FieldTarget, GenerationError,
+    Multiplicity, OutputCrate, Presence, ScalarKind, TypeKind,
 };
-use sf_typegen::schema_additions::{AddedType, Element, SchemaAdditions};
-use std::collections::BTreeMap;
+use sf_typegen::schema_additions::{AddedType, Element, NumericKind, SchemaAdditions};
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
@@ -26,6 +27,20 @@ fn with(additions: SchemaAdditions) -> DeclarationSources {
 
 fn generated() -> Generated {
     generate_from(with(additions()))
+}
+
+fn primitive(name: &str) -> Shape {
+    Shape::Primitive(name.to_owned())
+}
+
+/// The descriptor of the field with the Rust name `field` of the type `owner`.
+fn field_descriptor<'g>(generated: &'g Generated, owner: &str, field: &str) -> &'g FieldDescriptor {
+    generated
+        .descriptor(owner)
+        .fields
+        .iter()
+        .find(|descriptor| descriptor.rust_name == field)
+        .unwrap_or_else(|| panic!("{owner} has no field {field}"))
 }
 
 /// The text of `dyn_component_parser.rs` that generating `sources` writes.
@@ -135,11 +150,7 @@ fn the_elements_of_an_added_type_have_the_shapes_of_declared_members() {
         generated.field_names("ZzGadget"),
         ["full_name", "size", "parts", "mode", "ghost", "kind", "any"]
     );
-    assert_eq!(
-        generated.shape("ZzGadget", "size"),
-        generated.shape("ZzWidget", "count"),
-        "an int is the type a declared number has"
-    );
+    assert_eq!(generated.shape("ZzGadget", "size"), primitive("i32"));
     assert_eq!(
         generated.shape("ZzGadget", "parts"),
         opt(crate::generated::list(crate::generated::ty(&part)))
@@ -184,8 +195,13 @@ fn an_added_element_has_the_optional_and_list_shapes_of_a_declared_member() {
     );
     assert_eq!(
         generated.shape("ZzWidget", "weight"),
+        primitive("Decimal"),
+        "a required double"
+    );
+    assert_eq!(
         generated.shape("ZzWidget", "count"),
-        "a required double is the type a declared number has"
+        primitive("f64"),
+        "a declared number that no numeric kind covers"
     );
     assert_eq!(
         generated.shape("ZzWidget", "owner"),
@@ -218,15 +234,214 @@ fn an_added_enumeration_value_follows_the_declared_ones_and_a_repeat_is_one_vari
 }
 
 #[test]
-fn an_added_enumeration_named_like_a_declared_scalar_alias_is_skipped_and_reported() {
+fn an_added_enumeration_named_like_a_declared_string_alias_replaces_the_alias() {
     let generated = generated();
-    assert_eq!(generated.generation.skipped_enums, ["ZzKind"]);
-    assert!(generated
-        .generation
-        .types
-        .iter()
-        .all(|t| t.salesforce_name.as_deref() != Some("ZzKind")));
-    assert_eq!(generated.shape("ZzGadget", "kind"), opt(string()));
+    assert_eq!(named(&generated.generation, "ZzKind").kind, TypeKind::Enum);
+    assert_eq!(
+        generated.enum_variants("ZzKind"),
+        [("A".to_owned(), None), ("B".to_owned(), None)]
+    );
+    let kind = generated.path_of("ZzKind");
+    assert_eq!(
+        generated.shape("ZzGadget", "kind"),
+        opt(crate::generated::ty(&kind)),
+        "an added element"
+    );
+    assert_eq!(
+        generated.shape("ZzNumbers", "kind_field"),
+        opt(crate::generated::ty(&kind)),
+        "a declared field"
+    );
+    assert_eq!(
+        generated.shape("ZzNumbers", "kind_list"),
+        opt(list(crate::generated::ty(&kind))),
+        "a declared list"
+    );
+}
+
+#[test]
+fn an_added_enumeration_named_like_a_declared_non_alias_is_an_error() {
+    let additions = SchemaAdditions {
+        enums: BTreeMap::from([("ZzStatus".to_owned(), vec!["A".to_owned()])]),
+        ..SchemaAdditions::default()
+    };
+    assert!(matches!(
+        generate_error_from(with(additions)),
+        GenerationError::Additions(AdditionsError::AlreadyDeclared { .. })
+    ));
+}
+
+/// The kinds of the nine numeric fields of `owner`: each of `int`, `long` and `double` in the
+/// required, the optional and the list shape, in that order.
+fn numeric_shapes(generated: &Generated, owner: &str, prefix: &str) -> Vec<Shape> {
+    let mut shapes = Vec::new();
+    for kind in ["int", "long", "double"] {
+        let one = format!("{kind}_required");
+        let optional = format!("{kind}_optional");
+        let many = format!("{kind}_list");
+        shapes.push(generated.shape(owner, &format!("{prefix}{one}")));
+        shapes.push(generated.shape(owner, &format!("{prefix}{optional}")));
+        shapes.push(generated.shape(owner, &format!("{prefix}{many}")));
+    }
+    shapes
+}
+
+fn expected_numeric_shapes() -> Vec<Shape> {
+    ["i32", "i64", "Decimal"]
+        .into_iter()
+        .flat_map(|name| {
+            [
+                primitive(name),
+                opt(primitive(name)),
+                opt(list(primitive(name))),
+            ]
+        })
+        .collect()
+}
+
+#[test]
+fn a_declared_number_with_a_numeric_kind_is_written_as_that_kind_in_every_shape() {
+    let generated = generated();
+    assert_eq!(
+        numeric_shapes(&generated, "ZzNumbers", ""),
+        expected_numeric_shapes()
+    );
+}
+
+#[test]
+fn an_added_element_with_a_numeric_kind_is_written_as_that_kind_in_every_shape() {
+    let generated = generated();
+    assert_eq!(
+        numeric_shapes(&generated, "ZzAddedNumbers", ""),
+        expected_numeric_shapes()
+    );
+}
+
+#[test]
+fn a_declared_number_with_no_numeric_kind_stays_f64() {
+    let generated = generated();
+    assert_eq!(generated.shape("ZzNumbers", "plain"), primitive("f64"));
+    assert_eq!(
+        field_descriptor(&generated, "ZzNumbers", "plain").target,
+        FieldTarget::Scalar(ScalarKind::Number)
+    );
+}
+
+#[test]
+fn the_descriptor_of_a_field_says_its_numeric_kind() {
+    let generated = generated();
+    let kinds = |owner: &str| -> Vec<FieldTarget> {
+        ["int", "long", "double"]
+            .into_iter()
+            .flat_map(|kind| {
+                ["required", "optional", "list"].map(|shape| format!("{kind}_{shape}"))
+            })
+            .map(|field| field_descriptor(&generated, owner, &field).target.clone())
+            .collect()
+    };
+    let expected: Vec<FieldTarget> = [ScalarKind::Int, ScalarKind::Long, ScalarKind::Decimal]
+        .into_iter()
+        .flat_map(|kind| std::iter::repeat_n(FieldTarget::Scalar(kind), 3))
+        .collect();
+    assert_eq!(kinds("ZzNumbers"), expected);
+    assert_eq!(kinds("ZzAddedNumbers"), expected);
+    assert_eq!(
+        field_descriptor(&generated, "ZzNumbers", "int_list").multiplicity,
+        Multiplicity::List
+    );
+    assert_eq!(
+        field_descriptor(&generated, "ZzNumbers", "int_optional").presence,
+        Presence::Optional
+    );
+}
+
+#[test]
+fn the_generated_crate_re_exports_decimal_at_its_root() {
+    let generated = generated();
+    let lib = generated.lib();
+    let exported = lib.items.iter().any(|item| match item {
+        syn::Item::Use(item) => quote::ToTokens::to_token_stream(item)
+            .to_string()
+            .replace(' ', "")
+            .contains("pubuserust_decimal::Decimal"),
+        _ => false,
+    });
+    assert!(exported);
+}
+
+#[test]
+fn an_element_the_declarations_have_as_one_value_is_a_list_when_the_additions_say_so() {
+    let generated = generated();
+    assert_eq!(generated.shape("ZzNumbers", "listed"), list(string()));
+    assert_eq!(
+        generated.shape("ZzNumbers", "listed_optional"),
+        opt(list(string()))
+    );
+    let descriptor = field_descriptor(&generated, "ZzNumbers", "listed");
+    assert_eq!(descriptor.multiplicity, Multiplicity::List);
+    assert_eq!(descriptor.presence, Presence::Required);
+    assert_eq!(descriptor.target, FieldTarget::Scalar(ScalarKind::String));
+}
+
+#[test]
+fn a_list_of_an_untyped_element_is_a_list_of_values() {
+    let generated = generated();
+    assert_eq!(
+        generated.shape("ZzNumbers", "untyped_list"),
+        list(Shape::Value)
+    );
+    let descriptor = field_descriptor(&generated, "ZzNumbers", "untyped_list");
+    assert_eq!(descriptor.multiplicity, Multiplicity::List);
+    assert_eq!(descriptor.target, FieldTarget::Untyped);
+}
+
+#[test]
+fn a_numeric_kind_for_an_element_the_type_does_not_declare_is_an_error() {
+    let mut additions = additions();
+    additions.numbers.insert(
+        "ZzNumbers".to_owned(),
+        BTreeMap::from([("nowhere".to_owned(), NumericKind::Int)]),
+    );
+    let error = generate_error_from(with(additions));
+    assert!(
+        matches!(
+            &error,
+            GenerationError::Additions(AdditionsError::NotANumber { owner, element })
+                if owner == "ZzNumbers" && element == "nowhere"
+        ),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn a_numeric_kind_for_an_element_that_is_not_a_number_is_an_error() {
+    let mut additions = additions();
+    additions.numbers.insert(
+        "ZzNumbers".to_owned(),
+        BTreeMap::from([("listed".to_owned(), NumericKind::Int)]),
+    );
+    assert!(matches!(
+        generate_error_from(with(additions)),
+        GenerationError::Additions(AdditionsError::NotANumber { .. })
+    ));
+}
+
+#[test]
+fn a_list_for_an_element_the_type_does_not_declare_is_an_error() {
+    let mut additions = additions();
+    additions.lists.insert(
+        "ZzNumbers".to_owned(),
+        BTreeSet::from(["nowhere".to_owned()]),
+    );
+    let error = generate_error_from(with(additions));
+    assert!(
+        matches!(
+            &error,
+            GenerationError::Additions(AdditionsError::NotAnElement { owner, element })
+                if owner == "ZzNumbers" && element == "nowhere"
+        ),
+        "{error:?}"
+    );
 }
 
 #[test]
@@ -313,9 +528,15 @@ fn additions_keep_every_declared_type_and_its_declared_fields_in_place() {
     let before = sources([fixture_source("additions")])
         .generate(&OutputCrate::new(none.path()))
         .expect("generating without additions");
-    let after = with(additions())
+    let without_retyping = SchemaAdditions {
+        numbers: BTreeMap::new(),
+        lists: BTreeMap::new(),
+        ..additions()
+    };
+    let after = with(without_retyping)
         .generate(&OutputCrate::new(some.path()))
         .expect("generating with additions");
+    let retyped_by_an_enumeration = [("ZzNumbers", "kindField"), ("ZzNumbers", "kindList")];
     for old in &before.types {
         let new = after
             .types
@@ -324,9 +545,41 @@ fn additions_keep_every_declared_type_and_its_declared_fields_in_place() {
             .expect("a declared type is still generated");
         assert_eq!(new.salesforce_name, old.salesforce_name);
         assert!(
-            new.fields.starts_with(&old.fields),
-            "{}: the declared fields come first and are unchanged",
+            new.fields.len() >= old.fields.len(),
+            "{}: no declared field is dropped",
             old.rust_name
         );
+        for (old_field, new_field) in old.fields.iter().zip(&new.fields) {
+            let retyped = retyped_by_an_enumeration
+                .contains(&(old.rust_name.as_str(), old_field.wire_name.as_str()));
+            if retyped {
+                assert!(
+                    matches!(new_field.target, FieldTarget::Type(_)),
+                    "{}.{}: typed by the enumeration",
+                    old.rust_name,
+                    old_field.wire_name
+                );
+                assert_eq!(
+                    (
+                        &new_field.rust_name,
+                        &new_field.wire_name,
+                        new_field.presence,
+                        new_field.multiplicity
+                    ),
+                    (
+                        &old_field.rust_name,
+                        &old_field.wire_name,
+                        old_field.presence,
+                        old_field.multiplicity
+                    ),
+                );
+            } else {
+                assert_eq!(
+                    new_field, old_field,
+                    "{}: the declared fields come first and are unchanged",
+                    old.rust_name
+                );
+            }
+        }
     }
 }

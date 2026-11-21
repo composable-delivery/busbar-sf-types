@@ -45,6 +45,7 @@ digraph TypeDependencies {
     "ContextNodeAttrDictionary";
     "ContextNodeMapping";
     "ContextRuleStatus";
+    "ContextRuleUsageType";
     "ContextTag";
     "ContextTfrmSourceType";
     "EnablementAggregationType";
@@ -2162,6 +2163,7 @@ digraph TypeDependencies {
     "ActionPlanTemplateItem";
     "ActionPlanTemplateItemDependency";
     "ActionPlanTemplateItemValue";
+    "ActionPlanTemplateType";
     "GlobalQuickActionTranslation";
     "QuickAction";
     "QuickActionLabel";
@@ -3343,6 +3345,7 @@ digraph TypeDependencies {
     "PkgBundleVersionCreateReq";
     "PkgBundleVersionInstallReq";
     "PkgBundleVersionInstallReqResult";
+    "PlanUsageType";
     "PlannerAttrMappingType";
     "PlannerFunctionInvocableTargetType";
     "PlannerType";
@@ -3952,6 +3955,7 @@ digraph TypeDependencies {
   "ActionPlanTemplate" -> "Metadata" [label="extends"];
   "ActionPlanTemplate" -> "ActionPlanTemplateItem" [label="contains"];
   "ActionPlanTemplate" -> "ActionPlanTemplateItemDependency" [label="contains"];
+  "ActionPlanTemplate" -> "ActionPlanTemplateType" [label="contains"];
   "ActionPlanTemplateItem" -> "ActionPlanTemplateItemValue" [label="contains"];
   "ActionPlanTemplateItemDependency" -> "ActionPlanTemplateItem" [label="contains"];
   "ActionableListDatasetColumn" -> "DatasetColumnDataType" [label="contains"];
@@ -4178,6 +4182,7 @@ digraph TypeDependencies {
   "ApiSchemaTypes" -> "ActionLinkUserVisibility" [label="contains"];
   "ApiSchemaTypes" -> "PlatformActionGroupCategory" [label="contains"];
   "ApiSchemaTypes" -> "ActionLinkExecutionsAllowed" [label="contains"];
+  "ApiSchemaTypes" -> "ActionPlanTemplateType" [label="contains"];
   "ApiSchemaTypes" -> "ActivationFlowType" [label="contains"];
   "ApiSchemaTypes" -> "ActivationPlatformConnectorType" [label="contains"];
   "ApiSchemaTypes" -> "ActivationPlatformCreationType" [label="contains"];
@@ -4794,6 +4799,7 @@ digraph TypeDependencies {
   "ApiSchemaTypes" -> "OmniUiCardType" [label="contains"];
   "ApiSchemaTypes" -> "OmniscriptElementType" [label="contains"];
   "ApiSchemaTypes" -> "OmniscriptUsageType" [label="contains"];
+  "ApiSchemaTypes" -> "PlanUsageType" [label="contains"];
   "ApiSchemaTypes" -> "OutboundConnPropertyName" [label="contains"];
   "ApiSchemaTypes" -> "APIAccessLevel" [label="contains"];
   "ApiSchemaTypes" -> "ParticipantRoleAccessLevel" [label="contains"];
@@ -4872,6 +4878,7 @@ digraph TypeDependencies {
   "ApiSchemaTypes" -> "ReportTypeCategory" [label="contains"];
   "ApiSchemaTypes" -> "ContextRuleStatus" [label="contains"];
   "ApiSchemaTypes" -> "ExecutionType" [label="contains"];
+  "ApiSchemaTypes" -> "ContextRuleUsageType" [label="contains"];
   "ApiSchemaTypes" -> "SamlIdentityLocationType" [label="contains"];
   "ApiSchemaTypes" -> "SamlIdentityType" [label="contains"];
   "ApiSchemaTypes" -> "SamlType" [label="contains"];
@@ -9443,6 +9450,7 @@ digraph TypeDependencies {
   "OrchestrationContext" -> "OrchestrationContextDataset" [label="contains"];
   "OrchestrationContext" -> "OrchestrationContextEvent" [label="contains"];
   "OrchestrationPlanCtxMapping" -> "Metadata" [label="extends"];
+  "OrchestrationPlanCtxMapping" -> "PlanUsageType" [label="contains"];
   "OrderManagementSettings" -> "Metadata" [label="extends"];
   "OrderSettings" -> "Metadata" [label="extends"];
   "OrgSettings" -> "Metadata" [label="extends"];
@@ -9889,6 +9897,7 @@ digraph TypeDependencies {
   "RuleLibraryDefinition" -> "Metadata" [label="extends"];
   "RuleLibraryDefinition" -> "ContextRuleStatus" [label="contains"];
   "RuleLibraryDefinition" -> "RulesetDefinition" [label="contains"];
+  "RuleLibraryDefinition" -> "ContextRuleUsageType" [label="contains"];
   "RulesetDefinition" -> "ExecutionType" [label="contains"];
   "RulesetDefinition" -> "RuleDefinition" [label="contains"];
   "RulesetDefinition" -> "ContextRuleStatus" [label="contains"];

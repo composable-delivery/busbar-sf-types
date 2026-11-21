@@ -219,7 +219,7 @@ pub struct ObjectFieldValueMapping {
     #[serde(rename = "usageType", default)]
     pub usage_type: ObjFldValMapUsageType,
     #[serde(rename = "value", default)]
-    pub value: f64,
+    pub value: i32,
 }
 /// The descriptor of [`ObjectFieldValueMapping`].
 pub(crate) static OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -283,9 +283,7 @@ pub(crate) static OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "value",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -533,7 +531,7 @@ pub struct ObjectSourceTargetMap {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_nbr: Option<f64>,
+    pub sequence_nbr: Option<i32>,
     #[serde(rename = "sourceObjectName", default)]
     pub source_object_name: String,
     #[serde(rename = "targetObjectName", default)]
@@ -592,9 +590,7 @@ pub(crate) static OBJECT_SOURCE_TARGET_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "sequenceNbr",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_name",

@@ -358,7 +358,7 @@ pub struct AudienceCriterion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub criteria_number: Option<f64>,
+    pub criteria_number: Option<i32>,
     #[serde(
         rename = "criterionValue",
         default,
@@ -390,9 +390,7 @@ pub(crate) static AUDIENCE_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "criteriaNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criterion_value",
@@ -1416,7 +1414,7 @@ pub struct MarketingHierarchyNodeDef {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(
         rename = "associatedObjectType",
         default,
@@ -1477,9 +1475,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "associated_object_type",
@@ -2086,7 +2082,7 @@ pub struct MktDataTranField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub length: Option<f64>,
+    pub length: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
@@ -2095,23 +2091,23 @@ pub struct MktDataTranField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub precision: Option<f64>,
+    pub precision: Option<i32>,
     #[serde(
         rename = "primaryIndexOrder",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub primary_index_order: Option<f64>,
+    pub primary_index_order: Option<i32>,
     #[serde(
         rename = "scale",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
 }
 /// The descriptor of [`MktDataTranField`].
 pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2184,9 +2180,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "length",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2202,36 +2196,28 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "precision",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_index_order",
                 wire_name: "primaryIndexOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2533,7 +2519,7 @@ pub struct PersonalizationTargetInfo {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub priority: Option<f64>,
+    pub priority: Option<i32>,
     #[serde(rename = "targetType", default)]
     pub target_type: String,
     #[serde(rename = "targetValue", default)]
@@ -2563,9 +2549,7 @@ pub(crate) static PERSONALIZATION_TARGET_INFO_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_type",

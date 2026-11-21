@@ -8,7 +8,7 @@
 use super::resolution::{DeclarationId, InputFile, Program};
 use super::typescript::{Declared, Definition, Member, ParsedFile, Scope, TsKind, TsType};
 use super::GenerationError;
-use crate::schema_additions::{AddedType, Element, SchemaAdditions};
+use crate::schema_additions::{AddedType, Element, NumericKind, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
@@ -48,12 +48,39 @@ pub enum AdditionsError {
         name: String,
     },
     /// An addition declares a type or an enumeration that a declaration already has. An alias
-    /// of a scalar is not such a declaration: an added enumeration of its name is skipped, and
-    /// an added type of its name is its own.
+    /// of a scalar is not such a declaration: an added enumeration of its name replaces the
+    /// alias, and an added type of its name is its own.
     #[error("the additions declare `{name}`, which an input file already declares")]
     AlreadyDeclared {
         /// The name.
         name: String,
+    },
+    /// An addition declares an enumeration whose name a declaration gives to something other
+    /// than a struct, an enumeration or an alias of `string`.
+    #[error("the additions declare the enumeration `{name}`, which an input file declares as something other than an alias of `string`")]
+    NotAStringAlias {
+        /// The name.
+        name: String,
+    },
+    /// The additions give an element a numeric kind, and the declarations have no member of
+    /// that name in the type itself, or its type holds no `number`.
+    #[error("the additions give `{owner}.{element}` a numeric kind, and the declarations do not declare it as a number")]
+    NotANumber {
+        /// The type that holds the element.
+        owner: String,
+        /// The element's name.
+        element: String,
+    },
+    /// The additions say an element is a list, and the declarations have no member of that
+    /// name in the type itself.
+    #[error(
+        "the additions say `{owner}.{element}` is a list, and the declarations do not declare it"
+    )]
+    NotAnElement {
+        /// The type that holds the element.
+        owner: String,
+        /// The element's name.
+        element: String,
     },
     /// An addition extends a declaration that is not written as the kind of type it adds to.
     #[error("the additions add {added} to `{name}`, which is not {expected}")]
@@ -67,24 +94,15 @@ pub enum AdditionsError {
     },
 }
 
-/// Merges `additions` into `program` and returns the added enumerations that were skipped
-/// because a declaration gives their name to an alias of a scalar, in ascending order.
+/// Merges `additions` into `program`.
+///
+/// An enumeration whose name a declaration gives to an alias of `string` replaces that alias,
+/// so every field the alias typed is typed by the enumeration.
 pub(super) fn merge(
     program: &mut Program,
     additions: &SchemaAdditions,
-) -> Result<Vec<String>, GenerationError> {
-    let skipped: Vec<String> = additions
-        .enums
-        .keys()
-        .filter(|name| {
-            let declared = program.top_level(name);
-            !declared.is_empty()
-                && !declared
-                    .iter()
-                    .any(|id| program.definition(id).is_some_and(writes_a_type))
-        })
-        .cloned()
-        .collect();
+) -> Result<(), GenerationError> {
+    let replaced = replace_string_aliases(program, additions)?;
     let added: BTreeSet<&str> = additions
         .types
         .keys()
@@ -92,7 +110,7 @@ pub(super) fn merge(
             additions
                 .enums
                 .keys()
-                .filter(|name| !skipped.contains(name)),
+                .filter(|name| !replaced.contains(name.as_str())),
         )
         .map(String::as_str)
         .collect();
@@ -117,7 +135,7 @@ pub(super) fn merge(
             .insert(name.clone(), typer.interface(added_type));
     }
     for (name, values) in &additions.enums {
-        if !skipped.contains(name) {
+        if !replaced.contains(name.as_str()) {
             scope
                 .declarations
                 .insert(name.clone(), declared_enum(values));
@@ -136,6 +154,32 @@ pub(super) fn merge(
         .collect();
     let declared = typer.resolve(program)?;
     let targets = targets(program, additions)?;
+
+    for (owner, elements) in &additions.numbers {
+        for (element, kind) in elements {
+            let retyped = member_mut(program, &targets[owner.as_str()], element)
+                .is_some_and(|member| retype_number(&mut member.ty, *kind));
+            if !retyped {
+                return Err(AdditionsError::NotANumber {
+                    owner: owner.clone(),
+                    element: element.clone(),
+                }
+                .into());
+            }
+        }
+    }
+    for (owner, elements) in &additions.lists {
+        for element in elements {
+            let member =
+                member_mut(program, &targets[owner.as_str()], element).ok_or_else(|| {
+                    AdditionsError::NotAnElement {
+                        owner: owner.clone(),
+                        element: element.clone(),
+                    }
+                })?;
+            member.ty = repeated(member.ty.clone());
+        }
+    }
 
     for (name, members) in members {
         let id = &targets[name];
@@ -172,7 +216,126 @@ pub(super) fn merge(
         },
         bound: declared,
     });
-    Ok(skipped)
+    Ok(())
+}
+
+/// Replaces each alias of `string` that an enumeration of `additions` has the name of with the
+/// enumeration, and returns the names it replaced.
+fn replace_string_aliases(
+    program: &mut Program,
+    additions: &SchemaAdditions,
+) -> Result<BTreeSet<String>, GenerationError> {
+    let mut replaced = BTreeSet::new();
+    for (name, values) in &additions.enums {
+        let declared = program.top_level(name);
+        let writes = declared
+            .iter()
+            .any(|id| program.definition(id).is_some_and(writes_a_type));
+        if declared.is_empty() || writes {
+            continue;
+        }
+        let [id] = declared.as_slice() else {
+            return Err(ambiguous(program, name.clone(), &declared).into());
+        };
+        let Some(Definition::Alias { generic: false, ty }) = definition_mut(program, id) else {
+            return Err(AdditionsError::NotAStringAlias { name: name.clone() }.into());
+        };
+        if !matches!(ty.kind, TsKind::String) {
+            return Err(AdditionsError::NotAStringAlias { name: name.clone() }.into());
+        }
+        *ty = enum_type(values);
+        replaced.insert(name.clone());
+    }
+    Ok(replaced)
+}
+
+/// The member `element` that the type `id` declares itself, not through a base.
+fn member_mut<'p>(
+    program: &'p mut Program,
+    id: &DeclarationId,
+    element: &str,
+) -> Option<&'p mut Member> {
+    let definition = definition_mut(program, id)?;
+    own_members_mut(definition)
+        .into_iter()
+        .find(|member| member.name == element)
+}
+
+/// The members a struct declares itself: those of an interface, of an object type, and of the
+/// object operands of an intersection.
+fn own_members_mut(definition: &mut Definition) -> Vec<&mut Member> {
+    fn of_type(ty: &mut TsType) -> Vec<&mut Member> {
+        match &mut ty.kind {
+            TsKind::Object { members, .. } => members.iter_mut().collect(),
+            TsKind::Intersection(operands) => operands.iter_mut().flat_map(of_type).collect(),
+            _ => Vec::new(),
+        }
+    }
+    match definition {
+        Definition::Interface {
+            generic: false,
+            members,
+            ..
+        } => members.iter_mut().collect(),
+        Definition::Alias {
+            generic: false, ty, ..
+        } => of_type(ty),
+        _ => Vec::new(),
+    }
+}
+
+/// Gives every `number` in `ty` the numeric `kind`, and returns whether there was one.
+fn retype_number(ty: &mut TsType, kind: NumericKind) -> bool {
+    match &mut ty.kind {
+        TsKind::Number => {
+            ty.kind = TsKind::Numeric(kind);
+            true
+        }
+        TsKind::Array(element) => retype_number(element, kind),
+        TsKind::Union(alternatives) => alternatives.iter_mut().fold(false, |found, alternative| {
+            retype_number(alternative, kind) | found
+        }),
+        TsKind::Reference { path, args } if matches!(path.as_slice(), [name] if name == "Array" || name == "ReadonlyArray") => {
+            args.iter_mut().fold(false, |found, argument| {
+                retype_number(argument, kind) | found
+            })
+        }
+        _ => false,
+    }
+}
+
+/// `ty` as the type of a list: its element type repeated, however many `[]` it was written
+/// with.
+fn repeated(ty: TsType) -> TsType {
+    let text = format!("{}[]", ty.text);
+    let kind = match ty.kind {
+        TsKind::Array(element) => TsKind::Repeated(element),
+        TsKind::Union(alternatives) => {
+            let present = |alternative: &TsType| {
+                !matches!(alternative.kind, TsKind::Null | TsKind::Undefined)
+            };
+            return TsType {
+                kind: TsKind::Union(
+                    alternatives
+                        .into_iter()
+                        .map(|alternative| {
+                            if present(&alternative) {
+                                repeated(alternative)
+                            } else {
+                                alternative
+                            }
+                        })
+                        .collect(),
+                ),
+                text,
+            };
+        }
+        other => TsKind::Repeated(Box::new(TsType {
+            kind: other,
+            text: ty.text,
+        })),
+    };
+    TsType { kind, text }
 }
 
 /// Whether the generator writes `definition` as a struct or an enumeration: an alias of a
@@ -221,7 +384,9 @@ impl<'a> Typer<'a> {
         let name = element.type_name.as_str();
         let kind = match name {
             "boolean" => TsKind::Boolean,
-            "int" | "long" | "double" => TsKind::Number,
+            "int" => TsKind::Numeric(NumericKind::Int),
+            "long" => TsKind::Numeric(NumericKind::Long),
+            "double" => TsKind::Numeric(NumericKind::Double),
             "string" | "anyURI" | "base64Binary" | "date" | "dateTime" | "time" => TsKind::String,
             "anyType" => TsKind::Any,
             _ if element.is_scalar() => {
@@ -332,7 +497,8 @@ fn ambiguous(program: &Program, name: String, declarations: &[DeclarationId]) ->
     }
 }
 
-/// The declaration of every type and enumeration that the additions extend.
+/// The declaration of every type and enumeration that the additions extend or whose elements
+/// they give a numeric kind or a list.
 fn targets<'a>(
     program: &Program,
     additions: &'a SchemaAdditions,
@@ -341,6 +507,8 @@ fn targets<'a>(
         .elements
         .keys()
         .chain(additions.enum_values.keys())
+        .chain(additions.numbers.keys())
+        .chain(additions.lists.keys())
         .map(String::as_str);
     let mut targets = BTreeMap::new();
     for name in names {
@@ -365,15 +533,20 @@ fn declared_enum(values: &[String]) -> Declared {
         exported: true,
         definition: Definition::Alias {
             generic: false,
-            ty: TsType {
-                kind: TsKind::Union(values.iter().map(|value| literal(value)).collect()),
-                text: values
-                    .iter()
-                    .map(|value| format!("'{value}'"))
-                    .collect::<Vec<_>>()
-                    .join(" | "),
-            },
+            ty: enum_type(values),
         },
+    }
+}
+
+/// The union of the string literals `values`.
+fn enum_type(values: &[String]) -> TsType {
+    TsType {
+        kind: TsKind::Union(values.iter().map(|value| literal(value)).collect()),
+        text: values
+            .iter()
+            .map(|value| format!("'{value}'"))
+            .collect::<Vec<_>>()
+            .join(" | "),
     }
 }
 

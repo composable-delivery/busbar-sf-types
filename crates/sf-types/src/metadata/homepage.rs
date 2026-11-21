@@ -14,7 +14,7 @@ pub struct HomePageComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "links", default)]
     pub links: Vec<String>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
@@ -78,9 +78,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "links",

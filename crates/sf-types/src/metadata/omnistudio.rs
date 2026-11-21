@@ -1956,7 +1956,7 @@ pub struct IntegrationProcdDefElmnt {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub level: Option<f64>,
+    pub level: Option<crate::Decimal>,
     #[serde(
         rename = "parentElementName",
         default,
@@ -1981,7 +1981,7 @@ pub struct IntegrationProcdDefElmnt {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<crate::Decimal>,
     #[serde(rename = "type", default)]
     pub r#type: String,
     #[serde(
@@ -2034,7 +2034,7 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -2070,7 +2070,7 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -3340,56 +3340,56 @@ pub struct IntegrationProcedurePropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_actual_time_limit: Option<f64>,
+    pub chainable_actual_time_limit: Option<i32>,
     #[serde(
         rename = "chainableCpuLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_cpu_limit: Option<f64>,
+    pub chainable_cpu_limit: Option<i32>,
     #[serde(
         rename = "chainableDMLRowsLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_dml_rows_limit: Option<f64>,
+    pub chainable_dml_rows_limit: Option<i32>,
     #[serde(
         rename = "chainableDMLStatementsLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_dml_statements_limit: Option<f64>,
+    pub chainable_dml_statements_limit: Option<i32>,
     #[serde(
         rename = "chainableHeapSizeLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_heap_size_limit: Option<f64>,
+    pub chainable_heap_size_limit: Option<i32>,
     #[serde(
         rename = "chainableQueriesLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_queries_limit: Option<f64>,
+    pub chainable_queries_limit: Option<i32>,
     #[serde(
         rename = "chainableQueryRowsLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_query_rows_limit: Option<f64>,
+    pub chainable_query_rows_limit: Option<i32>,
     #[serde(
         rename = "chainableSoslQueriesLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chainable_sosl_queries_limit: Option<f64>,
+    pub chainable_sosl_queries_limit: Option<i32>,
     #[serde(
         rename = "columnsPropertyMap",
         default,
@@ -3489,21 +3489,21 @@ pub struct IntegrationProcedurePropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub queueable_chainable_cpu_limit: Option<f64>,
+    pub queueable_chainable_cpu_limit: Option<i32>,
     #[serde(
         rename = "queueableChainableHeapSizeLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub queueable_chainable_heap_size_limit: Option<f64>,
+    pub queueable_chainable_heap_size_limit: Option<i32>,
     #[serde(
         rename = "queueableChainableQueriesLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub queueable_chainable_queries_limit: Option<f64>,
+    pub queueable_chainable_queries_limit: Option<i32>,
     #[serde(
         rename = "relationshipFieldsMap",
         default,
@@ -3541,7 +3541,7 @@ pub struct IntegrationProcedurePropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub ttl_minutes: Option<f64>,
+    pub ttl_minutes: Option<i32>,
 }
 /// The descriptor of [`IntegrationProcedurePropertySetConfig`].
 pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
@@ -3572,56 +3572,56 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "chainableActualTimeLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_cpu_limit",
             wire_name: "chainableCpuLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_dml_rows_limit",
             wire_name: "chainableDMLRowsLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_dml_statements_limit",
             wire_name: "chainableDMLStatementsLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_heap_size_limit",
             wire_name: "chainableHeapSizeLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_queries_limit",
             wire_name: "chainableQueriesLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_query_rows_limit",
             wire_name: "chainableQueryRowsLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_sosl_queries_limit",
             wire_name: "chainableSoslQueriesLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "columns_property_map",
@@ -3733,21 +3733,21 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "queueableChainableCpuLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queueable_chainable_heap_size_limit",
             wire_name: "queueableChainableHeapSizeLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queueable_chainable_queries_limit",
             wire_name: "queueableChainableQueriesLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "relationship_fields_map",
@@ -3789,7 +3789,7 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "ttlMinutes",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -4160,7 +4160,7 @@ pub struct OmniDataTransform {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub response_cache_ttl_minutes: Option<f64>,
+    pub response_cache_ttl_minutes: Option<crate::Decimal>,
     #[serde(
         rename = "responseCacheType",
         default,
@@ -4193,7 +4193,7 @@ pub struct OmniDataTransform {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub synchronous_process_threshold: Option<f64>,
+    pub synchronous_process_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "targetOutputDocumentIdentifier",
         default,
@@ -4220,7 +4220,7 @@ pub struct OmniDataTransform {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version_number: Option<f64>,
+    pub version_number: Option<crate::Decimal>,
     #[serde(
         rename = "xmlDeclarationRemoved",
         default,
@@ -4541,7 +4541,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4586,7 +4586,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4631,7 +4631,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4716,7 +4716,7 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub filter_group: Option<f64>,
+    pub filter_group: Option<crate::Decimal>,
     #[serde(
         rename = "filterOperator",
         default,
@@ -4753,7 +4753,7 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub formula_sequence: Option<f64>,
+    pub formula_sequence: Option<crate::Decimal>,
     #[serde(rename = "globalKey", default, skip_serializing_if = "Option::is_none")]
     pub global_key: Option<String>,
     #[serde(
@@ -4774,7 +4774,7 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub input_object_query_sequence: Option<f64>,
+    pub input_object_query_sequence: Option<crate::Decimal>,
     #[serde(
         rename = "linkedFieldName",
         default,
@@ -4787,7 +4787,7 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub linked_object_sequence: Option<f64>,
+    pub linked_object_sequence: Option<crate::Decimal>,
     #[serde(
         rename = "lookupByFieldName",
         default,
@@ -4874,7 +4874,7 @@ pub struct OmniDataTransformItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub output_creation_sequence: Option<f64>,
+    pub output_creation_sequence: Option<crate::Decimal>,
     #[serde(
         rename = "outputFieldFormat",
         default,
@@ -4957,7 +4957,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5011,7 +5011,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5047,7 +5047,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5065,7 +5065,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5200,7 +5200,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5705,7 +5705,7 @@ pub struct OmniIntegrationProcedure {
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: crate::Decimal,
     #[serde(
         rename = "webComponentKey",
         default,
@@ -6019,7 +6019,7 @@ pub(crate) static OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -6343,7 +6343,7 @@ pub struct OmniProcessElement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub level: Option<f64>,
+    pub level: Option<crate::Decimal>,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(
@@ -6352,7 +6352,7 @@ pub struct OmniProcessElement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub omni_process_version_number: Option<f64>,
+    pub omni_process_version_number: Option<crate::Decimal>,
     #[serde(
         rename = "parentElementName",
         default,
@@ -6377,7 +6377,7 @@ pub struct OmniProcessElement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<crate::Decimal>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
     #[serde(
@@ -6466,7 +6466,7 @@ pub(crate) static OMNI_PROCESS_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -6484,7 +6484,7 @@ pub(crate) static OMNI_PROCESS_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -6520,7 +6520,7 @@ pub(crate) static OMNI_PROCESS_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -6725,7 +6725,7 @@ pub struct OmniScript {
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: crate::Decimal,
     #[serde(
         rename = "webComponentKey",
         default,
@@ -7039,7 +7039,7 @@ pub(crate) static OMNI_SCRIPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -7148,7 +7148,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub aria_level: Option<f64>,
+    pub aria_level: Option<i32>,
     #[serde(
         rename = "attachmentList",
         default,
@@ -7200,7 +7200,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub call_frequency: Option<f64>,
+    pub call_frequency: Option<i32>,
     #[serde(
         rename = "cancelLabel",
         default,
@@ -7295,7 +7295,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub control_width: Option<f64>,
+    pub control_width: Option<i32>,
     #[serde(
         rename = "controllingField",
         default,
@@ -7361,7 +7361,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub debounce_value: Option<f64>,
+    pub debounce_value: Option<i32>,
     #[serde(
         rename = "defaultMatrixResult",
         default,
@@ -7419,14 +7419,14 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_height: Option<f64>,
+    pub display_height: Option<i32>,
     #[serde(
         rename = "displayWidth",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_width: Option<f64>,
+    pub display_width: Option<i32>,
     #[serde(rename = "docList", default, skip_serializing_if = "Option::is_none")]
     pub doc_list: Option<String>,
     #[serde(
@@ -7613,7 +7613,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub heading_level: Option<f64>,
+    pub heading_level: Option<i32>,
     #[serde(
         rename = "help",
         default,
@@ -7698,7 +7698,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub image_count_in_row: Option<f64>,
+    pub image_count_in_row: Option<i32>,
     #[serde(
         rename = "inProgressMessage",
         default,
@@ -7711,7 +7711,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub input_width: Option<f64>,
+    pub input_width: Option<i32>,
     #[serde(
         rename = "instruction",
         default,
@@ -7782,14 +7782,14 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_display: Option<f64>,
+    pub max_display: Option<i32>,
     #[serde(
         rename = "maxLength",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_length: Option<f64>,
+    pub max_length: Option<i32>,
     #[serde(rename = "maxTime", default, skip_serializing_if = "Option::is_none")]
     pub max_time: Option<String>,
     #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
@@ -7806,7 +7806,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub min_length: Option<f64>,
+    pub min_length: Option<i32>,
     #[serde(rename = "minTime", default, skip_serializing_if = "Option::is_none")]
     pub min_time: Option<String>,
     #[serde(rename = "mode", default, skip_serializing_if = "Option::is_none")]
@@ -7852,7 +7852,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub next_width: Option<f64>,
+    pub next_width: Option<i32>,
     #[serde(
         rename = "objectAction",
         default,
@@ -7871,7 +7871,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub option_height: Option<f64>,
+    pub option_height: Option<i32>,
     #[serde(
         rename = "optionSource",
         default,
@@ -7884,7 +7884,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub option_width: Option<f64>,
+    pub option_width: Option<i32>,
     #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
     pub options: Option<String>,
     #[serde(
@@ -7899,7 +7899,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub padding: Option<f64>,
+    pub padding: Option<i32>,
     #[serde(rename = "pattern", default, skip_serializing_if = "Option::is_none")]
     pub pattern: Option<String>,
     #[serde(
@@ -7938,7 +7938,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub previous_width: Option<f64>,
+    pub previous_width: Option<i32>,
     #[serde(
         rename = "ptrnErrText",
         default,
@@ -7964,21 +7964,21 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub radio_labels_width: Option<f64>,
+    pub radio_labels_width: Option<i32>,
     #[serde(
         rename = "rangeHigh",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub range_high: Option<f64>,
+    pub range_high: Option<i32>,
     #[serde(
         rename = "rangeLow",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub range_low: Option<f64>,
+    pub range_low: Option<i32>,
     #[serde(
         rename = "readOnly",
         default,
@@ -8004,7 +8004,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub redirect_next_width: Option<f64>,
+    pub redirect_next_width: Option<i32>,
     #[serde(
         rename = "redirectPageName",
         default,
@@ -8023,7 +8023,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub redirect_previous_width: Option<f64>,
+    pub redirect_previous_width: Option<i32>,
     #[serde(
         rename = "redirectTemplateUrl",
         default,
@@ -8060,7 +8060,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub remote_timeout: Option<f64>,
+    pub remote_timeout: Option<i32>,
     #[serde(
         rename = "repeat",
         default,
@@ -8081,7 +8081,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub repeat_limit: Option<f64>,
+    pub repeat_limit: Option<i32>,
     #[serde(
         rename = "replace",
         default,
@@ -8233,7 +8233,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub step: Option<f64>,
+    pub step: Option<i32>,
     #[serde(rename = "subLabel", default, skip_serializing_if = "Option::is_none")]
     pub sub_label: Option<String>,
     #[serde(
@@ -8288,7 +8288,7 @@ pub struct OmniScriptElementPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub time_interval: Option<f64>,
+    pub time_interval: Option<i32>,
     #[serde(rename = "timeType", default, skip_serializing_if = "Option::is_none")]
     pub time_type: Option<String>,
     #[serde(rename = "timezone", default, skip_serializing_if = "Option::is_none")]
@@ -8461,7 +8461,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "ariaLevel",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "attachment_list",
@@ -8524,7 +8524,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "callFrequency",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cancel_label",
@@ -8629,7 +8629,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "controlWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "controlling_field",
@@ -8713,7 +8713,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "debounceValue",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "default_matrix_result",
@@ -8776,14 +8776,14 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "displayHeight",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "display_width",
             wire_name: "displayWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "doc_list",
@@ -9007,7 +9007,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "headingLevel",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "help",
@@ -9105,7 +9105,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "imageCountInRow",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "in_progress_message",
@@ -9119,7 +9119,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "inputWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "instruction",
@@ -9224,14 +9224,14 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "maxDisplay",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "max_length",
             wire_name: "maxLength",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "max_time",
@@ -9273,7 +9273,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "minLength",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "min_time",
@@ -9343,7 +9343,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "nextWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_action",
@@ -9366,7 +9366,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "optionHeight",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "option_source",
@@ -9380,7 +9380,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "optionWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "options",
@@ -9401,7 +9401,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "padding",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pattern",
@@ -9450,7 +9450,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "previousWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ptrn_err_text",
@@ -9478,21 +9478,21 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "radioLabelsWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "range_high",
             wire_name: "rangeHigh",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "range_low",
             wire_name: "rangeLow",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "read_only",
@@ -9520,7 +9520,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "redirectNextWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "redirect_page_name",
@@ -9541,7 +9541,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "redirectPreviousWidth",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "redirect_template_url",
@@ -9583,7 +9583,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "remoteTimeout",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "repeat",
@@ -9604,7 +9604,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "repeatLimit",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "replace",
@@ -9786,7 +9786,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "step",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sub_label",
@@ -9877,7 +9877,7 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             wire_name: "timeInterval",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "time_type",
@@ -10192,7 +10192,7 @@ pub struct OmniScriptPropertySetConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub save_expire_in_days: Option<f64>,
+    pub save_expire_in_days: Option<i32>,
     #[serde(
         rename = "saveForLaterRedirectPageName",
         default,
@@ -10582,9 +10582,7 @@ pub(crate) static OMNI_SCRIPT_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor:
                 wire_name: "saveExpireInDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "save_for_later_redirect_page_name",
@@ -11010,7 +11008,7 @@ pub struct OmniSupervisorConfigAction {
     )]
     pub custom_action_flow: Option<String>,
     #[serde(rename = "displayOrder", default)]
-    pub display_order: f64,
+    pub display_order: i32,
 }
 /// The descriptor of [`OmniSupervisorConfigAction`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11054,9 +11052,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::T
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -11176,7 +11172,7 @@ impl crate::descriptor::Described for OmniSupervisorConfigSkill {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniSupervisorConfigTab {
     #[serde(rename = "displayOrder", default)]
-    pub display_order: f64,
+    pub display_order: i32,
     #[serde(rename = "flexiPage", default, skip_serializing_if = "Option::is_none")]
     pub flexi_page: Option<String>,
     #[serde(rename = "tabType", default)]
@@ -11197,9 +11193,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flexi_page",
@@ -11290,7 +11284,7 @@ pub struct OmniTrackingComponentDef {
     #[serde(rename = "componentType", default)]
     pub component_type: OmniAnalyticsComponentType,
     #[serde(rename = "componentVersion", default)]
-    pub component_version: f64,
+    pub component_version: crate::Decimal,
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
     #[serde(rename = "masterLabel", default)]
@@ -11344,7 +11338,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -11422,7 +11416,7 @@ pub struct OmniTrackingGroup {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_age_in_days: Option<f64>,
+    pub max_age_in_days: Option<i32>,
     #[serde(
         rename = "omniExtTrackingDef",
         default,
@@ -11520,9 +11514,7 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "maxAgeInDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_def",
@@ -12158,7 +12150,7 @@ pub struct OmniscriptDefinitionElement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub level: Option<f64>,
+    pub level: Option<crate::Decimal>,
     #[serde(rename = "omniScriptDefElementName", default)]
     pub omni_script_def_element_name: String,
     #[serde(
@@ -12186,7 +12178,7 @@ pub struct OmniscriptDefinitionElement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<crate::Decimal>,
     #[serde(rename = "type", default)]
     pub r#type: OmniscriptElementType,
     #[serde(
@@ -12257,7 +12249,7 @@ pub(crate) static OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -12302,7 +12294,7 @@ pub(crate) static OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {

@@ -134,9 +134,9 @@ pub enum FieldTarget {
 
 /// The kind of a scalar field value.
 ///
-/// TypeScript has one number type, so every number is [`Number`](Self::Number). The set grows
-/// with what the generator reads (`DateOrTimestamp` came with JavaScript `Date`; an integer
-/// or binary kind would come with a source that tells them apart), so the enum is
+/// TypeScript has one number type. A field whose numeric kind the Metadata API schema gives is
+/// [`Int`](Self::Int), [`Long`](Self::Long) or [`Decimal`](Self::Decimal); any other `number`
+/// is [`Number`](Self::Number). The set grows with what the generator reads, so the enum is
 /// non-exhaustive and a `match` on it outside this crate needs a wildcard arm.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -147,8 +147,15 @@ pub enum ScalarKind {
     String,
     /// A boolean (`boolean`, Rust `bool`).
     Boolean,
-    /// A number (`number`, Rust `f64`).
+    /// A number of no known kind (`number`, Rust `f64`).
     Number,
+    /// A number that the schema gives as `xsd:int` (Rust `i32`).
+    Int,
+    /// A number that the schema gives as `xsd:long` (Rust `i64`).
+    Long,
+    /// A number that the schema gives as `xsd:double` (Rust [`Decimal`](crate::Decimal)), which
+    /// keeps the scale a document wrote.
+    Decimal,
     /// A calendar date or a timestamp (the JavaScript `Date`, Rust
     /// [`DateOrTimestamp`](crate::date_or_timestamp::DateOrTimestamp)).
     DateOrTimestamp,

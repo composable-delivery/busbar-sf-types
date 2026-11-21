@@ -1,4 +1,4 @@
-//! Reading an optional enum, number or boolean from an element that holds no value.
+//! Reading an optional enum, number, decimal or boolean from an element that holds no value.
 //!
 //! Salesforce writes an empty element, such as `<gender></gender>`, for some absent optional
 //! values. The XML deserializer offers that element to the value's type, which refuses it.
@@ -15,7 +15,7 @@ use std::fmt;
 /// or holds only whitespace.
 ///
 /// An element with content that is not a valid `T` is an error. `T` is an enum of unit
-/// variants, a number or a boolean; the generated types name this function in
+/// variants, a number, a [`Decimal`](crate::Decimal) or a boolean; the generated types name this function in
 /// `#[serde(deserialize_with = "...")]` on their optional fields of those types.
 ///
 /// # Errors
@@ -63,6 +63,7 @@ impl<'de, D: Deserializer<'de>> Deserializer<'de> for Probe<'_, D> {
         deserialize_i8 deserialize_i16 deserialize_i32 deserialize_i64
         deserialize_u8 deserialize_u16 deserialize_u32 deserialize_u64
         deserialize_f32 deserialize_f64
+        deserialize_str deserialize_string
     }
 
     fn deserialize_any<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, Self::Error> {
@@ -86,7 +87,7 @@ impl<'de, D: Deserializer<'de>> Deserializer<'de> for Probe<'_, D> {
     }
 
     forward_to_deserialize_any! {
-        i128 u128 char str string bytes byte_buf option unit unit_struct newtype_struct seq
+        i128 u128 char bytes byte_buf option unit unit_struct newtype_struct seq
         tuple tuple_struct map struct identifier ignored_any
     }
 }

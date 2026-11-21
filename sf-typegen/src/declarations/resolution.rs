@@ -125,9 +125,6 @@ pub(super) struct Program {
     pub files: Vec<InputFile>,
     by_path: BTreeMap<PathBuf, FileId>,
     roots: Vec<SourceRoot>,
-    /// The added enumerations left out because a declaration gives their name to an alias of a
-    /// scalar.
-    pub skipped_enums: Vec<String>,
 }
 
 impl Program {
@@ -173,10 +170,9 @@ impl Program {
             files,
             by_path,
             roots,
-            skipped_enums: Vec::new(),
         };
         if let Some(additions) = sources.additions() {
-            program.skipped_enums = additions::merge(&mut program, additions)?;
+            additions::merge(&mut program, additions)?;
         }
         Ok(program)
     }

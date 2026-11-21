@@ -491,7 +491,7 @@ pub struct CustomField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub length: Option<f64>,
+    pub length: Option<i32>,
     #[serde(
         rename = "lookupFilter",
         default,
@@ -543,7 +543,7 @@ pub struct CustomField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub precision: Option<f64>,
+    pub precision: Option<i32>,
     #[serde(
         rename = "referenceTargetField",
         default,
@@ -574,7 +574,7 @@ pub struct CustomField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub relationship_order: Option<f64>,
+    pub relationship_order: Option<i32>,
     #[serde(
         rename = "reparentableMasterDetail",
         default,
@@ -602,7 +602,7 @@ pub struct CustomField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
     #[serde(
         rename = "securityClassification",
         default,
@@ -615,7 +615,7 @@ pub struct CustomField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub starting_number: Option<f64>,
+    pub starting_number: Option<i32>,
     #[serde(
         rename = "stripMarkup",
         default,
@@ -694,7 +694,7 @@ pub struct CustomField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub visible_lines: Option<f64>,
+    pub visible_lines: Option<i32>,
     #[serde(
         rename = "writeRequiresMasterRead",
         default,
@@ -963,9 +963,7 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "length",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_filter",
@@ -1035,9 +1033,7 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "precision",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_target_field",
@@ -1080,9 +1076,7 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "relationshipOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reparentable_master_detail",
@@ -1116,9 +1110,7 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "security_classification",
@@ -1134,9 +1126,7 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "startingNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "strip_markup",
@@ -1251,9 +1241,7 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "visibleLines",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "write_requires_master_read",
@@ -3498,9 +3486,9 @@ impl crate::component::MetadataType for GlobalValueSetTranslation {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HistoryRetentionPolicy {
     #[serde(rename = "archiveAfterMonths", default)]
-    pub archive_after_months: f64,
+    pub archive_after_months: i32,
     #[serde(rename = "archiveRetentionYears", default)]
-    pub archive_retention_years: f64,
+    pub archive_retention_years: i32,
     #[serde(
         rename = "description",
         default,
@@ -3523,18 +3511,14 @@ pub(crate) static HISTORY_RETENTION_POLICY_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "archiveAfterMonths",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "archive_retention_years",
                 wire_name: "archiveRetentionYears",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4217,7 +4201,7 @@ pub struct MarketingObjectIndexField {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "ordinal", default)]
-    pub ordinal: f64,
+    pub ordinal: i32,
     #[serde(
         rename = "sortDirection",
         default,
@@ -4249,9 +4233,7 @@ pub(crate) static MARKETING_OBJECT_INDEX_FIELD_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "ordinal",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_direction",
@@ -4396,7 +4378,7 @@ pub struct MktDataLakeFieldAttributes {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub primary_index_order: Option<f64>,
+    pub primary_index_order: Option<i32>,
     #[serde(
         rename = "usageTag",
         default,
@@ -4492,9 +4474,7 @@ pub(crate) static MKT_DATA_LAKE_FIELD_ATTRIBUTES_DESCRIPTOR: crate::descriptor::
                 wire_name: "primaryIndexOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_tag",
@@ -4816,7 +4796,7 @@ pub struct MktDataModelFieldAttributes {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub primary_index_order: Option<f64>,
+    pub primary_index_order: Option<i32>,
     #[serde(
         rename = "refAttrDeveloperName",
         default,
@@ -4909,9 +4889,7 @@ pub(crate) static MKT_DATA_MODEL_FIELD_ATTRIBUTES_DESCRIPTOR: crate::descriptor:
                 wire_name: "primaryIndexOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ref_attr_developer_name",
@@ -5856,7 +5834,7 @@ pub struct StandardValue {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub probability: Option<f64>,
+    pub probability: Option<i32>,
     #[serde(
         rename = "reverseRole",
         default,
@@ -6010,9 +5988,7 @@ pub(crate) static STANDARD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "probability",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reverse_role",
@@ -6680,7 +6656,7 @@ pub struct WebLink {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(
         rename = "isResizable",
         default,
@@ -6740,7 +6716,7 @@ pub struct WebLink {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`WebLink`].
 pub(crate) static WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6831,9 +6807,7 @@ pub(crate) static WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_resizable",
@@ -6948,9 +6922,7 @@ pub(crate) static WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

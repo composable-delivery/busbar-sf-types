@@ -190,6 +190,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "quickactions")]
     &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR,
     #[cfg(feature = "quickactions")]
+    &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR,
+    #[cfg(feature = "quickactions")]
     &crate::metadata::quickactions::ACTION_SUBTYPE_DESCRIPTOR,
     #[cfg(feature = "automation")]
     &crate::metadata::automation::ACTION_TASK_ASSIGNED_TO_TYPES_DESCRIPTOR,
@@ -1495,6 +1497,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::activation::CONTEXT_NODE_MAPPING_DESCRIPTOR,
     #[cfg(feature = "businessrules")]
     &crate::metadata::businessrules::CONTEXT_RULE_STATUS_DESCRIPTOR,
+    #[cfg(feature = "businessrules")]
+    &crate::metadata::businessrules::CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "activation")]
     &crate::metadata::activation::CONTEXT_TAG_DESCRIPTOR,
     #[cfg(feature = "activation")]
@@ -4793,6 +4797,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::uncategorized::PKG_BUNDLE_VERSION_INSTALL_REQ_DESCRIPTOR,
     #[cfg(feature = "uncategorized")]
     &crate::uncategorized::PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR,
+    #[cfg(feature = "orchestration")]
+    &crate::metadata::orchestration::PLAN_USAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::PLANNER_ATTR_MAPPING_TYPE_DESCRIPTOR,
     #[cfg(feature = "ai")]

@@ -528,7 +528,7 @@ pub struct EmailTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub api_version: Option<f64>,
+    pub api_version: Option<crate::Decimal>,
     #[serde(rename = "attachedDocuments", default)]
     pub attached_documents: Vec<String>,
     #[serde(rename = "attachments", default)]
@@ -617,7 +617,7 @@ pub(crate) static EMAIL_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1117,7 +1117,7 @@ pub struct LetterheadHeaderFooter {
     #[serde(rename = "backgroundColor", default)]
     pub background_color: String,
     #[serde(rename = "height", default)]
-    pub height: f64,
+    pub height: i32,
     #[serde(
         rename = "horizontalAlignment",
         default,
@@ -1159,9 +1159,7 @@ pub(crate) static LETTERHEAD_HEADER_FOOTER_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "horizontal_alignment",
@@ -1226,7 +1224,7 @@ pub struct LetterheadLine {
     #[serde(rename = "color", default)]
     pub color: String,
     #[serde(rename = "height", default)]
-    pub height: f64,
+    pub height: i32,
 }
 /// The descriptor of [`LetterheadLine`].
 pub(crate) static LETTERHEAD_LINE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1252,9 +1250,7 @@ pub(crate) static LETTERHEAD_LINE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

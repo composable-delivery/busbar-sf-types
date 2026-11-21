@@ -1204,7 +1204,7 @@ pub struct CnfgItemTypeIdentRule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub priority: Option<f64>,
+    pub priority: Option<i32>,
 }
 /// The descriptor of [`CnfgItemTypeIdentRule`].
 pub(crate) static CNFG_ITEM_TYPE_IDENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1259,9 +1259,7 @@ pub(crate) static CNFG_ITEM_TYPE_IDENT_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1496,11 +1494,11 @@ pub struct CnfgItmTypAttrSrcRcnRule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decay_threshold_days: Option<f64>,
+    pub decay_threshold_days: Option<i32>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "priority", default)]
-    pub priority: f64,
+    pub priority: i32,
 }
 /// The descriptor of [`CnfgItmTypAttrSrcRcnRule`].
 pub(crate) static CNFG_ITM_TYP_ATTR_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1546,9 +1544,7 @@ pub(crate) static CNFG_ITM_TYP_ATTR_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::
                 wire_name: "decayThresholdDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1564,9 +1560,7 @@ pub(crate) static CNFG_ITM_TYP_ATTR_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1629,7 +1623,7 @@ pub struct CnfgItmTypCmplCond {
     )]
     pub related_cnfg_item_type_def: Option<String>,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
@@ -1740,9 +1734,7 @@ pub(crate) static CNFG_ITM_TYP_CMPL_COND_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2025,7 +2017,7 @@ pub struct CnfgItmTypSrcRcnRule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decay_days: Option<f64>,
+    pub decay_days: Option<i32>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(
@@ -2035,7 +2027,7 @@ pub struct CnfgItmTypSrcRcnRule {
     )]
     pub parent_cnfg_item_type: Option<String>,
     #[serde(rename = "priority", default)]
-    pub priority: f64,
+    pub priority: i32,
 }
 /// The descriptor of [`CnfgItmTypSrcRcnRule`].
 pub(crate) static CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2081,9 +2073,7 @@ pub(crate) static CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "decayDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2108,9 +2098,7 @@ pub(crate) static CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2372,7 +2360,7 @@ pub struct CnfgMgmtItemFieldMap {
     #[serde(rename = "objectName", default)]
     pub object_name: CnfgItmSyncObjectType,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(rename = "sourceOfTruth", default)]
     pub source_of_truth: CnfgItmObjSourceOfTruthType,
 }
@@ -2438,9 +2426,7 @@ pub(crate) static CNFG_MGMT_ITEM_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_of_truth",
@@ -2477,7 +2463,7 @@ pub struct CnfgMgmtItemValueMap {
     #[serde(rename = "objectFieldValue", default)]
     pub object_field_value: String,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
 }
 /// The descriptor of [`CnfgMgmtItemValueMap`].
 pub(crate) static CNFG_MGMT_ITEM_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2541,9 +2527,7 @@ pub(crate) static CNFG_MGMT_ITEM_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

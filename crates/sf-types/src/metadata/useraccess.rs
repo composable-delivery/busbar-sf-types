@@ -148,7 +148,7 @@ pub struct UserCriteria {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub creation_age_in_seconds: Option<f64>,
+    pub creation_age_in_seconds: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -161,7 +161,7 @@ pub struct UserCriteria {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_chatter_activity_age_in_seconds: Option<f64>,
+    pub last_chatter_activity_age_in_seconds: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "profiles", default)]
@@ -199,9 +199,7 @@ pub(crate) static USER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "creationAgeInSeconds",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -217,9 +215,7 @@ pub(crate) static USER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "lastChatterActivityAgeInSeconds",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",

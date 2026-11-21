@@ -83,7 +83,7 @@ pub struct AuraDefinitionBundle {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub api_version: Option<f64>,
+    pub api_version: Option<crate::Decimal>,
     #[serde(
         rename = "auraDefinitions",
         default,
@@ -192,7 +192,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -391,7 +391,7 @@ pub struct LightningComponentBundle {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub api_version: Option<f64>,
+    pub api_version: Option<crate::Decimal>,
     #[serde(
         rename = "capabilities",
         default,
@@ -481,7 +481,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -861,7 +861,7 @@ pub struct LightningOnboardingConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub feedback_form_days_frequency: Option<f64>,
+    pub feedback_form_days_frequency: Option<i32>,
     #[serde(rename = "isCustom", default)]
     pub is_custom: bool,
     #[serde(rename = "masterLabel", default)]
@@ -872,7 +872,7 @@ pub struct LightningOnboardingConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub prompt_delay_time: Option<f64>,
+    pub prompt_delay_time: Option<i32>,
     #[serde(rename = "sendFeedbackToSalesforce", default)]
     pub send_feedback_to_salesforce: bool,
 }
@@ -920,9 +920,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "feedbackFormDaysFrequency",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_custom",
@@ -947,9 +945,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "promptDelayTime",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "send_feedback_to_salesforce",

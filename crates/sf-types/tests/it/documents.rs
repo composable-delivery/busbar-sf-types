@@ -35,16 +35,16 @@ pub fn flow() -> Value {
         "fullName": "Order_Created",
         "label": "Order Created",
         "start": {
-            "locationX": 50.0,
-            "locationY": 0.0,
+            "locationX": 50,
+            "locationY": 0,
             "object": "Order__c",
             "recordTriggerType": "Create"
         },
         "actionCalls": [{
             "name": "Notify",
             "label": "Notify",
-            "locationX": 176.0,
-            "locationY": 158.0,
+            "locationX": 176,
+            "locationY": 158,
             "actionName": "chatterPost",
             "actionType": "chatterPost"
         }]
@@ -71,9 +71,9 @@ pub fn apex_class() -> Value {
     json!({
         "fullName": "OrderService",
         "content": "cHVibGljIGNsYXNzIE9yZGVyU2VydmljZSB7fQ==",
-        "apiVersion": 62.0,
+        "apiVersion": "62.0",
         "status": "Active",
-        "packageVersions": [{ "majorNumber": 1.0, "minorNumber": 2.0, "namespace": "acme" }]
+        "packageVersions": [{ "majorNumber": 1, "minorNumber": 2, "namespace": "acme" }]
     })
 }
 

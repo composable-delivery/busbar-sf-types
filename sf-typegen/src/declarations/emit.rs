@@ -366,6 +366,9 @@ impl<'m> Emitter<'m> {
             Target::Scalar(ScalarKind::String) => quote! { String },
             Target::Scalar(ScalarKind::Boolean) => quote! { bool },
             Target::Scalar(ScalarKind::Number) => quote! { f64 },
+            Target::Scalar(ScalarKind::Int) => quote! { i32 },
+            Target::Scalar(ScalarKind::Long) => quote! { i64 },
+            Target::Scalar(ScalarKind::Decimal) => quote! { crate::Decimal },
             Target::Scalar(ScalarKind::DateOrTimestamp) => {
                 quote! { crate::date_or_timestamp::DateOrTimestamp }
             }
@@ -394,7 +397,13 @@ impl<'m> Emitter<'m> {
             return false;
         }
         match &field.target {
-            Target::Scalar(ScalarKind::Boolean | ScalarKind::Number) => true,
+            Target::Scalar(
+                ScalarKind::Boolean
+                | ScalarKind::Number
+                | ScalarKind::Int
+                | ScalarKind::Long
+                | ScalarKind::Decimal,
+            ) => true,
             Target::Type(_) => self.is_generated_enum(field),
             Target::Scalar(
                 ScalarKind::String | ScalarKind::DateOrTimestamp | ScalarKind::XsiValue,
@@ -867,6 +876,9 @@ fn lib_rs(children: TokenStream) -> TokenStream {
         #[cfg(feature = "schemars")]
         pub mod schema_registry;
         #children
+        /// The type of a field that the Metadata API schema gives as `xsd:double`. It keeps the
+        /// scale a document wrote: `53.0` is written back as `53.0` and `53` as `53`.
+        pub use rust_decimal::Decimal;
     }
 }
 
@@ -887,6 +899,9 @@ fn scalar_variant(kind: ScalarKind) -> &'static str {
         ScalarKind::String => "String",
         ScalarKind::Boolean => "Boolean",
         ScalarKind::Number => "Number",
+        ScalarKind::Int => "Int",
+        ScalarKind::Long => "Long",
+        ScalarKind::Decimal => "Decimal",
         ScalarKind::DateOrTimestamp => "DateOrTimestamp",
         ScalarKind::XsiValue => "XsiValue",
     }

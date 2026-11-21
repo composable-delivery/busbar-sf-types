@@ -961,7 +961,7 @@ pub struct LoyaltyProgramProcessActionParameter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
     #[serde(rename = "value", default)]
     pub value: String,
     #[serde(
@@ -1003,7 +1003,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             wire_name: "sequenceNumber",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -1110,7 +1110,7 @@ pub struct LoyaltyProgramProcessConditionFilterCriteria {
     #[serde(rename = "operator", default)]
     pub operator: LoyaltyPgmProcCondOperator,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
@@ -1142,7 +1142,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             wire_name: "sequence",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "source_field_name",
@@ -1191,7 +1191,7 @@ pub struct LoyaltyProgramProcessParameter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decimal_places: Option<f64>,
+    pub decimal_places: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -1270,9 +1270,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 wire_name: "decimalPlaces",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1531,7 +1529,7 @@ pub struct LoyaltyProgramProcessRuleStepMapping {
     )]
     pub parent_step: Option<String>,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
 }
 /// The descriptor of [`LoyaltyProgramProcessRuleStepMapping`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
@@ -1562,7 +1560,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
             wire_name: "sequence",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };

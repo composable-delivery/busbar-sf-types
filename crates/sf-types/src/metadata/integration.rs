@@ -289,7 +289,7 @@ pub struct CatalogedApiArtifactVersionInfo {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub revision: Option<f64>,
+    pub revision: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: String,
     #[serde(rename = "version", default)]
@@ -326,7 +326,7 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             wire_name: "revision",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -1106,7 +1106,7 @@ pub struct ConnectedAppMobileDetailConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub application_file_length: Option<f64>,
+    pub application_file_length: Option<i32>,
     #[serde(
         rename = "applicationIconFile",
         default,
@@ -1192,9 +1192,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 wire_name: "applicationFileLength",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_icon_file",
@@ -1345,7 +1343,7 @@ pub struct ConnectedAppOauthAssetToken {
     #[serde(rename = "assetSigningCertId", default)]
     pub asset_signing_cert_id: String,
     #[serde(rename = "assetValidityPeriod", default)]
-    pub asset_validity_period: f64,
+    pub asset_validity_period: i32,
 }
 /// The descriptor of [`ConnectedAppOauthAssetToken`].
 pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1398,9 +1396,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 wire_name: "assetValidityPeriod",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1867,7 +1863,7 @@ pub struct ConnectedAppOauthIdToken {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub id_token_validity: Option<f64>,
+    pub id_token_validity: Option<i32>,
 }
 /// The descriptor of [`ConnectedAppOauthIdToken`].
 pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1920,9 +1916,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "idTokenValidity",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2212,7 +2206,7 @@ pub struct ConnectedAppSessionPolicy {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub session_timeout: Option<f64>,
+    pub session_timeout: Option<i32>,
 }
 /// The descriptor of [`ConnectedAppSessionPolicy`].
 pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2247,9 +2241,7 @@ pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "sessionTimeout",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -3059,7 +3051,7 @@ pub struct ExternalCredentialParameter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
 }
 /// The descriptor of [`ExternalCredentialParameter`].
 pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3148,9 +3140,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -3691,7 +3681,7 @@ pub struct ExternalServiceRegistration {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub system_version: Option<f64>,
+    pub system_version: Option<i32>,
 }
 /// The descriptor of [`ExternalServiceRegistration`].
 pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3890,9 +3880,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 wire_name: "systemVersion",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4155,7 +4143,7 @@ pub struct NamedCredential {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub jwt_validity_period_seconds: Option<f64>,
+    pub jwt_validity_period_seconds: Option<i32>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "namedCredentialParameters", default)]
@@ -4398,9 +4386,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "jwtValidityPeriodSeconds",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4611,7 +4597,7 @@ pub struct NamedCredentialParameter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
     #[serde(
         rename = "systemUserNamedCredential",
         default,
@@ -4725,9 +4711,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_user_named_credential",

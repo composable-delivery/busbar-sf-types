@@ -63,7 +63,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ActionLinkExecutionsAllowed", default)]
     pub action_link_executions_allowed: crate::metadata::quickactions::ActionLinkExecutionsAllowed,
     #[serde(rename = "ActionPlanTemplateType", default)]
-    pub action_plan_template_type: String,
+    pub action_plan_template_type: crate::metadata::quickactions::ActionPlanTemplateType,
     #[serde(rename = "ActivationFlowType", default)]
     pub activation_flow_type: crate::metadata::activation::ActivationFlowType,
     #[serde(rename = "ActivationPlatformConnectorType", default)]
@@ -1434,7 +1434,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "OmniscriptUsageType", default)]
     pub omniscript_usage_type: crate::metadata::omnistudio::OmniscriptUsageType,
     #[serde(rename = "PlanUsageType", default)]
-    pub plan_usage_type: String,
+    pub plan_usage_type: crate::metadata::orchestration::PlanUsageType,
     #[serde(rename = "OutboundConnPropertyName", default)]
     pub outbound_conn_property_name: crate::metadata::networksecurity::OutboundConnPropertyName,
     #[serde(rename = "APIAccessLevel", default)]
@@ -1596,7 +1596,7 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "ExecutionType", default)]
     pub execution_type: crate::metadata::businessrules::ExecutionType,
     #[serde(rename = "ContextRuleUsageType", default)]
-    pub context_rule_usage_type: String,
+    pub context_rule_usage_type: crate::metadata::businessrules::ContextRuleUsageType,
     #[serde(rename = "SamlIdentityLocationType", default)]
     pub saml_identity_location_type: crate::metadata::identity::SamlIdentityLocationType,
     #[serde(rename = "SamlIdentityType", default)]
@@ -6005,8 +6005,10 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             wire_name: "ActionPlanTemplateType",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(
-                crate::descriptor::ScalarKind::String,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::quickactions::ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR,
+                ),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -12971,8 +12973,10 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             wire_name: "PlanUsageType",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(
-                crate::descriptor::ScalarKind::String,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::orchestration::PLAN_USAGE_TYPE_DESCRIPTOR,
+                ),
             ),
         },
         crate::descriptor::FieldDescriptor {
@@ -13847,8 +13851,10 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             wire_name: "ContextRuleUsageType",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(
-                crate::descriptor::ScalarKind::String,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::businessrules::CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR,
+                ),
             ),
         },
         crate::descriptor::FieldDescriptor {

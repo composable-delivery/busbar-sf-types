@@ -784,7 +784,7 @@ pub struct CommunicationChannelLine {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub vendor_retry: Option<f64>,
+    pub vendor_retry: Option<i32>,
     #[serde(
         rename = "voiceEdgeLocation",
         default,
@@ -1147,9 +1147,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "vendorRetry",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_edge_location",

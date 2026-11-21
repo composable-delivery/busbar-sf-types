@@ -124,8 +124,15 @@ pub enum ScalarKind {
     String,
     /// `boolean`, written as `bool`.
     Boolean,
-    /// `number`, written as `f64`.
+    /// `number` that nothing gives a numeric kind, written as `f64`.
     Number,
+    /// `number` that the WSDL gives as `xsd:int`, written as `i32`.
+    Int,
+    /// `number` that the WSDL gives as `xsd:long`, written as `i64`.
+    Long,
+    /// `number` that the WSDL gives as `xsd:double`, written as the generated crate's
+    /// `Decimal`, which keeps the scale a document wrote.
+    Decimal,
     /// The JavaScript `Date`, written as the generated crate's `DateOrTimestamp`, which holds
     /// either a calendar date or a timestamp, because the declaration does not say which.
     DateOrTimestamp,

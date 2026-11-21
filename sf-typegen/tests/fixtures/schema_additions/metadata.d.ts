@@ -5,6 +5,7 @@ export type Metadata = {
 export type Widget = Metadata & {
     active?: boolean;
     label?: string;
+    labels?: string[];
     parts?: Part[];
     ratio?: number;
     size?: number;

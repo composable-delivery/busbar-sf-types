@@ -456,7 +456,7 @@ pub struct FieldServiceMobileConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub asc_cancellation_timer_in_sec: Option<f64>,
+    pub asc_cancellation_timer_in_sec: Option<i32>,
     #[serde(
         rename = "ascCompletedStatus",
         default,
@@ -475,14 +475,14 @@ pub struct FieldServiceMobileConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub asc_radius_in_meters: Option<f64>,
+    pub asc_radius_in_meters: Option<i32>,
     #[serde(
         rename = "ascTimeLimitationInMin",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub asc_time_limitation_in_min: Option<f64>,
+    pub asc_time_limitation_in_min: Option<i32>,
     #[serde(
         rename = "ascTravelStatus",
         default,
@@ -492,7 +492,7 @@ pub struct FieldServiceMobileConfig {
     #[serde(rename = "bgGeoLocationAccuracy", default)]
     pub bg_geo_location_accuracy: BgGeoLocationAccuracy,
     #[serde(rename = "bgGeoLocationMinUpdateFreqMins", default)]
-    pub bg_geo_location_min_update_freq_mins: f64,
+    pub bg_geo_location_min_update_freq_mins: i32,
     #[serde(rename = "brandInvertedColor", default)]
     pub brand_inverted_color: String,
     #[serde(rename = "contrastInvertedColor", default)]
@@ -508,9 +508,9 @@ pub struct FieldServiceMobileConfig {
     #[serde(rename = "contrastTertiaryColor", default)]
     pub contrast_tertiary_color: String,
     #[serde(rename = "daysAfterCurrentServiceDate", default)]
-    pub days_after_current_service_date: f64,
+    pub days_after_current_service_date: i32,
     #[serde(rename = "daysBeforeCurrentServiceDate", default)]
-    pub days_before_current_service_date: f64,
+    pub days_before_current_service_date: i32,
     #[serde(
         rename = "defaultListViewDeveloperName",
         default,
@@ -537,11 +537,11 @@ pub struct FieldServiceMobileConfig {
     )]
     pub feedback_tertiary_color: Option<String>,
     #[serde(rename = "futureDaysInDatePicker", default)]
-    pub future_days_in_date_picker: f64,
+    pub future_days_in_date_picker: i32,
     #[serde(rename = "geoLocationAccuracy", default)]
     pub geo_location_accuracy: GeoLocationAccuracy,
     #[serde(rename = "geoLocationMinUpdateFreqMins", default)]
-    pub geo_location_min_update_freq_mins: f64,
+    pub geo_location_min_update_freq_mins: i32,
     #[serde(
         rename = "isAscTimeLimitEnabled",
         default,
@@ -650,9 +650,9 @@ pub struct FieldServiceMobileConfig {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "maxNumberOfServiceAppointments", default)]
-    pub max_number_of_service_appointments: f64,
+    pub max_number_of_service_appointments: i32,
     #[serde(rename = "metadataCacheTimeDays", default)]
-    pub metadata_cache_time_days: f64,
+    pub metadata_cache_time_days: i32,
     #[serde(rename = "navbarBackgroundColor", default)]
     pub navbar_background_color: String,
     #[serde(rename = "navbarInvertedColor", default)]
@@ -664,7 +664,7 @@ pub struct FieldServiceMobileConfig {
     )]
     pub optimize_image_size_in_mb: Option<String>,
     #[serde(rename = "pastDaysInDatePicker", default)]
-    pub past_days_in_date_picker: f64,
+    pub past_days_in_date_picker: i32,
     #[serde(rename = "primaryBrandColor", default)]
     pub primary_brand_color: String,
     #[serde(
@@ -674,7 +674,7 @@ pub struct FieldServiceMobileConfig {
     )]
     pub quick_status_change_flow_name: Option<String>,
     #[serde(rename = "recordDataCacheTimeMins", default)]
-    pub record_data_cache_time_mins: f64,
+    pub record_data_cache_time_mins: i32,
     #[serde(rename = "secondaryBrandColor", default)]
     pub secondary_brand_color: String,
     #[serde(
@@ -685,7 +685,7 @@ pub struct FieldServiceMobileConfig {
     )]
     pub time_interval_setup_mins: Option<TimeIntervalSetupForMetadata>,
     #[serde(rename = "updateScheduleTimeMins", default)]
-    pub update_schedule_time_mins: f64,
+    pub update_schedule_time_mins: i32,
 }
 /// The descriptor of [`FieldServiceMobileConfig`].
 pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -722,9 +722,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "ascCancellationTimerInSec",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_completed_status",
@@ -749,18 +747,14 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "ascRadiusInMeters",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_time_limitation_in_min",
                 wire_name: "ascTimeLimitationInMin",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_travel_status",
@@ -785,9 +779,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "bgGeoLocationMinUpdateFreqMins",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "brand_inverted_color",
@@ -857,18 +849,14 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "daysAfterCurrentServiceDate",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "days_before_current_service_date",
                 wire_name: "daysBeforeCurrentServiceDate",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_list_view_developer_name",
@@ -929,9 +917,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "futureDaysInDatePicker",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "geo_location_accuracy",
@@ -947,9 +933,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "geoLocationMinUpdateFreqMins",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_asc_time_limit_enabled",
@@ -1100,18 +1084,14 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "maxNumberOfServiceAppointments",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_cache_time_days",
                 wire_name: "metadataCacheTimeDays",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "navbar_background_color",
@@ -1145,9 +1125,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "pastDaysInDatePicker",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_brand_color",
@@ -1172,9 +1150,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "recordDataCacheTimeMins",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_brand_color",
@@ -1199,9 +1175,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "updateScheduleTimeMins",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1244,14 +1218,14 @@ pub struct FieldServiceMobileExtension {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub size: Option<f64>,
+    pub size: Option<i32>,
     #[serde(
         rename = "version",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<i32>,
 }
 /// The descriptor of [`FieldServiceMobileExtension`].
 pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1324,18 +1298,14 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 wire_name: "size",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
                 wire_name: "version",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1869,7 +1839,7 @@ pub struct SchedulingPolicyObjective {
     )]
     pub scheduling_scope: Option<String>,
     #[serde(rename = "weight", default)]
-    pub weight: f64,
+    pub weight: i32,
 }
 /// The descriptor of [`SchedulingPolicyObjective`].
 pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1904,9 +1874,7 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "weight",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2851,7 +2819,7 @@ pub struct Territory2Type {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "priority", default)]
-    pub priority: f64,
+    pub priority: i32,
 }
 /// The descriptor of [`Territory2Type`].
 pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2897,9 +2865,7 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

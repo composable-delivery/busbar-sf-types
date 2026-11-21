@@ -224,13 +224,13 @@ impl crate::traits::SettingsType for AIReplyRecommendationsSettings {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountForecastFormula {
     #[serde(rename = "endingPeriod", default)]
-    pub ending_period: f64,
+    pub ending_period: i32,
     #[serde(rename = "formula", default)]
     pub formula: String,
     #[serde(rename = "formulaType", default)]
     pub formula_type: FormulaType,
     #[serde(rename = "startingPeriod", default)]
-    pub starting_period: f64,
+    pub starting_period: i32,
 }
 /// The descriptor of [`AccountForecastFormula`].
 pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -247,9 +247,7 @@ pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "endingPeriod",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula",
@@ -274,9 +272,7 @@ pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "startingPeriod",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -307,11 +303,11 @@ pub struct AccountForecastSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub acct_prdct_prd_frcst_vol_cnt: Option<f64>,
+    pub acct_prdct_prd_frcst_vol_cnt: Option<i32>,
     #[serde(rename = "calculationFrequency", default)]
     pub calculation_frequency: CalculationFrequency,
     #[serde(rename = "displayDuration", default)]
-    pub display_duration: f64,
+    pub display_duration: i32,
     #[serde(rename = "displayedForecastMetrics", default)]
     pub displayed_forecast_metrics: String,
     #[serde(rename = "displayedRevenueMetrics", default)]
@@ -319,7 +315,7 @@ pub struct AccountForecastSettings {
     #[serde(rename = "editableAtStartOfPeriod", default)]
     pub editable_at_start_of_period: bool,
     #[serde(rename = "editsAllowedFor", default)]
-    pub edits_allowed_for: f64,
+    pub edits_allowed_for: i32,
     #[serde(rename = "forecastFrequency", default)]
     pub forecast_frequency: ForecastFrequency,
     #[serde(
@@ -360,14 +356,14 @@ pub struct AccountForecastSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub recalculate_all_frcst_cnt: Option<f64>,
+    pub recalculate_all_frcst_cnt: Option<i32>,
     #[serde(
         rename = "regenerateForecastCnt",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub regenerate_forecast_cnt: Option<f64>,
+    pub regenerate_forecast_cnt: Option<i32>,
     #[serde(
         rename = "salesAgreementFilterId",
         default,
@@ -381,7 +377,7 @@ pub struct AccountForecastSettings {
     )]
     pub secondary_notif_email_address: Option<String>,
     #[serde(rename = "startingPeriod", default)]
-    pub starting_period: f64,
+    pub starting_period: i32,
 }
 /// The descriptor of [`AccountForecastSettings`].
 pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -427,9 +423,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "acctPrdctPrdFrcstVolCnt",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "calculation_frequency",
@@ -445,9 +439,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "displayDuration",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "displayed_forecast_metrics",
@@ -481,9 +473,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "editsAllowedFor",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_frequency",
@@ -544,18 +534,14 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "recalculateAllFrcstCnt",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "regenerate_forecast_cnt",
                 wire_name: "regenerateForecastCnt",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sales_agreement_filter_id",
@@ -580,9 +566,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "startingPeriod",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1085,7 +1069,7 @@ pub struct AcctMgrTargetSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub acct_mgr_periodic_target_dstr_cnt: Option<f64>,
+    pub acct_mgr_periodic_target_dstr_cnt: Option<i32>,
     #[serde(rename = "periodType", default)]
     pub period_type: crate::common::PeriodTypes,
     #[serde(
@@ -1123,9 +1107,7 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "acctMgrPeriodicTargetDstrCnt",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "period_type",
@@ -3511,7 +3493,7 @@ pub struct AnalyticsSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_hours_app_in_progress: Option<f64>,
+    pub max_hours_app_in_progress: Option<i32>,
     #[serde(
         rename = "queryCachingOptOut",
         default,
@@ -4885,9 +4867,7 @@ pub(crate) static ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "maxHoursAppInProgress",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "query_caching_opt_out",
@@ -5014,7 +4994,7 @@ pub struct ApexLimit {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub value: Option<f64>,
+    pub value: Option<crate::Decimal>,
 }
 /// The descriptor of [`ApexLimit`].
 pub(crate) static APEX_LIMIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5041,7 +5021,7 @@ pub(crate) static APEX_LIMIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -5113,14 +5093,14 @@ pub struct ApexSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub async_apex_executions_override: Option<f64>,
+    pub async_apex_executions_override: Option<i32>,
     #[serde(
         rename = "defaultQueueableDelay",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub default_queueable_delay: Option<f64>,
+    pub default_queueable_delay: Option<i32>,
     #[serde(
         rename = "enableAggregateCodeCoverageOnly",
         default,
@@ -5281,18 +5261,14 @@ pub(crate) static APEX_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "asyncApexExecutionsOverride",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_queueable_delay",
                 wire_name: "defaultQueueableDelay",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_aggregate_code_coverage_only",
@@ -5752,28 +5728,28 @@ pub struct AppointmentBookingSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub ideal_threshold: Option<f64>,
+    pub ideal_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "lazyLoadBookingInHours",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub lazy_load_booking_in_hours: Option<f64>,
+    pub lazy_load_booking_in_hours: Option<i32>,
     #[serde(
         rename = "minimumGrade",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub minimum_grade: Option<f64>,
+    pub minimum_grade: Option<crate::Decimal>,
     #[serde(
         rename = "recommendedThreshold",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub recommended_threshold: Option<f64>,
+    pub recommended_threshold: Option<crate::Decimal>,
     #[serde(
         rename = "schedulingPolicyId",
         default,
@@ -5856,7 +5832,7 @@ pub(crate) static APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5864,9 +5840,7 @@ pub(crate) static APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "lazyLoadBookingInHours",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_grade",
@@ -5874,7 +5848,7 @@ pub(crate) static APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5883,7 +5857,7 @@ pub(crate) static APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -6187,14 +6161,14 @@ pub struct AutomatorConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub date_range: Option<f64>,
+    pub date_range: Option<i32>,
     #[serde(
         rename = "decomposeTerritories",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decompose_territories: Option<f64>,
+    pub decompose_territories: Option<i32>,
     #[serde(
         rename = "emailNotification",
         default,
@@ -6259,14 +6233,14 @@ pub struct AutomatorConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_objects_count: Option<f64>,
+    pub max_objects_count: Option<i32>,
     #[serde(
         rename = "minutes",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub minutes: Option<f64>,
+    pub minutes: Option<i32>,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(
@@ -6282,7 +6256,7 @@ pub struct AutomatorConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub notification_interval: Option<f64>,
+    pub notification_interval: Option<i32>,
     #[serde(
         rename = "notificationUsername",
         default,
@@ -6327,14 +6301,14 @@ pub struct AutomatorConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub time_span_backward: Option<f64>,
+    pub time_span_backward: Option<i32>,
     #[serde(
         rename = "timeSpanForward",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub time_span_forward: Option<f64>,
+    pub time_span_forward: Option<i32>,
     #[serde(rename = "timezone", default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
 }
@@ -6425,18 +6399,14 @@ pub(crate) static AUTOMATOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "dateRange",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decompose_territories",
                 wire_name: "decomposeTerritories",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_notification",
@@ -6533,18 +6503,14 @@ pub(crate) static AUTOMATOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "maxObjectsCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minutes",
                 wire_name: "minutes",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6569,9 +6535,7 @@ pub(crate) static AUTOMATOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "notificationInterval",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notification_username",
@@ -6632,18 +6596,14 @@ pub(crate) static AUTOMATOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "timeSpanBackward",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_span_forward",
                 wire_name: "timeSpanForward",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "timezone",
@@ -7840,7 +7800,7 @@ pub struct CampaignSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub ai_attribution_timeframe: Option<f64>,
+    pub ai_attribution_timeframe: Option<i32>,
     #[serde(
         rename = "enableAIAttribution",
         default,
@@ -7938,9 +7898,7 @@ pub(crate) static CAMPAIGN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "aiAttributionTimeframe",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ai_attribution",
@@ -12851,7 +12809,7 @@ pub struct Currency {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub conversion_rate: Option<f64>,
+    pub conversion_rate: Option<crate::Decimal>,
     #[serde(rename = "isoCode", default)]
     pub iso_code: String,
     #[serde(
@@ -12860,7 +12818,7 @@ pub struct Currency {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
 }
 /// The descriptor of [`Currency`].
 pub(crate) static CURRENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12887,7 +12845,7 @@ pub(crate) static CURRENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -12904,9 +12862,7 @@ pub(crate) static CURRENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -14804,7 +14760,7 @@ pub struct DripFeedConfigSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub tasks_to_dispatch: Option<f64>,
+    pub tasks_to_dispatch: Option<i32>,
     #[serde(
         rename = "value",
         default,
@@ -14839,9 +14795,7 @@ pub(crate) static DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "tasksToDispatch",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -15155,14 +15109,14 @@ pub struct DynamicGantt {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_running_time: Option<f64>,
+    pub max_running_time: Option<i32>,
     #[serde(
         rename = "maxServicesLimit",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_services_limit: Option<f64>,
+    pub max_services_limit: Option<i32>,
     #[serde(
         rename = "maxServicesRadius",
         default,
@@ -15238,18 +15192,14 @@ pub(crate) static DYNAMIC_GANTT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "maxRunningTime",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_services_limit",
                 wire_name: "maxServicesLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_services_radius",
@@ -18555,7 +18505,7 @@ pub struct EmbeddedServiceMenuItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_order: Option<f64>,
+    pub display_order: Option<i32>,
     #[serde(rename = "embeddedServiceCustomLabels", default)]
     pub embedded_service_custom_labels: Vec<crate::common::EmbeddedServiceCustomLabel>,
     #[serde(rename = "iconUrl", default, skip_serializing_if = "Option::is_none")]
@@ -18655,9 +18605,7 @@ pub(crate) static EMBEDDED_SERVICE_MENU_ITEM_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_custom_labels",
@@ -18904,7 +18852,7 @@ pub struct EmergencySettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub breadcrumbs_validity: Option<f64>,
+    pub breadcrumbs_validity: Option<i32>,
     #[serde(
         rename = "chatterAvailability",
         default,
@@ -18924,21 +18872,21 @@ pub struct EmergencySettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub emergency_due_date_offset: Option<f64>,
+    pub emergency_due_date_offset: Option<i32>,
     #[serde(
         rename = "goodAvailabilityGrade",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub good_availability_grade: Option<f64>,
+    pub good_availability_grade: Option<i32>,
     #[serde(
         rename = "idealAvailabilityGrade",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub ideal_availability_grade: Option<f64>,
+    pub ideal_availability_grade: Option<i32>,
     #[serde(
         rename = "pinService",
         default,
@@ -18979,9 +18927,7 @@ pub(crate) static EMERGENCY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "breadcrumbsValidity",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "chatter_availability",
@@ -19006,27 +18952,21 @@ pub(crate) static EMERGENCY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "emergencyDueDateOffset",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "good_availability_grade",
                 wire_name: "goodAvailabilityGrade",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ideal_availability_grade",
                 wire_name: "idealAvailabilityGrade",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pin_service",
@@ -20216,7 +20156,7 @@ pub struct EventSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub event_log_retention_duration: Option<f64>,
+    pub event_log_retention_duration: Option<i32>,
 }
 /// The descriptor of [`EventSettings`].
 pub(crate) static EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -20343,9 +20283,7 @@ pub(crate) static EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "eventLogRetentionDuration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -20631,7 +20569,7 @@ pub struct ExternalAppIdTokenConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub id_token_validity_in_minutes: Option<f64>,
+    pub id_token_validity_in_minutes: Option<i32>,
 }
 /// The descriptor of [`ExternalAppIdTokenConfig`].
 pub(crate) static EXTERNAL_APP_ID_TOKEN_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -20684,9 +20622,7 @@ pub(crate) static EXTERNAL_APP_ID_TOKEN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "idTokenValidityInMinutes",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -21914,7 +21850,7 @@ pub struct ExtlClntAppOauthSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub asset_token_validity: Option<f64>,
+    pub asset_token_validity: Option<i32>,
     #[serde(
         rename = "clientAssertionCertificate",
         default,
@@ -22019,9 +21955,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "assetTokenValidity",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "client_assertion_certificate",
@@ -22319,7 +22253,7 @@ pub struct FeedItemSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub character_limit: Option<f64>,
+    pub character_limit: Option<i32>,
     #[serde(
         rename = "displayFormat",
         default,
@@ -22345,9 +22279,7 @@ pub(crate) static FEED_ITEM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "characterLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_format",
@@ -22390,7 +22322,7 @@ pub struct FieldServiceSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub appt_assistant_expiration: Option<f64>,
+    pub appt_assistant_expiration: Option<i32>,
     #[serde(
         rename = "apptAssistantInfoUrl",
         default,
@@ -22410,7 +22342,7 @@ pub struct FieldServiceSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub appt_assistant_radius_value: Option<f64>,
+    pub appt_assistant_radius_value: Option<i32>,
     #[serde(
         rename = "apptAssistantStatus",
         default,
@@ -22653,7 +22585,7 @@ pub struct FieldServiceSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_appointments_due_date_offset_org_value: Option<f64>,
+    pub service_appointments_due_date_offset_org_value: Option<i32>,
     #[serde(
         rename = "useBundler",
         default,
@@ -22722,9 +22654,7 @@ pub(crate) static FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "apptAssistantExpiration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appt_assistant_info_url",
@@ -22749,9 +22679,7 @@ pub(crate) static FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "apptAssistantRadiusValue",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appt_assistant_status",
@@ -23073,9 +23001,7 @@ pub(crate) static FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "serviceAppointmentsDueDateOffsetOrgValue",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_bundler",
@@ -24165,9 +24091,9 @@ impl crate::descriptor::Described for ForecastFrequency {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastRangeSettings {
     #[serde(rename = "beginning", default)]
-    pub beginning: f64,
+    pub beginning: i32,
     #[serde(rename = "displaying", default)]
-    pub displaying: f64,
+    pub displaying: i32,
     #[serde(rename = "periodType", default)]
     pub period_type: crate::common::PeriodTypes,
 }
@@ -24186,18 +24112,14 @@ pub(crate) static FORECAST_RANGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "beginning",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "displaying",
                 wire_name: "displaying",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "period_type",
@@ -26108,7 +26030,7 @@ pub struct Holiday {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub recurrence_day_of_month: Option<f64>,
+    pub recurrence_day_of_month: Option<i32>,
     #[serde(rename = "recurrenceDayOfWeek", default)]
     pub recurrence_day_of_week: Vec<String>,
     #[serde(
@@ -26117,7 +26039,7 @@ pub struct Holiday {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub recurrence_day_of_week_mask: Option<f64>,
+    pub recurrence_day_of_week_mask: Option<i32>,
     #[serde(
         rename = "recurrenceEndDate",
         default,
@@ -26136,7 +26058,7 @@ pub struct Holiday {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub recurrence_interval: Option<f64>,
+    pub recurrence_interval: Option<i32>,
     #[serde(
         rename = "recurrenceMonthOfYear",
         default,
@@ -26227,9 +26149,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "recurrenceDayOfMonth",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recurrence_day_of_week",
@@ -26245,9 +26165,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "recurrenceDayOfWeekMask",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recurrence_end_date",
@@ -26272,9 +26190,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "recurrenceInterval",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recurrence_month_of_year",
@@ -26403,7 +26319,7 @@ pub struct IdeasSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub half_life: Option<f64>,
+    pub half_life: Option<crate::Decimal>,
     #[serde(
         rename = "ideasProfilePage",
         default,
@@ -26501,7 +26417,7 @@ pub(crate) static IDEAS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -28402,7 +28318,7 @@ pub struct IndustriesEinsteinFeatureSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "documentReaderConfidenceOrgValue", default)]
-    pub document_reader_confidence_org_value: f64,
+    pub document_reader_confidence_org_value: crate::Decimal,
 }
 /// The descriptor of [`IndustriesEinsteinFeatureSettings`].
 pub(crate) static INDUSTRIES_EINSTEIN_FEATURE_SETTINGS_DESCRIPTOR:
@@ -28428,7 +28344,7 @@ pub(crate) static INDUSTRIES_EINSTEIN_FEATURE_SETTINGS_DESCRIPTOR:
             wire_name: "documentReaderConfidenceOrgValue",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Decimal),
         },
     ],
 };
@@ -41844,21 +41760,21 @@ pub struct LaborCostOptimizationSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub end_time_offset: Option<f64>,
+    pub end_time_offset: Option<i32>,
     #[serde(
         rename = "startTimeOffset",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub start_time_offset: Option<f64>,
+    pub start_time_offset: Option<i32>,
     #[serde(
         rename = "timeGapOffset",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub time_gap_offset: Option<f64>,
+    pub time_gap_offset: Option<i32>,
 }
 /// The descriptor of [`LaborCostOptimizationSettings`].
 pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -41931,27 +41847,21 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 wire_name: "endTimeOffset",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_time_offset",
                 wire_name: "startTimeOffset",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_gap_offset",
                 wire_name: "timeGapOffset",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -43828,7 +43738,7 @@ pub struct LogicSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub search_slot_max_days: Option<f64>,
+    pub search_slot_max_days: Option<i32>,
     #[serde(
         rename = "showRegisterBtn",
         default,
@@ -43842,7 +43752,7 @@ pub struct LogicSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub travel_speed: Option<f64>,
+    pub travel_speed: Option<crate::Decimal>,
     #[serde(
         rename = "travelSpeedUnit",
         default,
@@ -43855,7 +43765,7 @@ pub struct LogicSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub travel_time_buffer: Option<f64>,
+    pub travel_time_buffer: Option<i32>,
     #[serde(
         rename = "use1To100PriorityScale",
         default,
@@ -44115,9 +44025,7 @@ pub(crate) static LOGIC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "searchSlotMaxDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_register_btn",
@@ -44134,7 +44042,7 @@ pub(crate) static LOGIC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -44151,9 +44059,7 @@ pub(crate) static LOGIC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "travelTimeBuffer",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_1_to_100_priority_scale",
@@ -46734,7 +46640,7 @@ pub struct ObjectSearchSetting {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "resultsPerPageCount", default)]
-    pub results_per_page_count: f64,
+    pub results_per_page_count: i32,
 }
 /// The descriptor of [`ObjectSearchSetting`].
 pub(crate) static OBJECT_SEARCH_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -46778,9 +46684,7 @@ pub(crate) static OBJECT_SEARCH_SETTING_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "resultsPerPageCount",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -47871,7 +47775,7 @@ pub struct OptimizationSetting {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub bulk_update_size: Option<f64>,
+    pub bulk_update_size: Option<crate::Decimal>,
     #[serde(
         rename = "clearGantt",
         default,
@@ -47885,28 +47789,28 @@ pub struct OptimizationSetting {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cluster_min_points: Option<f64>,
+    pub cluster_min_points: Option<i32>,
     #[serde(
         rename = "clusterRadius",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cluster_radius: Option<f64>,
+    pub cluster_radius: Option<crate::Decimal>,
     #[serde(
         rename = "maxRuntimeSingleService",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_runtime_single_service: Option<f64>,
+    pub max_runtime_single_service: Option<crate::Decimal>,
     #[serde(
         rename = "maximumConcurrentRequests",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub maximum_concurrent_requests: Option<f64>,
+    pub maximum_concurrent_requests: Option<i32>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(
@@ -47938,7 +47842,7 @@ pub(crate) static OPTIMIZATION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -47955,9 +47859,7 @@ pub(crate) static OPTIMIZATION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "clusterMinPoints",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cluster_radius",
@@ -47965,7 +47867,7 @@ pub(crate) static OPTIMIZATION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -47974,7 +47876,7 @@ pub(crate) static OPTIMIZATION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -47982,9 +47884,7 @@ pub(crate) static OPTIMIZATION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "maximumConcurrentRequests",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -53037,7 +52937,7 @@ pub struct SalesAgreementSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decimal_scale: Option<f64>,
+    pub decimal_scale: Option<i32>,
     #[serde(
         rename = "displayGroups",
         default,
@@ -53052,7 +52952,7 @@ pub struct SalesAgreementSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub future_act_calc_schedules: Option<f64>,
+    pub future_act_calc_schedules: Option<i32>,
     #[serde(rename = "isOnlyApprovalProcessUsed", default)]
     pub is_only_approval_process_used: bool,
     #[serde(
@@ -53079,7 +52979,7 @@ pub struct SalesAgreementSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub renewal_period_day_count: Option<f64>,
+    pub renewal_period_day_count: Option<i32>,
     #[serde(
         rename = "secondaryNotifEmailAddress",
         default,
@@ -53092,7 +52992,7 @@ pub struct SalesAgreementSettings {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub transaction_grace_day: Option<f64>,
+    pub transaction_grace_day: Option<i32>,
 }
 /// The descriptor of [`SalesAgreementSettings`].
 pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -53138,9 +53038,7 @@ pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "decimalScale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_groups",
@@ -53165,9 +53063,7 @@ pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "futureActCalcSchedules",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_only_approval_process_used",
@@ -53210,9 +53106,7 @@ pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "renewalPeriodDayCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_notif_email_address",
@@ -53228,9 +53122,7 @@ pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "transactionGraceDay",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -53834,7 +53726,7 @@ pub struct SchedulingRecipeSetting {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub lkl_threshold: Option<f64>,
+    pub lkl_threshold: Option<i32>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(
@@ -53849,14 +53741,14 @@ pub struct SchedulingRecipeSetting {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub priority: Option<f64>,
+    pub priority: Option<i32>,
     #[serde(
         rename = "scenarioSpecific",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scenario_specific: Option<f64>,
+    pub scenario_specific: Option<i32>,
     #[serde(
         rename = "scenarioType",
         default,
@@ -53928,9 +53820,7 @@ pub(crate) static SCHEDULING_RECIPE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "lklThreshold",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -53955,18 +53845,14 @@ pub(crate) static SCHEDULING_RECIPE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scenario_specific",
                 wire_name: "scenarioSpecific",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scenario_type",
@@ -63471,7 +63357,7 @@ pub struct WeightedSourceCategory {
     #[serde(rename = "sourceCategoryApiName", default)]
     pub source_category_api_name: String,
     #[serde(rename = "weight", default)]
-    pub weight: f64,
+    pub weight: crate::Decimal,
 }
 /// The descriptor of [`WeightedSourceCategory`].
 pub(crate) static WEIGHTED_SOURCE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -63498,7 +63384,7 @@ pub(crate) static WEIGHTED_SOURCE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],

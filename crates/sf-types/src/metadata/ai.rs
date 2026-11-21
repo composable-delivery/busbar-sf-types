@@ -121,7 +121,7 @@ pub struct AIApplicationConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub rank: Option<f64>,
+    pub rank: Option<i32>,
     #[serde(
         rename = "scoringMode",
         default,
@@ -201,9 +201,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "rank",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scoring_mode",
@@ -837,21 +835,21 @@ pub struct AIUsecaseDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub maximum_insight_count: Option<f64>,
+    pub maximum_insight_count: Option<i32>,
     #[serde(
         rename = "maximumRecommendationCount",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub maximum_recommendation_count: Option<f64>,
+    pub maximum_recommendation_count: Option<i32>,
     #[serde(
         rename = "maximumSuggestionCount",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub maximum_suggestion_count: Option<f64>,
+    pub maximum_suggestion_count: Option<i32>,
     #[serde(
         rename = "primaryResponseObject",
         default,
@@ -925,7 +923,7 @@ pub struct AIUsecaseDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub suggestion_impact_minimum_pct: Option<f64>,
+    pub suggestion_impact_minimum_pct: Option<i32>,
     #[serde(rename = "usecaseName", default)]
     pub usecase_name: String,
 }
@@ -991,27 +989,21 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "maximumInsightCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "maximum_recommendation_count",
                 wire_name: "maximumRecommendationCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "maximum_suggestion_count",
                 wire_name: "maximumSuggestionCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_response_object",
@@ -1108,9 +1100,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "suggestionImpactMinimumPct",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usecase_name",
@@ -1172,7 +1162,7 @@ pub struct AIUsecaseFieldMapping {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
 }
 /// The descriptor of [`AIUsecaseFieldMapping`].
 pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1270,9 +1260,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1500,7 +1488,7 @@ pub struct AIWorksheetTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub usage_count: Option<f64>,
+    pub usage_count: Option<i64>,
 }
 /// The descriptor of [`AIWorksheetTemplate`].
 pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1600,9 +1588,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "usageCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Long),
             },
         ],
     };
@@ -2350,7 +2336,7 @@ pub struct AiAgentDefinitionVersion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<f64>,
+    pub version: Option<i32>,
     #[serde(
         rename = "welcomeMessage",
         default,
@@ -2609,9 +2595,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "version",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "welcome_message",
@@ -2917,7 +2901,7 @@ pub struct AiEvalCopilotTestCaseConv {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub index: Option<f64>,
+    pub index: Option<i32>,
     #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
@@ -2940,9 +2924,7 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::
                 wire_name: "index",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message",
@@ -3242,7 +3224,7 @@ pub struct AiEvaluationTestCase {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub number: Option<f64>,
+    pub number: Option<i32>,
 }
 /// The descriptor of [`AiEvaluationTestCase`].
 pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3277,9 +3259,7 @@ pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "number",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -3647,28 +3627,28 @@ pub struct AiPlannerVoiceDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub outbound_similarity: Option<f64>,
+    pub outbound_similarity: Option<crate::Decimal>,
     #[serde(
         rename = "outboundSpeedNum",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub outbound_speed_num: Option<f64>,
+    pub outbound_speed_num: Option<crate::Decimal>,
     #[serde(
         rename = "outboundStability",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub outbound_stability: Option<f64>,
+    pub outbound_stability: Option<crate::Decimal>,
     #[serde(
         rename = "outboundStyleExaggeration",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub outbound_style_exaggeration: Option<f64>,
+    pub outbound_style_exaggeration: Option<crate::Decimal>,
     #[serde(
         rename = "outboundVoice",
         default,
@@ -3814,7 +3794,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -3823,7 +3803,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -3832,7 +3812,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -3841,7 +3821,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4105,7 +4085,7 @@ pub struct AiResponseFormatIstr {
     #[serde(rename = "instruction", default)]
     pub instruction: String,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`AiResponseFormatIstr`].
 pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4142,9 +4122,7 @@ pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4427,7 +4405,7 @@ pub struct AiSurfaceInstruction {
     #[serde(rename = "instruction", default)]
     pub instruction: String,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`AiSurfaceInstruction`].
 pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4464,9 +4442,7 @@ pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4533,7 +4509,7 @@ pub struct AiTestCase {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub number: Option<f64>,
+    pub number: Option<i32>,
     #[serde(rename = "scorer", default, skip_serializing_if = "Option::is_none")]
     pub scorer: Option<Vec<AiScorer>>,
 }
@@ -4561,9 +4537,7 @@ pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "number",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scorer",
@@ -4638,7 +4612,7 @@ pub struct AiTestCaseConvHistory {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub index: Option<f64>,
+    pub index: Option<i32>,
     #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
@@ -4661,9 +4635,7 @@ pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "index",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message",
@@ -6542,7 +6514,7 @@ pub struct GenAiPluginInstructionDef {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`GenAiPluginInstructionDef`].
 pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6595,9 +6567,7 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -7087,7 +7057,7 @@ pub struct MLFilter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sort_order: Option<f64>,
+    pub sort_order: Option<i32>,
 }
 /// The descriptor of [`MLFilter`].
 pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7212,9 +7182,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -7266,7 +7234,7 @@ pub struct MLPredictionDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub priority: Option<f64>,
+    pub priority: Option<i32>,
     #[serde(
         rename = "pushbackField",
         default,
@@ -7367,9 +7335,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pushback_field",
@@ -8642,7 +8608,7 @@ pub struct MlModelOutputEndpoint {
     #[serde(rename = "outputFeature", default)]
     pub output_feature: String,
     #[serde(rename = "position", default)]
-    pub position: f64,
+    pub position: i32,
 }
 /// The descriptor of [`MlModelOutputEndpoint`].
 pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8695,9 +8661,7 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "position",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -9322,7 +9286,7 @@ pub struct PromptVersion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub delay_days: Option<f64>,
+    pub delay_days: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -9448,7 +9412,7 @@ pub struct PromptVersion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub step_number: Option<f64>,
+    pub step_number: Option<i32>,
     #[serde(
         rename = "targetAppDeveloperName",
         default,
@@ -9517,7 +9481,7 @@ pub struct PromptVersion {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub times_to_display: Option<f64>,
+    pub times_to_display: Option<i32>,
     #[serde(rename = "title", default)]
     pub title: String,
     #[serde(
@@ -9541,7 +9505,7 @@ pub struct PromptVersion {
     )]
     pub user_profile_access: Option<PromptUserProfileAccess>,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: i32,
     #[serde(rename = "videoLink", default, skip_serializing_if = "Option::is_none")]
     pub video_link: Option<String>,
 }
@@ -9596,9 +9560,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "delayDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -9821,9 +9783,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "stepNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_app_developer_name",
@@ -9920,9 +9880,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "timesToDisplay",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -9965,9 +9923,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "versionNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "video_link",

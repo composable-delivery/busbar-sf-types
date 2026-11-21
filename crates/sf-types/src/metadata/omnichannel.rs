@@ -158,14 +158,14 @@ pub struct PresenceUserConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub acw_extension_duration: Option<f64>,
+    pub acw_extension_duration: Option<i32>,
     #[serde(
         rename = "afterConvoWorkMaxTime",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub after_convo_work_max_time: Option<f64>,
+    pub after_convo_work_max_time: Option<i32>,
     #[serde(
         rename = "assignments",
         default,
@@ -173,7 +173,7 @@ pub struct PresenceUserConfig {
     )]
     pub assignments: Option<PresenceConfigAssignments>,
     #[serde(rename = "capacity", default)]
-    pub capacity: f64,
+    pub capacity: i32,
     #[serde(rename = "declineReasons", default)]
     pub decline_reasons: Vec<String>,
     #[serde(
@@ -231,7 +231,7 @@ pub struct PresenceUserConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub interruptible_capacity: Option<f64>,
+    pub interruptible_capacity: Option<i32>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(
@@ -285,18 +285,14 @@ pub(crate) static PRESENCE_USER_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "acwExtensionDuration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "after_convo_work_max_time",
                 wire_name: "afterConvoWorkMaxTime",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignments",
@@ -312,9 +308,7 @@ pub(crate) static PRESENCE_USER_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "capacity",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decline_reasons",
@@ -393,9 +387,7 @@ pub(crate) static PRESENCE_USER_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "interruptibleCapacity",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",

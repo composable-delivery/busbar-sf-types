@@ -30,14 +30,14 @@ pub struct CustomApplicationComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub button_width: Option<f64>,
+    pub button_width: Option<i32>,
     #[serde(
         rename = "height",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "isHeightFixed", default)]
     pub is_height_fixed: bool,
     #[serde(rename = "isHidden", default)]
@@ -52,7 +52,7 @@ pub struct CustomApplicationComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`CustomApplicationComponent`].
 pub(crate) static CUSTOM_APPLICATION_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -107,18 +107,14 @@ pub(crate) static CUSTOM_APPLICATION_COMPONENT_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "buttonWidth",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "height",
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_height_fixed",
@@ -161,9 +157,7 @@ pub(crate) static CUSTOM_APPLICATION_COMPONENT_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -185,7 +179,7 @@ pub struct CustomHelpMenuItem {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`CustomHelpMenuItem`].
 pub(crate) static CUSTOM_HELP_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -220,9 +214,7 @@ pub(crate) static CUSTOM_HELP_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -854,7 +846,7 @@ pub struct CustomPageWebLink {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(
         rename = "isResizable",
         default,
@@ -914,7 +906,7 @@ pub struct CustomPageWebLink {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`CustomPageWebLink`].
 pub(crate) static CUSTOM_PAGE_WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1005,9 +997,7 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_resizable",
@@ -1122,9 +1112,7 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1325,7 +1313,7 @@ pub struct CustomTab {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub frame_height: Option<f64>,
+    pub frame_height: Option<i32>,
     #[serde(
         rename = "hasSidebar",
         default,
@@ -1436,9 +1424,7 @@ pub(crate) static CUSTOM_TAB_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "frameHeight",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_sidebar",

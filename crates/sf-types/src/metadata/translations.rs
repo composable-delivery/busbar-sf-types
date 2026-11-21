@@ -2631,7 +2631,7 @@ pub struct PromptVersionTranslation {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub step_number: Option<f64>,
+    pub step_number: Option<i32>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "videoLink", default, skip_serializing_if = "Option::is_none")]
@@ -2742,9 +2742,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "stepNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",

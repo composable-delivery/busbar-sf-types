@@ -306,7 +306,7 @@ pub struct MobileApplicationDetail {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub application_file_length: Option<f64>,
+    pub application_file_length: Option<i32>,
     #[serde(
         rename = "applicationIconFile",
         default,
@@ -402,9 +402,7 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "applicationFileLength",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_icon_file",

@@ -162,7 +162,7 @@ pub struct TenantSecurityPlaybookDefStep {
     #[serde(rename = "stepDefVersion", default)]
     pub step_def_version: String,
     #[serde(rename = "stepOrdinal", default)]
-    pub step_ordinal: f64,
+    pub step_ordinal: crate::Decimal,
 }
 /// The descriptor of [`TenantSecurityPlaybookDefStep`].
 pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -218,7 +218,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -245,7 +245,7 @@ pub struct TenantSecurityPlaybookDefVer {
     #[serde(rename = "status", default)]
     pub status: PlaybookDefVersionStatus,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: crate::Decimal,
 }
 /// The descriptor of [`TenantSecurityPlaybookDefVer`].
 pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -301,7 +301,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -422,7 +422,7 @@ pub struct TenantSecurityStepDefVer {
     #[serde(rename = "stepDef", default)]
     pub step_def: String,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: crate::Decimal,
 }
 /// The descriptor of [`TenantSecurityStepDefVer`].
 pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -532,7 +532,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],

@@ -552,7 +552,7 @@ pub struct ServiceAISetupField {
     #[serde(rename = "fieldMappingType", default)]
     pub field_mapping_type: ServiceAISetupFieldType,
     #[serde(rename = "fieldPosition", default)]
-    pub field_position: f64,
+    pub field_position: i32,
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "setupDefinition", default)]
@@ -611,9 +611,7 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "fieldPosition",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -690,14 +688,14 @@ pub struct ServiceChannel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub acw_extension_duration: Option<f64>,
+    pub acw_extension_duration: Option<i32>,
     #[serde(
         rename = "afterConvoWorkMaxTime",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub after_convo_work_max_time: Option<f64>,
+    pub after_convo_work_max_time: Option<i32>,
     #[serde(
         rename = "capacityModel",
         default,
@@ -813,18 +811,14 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "acwExtensionDuration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "after_convo_work_max_time",
                 wire_name: "afterConvoWorkMaxTime",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_model",
@@ -985,7 +979,7 @@ impl crate::component::MetadataType for ServiceChannel {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceChannelFieldPriority {
     #[serde(rename = "priority", default)]
-    pub priority: f64,
+    pub priority: i32,
     #[serde(rename = "value", default)]
     pub value: String,
 }
@@ -1004,9 +998,7 @@ pub(crate) static SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR: crate::descriptor::
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1381,7 +1373,7 @@ pub struct ServiceProcessAttribute {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sort_order: Option<f64>,
+    pub sort_order: Option<i32>,
 }
 /// The descriptor of [`ServiceProcessAttribute`].
 pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1515,9 +1507,7 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1591,7 +1581,7 @@ pub struct ServiceProcessItemGroup {
     #[serde(rename = "groupName", default)]
     pub group_name: String,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`ServiceProcessItemGroup`].
 pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1626,9 +1616,7 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1654,7 +1642,7 @@ pub struct ServiceScheduleConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub default_aerial_travel_speed: Option<f64>,
+    pub default_aerial_travel_speed: Option<i32>,
     #[serde(rename = "distanceMeasurementUnit", default)]
     pub distance_measurement_unit: DistanceMeasurementUnit,
     #[serde(
@@ -1686,7 +1674,7 @@ pub struct ServiceScheduleConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_days_for_scheduling_horizon: Option<f64>,
+    pub max_days_for_scheduling_horizon: Option<i32>,
     #[serde(
         rename = "schedulingMode",
         default,
@@ -1700,7 +1688,7 @@ pub struct ServiceScheduleConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub travel_time_buffer: Option<f64>,
+    pub travel_time_buffer: Option<i32>,
 }
 /// The descriptor of [`ServiceScheduleConfig`].
 pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1737,9 +1725,7 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "defaultAerialTravelSpeed",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "distance_measurement_unit",
@@ -1791,9 +1777,7 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "maxDaysForSchedulingHorizon",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_mode",
@@ -1809,9 +1793,7 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "travelTimeBuffer",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1884,7 +1866,7 @@ pub struct SvcCatalogCategory {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sort_order: Option<f64>,
+    pub sort_order: Option<i32>,
 }
 /// The descriptor of [`SvcCatalogCategory`].
 pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1957,9 +1939,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1976,7 +1956,7 @@ impl crate::component::MetadataType for SvcCatalogCategory {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogFilterCondition {
     #[serde(rename = "index", default)]
-    pub index: f64,
+    pub index: i32,
     #[serde(rename = "operator", default)]
     pub operator: CriterionOperator,
     #[serde(rename = "source", default)]
@@ -1999,9 +1979,7 @@ pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "index",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",

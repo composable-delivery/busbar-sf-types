@@ -141,7 +141,7 @@ pub struct AppBrand {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub logo_version: Option<f64>,
+    pub logo_version: Option<i32>,
     #[serde(
         rename = "shouldOverrideOrgTheme",
         default,
@@ -192,9 +192,7 @@ pub(crate) static APP_BRAND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "logoVersion",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_override_org_theme",
@@ -262,7 +260,7 @@ pub struct AppFrameworkApp {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub app_asset_version: Option<f64>,
+    pub app_asset_version: Option<crate::Decimal>,
     #[serde(
         rename = "appTemplate",
         default,
@@ -325,7 +323,7 @@ pub(crate) static APP_FRAMEWORK_APP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -411,7 +409,7 @@ pub struct AppFrameworkInstalledAsset {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub app_asset_version: Option<f64>,
+    pub app_asset_version: Option<crate::Decimal>,
     #[serde(rename = "asset", default)]
     pub asset: String,
     #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
@@ -437,7 +435,7 @@ pub(crate) static APP_FRAMEWORK_INSTALLED_ASSET_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -493,7 +491,7 @@ pub struct AppFrameworkTemplateBundle {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub asset_version: Option<f64>,
+    pub asset_version: Option<crate::Decimal>,
     #[serde(
         rename = "description",
         default,
@@ -508,7 +506,7 @@ pub struct AppFrameworkTemplateBundle {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_app_count: Option<f64>,
+    pub max_app_count: Option<i32>,
     #[serde(
         rename = "templateBadgeIcon",
         default,
@@ -557,7 +555,7 @@ pub(crate) static APP_FRAMEWORK_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -583,9 +581,7 @@ pub(crate) static APP_FRAMEWORK_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::T
                 wire_name: "maxAppCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_badge_icon",
@@ -1222,14 +1218,14 @@ pub struct ApptBookingConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub attendance_days_count: Option<f64>,
+    pub attendance_days_count: Option<i32>,
     #[serde(
         rename = "attendanceThresholdPct",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub attendance_threshold_pct: Option<f64>,
+    pub attendance_threshold_pct: Option<crate::Decimal>,
     #[serde(
         rename = "bestTimeSlotsDefinition",
         default,
@@ -1244,7 +1240,7 @@ pub struct ApptBookingConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub get_slot_status_timeout: Option<f64>,
+    pub get_slot_status_timeout: Option<i32>,
     #[serde(
         rename = "isActive",
         default,
@@ -1318,9 +1314,7 @@ pub(crate) static APPT_BOOKING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "attendanceDaysCount",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attendance_threshold_pct",
@@ -1328,7 +1322,7 @@ pub(crate) static APPT_BOOKING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1354,9 +1348,7 @@ pub(crate) static APPT_BOOKING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "getSlotStatusTimeout",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -2052,7 +2044,7 @@ pub struct ListPlacement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "location", default)]
     pub location: String,
     #[serde(rename = "units", default, skip_serializing_if = "Option::is_none")]
@@ -2063,7 +2055,7 @@ pub struct ListPlacement {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`ListPlacement`].
 pub(crate) static LIST_PLACEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2080,9 +2072,7 @@ pub(crate) static LIST_PLACEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location",
@@ -2107,9 +2097,7 @@ pub(crate) static LIST_PLACEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

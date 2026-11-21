@@ -22,7 +22,7 @@ fn content_is_the_documents_content() {
     let trigger: ApexTrigger = serde_json::from_value(json!({
         "fullName": "OrderTrigger",
         "content": "dHJpZ2dlciBPcmRlclRyaWdnZXIgb24gT3JkZXIgKGJlZm9yZSBpbnNlcnQpIHt9",
-        "apiVersion": 62.0,
+        "apiVersion": "62.0",
         "status": "Active"
     }))
     .expect("the document deserializes");

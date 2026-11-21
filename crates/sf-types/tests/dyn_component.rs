@@ -37,7 +37,7 @@ fn a_type_named_by_a_string_parses_into_its_generated_type() {
         .as_any()
         .downcast_ref::<ApexClass>()
         .expect("an ApexClass");
-    assert_eq!(class.api_version, 66.0);
+    assert_eq!(class.api_version, "66.0".parse().expect("a decimal"));
 }
 
 #[test]
@@ -133,7 +133,7 @@ fn a_boxed_component_downcasts_by_value() {
         .into_any()
         .downcast::<ApexClass>()
         .expect("an ApexClass");
-    assert_eq!(class.api_version, 66.0);
+    assert_eq!(class.api_version, "66.0".parse().expect("a decimal"));
 }
 
 #[test]

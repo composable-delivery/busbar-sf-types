@@ -5,6 +5,7 @@
 //! that also carries the text it was written as.
 
 use super::GenerationError;
+use crate::schema_additions::NumericKind;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
     Declaration, ExportAllDeclaration, ExportNamedDeclaration, Expression, ImportDeclaration,
@@ -146,6 +147,8 @@ pub(super) enum TsKind {
     String,
     /// `number`.
     Number,
+    /// A `number` that a schema addition gives a numeric kind.
+    Numeric(NumericKind),
     /// `boolean`.
     Boolean,
     /// `any`.
@@ -169,6 +172,9 @@ pub(super) enum TsKind {
     },
     /// `T[]`.
     Array(Box<TsType>),
+    /// An element that a schema addition says repeats: a list of `T`, also when `T` is untyped,
+    /// where `T[]` is one untyped value.
+    Repeated(Box<TsType>),
     /// `A | B`.
     Union(Vec<TsType>),
     /// `A & B`.

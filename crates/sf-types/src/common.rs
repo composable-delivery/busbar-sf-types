@@ -453,7 +453,7 @@ pub struct AdvAcctFrcstDplyGroupItem {
     #[serde(rename = "advAcctFrcstDplyGroupItemName", default)]
     pub adv_acct_frcst_dply_group_item_name: String,
     #[serde(rename = "displayOrder", default)]
-    pub display_order: f64,
+    pub display_order: i32,
     #[serde(
         rename = "measureReferenceName",
         default,
@@ -485,9 +485,7 @@ pub(crate) static ADV_ACCT_FRCST_DPLY_GROUP_ITEM_DESCRIPTOR: crate::descriptor::
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "measure_reference_name",
@@ -2405,7 +2403,7 @@ pub struct ConversationRecordLookup {
     #[serde(rename = "lookupFields", default)]
     pub lookup_fields: Vec<ConversationRecordLookupField>,
     #[serde(rename = "maxLookupResults", default)]
-    pub max_lookup_results: f64,
+    pub max_lookup_results: i32,
     #[serde(
         rename = "sortFieldName",
         default,
@@ -2486,9 +2484,7 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "maxLookupResults",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_field_name",
@@ -2568,7 +2564,7 @@ pub struct ConversationRecordLookupCondition {
     )]
     pub right_operand_value: Option<String>,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`ConversationRecordLookupCondition`].
 pub(crate) static CONVERSATION_RECORD_LOOKUP_CONDITION_DESCRIPTOR:
@@ -2622,7 +2618,7 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_CONDITION_DESCRIPTOR:
             wire_name: "sortOrder",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -10117,7 +10113,7 @@ pub struct NavigationMenuItem {
     )]
     pub menu_item_branding: Option<NavigationMenuItemBranding>,
     #[serde(rename = "position", default)]
-    pub position: f64,
+    pub position: i32,
     #[serde(
         rename = "publiclyAvailable",
         default,
@@ -10180,9 +10176,7 @@ pub(crate) static NAVIGATION_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "position",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "publicly_available",
@@ -10508,7 +10502,7 @@ pub struct PlatformActionListItem {
     #[serde(rename = "actionType", default)]
     pub action_type: PlatformActionType,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
     #[serde(rename = "subtype", default, skip_serializing_if = "Option::is_none")]
     pub subtype: Option<String>,
 }
@@ -10545,9 +10539,7 @@ pub(crate) static PLATFORM_ACTION_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subtype",

@@ -24,8 +24,10 @@ pub enum Disagreement {
         /// The WSDL's type, in words.
         wsdl: String,
     },
-    /// An element both the declarations and the WSDL have, one holding a list and the other
-    /// one value.
+    /// An element both the declarations and the WSDL have, the declarations holding a list or
+    /// a map and the WSDL one value. An element
+    /// the declarations have as one value and the WSDL as a list is not one: it goes to
+    /// [`lists`](SchemaAdditions::lists).
     ElementCardinality {
         /// The type that holds the element.
         owner: String,
@@ -108,8 +110,10 @@ impl Comparison {
     /// [`types`](SchemaAdditions::types) or [`enums`](SchemaAdditions::enums). For one it has,
     /// an element or value it lacks goes to [`elements`](SchemaAdditions::elements) or
     /// [`enum_values`](SchemaAdditions::enum_values), and an element it types as `number` goes,
-    /// with the WSDL's kind, to [`numbers`](SchemaAdditions::numbers). An element that both
-    /// have, with a different type or cardinality, is a [`Disagreement`].
+    /// with the WSDL's kind, to [`numbers`](SchemaAdditions::numbers). An element it has as one
+    /// value that the WSDL has as a list goes to [`lists`](SchemaAdditions::lists). An element
+    /// that both have, with a different type or another difference of cardinality, is a
+    /// [`Disagreement`].
     #[must_use]
     pub fn of(declared: &DeclaredSchema, union: WsdlUnion) -> Self {
         let mut additions = SchemaAdditions {
@@ -152,7 +156,13 @@ impl Comparison {
                     continue;
                 }
                 let declared_list = field.multiplicity != Multiplicity::One;
-                if declared_list != element.list {
+                if field.multiplicity == Multiplicity::One && element.list {
+                    additions
+                        .lists
+                        .entry(name.clone())
+                        .or_default()
+                        .insert(element.name.clone());
+                } else if declared_list != element.list {
                     disagreements.push(Disagreement::ElementCardinality {
                         owner: name.clone(),
                         element: element.name.clone(),
@@ -227,6 +237,9 @@ fn compatible(target: &DeclaredTarget, element: &Element, union: &WsdlUnion) -> 
         DeclaredTarget::Scalar(ScalarKind::Number) => {
             scalar && NumericKind::of_scalar(name).is_some()
         }
+        DeclaredTarget::Scalar(ScalarKind::Int) => scalar && name == "int",
+        DeclaredTarget::Scalar(ScalarKind::Long) => scalar && name == "long",
+        DeclaredTarget::Scalar(ScalarKind::Decimal) => scalar && name == "double",
         DeclaredTarget::Scalar(ScalarKind::Boolean) => scalar && name == "boolean",
         DeclaredTarget::Scalar(ScalarKind::String) => {
             if scalar {
@@ -256,6 +269,9 @@ fn describe(target: &DeclaredTarget) -> String {
         DeclaredTarget::Scalar(ScalarKind::String) => "string".to_owned(),
         DeclaredTarget::Scalar(ScalarKind::Boolean) => "boolean".to_owned(),
         DeclaredTarget::Scalar(ScalarKind::Number) => "number".to_owned(),
+        DeclaredTarget::Scalar(ScalarKind::Int) => "number of kind int".to_owned(),
+        DeclaredTarget::Scalar(ScalarKind::Long) => "number of kind long".to_owned(),
+        DeclaredTarget::Scalar(ScalarKind::Decimal) => "number of kind double".to_owned(),
         DeclaredTarget::Scalar(ScalarKind::DateOrTimestamp) => "Date".to_owned(),
         DeclaredTarget::Scalar(ScalarKind::XsiValue) => "an xsi value".to_owned(),
         DeclaredTarget::Untyped => "an untyped value".to_owned(),
@@ -315,6 +331,12 @@ impl fmt::Display for Comparison {
             kinds.get(&NumericKind::Int).unwrap_or(&0),
             kinds.get(&NumericKind::Long).unwrap_or(&0),
             kinds.get(&NumericKind::Double).unwrap_or(&0)
+        )?;
+        writeln!(
+            f,
+            "lists: {} types, {} elements",
+            additions.lists.len(),
+            additions.lists.values().map(BTreeSet::len).sum::<usize>()
         )?;
         writeln!(
             f,

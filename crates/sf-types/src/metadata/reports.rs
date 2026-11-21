@@ -429,7 +429,7 @@ pub struct Dashboard {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub num_subscriptions: Option<f64>,
+    pub num_subscriptions: Option<i32>,
     #[serde(rename = "owner", default, skip_serializing_if = "Option::is_none")]
     pub owner: Option<String>,
     #[serde(
@@ -451,7 +451,7 @@ pub struct Dashboard {
     #[serde(rename = "titleColor", default)]
     pub title_color: String,
     #[serde(rename = "titleSize", default)]
-    pub title_size: f64,
+    pub title_size: i32,
 }
 /// The descriptor of [`Dashboard`].
 pub(crate) static DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -632,9 +632,7 @@ pub(crate) static DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "numSubscriptions",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "owner",
@@ -695,9 +693,7 @@ pub(crate) static DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "titleSize",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -733,14 +729,14 @@ pub struct DashboardComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chart_axis_range_max: Option<f64>,
+    pub chart_axis_range_max: Option<crate::Decimal>,
     #[serde(
         rename = "chartAxisRangeMin",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chart_axis_range_min: Option<f64>,
+    pub chart_axis_range_min: Option<crate::Decimal>,
     #[serde(rename = "chartSummary", default)]
     pub chart_summary: Vec<ChartSummary>,
     #[serde(
@@ -766,7 +762,7 @@ pub struct DashboardComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decimal_precision: Option<f64>,
+    pub decimal_precision: Option<i32>,
     #[serde(
         rename = "displayUnits",
         default,
@@ -822,14 +818,14 @@ pub struct DashboardComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub gauge_max: Option<f64>,
+    pub gauge_max: Option<crate::Decimal>,
     #[serde(
         rename = "gaugeMin",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub gauge_min: Option<f64>,
+    pub gauge_min: Option<crate::Decimal>,
     #[serde(rename = "groupingColumn", default)]
     pub grouping_column: Vec<String>,
     #[serde(
@@ -846,14 +842,14 @@ pub struct DashboardComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub indicator_breakpoint_1: Option<f64>,
+    pub indicator_breakpoint_1: Option<crate::Decimal>,
     #[serde(
         rename = "indicatorBreakpoint2",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub indicator_breakpoint_2: Option<f64>,
+    pub indicator_breakpoint_2: Option<crate::Decimal>,
     #[serde(
         rename = "indicatorHighColor",
         default,
@@ -885,7 +881,7 @@ pub struct DashboardComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_values_displayed: Option<f64>,
+    pub max_values_displayed: Option<i32>,
     #[serde(
         rename = "metricLabel",
         default,
@@ -900,7 +896,7 @@ pub struct DashboardComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub page_height_in_pixels: Option<f64>,
+    pub page_height_in_pixels: Option<i32>,
     #[serde(rename = "report", default, skip_serializing_if = "Option::is_none")]
     pub report: Option<String>,
     #[serde(rename = "scontrol", default, skip_serializing_if = "Option::is_none")]
@@ -911,7 +907,7 @@ pub struct DashboardComponent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scontrol_height_in_pixels: Option<f64>,
+    pub scontrol_height_in_pixels: Option<i32>,
     #[serde(
         rename = "showPercentage",
         default,
@@ -1012,7 +1008,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1021,7 +1017,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1092,9 +1088,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "decimalPrecision",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_units",
@@ -1174,7 +1168,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1183,7 +1177,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1219,7 +1213,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1228,7 +1222,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1272,9 +1266,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "maxValuesDisplayed",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metric_label",
@@ -1299,9 +1291,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "pageHeightInPixels",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report",
@@ -1326,9 +1316,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "scontrolHeightInPixels",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_percentage",
@@ -1434,42 +1422,42 @@ pub struct DashboardComponentColumn {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub break_point_1: Option<f64>,
+    pub break_point_1: Option<crate::Decimal>,
     #[serde(
         rename = "breakPoint2",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub break_point_2: Option<f64>,
+    pub break_point_2: Option<crate::Decimal>,
     #[serde(
         rename = "breakPointOrder",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub break_point_order: Option<f64>,
+    pub break_point_order: Option<i32>,
     #[serde(
         rename = "highRangeColor",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub high_range_color: Option<f64>,
+    pub high_range_color: Option<i32>,
     #[serde(
         rename = "lowRangeColor",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub low_range_color: Option<f64>,
+    pub low_range_color: Option<i32>,
     #[serde(
         rename = "midRangeColor",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub mid_range_color: Option<f64>,
+    pub mid_range_color: Option<i32>,
     #[serde(rename = "reportColumn", default)]
     pub report_column: String,
     #[serde(
@@ -1505,7 +1493,7 @@ pub(crate) static DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1514,7 +1502,7 @@ pub(crate) static DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1522,36 +1510,28 @@ pub(crate) static DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "breakPointOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "high_range_color",
                 wire_name: "highRangeColor",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "low_range_color",
                 wire_name: "lowRangeColor",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mid_range_color",
                 wire_name: "midRangeColor",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_column",
@@ -2246,7 +2226,7 @@ pub struct DashboardFlexTableComponentProperties {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decimal_precision: Option<f64>,
+    pub decimal_precision: Option<i32>,
     #[serde(rename = "flexTableColumn", default)]
     pub flex_table_column: Vec<DashboardComponentColumn>,
     #[serde(
@@ -2285,7 +2265,7 @@ pub(crate) static DASHBOARD_FLEX_TABLE_COMPONENT_PROPERTIES_DESCRIPTOR:
             wire_name: "decimalPrecision",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flex_table_column",
@@ -2432,15 +2412,15 @@ impl crate::component::MetadataType for DashboardFolder {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardGridComponent {
     #[serde(rename = "colSpan", default)]
-    pub col_span: f64,
+    pub col_span: i32,
     #[serde(rename = "columnIndex", default)]
-    pub column_index: f64,
+    pub column_index: i32,
     #[serde(rename = "dashboardComponent", default)]
     pub dashboard_component: DashboardComponent,
     #[serde(rename = "rowIndex", default)]
-    pub row_index: f64,
+    pub row_index: i32,
     #[serde(rename = "rowSpan", default)]
-    pub row_span: f64,
+    pub row_span: i32,
 }
 /// The descriptor of [`DashboardGridComponent`].
 pub(crate) static DASHBOARD_GRID_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2457,18 +2437,14 @@ pub(crate) static DASHBOARD_GRID_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "colSpan",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "column_index",
                 wire_name: "columnIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dashboard_component",
@@ -2484,18 +2460,14 @@ pub(crate) static DASHBOARD_GRID_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "rowIndex",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "row_span",
                 wire_name: "rowSpan",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2509,9 +2481,9 @@ pub struct DashboardGridLayout {
     #[serde(rename = "dashboardGridComponents", default)]
     pub dashboard_grid_components: Vec<DashboardGridComponent>,
     #[serde(rename = "numberOfColumns", default)]
-    pub number_of_columns: f64,
+    pub number_of_columns: i32,
     #[serde(rename = "rowHeight", default)]
-    pub row_height: f64,
+    pub row_height: i32,
 }
 /// The descriptor of [`DashboardGridLayout`].
 pub(crate) static DASHBOARD_GRID_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2537,18 +2509,14 @@ pub(crate) static DASHBOARD_GRID_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "numberOfColumns",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "row_height",
                 wire_name: "rowHeight",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2581,7 +2549,7 @@ pub struct DashboardTableColumn {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub decimal_places: Option<f64>,
+    pub decimal_places: Option<i32>,
     #[serde(
         rename = "showSubTotal",
         default,
@@ -2646,9 +2614,7 @@ pub(crate) static DASHBOARD_TABLE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "decimalPlaces",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_sub_total",
@@ -2890,7 +2856,7 @@ pub struct Report {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub num_subscriptions: Option<f64>,
+    pub num_subscriptions: Option<i32>,
     #[serde(rename = "params", default)]
     pub params: Vec<ReportParam>,
     #[serde(rename = "reportType", default)]
@@ -2913,7 +2879,7 @@ pub struct Report {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub row_limit: Option<f64>,
+    pub row_limit: Option<i32>,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
     #[serde(
@@ -3225,9 +3191,7 @@ pub(crate) static REPORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "numSubscriptions",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "params",
@@ -3270,9 +3234,7 @@ pub(crate) static REPORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "rowLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scope",
@@ -3461,7 +3423,7 @@ pub struct ReportAggregate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
 }
 /// The descriptor of [`ReportAggregate`].
 pub(crate) static REPORT_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3568,9 +3530,7 @@ pub(crate) static REPORT_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4088,14 +4048,14 @@ pub struct ReportChart {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub summary_axis_manual_range_end: Option<f64>,
+    pub summary_axis_manual_range_end: Option<crate::Decimal>,
     #[serde(
         rename = "summaryAxisManualRangeStart",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub summary_axis_manual_range_start: Option<f64>,
+    pub summary_axis_manual_range_start: Option<crate::Decimal>,
     #[serde(
         rename = "summaryAxisRange",
         default,
@@ -4111,7 +4071,7 @@ pub struct ReportChart {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub text_size: Option<f64>,
+    pub text_size: Option<i32>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(
@@ -4126,7 +4086,7 @@ pub struct ReportChart {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub title_size: Option<f64>,
+    pub title_size: Option<i32>,
 }
 /// The descriptor of [`ReportChart`].
 pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4288,7 +4248,7 @@ pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4297,7 +4257,7 @@ pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4323,9 +4283,7 @@ pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "textSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -4350,9 +4308,7 @@ pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "titleSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4401,7 +4357,7 @@ pub struct ReportColorRange {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub high_breakpoint: Option<f64>,
+    pub high_breakpoint: Option<crate::Decimal>,
     #[serde(rename = "highColor", default)]
     pub high_color: String,
     #[serde(
@@ -4410,7 +4366,7 @@ pub struct ReportColorRange {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub low_breakpoint: Option<f64>,
+    pub low_breakpoint: Option<crate::Decimal>,
     #[serde(rename = "lowColor", default)]
     pub low_color: String,
     #[serde(rename = "midColor", default)]
@@ -4450,7 +4406,7 @@ pub(crate) static REPORT_COLOR_RANGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4468,7 +4424,7 @@ pub(crate) static REPORT_COLOR_RANGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4679,7 +4635,7 @@ pub struct ReportCustomDetailFormula {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "scale", default)]
-    pub scale: f64,
+    pub scale: i32,
 }
 /// The descriptor of [`ReportCustomDetailFormula`].
 pub(crate) static REPORT_CUSTOM_DETAIL_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4741,9 +4697,7 @@ pub(crate) static REPORT_CUSTOM_DETAIL_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5159,7 +5113,7 @@ pub struct ReportFormattingRuleValue {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub range_upper_bound: Option<f64>,
+    pub range_upper_bound: Option<crate::Decimal>,
 }
 /// The descriptor of [`ReportFormattingRuleValue`].
 pub(crate) static REPORT_FORMATTING_RULE_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5186,7 +5140,7 @@ pub(crate) static REPORT_FORMATTING_RULE_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],

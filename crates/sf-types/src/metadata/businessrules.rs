@@ -318,7 +318,7 @@ pub struct BusinessProcessDefinition {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
 }
 /// The descriptor of [`BusinessProcessDefinition`].
 pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -371,9 +371,7 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -626,6 +624,35 @@ impl crate::descriptor::Described for ContextRuleStatus {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ContextRuleUsageType {
+    #[default]
+    UnifiedPromotions,
+    Default,
+    Configurator,
+    PriceGuidance,
+    Underwriting,
+    TaxOrFee,
+    GlobalPromotionsForRLM,
+    ClaimUnderwriting,
+    ReferralAssignment,
+}
+/// The descriptor of [`ContextRuleUsageType`].
+pub(crate) static CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ContextRuleUsageType",
+        salesforce_name: Some("ContextRuleUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::businessrules",
+        feature: "businessrules",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ContextRuleUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub enum ExecutionType {
     #[default]
     Sequence,
@@ -693,7 +720,7 @@ pub struct RuleDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
     #[serde(rename = "startDate")]
     pub start_date: crate::date_or_timestamp::DateOrTimestamp,
     #[serde(
@@ -774,9 +801,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -830,7 +855,7 @@ pub struct RuleLibraryDefinition {
     #[serde(rename = "rulesetDefinitions", default)]
     pub ruleset_definitions: Vec<RulesetDefinition>,
     #[serde(rename = "usageType", default)]
-    pub usage_type: String,
+    pub usage_type: ContextRuleUsageType,
 }
 /// The descriptor of [`RuleLibraryDefinition`].
 pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -903,9 +928,9 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "usageType",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR,
+                )),
             },
         ],
     };

@@ -799,6 +799,15 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 .ok()
         }
         #[cfg(feature = "quickactions")]
+        "ActionPlanTemplateType" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::quickactions::ActionPlanTemplateType
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "quickactions")]
         "ActionSubtype" => {
             serde_json::to_value(
                     schemars::schema_for!(crate ::metadata::quickactions::ActionSubtype),
@@ -6155,6 +6164,15 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
             serde_json::to_value(
                     schemars::schema_for!(
                         crate ::metadata::businessrules::ContextRuleStatus
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "businessrules")]
+        "ContextRuleUsageType" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::businessrules::ContextRuleUsageType
                     ),
                 )
                 .ok()
@@ -19981,6 +19999,13 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                     schemars::schema_for!(
                         crate ::uncategorized::PkgBundleVersionInstallReqResult
                     ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "orchestration")]
+        "PlanUsageType" => {
+            serde_json::to_value(
+                    schemars::schema_for!(crate ::metadata::orchestration::PlanUsageType),
                 )
                 .ok()
         }

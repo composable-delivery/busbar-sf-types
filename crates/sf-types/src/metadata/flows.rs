@@ -23,7 +23,7 @@ pub struct Flow {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub api_version: Option<f64>,
+    pub api_version: Option<crate::Decimal>,
     #[serde(
         rename = "areMetricsLoggedToDataCloud",
         default,
@@ -191,7 +191,7 @@ pub struct Flow {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub trigger_order: Option<f64>,
+    pub trigger_order: Option<i32>,
     #[serde(rename = "variables", default)]
     pub variables: Vec<FlowVariable>,
     #[serde(rename = "waits", default)]
@@ -251,7 +251,7 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -682,9 +682,7 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "triggerOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variables",
@@ -761,9 +759,9 @@ pub struct FlowActionCall {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "actionCallPaths", default)]
     pub action_call_paths: Vec<FlowActionCallPath>,
     #[serde(
@@ -817,7 +815,7 @@ pub struct FlowActionCall {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub offset: Option<f64>,
+    pub offset: Option<i32>,
     #[serde(
         rename = "offsetUnit",
         default,
@@ -923,18 +921,14 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_call_paths",
@@ -1031,9 +1025,7 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "offset",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_unit",
@@ -1306,9 +1298,9 @@ pub struct FlowApexPluginCall {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "apexClass", default)]
     pub apex_class: String,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
@@ -1393,18 +1385,14 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -1586,9 +1574,9 @@ pub struct FlowAssignment {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "assignmentItems", default)]
     pub assignment_items: Vec<FlowAssignmentItem>,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
@@ -1663,18 +1651,14 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignment_items",
@@ -2841,9 +2825,9 @@ pub struct FlowCollectionProcessor {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "assignNextValueToReference",
         default,
@@ -2872,7 +2856,7 @@ pub struct FlowCollectionProcessor {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "mapItems", default)]
     pub map_items: Vec<FlowCollectionMapItem>,
     #[serde(
@@ -2953,18 +2937,14 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_next_value_to_reference",
@@ -3034,9 +3014,7 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "map_items",
@@ -3554,9 +3532,9 @@ pub struct FlowCustomError {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
     #[serde(rename = "customErrorMessages", default)]
@@ -3631,18 +3609,14 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -4042,9 +4016,9 @@ pub struct FlowDecision {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "attributes", default)]
     pub attributes: Vec<FlowAttribute>,
     #[serde(
@@ -4131,18 +4105,14 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attributes",
@@ -4196,7 +4166,7 @@ pub struct FlowDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub active_version_number: Option<f64>,
+    pub active_version_number: Option<i32>,
     #[serde(
         rename = "description",
         default,
@@ -4242,9 +4212,7 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "activeVersionNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4321,7 +4289,7 @@ pub struct FlowDynamicChoiceSet {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub limit: Option<f64>,
+    pub limit: Option<i32>,
     #[serde(rename = "object", default)]
     pub object: String,
     #[serde(rename = "outputAssignments", default)]
@@ -4441,9 +4409,7 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "limit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -4646,7 +4612,7 @@ pub struct FlowElementReferenceOrValue {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub number_value: Option<f64>,
+    pub number_value: Option<crate::Decimal>,
     #[serde(
         rename = "setupReference",
         default,
@@ -4812,7 +4778,7 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -4960,9 +4926,9 @@ pub struct FlowEnd {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
 }
 /// The descriptor of [`FlowEnd`].
 pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5033,18 +4999,14 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5246,7 +5208,7 @@ pub struct FlowExitRule {
     #[serde(rename = "outputParameters", default)]
     pub output_parameters: Vec<FlowExitEventOutputParameter>,
     #[serde(rename = "ruleOrder", default)]
-    pub rule_order: f64,
+    pub rule_order: i32,
 }
 /// The descriptor of [`FlowExitRule`].
 pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5353,9 +5315,7 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "ruleOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5431,16 +5391,16 @@ pub struct FlowExperiment {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "duration",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub duration: Option<f64>,
+    pub duration: Option<i32>,
     #[serde(
         rename = "durationUnit",
         default,
@@ -5477,7 +5437,7 @@ pub struct FlowExperiment {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub test_group_percentage: Option<f64>,
+    pub test_group_percentage: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
@@ -5550,27 +5510,21 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "duration",
                 wire_name: "duration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "duration_unit",
@@ -5631,9 +5585,7 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "testGroupPercentage",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -5689,7 +5641,7 @@ pub struct FlowExperimentPath {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "percentage", default)]
-    pub percentage: f64,
+    pub percentage: i32,
 }
 /// The descriptor of [`FlowExperimentPath`].
 pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5751,9 +5703,7 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "percentage",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5788,7 +5738,7 @@ pub struct FlowFormula {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
 }
 /// The descriptor of [`FlowFormula`].
 pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5850,9 +5800,7 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -6145,9 +6093,9 @@ pub struct FlowLoop {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "assignNextValueToReference",
         default,
@@ -6249,18 +6197,14 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_next_value_to_reference",
@@ -6378,9 +6322,9 @@ pub struct FlowNode {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
 }
 /// The descriptor of [`FlowNode`].
 pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6451,18 +6395,14 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -6494,9 +6434,9 @@ pub struct FlowNodeGroup {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "faultConnector",
         default,
@@ -6587,18 +6527,14 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -6767,9 +6703,9 @@ pub struct FlowOrchestratedStage {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
     #[serde(rename = "exitActionInputParameters", default)]
@@ -6875,18 +6811,14 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -7055,9 +6987,9 @@ pub struct FlowRecordCreate {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "assignRecordIdToReference",
         default,
@@ -7211,18 +7143,14 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_record_id_to_reference",
@@ -7398,9 +7326,9 @@ pub struct FlowRecordDelete {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
     #[serde(
@@ -7495,18 +7423,14 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -7695,9 +7619,9 @@ pub struct FlowRecordLookup {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "assignNullValuesIfNoRecordsFound",
         default,
@@ -7834,18 +7758,14 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_null_values_if_no_records_found",
@@ -8012,9 +7932,9 @@ pub struct FlowRecordRollback {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
 }
@@ -8087,18 +8007,14 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -8139,9 +8055,9 @@ pub struct FlowRecordUpdate {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
     #[serde(
@@ -8238,18 +8154,14 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -8731,7 +8643,7 @@ pub struct FlowSchedule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub day_of_month_to_run: Option<f64>,
+    pub day_of_month_to_run: Option<i32>,
     #[serde(
         rename = "daysOfWeekToRun",
         default,
@@ -8755,7 +8667,7 @@ pub struct FlowSchedule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub frequency_number: Option<f64>,
+    pub frequency_number: Option<i32>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
     #[serde(rename = "startTime", default, skip_serializing_if = "Option::is_none")]
@@ -8776,9 +8688,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "dayOfMonthToRun",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "days_of_week_to_run",
@@ -8821,9 +8731,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "frequencyNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -8871,14 +8779,14 @@ pub struct FlowScheduledPath {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_batch_size: Option<f64>,
+    pub max_batch_size: Option<i32>,
     #[serde(
         rename = "offsetNumber",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub offset_number: Option<f64>,
+    pub offset_number: Option<i32>,
     #[serde(
         rename = "offsetUnit",
         default,
@@ -8967,18 +8875,14 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "maxBatchSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_number",
                 wire_name: "offsetNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_unit",
@@ -9115,9 +9019,9 @@ pub struct FlowScreen {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "actions", default)]
     pub actions: Vec<FlowScreenAction>,
     #[serde(
@@ -9280,18 +9184,14 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "actions",
@@ -9771,7 +9671,7 @@ pub struct FlowScreenField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
     #[serde(
         rename = "sourceTemplateApiName",
         default,
@@ -10032,9 +9932,7 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_template_api_name",
@@ -10709,9 +10607,9 @@ pub struct FlowSendToFlow {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
     #[serde(rename = "flowName", default, skip_serializing_if = "Option::is_none")]
@@ -10797,18 +10695,14 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -10878,7 +10772,7 @@ pub struct FlowStage {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "stageOrder", default)]
-    pub stage_order: f64,
+    pub stage_order: i32,
 }
 /// The descriptor of [`FlowStage`].
 pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10940,9 +10834,7 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "stageOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -12000,9 +11892,9 @@ pub struct FlowStart {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "activation",
         default,
@@ -12039,7 +11931,7 @@ pub struct FlowStart {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub contact_point_dedupe_window_days: Option<f64>,
+    pub contact_point_dedupe_window_days: Option<i32>,
     #[serde(rename = "dataGraph", default, skip_serializing_if = "Option::is_none")]
     pub data_graph: Option<String>,
     #[serde(rename = "dataTypeMappings", default)]
@@ -12130,7 +12022,7 @@ pub struct FlowStart {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_batch_size: Option<f64>,
+    pub max_batch_size: Option<i32>,
     #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<String>,
     #[serde(
@@ -12300,18 +12192,14 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation",
@@ -12381,9 +12269,7 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "contactPointDedupeWindowDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_graph",
@@ -12543,9 +12429,7 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "maxBatchSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -12830,9 +12714,9 @@ pub struct FlowStep {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connectors", default)]
     pub connectors: Vec<FlowConnector>,
 }
@@ -12905,18 +12789,14 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connectors",
@@ -12957,9 +12837,9 @@ pub struct FlowSubflow {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
     #[serde(rename = "flowName", default, skip_serializing_if = "Option::is_none")]
@@ -13045,18 +12925,14 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -13906,7 +13782,7 @@ pub struct FlowTestReferenceOrValue {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub number_value: Option<f64>,
+    pub number_value: Option<crate::Decimal>,
     #[serde(
         rename = "sobjectValue",
         default,
@@ -13992,7 +13868,7 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -14180,9 +14056,9 @@ pub struct FlowTransform {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
@@ -14213,7 +14089,7 @@ pub struct FlowTransform {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
     #[serde(rename = "schemaUri", default, skip_serializing_if = "Option::is_none")]
     pub schema_uri: Option<String>,
     #[serde(
@@ -14295,18 +14171,14 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -14358,9 +14230,7 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_uri",
@@ -15041,7 +14911,7 @@ pub struct FlowVariable {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
@@ -15141,9 +15011,7 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -15266,9 +15134,9 @@ pub struct FlowWait {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "locationX", default)]
-    pub location_x: f64,
+    pub location_x: i32,
     #[serde(rename = "locationY", default)]
-    pub location_y: f64,
+    pub location_y: i32,
     #[serde(
         rename = "defaultConnector",
         default,
@@ -15361,18 +15229,14 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "locationX",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
                 wire_name: "locationY",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_connector",
@@ -15493,7 +15357,7 @@ pub struct FlowWaitEvent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_batch_size: Option<f64>,
+    pub max_batch_size: Option<i32>,
     #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<String>,
     #[serde(
@@ -15502,7 +15366,7 @@ pub struct FlowWaitEvent {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub offset: Option<f64>,
+    pub offset: Option<i32>,
     #[serde(
         rename = "offsetUnit",
         default,
@@ -15688,9 +15552,7 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "maxBatchSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -15706,9 +15568,7 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "offset",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_unit",

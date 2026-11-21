@@ -14,6 +14,7 @@
        <xsd:element name="active" minOccurs="0" type="xsd:boolean"/>
        <xsd:element name="color" minOccurs="0" type="xsd:string"/>
        <xsd:element name="label" minOccurs="0" type="xsd:string"/>
+       <xsd:element name="labels" minOccurs="0" type="xsd:string"/>
        <xsd:element name="parts" minOccurs="0" maxOccurs="unbounded" type="tns:Part"/>
        <xsd:element name="ratio" minOccurs="0" type="xsd:double"/>
        <xsd:element name="size" type="xsd:int"/>

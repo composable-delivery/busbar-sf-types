@@ -298,7 +298,7 @@ pub struct AccountingModelConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub run_order: Option<f64>,
+    pub run_order: Option<i32>,
 }
 /// The descriptor of [`AccountingModelConfig`].
 pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -452,9 +452,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "runOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1301,7 +1299,7 @@ pub struct ApiNamedQuery {
     #[serde(rename = "apiNamedQueryParameters", default)]
     pub api_named_query_parameters: Vec<ApiNamedQueryParameter>,
     #[serde(rename = "apiVersion", default)]
-    pub api_version: f64,
+    pub api_version: crate::Decimal,
     #[serde(rename = "body2", default)]
     pub body_2: String,
     #[serde(rename = "description", default)]
@@ -1352,7 +1350,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -2568,7 +2566,7 @@ pub struct Certificate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub key_size: Option<f64>,
+    pub key_size: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
@@ -2641,9 +2639,7 @@ pub(crate) static CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "keySize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -3567,7 +3563,7 @@ pub struct ConsentPrefCstmzFormDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub effective_to_value: Option<f64>,
+    pub effective_to_value: Option<i32>,
     #[serde(
         rename = "formDescription",
         default,
@@ -3720,9 +3716,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "effectiveToValue",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_description",
@@ -4075,7 +4069,7 @@ pub struct ConsentPreferenceFormCmpnt {
     )]
     pub form_identifier: Option<String>,
     #[serde(rename = "index", default)]
-    pub index: f64,
+    pub index: i32,
     #[serde(
         rename = "readOnly",
         default,
@@ -4130,9 +4124,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                 wire_name: "index",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "read_only",
@@ -4370,7 +4362,7 @@ pub struct ConsentPreferenceFormSect {
     #[serde(rename = "displayText", default)]
     pub display_text: String,
     #[serde(rename = "index", default)]
-    pub index: f64,
+    pub index: i32,
 }
 /// The descriptor of [`ConsentPreferenceFormSect`].
 pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4414,9 +4406,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "index",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4499,7 +4489,7 @@ pub struct ConsentPreferenceFormVer {
     )]
     pub success_message: Option<String>,
     #[serde(rename = "version", default)]
-    pub version: f64,
+    pub version: i32,
 }
 /// The descriptor of [`ConsentPreferenceFormVer`].
 pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4588,9 +4578,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "version",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -4853,7 +4841,7 @@ pub struct CourseWaitlistConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub waitlist_position_field_order: Option<f64>,
+    pub waitlist_position_field_order: Option<i32>,
 }
 /// The descriptor of [`CourseWaitlistConfig`].
 pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4917,9 +4905,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "waitlistPositionFieldOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -5892,7 +5878,7 @@ pub struct DynUiCardElmntActionDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub order: Option<f64>,
+    pub order: Option<i32>,
     #[serde(
         rename = "propertyConfiguration",
         default,
@@ -5984,9 +5970,7 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -6101,7 +6085,7 @@ pub struct DynUiCardEventActionDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub order: Option<f64>,
+    pub order: Option<i32>,
     #[serde(
         rename = "propertyConfiguration",
         default,
@@ -6193,9 +6177,7 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -6479,7 +6461,7 @@ pub struct DynamicUiCardDefinition {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub active_version_number: Option<f64>,
+    pub active_version_number: Option<i32>,
     #[serde(rename = "dynamicUiCardVersion", default)]
     pub dynamic_ui_card_version: Vec<DynamicUiCardVersion>,
     #[serde(
@@ -6518,9 +6500,7 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "activeVersionNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_ui_card_version",
@@ -6600,7 +6580,7 @@ pub struct DynamicUiCardElementDef {
     )]
     pub reference_record_name: Option<String>,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(
         rename = "styleConfiguration",
         default,
@@ -6686,9 +6666,7 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style_configuration",
@@ -6737,7 +6715,7 @@ pub struct DynamicUiCardEventDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub record_index: Option<f64>,
+    pub record_index: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: DynamicUiCardEventType,
 }
@@ -6801,9 +6779,7 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "recordIndex",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -6982,7 +6958,7 @@ pub struct DynamicUiCardVariable {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_order: Option<f64>,
+    pub display_order: Option<i32>,
     #[serde(rename = "isRequired", default)]
     pub is_required: bool,
     #[serde(rename = "label", default)]
@@ -6999,14 +6975,14 @@ pub struct DynamicUiCardVariable {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_value: Option<f64>,
+    pub max_value: Option<i32>,
     #[serde(
         rename = "minValue",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub min_value: Option<f64>,
+    pub min_value: Option<i32>,
     #[serde(
         rename = "objectList",
         default,
@@ -7073,9 +7049,7 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -7109,18 +7083,14 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "maxValue",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min_value",
                 wire_name: "minValue",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_list",
@@ -7262,7 +7232,7 @@ pub struct DynamicUiCardVersion {
     )]
     pub user_custom_permission: Option<String>,
     #[serde(rename = "versionNumber", default)]
-    pub version_number: f64,
+    pub version_number: i32,
 }
 /// The descriptor of [`DynamicUiCardVersion`].
 pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7459,9 +7429,7 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "versionNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -7602,21 +7570,21 @@ pub struct ESignatureEnvelopeConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub expiration_period: Option<f64>,
+    pub expiration_period: Option<i32>,
     #[serde(
         rename = "expirationWarningPeriod",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub expiration_warning_period: Option<f64>,
+    pub expiration_warning_period: Option<i32>,
     #[serde(
         rename = "firstReminderPeriod",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub first_reminder_period: Option<f64>,
+    pub first_reminder_period: Option<i32>,
     #[serde(
         rename = "isExpirationEnabled",
         default,
@@ -7646,7 +7614,7 @@ pub struct ESignatureEnvelopeConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub reminder_interval_period: Option<f64>,
+    pub reminder_interval_period: Option<i32>,
     #[serde(rename = "targetObjectName", default)]
     pub target_object_name: String,
     #[serde(rename = "vendor", default)]
@@ -7684,27 +7652,21 @@ pub(crate) static E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "expirationPeriod",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expiration_warning_period",
                 wire_name: "expirationWarningPeriod",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "first_reminder_period",
                 wire_name: "firstReminderPeriod",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_expiration_enabled",
@@ -7747,9 +7709,7 @@ pub(crate) static E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "reminderIntervalPeriod",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_name",
@@ -7875,28 +7835,28 @@ pub struct EclairMap {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub bounding_box_bottom: Option<f64>,
+    pub bounding_box_bottom: Option<crate::Decimal>,
     #[serde(
         rename = "boundingBoxLeft",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub bounding_box_left: Option<f64>,
+    pub bounding_box_left: Option<crate::Decimal>,
     #[serde(
         rename = "boundingBoxRight",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub bounding_box_right: Option<f64>,
+    pub bounding_box_right: Option<crate::Decimal>,
     #[serde(
         rename = "boundingBoxTop",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub bounding_box_top: Option<f64>,
+    pub bounding_box_top: Option<crate::Decimal>,
     #[serde(rename = "mapLabel", default, skip_serializing_if = "Option::is_none")]
     pub map_label: Option<String>,
     #[serde(rename = "mapName", default)]
@@ -7920,7 +7880,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -7929,7 +7889,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -7938,7 +7898,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -7947,7 +7907,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -9269,14 +9229,14 @@ pub struct IntegrationProviderAttr {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub double_value: Option<f64>,
+    pub double_value: Option<crate::Decimal>,
     #[serde(
         rename = "integerValue",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub integer_value: Option<f64>,
+    pub integer_value: Option<i32>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(
@@ -9285,7 +9245,7 @@ pub struct IntegrationProviderAttr {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub percentage_value: Option<f64>,
+    pub percentage_value: Option<crate::Decimal>,
     #[serde(rename = "required", default)]
     pub required: bool,
     #[serde(
@@ -9363,7 +9323,7 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -9371,9 +9331,7 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "integerValue",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -9390,7 +9348,7 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -10003,15 +9961,15 @@ pub struct LicenseDefinition {
     #[serde(rename = "licensingAuthorityProvider", default)]
     pub licensing_authority_provider: String,
     #[serde(rename = "minPlatformVersion", default)]
-    pub min_platform_version: f64,
+    pub min_platform_version: i32,
     #[serde(rename = "origin", default)]
     pub origin: String,
     #[serde(rename = "revision", default)]
-    pub revision: f64,
+    pub revision: i32,
     #[serde(rename = "trialLicenseDuration", default)]
-    pub trial_license_duration: f64,
+    pub trial_license_duration: i32,
     #[serde(rename = "trialLicenseQuantity", default)]
-    pub trial_license_quantity: f64,
+    pub trial_license_quantity: i32,
 }
 /// The descriptor of [`LicenseDefinition`].
 pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10102,9 +10060,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "minPlatformVersion",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "origin",
@@ -10120,27 +10076,21 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "revision",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trial_license_duration",
                 wire_name: "trialLicenseDuration",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trial_license_quantity",
                 wire_name: "trialLicenseQuantity",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -12124,7 +12074,7 @@ pub struct ProcedurePlanCriterion {
     )]
     pub procedure_plan_option: Option<String>,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
 }
 /// The descriptor of [`ProcedurePlanCriterion`].
 pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12204,9 +12154,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -12375,7 +12323,7 @@ pub struct ProcedurePlanDefinitionVersion {
     )]
     pub procedure_plan_section: Option<Vec<ProcedurePlanSection>>,
     #[serde(rename = "rank", default)]
-    pub rank: f64,
+    pub rank: i32,
 }
 /// The descriptor of [`ProcedurePlanDefinitionVersion`].
 pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12482,9 +12430,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 wire_name: "rank",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -12558,7 +12504,7 @@ pub struct ProcedurePlanOption {
     )]
     pub primary_object: Option<String>,
     #[serde(rename = "priority", default)]
-    pub priority: f64,
+    pub priority: i32,
     #[serde(
         rename = "procedurePlanCriterion",
         default,
@@ -12698,9 +12644,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_criterion",
@@ -12770,7 +12714,7 @@ pub struct ProcedurePlanSection {
     #[serde(rename = "sectionType", default)]
     pub section_type: String,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(rename = "subSectionType", default)]
     pub sub_section_type: String,
 }
@@ -12852,9 +12796,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_section_type",
@@ -12909,7 +12851,7 @@ pub struct ProviderSampleLimitTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub priority_number: Option<f64>,
+    pub priority_number: Option<i32>,
     #[serde(rename = "ruleCondition", default)]
     pub rule_condition: String,
     #[serde(rename = "ruleExpression", default)]
@@ -12995,9 +12937,7 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 wire_name: "priorityNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_condition",
@@ -13693,7 +13633,7 @@ pub struct RegltCntntActnDef {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sort_order: Option<f64>,
+    pub sort_order: Option<i32>,
 }
 /// The descriptor of [`RegltCntntActnDef`].
 pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13739,9 +13679,7 @@ pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -14031,7 +13969,7 @@ pub struct RegltCntntProcStsDef {
     #[serde(rename = "regltCntntStsDef", default)]
     pub reglt_cntnt_sts_def: String,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
 }
 /// The descriptor of [`RegltCntntProcStsDef`].
 pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -14086,9 +14024,7 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -14538,7 +14474,7 @@ pub struct RetrievalSummaryDefField {
     #[serde(rename = "field", default)]
     pub field: String,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
 }
 /// The descriptor of [`RetrievalSummaryDefField`].
 pub(crate) static RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -14564,9 +14500,7 @@ pub(crate) static RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -14586,7 +14520,7 @@ pub struct RetrievalSummaryDefObject {
     )]
     pub retrieval_summary_def_fields: Option<Vec<RetrievalSummaryDefField>>,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
 }
 /// The descriptor of [`RetrievalSummaryDefObject`].
 pub(crate) static RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -14621,9 +14555,7 @@ pub(crate) static RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -15107,9 +15039,9 @@ pub struct ScoreRangeClassification {
     #[serde(rename = "colorHexadecimalCode", default)]
     pub color_hexadecimal_code: String,
     #[serde(rename = "rangeEndValue", default)]
-    pub range_end_value: f64,
+    pub range_end_value: crate::Decimal,
     #[serde(rename = "rangeStartValue", default)]
-    pub range_start_value: f64,
+    pub range_start_value: crate::Decimal,
 }
 /// The descriptor of [`ScoreRangeClassification`].
 pub(crate) static SCORE_RANGE_CLASSIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -15145,7 +15077,7 @@ pub(crate) static SCORE_RANGE_CLASSIFICATION_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -15154,7 +15086,7 @@ pub(crate) static SCORE_RANGE_CLASSIFICATION_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
         ],
@@ -15439,7 +15371,7 @@ pub struct SrvcMgmtCollabAppFldDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "displayOrder", default)]
-    pub display_order: f64,
+    pub display_order: i32,
     #[serde(rename = "fieldApiName", default)]
     pub field_api_name: String,
     #[serde(rename = "fieldLabel", default)]
@@ -15475,9 +15407,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_api_name",
@@ -16043,7 +15973,7 @@ pub struct SustnUomConversion {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "conversionFactor", default)]
-    pub conversion_factor: f64,
+    pub conversion_factor: crate::Decimal,
     #[serde(rename = "fuelType", default, skip_serializing_if = "Option::is_none")]
     pub fuel_type: Option<String>,
     #[serde(
@@ -16093,7 +16023,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {

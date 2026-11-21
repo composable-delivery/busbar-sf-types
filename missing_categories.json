@@ -455,6 +455,7 @@
   "PkgBundleVersionCreateReq",
   "PkgBundleVersionInstallReq",
   "PkgBundleVersionInstallReqResult",
+  "PlanUsageType",
   "PlannerAttrMappingType",
   "PlannerFunctionInvocableTargetType",
   "PlannerType",

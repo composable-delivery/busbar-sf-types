@@ -155,7 +155,7 @@ pub struct CaseSubjectParticle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "index", default)]
-    pub index: f64,
+    pub index: i32,
     #[serde(rename = "textField", default, skip_serializing_if = "Option::is_none")]
     pub text_field: Option<String>,
     #[serde(rename = "type", default)]
@@ -187,9 +187,7 @@ pub(crate) static CASE_SUBJECT_PARTICLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "index",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text_field",
@@ -335,7 +333,7 @@ pub struct ChoiceListValue {
     #[serde(rename = "isDefaultValue", default)]
     pub is_default_value: bool,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
     #[serde(rename = "valueName", default)]
     pub value_name: String,
 }
@@ -372,9 +370,7 @@ pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_name",
@@ -404,7 +400,7 @@ pub struct EmbdMsgChannelInvitationCondition {
     #[serde(rename = "operand", default)]
     pub operand: EswInvitationConditionOperator,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
     #[serde(rename = "value", default)]
     pub value: String,
 }
@@ -448,7 +444,7 @@ pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
             wire_name: "sequence",
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -600,7 +596,7 @@ pub struct EmbeddedServiceBranding {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
@@ -639,7 +635,7 @@ pub struct EmbeddedServiceBranding {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`EmbeddedServiceBranding`].
 pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -703,9 +699,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -766,9 +760,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1584,7 +1576,7 @@ pub struct EmbeddedServiceFormField {
     )]
     pub choice_list: Option<String>,
     #[serde(rename = "displayOrder", default)]
-    pub display_order: f64,
+    pub display_order: i32,
     #[serde(rename = "embeddedServiceCustomLabels", default)]
     pub embedded_service_custom_labels: Vec<crate::common::EmbeddedServiceCustomLabel>,
     #[serde(rename = "formField", default)]
@@ -1632,9 +1624,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_custom_labels",
@@ -2399,7 +2389,7 @@ pub struct EmbeddedServiceQuickAction {
     #[serde(rename = "embeddedServiceLiveAgent", default)]
     pub embedded_service_live_agent: String,
     #[serde(rename = "order", default)]
-    pub order: f64,
+    pub order: i32,
     #[serde(rename = "quickActionDefinition", default)]
     pub quick_action_definition: String,
     #[serde(
@@ -2434,9 +2424,7 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::T
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_definition",
@@ -2601,7 +2589,7 @@ pub struct EntitlementProcess {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version_number: Option<f64>,
+    pub version_number: Option<i32>,
 }
 /// The descriptor of [`EntitlementProcess`].
 pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2773,9 +2761,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 wire_name: "versionNumber",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -2861,7 +2847,7 @@ pub struct EntitlementProcessMilestoneItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub minutes_to_complete: Option<f64>,
+    pub minutes_to_complete: Option<i32>,
     #[serde(rename = "successActions", default)]
     pub success_actions: Vec<crate::common::WorkflowActionReference>,
     #[serde(rename = "timeTriggers", default)]
@@ -2988,9 +2974,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 wire_name: "minutesToComplete",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "success_actions",
@@ -3036,7 +3020,7 @@ pub struct EntitlementProcessMilestoneTimeTrigger {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub time_length: Option<f64>,
+    pub time_length: Option<i32>,
     #[serde(rename = "workflowTimeTriggerUnit", default)]
     pub workflow_time_trigger_unit: MilestoneTimeUnits,
 }
@@ -3064,7 +3048,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR:
             wire_name: "timeLength",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_time_trigger_unit",
@@ -3104,7 +3088,7 @@ pub struct EntitlementRule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub order: Option<f64>,
+    pub order: Option<i32>,
 }
 /// The descriptor of [`EntitlementRule`].
 pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3148,9 +3132,7 @@ pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "order",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -3174,7 +3156,7 @@ pub struct EntitlementTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cases_per_entitlement: Option<f64>,
+    pub cases_per_entitlement: Option<i32>,
     #[serde(
         rename = "entitlementProcess",
         default,
@@ -3194,7 +3176,7 @@ pub struct EntitlementTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub term: Option<f64>,
+    pub term: Option<i32>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
 }
@@ -3233,9 +3215,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "casesPerEntitlement",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entitlement_process",
@@ -3260,9 +3240,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "term",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -3361,14 +3339,14 @@ pub struct LiveChatAgentConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub capacity: Option<f64>,
+    pub capacity: Option<i32>,
     #[serde(
         rename = "criticalWaitTime",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub critical_wait_time: Option<f64>,
+    pub critical_wait_time: Option<i32>,
     #[serde(
         rename = "customAgentName",
         default,
@@ -3578,18 +3556,14 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "capacity",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "critical_wait_time",
                 wire_name: "criticalWaitTime",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_agent_name",
@@ -3852,14 +3826,14 @@ pub struct LiveChatButton {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chasitor_idle_timeout: Option<f64>,
+    pub chasitor_idle_timeout: Option<i32>,
     #[serde(
         rename = "chasitorIdleTimeoutWarning",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub chasitor_idle_timeout_warning: Option<f64>,
+    pub chasitor_idle_timeout_warning: Option<i32>,
     #[serde(rename = "chatPage", default, skip_serializing_if = "Option::is_none")]
     pub chat_page: Option<String>,
     #[serde(
@@ -3916,7 +3890,7 @@ pub struct LiveChatButton {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub number_of_rerouting_attempts: Option<f64>,
+    pub number_of_rerouting_attempts: Option<i32>,
     #[serde(
         rename = "offlineImage",
         default,
@@ -3979,14 +3953,14 @@ pub struct LiveChatButton {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub overall_queue_length: Option<f64>,
+    pub overall_queue_length: Option<i32>,
     #[serde(
         rename = "perAgentQueueLength",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub per_agent_queue_length: Option<f64>,
+    pub per_agent_queue_length: Option<i32>,
     #[serde(
         rename = "postChatPage",
         default,
@@ -4017,7 +3991,7 @@ pub struct LiveChatButton {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub push_time_out: Option<f64>,
+    pub push_time_out: Option<i32>,
     #[serde(rename = "routingType", default)]
     pub routing_type: LiveChatButtonRoutingType,
     #[serde(rename = "site", default, skip_serializing_if = "Option::is_none")]
@@ -4030,7 +4004,7 @@ pub struct LiveChatButton {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub time_to_remove_invite: Option<f64>,
+    pub time_to_remove_invite: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: LiveChatButtonType,
     #[serde(
@@ -4085,18 +4059,14 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "chasitorIdleTimeout",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "chasitor_idle_timeout_warning",
                 wire_name: "chasitorIdleTimeoutWarning",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "chat_page",
@@ -4184,9 +4154,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "numberOfReroutingAttempts",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offline_image",
@@ -4274,18 +4242,14 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "overallQueueLength",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "per_agent_queue_length",
                 wire_name: "perAgentQueueLength",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "post_chat_page",
@@ -4328,9 +4292,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "pushTimeOut",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_type",
@@ -4364,9 +4326,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "timeToRemoveInvite",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -4602,14 +4562,14 @@ pub struct LiveChatDeployment {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub connection_timeout_duration: Option<f64>,
+    pub connection_timeout_duration: Option<i32>,
     #[serde(
         rename = "connectionWarningDuration",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub connection_warning_duration: Option<f64>,
+    pub connection_warning_duration: Option<i32>,
     #[serde(
         rename = "displayQueuePosition",
         default,
@@ -4685,18 +4645,14 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "connectionTimeoutDuration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_warning_duration",
                 wire_name: "connectionWarningDuration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_queue_position",
@@ -4822,13 +4778,13 @@ pub struct LiveChatSensitiveDataRule {
     )]
     pub description: Option<String>,
     #[serde(rename = "enforceOn", default)]
-    pub enforce_on: f64,
+    pub enforce_on: i32,
     #[serde(rename = "isEnabled", default)]
     pub is_enabled: bool,
     #[serde(rename = "pattern", default)]
     pub pattern: String,
     #[serde(rename = "priority", default)]
-    pub priority: f64,
+    pub priority: i32,
     #[serde(rename = "processingType", default)]
     pub processing_type: SensitiveDataRuleProcessing,
     #[serde(
@@ -4884,9 +4840,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 wire_name: "enforceOn",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -4911,9 +4865,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 wire_name: "priority",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "processing_type",

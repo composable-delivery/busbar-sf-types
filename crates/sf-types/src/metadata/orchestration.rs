@@ -95,7 +95,7 @@ pub struct OrchestrationContext {
     #[serde(rename = "imageFile", default)]
     pub image_file: String,
     #[serde(rename = "imageScale", default)]
-    pub image_scale: f64,
+    pub image_scale: i32,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "runtimeType", default)]
@@ -175,9 +175,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "imageScale",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -355,7 +353,7 @@ pub struct OrchestrationPlanCtxMapping {
     #[serde(rename = "objectName", default)]
     pub object_name: String,
     #[serde(rename = "orchestrationType", default)]
-    pub orchestration_type: String,
+    pub orchestration_type: PlanUsageType,
 }
 /// The descriptor of [`OrchestrationPlanCtxMapping`].
 pub(crate) static ORCHESTRATION_PLAN_CTX_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -437,9 +435,9 @@ pub(crate) static ORCHESTRATION_PLAN_CTX_MAPPING_DESCRIPTOR: crate::descriptor::
                 wire_name: "orchestrationType",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PLAN_USAGE_TYPE_DESCRIPTOR,
+                )),
             },
         ],
     };
@@ -452,4 +450,26 @@ impl crate::component::MetadataType for OrchestrationPlanCtxMapping {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum PlanUsageType {
+    #[default]
+    IntegrationOrchestrator,
+    InsuranceRuleAction,
+    Generic,
+}
+/// The descriptor of [`PlanUsageType`].
+pub(crate) static PLAN_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PlanUsageType",
+        salesforce_name: Some("PlanUsageType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::orchestration",
+        feature: "orchestration",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for PlanUsageType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLAN_USAGE_TYPE_DESCRIPTOR;
 }

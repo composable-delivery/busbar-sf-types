@@ -6,6 +6,7 @@ use super::resolution::{Binding, DeclarationId, Program, ResolveError};
 use super::typescript::{Definition, Member, TsKind, TsType};
 use super::{GenerationError, Multiplicity, Presence, ScalarKind, TypeKind, UnresolvedReason};
 use crate::categories::{find_category, TypeCategory, ABSTRACT_METADATA_BASES, INDEX_TYPES};
+use crate::schema_additions::NumericKind;
 use petgraph::algo::{has_path_connecting, tarjan_scc};
 use petgraph::graph::{DiGraph, NodeIndex};
 use std::collections::{BTreeMap, BTreeSet};
@@ -517,6 +518,14 @@ impl<'p> Builder<'p> {
                 Ok((Resolved::One(Target::Scalar(ScalarKind::String)), false))
             }
             TsKind::Number => Ok((Resolved::One(Target::Scalar(ScalarKind::Number)), false)),
+            TsKind::Numeric(kind) => Ok((
+                Resolved::One(Target::Scalar(match kind {
+                    NumericKind::Int => ScalarKind::Int,
+                    NumericKind::Long => ScalarKind::Long,
+                    NumericKind::Double => ScalarKind::Decimal,
+                })),
+                false,
+            )),
             TsKind::Boolean => Ok((Resolved::One(Target::Scalar(ScalarKind::Boolean)), false)),
             TsKind::Any => bad(UnresolvedReason::Any),
             TsKind::Unknown => bad(UnresolvedReason::Unknown),
@@ -558,6 +567,13 @@ impl<'p> Builder<'p> {
                     Resolved::One(target @ Target::Untyped(..)) => {
                         Ok((Resolved::One(target), false))
                     }
+                    Resolved::One(target) => Ok((Resolved::List(target), false)),
+                    Resolved::List(_) | Resolved::Map(_) => bad(UnresolvedReason::OtherExpression),
+                }
+            }
+            TsKind::Repeated(element) => {
+                let (resolved, _) = self.resolve(decl, element, owner, depth + 1)?;
+                match resolved {
                     Resolved::One(target) => Ok((Resolved::List(target), false)),
                     Resolved::List(_) | Resolved::Map(_) => bad(UnresolvedReason::OtherExpression),
                 }

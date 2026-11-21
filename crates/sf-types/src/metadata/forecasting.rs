@@ -27,13 +27,13 @@ impl crate::descriptor::Described for AdvAccForecastSetStatus {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AdvAccountForecastFormula {
     #[serde(rename = "endPeriod", default)]
-    pub end_period: f64,
+    pub end_period: i32,
     #[serde(rename = "formulaExpression", default)]
     pub formula_expression: String,
     #[serde(rename = "formulaType", default)]
     pub formula_type: AdvAcctFcstFormulaType,
     #[serde(rename = "startPeriod", default)]
-    pub start_period: f64,
+    pub start_period: i32,
 }
 /// The descriptor of [`AdvAccountForecastFormula`].
 pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -50,9 +50,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "endPeriod",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_expression",
@@ -77,9 +75,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "startPeriod",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -91,9 +87,9 @@ impl crate::descriptor::Described for AdvAccountForecastFormula {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AdvAccountForecastPeriod {
     #[serde(rename = "displayDuration", default)]
-    pub display_duration: f64,
+    pub display_duration: i32,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(rename = "type", default)]
     pub r#type: crate::common::PeriodTypes,
 }
@@ -112,18 +108,14 @@ pub(crate) static ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "displayDuration",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -545,7 +537,7 @@ impl crate::descriptor::Described for AdvAcctFcstFormulaType {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AdvAcctForecastAdjPeriod {
     #[serde(rename = "adjustmentDayCount", default)]
-    pub adjustment_day_count: f64,
+    pub adjustment_day_count: i32,
     #[serde(rename = "frequency", default)]
     pub frequency: crate::common::PeriodTypes,
     #[serde(
@@ -555,7 +547,7 @@ pub struct AdvAcctForecastAdjPeriod {
     )]
     pub profile_name: Option<String>,
     #[serde(rename = "startDay", default)]
-    pub start_day: f64,
+    pub start_day: i32,
 }
 /// The descriptor of [`AdvAcctForecastAdjPeriod`].
 pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -572,9 +564,7 @@ pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "adjustmentDayCount",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -599,9 +589,7 @@ pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "startDay",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -684,7 +672,7 @@ pub struct AdvAcctForecastDimension {
     )]
     pub dimension_source_name: Option<String>,
     #[serde(rename = "hierarchySequenceNumber", default)]
-    pub hierarchy_sequence_number: f64,
+    pub hierarchy_sequence_number: i32,
 }
 /// The descriptor of [`AdvAcctForecastDimension`].
 pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -728,9 +716,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "hierarchySequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -752,7 +738,7 @@ pub struct AdvAcctForecastPeriodGroup {
     )]
     pub forecast_periods: Option<Vec<AdvAccountForecastPeriod>>,
     #[serde(rename = "startPeriod", default)]
-    pub start_period: f64,
+    pub start_period: i32,
     #[serde(rename = "status", default)]
     pub status: ForecastPeriodGroupStatus,
 }
@@ -800,9 +786,7 @@ pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::
                 wire_name: "startPeriod",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1008,7 +992,7 @@ pub struct ForecastingFilterCondition {
     #[serde(rename = "operation", default)]
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "sortOrder", default)]
-    pub sort_order: f64,
+    pub sort_order: i32,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
@@ -1101,9 +1085,7 @@ pub(crate) static FORECASTING_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "sortOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1223,7 +1205,7 @@ impl crate::component::MetadataType for ForecastingGroup {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingGroupItem {
     #[serde(rename = "displayPosition", default)]
-    pub display_position: f64,
+    pub display_position: i32,
     #[serde(
         rename = "sourceApiValue",
         default,
@@ -1246,9 +1228,7 @@ pub(crate) static FORECASTING_GROUP_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 wire_name: "displayPosition",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_api_value",
@@ -1691,7 +1671,7 @@ pub struct ForecastingTypeSource {
     )]
     pub relation_field: Option<String>,
     #[serde(rename = "sourceGroup", default)]
-    pub source_group: f64,
+    pub source_group: i32,
 }
 /// The descriptor of [`ForecastingTypeSource`].
 pub(crate) static FORECASTING_TYPE_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1773,9 +1753,7 @@ pub(crate) static FORECASTING_TYPE_SOURCE_DESCRIPTOR: crate::descriptor::TypeDes
                 wire_name: "sourceGroup",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

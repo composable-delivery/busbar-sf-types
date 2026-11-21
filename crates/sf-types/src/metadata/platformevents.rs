@@ -598,7 +598,7 @@ pub struct NtfcnCondition {
     #[serde(rename = "operator", default)]
     pub operator: String,
     #[serde(rename = "sequenceNumber", default)]
-    pub sequence_number: f64,
+    pub sequence_number: i32,
     #[serde(rename = "value", default)]
     pub value: String,
 }
@@ -635,9 +635,7 @@ pub(crate) static NTFCN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 wire_name: "sequenceNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -994,13 +992,13 @@ impl crate::component::MetadataType for PlatformCachePartition {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformCachePartitionType {
     #[serde(rename = "allocatedCapacity", default)]
-    pub allocated_capacity: f64,
+    pub allocated_capacity: i32,
     #[serde(rename = "allocatedPartnerCapacity", default)]
-    pub allocated_partner_capacity: f64,
+    pub allocated_partner_capacity: i32,
     #[serde(rename = "allocatedPurchasedCapacity", default)]
-    pub allocated_purchased_capacity: f64,
+    pub allocated_purchased_capacity: i32,
     #[serde(rename = "allocatedTrialCapacity", default)]
-    pub allocated_trial_capacity: f64,
+    pub allocated_trial_capacity: i32,
     #[serde(rename = "cacheType", default)]
     pub cache_type: PlatformCacheType,
 }
@@ -1019,36 +1017,28 @@ pub(crate) static PLATFORM_CACHE_PARTITION_TYPE_DESCRIPTOR: crate::descriptor::T
                 wire_name: "allocatedCapacity",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allocated_partner_capacity",
                 wire_name: "allocatedPartnerCapacity",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allocated_purchased_capacity",
                 wire_name: "allocatedPurchasedCapacity",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allocated_trial_capacity",
                 wire_name: "allocatedTrialCapacity",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cache_type",
@@ -1101,7 +1091,7 @@ pub struct PlatformEventMigration {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub high_volume_position: Option<f64>,
+    pub high_volume_position: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
@@ -1158,9 +1148,7 @@ pub(crate) static PLATFORM_EVENT_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "highVolumePosition",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1212,7 +1200,7 @@ pub struct PlatformEventSubscriberConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub batch_size: Option<f64>,
+    pub batch_size: Option<i32>,
     #[serde(
         rename = "isProtected",
         default,
@@ -1228,7 +1216,7 @@ pub struct PlatformEventSubscriberConfig {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub num_partitions: Option<f64>,
+    pub num_partitions: Option<i32>,
     #[serde(
         rename = "partitionKey",
         default,
@@ -1266,9 +1254,7 @@ pub(crate) static PLATFORM_EVENT_SUBSCRIBER_CONFIG_DESCRIPTOR: crate::descriptor
                 wire_name: "batchSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1293,9 +1279,7 @@ pub(crate) static PLATFORM_EVENT_SUBSCRIBER_CONFIG_DESCRIPTOR: crate::descriptor
                 wire_name: "numPartitions",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "partition_key",

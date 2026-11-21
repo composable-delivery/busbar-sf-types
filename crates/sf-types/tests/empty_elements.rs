@@ -138,7 +138,7 @@ fn present_values_still_parse() {
         "<keySize>2048</keySize><privateKeyExportable>true</privateKeyExportable>",
     );
     let parsed = Certificate::from_metadata_xml(&xml).expect("a valid document");
-    assert_eq!(parsed.key_size, Some(2048.0));
+    assert_eq!(parsed.key_size, Some(2048));
     assert_eq!(parsed.private_key_exportable, Some(true));
     let xml = document("CustomObjectTranslation", "<gender>Feminine</gender>");
     let parsed = CustomObjectTranslation::from_metadata_xml(&xml).expect("a valid document");
@@ -152,7 +152,7 @@ fn padded_values_parse_as_they_did_before() {
         "<keySize> 2048 </keySize><privateKeyExportable> true </privateKeyExportable>",
     );
     let parsed = Certificate::from_metadata_xml(&xml).expect("padded numbers and booleans parse");
-    assert_eq!(parsed.key_size, Some(2048.0));
+    assert_eq!(parsed.key_size, Some(2048));
     assert_eq!(parsed.private_key_exportable, Some(true));
     // An enum value is not trimmed, so padding is an unknown variant.
     let xml = document("CustomObjectTranslation", "<gender> Feminine </gender>");

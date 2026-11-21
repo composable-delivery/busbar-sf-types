@@ -142,6 +142,9 @@ fn member_equality(model: &Model, member: &Field) -> Equality {
         Target::Scalar(
             ScalarKind::String
             | ScalarKind::Boolean
+            | ScalarKind::Int
+            | ScalarKind::Long
+            | ScalarKind::Decimal
             | ScalarKind::DateOrTimestamp
             | ScalarKind::XsiValue,
         ) => Equality::EqAndHash,
@@ -170,6 +173,9 @@ fn member_type(model: &Model, member: &Field) -> String {
         Target::Scalar(ScalarKind::String) => "String".to_owned(),
         Target::Scalar(ScalarKind::Boolean) => "bool".to_owned(),
         Target::Scalar(ScalarKind::Number) => "f64".to_owned(),
+        Target::Scalar(ScalarKind::Int) => "i32".to_owned(),
+        Target::Scalar(ScalarKind::Long) => "i64".to_owned(),
+        Target::Scalar(ScalarKind::Decimal) => "crate::Decimal".to_owned(),
         Target::Scalar(ScalarKind::DateOrTimestamp) => {
             "crate::date_or_timestamp::DateOrTimestamp".to_owned()
         }

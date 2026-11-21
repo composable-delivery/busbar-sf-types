@@ -156,7 +156,7 @@ pub struct BriefcaseRule {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub record_limit: Option<f64>,
+    pub record_limit: Option<i32>,
     #[serde(rename = "relatedRules", default)]
     pub related_rules: Vec<BriefcaseRule>,
     #[serde(
@@ -235,9 +235,7 @@ pub(crate) static BRIEFCASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "recordLimit",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_rules",
@@ -286,7 +284,7 @@ pub struct BriefcaseRuleFilter {
     #[serde(rename = "filterOperator", default)]
     pub filter_operator: BriefcaseFilterOperator,
     #[serde(rename = "filterSeqNumber", default)]
-    pub filter_seq_number: f64,
+    pub filter_seq_number: i32,
     #[serde(
         rename = "filterValue",
         default,
@@ -320,9 +318,7 @@ pub(crate) static BRIEFCASE_RULE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 wire_name: "filterSeqNumber",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_value",

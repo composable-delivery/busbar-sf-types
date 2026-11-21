@@ -737,7 +737,7 @@ pub struct ProductAttributeSetItem {
     )]
     pub is_grouped_by: Option<bool>,
     #[serde(rename = "sequence", default)]
-    pub sequence: f64,
+    pub sequence: i32,
 }
 /// The descriptor of [`ProductAttributeSetItem`].
 pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -772,9 +772,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1117,7 +1115,7 @@ pub struct WebStoreBundle {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub guest_cart_time_to_live: Option<f64>,
+    pub guest_cart_time_to_live: Option<i32>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(
@@ -1289,9 +1287,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 wire_name: "guestCartTimeToLive",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1442,7 +1438,7 @@ pub struct WebStoreTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub checkout_time_to_live: Option<f64>,
+    pub checkout_time_to_live: Option<i32>,
     #[serde(
         rename = "checkoutValidAfterDate",
         default,
@@ -1508,7 +1504,7 @@ pub struct WebStoreTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub guest_cart_time_to_live: Option<f64>,
+    pub guest_cart_time_to_live: Option<i32>,
     #[serde(rename = "guestCheckoutEnabled", default)]
     pub guest_checkout_enabled: bool,
     #[serde(rename = "masterLabel", default)]
@@ -1519,7 +1515,7 @@ pub struct WebStoreTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max_values_per_facet: Option<f64>,
+    pub max_values_per_facet: Option<i32>,
     #[serde(
         rename = "orderActivationStatus",
         default,
@@ -1539,7 +1535,7 @@ pub struct WebStoreTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pagination_size: Option<f64>,
+    pub pagination_size: Option<i32>,
     #[serde(rename = "preserveGuestCartEnabled", default)]
     pub preserve_guest_cart_enabled: bool,
     #[serde(rename = "pricingStrategy", default)]
@@ -1646,9 +1642,7 @@ pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "checkoutTimeToLive",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "checkout_valid_after_date",
@@ -1754,9 +1748,7 @@ pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "guestCartTimeToLive",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "guest_checkout_enabled",
@@ -1781,9 +1773,7 @@ pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "maxValuesPerFacet",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order_activation_status",
@@ -1808,9 +1798,7 @@ pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 wire_name: "paginationSize",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "preserve_guest_cart_enabled",

@@ -162,7 +162,7 @@ pub struct ExternalAIModel {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub threshold: Option<f64>,
+    pub threshold: Option<crate::Decimal>,
     #[serde(
         rename = "trainingJobName",
         default,
@@ -233,7 +233,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
+                    crate::descriptor::ScalarKind::Decimal,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -379,7 +379,7 @@ pub struct ExternalAuthIdentityProviderParameter {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence_number: Option<f64>,
+    pub sequence_number: Option<i32>,
 }
 /// The descriptor of [`ExternalAuthIdentityProviderParameter`].
 pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
@@ -426,7 +426,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             wire_name: "sequenceNumber",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
 };
@@ -799,7 +799,7 @@ pub struct ExternalDataSrcDescriptor {
     #[serde(rename = "subtype", default)]
     pub subtype: ExternalDataSrcDescSubtype,
     #[serde(rename = "systemVersion", default)]
-    pub system_version: f64,
+    pub system_version: i32,
     #[serde(rename = "type", default)]
     pub r#type: ExternalDataSrcDescType,
 }
@@ -883,9 +883,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 wire_name: "systemVersion",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -960,7 +958,7 @@ pub struct ExternalDataTranField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub length: Option<f64>,
+    pub length: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
@@ -975,28 +973,28 @@ pub struct ExternalDataTranField {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub precision: Option<f64>,
+    pub precision: Option<i32>,
     #[serde(
         rename = "primaryIndexOrder",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub primary_index_order: Option<f64>,
+    pub primary_index_order: Option<i32>,
     #[serde(
         rename = "scale",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub scale: Option<f64>,
+    pub scale: Option<i32>,
     #[serde(
         rename = "sequence",
         default,
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub sequence: Option<f64>,
+    pub sequence: Option<i32>,
 }
 /// The descriptor of [`ExternalDataTranField`].
 pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1087,9 +1085,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "length",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1114,36 +1110,28 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 wire_name: "precision",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_index_order",
                 wire_name: "primaryIndexOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
                 wire_name: "scale",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
                 wire_name: "sequence",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };
@@ -1769,7 +1757,7 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub guest_jwt_timeout: Option<f64>,
+    pub guest_jwt_timeout: Option<i32>,
     #[serde(
         rename = "ipRelaxationPolicyType",
         default,
@@ -1812,7 +1800,7 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub named_user_jwt_timeout: Option<f64>,
+    pub named_user_jwt_timeout: Option<i32>,
     #[serde(
         rename = "permittedUsersPolicyType",
         default,
@@ -1840,7 +1828,7 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub refresh_token_validity_period: Option<f64>,
+    pub refresh_token_validity_period: Option<i32>,
     #[serde(
         rename = "refreshTokenValidityUnit",
         default,
@@ -1860,7 +1848,7 @@ pub struct ExtlClntAppOauthConfigurablePolicies {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub session_timeout_in_minutes: Option<f64>,
+    pub session_timeout_in_minutes: Option<i32>,
     #[serde(
         rename = "singleLogoutUrl",
         default,
@@ -1961,7 +1949,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             wire_name: "guestJwtTimeout",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ip_relaxation_policy_type",
@@ -2012,7 +2000,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             wire_name: "namedUserJwtTimeout",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permitted_users_policy_type",
@@ -2046,7 +2034,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             wire_name: "refreshTokenValidityPeriod",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "refresh_token_validity_unit",
@@ -2069,7 +2057,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             wire_name: "sessionTimeoutInMinutes",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
-            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "single_logout_url",

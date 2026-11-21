@@ -1289,6 +1289,8 @@ pub use metadata::businessrules::BusinessProcessTypeDefinition;
 #[cfg(feature = "businessrules")]
 pub use metadata::businessrules::ContextRuleStatus;
 #[cfg(feature = "businessrules")]
+pub use metadata::businessrules::ContextRuleUsageType;
+#[cfg(feature = "businessrules")]
 pub use metadata::businessrules::ExecutionType;
 #[cfg(feature = "businessrules")]
 pub use metadata::businessrules::ExpFeedbackCollType;
@@ -3930,6 +3932,8 @@ pub use metadata::orchestration::OrchestrationContextDataset;
 pub use metadata::orchestration::OrchestrationContextEvent;
 #[cfg(feature = "orchestration")]
 pub use metadata::orchestration::OrchestrationPlanCtxMapping;
+#[cfg(feature = "orchestration")]
+pub use metadata::orchestration::PlanUsageType;
 #[cfg(feature = "permissions")]
 pub use metadata::permissions::AccessMapping;
 #[cfg(feature = "permissions")]
@@ -4152,6 +4156,8 @@ pub use metadata::quickactions::ActionPlanTemplateItem;
 pub use metadata::quickactions::ActionPlanTemplateItemDependency;
 #[cfg(feature = "quickactions")]
 pub use metadata::quickactions::ActionPlanTemplateItemValue;
+#[cfg(feature = "quickactions")]
+pub use metadata::quickactions::ActionPlanTemplateType;
 #[cfg(feature = "quickactions")]
 pub use metadata::quickactions::ActionSubtype;
 #[cfg(feature = "quickactions")]
@@ -5118,6 +5124,9 @@ pub use packaging::packages::SubscriberPackageVersionOptions;
 pub use packaging::packages::SubscriberPackageVersionUninstallRequest;
 #[cfg(feature = "packaging")]
 pub use packaging::packages::SubscriberPackageVersionUninstallRequestStatus;
+/// The type of a field that the Metadata API schema gives as `xsd:double`. It keeps the
+/// scale a document wrote: `53.0` is written back as `53.0` and `53` as `53`.
+pub use rust_decimal::Decimal;
 #[cfg(feature = "settings")]
 pub use settings::org_settings::AIReplyRecommendationsSettings;
 #[cfg(feature = "settings")]

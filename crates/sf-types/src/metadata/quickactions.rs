@@ -172,7 +172,7 @@ pub struct ActionLinkGroupTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub hours_until_expiration: Option<f64>,
+    pub hours_until_expiration: Option<i32>,
     #[serde(rename = "isPublished", default)]
     pub is_published: bool,
     #[serde(rename = "name", default)]
@@ -231,9 +231,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "hoursUntilExpiration",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_published",
@@ -311,7 +309,7 @@ pub struct ActionLinkTemplate {
     #[serde(rename = "method", default)]
     pub method: ActionLinkHttpMethod,
     #[serde(rename = "position", default)]
-    pub position: f64,
+    pub position: i32,
     #[serde(
         rename = "requestBody",
         default,
@@ -410,9 +408,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "position",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "request_body",
@@ -507,9 +503,10 @@ pub struct ActionPlanTemplate {
     #[serde(
         rename = "actionPlanType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub action_plan_type: Option<String>,
+    pub action_plan_type: Option<ActionPlanTemplateType>,
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
     #[serde(
@@ -524,7 +521,7 @@ pub struct ActionPlanTemplate {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub estimated_completion_days: Option<f64>,
+    pub estimated_completion_days: Option<i32>,
     #[serde(
         rename = "fileBasedTemplatePath",
         default,
@@ -598,9 +595,9 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "actionPlanType",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
-                ),
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR,
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category",
@@ -625,9 +622,7 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 wire_name: "estimatedCompletionDays",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_based_template_path",
@@ -723,7 +718,7 @@ pub struct ActionPlanTemplateItem {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub display_order: Option<f64>,
+    pub display_order: Option<i32>,
     #[serde(
         rename = "isRequired",
         default,
@@ -762,9 +757,7 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 wire_name: "displayOrder",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -939,6 +932,29 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor:
 impl crate::descriptor::Described for ActionPlanTemplateItemValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub enum ActionPlanTemplateType {
+    #[default]
+    Industries,
+    Retail,
+    ITSM,
+}
+/// The descriptor of [`ActionPlanTemplateType`].
+pub(crate) static ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "ActionPlanTemplateType",
+        salesforce_name: Some("ActionPlanTemplateType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "metadata::quickactions",
+        feature: "quickactions",
+        bases: &[],
+        fields: &[],
+    };
+impl crate::descriptor::Described for ActionPlanTemplateType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1122,7 +1138,7 @@ pub struct QuickAction {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub height: Option<f64>,
+    pub height: Option<i32>,
     #[serde(rename = "icon", default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
     #[serde(
@@ -1208,7 +1224,7 @@ pub struct QuickAction {
         deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub width: Option<f64>,
+    pub width: Option<i32>,
 }
 /// The descriptor of [`QuickAction`].
 pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1290,9 +1306,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "height",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -1443,9 +1457,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 wire_name: "width",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

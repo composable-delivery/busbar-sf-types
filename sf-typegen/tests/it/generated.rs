@@ -24,7 +24,7 @@ use syn::{Block, Expr, File, GenericArgument, Item, ItemStruct, PathArguments, T
 pub enum Shape {
     /// A generated struct or enum, by the absolute path of its defining module and its name.
     Type(String),
-    /// `String`, `bool` or a number type.
+    /// `String`, `bool`, a number type, or `Decimal`.
     Primitive(String),
     /// `crate::date_or_timestamp::DateOrTimestamp`.
     DateOrTimestamp,
@@ -961,6 +961,9 @@ fn resolve(modules: &BTreeMap<String, File>, module: &str, ty: &Type) -> Shape {
             _ => Shape::Unresolved(written),
         },
         ([single], _) if PRIMITIVES.contains(&single.as_str()) => Shape::Primitive(single.clone()),
+        ([root, decimal], _) if root == "crate" && decimal == "Decimal" => {
+            Shape::Primitive("Decimal".to_owned())
+        }
         ([.., m, t], _) if m == "xsi_value" && t == "XsiValue" => Shape::XsiValue,
         ([single], _) if single == "DateOrTimestamp" => Shape::DateOrTimestamp,
         ([.., m, t], _) if m == "date_or_timestamp" && t == "DateOrTimestamp" => {

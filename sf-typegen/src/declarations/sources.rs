@@ -104,25 +104,30 @@ impl DeclarationSources {
     ///   [`optional`](crate::schema_additions::Element::optional) is set and an array when its
     ///   [`list`](crate::schema_additions::Element::list) is set.
     /// - Each entry of [`SchemaAdditions::enums`] is declared as a union of string literals, in
-    ///   the order of the values, except an enumeration whose name a declaration gives to an
-    ///   alias of a scalar (`type PlanUsageType = string`): that one is skipped, listed in
-    ///   [`Generation::skipped_enums`](super::Generation::skipped_enums), and a field typed
-    ///   with its name is typed as the alias is.
+    ///   the order of the values. An enumeration whose name a declaration gives to an alias of
+    ///   `string` (`type PlanUsageType = string`) replaces that alias, so a field the alias
+    ///   typed is typed by the enumeration.
     /// - Each entry of [`SchemaAdditions::enum_values`] is appended to the union of the declared
     ///   enumeration of that name.
+    /// - Each element of [`SchemaAdditions::numbers`] gives the `number` that the declared type
+    ///   has as that member the numeric kind: a field of `int` is written `i32`, of `long`
+    ///   `i64` and of `double` as the generated crate's `Decimal`. A declared `number` that
+    ///   nothing lists stays `f64`.
+    /// - Each element of [`SchemaAdditions::lists`] is a list in the declared type: its field
+    ///   is a `Vec`, also when its element type is untyped.
     ///
     /// An element's type is read as follows: `boolean` is `boolean`; `int`, `long` and
-    /// `double` are `number`, the type a declared numeric field has; `string`, `anyURI`,
+    /// `double` are `number` of the kind named; `string`, `anyURI`,
     /// `base64Binary`, `date`, `dateTime` and `time` are `string`; `anyType`, and a name listed
     /// in [`SchemaAdditions::undeclared`], are `any`; any other name is a reference to the
-    /// declared or added type or enumeration of that name. [`SchemaAdditions::numbers`] is not
-    /// read.
+    /// declared or added type or enumeration of that name.
     ///
     /// # Errors
     ///
     /// [`generate`](Self::generate) returns [`GenerationError::Additions`] when an addition
     /// does not apply: an XML Schema scalar with no mapping above, a name that nothing
-    /// declares, or a name given to two declarations. See
+    /// declares, a name given to two declarations, or a numeric kind or a list for a member
+    /// that the declared type does not have itself. See
     /// [`AdditionsError`](super::AdditionsError).
     #[must_use]
     pub fn with_additions(mut self, additions: SchemaAdditions) -> Self {

@@ -138,7 +138,7 @@ pub struct MeetingPlaybookDefStage {
     #[serde(rename = "mtgPlbkDefStgCapability", default)]
     pub mtg_plbk_def_stg_capability: Vec<MtgPlbkDefStgCapability>,
     #[serde(rename = "stageOrder", default)]
-    pub stage_order: f64,
+    pub stage_order: i32,
     #[serde(rename = "stageType", default)]
     pub stage_type: MeetingPlaybookStageType,
 }
@@ -175,9 +175,7 @@ pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::Type
                 wire_name: "stageOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stage_type",
@@ -384,7 +382,7 @@ impl crate::descriptor::Described for MeetingPlaybookStageType {
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MtgPlbkDefStgCapability {
     #[serde(rename = "capabilityOrder", default)]
-    pub capability_order: f64,
+    pub capability_order: i32,
     #[serde(
         rename = "description",
         default,
@@ -441,9 +439,7 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 wire_name: "capabilityOrder",
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
-                target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::Number,
-                ),
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
