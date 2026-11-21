@@ -49,7 +49,7 @@
     "ZzMode": ["Fast", "Slow"]
   },
   "enum_values": {
-    "ZzStatus": ["Pending", "Open"]
+    "ZzStatus": ["Pending"]
   },
   "numbers": {
     "ZzNumbers": {

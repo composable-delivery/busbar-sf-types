@@ -1,6 +1,7 @@
 //! [`BaselineTypesCommand`]: the `baseline_types` command.
 
 use super::baseline::{BaselineReadError, BaselineTypes};
+use super::command::UsageProblem;
 use super::requirements::Source;
 use std::fmt;
 use std::path::{Path, PathBuf};
@@ -42,16 +43,13 @@ pub struct BaselineTypesCommand {
 #[non_exhaustive]
 pub enum BaselineTypesError {
     /// The arguments are not a command.
-    #[error("{problem}\n\n{usage}", usage = USAGE)]
-    Usage {
-        /// What is wrong.
-        problem: String,
-    },
+    #[error("{0}\n\n{usage}", usage = USAGE)]
+    Usage(UsageProblem),
     /// An input was refused.
     #[error(transparent)]
     Baseline(#[from] BaselineReadError),
     /// A file cannot be read or written.
-    #[error("{}: {source}", path.display())]
+    #[error("cannot access {}", path.display())]
     Io {
         /// The file.
         path: PathBuf,
@@ -60,8 +58,14 @@ pub enum BaselineTypesError {
         source: std::io::Error,
     },
     /// The baseline cannot be serialized.
-    #[error("the baseline cannot be serialized: {0}")]
+    #[error("the baseline cannot be serialized")]
     Serialize(#[from] serde_json::Error),
+}
+
+impl From<UsageProblem> for BaselineTypesError {
+    fn from(problem: UsageProblem) -> Self {
+        Self::Usage(problem)
+    }
 }
 
 impl BaselineTypesCommand {
@@ -69,13 +73,13 @@ impl BaselineTypesCommand {
     ///
     /// # Errors
     ///
-    /// Returns [`BaselineTypesError::Usage`] for an unknown, repeated or incomplete option.
+    /// Returns [`BaselineTypesError::Usage`] with the [`UsageProblem`] of an unknown, repeated
+    /// or incomplete option.
     pub fn parse<I, S>(args: I) -> Result<Self, BaselineTypesError>
     where
         I: IntoIterator<Item = S>,
         S: Into<String>,
     {
-        let usage = |problem: String| BaselineTypesError::Usage { problem };
         let mut describe = None;
         let mut settings = None;
         let mut api_version = None;
@@ -89,18 +93,19 @@ impl BaselineTypesCommand {
                 "--api-version" => &mut api_version,
                 "--label" => &mut label,
                 "--out" => &mut out,
-                _ => return Err(usage(format!("{option} is not an option"))),
+                _ => return Err(UsageProblem::UnknownOption { option }.into()),
             };
-            let value = args
-                .next()
-                .filter(|value| !value.starts_with("--"))
-                .ok_or_else(|| usage(format!("{option} is missing its value")))?;
+            let Some(value) = args.next().filter(|value| !value.starts_with("--")) else {
+                return Err(UsageProblem::MissingValue { option }.into());
+            };
             if slot.replace(value).is_some() {
-                return Err(usage(format!("{option} was given more than once")));
+                return Err(UsageProblem::RepeatedOption { option }.into());
             }
         }
         let required = |value: Option<String>, option: &str| {
-            value.ok_or_else(|| usage(format!("{option} was not given")))
+            value.ok_or_else(|| UsageProblem::OptionNotGiven {
+                option: option.to_owned(),
+            })
         };
         Ok(Self {
             describe: PathBuf::from(required(describe, "--describe")?),

@@ -14,6 +14,16 @@ use sf_typegen::type_requirements::{BaselineTypes, TypeRequirements};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+/// `names` in ascending order, as the files list them.
+fn ascending<'n>(names: &[&'n str]) -> Vec<&'n str> {
+    names
+        .iter()
+        .copied()
+        .collect::<std::collections::BTreeSet<_>>()
+        .into_iter()
+        .collect()
+}
+
 /// The requirements of the types in `entries`: each type with its features and settings.
 fn requirements(entries: &[(&str, &[&str], &[&str])]) -> TypeRequirements {
     let types: serde_json::Map<String, serde_json::Value> = entries
@@ -21,7 +31,10 @@ fn requirements(entries: &[(&str, &[&str], &[&str])]) -> TypeRequirements {
         .map(|(name, features, settings)| {
             (
                 (*name).to_owned(),
-                serde_json::json!({ "features": features, "settings": settings }),
+                serde_json::json!({
+                    "features": ascending(features),
+                    "settings": ascending(settings),
+                }),
             )
         })
         .collect();
@@ -39,8 +52,8 @@ fn baseline(types: &[&str], settings: &[&str]) -> BaselineTypes {
     let json = serde_json::json!({
         "format": 1,
         "sources": [{ "api_version": "68.0", "label": "a baseline" }],
-        "types": types,
-        "settings": settings,
+        "types": ascending(types),
+        "settings": ascending(settings),
     });
     BaselineTypes::from_json(&json.to_string()).expect("a baseline of the current format")
 }

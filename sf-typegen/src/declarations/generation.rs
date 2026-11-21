@@ -19,18 +19,59 @@ use crate::sobjects::{DescribeSObject, SObjectApi};
 use crate::type_requirements::{BaselineReadError, RequirementsReadError};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::Write;
 use std::path::{Path, PathBuf};
 
-/// Writes `text` to `path`, creating its directory.
-fn write(path: &Path, text: &str) -> Result<(), GenerationError> {
-    let io = |source| GenerationError::Io {
+/// The suffix of the sibling file that a file is written to before it replaces its target.
+const TEMPORARY_SUFFIX: &str = ".sf-typegen-tmp";
+
+fn io_error(path: &Path, source: std::io::Error) -> GenerationError {
+    GenerationError::Io {
         path: path.to_path_buf(),
         source,
-    };
-    if let Some(directory) = path.parent() {
-        std::fs::create_dir_all(directory).map_err(io)?;
     }
-    std::fs::write(path, text).map_err(io)
+}
+
+/// Whether `path` names the temporary file of a write to a module.
+fn is_temporary(path: &Path) -> bool {
+    path.file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name.ends_with(&format!(".rs{TEMPORARY_SUFFIX}")))
+}
+
+/// Writes `text` to `path`, creating its directory.
+///
+/// The text goes to a sibling temporary file, which replaces `path` by a rename, so `path`
+/// holds the old text or the new text and never a part of either. A temporary file that an
+/// interrupted write left is replaced.
+fn write(path: &Path, text: &str) -> Result<(), GenerationError> {
+    if let Some(directory) = path.parent() {
+        std::fs::create_dir_all(directory).map_err(|e| io_error(directory, e))?;
+    }
+    let mut name = path.file_name().unwrap_or_default().to_owned();
+    name.push(TEMPORARY_SUFFIX);
+    let temporary = path.with_file_name(name);
+    replace_file(path, &temporary, text).map_err(|source| {
+        // Best effort: the next run replaces or removes a temporary file that stays.
+        let _ = std::fs::remove_file(&temporary);
+        io_error(path, source)
+    })
+}
+
+/// Writes `text` to the new file `temporary` and renames it to `path`.
+fn replace_file(path: &Path, temporary: &Path, text: &str) -> std::io::Result<()> {
+    match std::fs::remove_file(temporary) {
+        Ok(()) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error),
+    }
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(temporary)?;
+    file.write_all(text.as_bytes())?;
+    file.sync_all()?;
+    std::fs::rename(temporary, path)
 }
 
 /// The items written in place of each declared type that an object of
@@ -218,48 +259,76 @@ fn cycle_culprits(model: &Model) -> Vec<CycleExclusion> {
     culprits
 }
 
-/// Deletes every generated file under `source_dir` that is not in `written`, and the
-/// directories that this leaves empty, and returns the files in ascending order.
-fn remove_stale_files(
+/// The generated files under `source_dir` that are not among `kept`, the paths relative to
+/// `source_dir` that a generation writes, and the temporary files of an interrupted write, in
+/// ascending order. Deletes nothing.
+///
+/// A symbolic link is never followed and never listed. A file is listed only when it is a
+/// regular file with the extension `rs` and the generated-file header as its first line, or a
+/// regular file whose name ends in `.rs` and [`TEMPORARY_SUFFIX`].
+fn stale_files<'a>(
     source_dir: &Path,
-    written: &[PathBuf],
+    kept: impl IntoIterator<Item = &'a PathBuf>,
 ) -> Result<Vec<PathBuf>, GenerationError> {
-    let io = |path: &Path, source| GenerationError::Io {
-        path: path.to_path_buf(),
-        source,
-    };
-    let kept: BTreeSet<&PathBuf> = written.iter().collect();
+    let kept: BTreeSet<&Path> = kept.into_iter().map(PathBuf::as_path).collect();
     let mut found = Vec::new();
     let mut directories = vec![source_dir.to_path_buf()];
-    let mut all_directories = Vec::new();
     while let Some(directory) = directories.pop() {
-        let Ok(entries) = std::fs::read_dir(&directory) else {
-            continue;
+        let entries = match std::fs::read_dir(&directory) {
+            Ok(entries) => entries,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(io_error(&directory, error)),
         };
-        all_directories.push(directory.clone());
         for entry in entries {
-            let path = entry.map_err(|e| io(&directory, e))?.path();
-            if path.is_dir() {
+            let entry = entry.map_err(|e| io_error(&directory, e))?;
+            let path = entry.path();
+            let kind = entry.file_type().map_err(|e| io_error(&path, e))?;
+            if kind.is_dir() {
                 directories.push(path);
-            } else if path.extension().is_some_and(|e| e == "rs") && !kept.contains(&path) {
-                let text = std::fs::read_to_string(&path).map_err(|e| io(&path, e))?;
-                if emit::is_generated(&text) {
+            } else if kind.is_file() {
+                let Ok(relative) = path.strip_prefix(source_dir) else {
+                    continue;
+                };
+                if is_temporary(&path) {
                     found.push(path);
+                } else if path.extension().is_some_and(|e| e == "rs") && !kept.contains(relative) {
+                    let text = std::fs::read_to_string(&path).map_err(|e| io_error(&path, e))?;
+                    if emit::is_generated(&text) {
+                        found.push(path);
+                    }
                 }
             }
         }
     }
     found.sort();
-    for path in &found {
-        std::fs::remove_file(path).map_err(|e| io(path, e))?;
-    }
-    all_directories.sort_by_key(|d| std::cmp::Reverse(d.as_os_str().len()));
-    for directory in all_directories.iter().filter(|d| d.as_path() != source_dir) {
-        if std::fs::read_dir(directory).is_ok_and(|mut entries| entries.next().is_none()) {
-            std::fs::remove_dir(directory).map_err(|e| io(directory, e))?;
+    Ok(found)
+}
+
+/// Deletes `files`, which [`stale_files`] listed for `source_dir`, and every directory under
+/// `source_dir` that this leaves empty, and returns `files`. A directory that was empty
+/// before is not one of these.
+fn remove_files(source_dir: &Path, files: Vec<PathBuf>) -> Result<Vec<PathBuf>, GenerationError> {
+    for path in &files {
+        match std::fs::remove_file(path) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(io_error(path, error)),
         }
     }
-    Ok(found)
+    for path in &files {
+        let mut parent = path.parent();
+        while let Some(directory) = parent {
+            let emptied = directory != source_dir
+                && directory.starts_with(source_dir)
+                && std::fs::read_dir(directory).is_ok_and(|mut entries| entries.next().is_none());
+            if !emptied {
+                break;
+            }
+            std::fs::remove_dir(directory).map_err(|e| io_error(directory, e))?;
+            parent = directory.parent();
+        }
+    }
+    Ok(files)
 }
 
 /// The module, and feature, of the components that match no category.
@@ -491,8 +560,14 @@ impl DeclarationSources {
     /// Returns [`GenerationError`] for an ambiguous reference, an import or intersection base
     /// that does not resolve, an inline object type whose generated name is taken, a merged
     /// feature name over [`MAX_MERGED_FEATURE_NAME_LEN`] characters, an input that does not
-    /// parse, a manifest that does not parse, or a failed read or write. Nothing is written
-    /// when a reference or base does not resolve.
+    /// parse, a manifest that does not parse or whose markers or features are wrong, or a
+    /// failed read or write.
+    ///
+    /// Every file's content, the manifest's new text and the generated files to delete are
+    /// computed before the first write. When an error comes from that computation, no file
+    /// under the output directory and no manifest has been created, changed or removed. A
+    /// failed write or deletion can leave some files written; each file is written whole, to a
+    /// temporary file that replaces it by a rename, so none is left truncated.
     pub fn generate(&self, output: &OutputCrate) -> Result<Generation, GenerationError> {
         let overlays = overlays::read(self.overlays())?;
         let program = Program::read(self)?;
@@ -507,31 +582,36 @@ impl DeclarationSources {
             .registry()
             .map(|registry| documents::resolve(&model, registry))
             .unwrap_or_default();
-        let mut files_written = Vec::new();
-        for (relative, text) in
-            emit::files(&model, &features, &overlays, &declared, &documents.types)
-        {
-            let path = output.source_dir().join(relative);
-            write(&path, &text)?;
-            files_written.push(path);
-        }
-        let files_removed = remove_stale_files(output.source_dir(), &files_written)?;
-        if let Some((path, text)) = manifest {
-            // A declared type that holds a secret makes its feature pull `secrecy`.
-            let mut table = features.table.clone();
-            for (id, items) in &declared {
-                if items.secret {
-                    if let Some(t) = model.types.get(*id) {
-                        table
-                            .entry(features.of_category(&t.feature).to_owned())
-                            .or_default()
-                            .insert("dep:secrecy".to_owned());
+        let emitted = emit::files(&model, &features, &overlays, &declared, &documents.types);
+        let manifest = manifest
+            .map(|(path, text)| {
+                // A declared type that holds a secret makes its feature pull `secrecy`.
+                let mut table = features.table.clone();
+                for (id, items) in &declared {
+                    if items.secret {
+                        if let Some(t) = model.types.get(*id) {
+                            table
+                                .entry(features.of_category(&t.feature).to_owned())
+                                .or_default()
+                                .insert("dep:secrecy".to_owned());
+                        }
                     }
                 }
-            }
-            write(path, &manifest::with_features(path, &text, &table)?)?;
+                manifest::with_features(path, &text, &table).map(|new_text| (path, new_text))
+            })
+            .transpose()?;
+        let stale = stale_files(output.source_dir(), emitted.keys())?;
+        let mut files_written = Vec::new();
+        for (relative, text) in &emitted {
+            let path = output.source_dir().join(relative);
+            write(&path, text)?;
+            files_written.push(path);
+        }
+        if let Some((path, text)) = &manifest {
+            write(path, text)?;
             files_written.push(path.to_path_buf());
         }
+        let files_removed = remove_files(output.source_dir(), stale)?;
         let requirements = self.requirements_report(&model, cycle_exclusions);
         Ok(describe(
             &model,
@@ -763,6 +843,24 @@ pub enum GenerationError {
     ManifestMarkers {
         /// The manifest.
         path: PathBuf,
+    },
+    /// A generated feature, or a feature it enables, has a name outside `A-Z`, `a-z`, `0-9`,
+    /// `_`, `-` and `+`, which cannot be written into the manifest as it is.
+    #[error("{}: `{name}` is not a feature name", path.display())]
+    InvalidFeatureName {
+        /// The manifest.
+        path: PathBuf,
+        /// The name.
+        name: String,
+    },
+    /// The lines between the markers are not in the `[features]` table of the manifest, so a
+    /// generated feature would be a key of another table.
+    #[error("{}: the generated feature `{feature}` is not in the `[features]` table; put both markers inside it", path.display())]
+    FeatureOutsideFeaturesTable {
+        /// The manifest.
+        path: PathBuf,
+        /// A generated feature that the table does not have as generated.
+        feature: String,
     },
     /// A feature that the manifest keeps by hand enables a feature the manifest does not define.
     #[error("{}: the feature `{feature}` enables `{enables}`, which no feature of the manifest defines", path.display())]

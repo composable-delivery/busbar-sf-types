@@ -82,6 +82,22 @@ pub enum AdditionsError {
         /// The element's name.
         element: String,
     },
+    /// An addition adds an element that the type already declares itself, or lists twice.
+    #[error("the additions add the element `{owner}.{element}`, which the type already declares")]
+    ElementAlreadyDeclared {
+        /// The type that holds the element.
+        owner: String,
+        /// The element's name.
+        element: String,
+    },
+    /// An addition adds a value that the enumeration already has, or lists twice.
+    #[error("the additions add the value `{name}.{value}`, which the enumeration already has")]
+    ValueAlreadyDeclared {
+        /// The enumeration.
+        name: String,
+        /// The value.
+        value: String,
+    },
     /// An addition extends a declaration that is not written as the kind of type it adds to.
     #[error("the additions add {added} to `{name}`, which is not {expected}")]
     NotExtensible {
@@ -98,6 +114,10 @@ pub enum AdditionsError {
 ///
 /// An enumeration whose name a declaration gives to an alias of `string` replaces that alias,
 /// so every field the alias typed is typed by the enumeration.
+///
+/// When this returns an error, `program` may already have been changed and must not be used;
+/// [`Program::read`], which calls this directly and through the merge of the omissions,
+/// returns the error and drops the program.
 pub(super) fn merge(
     program: &mut Program,
     additions: &SchemaAdditions,
@@ -154,6 +174,7 @@ pub(super) fn merge(
         .collect();
     let declared = typer.resolve(program)?;
     let targets = targets(program, additions)?;
+    check_not_declared(program, additions, &targets)?;
 
     for (owner, elements) in &additions.numbers {
         for (element, kind) in elements {
@@ -195,6 +216,9 @@ pub(super) fn merge(
                 Some((element.type_name.clone(), id.clone()))
             })
             .collect::<Vec<_>>();
+        // A name is bound only to its one top-level declaration (`Typer::resolve` refuses a
+        // name with several), and declarations are only ever added, so a name that is already
+        // bound in this file is bound to the same declaration and `extend` changes nothing.
         program.files[id.file].bound.extend(bound);
     }
     for (name, values) in &additions.enum_values {
@@ -216,6 +240,49 @@ pub(super) fn merge(
         },
         bound: declared,
     });
+    Ok(())
+}
+
+/// Checks that no element or value of `additions` is one its target declares, or one that
+/// `additions` lists twice for the same target.
+fn check_not_declared(
+    program: &Program,
+    additions: &SchemaAdditions,
+    targets: &BTreeMap<&str, DeclarationId>,
+) -> Result<(), AdditionsError> {
+    for (owner, elements) in &additions.elements {
+        let mut seen: BTreeSet<&str> = program
+            .definition(&targets[owner.as_str()])
+            .and_then(struct_members)
+            .into_iter()
+            .flatten()
+            .map(|member| member.name.as_str())
+            .collect();
+        for element in elements {
+            if !seen.insert(&element.name) {
+                return Err(AdditionsError::ElementAlreadyDeclared {
+                    owner: owner.clone(),
+                    element: element.name.clone(),
+                });
+            }
+        }
+    }
+    for (name, values) in &additions.enum_values {
+        let mut seen: BTreeSet<&str> = program
+            .definition(&targets[name.as_str()])
+            .and_then(enum_values)
+            .into_iter()
+            .flatten()
+            .collect();
+        for value in values {
+            if !seen.insert(value) {
+                return Err(AdditionsError::ValueAlreadyDeclared {
+                    name: name.clone(),
+                    value: value.clone(),
+                });
+            }
+        }
+    }
     Ok(())
 }
 

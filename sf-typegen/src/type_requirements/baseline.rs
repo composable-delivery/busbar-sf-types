@@ -15,6 +15,7 @@
 //! is strict: it carries a `format` version, and a key that is not a field of the file is
 //! refused.
 
+use super::names::{check_ascending, strings, NameListError};
 use super::requirements::Source;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -46,8 +47,11 @@ pub struct BaselineTypes {
 pub enum BaselineReadError {
     /// The text is not JSON, or is not a baseline: a key is missing, unknown or of another
     /// type.
-    #[error("not a baseline types file: {0}")]
+    #[error("not a baseline types file")]
     Json(#[from] serde_json::Error),
+    /// A list of names is not in ascending order, repeats a name, or has an empty one.
+    #[error(transparent)]
+    Names(#[from] NameListError),
     /// The file is of a format this crate does not read.
     #[error("the baseline file has format {found}, and this crate reads format {supported}")]
     UnsupportedFormat {
@@ -57,7 +61,7 @@ pub enum BaselineReadError {
         supported: u64,
     },
     /// An input is JSON of another shape than the table above describes.
-    #[error("the {input} is not the result of a Metadata API client: {source}")]
+    #[error("the {input} is not the result of a Metadata API client")]
     Input {
         /// Which input: `describe result` or `list of settings`.
         input: &'static str,
@@ -180,7 +184,8 @@ impl BaselineTypes {
     /// Returns [`BaselineReadError::UnsupportedFormat`] when the `format` key is an integer
     /// other than [`FORMAT`](Self::FORMAT), checked before any other key is read, and
     /// [`BaselineReadError::Json`] for text that is not JSON, lacks `format`, or has a key that
-    /// is not a field of the file.
+    /// is not a field of the file, and [`BaselineReadError::Names`] for a list of `types` or
+    /// `settings` that has an empty name, repeats a name or is not in ascending order.
     pub fn from_json(json: &str) -> Result<Self, BaselineReadError> {
         let value: serde_json::Value = serde_json::from_str(json)?;
         if let Some(found) = value.get("format").and_then(serde_json::Value::as_u64) {
@@ -190,6 +195,9 @@ impl BaselineTypes {
                     supported: Self::FORMAT,
                 });
             }
+        }
+        for list in ["types", "settings"] {
+            check_ascending(list, strings(value.get(list)))?;
         }
         Ok(serde_json::from_value(value)?)
     }

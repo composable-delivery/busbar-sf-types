@@ -1,5 +1,6 @@
 //! [`TypeRequirements`]: the file that holds what each metadata type needs.
 
+use super::names::{check_ascending, strings, NameListError};
 use super::page::Page;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -64,19 +65,20 @@ pub struct TypeRequirement {
     pub features: BTreeSet<String>,
     /// The top-level keys of the `settings` object of the definition.
     pub settings: BTreeSet<String>,
-    /// The edition the definition is of, recorded only when it is not
-    /// [`Enterprise`](Edition::Enterprise). When pages are united, the first edition any page
-    /// recorded.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub edition: Option<Edition>,
+    /// The editions of the definitions that these features and settings come from, without
+    /// [`Enterprise`](Edition::Enterprise), in ascending order. A definition of one page is of
+    /// one edition; when pages are united, the editions of every definition united. Empty,
+    /// and then left out of the file, when every definition is of Enterprise.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub editions: BTreeSet<Edition>,
 }
 
 impl TypeRequirement {
-    /// Adds the features and settings of `other`, and keeps the edition recorded first.
+    /// Adds the features, settings and editions of `other`.
     fn merge(&mut self, other: Self) {
         self.features.extend(other.features);
         self.settings.extend(other.settings);
-        self.edition = self.edition.or(other.edition);
+        self.editions.extend(other.editions);
     }
 }
 
@@ -119,8 +121,11 @@ impl Default for TypeRequirements {
 pub enum RequirementsReadError {
     /// The text is not JSON, or is not requirements: a key is missing, unknown or of another
     /// type.
-    #[error("not a type requirements file: {0}")]
+    #[error("not a type requirements file")]
     Json(#[from] serde_json::Error),
+    /// A list of names is not in ascending order, repeats a name, or has an empty one.
+    #[error(transparent)]
+    Names(#[from] NameListError),
     /// The file is of a format this crate does not read.
     #[error("the requirements file has format {found}, and this crate reads format {supported}")]
     UnsupportedFormat {
@@ -129,6 +134,35 @@ pub enum RequirementsReadError {
         /// The format this crate reads, [`TypeRequirements::FORMAT`].
         supported: u64,
     },
+}
+
+/// Checks every list of names of the requirements file `value`.
+fn check_names(value: &serde_json::Value) -> Result<(), NameListError> {
+    check_ascending("undefined", strings(value.get("undefined")))?;
+    let Some(types) = value.get("types").and_then(serde_json::Value::as_object) else {
+        return Ok(());
+    };
+    for (name, requirement) in types {
+        if name.is_empty() {
+            return Err(NameListError::Empty {
+                list: "types".to_owned(),
+            });
+        }
+        for key in ["features", "settings"] {
+            check_ascending(
+                &format!("types.{name}.{key}"),
+                strings(requirement.get(key)),
+            )?;
+        }
+        let editions = requirement
+            .get("editions")
+            .and_then(serde_json::Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|edition| serde_json::from_value::<Edition>(edition.clone()).ok());
+        check_ascending(&format!("types.{name}.editions"), editions)?;
+    }
+    Ok(())
 }
 
 impl TypeRequirements {
@@ -180,7 +214,12 @@ impl TypeRequirements {
     /// Returns [`RequirementsReadError::UnsupportedFormat`] when the `format` key is an integer
     /// other than [`FORMAT`](Self::FORMAT), checked before any other key is read, and
     /// [`RequirementsReadError::Json`] for text that is not JSON, lacks `format`, or has a key
-    /// that is not a field of the file.
+    /// that is not a field of the file, and [`RequirementsReadError::Names`] for a type with an
+    /// empty name, and for a list of `undefined`, `features`, `settings` or `editions` that
+    /// has an empty name, repeats a name or is not in ascending order.
+    ///
+    /// The order and the repeats of the keys of the `types` object are not checked: the JSON
+    /// reader keeps one value per key, in key order, before this check sees them.
     pub fn from_json(json: &str) -> Result<Self, RequirementsReadError> {
         let value: serde_json::Value = serde_json::from_str(json)?;
         if let Some(found) = value.get("format").and_then(serde_json::Value::as_u64) {
@@ -191,6 +230,7 @@ impl TypeRequirements {
                 });
             }
         }
+        check_names(&value)?;
         Ok(serde_json::from_value(value)?)
     }
 

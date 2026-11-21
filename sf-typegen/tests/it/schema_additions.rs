@@ -471,6 +471,20 @@ fn a_key_the_additions_file_does_not_define_is_refused() {
 }
 
 #[test]
+fn an_element_named_twice_in_the_lists_of_one_type_is_refused_naming_it() {
+    let json = r#"{ "format": 1, "sources": [], "types": {}, "elements": {}, "enums": {},
+        "enum_values": {}, "numbers": {}, "lists": { "ZzWidget": ["tags", "tags"] } }"#;
+    let error = SchemaAdditions::from_json(json).expect_err("a list named twice");
+    assert!(
+        matches!(&error, sf_typegen::schema_additions::AdditionsReadError::DuplicateList { owner, element }
+            if owner == "ZzWidget" && element == "tags"),
+        "{error}"
+    );
+    let once = json.replace("[\"tags\", \"tags\"]", "[\"tags\"]");
+    SchemaAdditions::from_json(&once).expect("one element named once");
+}
+
+#[test]
 fn a_file_without_a_format_or_with_another_one_is_refused_naming_both_versions() {
     let json = both().additions.to_json().expect("the additions serialize");
     assert!(json.contains("\"format\": 1"), "{json}");

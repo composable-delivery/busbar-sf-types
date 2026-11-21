@@ -23,7 +23,8 @@ const LISTED_FEATURES: usize = 10;
 /// ```
 ///
 /// Each `--page` names a saved page of the Metadata Coverage Report, the API version of the
-/// page and the label recorded for it. A label is given once and does not start with `--`.
+/// page and the label recorded for it. The path, the API version and the label do not start
+/// with `--`, and a label is given once.
 /// `--out` is the requirements file; it is given at most once, and its value does not start with
 /// `--`. Its default is `sf-typegen/schema/type-requirements.json`, relative to the current
 /// directory, not to the workspace root.
@@ -75,9 +76,19 @@ impl TypeRequirementsCommand {
             };
             match option.as_str() {
                 "--page" => {
-                    let path = PathBuf::from(value()?);
+                    let path = value()?;
                     let api_version = value()?;
                     let label = value()?;
+                    for given in [&path, &api_version] {
+                        if given.starts_with("--") {
+                            return Err(UsageProblem::ValueIsOption {
+                                option,
+                                value: given.clone(),
+                            }
+                            .into());
+                        }
+                    }
+                    let path = PathBuf::from(path);
                     if label.starts_with("--") {
                         return Err(UsageProblem::LabelIsOption { label }.into());
                     }
@@ -178,7 +189,9 @@ impl fmt::Display for TypeRequirementsSummary {
     }
 }
 
-/// What is wrong with the arguments of the command.
+/// What is wrong with the arguments of the `type_requirements` command, and of the
+/// `baseline_types` command that [`BaselineTypesError::Usage`](super::BaselineTypesError::Usage)
+/// reports with the same type.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum UsageProblem {
@@ -194,6 +207,21 @@ pub enum UsageProblem {
     /// The arguments ended before the option's value.
     #[error("{option} is missing its value")]
     MissingValue {
+        /// The option.
+        option: String,
+    },
+    /// A value of an option, other than a label, starts with `--`, which is how an option
+    /// starts.
+    #[error("{option} was given the value {value}, which starts with --")]
+    ValueIsOption {
+        /// The option.
+        option: String,
+        /// The value.
+        value: String,
+    },
+    /// An option that the command requires was not given.
+    #[error("{option} was not given")]
+    OptionNotGiven {
         /// The option.
         option: String,
     },
@@ -223,15 +251,15 @@ pub enum UsageProblem {
 pub enum TypeRequirementsError {
     /// The arguments are not a command.
     #[error("{0}\n\n{usage}", usage = USAGE)]
-    Usage(#[from] UsageProblem),
+    Usage(UsageProblem),
     /// A page was refused.
     #[error(transparent)]
     Page(#[from] PageReadError),
     /// The requirements cannot be serialized.
-    #[error("the requirements cannot be serialized: {0}")]
+    #[error("the requirements cannot be serialized")]
     Json(#[from] serde_json::Error),
     /// The requirements file cannot be written.
-    #[error("{}: {source}", path.display())]
+    #[error("cannot write {}", path.display())]
     Io {
         /// The file.
         path: PathBuf,
@@ -239,4 +267,10 @@ pub enum TypeRequirementsError {
         #[source]
         source: std::io::Error,
     },
+}
+
+impl From<UsageProblem> for TypeRequirementsError {
+    fn from(problem: UsageProblem) -> Self {
+        Self::Usage(problem)
+    }
 }

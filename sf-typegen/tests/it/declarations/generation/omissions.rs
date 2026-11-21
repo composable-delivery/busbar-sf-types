@@ -253,6 +253,39 @@ evidence = "a fixture"
 }
 
 #[test]
+fn additions_and_omissions_that_bind_one_declared_name_for_one_file_bind_it_to_one_declaration() {
+    let first_additions = SchemaAdditions {
+        elements: BTreeMap::from([(
+            "ZzWidget".to_owned(),
+            vec![sf_typegen::schema_additions::Element {
+                name: "first".to_owned(),
+                type_name: "ZzStatus".to_owned(),
+                optional: true,
+                list: false,
+            }],
+        )]),
+        ..SchemaAdditions::default()
+    };
+    let generated = generate_from(
+        declared()
+            .with_additions(first_additions)
+            .with_omissions(omissions(&element("ZzWidget", "second", "ZzStatus"))),
+    );
+    let fields = generated.field_names("ZzWidget");
+    assert_eq!(&fields[fields.len() - 2..], ["first", "second"]);
+    let descriptor = |name: &str| {
+        generated
+            .descriptor("ZzWidget")
+            .fields
+            .iter()
+            .find(|field| field.rust_name == name)
+            .map(|field| field.target.clone())
+    };
+    assert!(descriptor("first").is_some());
+    assert_eq!(descriptor("first"), descriptor("second"));
+}
+
+#[test]
 fn with_empty_omissions_the_output_is_byte_identical_to_none() {
     let none = tempfile::tempdir().expect("a temporary output directory");
     let empty = tempfile::tempdir().expect("a temporary output directory");

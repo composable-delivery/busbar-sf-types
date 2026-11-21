@@ -27,17 +27,71 @@ pub(super) fn read(path: &Path) -> Result<String, GenerationError> {
     Ok(text)
 }
 
-/// The key of a feature as TOML writes it: bare when it can be, else quoted.
-fn key(name: &str) -> String {
-    if !name.is_empty()
+/// Whether `name` is a name a feature may have: one or more of `A-Z`, `a-z`, `0-9`, `_`, `-`
+/// and `+` (which joins the members of a merged feature).
+fn is_feature_name(name: &str) -> bool {
+    !name.is_empty()
         && name
             .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
-    {
-        name.to_owned()
-    } else {
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '+'))
+}
+
+/// The key of a feature as TOML writes it: bare when it can be, else quoted. `name` must be a
+/// feature name.
+fn key(name: &str) -> String {
+    if name.contains('+') {
         format!("\"{name}\"")
+    } else {
+        name.to_owned()
     }
+}
+
+/// Checks that every generated feature and every entry it enables is a name that can be
+/// written into TOML as it is: a feature name, or `dep:` and one.
+fn check_names(
+    path: &Path,
+    features: &BTreeMap<String, BTreeSet<String>>,
+) -> Result<(), GenerationError> {
+    let names = features.iter().flat_map(|(name, enabled)| {
+        std::iter::once(name.as_str()).chain(
+            enabled
+                .iter()
+                .map(|entry| entry.strip_prefix("dep:").unwrap_or(entry)),
+        )
+    });
+    for name in names {
+        if !is_feature_name(name) {
+            return Err(GenerationError::InvalidFeatureName {
+                path: path.to_path_buf(),
+                name: name.to_owned(),
+            });
+        }
+    }
+    Ok(())
+}
+
+/// Checks that every generated feature is in the `[features]` table of `document`, with the
+/// entries that were generated for it.
+fn check_generated(
+    path: &Path,
+    document: &toml_edit::DocumentMut,
+    generated: &BTreeMap<String, BTreeSet<String>>,
+) -> Result<(), GenerationError> {
+    let table = document.get("features").and_then(|i| i.as_table());
+    for (name, enabled) in generated {
+        let found: Option<BTreeSet<&str>> = table
+            .and_then(|table| table.get(name))
+            .and_then(|item| item.as_array())
+            .map(|array| array.iter().filter_map(|v| v.as_str()).collect());
+        let wanted: BTreeSet<&str> = enabled.iter().map(String::as_str).collect();
+        if found != Some(wanted) {
+            return Err(GenerationError::FeatureOutsideFeaturesTable {
+                path: path.to_path_buf(),
+                feature: name.to_owned(),
+            });
+        }
+    }
+    Ok(())
 }
 
 /// `text`, the manifest at `path`, with the lines between the markers set to `features`, and
@@ -47,7 +101,10 @@ fn key(name: &str) -> String {
 /// # Errors
 ///
 /// Returns [`GenerationError::ManifestMarkers`] when the markers are not each on a line of
-/// their own, in order, once; [`GenerationError::Manifest`] when the result is not TOML; and
+/// their own, in order, once; [`GenerationError::InvalidFeatureName`] when a generated feature
+/// or an entry it enables is not a feature name; [`GenerationError::Manifest`] when the result
+/// is not TOML; [`GenerationError::FeatureOutsideFeaturesTable`] when a generated feature is
+/// not, with its entries, in the `[features]` table of the result; and
 /// [`GenerationError::UnknownFeature`] when a feature outside the markers enables a feature
 /// that no entry of the table defines.
 pub(super) fn with_features(
@@ -55,6 +112,7 @@ pub(super) fn with_features(
     text: &str,
     features: &BTreeMap<String, BTreeSet<String>>,
 ) -> Result<String, GenerationError> {
+    check_names(path, features)?;
     let markers = || GenerationError::ManifestMarkers {
         path: path.to_path_buf(),
     };
@@ -87,12 +145,41 @@ pub(super) fn with_features(
             path: path.to_path_buf(),
             source,
         })?;
+    check_generated(path, &document, features)?;
     check_hand_kept(path, &document, features)?;
     Ok(out)
 }
 
-/// Checks that every feature outside the generated lines enables only features that the
-/// `[features]` table defines. An entry of another package (`dep:x`, `x/y`) is not a feature.
+/// The names of the optional dependencies of `document`, from `[dependencies]` and every
+/// `[target.*.dependencies]` table.
+fn optional_dependencies(document: &toml_edit::DocumentMut) -> BTreeSet<String> {
+    let mut tables = vec![document.get("dependencies")];
+    if let Some(targets) = document.get("target").and_then(|t| t.as_table_like()) {
+        tables.extend(targets.iter().map(|(_, target)| target.get("dependencies")));
+    }
+    let mut optional = BTreeSet::new();
+    for table in tables
+        .into_iter()
+        .flatten()
+        .filter_map(|t| t.as_table_like())
+    {
+        for (name, item) in table.iter() {
+            let is_optional = item
+                .as_table_like()
+                .and_then(|dependency| dependency.get("optional"))
+                .and_then(|value| value.as_bool())
+                == Some(true);
+            if is_optional {
+                optional.insert(name.to_owned());
+            }
+        }
+    }
+    optional
+}
+
+/// Checks that every feature outside the generated lines enables only what Cargo accepts: a
+/// key of `[features]`, an optional dependency by its name, and an entry that names another
+/// package (`dep:x`, `x/y`, `x?/y`).
 fn check_hand_kept(
     path: &Path,
     document: &toml_edit::DocumentMut,
@@ -101,6 +188,7 @@ fn check_hand_kept(
     let Some(table) = document.get("features").and_then(|i| i.as_table()) else {
         return Ok(());
     };
+    let optional = optional_dependencies(document);
     for (name, item) in table {
         if generated.contains_key(name) {
             continue;
@@ -110,7 +198,7 @@ fn check_hand_kept(
         };
         for entry in array.iter().filter_map(|v| v.as_str()) {
             let is_feature = !entry.contains(':') && !entry.contains('/');
-            if is_feature && !table.contains_key(entry) {
+            if is_feature && !table.contains_key(entry) && !optional.contains(entry) {
                 return Err(GenerationError::UnknownFeature {
                     path: path.to_path_buf(),
                     feature: name.to_owned(),
@@ -120,4 +208,55 @@ fn check_hand_kept(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn manifest() -> String {
+        format!("[features]\n{BEGIN}\n{END}\n")
+    }
+
+    fn table(name: &str, enabled: &str) -> BTreeMap<String, BTreeSet<String>> {
+        BTreeMap::from([(name.to_owned(), BTreeSet::from([enabled.to_owned()]))])
+    }
+
+    #[test]
+    fn a_feature_name_outside_the_allowed_characters_is_refused_by_name() {
+        for bad in ["a b", "a\"b", "a]\nb", "", "a.b", "é"] {
+            let error = with_features(Path::new("Cargo.toml"), &manifest(), &table(bad, "common"))
+                .expect_err(bad);
+            assert!(
+                matches!(&error, GenerationError::InvalidFeatureName { name, .. } if name == bad),
+                "{bad:?}: got {error}"
+            );
+        }
+    }
+
+    #[test]
+    fn an_enabled_name_outside_the_allowed_characters_is_refused_by_name() {
+        for bad in ["a\"b", "dep:a b", "x/y"] {
+            let error = with_features(Path::new("Cargo.toml"), &manifest(), &table("ok", bad))
+                .expect_err(bad);
+            assert!(
+                matches!(&error, GenerationError::InvalidFeatureName { .. }),
+                "{bad:?}: got {error}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_merged_name_with_a_plus_is_written_quoted() {
+        let text = with_features(
+            Path::new("Cargo.toml"),
+            &manifest(),
+            &table("apex+objects", "dep:secrecy"),
+        )
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert!(
+            text.contains("\"apex+objects\" = [\"dep:secrecy\"]"),
+            "{text}"
+        );
+    }
 }

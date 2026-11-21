@@ -22,4 +22,5 @@ mod registry_documents;
 mod requirement_categories;
 mod stability;
 mod uncategorized;
+mod writes;
 mod xsi_values;

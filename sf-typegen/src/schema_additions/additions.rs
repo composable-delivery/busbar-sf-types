@@ -170,6 +170,14 @@ pub enum AdditionsReadError {
         /// The format this crate reads, [`SchemaAdditions::FORMAT`].
         supported: u64,
     },
+    /// An element is named twice in the [`lists`](SchemaAdditions::lists) of one type.
+    #[error("the lists of `{owner}` name the element `{element}` twice")]
+    DuplicateList {
+        /// The type.
+        owner: String,
+        /// The element.
+        element: String,
+    },
 }
 
 impl SchemaAdditions {
@@ -205,6 +213,32 @@ impl SchemaAdditions {
                 });
             }
         }
+        check_lists(&value)?;
         Ok(serde_json::from_value(value)?)
     }
+}
+
+/// Checks that no array of the `lists` object of `value` names an element twice, which the
+/// set that holds it would hide.
+fn check_lists(value: &serde_json::Value) -> Result<(), AdditionsReadError> {
+    let Some(lists) = value.get("lists").and_then(serde_json::Value::as_object) else {
+        return Ok(());
+    };
+    for (owner, elements) in lists {
+        let mut seen = BTreeSet::new();
+        for element in elements
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|e| e.as_str())
+        {
+            if !seen.insert(element) {
+                return Err(AdditionsReadError::DuplicateList {
+                    owner: owner.clone(),
+                    element: element.to_owned(),
+                });
+            }
+        }
+    }
+    Ok(())
 }

@@ -1,6 +1,6 @@
 //! [`Page`]: one page of the Metadata Coverage Report, read for what its types need.
 
-use super::html::{attribute, decode_character_references};
+use super::html::{attribute, decode_character_references, find_attribute, Attribute};
 use super::requirements::{Edition, TypeRequirement};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 const HEADING_TAG: &str = "<doc-heading";
 
 /// The attribute that holds the escaped JSON of a sample scratch definition.
-const CODE_BLOCK: &str = "code-block=\"";
+const CODE_BLOCK: &str = "code-block";
 
 /// The `aria-level` of the heading of a metadata type.
 const TYPE_LEVEL: &str = "2";
@@ -29,7 +29,8 @@ const EDITION_LEVEL: &str = "3";
 /// are kept.
 ///
 /// The definition used for a type is the Enterprise one, else the Developer one, else the first
-/// on the page. The [`edition`](TypeRequirement::edition) is recorded when it is not Enterprise.
+/// on the page. The [`editions`](TypeRequirement::editions) record it when it is not Enterprise.
+/// A type has at most one heading of each edition.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Page {
     /// Each type with a sample definition, by type name.
@@ -43,7 +44,7 @@ pub struct Page {
 #[non_exhaustive]
 pub enum PageReadError {
     /// The page cannot be read from its file.
-    #[error("{}: {source}", path.display())]
+    #[error("cannot read {}", path.display())]
     Io {
         /// The file.
         path: PathBuf,
@@ -57,6 +58,22 @@ pub enum PageReadError {
         /// The type name.
         type_name: String,
     },
+    /// A type has two headings of one edition.
+    #[error("the page lists the type {type_name} with two headings of the edition {edition}")]
+    DuplicateEdition {
+        /// The type name.
+        type_name: String,
+        /// The edition.
+        edition: Edition,
+    },
+    /// A feature of a definition has no name once its quantity suffix is removed.
+    #[error("the sample definition of {type_name} ({edition}) names a feature with no name")]
+    EmptyFeature {
+        /// The type name.
+        type_name: String,
+        /// The edition of the definition.
+        edition: Edition,
+    },
     /// A `code-block` attribute has no closing quotation mark.
     #[error("the sample definition of {type_name} ({edition}) is not closed by a quotation mark")]
     UnclosedCodeBlock {
@@ -66,7 +83,7 @@ pub enum PageReadError {
         edition: Edition,
     },
     /// A `code-block` is not JSON.
-    #[error("the sample definition of {type_name} ({edition}) is not JSON: {source}")]
+    #[error("the sample definition of {type_name} ({edition}) is not JSON")]
     InvalidJson {
         /// The type name.
         type_name: String,
@@ -102,6 +119,15 @@ pub enum PageReadError {
     },
 }
 
+/// The type whose headings are being read.
+struct Listed {
+    name: String,
+    /// The editions that a heading of the type has named so far.
+    editions: BTreeSet<Edition>,
+    /// The sample definitions found so far.
+    definitions: Vec<(Edition, TypeRequirement)>,
+}
+
 /// A `doc-heading` tag and where it lies in the page.
 struct Heading<'p> {
     level: &'p str,
@@ -131,45 +157,61 @@ impl Page {
     ///
     /// # Errors
     ///
-    /// Returns [`PageReadError::DuplicateType`] for a type name that is listed twice, and for a
-    /// sample definition of any edition, whether or not it is the one used,
-    /// [`UnclosedCodeBlock`](PageReadError::UnclosedCodeBlock),
+    /// Returns [`PageReadError::DuplicateType`] for a type name that is listed twice,
+    /// [`DuplicateEdition`](PageReadError::DuplicateEdition) for a type with two headings of
+    /// one edition, and for a sample definition of any edition, whether or not it is the one
+    /// used, [`UnclosedCodeBlock`](PageReadError::UnclosedCodeBlock),
     /// [`InvalidJson`](PageReadError::InvalidJson),
     /// [`NotAnObject`](PageReadError::NotAnObject),
-    /// [`FeaturesNotStrings`](PageReadError::FeaturesNotStrings) or
+    /// [`FeaturesNotStrings`](PageReadError::FeaturesNotStrings),
+    /// [`EmptyFeature`](PageReadError::EmptyFeature) or
     /// [`SettingsNotAnObject`](PageReadError::SettingsNotAnObject).
     pub fn parse(html: &str) -> Result<Self, PageReadError> {
         let headings = headings(html);
         let mut page = Self::default();
-        let mut current: Option<(String, Vec<(Edition, TypeRequirement)>)> = None;
+        let mut current: Option<Listed> = None;
         for heading in &headings {
             if heading.level == TYPE_LEVEL {
-                if let Some((name, definitions)) = current.take() {
-                    page.finish(name, definitions)?;
+                if let Some(listed) = current.take() {
+                    page.finish(listed.name, listed.definitions)?;
                 }
-                current = Some((heading.header.clone(), Vec::new()));
+                current = Some(Listed {
+                    name: heading.header.clone(),
+                    editions: BTreeSet::new(),
+                    definitions: Vec::new(),
+                });
             } else if heading.level == EDITION_LEVEL {
-                let (Some((name, definitions)), Some(edition)) =
+                let (Some(listed), Some(edition)) =
                     (current.as_mut(), Edition::from_heading(&heading.header))
                 else {
                     continue;
                 };
+                if !listed.editions.insert(edition) {
+                    return Err(PageReadError::DuplicateEdition {
+                        type_name: listed.name.clone(),
+                        edition,
+                    });
+                }
                 let between = &html[heading.end..heading.next];
-                if let Some(start) = between.find(CODE_BLOCK) {
-                    let value = &between[start + CODE_BLOCK.len()..];
-                    let Some(length) = value.find('"') else {
+                match find_attribute(between, CODE_BLOCK) {
+                    Attribute::Absent => {}
+                    Attribute::Unclosed => {
                         return Err(PageReadError::UnclosedCodeBlock {
-                            type_name: name.clone(),
+                            type_name: listed.name.clone(),
                             edition,
                         });
-                    };
-                    let json = decode_character_references(&value[..length]);
-                    definitions.push((edition, requirement(name, edition, &json)?));
+                    }
+                    Attribute::Value(escaped) => {
+                        let json = decode_character_references(escaped);
+                        listed
+                            .definitions
+                            .push((edition, requirement(&listed.name, edition, &json)?));
+                    }
                 }
             }
         }
-        if let Some((name, definitions)) = current {
-            page.finish(name, definitions)?;
+        if let Some(listed) = current {
+            page.finish(listed.name, listed.definitions)?;
         }
         Ok(page)
     }
@@ -194,7 +236,9 @@ impl Page {
         match chosen {
             Some(index) => {
                 let (edition, mut requirement) = definitions.swap_remove(index);
-                requirement.edition = (edition != Edition::Enterprise).then_some(edition);
+                if edition != Edition::Enterprise {
+                    requirement.editions.insert(edition);
+                }
                 self.defined.insert(name, requirement);
             }
             None => {
@@ -254,14 +298,26 @@ fn requirement(
     };
     let features = match definition.get("features") {
         None => BTreeSet::new(),
-        Some(Value::Array(items)) => items
-            .iter()
-            .map(|item| item.as_str().map(feature))
-            .collect::<Option<_>>()
-            .ok_or_else(|| PageReadError::FeaturesNotStrings {
-                type_name: name(),
-                edition,
-            })?,
+        Some(Value::Array(items)) => {
+            let mut features = BTreeSet::new();
+            for item in items {
+                let written = item
+                    .as_str()
+                    .ok_or_else(|| PageReadError::FeaturesNotStrings {
+                        type_name: name(),
+                        edition,
+                    })?;
+                let named = feature(written);
+                if named.is_empty() {
+                    return Err(PageReadError::EmptyFeature {
+                        type_name: name(),
+                        edition,
+                    });
+                }
+                features.insert(named);
+            }
+            features
+        }
         Some(_) => {
             return Err(PageReadError::FeaturesNotStrings {
                 type_name: name(),
@@ -282,7 +338,7 @@ fn requirement(
     Ok(TypeRequirement {
         features,
         settings,
-        edition: None,
+        editions: BTreeSet::new(),
     })
 }
 

@@ -13,7 +13,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(error) => {
-            eprintln!("type_requirements: {error}");
+            eprintln!("type_requirements: {:#}", anyhow::Error::from(error));
             ExitCode::FAILURE
         }
     }

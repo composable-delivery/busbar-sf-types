@@ -12,7 +12,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(error) => {
-            eprintln!("baseline_types: {error}");
+            eprintln!("baseline_types: {:#}", anyhow::Error::from(error));
             ExitCode::FAILURE
         }
     }

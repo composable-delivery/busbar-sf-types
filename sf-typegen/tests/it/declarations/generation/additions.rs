@@ -63,8 +63,13 @@ fn element(name: &str, type_name: &str) -> Element {
 
 /// The additions that add one element of `type_name` to the declared `ZzWidget`.
 fn one_element(type_name: &str) -> SchemaAdditions {
+    one_element_named("extra", type_name)
+}
+
+/// The additions that add the element `name` of `type_name` to the declared `ZzWidget`.
+fn one_element_named(name: &str, type_name: &str) -> SchemaAdditions {
     SchemaAdditions {
-        elements: BTreeMap::from([("ZzWidget".to_owned(), vec![element("extra", type_name)])]),
+        elements: BTreeMap::from([("ZzWidget".to_owned(), vec![element(name, type_name)])]),
         ..SchemaAdditions::default()
     }
 }
@@ -221,7 +226,7 @@ fn an_added_enumeration_is_a_generated_enum_with_its_values_in_order() {
 }
 
 #[test]
-fn an_added_enumeration_value_follows_the_declared_ones_and_a_repeat_is_one_variant() {
+fn an_added_enumeration_value_follows_the_declared_ones() {
     let generated = generated();
     assert_eq!(
         generated.enum_variants("ZzStatus"),
@@ -231,6 +236,70 @@ fn an_added_enumeration_value_follows_the_declared_ones_and_a_repeat_is_one_vari
             ("Pending".to_owned(), None)
         ]
     );
+}
+
+#[test]
+fn an_added_element_the_type_declares_is_an_error_naming_both() {
+    let error = generate_error_from(with(one_element_named("count", "string")));
+    assert!(
+        matches!(
+            &error,
+            GenerationError::Additions(AdditionsError::ElementAlreadyDeclared { owner, element })
+                if owner == "ZzWidget" && element == "count"
+        ),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn an_element_listed_twice_for_one_type_is_an_error() {
+    let mut additions = one_element("string");
+    additions
+        .elements
+        .get_mut("ZzWidget")
+        .expect("the element")
+        .push(element("extra", "string"));
+    let error = generate_error_from(with(additions));
+    assert!(
+        matches!(
+            &error,
+            GenerationError::Additions(AdditionsError::ElementAlreadyDeclared { element, .. })
+                if element == "extra"
+        ),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn an_added_value_the_enumeration_has_is_an_error_naming_both() {
+    let additions = SchemaAdditions {
+        enum_values: BTreeMap::from([("ZzStatus".to_owned(), vec!["Open".to_owned()])]),
+        ..SchemaAdditions::default()
+    };
+    let error = generate_error_from(with(additions));
+    assert!(
+        matches!(
+            &error,
+            GenerationError::Additions(AdditionsError::ValueAlreadyDeclared { name, value })
+                if name == "ZzStatus" && value == "Open"
+        ),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn a_value_listed_twice_for_one_enumeration_is_an_error() {
+    let additions = SchemaAdditions {
+        enum_values: BTreeMap::from([(
+            "ZzStatus".to_owned(),
+            vec!["New".to_owned(), "New".to_owned()],
+        )]),
+        ..SchemaAdditions::default()
+    };
+    assert!(matches!(
+        generate_error_from(with(additions)),
+        GenerationError::Additions(AdditionsError::ValueAlreadyDeclared { .. })
+    ));
 }
 
 #[test]

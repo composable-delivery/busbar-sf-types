@@ -3,7 +3,8 @@
 //! list of three settings components that also hold ids, user names and dates.
 
 use sf_typegen::type_requirements::{
-    BaselineReadError, BaselineTypes, BaselineTypesCommand, BaselineTypesError, Source,
+    BaselineReadError, BaselineTypes, BaselineTypesCommand, BaselineTypesError, NameListError,
+    Source, UsageProblem,
 };
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -217,6 +218,74 @@ fn the_command_refuses_a_missing_repeated_unknown_or_valueless_option() {
             ),
             "{bad:?}"
         );
+    }
+}
+
+#[test]
+fn a_usage_error_of_the_command_is_a_typed_problem_naming_the_option() {
+    let out = Path::new("out.json");
+    let mut missing = args(out);
+    missing.drain(0..2);
+    assert!(
+        matches!(
+            BaselineTypesCommand::parse(missing),
+            Err(BaselineTypesError::Usage(UsageProblem::OptionNotGiven { option }))
+                if option == "--describe"
+        ),
+        "an option that is not given"
+    );
+    let mut unknown = args(out);
+    unknown.push("--nope".to_owned());
+    assert!(matches!(
+        BaselineTypesCommand::parse(unknown),
+        Err(BaselineTypesError::Usage(UsageProblem::UnknownOption { option })) if option == "--nope"
+    ));
+    let mut repeated = args(out);
+    repeated.extend(["--label".to_owned(), "again".to_owned()]);
+    assert!(matches!(
+        BaselineTypesCommand::parse(repeated),
+        Err(BaselineTypesError::Usage(UsageProblem::RepeatedOption { option })) if option == "--label"
+    ));
+    let mut valueless = args(out);
+    valueless.pop();
+    assert!(matches!(
+        BaselineTypesCommand::parse(valueless),
+        Err(BaselineTypesError::Usage(UsageProblem::MissingValue { option })) if option == "--out"
+    ));
+}
+
+#[test]
+fn a_list_of_names_that_is_not_ascending_or_repeats_or_has_an_empty_name_is_refused_naming_it() {
+    let json = |types: &str, settings: &str| {
+        format!(r#"{{"format":1,"sources":[],"types":{types},"settings":{settings}}}"#)
+    };
+    let cases = [
+        (
+            json(r#"["B","A"]"#, "[]"),
+            NameListError::Unsorted {
+                list: "types".to_owned(),
+                name: "A".to_owned(),
+            },
+        ),
+        (
+            json("[]", r#"["XSettings","XSettings"]"#),
+            NameListError::Duplicate {
+                list: "settings".to_owned(),
+                name: "XSettings".to_owned(),
+            },
+        ),
+        (
+            json(r#"[""]"#, "[]"),
+            NameListError::Empty {
+                list: "types".to_owned(),
+            },
+        ),
+    ];
+    for (text, expected) in cases {
+        match BaselineTypes::from_json(&text) {
+            Err(BaselineReadError::Names(found)) => assert_eq!(found, expected, "{text}"),
+            other => panic!("{text}: {other:?}"),
+        }
     }
 }
 

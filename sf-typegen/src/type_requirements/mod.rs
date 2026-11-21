@@ -24,6 +24,7 @@ mod baseline;
 mod baseline_command;
 mod command;
 mod html;
+mod names;
 mod page;
 mod requirements;
 
@@ -32,5 +33,6 @@ pub use baseline_command::{BaselineTypesCommand, BaselineTypesError, BaselineTyp
 pub use command::{
     TypeRequirementsCommand, TypeRequirementsError, TypeRequirementsSummary, UsageProblem,
 };
+pub use names::NameListError;
 pub use page::{Page, PageReadError};
 pub use requirements::{Edition, RequirementsReadError, Source, TypeRequirement, TypeRequirements};

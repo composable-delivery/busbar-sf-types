@@ -138,7 +138,7 @@ pub struct CategoryMerge {
 #[non_exhaustive]
 pub enum CategorizerError {
     /// The ignore file is not TOML of the form [`IgnoredFeatures`] describes.
-    #[error("not a requirement categories file: {0}")]
+    #[error("not a requirement categories file")]
     IgnoredFile(#[source] toml_edit::de::Error),
     /// An ignored feature has an empty reason.
     #[error("the ignored feature `{feature}` has no reason")]
@@ -164,6 +164,16 @@ pub enum CategorizerError {
         /// The scratch org feature.
         feature: String,
         /// Its lower-case name.
+        name: String,
+    },
+    /// Two scratch org features give one lower-case name, so one Cargo feature and one module.
+    #[error("the scratch org features `{first}` and `{second}` give the same name `{name}`")]
+    NameTaken {
+        /// The scratch org feature that sorts first.
+        first: String,
+        /// The scratch org feature that sorts second.
+        second: String,
+        /// The lower-case name they share.
         name: String,
     },
     /// A scratch org feature gives a Cargo feature that the generator or the manifest uses
@@ -232,7 +242,9 @@ impl Categorizer {
     /// [`CategorizerError::IgnoredTwice`] for a malformed entry,
     /// [`CategorizerError::InvalidName`] and [`CategorizerError::ReservedName`] for a feature
     /// that gives no usable Cargo feature name, and [`CategorizerError::ModuleTaken`] for one
-    /// that gives the module of a category of [`CATEGORIES`] under another Cargo feature.
+    /// that gives the module of a category of [`CATEGORIES`] under another Cargo feature, and
+    /// [`CategorizerError::NameTaken`] for two features that give one name. A feature name
+    /// that is not ASCII is [`CategorizerError::InvalidName`]; names are lower-cased as ASCII.
     pub fn new(
         requirements: &TypeRequirements,
         ignored: &IgnoredFeatures,
@@ -257,10 +269,14 @@ impl Categorizer {
                 });
             }
         }
+        let Some(baseline) = baseline else {
+            return Ok(Self::default());
+        };
         let mut assigned = BTreeMap::new();
         let mut baseline_listed = Vec::new();
         let mut categories: BTreeMap<&str, (Category, Option<&'static TypeCategory>)> =
             BTreeMap::new();
+        let mut names: BTreeMap<String, &str> = BTreeMap::new();
         for (type_name, requirement) in &requirements.types {
             let Some(feature) = requirement
                 .features
@@ -271,15 +287,24 @@ impl Categorizer {
             else {
                 continue;
             };
-            let Some(baseline) = baseline else {
-                continue;
-            };
             if baseline.lists(type_name) {
                 baseline_listed.push(type_name.clone());
                 continue;
             }
             if !categories.contains_key(feature) {
                 let category = category_of_feature(feature, CATEGORIES)?;
+                if let Some(other) = names.insert(category.feature.clone(), feature) {
+                    let (first, second) = if other < feature {
+                        (other, feature)
+                    } else {
+                        (feature, other)
+                    };
+                    return Err(CategorizerError::NameTaken {
+                        first: first.to_owned(),
+                        second: second.to_owned(),
+                        name: category.feature,
+                    });
+                }
                 let pattern = CATEGORIES.iter().find(|c| c.feature == category.feature);
                 let category = pattern.map_or(category, Category::of_patterns);
                 categories.insert(feature, (category, pattern));
@@ -297,7 +322,7 @@ impl Categorizer {
         Ok(Self {
             assigned,
             baseline_listed,
-            baseline_given: baseline.is_some(),
+            baseline_given: true,
         })
     }
 
@@ -386,8 +411,9 @@ fn category_of_feature(
     feature: &str,
     patterns: &[TypeCategory],
 ) -> Result<Category, CategorizerError> {
-    let name = feature.to_lowercase();
-    let valid = name.chars().next().is_some_and(|c| c.is_ascii_lowercase())
+    let name = feature.to_ascii_lowercase();
+    let valid = feature.is_ascii()
+        && name.chars().next().is_some_and(|c| c.is_ascii_lowercase())
         && name
             .chars()
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
@@ -449,6 +475,61 @@ mod tests {
             }
             other => panic!("unexpected error {other}"),
         }
+    }
+
+    fn requirements(features: &[(&str, &str)]) -> TypeRequirements {
+        let mut requirements = TypeRequirements::default();
+        for (type_name, feature) in features {
+            requirements.types.insert(
+                (*type_name).to_owned(),
+                crate::type_requirements::TypeRequirement {
+                    features: BTreeSet::from([(*feature).to_owned()]),
+                    ..Default::default()
+                },
+            );
+        }
+        requirements
+    }
+
+    #[test]
+    fn two_features_with_one_lower_case_name_are_refused_naming_both() {
+        let requirements = requirements(&[("TypeA", "ZZFOO"), ("TypeB", "ZzFoo")]);
+        let error = Categorizer::new(
+            &requirements,
+            &IgnoredFeatures::default(),
+            Some(&BaselineTypes::default()),
+        )
+        .expect_err("one name for two features");
+        match error {
+            CategorizerError::NameTaken {
+                first,
+                second,
+                name,
+            } => {
+                assert_eq!((first.as_str(), second.as_str()), ("ZZFOO", "ZzFoo"));
+                assert_eq!(name, "zzfoo");
+            }
+            other => panic!("unexpected error {other}"),
+        }
+    }
+
+    #[test]
+    fn a_feature_name_that_is_not_ascii_is_refused_even_when_it_lower_cases_to_ascii() {
+        // U+212A KELVIN SIGN lower-cases to the ASCII `k`.
+        let error = category_of_feature("\u{212A}ELVIN", &[]).expect_err("not ASCII");
+        assert!(
+            matches!(error, CategorizerError::InvalidName { .. }),
+            "{error}"
+        );
+    }
+
+    #[test]
+    fn without_a_baseline_no_feature_is_checked_and_no_type_is_assigned() {
+        let requirements = requirements(&[("TypeA", "ZZFOO"), ("TypeB", "ZzFoo")]);
+        let categorizer = Categorizer::new(&requirements, &IgnoredFeatures::default(), None)
+            .expect("no category is built");
+        assert_eq!(categorizer.assigned_count(), 0);
+        assert!(!categorizer.baseline_given());
     }
 
     #[test]

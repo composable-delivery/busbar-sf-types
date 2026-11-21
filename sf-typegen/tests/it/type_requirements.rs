@@ -4,7 +4,7 @@
 
 use sf_typegen::type_requirements::{
     Edition, Page, PageReadError, RequirementsReadError, Source, TypeRequirement, TypeRequirements,
-    TypeRequirementsCommand,
+    TypeRequirementsCommand, TypeRequirementsError, UsageProblem,
 };
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -41,11 +41,11 @@ fn names(items: &[&str]) -> BTreeSet<String> {
     items.iter().map(|item| (*item).to_owned()).collect()
 }
 
-fn requirement(features: &[&str], settings: &[&str], edition: Option<Edition>) -> TypeRequirement {
+fn requirement(features: &[&str], settings: &[&str], editions: &[Edition]) -> TypeRequirement {
     TypeRequirement {
         features: names(features),
         settings: names(settings),
-        edition,
+        editions: editions.iter().copied().collect(),
     }
 }
 
@@ -74,14 +74,14 @@ fn a_type_with_a_definition_keeps_its_features_and_the_keys_of_its_settings() {
         requirement(
             &["COMMUNITIES", "MAXAPEXCODESIZE"],
             &["aSettings", "zSettings"],
-            None
+            &[]
         )
     );
 }
 
 #[test]
 fn a_type_with_a_definition_that_names_nothing_is_defined_with_empty_sets() {
-    assert_eq!(first().defined["Empty"], requirement(&[], &[], None));
+    assert_eq!(first().defined["Empty"], requirement(&[], &[], &[]));
 }
 
 #[test]
@@ -107,18 +107,14 @@ fn the_page_lists_every_type_once_and_only_types() {
 fn enterprise_is_preferred_and_is_not_recorded() {
     let alpha = &first().defined["Alpha"];
     assert!(!alpha.features.contains("DEVONLY"));
-    assert_eq!(alpha.edition, None);
+    assert!(alpha.editions.is_empty());
 }
 
 #[test]
 fn developer_is_the_next_choice_and_is_recorded() {
     assert_eq!(
         first().defined["Beta"],
-        requirement(
-            &["BETAFEATURE"],
-            &["betaSettings"],
-            Some(Edition::Developer)
-        )
+        requirement(&["BETAFEATURE"], &["betaSettings"], &[Edition::Developer])
     );
 }
 
@@ -126,7 +122,7 @@ fn developer_is_the_next_choice_and_is_recorded() {
 fn otherwise_the_first_edition_on_the_page_is_used_and_recorded() {
     assert_eq!(
         first().defined["Gamma"],
-        requirement(&["PROFEATURE"], &[], Some(Edition::Professional))
+        requirement(&["PROFEATURE"], &[], &[Edition::Professional])
     );
 }
 
@@ -245,6 +241,155 @@ fn a_code_block_without_a_closing_quotation_mark_is_an_error_naming_the_type() {
 }
 
 #[test]
+fn an_attribute_whose_name_ends_in_code_block_is_not_the_code_block() {
+    let html = "<doc-heading header=\"Odd\" hash=\"x\" aria-level=\"2\"></doc-heading>\n\
+                <doc-heading header=\"Enterprise\" hash=\"x\" aria-level=\"3\"></doc-heading>\n\
+                <div data-code-block=\"{&quot;features&quot;:[&quot;WRONG&quot;]}\"></div>";
+    let page = Page::parse(html).expect("the page reads");
+    assert_eq!(page.undefined, names(&["Odd"]));
+    assert!(page.defined.is_empty());
+}
+
+#[test]
+fn a_second_heading_of_one_edition_under_a_type_is_an_error_naming_both() {
+    let html = page_of("Twice", &[("Developer", "{}"), ("Developer", "{}")]);
+    let error = Page::parse(&html).expect_err("two Developer headings");
+    assert!(
+        matches!(&error, PageReadError::DuplicateEdition { type_name, edition }
+            if type_name == "Twice" && *edition == Edition::Developer),
+        "{error}"
+    );
+    let message = error.to_string();
+    assert!(
+        message.contains("Twice") && message.contains("Developer"),
+        "{message}"
+    );
+    let apart = format!(
+        "{}{}",
+        page_of("One", &[("Developer", "{}")]),
+        page_of("Two", &[("Developer", "{}")])
+    );
+    Page::parse(&apart).expect("one heading of an edition under each of two types");
+}
+
+#[test]
+fn a_feature_with_no_name_once_its_quantity_is_removed_is_an_error_naming_the_type() {
+    for feature in ["", ":3"] {
+        let block = format!("{{&quot;features&quot;:[&quot;{feature}&quot;]}}");
+        let error = only_definition("Nameless", &block).expect_err(feature);
+        assert!(
+            matches!(&error, PageReadError::EmptyFeature { type_name, .. } if type_name == "Nameless"),
+            "{feature:?}: {error}"
+        );
+        assert!(error.to_string().contains("Nameless"), "{error}");
+    }
+}
+
+#[test]
+fn united_pages_record_every_edition_used_that_is_not_enterprise() {
+    let developer = page_of(
+        "T",
+        &[("Developer", "{&quot;features&quot;:[&quot;A&quot;]}")],
+    );
+    let professional = page_of(
+        "T",
+        &[("Professional", "{&quot;features&quot;:[&quot;B&quot;]}")],
+    );
+    let enterprise = page_of(
+        "T",
+        &[("Enterprise", "{&quot;features&quot;:[&quot;C&quot;]}")],
+    );
+    let united = TypeRequirements::union([
+        (source("1", "d"), Page::parse(&developer).expect("reads")),
+        (source("1", "e"), Page::parse(&enterprise).expect("reads")),
+        (source("1", "p"), Page::parse(&professional).expect("reads")),
+    ]);
+    assert_eq!(
+        united.types["T"],
+        requirement(
+            &["A", "B", "C"],
+            &[],
+            &[Edition::Developer, Edition::Professional]
+        )
+    );
+    let json = united.to_json().expect("serializes");
+    assert!(
+        json.contains("\"editions\": [\n        \"developer\",\n        \"professional\"\n      ]"),
+        "{json}"
+    );
+    let only_enterprise =
+        TypeRequirements::union([(source("1", "e"), Page::parse(&enterprise).expect("reads"))]);
+    let json = only_enterprise.to_json().expect("serializes");
+    assert!(!json.contains("edition"), "{json}");
+}
+
+/// A requirements file with `types` set to `types` and `undefined` to `undefined`.
+fn file(types: &str, undefined: &str) -> String {
+    format!(r#"{{"format":1,"sources":[],"types":{types},"undefined":{undefined}}}"#)
+}
+
+#[test]
+fn a_list_of_names_that_is_not_ascending_or_repeats_or_has_an_empty_name_is_refused_naming_it() {
+    use sf_typegen::type_requirements::NameListError;
+    let one = |body: &str| file(&format!(r#"{{"T":{{{body}}}}}"#), "[]");
+    let cases = [
+        (
+            one(r#""features":["B","A"],"settings":[]"#),
+            NameListError::Unsorted {
+                list: "types.T.features".to_owned(),
+                name: "A".to_owned(),
+            },
+        ),
+        (
+            one(r#""features":[],"settings":["a","a"]"#),
+            NameListError::Duplicate {
+                list: "types.T.settings".to_owned(),
+                name: "a".to_owned(),
+            },
+        ),
+        (
+            one(r#""features":[""],"settings":[]"#),
+            NameListError::Empty {
+                list: "types.T.features".to_owned(),
+            },
+        ),
+        (
+            one(r#""features":[],"settings":[],"editions":["group","developer"]"#),
+            NameListError::Unsorted {
+                list: "types.T.editions".to_owned(),
+                name: "Developer".to_owned(),
+            },
+        ),
+        (
+            file("{}", r#"["b","a"]"#),
+            NameListError::Unsorted {
+                list: "undefined".to_owned(),
+                name: "a".to_owned(),
+            },
+        ),
+        (
+            file("{}", r#"["a","a"]"#),
+            NameListError::Duplicate {
+                list: "undefined".to_owned(),
+                name: "a".to_owned(),
+            },
+        ),
+        (
+            file(r#"{"":{"features":[],"settings":[]}}"#, "[]"),
+            NameListError::Empty {
+                list: "types".to_owned(),
+            },
+        ),
+    ];
+    for (json, expected) in cases {
+        match TypeRequirements::from_json(&json) {
+            Err(RequirementsReadError::Names(found)) => assert_eq!(found, expected, "{json}"),
+            other => panic!("{json}: {other:?}"),
+        }
+    }
+}
+
+#[test]
 fn a_type_listed_twice_is_an_error_naming_it() {
     let html = format!("{}{}", page_of("Twice", &[]), page_of("Twice", &[]));
     let error = Page::parse(&html).expect_err("Twice is listed twice");
@@ -269,12 +414,12 @@ fn two_pages_unite_per_type_with_the_first_listed_first() {
         requirement(
             &["COMMUNITIES", "MAXAPEXCODESIZE", "NEWER"],
             &["aSettings", "bSettings", "zSettings"],
-            None
+            &[]
         )
     );
     assert_eq!(
         united.types["Delta"],
-        requirement(&["DELTAFEATURE"], &[], None)
+        requirement(&["DELTAFEATURE"], &[], &[])
     );
     assert_eq!(united.types["Beta"].features, names(&["BETAFEATURE"]));
 }
@@ -341,7 +486,8 @@ fn a_key_that_is_not_a_field_is_refused_at_every_level() {
         r#"{"format":1,"sources":[{"api_version":"1","label":"l","url":"u"}],"types":{},"undefined":[]}"#,
         r#"{"format":1,"sources":[],"types":{"T":{"features":[],"settings":[],"orgName":"x"}},"undefined":[]}"#,
         r#"{"format":1,"sources":[],"types":{"T":{"features":[]}},"undefined":[]}"#,
-        r#"{"format":1,"sources":[],"types":{"T":{"features":[],"settings":[],"edition":"sandbox"}},"undefined":[]}"#,
+        r#"{"format":1,"sources":[],"types":{"T":{"features":[],"settings":[],"editions":["sandbox"]}},"undefined":[]}"#,
+        r#"{"format":1,"sources":[],"types":{"T":{"features":[],"settings":[],"edition":"developer"}},"undefined":[]}"#,
     ] {
         let error = TypeRequirements::from_json(json).expect_err(json);
         assert!(
@@ -409,6 +555,22 @@ fn a_usage_error_names_the_option() {
         let error = TypeRequirementsCommand::parse(args.iter().copied())
             .expect_err(&format!("{args:?} is not a command"));
         assert!(error.to_string().contains(named), "{args:?}: {error}");
+    }
+}
+
+#[test]
+fn a_page_path_or_api_version_that_starts_with_two_dashes_is_refused_like_a_label() {
+    for (args, given) in [
+        (&["--page", "--out", "67.0", "A"][..], "--out"),
+        (&["--page", "a.html", "--page", "A"][..], "--page"),
+    ] {
+        let error = TypeRequirementsCommand::parse(args.iter().copied())
+            .expect_err(&format!("{args:?} is not a command"));
+        assert!(
+            matches!(&error, TypeRequirementsError::Usage(UsageProblem::ValueIsOption { option, value })
+                if option == "--page" && value == given),
+            "{args:?}: {error}"
+        );
     }
 }
 
