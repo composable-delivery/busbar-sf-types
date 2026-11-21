@@ -32,7 +32,7 @@ use corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
 
 /// The number of documents of each corpus that parse strictly, as pinned by the `corpus` test.
 const PARSING_DOCUMENTS: [(&str, usize); 3] =
-    [("npsp-source", 9613), ("npsp-mdapi", 773), ("sdr", 572)];
+    [("npsp-source", 9623), ("npsp-mdapi", 791), ("sdr", 596)];
 
 /// A document that parses strictly: its root element name and text.
 struct Document {

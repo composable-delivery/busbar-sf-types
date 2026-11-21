@@ -1,0 +1,125 @@
+# Types, elements, enumerations and enumeration values that real metadata documents hold and
+# that neither the TypeScript declarations nor wsdl-additions.json declare.
+#
+# Maintained by hand. The generator merges the entries after the additions and refuses an entry
+# that the declarations or the additions already declare, so an entry is removed when a source
+# starts to declare what it names. Every entry has an `evidence` that says where the thing was
+# observed: a path relative to the repository, or a Salesforce API version and document type.
+#
+# Tables: [[type]] with [[type.element]], [[element]], [[enum]], [[enum_value]].
+
+[[type]]
+name = "FeatureParameterDate"
+base = "Metadata"
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/P10_Application_Date.featureParameterDate-meta.xml"
+
+[[type.element]]
+name = "dataflowDirection"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "value"
+type = "date"
+optional = true
+list = false
+
+[[type]]
+name = "FeatureParameterInteger"
+base = "Metadata"
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/Data_MaxNumRelatedOpps.featureParameterInteger-meta.xml"
+
+[[type.element]]
+name = "dataflowDirection"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "value"
+type = "int"
+optional = true
+list = false
+
+[[element]]
+on = "FlexiPageRegion"
+name = "componentInstances"
+type = "ComponentInstance"
+optional = true
+list = true
+evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/trial/flexipages/NPSP_Campaign_Record_Page.flexipage"
+
+[[element]]
+on = "CustomSite"
+name = "allowGuestPaymentsApi"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/digitalExperienceBundle/originalMdapi/sites/Capricorn_Coffee_B.site"
+
+[[element]]
+on = "AiAgentDefinitionVersion"
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1#1/ASA1#1.aiAgentDefinitionVersion-meta.xml"
+
+[[element]]
+on = "AiAgentDefinitionVersion"
+name = "relatedAiAgentDefinition"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1#1/ASA1#1.aiAgentDefinitionVersion-meta.xml"
+
+[[element]]
+on = "AiAgentDefinitionVersion"
+name = "versionNumber"
+type = "int"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1#1/ASA1#1.aiAgentDefinitionVersion-meta.xml"
+
+[[element]]
+on = "CustomField"
+name = "displayLocationInDecimal"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/objects/Address__c/fields/Geolocation__c.field-meta.xml"
+
+[[element]]
+on = "ProfileFieldLevelSecurity"
+name = "hidden"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/qa/profiles/sysadmin_test.profile"
+
+[[element]]
+on = "SessionSettings"
+name = "enableXssProtection"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/trial_tso/settings/Security.settings"
+
+# Documents write the value in lower case.
+[[enum_value]]
+enum = "ActionOverrideType"
+value = "lightningcomponent"
+evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/rd2_post_config/objects/npe03__Recurring_Donation__c.object"

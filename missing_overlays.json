@@ -882,6 +882,8 @@
   "ExtlClntAppPushSettings",
   "ExtlClntAppSamlConfigurablePolicies",
   "ExtlClntAppSamlConfigurablePoliciesAttribute",
+  "FeatureParameterDate",
+  "FeatureParameterInteger",
   "FeedFilterCriterion",
   "FeedItemSettings",
   "FeedLayout",

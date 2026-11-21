@@ -65,6 +65,8 @@ pub use crate::metadata::experience::*;
 pub use crate::metadata::explainability::*;
 #[cfg(feature = "externalapps")]
 pub use crate::metadata::externalapps::*;
+#[cfg(feature = "features")]
+pub use crate::metadata::features::*;
 #[cfg(feature = "feed")]
 pub use crate::metadata::feed::*;
 #[cfg(feature = "fieldmappings")]

@@ -4,8 +4,8 @@
 //! [`DeclarationSources`](super::DeclarationSources): the file's own declaration (innermost
 //! namespace first), then its `import`, then a global script's declaration.
 
-use super::additions;
 use super::typescript::{parse_file, Definition, Import, ParsedFile, ReExport, Scope};
+use super::{additions, omissions};
 use super::{DeclarationSources, GenerationError, PackageName, SourceFiles};
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
@@ -173,6 +173,9 @@ impl Program {
         };
         if let Some(additions) = sources.additions() {
             additions::merge(&mut program, additions)?;
+        }
+        if let Some(omissions) = sources.omissions() {
+            omissions::merge(&mut program, omissions)?;
         }
         Ok(program)
     }

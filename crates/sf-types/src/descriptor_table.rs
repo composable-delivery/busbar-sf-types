@@ -2825,6 +2825,10 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::ai::EXTRACTOR_TYPE_DESCRIPTOR,
     #[cfg(feature = "ai")]
     &crate::metadata::ai::FEATURE_INPUT_TYPE_DESCRIPTOR,
+    #[cfg(feature = "features")]
+    &crate::metadata::features::FEATURE_PARAMETER_DATE_DESCRIPTOR,
+    #[cfg(feature = "features")]
+    &crate::metadata::features::FEATURE_PARAMETER_INTEGER_DESCRIPTOR,
     #[cfg(feature = "feed")]
     &crate::metadata::feed::FEED_FILTER_CRITERION_DESCRIPTOR,
     #[cfg(feature = "settings")]
@@ -6525,6 +6529,10 @@ pub(crate) static MODULES: &[crate::descriptor::ModuleDescriptor] = &[
         feature: "externalapps",
     },
     crate::descriptor::ModuleDescriptor {
+        path: "metadata::features",
+        feature: "features",
+    },
+    crate::descriptor::ModuleDescriptor {
         path: "metadata::feed",
         feature: "feed",
     },
@@ -6984,6 +6992,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         enabled: cfg!(feature = "externalapps"),
     },
     crate::descriptor::FeatureDescriptor {
+        name: "features",
+        enables: &["common"],
+        enabled: cfg!(feature = "features"),
+    },
+    crate::descriptor::FeatureDescriptor {
         name: "feed",
         enables: &["common"],
         enabled: cfg!(feature = "feed"),
@@ -7047,6 +7060,7 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
             "experience",
             "explainability",
             "externalapps",
+            "features",
             "feed",
             "fieldmappings",
             "financialservices",

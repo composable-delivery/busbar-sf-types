@@ -136,6 +136,8 @@ pub enum ActionOverrideType {
     Visualforce,
     Flexipage,
     LightningComponent,
+    #[serde(rename = "lightningcomponent")]
+    Lightningcomponent,
 }
 /// The descriptor of [`ActionOverrideType`].
 pub(crate) static ACTION_OVERRIDE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -1654,6 +1654,12 @@ pub struct FlexiPageRegion {
     pub replaceable: Option<RegionFlagStatus>,
     #[serde(rename = "type", default)]
     pub r#type: FlexiPageRegionType,
+    #[serde(
+        rename = "componentInstances",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub component_instances: Option<Vec<ComponentInstance>>,
 }
 /// The descriptor of [`FlexiPageRegion`].
 pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1726,6 +1732,15 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_REGION_TYPE_DESCRIPTOR,
+                )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "component_instances",
+                wire_name: "componentInstances",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::List,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &COMPONENT_INSTANCE_DESCRIPTOR,
                 )),
             },
         ],

@@ -702,6 +702,13 @@ pub struct CustomField {
         skip_serializing_if = "Option::is_none"
     )]
     pub write_requires_master_read: Option<bool>,
+    #[serde(
+        rename = "displayLocationInDecimal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_location_in_decimal: Option<bool>,
 }
 /// The descriptor of [`CustomField`].
 pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1246,6 +1253,15 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             crate::descriptor::FieldDescriptor {
                 rust_name: "write_requires_master_read",
                 wire_name: "writeRequiresMasterRead",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "display_location_in_decimal",
+                wire_name: "displayLocationInDecimal",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(

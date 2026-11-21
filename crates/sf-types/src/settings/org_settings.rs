@@ -57883,6 +57883,13 @@ pub struct SessionSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub welcome_email_template_id: Option<String>,
+    #[serde(
+        rename = "enableXssProtection",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_xss_protection: Option<bool>,
 }
 /// The descriptor of [`SessionSettings`].
 pub(crate) static SESSION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -58450,6 +58457,15 @@ pub(crate) static SESSION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_xss_protection",
+                wire_name: "enableXssProtection",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
                 ),
             },
         ],

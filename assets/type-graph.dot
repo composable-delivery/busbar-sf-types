@@ -1049,6 +1049,8 @@ digraph TypeDependencies {
   subgraph cluster_34 {
     label="features";
     "FeatureInputType";
+    "FeatureParameterDate";
+    "FeatureParameterInteger";
   }
 
   subgraph cluster_35 {
@@ -8151,6 +8153,8 @@ digraph TypeDependencies {
   "ExtlClntAppSamlConfigurablePolicies" -> "ExtlClntAppSamlSignAlgoType" [label="contains"];
   "ExtlClntAppSamlConfigurablePolicies" -> "ExtlClntAppSamlBindingType" [label="contains"];
   "ExtlClntAppSamlConfigurablePolicies" -> "ExtlClntAppSamlSubjectType" [label="contains"];
+  "FeatureParameterDate" -> "Metadata" [label="extends"];
+  "FeatureParameterInteger" -> "Metadata" [label="extends"];
   "FeedFilterCriterion" -> "FeedItemType" [label="contains"];
   "FeedFilterCriterion" -> "FeedItemVisibility" [label="contains"];
   "FeedItemSettings" -> "FeedItemDisplayFormat" [label="contains"];
@@ -8229,6 +8233,7 @@ digraph TypeDependencies {
   "FlexiPageRegion" -> "ItemInstance" [label="contains"];
   "FlexiPageRegion" -> "FlexiPageRegionMode" [label="contains"];
   "FlexiPageRegion" -> "FlexiPageRegionType" [label="contains"];
+  "FlexiPageRegion" -> "ComponentInstance" [label="contains"];
   "FlexiPageTemplateInstance" -> "ComponentInstanceProperty" [label="contains"];
   "Flow" -> "Metadata" [label="extends"];
   "Flow" -> "FlowAccessType" [label="contains"];

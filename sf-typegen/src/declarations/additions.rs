@@ -340,7 +340,7 @@ fn repeated(ty: TsType) -> TsType {
 
 /// Whether the generator writes `definition` as a struct or an enumeration: an alias of a
 /// scalar, such as `type ActionPlanTemplateType = string`, is not one.
-fn writes_a_type(definition: &Definition) -> bool {
+pub(super) fn writes_a_type(definition: &Definition) -> bool {
     match definition {
         Definition::Interface { generic, .. } => !generic,
         Definition::Alias { generic, ty } => {
@@ -355,6 +355,79 @@ fn writes_a_type(definition: &Definition) -> bool {
         }
         Definition::Namespace(_) | Definition::Other => false,
     }
+}
+
+/// The kind of the type of an element that is the XML Schema scalar `name`, or `None` for a
+/// name that is not a scalar the generator maps.
+pub(super) fn mapped_scalar(name: &str) -> Option<TsKind> {
+    match name {
+        "boolean" => Some(TsKind::Boolean),
+        "int" => Some(TsKind::Numeric(NumericKind::Int)),
+        "long" => Some(TsKind::Numeric(NumericKind::Long)),
+        "double" => Some(TsKind::Numeric(NumericKind::Double)),
+        "string" | "anyURI" | "base64Binary" | "date" | "dateTime" | "time" => Some(TsKind::String),
+        "anyType" => Some(TsKind::Any),
+        _ => None,
+    }
+}
+
+/// The members that `definition` declares itself, or `None` when it is not written as a struct
+/// that [`merge`] can add elements to.
+pub(super) fn struct_members(definition: &Definition) -> Option<Vec<&Member>> {
+    fn of_type(ty: &TsType) -> Vec<&Member> {
+        match &ty.kind {
+            TsKind::Object { members, .. } => members.iter().collect(),
+            TsKind::Intersection(operands) => operands.iter().flat_map(of_type).collect(),
+            _ => Vec::new(),
+        }
+    }
+    match definition {
+        Definition::Interface {
+            generic: false,
+            members,
+            ..
+        } => Some(members.iter().collect()),
+        Definition::Alias {
+            generic: false, ty, ..
+        } => match &ty.kind {
+            TsKind::Object { .. } | TsKind::Intersection(_) => Some(of_type(ty)),
+            TsKind::Reference { args, .. } if args.is_empty() => Some(Vec::new()),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// The values of `definition` when it is written as a string literal or a union of them, or
+/// `None` when it is not.
+pub(super) fn enum_values(definition: &Definition) -> Option<Vec<&str>> {
+    let Definition::Alias {
+        generic: false, ty, ..
+    } = definition
+    else {
+        return None;
+    };
+    match &ty.kind {
+        TsKind::StringLiteral(value) => Some(vec![value.as_str()]),
+        TsKind::Union(alternatives) => Some(
+            alternatives
+                .iter()
+                .filter_map(|alternative| match &alternative.kind {
+                    TsKind::StringLiteral(value) => Some(value.as_str()),
+                    _ => None,
+                })
+                .collect(),
+        ),
+        _ => None,
+    }
+}
+
+/// Whether `definition` is an alias of `string`, which an added enumeration replaces.
+pub(super) fn is_string_alias(definition: &Definition) -> bool {
+    matches!(
+        definition,
+        Definition::Alias { generic: false, ty } if matches!(ty.kind, TsKind::String)
+    )
 }
 
 /// Types elements and writes interfaces, recording every name they refer to.
@@ -382,19 +455,14 @@ impl<'a> Typer<'a> {
     /// The member an element is.
     fn member(&mut self, element: &Element) -> Member {
         let name = element.type_name.as_str();
-        let kind = match name {
-            "boolean" => TsKind::Boolean,
-            "int" => TsKind::Numeric(NumericKind::Int),
-            "long" => TsKind::Numeric(NumericKind::Long),
-            "double" => TsKind::Numeric(NumericKind::Double),
-            "string" | "anyURI" | "base64Binary" | "date" | "dateTime" | "time" => TsKind::String,
-            "anyType" => TsKind::Any,
-            _ if element.is_scalar() => {
+        let kind = match mapped_scalar(name) {
+            Some(kind) => kind,
+            None if element.is_scalar() => {
                 self.unsupported.insert(name.to_owned());
                 TsKind::Any
             }
-            _ if self.undeclared.contains(name) => TsKind::Any,
-            _ => {
+            None if self.undeclared.contains(name) => TsKind::Any,
+            None => {
                 self.refer(name);
                 TsKind::Reference {
                     path: vec![name.to_owned()],

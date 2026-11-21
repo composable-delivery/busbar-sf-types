@@ -1539,6 +1539,13 @@ pub struct CustomSite {
         skip_serializing_if = "Option::is_none"
     )]
     pub url_path_prefix: Option<String>,
+    #[serde(
+        rename = "allowGuestPaymentsApi",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_guest_payments_api: Option<bool>,
 }
 /// The descriptor of [`CustomSite`].
 pub(crate) static CUSTOM_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1982,6 +1989,15 @@ pub(crate) static CUSTOM_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "allow_guest_payments_api",
+                wire_name: "allowGuestPaymentsApi",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
                 ),
             },
         ],

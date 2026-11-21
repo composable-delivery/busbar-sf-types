@@ -88,6 +88,9 @@ pub mod explainability;
 #[cfg(feature = "externalapps")]
 /// External Client Apps, Mobile Apps, Canvas Apps.
 pub mod externalapps;
+#[cfg(feature = "features")]
+/// Feature Parameters, Feature Configuration.
+pub mod features;
 #[cfg(feature = "feed")]
 /// Feed Items, Feed Layouts, Chatter Feed.
 pub mod feed;

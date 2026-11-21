@@ -2343,6 +2343,25 @@ pub struct AiAgentDefinitionVersion {
         skip_serializing_if = "Option::is_none"
     )]
     pub welcome_message: Option<String>,
+    #[serde(
+        rename = "masterLabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_label: Option<String>,
+    #[serde(
+        rename = "relatedAiAgentDefinition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_ai_agent_definition: Option<String>,
+    #[serde(
+        rename = "versionNumber",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub version_number: Option<i32>,
 }
 /// The descriptor of [`AiAgentDefinitionVersion`].
 pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2605,6 +2624,31 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "master_label",
+                wire_name: "masterLabel",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "related_ai_agent_definition",
+                wire_name: "relatedAiAgentDefinition",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "version_number",
+                wire_name: "versionNumber",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
     };

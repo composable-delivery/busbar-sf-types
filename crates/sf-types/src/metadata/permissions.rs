@@ -2965,6 +2965,13 @@ pub struct ProfileFieldLevelSecurity {
         skip_serializing_if = "Option::is_none"
     )]
     pub readable: Option<bool>,
+    #[serde(
+        rename = "hidden",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hidden: Option<bool>,
 }
 /// The descriptor of [`ProfileFieldLevelSecurity`].
 pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2997,6 +3004,15 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
             crate::descriptor::FieldDescriptor {
                 rust_name: "readable",
                 wire_name: "readable",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "hidden",
+                wire_name: "hidden",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(

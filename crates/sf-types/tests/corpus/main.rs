@@ -27,29 +27,28 @@ use tables::{
 
 /// `(corpus, documents, parsed strictly)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
-    ("npsp-source", 9651, 9613),
-    ("npsp-mdapi", 791, 773),
-    ("sdr", 686, 572),
+    ("npsp-source", 9651, 9623),
+    ("npsp-mdapi", 791, 791),
+    ("sdr", 686, 596),
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
 const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
-    ("npsp-mdapi", "CustomObject", "not valid", 1),
-    ("npsp-mdapi", "FlexiPage", "undeclared: FlexiPage/flexiPageRegions/componentInstances", 15),
-    ("npsp-mdapi", "Profile", "undeclared: Profile/fieldPermissions/hidden", 1),
-    ("npsp-mdapi", "SecuritySettings", "undeclared: SecuritySettings/sessionSettings/enableXssProtection", 1),
-    ("npsp-source", "CustomField", "undeclared: CustomField/displayLocationInDecimal", 1),
     ("npsp-source", "FeatureParameterBoolean", "no type", 18),
-    ("npsp-source", "FeatureParameterDate", "no type", 1),
-    ("npsp-source", "FeatureParameterInteger", "no type", 8),
-    ("npsp-source", "LightningComponentBundle", "undeclared: LightningComponentBundle/targetConfigs/targetConfig", 10),
-    ("sdr", "AiAgentDefinitionVersion", "undeclared: AiAgentDefinitionVersion/masterLabel, AiAgentDefinitionVersion/relatedAiAgentDefinition, AiAgentDefinitionVersion/versionNumber", 6),
+    (
+        "npsp-source",
+        "LightningComponentBundle",
+        "undeclared: LightningComponentBundle/targetConfigs/targetConfig",
+        10,
+    ),
     ("sdr", "ApplicationVisibility", "no type", 1),
     ("sdr", "ClassAccess", "no type", 3),
-    ("sdr", "CustomField", "undeclared: CustomField/displayLocationInDecimal", 1),
-    ("sdr", "CustomObject", "undeclared: CustomObject/fields/displayLocationInDecimal", 2),
-    ("sdr", "CustomObjectTranslation", "undeclared: CustomObjectTranslation/quickActions/quickActionParametersTranslation", 3),
-    ("sdr", "CustomSite", "undeclared: CustomSite/allowGuestPaymentsApi", 15),
+    (
+        "sdr",
+        "CustomObjectTranslation",
+        "undeclared: CustomObjectTranslation/quickActions/quickActionParametersTranslation",
+        3,
+    ),
     ("sdr", "FieldPermission", "no type", 66),
     ("sdr", "ObjectPermission", "no type", 4),
     ("sdr", "TabSetting", "no type", 10),
@@ -66,9 +65,9 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] =
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [3688, 5699, 226, 0, 0]),
-    ("npsp-mdapi", [656, 111, 6, 0, 0]),
-    ("sdr", [484, 30, 58, 0, 0]),
+    ("npsp-source", [3697, 5700, 226, 0, 0]),
+    ("npsp-mdapi", [656, 129, 6, 0, 0]),
+    ("sdr", [490, 48, 58, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each

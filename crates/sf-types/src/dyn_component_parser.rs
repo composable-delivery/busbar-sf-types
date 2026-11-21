@@ -1475,6 +1475,14 @@ pub(super) fn parser(
         "ExtlClntAppSamlConfigurablePolicies" => Some(super::entry::<
             crate::metadata::externalapps::ExtlClntAppSamlConfigurablePolicies,
         >()),
+        #[cfg(feature = "features")]
+        "FeatureParameterDate" => Some(super::entry::<
+            crate::metadata::features::FeatureParameterDate,
+        >()),
+        #[cfg(feature = "features")]
+        "FeatureParameterInteger" => Some(super::entry::<
+            crate::metadata::features::FeatureParameterInteger,
+        >()),
         #[cfg(feature = "fieldmappings")]
         "FieldRestrictionRule" => Some(super::entry::<
             crate::metadata::fieldmappings::FieldRestrictionRule,

@@ -2281,6 +2281,10 @@ pub use metadata::externalapps::PolicyAction;
 pub use metadata::externalapps::RefreshTokenPolicyType;
 #[cfg(feature = "externalapps")]
 pub use metadata::externalapps::ScreenLockTimeout;
+#[cfg(feature = "features")]
+pub use metadata::features::FeatureParameterDate;
+#[cfg(feature = "features")]
+pub use metadata::features::FeatureParameterInteger;
 #[cfg(feature = "feed")]
 pub use metadata::feed::CustomFeedFilter;
 #[cfg(feature = "feed")]

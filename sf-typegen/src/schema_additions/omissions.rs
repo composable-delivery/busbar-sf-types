@@ -1,0 +1,270 @@
+//! [`Omissions`]: the hand-maintained file of what real documents hold and no machine source
+//! declares.
+
+use super::{AddedType, Element, SchemaAdditions};
+use serde::Deserialize;
+use std::collections::BTreeMap;
+
+/// The types, elements, enumerations and enumeration values that metadata documents hold and
+/// neither the TypeScript declarations nor the [`SchemaAdditions`] declare.
+///
+/// The file is TOML, read by [`from_toml`](Self::from_toml). Each entry is a table of an array
+/// named for what it declares, and each has an `evidence` string that says where the thing was
+/// observed: a path relative to the repository, or a Salesforce API version and document type.
+///
+/// ```toml
+/// [[type]]                      # a type no source declares
+/// name = "ExampleParameter"
+/// base = "Metadata"
+/// evidence = "crates/sf-types/tests/fixtures/example.parameter-meta.xml"
+///
+/// [[type.element]]              # an element of that type
+/// name = "value"
+/// type = "int"
+/// optional = true
+/// list = false
+///
+/// [[element]]                   # an element a declared type lacks
+/// on = "ExampleSettings"
+/// name = "enableExample"
+/// type = "boolean"
+/// optional = true
+/// list = false
+/// evidence = "API 68.0, ExampleSettings"
+///
+/// [[enum]]                      # an enumeration no source declares
+/// name = "ExampleMode"
+/// values = ["Fast", "Slow"]
+/// evidence = "API 68.0, ExampleSettings"
+///
+/// [[enum_value]]                # a value a declared enumeration lacks
+/// enum = "ExampleKind"
+/// value = "extra"
+/// evidence = "API 68.0, ExampleSettings"
+/// ```
+///
+/// Entries are merged into the declarations by the code that merges [`SchemaAdditions`], after
+/// the additions. An entry that the declarations or the additions already declare is refused
+/// when the generator merges it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Omissions {
+    /// Each type no source declares.
+    #[serde(default, rename = "type")]
+    pub types: Vec<OmittedType>,
+    /// Each element a declared type lacks.
+    #[serde(default, rename = "element")]
+    pub elements: Vec<OmittedElement>,
+    /// Each enumeration no source declares.
+    #[serde(default, rename = "enum")]
+    pub enums: Vec<OmittedEnum>,
+    /// Each value a declared enumeration lacks.
+    #[serde(default, rename = "enum_value")]
+    pub enum_values: Vec<OmittedEnumValue>,
+}
+
+/// A type that no source declares, as an entry of the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedType {
+    /// The type's name.
+    pub name: String,
+    /// The type it extends, if any.
+    #[serde(default)]
+    pub base: Option<String>,
+    /// Its own elements, as `[[type.element]]` tables.
+    #[serde(default, rename = "element")]
+    pub elements: Vec<Element>,
+    /// Where the type was observed.
+    #[serde(default)]
+    pub evidence: String,
+}
+
+/// An element that a declared type lacks, as an entry of the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedElement {
+    /// The name of the type that has the element.
+    pub on: String,
+    /// The element's name.
+    pub name: String,
+    /// An XML Schema scalar name listed in [`XSD_SCALARS`](super::XSD_SCALARS), or the name of a
+    /// complex type or an enumeration.
+    #[serde(rename = "type")]
+    pub type_name: String,
+    /// Whether the element may be absent.
+    pub optional: bool,
+    /// Whether the element repeats.
+    pub list: bool,
+    /// Where the element was observed.
+    #[serde(default)]
+    pub evidence: String,
+}
+
+/// An enumeration that no source declares, as an entry of the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedEnum {
+    /// The enumeration's name.
+    pub name: String,
+    /// Its values, in the order they are generated.
+    pub values: Vec<String>,
+    /// Where the enumeration was observed.
+    #[serde(default)]
+    pub evidence: String,
+}
+
+/// A value that a declared enumeration lacks, as an entry of the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedEnumValue {
+    /// The name of the enumeration that lacks the value.
+    #[serde(rename = "enum")]
+    pub enum_name: String,
+    /// The value, as documents write it.
+    pub value: String,
+    /// Where the value was observed.
+    #[serde(default)]
+    pub evidence: String,
+}
+
+impl OmittedType {
+    /// Returns the name that errors give the entry.
+    #[must_use]
+    pub fn entry(&self) -> String {
+        format!("type `{}`", self.name)
+    }
+}
+
+impl OmittedElement {
+    /// Returns the name that errors give the entry.
+    #[must_use]
+    pub fn entry(&self) -> String {
+        format!("element `{}.{}`", self.on, self.name)
+    }
+
+    /// Returns the element in the form the additions have it.
+    #[must_use]
+    pub fn element(&self) -> Element {
+        Element {
+            name: self.name.clone(),
+            type_name: self.type_name.clone(),
+            optional: self.optional,
+            list: self.list,
+        }
+    }
+}
+
+impl OmittedEnum {
+    /// Returns the name that errors give the entry.
+    #[must_use]
+    pub fn entry(&self) -> String {
+        format!("enumeration `{}`", self.name)
+    }
+}
+
+impl OmittedEnumValue {
+    /// Returns the name that errors give the entry.
+    #[must_use]
+    pub fn entry(&self) -> String {
+        format!("value `{}.{}`", self.enum_name, self.value)
+    }
+}
+
+/// Why omissions TOML was refused.
+#[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
+pub enum OmissionsReadError {
+    /// The text is not TOML, or is not omissions: a key is missing, unknown or of another type.
+    #[error("not an omissions file: {0}")]
+    Toml(#[from] toml_edit::de::Error),
+    /// An entry has no `evidence`, or an empty one.
+    #[error("{entry} has no evidence")]
+    NoEvidence {
+        /// The entry, as errors name it.
+        entry: String,
+    },
+}
+
+impl Omissions {
+    /// Reads omissions from TOML.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`OmissionsReadError::Toml`] for text that is not TOML, has a key that is not a
+    /// field of the file, or lacks a required key, and [`OmissionsReadError::NoEvidence`] for
+    /// the first entry whose `evidence` is missing or empty.
+    pub fn from_toml(text: &str) -> Result<Self, OmissionsReadError> {
+        let omissions: Self = toml_edit::de::from_str(text)?;
+        match omissions.entry_without_evidence() {
+            Some(entry) => Err(OmissionsReadError::NoEvidence { entry }),
+            None => Ok(omissions),
+        }
+    }
+
+    /// Returns the name of the first entry whose `evidence` is empty or only white space, if
+    /// there is one.
+    #[must_use]
+    pub fn entry_without_evidence(&self) -> Option<String> {
+        let blank = |evidence: &str| evidence.trim().is_empty();
+        self.types
+            .iter()
+            .find(|entry| blank(&entry.evidence))
+            .map(OmittedType::entry)
+            .or_else(|| {
+                self.elements
+                    .iter()
+                    .find(|entry| blank(&entry.evidence))
+                    .map(OmittedElement::entry)
+            })
+            .or_else(|| {
+                self.enums
+                    .iter()
+                    .find(|entry| blank(&entry.evidence))
+                    .map(OmittedEnum::entry)
+            })
+            .or_else(|| {
+                self.enum_values
+                    .iter()
+                    .find(|entry| blank(&entry.evidence))
+                    .map(OmittedEnumValue::entry)
+            })
+    }
+
+    /// Returns the entries as [`SchemaAdditions`] that hold nothing else, so the code that
+    /// merges the additions merges them.
+    #[must_use]
+    pub fn to_additions(&self) -> SchemaAdditions {
+        let mut additions = SchemaAdditions::default();
+        for entry in &self.types {
+            additions.types.insert(
+                entry.name.clone(),
+                AddedType {
+                    base: entry.base.clone(),
+                    elements: entry.elements.clone(),
+                },
+            );
+        }
+        for entry in &self.elements {
+            additions
+                .elements
+                .entry(entry.on.clone())
+                .or_default()
+                .push(entry.element());
+        }
+        for entry in &self.enums {
+            additions
+                .enums
+                .insert(entry.name.clone(), entry.values.clone());
+        }
+        let mut values: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for entry in &self.enum_values {
+            values
+                .entry(entry.enum_name.clone())
+                .or_default()
+                .push(entry.value.clone());
+        }
+        additions.enum_values = values;
+        additions
+    }
+}

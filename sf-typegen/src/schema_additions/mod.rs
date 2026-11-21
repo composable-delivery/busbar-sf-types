@@ -16,10 +16,14 @@
 //! no WSDL text, host name or org id. The output is deterministic: the same inputs give the
 //! same bytes. Reading the file is strict: it carries a `format` version, and a key that is not
 //! a field of the file is refused.
+//!
+//! What no WSDL file and no declaration holds, and real documents do, is declared by hand in
+//! [`Omissions`], each entry with its evidence.
 
 mod additions;
 mod command;
 mod comparison;
+mod omissions;
 mod wsdl;
 
 pub use additions::{
@@ -29,4 +33,7 @@ pub use command::{
     SchemaAdditionsCommand, SchemaAdditionsError, SchemaAdditionsSummary, UsageProblem,
 };
 pub use comparison::{Comparison, Disagreement};
+pub use omissions::{
+    Omissions, OmissionsReadError, OmittedElement, OmittedEnum, OmittedEnumValue, OmittedType,
+};
 pub use wsdl::{Redeclared, Wsdl, WsdlReadError, WsdlType, WsdlUnion};

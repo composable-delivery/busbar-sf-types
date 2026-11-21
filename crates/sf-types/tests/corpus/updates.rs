@@ -29,9 +29,9 @@ use crate::documents::texts;
 /// update; the pairs of them whose update changed the text of the document; and the comments
 /// of the updated documents that P4 looked for in the result.
 const EXPECTED_TESTED: &[(&str, [usize; 4])] = &[
-    ("npsp-mdapi", [790, 778, 760, 11]),
-    ("npsp-source", [9614, 9603, 8652, 1226]),
-    ("sdr", [599, 597, 481, 213]),
+    ("npsp-mdapi", [791, 779, 761, 11]),
+    ("npsp-source", [9623, 9611, 8660, 1226]),
+    ("sdr", [599, 597, 487, 213]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property

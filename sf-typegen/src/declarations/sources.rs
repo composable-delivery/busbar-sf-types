@@ -2,7 +2,7 @@
 
 use super::{DeclarationSource, PackageName};
 use crate::registry::RegistryFile;
-use crate::schema_additions::SchemaAdditions;
+use crate::schema_additions::{Omissions, SchemaAdditions};
 
 /// The packages one generation reads, at most one per [`PackageName`].
 ///
@@ -60,6 +60,7 @@ pub struct DeclarationSources {
     overlays: Option<std::path::PathBuf>,
     registry: Option<RegistryFile>,
     additions: Option<SchemaAdditions>,
+    omissions: Option<Omissions>,
 }
 
 impl DeclarationSources {
@@ -85,6 +86,7 @@ impl DeclarationSources {
             overlays: None,
             registry: None,
             additions: None,
+            omissions: None,
         })
     }
 
@@ -139,6 +141,31 @@ impl DeclarationSources {
     #[must_use]
     pub fn additions(&self) -> Option<&SchemaAdditions> {
         self.additions.as_ref()
+    }
+
+    /// The same set, with the types, elements, enumerations and enumeration values of
+    /// `omissions` merged into the declarations after the additions.
+    ///
+    /// The entries are merged by the code that merges [`SchemaAdditions`], so each is read as
+    /// the addition of the same kind is.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::Omissions`] when an entry has no
+    /// evidence; when the declarations or the additions already declare what it declares; when
+    /// two entries declare the same thing; when it names a type or an enumeration that nothing
+    /// declares, or one of another kind than it adds to; or when an element has a type that
+    /// nothing declares. See [`OmissionsError`](super::OmissionsError).
+    #[must_use]
+    pub fn with_omissions(mut self, omissions: Omissions) -> Self {
+        self.omissions = Some(omissions);
+        self
+    }
+
+    /// Returns the omissions, if the set has them.
+    #[must_use]
+    pub fn omissions(&self) -> Option<&Omissions> {
+        self.omissions.as_ref()
     }
 
     /// The same set, with the metadata registry of Salesforce's source-deploy-retrieve library,

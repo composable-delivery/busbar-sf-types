@@ -14,6 +14,7 @@ mod intersections;
 mod kinds;
 mod manifest;
 mod names;
+mod omissions;
 mod placement;
 mod re_exports;
 mod references;

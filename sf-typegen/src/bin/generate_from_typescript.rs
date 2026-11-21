@@ -14,6 +14,9 @@
 //!   --additions <file>       the types, elements and enumeration values that the declarations
 //!                            lack, merged into them (default sf-typegen/schema/wsdl-additions.json;
 //!                            used when the file exists)
+//!   --omissions <file>       the hand-maintained types, elements and enumeration values that
+//!                            no source declares, merged after the additions (default
+//!                            sf-typegen/schema/omissions.toml; used when the file exists)
 //!   --output-dir <dir>       generated sources (default crates/sf-types/src)
 //!   --manifest <file>        the manifest whose [features] table is rewritten
 //!                            (default crates/sf-types/Cargo.toml)
@@ -35,7 +38,7 @@ use sf_typegen::declarations::{
 };
 use sf_typegen::graph::{RelationshipType, TypeGraph};
 use sf_typegen::registry::read_registry;
-use sf_typegen::schema_additions::SchemaAdditions;
+use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -48,6 +51,7 @@ struct Options {
     overlays: PathBuf,
     registry: PathBuf,
     additions: PathBuf,
+    omissions: PathBuf,
     output_dir: PathBuf,
     manifest: PathBuf,
     graph: PathBuf,
@@ -63,6 +67,7 @@ impl Options {
             overlays: PathBuf::from("sf-typegen/overlays.toml"),
             registry: PathBuf::from("sf-typegen/registry/source-deploy-retrieve"),
             additions: PathBuf::from("sf-typegen/schema/wsdl-additions.json"),
+            omissions: PathBuf::from("sf-typegen/schema/omissions.toml"),
             output_dir: PathBuf::from("crates/sf-types/src"),
             manifest: PathBuf::from("crates/sf-types/Cargo.toml"),
             graph: PathBuf::from("assets/type-graph.json"),
@@ -88,6 +93,7 @@ impl Options {
                 "--overlays" => options.overlays = value,
                 "--registry" => options.registry = value,
                 "--additions" => options.additions = value,
+                "--omissions" => options.omissions = value,
                 "--output-dir" => options.output_dir = value,
                 "--manifest" => options.manifest = value,
                 "--graph" => options.graph = value,
@@ -143,6 +149,13 @@ fn main() -> Result<()> {
             )
         })?;
         sources = sources.with_additions(additions);
+    }
+    if options.omissions.is_file() {
+        let text = std::fs::read_to_string(&options.omissions)
+            .with_context(|| format!("reading {}", options.omissions.display()))?;
+        let omissions = Omissions::from_toml(&text)
+            .with_context(|| format!("{} is not an omissions file", options.omissions.display()))?;
+        sources = sources.with_omissions(omissions);
     }
     let output = OutputCrate::new(&options.output_dir).with_manifest(&options.manifest);
     let generation = sources.generate(&output)?;

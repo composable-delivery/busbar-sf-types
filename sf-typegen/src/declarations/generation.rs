@@ -10,8 +10,8 @@ use super::overlays;
 use super::resolution::Program;
 use super::{
     AdditionsError, DeclarationSources, DocumentType, FieldDescriptor, FieldTarget,
-    ModuleDescriptor, OutputCrate, SharedRustName, TypeDescriptor, TypeKind, TypePath,
-    UnparsedChild, UnresolvedField,
+    ModuleDescriptor, OmissionsError, OutputCrate, SharedRustName, TypeDescriptor, TypeKind,
+    TypePath, UnparsedChild, UnresolvedField,
 };
 use crate::sobjects::declared_record::DeclaredRecord;
 use crate::sobjects::{DescribeSObject, SObjectApi};
@@ -552,6 +552,9 @@ pub enum GenerationError {
     /// The schema additions do not apply to the declarations.
     #[error(transparent)]
     Additions(#[from] AdditionsError),
+    /// The omissions do not apply to the declarations and the additions.
+    #[error(transparent)]
+    Omissions(#[from] OmissionsError),
     /// The features of one strongly connected component would merge into a feature whose name
     /// is longer than [`MAX_MERGED_FEATURE_NAME_LEN`] characters.
     #[error(

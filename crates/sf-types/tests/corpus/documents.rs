@@ -28,8 +28,8 @@ const EXPECTED_ACCEPTED: &[(&str, usize, usize)] = &[
 /// `(corpus, accepted, refused, unknown type)` of the typed read of every file whose text has
 /// a root element, through [`read_component`].
 const EXPECTED_TYPED: &[(&str, usize, usize, usize)] = &[
-    ("npsp-source", 9614, 10, 27),
-    ("npsp-mdapi", 790, 1, 0),
+    ("npsp-source", 9623, 10, 18),
+    ("npsp-mdapi", 791, 0, 0),
     ("sdr", 599, 0, 87),
 ];
 

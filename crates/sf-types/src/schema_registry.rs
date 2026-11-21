@@ -11833,6 +11833,24 @@ pub fn schema_for_type(type_name: &str) -> Option<serde_json::Value> {
                 )
                 .ok()
         }
+        #[cfg(feature = "features")]
+        "FeatureParameterDate" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::features::FeatureParameterDate
+                    ),
+                )
+                .ok()
+        }
+        #[cfg(feature = "features")]
+        "FeatureParameterInteger" => {
+            serde_json::to_value(
+                    schemars::schema_for!(
+                        crate ::metadata::features::FeatureParameterInteger
+                    ),
+                )
+                .ok()
+        }
         #[cfg(feature = "feed")]
         "FeedFilterCriterion" => {
             serde_json::to_value(

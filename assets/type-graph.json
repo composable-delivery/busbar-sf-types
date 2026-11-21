@@ -1389,6 +1389,8 @@
     "ExtlIdentityProviderParmType": "external_apps",
     "ExtractorType": "uncategorized",
     "FeatureInputType": "features",
+    "FeatureParameterDate": "features",
+    "FeatureParameterInteger": "features",
     "FeedFilterCriterion": "feed",
     "FeedItemDisplayFormat": "feed",
     "FeedItemSettings": "settings",
@@ -26120,6 +26122,16 @@
       "target": "ExtlClntAppSamlSubjectType"
     },
     {
+      "relationship": "Extends",
+      "source": "FeatureParameterDate",
+      "target": "Metadata"
+    },
+    {
+      "relationship": "Extends",
+      "source": "FeatureParameterInteger",
+      "target": "Metadata"
+    },
+    {
       "relationship": "Contains",
       "source": "FeedFilterCriterion",
       "target": "FeedItemType"
@@ -26508,6 +26520,11 @@
       "relationship": "Contains",
       "source": "FlexiPageRegion",
       "target": "FlexiPageRegionType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "FlexiPageRegion",
+      "target": "ComponentInstance"
     },
     {
       "relationship": "Contains",
@@ -38862,6 +38879,8 @@
     "ExtlIdentityProviderParmType",
     "ExtractorType",
     "FeatureInputType",
+    "FeatureParameterDate",
+    "FeatureParameterInteger",
     "FeedFilterCriterion",
     "FeedItemDisplayFormat",
     "FeedItemSettings",
