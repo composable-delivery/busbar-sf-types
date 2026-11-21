@@ -12,6 +12,7 @@ pub mod cross_category;
 pub mod date_or_timestamp;
 pub mod descriptor;
 mod descriptor_table;
+pub mod document;
 #[cfg(feature = "dyn-component")]
 pub mod dyn_component;
 pub mod empty_element;

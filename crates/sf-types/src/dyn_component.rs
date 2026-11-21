@@ -4,6 +4,9 @@
 //! type's name is known, as text, [`parse_component`] parses the document into the generated
 //! type of that name and returns it as a [`DynComponent`].
 //!
+//! [`read_component`] reads a [`Document`] as the type that a string names, and
+//! [`update_component`] writes a [`DynComponent`] back into a [`Document`].
+//!
 //! This module is behind the `dyn-component` Cargo feature, because it instantiates a
 //! deserializer for every enabled component type. A name is looked up among the types whose
 //! own feature is enabled; the name of a type whose feature is off is [`UnknownType`] like any
@@ -43,10 +46,8 @@
 mod parser;
 
 use crate::component::MetadataType;
-use crate::descriptor::document::check_root;
-use crate::descriptor::{
-    undeclared_elements, Described, Document, TypeDescriptor, UndeclaredElement,
-};
+use crate::descriptor::{undeclared_elements, Described, TypeDescriptor, UndeclaredElement};
+use crate::document::{check_root, Document, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use std::any::Any;
 use std::fmt;
@@ -201,7 +202,7 @@ impl From<XmlError> for ParseComponentError {
 /// This is [`XmlSerializable::from_metadata_xml`] for the named type: an element the type does
 /// not declare is ignored. [`parse_component_strict`] reports such an element instead.
 ///
-/// The text is scanned once, under [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT), and
+/// The text is scanned once, under [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), and
 /// then deserialized; the scan also checks the root element and what follows it, as
 /// [`XmlSerializable::from_metadata_xml`] does. Both parse functions read the whole document
 /// under the same limits.
@@ -211,7 +212,7 @@ impl From<XmlError> for ParseComponentError {
 /// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
 /// and [`ParseComponentError::Xml`] when the document is not valid for the type, has a root
 /// element of another name, or passes a bound of
-/// [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT).
+/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT).
 pub fn parse_component(
     type_name: &str,
     xml: &str,
@@ -247,7 +248,7 @@ pub fn read_component(
 /// `type_name`, after checking that the document declares nothing the type lacks.
 ///
 /// The check is [`undeclared_elements`] with the type's descriptor, which scans the whole text
-/// once under [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT); the document is
+/// once under [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the document is
 /// deserialized only when the check finds nothing. A document whose root element has another
 /// name is reported as undeclared.
 ///
@@ -266,4 +267,45 @@ pub fn parse_component_strict(
         return Err(ParseComponentError::Undeclared(undeclared));
     }
     Ok((parser.parse)(xml)?)
+}
+
+/// Writes `component` into `document`, changing only what differs from what the type of
+/// `component` reads from the document now.
+///
+/// This is [`Document::update`] for a component whose type is known only at run time: the
+/// document is read as the component's type with [`read_component`], and the difference
+/// between that value and `component`, both serialized, is applied to the document.
+///
+/// # Errors
+///
+/// Returns [`UpdateError::RootMismatch`] when the local name of the document's root element
+/// is not the component type's, [`UpdateError::UnknownType`] when no enabled component type
+/// is the component's, [`UpdateError::Read`] when the document does not read as the type,
+/// [`UpdateError::Serialize`] when a value does not serialize, and
+/// [`UpdateError::Serialized`] when the serialized component is not a document this crate
+/// reads. The document is unchanged when an error is returned.
+pub fn update_component(
+    document: &mut Document,
+    component: &dyn DynComponent,
+) -> Result<(), UpdateError> {
+    let new = component
+        .to_metadata_xml()
+        .map_err(UpdateError::Serialize)?;
+    let root = Document::parse(&new)
+        .map_err(UpdateError::Serialized)?
+        .root_local_name()
+        .to_owned();
+    if document.root_local_name() != root {
+        return Err(UpdateError::RootMismatch { expected: root });
+    }
+    let current = match read_component(&root, document) {
+        Ok(current) => current,
+        Err(ParseComponentError::UnknownType) => return Err(UpdateError::UnknownType),
+        Err(ParseComponentError::Xml(error)) => return Err(UpdateError::Read(error)),
+        Err(other) => {
+            return Err(UpdateError::Read(XmlError::Deserialize(other.to_string())));
+        }
+    };
+    let base = current.to_metadata_xml().map_err(UpdateError::Serialize)?;
+    document.update_with(&base, &new)
 }

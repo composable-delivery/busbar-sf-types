@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use busbar_sf_types::descriptor::{Document, DocumentError};
+use busbar_sf_types::document::{Document, DocumentError};
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, read_component, DynComponent, ParseComponentError,
 };
@@ -65,7 +65,7 @@ type NotUtf8 = (&'static str, String);
 
 /// Every file of every corpus, split into the files that are UTF-8 text and the files that
 /// are not.
-fn texts() -> (Vec<Text>, Vec<NotUtf8>) {
+pub(super) fn texts() -> (Vec<Text>, Vec<NotUtf8>) {
     let root = Path::new(FIXTURES);
     let mut texts = Vec::new();
     let mut not_utf8 = Vec::new();

@@ -4,27 +4,33 @@
 //! order of the elements, the attributes of the root, comments, empty elements or the form of
 //! the text. A [`Document`] keeps every token of the text as written, so
 //! [`to_xml`](Document::to_xml) returns the text that was parsed, and
-//! [`read`](Document::read) reads a generated struct from it.
+//! [`read`](Document::read) reads a generated struct from it. [`update`](Document::update)
+//! writes a changed struct back into the document and leaves what the change does not touch as
+//! it was.
 //!
 //! The text is read under [`Limits`], which bound its size, depth, names, attributes and
 //! nodes. [`DocumentError`] says which bound a text passed, or that it is not a document this
-//! crate reads.
+//! crate reads. [`UpdateError`] says why an update was refused.
 //!
 //! # Examples
 //!
 //! ```
 //! # #[cfg(feature = "apex")] {
-//! use busbar_sf_types::descriptor::Document;
+//! use busbar_sf_types::document::Document;
 //! use busbar_sf_types::metadata::apex::ApexClass;
 //!
 //! let xml = "<?xml version=\"1.0\"?>\n<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
 //!     <status>Active</status>\n    <apiVersion>66.0</apiVersion>\n</ApexClass>\n";
 //!
-//! let document = Document::parse(xml)?;
+//! let mut document = Document::parse(xml)?;
 //! assert_eq!(document.root_name(), "ApexClass");
 //! assert_eq!(document.to_xml(), xml);
-//! let class: ApexClass = document.read()?;
+//! let mut class: ApexClass = document.read()?;
 //! assert_eq!(class.api_version, "66.0".parse().expect("a decimal"));
+//!
+//! class.api_version = "67.0".parse().expect("a decimal");
+//! document.update(&class)?;
+//! assert_eq!(document.to_xml(), xml.replace("66.0", "67.0"));
 //! # }
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
@@ -33,16 +39,17 @@ mod error;
 mod limits;
 mod node;
 mod scan;
-#[cfg(test)]
-mod tests;
+mod update;
+mod update_error;
 
 pub use error::DocumentError;
 pub use limits::Limits;
+pub use update_error::UpdateError;
 
 pub(crate) use scan::{scan, Sink, Token};
 
 use crate::component::MetadataType;
-use crate::traits::{deserialize_unchecked, XmlError};
+use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use node::{Builder, Kind, Node, NodeId};
 
 /// A metadata document held as a lossless tree of its XML.
@@ -54,7 +61,8 @@ use node::{Builder, Kind, Node, NodeId};
 ///
 /// [`parse`](Self::parse) builds one in a single pass over the text and checks [`Limits`] on
 /// the way. The tree is held in a flat list, so a deep document costs heap and no call stack,
-/// in [`parse`](Self::parse), [`to_xml`](Self::to_xml), `Drop`, `Clone` and `Debug` alike.
+/// in [`parse`](Self::parse), [`to_xml`](Self::to_xml), [`update`](Self::update), `Drop`,
+/// `Clone` and `Debug` alike.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Document {
     /// Whether the text starts with a UTF-8 byte-order mark.
@@ -103,6 +111,8 @@ impl Document {
     }
 
     /// Returns the text of the document, identical byte for byte to the text parsed.
+    ///
+    /// After an [`update`](Self::update) it is the text parsed with the update applied.
     #[must_use]
     pub fn to_xml(&self) -> String {
         enum Step {
@@ -171,6 +181,65 @@ impl Document {
     /// valid for `T`.
     pub fn read<T: MetadataType>(&self) -> Result<T, XmlError> {
         self.read_as(T::XML_ROOT_ELEMENT, deserialize_unchecked::<T>)
+    }
+
+    /// Writes `value` into the document, changing only what differs from what `T` reads from
+    /// the document now.
+    ///
+    /// The document as `T` reads it is serialized, the value is serialized, and the difference
+    /// between the two texts is applied to the document. An element whose value is unchanged
+    /// keeps its place, comments, attributes, form (`<a/>` or `<a></a>`) and text as written,
+    /// and so do the elements `T` does not declare. A scalar changes the text of its element;
+    /// a list item is added or removed with the whitespace that precedes it; a new element is
+    /// inserted after the element that precedes it in the order of the serialized value, with
+    /// the indentation and newline style of its neighbours. The name and attributes of the
+    /// root element are kept, except that a namespace declaration is added to it when a
+    /// changed element uses a prefix that the root does not declare.
+    ///
+    /// Updating a document with the value it reads leaves [`to_xml`](Self::to_xml) unchanged,
+    /// and updating it twice with one value is the same as updating it once. The document is
+    /// unchanged when the call returns an error.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # #[cfg(feature = "apex")] {
+    /// use busbar_sf_types::document::Document;
+    /// use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
+    ///
+    /// let mut document = Document::parse(
+    ///     "<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
+    ///      \t<!-- kept -->\n\t<status>Active</status>\n\t<apiVersion>66.0</apiVersion>\n</ApexClass>\n",
+    /// )?;
+    /// let mut class: ApexClass = document.read()?;
+    /// class.status = ApexCodeUnitStatus::Deleted;
+    /// document.update(&class)?;
+    /// assert_eq!(
+    ///     document.to_xml(),
+    ///     "<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
+    ///      \t<!-- kept -->\n\t<status>Deleted</status>\n\t<apiVersion>66.0</apiVersion>\n</ApexClass>\n",
+    /// );
+    /// # }
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// Returns [`UpdateError::RootMismatch`] when the local name of the root element is not
+    /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), [`UpdateError::Read`] when
+    /// the document does not read as `T`, [`UpdateError::Serialize`] when a value does not
+    /// serialize, and [`UpdateError::Serialized`] when the serialized text is not a document
+    /// this crate reads.
+    pub fn update<T: MetadataType>(&mut self, value: &T) -> Result<(), UpdateError> {
+        if self.root_local_name() != T::XML_ROOT_ELEMENT {
+            return Err(UpdateError::RootMismatch {
+                expected: T::XML_ROOT_ELEMENT.to_owned(),
+            });
+        }
+        let current: T = self.read().map_err(UpdateError::Read)?;
+        let base = current.to_metadata_xml().map_err(UpdateError::Serialize)?;
+        let new = value.to_metadata_xml().map_err(UpdateError::Serialize)?;
+        self.update_with(&base, &new)
     }
 
     /// Reads the document with `read` after checking that the local name of the root element

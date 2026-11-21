@@ -1,8 +1,8 @@
 //! [`undeclared_elements`], which finds what a metadata document holds that a type does not
 //! declare.
 
-use super::document::{scan, Sink, Token};
-use super::{catalog, FieldDescriptor, FieldTarget, Limits, Multiplicity, TypeDescriptor};
+use super::{catalog, FieldDescriptor, FieldTarget, Multiplicity, TypeDescriptor};
+use crate::document::{scan, Limits, Sink, Token};
 use crate::traits::XmlError;
 use quick_xml::events::BytesStart;
 

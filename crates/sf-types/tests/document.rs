@@ -1,6 +1,6 @@
-//! Unit tests of [`Document`]: what [`Document::to_xml`] preserves, each limit, and each refusal.
+//! Tests of [`Document`]: what [`Document::to_xml`] preserves, each limit, and each refusal.
 
-use super::*;
+use busbar_sf_types::document::{Document, DocumentError, Limits};
 
 fn round_trip(xml: &str) {
     let document = Document::parse(xml).unwrap_or_else(|error| panic!("{xml:?}: {error}"));

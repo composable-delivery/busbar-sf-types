@@ -3,7 +3,7 @@
 //! These traits can be used as bounds in API client generics to enable
 //! type-safe metadata operations.
 
-use crate::descriptor::document::check_root;
+use crate::document::check_root;
 use serde::{de::DeserializeOwned, Serialize};
 use std::num::NonZeroUsize;
 
@@ -97,16 +97,16 @@ pub trait XmlSerializable: MetadataType {
     /// [`SEPARATED_LIST_MAX_EVENTS`].
     ///
     /// The text is scanned once, without building a tree, under
-    /// [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT); the scan also checks that the
+    /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the scan also checks that the
     /// local name of the root element is
     /// [`XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT) and that only whitespace, comments
     /// and processing instructions follow the root.
-    /// [`Document`](crate::descriptor::Document) is the lossless tree of the same text.
+    /// [`Document`](crate::document::Document) is the lossless tree of the same text.
     ///
     /// # Errors
     ///
     /// Returns [`XmlError::Deserialize`] when the document is not well-formed, passes a bound
-    /// of [`Limits::DEFAULT`](crate::descriptor::Limits::DEFAULT), has a root element of
+    /// of [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), has a root element of
     /// another name, has other content after the
     /// root element, is not valid for the type, or has more than
     /// [`SEPARATED_LIST_MAX_EVENTS`] events between two items of one list. The message of a

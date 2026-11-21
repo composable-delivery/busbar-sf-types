@@ -34,6 +34,7 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "component",
     "date_or_timestamp",
     "descriptor",
+    "document",
     "dyn_component",
     "empty_element",
     "enum_list",

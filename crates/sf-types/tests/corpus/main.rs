@@ -17,6 +17,7 @@ mod analysis;
 mod documents;
 mod elements;
 mod tables;
+mod updates;
 
 use analysis::{Analysis, Strict, ANALYSES};
 use tables::{

@@ -20,7 +20,7 @@ use crate::descriptor::{UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN};
 /// # Examples
 ///
 /// ```
-/// use busbar_sf_types::descriptor::{Document, Limits};
+/// use busbar_sf_types::document::{Document, Limits};
 ///
 /// let limits = Limits { max_depth: 2, ..Limits::DEFAULT };
 /// assert!(Document::parse_within("<a><b/></a>", &limits).is_ok());

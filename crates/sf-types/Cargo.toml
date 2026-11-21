@@ -82,6 +82,10 @@ name = "dyn_component"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "document_update"
+required-features = ["full", "dyn-component"]
+
+[[test]]
 name = "empty_elements"
 required-features = ["full", "dyn-component"]
 
