@@ -2,7 +2,9 @@
 use std::collections::BTreeMap;
 use std::fmt::Debug;
 
-use crate::analysis::{Fidelity, Strict, ANALYSES, CORPORA};
+use crate::analysis::{Fidelity, Strict, ANALYSES};
+use crate::corpus_files::CORPORA;
+use crate::elements::Cause;
 
 /// `(corpus, root element, reason, count)`.
 pub type RefusedRow = (String, String, String, usize);
@@ -64,7 +66,49 @@ pub fn fidelity_counts() -> Vec<(String, [usize; 5])> {
         .collect()
 }
 
-/// `(corpus, root element, count)` of the documents whose leaves differ after a write.
+/// For each corpus and [`Cause`], the number of written documents that differ from their
+/// original in that way, most frequent first.
+pub fn cause_counts() -> Vec<(String, Cause, usize)> {
+    let mut counts: BTreeMap<(String, Cause), usize> = BTreeMap::new();
+    for analysis in ANALYSES.iter() {
+        for cause in &analysis.causes {
+            *counts
+                .entry((analysis.corpus.to_owned(), cause.clone()))
+                .or_default() += 1;
+        }
+    }
+    let mut rows: Vec<_> = counts
+        .into_iter()
+        .map(|((corpus, cause), count)| (corpus, cause, count))
+        .collect();
+    rows.sort_by(|a, b| a.0.cmp(&b.0).then(b.2.cmp(&a.2)));
+    rows
+}
+
+/// For each corpus, the number of differing documents whose only cause is a change of leaf
+/// whitespace.
+pub fn whitespace_only_counts() -> Vec<(String, usize)> {
+    CORPORA
+        .iter()
+        .map(|(corpus, _)| {
+            let count = ANALYSES
+                .iter()
+                .filter(|analysis| analysis.corpus == *corpus)
+                .filter(|analysis| {
+                    !analysis.causes.is_empty()
+                        && analysis
+                            .causes
+                            .iter()
+                            .all(|cause| matches!(cause, Cause::LeafWhitespaceChanged { .. }))
+                })
+                .count();
+            ((*corpus).to_owned(), count)
+        })
+        .collect()
+}
+
+/// `(corpus, root element, count)` of the documents whose elements, attributes or leaf text
+/// differ after a write.
 pub fn differing_rows() -> Vec<(String, String, usize)> {
     let mut counts: BTreeMap<(String, String), usize> = BTreeMap::new();
     for analysis in ANALYSES.iter() {

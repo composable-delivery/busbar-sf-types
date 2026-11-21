@@ -1,24 +1,15 @@
 //! Reads every fixture document once and records how the parsers treat it.
 use std::error::Error;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::LazyLock;
 
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, ParseComponentError,
 };
 
-use crate::leaves::{leaves, root_name};
-
-/// The directory that holds the corpora.
-pub const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures");
-
-/// Each corpus name with its directory below [`FIXTURES`].
-pub const CORPORA: [(&str, &str); 3] = [
-    ("npsp-source", "npsp/force-app"),
-    ("npsp-mdapi", "npsp/unpackaged"),
-    ("sdr", "source-deploy-retrieve/sampleProjects"),
-];
+use crate::corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
+use crate::elements::{causes, elements, Cause};
 
 /// Why strict parsing did not produce a component.
 pub struct Refusal {
@@ -34,20 +25,32 @@ pub enum Strict {
     Refused(Refusal),
 }
 
-/// What writing a strictly parsed document back did to its leaves.
+/// What writing a strictly parsed document back did to its elements, their attributes and the
+/// text of their leaves.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Fidelity {
+    /// The same elements in the same order.
     Same,
+    /// The same elements in another order.
     Reordered,
+    /// An element, an attribute or a leaf's text differs: a known loss.
     Differs,
+    /// The document could not be written.
     WriteFailed,
+    /// The original or the written document could not be read.
     Unreadable,
 }
 
 impl Fidelity {
     /// The position of this class in a per-corpus count row.
     pub fn index(self) -> usize {
-        self as usize
+        match self {
+            Fidelity::Same => 0,
+            Fidelity::Reordered => 1,
+            Fidelity::Differs => 2,
+            Fidelity::WriteFailed => 3,
+            Fidelity::Unreadable => 4,
+        }
     }
 }
 
@@ -63,6 +66,8 @@ pub struct Analysis {
     pub lenient_failure: Option<String>,
     /// For a strictly parsed document.
     pub fidelity: Option<Fidelity>,
+    /// For a document whose fidelity is [`Fidelity::Differs`]: how it differs.
+    pub causes: Vec<Cause>,
 }
 
 /// The analysis of every document of every corpus.
@@ -70,10 +75,7 @@ pub static ANALYSES: LazyLock<Vec<Analysis>> = LazyLock::new(|| {
     let root = Path::new(FIXTURES);
     let mut analyses = Vec::new();
     for (corpus, directory) in CORPORA {
-        let mut files = Vec::new();
-        collect_files(&root.join(directory), &mut files);
-        files.sort();
-        for file in files {
+        for file in corpus_files(&root.join(directory)) {
             let relative = file
                 .strip_prefix(root)
                 .expect("a corpus file lies below the fixtures directory");
@@ -83,18 +85,6 @@ pub static ANALYSES: LazyLock<Vec<Analysis>> = LazyLock::new(|| {
     }
     analyses
 });
-
-fn collect_files(directory: &Path, out: &mut Vec<PathBuf>) {
-    let entries = fs::read_dir(directory).expect("a corpus directory is readable");
-    for entry in entries {
-        let path = entry.expect("a directory entry is readable").path();
-        if path.is_dir() {
-            collect_files(&path, out);
-        } else {
-            out.push(path);
-        }
-    }
-}
 
 fn source_chain(error: &dyn Error) -> Vec<String> {
     let mut chain = Vec::new();
@@ -121,6 +111,7 @@ fn analyze(corpus: &'static str, path: String, bytes: &[u8]) -> Analysis {
         strict: Strict::Parsed,
         lenient_failure: None,
         fidelity: None,
+        causes: Vec::new(),
     };
     let Ok(text) = std::str::from_utf8(bytes) else {
         analysis.strict = unclassified("not UTF-8");
@@ -133,7 +124,9 @@ fn analyze(corpus: &'static str, path: String, bytes: &[u8]) -> Analysis {
     analysis.root = root.clone();
     match parse_component_strict(&root, text) {
         Ok(component) => {
-            analysis.fidelity = Some(fidelity(text, component.to_metadata_xml()));
+            let (class, differences) = fidelity(text, component.to_metadata_xml());
+            analysis.fidelity = Some(class);
+            analysis.causes = differences;
         }
         Err(error) => {
             let (reason, undeclared) = match &error {
@@ -167,22 +160,25 @@ fn analyze(corpus: &'static str, path: String, bytes: &[u8]) -> Analysis {
     analysis
 }
 
-fn fidelity<E>(original: &str, written: Result<String, E>) -> Fidelity {
+/// Classifies the written document against the original; the causes are listed only for
+/// [`Fidelity::Differs`].
+fn fidelity<E>(original: &str, written: Result<String, E>) -> (Fidelity, Vec<Cause>) {
     let Ok(written) = written else {
-        return Fidelity::WriteFailed;
+        return (Fidelity::WriteFailed, Vec::new());
     };
-    let (Some(before), Some(after)) = (leaves(original), leaves(&written)) else {
-        return Fidelity::Unreadable;
+    let (Some(before), Some(after)) = (elements(original), elements(&written)) else {
+        return (Fidelity::Unreadable, Vec::new());
     };
     if before == after {
-        return Fidelity::Same;
+        return (Fidelity::Same, Vec::new());
     }
+    let differences = causes(&before, &after);
     let (mut before, mut after) = (before, after);
     before.sort();
     after.sort();
     if before == after {
-        Fidelity::Reordered
+        (Fidelity::Reordered, Vec::new())
     } else {
-        Fidelity::Differs
+        (Fidelity::Differs, differences)
     }
 }

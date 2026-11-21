@@ -2,24 +2,37 @@
 //! repositories that parse strictly.
 //!
 //! Each corpus is one Criterion group whose throughput is the total bytes of its documents;
-//! every iteration covers the whole set.
+//! every iteration covers the whole set. The documents are the ones the `corpus` test pins as
+//! parsing strictly: the benchmark panics when the number that parse differs from the pinned
+//! number, so what it measures cannot change without notice, and it prints the number of
+//! documents and bytes of each group.
+//!
+//! | Function | Measures |
+//! |---|---|
+//! | `read_events` | the XML reader alone, with no typed parse |
+//! | `scan_and_parse_lenient` | [`parse_component`]: the scan for undeclared elements, then the typed parse |
+//! | `scan_and_parse_strict` | [`parse_component_strict`]: the same scan and parse, refusing a document with an undeclared element |
+//! | `write` | [`DynComponent::to_metadata_xml`] |
+//!
+//! Neither parse function can be called without the scan, so no function measures the typed
+//! parse alone.
 use std::fs;
 use std::hint::black_box;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
 use criterion::{criterion_group, criterion_main, Criterion, Throughput};
 use quick_xml::events::Event;
 use quick_xml::Reader;
 
-const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures");
+#[path = "../tests/corpus_files/mod.rs"]
+mod corpus_files;
 
-/// Each corpus name with its directory below [`FIXTURES`].
-const CORPORA: [(&str, &str); 3] = [
-    ("npsp-source", "npsp/force-app"),
-    ("npsp-mdapi", "npsp/unpackaged"),
-    ("sdr", "source-deploy-retrieve/sampleProjects"),
-];
+use corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
+
+/// The number of documents of each corpus that parse strictly, as pinned by the `corpus` test.
+const PARSING_DOCUMENTS: [(&str, usize); 3] =
+    [("npsp-source", 9613), ("npsp-mdapi", 773), ("sdr", 572)];
 
 /// A document that parses strictly: its root element name and text.
 struct Document {
@@ -27,45 +40,34 @@ struct Document {
     xml: String,
 }
 
-fn collect_files(directory: &Path, out: &mut Vec<PathBuf>) {
-    let entries = fs::read_dir(directory).expect("a corpus directory is readable");
-    for entry in entries {
-        let path = entry.expect("a directory entry is readable").path();
-        if path.is_dir() {
-            collect_files(&path, out);
-        } else {
-            out.push(path);
+/// Loads the documents of the corpus `name` in `directory` that parse strictly, in path order.
+///
+/// # Panics
+///
+/// Panics when a file is not readable text, when a file has no root element, or when the number
+/// of documents that parse strictly is not the pinned number.
+fn load(name: &str, directory: &str) -> Vec<Document> {
+    let mut documents = Vec::new();
+    for file in corpus_files(&Path::new(FIXTURES).join(directory)) {
+        let xml = fs::read_to_string(&file)
+            .unwrap_or_else(|error| panic!("{} is not readable text: {error}", file.display()));
+        let type_name =
+            root_name(&xml).unwrap_or_else(|| panic!("{} has no root element", file.display()));
+        if parse_component_strict(&type_name, &xml).is_ok() {
+            documents.push(Document { type_name, xml });
         }
     }
-}
-
-fn root_name(xml: &str) -> Option<String> {
-    let mut reader = Reader::from_str(xml);
-    loop {
-        match reader.read_event().ok()? {
-            Event::Start(start) | Event::Empty(start) => {
-                return String::from_utf8(start.local_name().into_inner().to_vec()).ok();
-            }
-            Event::Eof => return None,
-            _ => {}
-        }
-    }
-}
-
-/// Loads the documents of `directory` that parse strictly, in path order.
-fn load(directory: &str) -> Vec<Document> {
-    let mut files = Vec::new();
-    collect_files(&Path::new(FIXTURES).join(directory), &mut files);
-    files.sort();
-    files
+    let pinned = PARSING_DOCUMENTS
         .iter()
-        .filter_map(|file| {
-            let xml = fs::read_to_string(file).ok()?;
-            let type_name = root_name(&xml)?;
-            parse_component_strict(&type_name, &xml).ok()?;
-            Some(Document { type_name, xml })
-        })
-        .collect()
+        .find(|(corpus, _)| *corpus == name)
+        .map(|&(_, count)| count)
+        .unwrap_or_else(|| panic!("no pinned document count for the corpus {name}"));
+    assert_eq!(
+        documents.len(),
+        pinned,
+        "the documents of {name} that parse strictly are not the pinned number"
+    );
+    documents
 }
 
 fn read_to_end(xml: &str) {
@@ -85,8 +87,9 @@ fn read_to_end(xml: &str) {
 
 fn corpus(criterion: &mut Criterion) {
     for (name, directory) in CORPORA {
-        let documents = load(directory);
+        let documents = load(name, directory);
         let bytes: usize = documents.iter().map(|document| document.xml.len()).sum();
+        println!("{name}: {} documents, {bytes} bytes", documents.len());
         let components: Vec<Box<dyn DynComponent>> = documents
             .iter()
             .map(|document| {
@@ -105,7 +108,7 @@ fn corpus(criterion: &mut Criterion) {
                 }
             });
         });
-        group.bench_function("parse", |bencher| {
+        group.bench_function("scan_and_parse_lenient", |bencher| {
             bencher.iter(|| {
                 for document in &documents {
                     black_box(parse_component(
@@ -116,7 +119,7 @@ fn corpus(criterion: &mut Criterion) {
                 }
             });
         });
-        group.bench_function("parse_strict", |bencher| {
+        group.bench_function("scan_and_parse_strict", |bencher| {
             bencher.iter(|| {
                 for document in &documents {
                     black_box(parse_component_strict(
@@ -135,7 +138,6 @@ fn corpus(criterion: &mut Criterion) {
             });
         });
         group.finish();
-        println!("{name}: {} documents, {bytes} bytes", documents.len());
     }
 }
 
