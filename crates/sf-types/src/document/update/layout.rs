@@ -9,8 +9,8 @@ const FALLBACK_UNIT: &str = "    ";
 /// indentation, and an insert uses [`FALLBACK_UNIT`].
 const MAX_UNIT: usize = 16;
 
-/// The most bytes of the whitespace before a neighbour that an insert copies: the last line,
-/// without the lines before it.
+/// The most bytes of the whitespace before a neighbour that are kept to take a layout from: the
+/// last line, without the lines before it. Whitespace that gives no layout is not copied.
 const MAX_COPIED_LINE: usize = 4096;
 
 /// The last line of the run of whitespace `ws`: from its last line ending, or all of it when it

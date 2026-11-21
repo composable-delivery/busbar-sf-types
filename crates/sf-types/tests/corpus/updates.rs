@@ -50,6 +50,9 @@ use crate::documents::texts;
 /// the result; the undeclared elements of the documents that P5 looked for in the result; the
 /// pairs for which P6 compared the text byte for byte; the injected undeclared elements and
 /// comments looked for in the result of an update that kept the element holding them.
+///
+/// The count of undeclared elements checked is 0 for every set because no fixture holds an
+/// undeclared element. The injected-element pass is what exercises that property.
 const EXPECTED_TESTED: &[(&str, [usize; 8])] = &[
     ("npsp-mdapi", [791, 779, 761, 11, 0, 336, 519, 519]),
     ("npsp-source", [9648, 9636, 8686, 1226, 0, 6059, 8734, 8734]),

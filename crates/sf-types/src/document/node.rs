@@ -39,6 +39,20 @@ pub(super) enum Kind {
     Declaration(String),
 }
 
+impl Kind {
+    /// The length in bytes of the text of the token, tags included.
+    pub(super) fn text_len(&self) -> usize {
+        match self {
+            Self::Element { open, close, .. } => open.len() + close.as_ref().map_or(0, String::len),
+            Self::Text(raw)
+            | Self::CData(raw)
+            | Self::Comment(raw)
+            | Self::ProcessingInstruction(raw)
+            | Self::Declaration(raw) => raw.len(),
+        }
+    }
+}
+
 impl Node {
     /// Returns the name of an element as written, with its prefix; empty for any other kind.
     pub(super) fn name(&self) -> &str {

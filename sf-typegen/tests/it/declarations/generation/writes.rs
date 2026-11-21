@@ -463,6 +463,24 @@ fn a_formatter_that_fails_for_one_file_names_it_and_nothing_is_written_or_remove
 }
 
 #[test]
+fn a_formatter_that_does_not_keep_the_header_line_is_refused_and_nothing_is_written() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    fs::create_dir_all(src.join("old")).expect("a directory");
+    fs::write(src.join("old").join("mod.rs"), format!("{HEADER}\n")).expect("a stale module");
+    let before = snapshot(dir.path());
+    let error = generate_formatted_into(&OutputCrate::new(&src), |text| {
+        Ok(format!("// formatted\n{text}"))
+    })
+    .expect_err("the formatted text has no header on its first line");
+    let GenerationError::FormattedWithoutHeader { path } = &error else {
+        panic!("not a header error: {error}");
+    };
+    assert!(path.starts_with(&src) && path.extension().is_some_and(|e| e == "rs"));
+    assert_eq!(snapshot(dir.path()), before);
+}
+
+#[test]
 fn the_stale_file_check_recognises_a_formatted_generated_file() {
     let dir = tempfile::tempdir().expect("a temporary output crate");
     let src = dir.path().join("src");

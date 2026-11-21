@@ -56,6 +56,16 @@ impl Limits {
         max_nodes: 4_000_000,
     };
 
+    /// Limits that no text passes, for a scan of text that this crate's own serializer wrote,
+    /// which is read here only to learn which namespaces it uses and must not be refused.
+    pub(crate) const UNBOUNDED: Self = Self {
+        max_input_bytes: usize::MAX,
+        max_depth: usize::MAX,
+        max_name_len: usize::MAX,
+        max_attributes: usize::MAX,
+        max_nodes: usize::MAX,
+    };
+
     /// Returns the most bytes the text may hold.
     #[must_use]
     pub const fn max_input_bytes(&self) -> usize {

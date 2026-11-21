@@ -1,13 +1,12 @@
 //! The attributes of an element: finding them in a start tag, writing and removing one, and
 //! merging the attributes of `base` and `new` into `old`.
 
-use super::namespaces::{track_key_prefix, track_type_prefix};
+use super::namespaces::{Landing, Scopes};
 use super::tree::decode;
 use super::{Merge, Triple};
 use crate::document::node::{Kind, NodeId};
 use crate::document::Document;
 use std::borrow::Cow;
-use std::collections::BTreeSet;
 use std::ops::Range;
 
 /// The identity of an attribute: its key, except that an attribute of the XML Schema instance
@@ -114,6 +113,23 @@ fn with_attribute(open: &str, name_len: usize, key: &str, raw: &str) -> String {
     }
 }
 
+/// Returns `open` with the key `key` of an attribute written as `renamed`, and its value as it
+/// is.
+fn with_key(open: &str, name_len: usize, key: &str, renamed: &str) -> String {
+    let spans = attribute_spans(open, name_len);
+    match spans
+        .iter()
+        .find(|span| open.get(span.key.clone()) == Some(key))
+    {
+        Some(span) => format!(
+            "{}{renamed}{}",
+            open.get(..span.key.start).unwrap_or_default(),
+            open.get(span.key.end..).unwrap_or_default()
+        ),
+        None => open.to_owned(),
+    }
+}
+
 /// Returns `raw` with the quote character `quote` written as a reference.
 fn escape_quote<'r>(raw: &'r str, quote: &str) -> Cow<'r, str> {
     let reference = if quote == "'" { "&apos;" } else { "&quot;" };
@@ -157,10 +173,10 @@ impl Document {
     }
 
     /// The attributes of an element as written, each with its [`AttributeName`], key and raw
-    /// value. `parents` are the parents of the nodes of this document.
+    /// value. `scopes` are the declarations in scope in this document.
     pub(super) fn named_attributes(
         &self,
-        parents: &[Option<NodeId>],
+        scopes: &Scopes,
         id: NodeId,
     ) -> Vec<(AttributeName, String, String)> {
         self.attributes(id)
@@ -168,8 +184,7 @@ impl Document {
             .map(|(key, raw)| {
                 let name = match key.split_once(':') {
                     Some((prefix, local))
-                        if !matches!(prefix, "xmlns" | "xml")
-                            && self.binds_xsi(parents, id, prefix) =>
+                        if !matches!(prefix, "xmlns" | "xml") && scopes.binds_xsi(id, prefix) =>
                     {
                         AttributeName::Xsi(local.to_owned())
                     }
@@ -195,6 +210,15 @@ impl Document {
         !had
     }
 
+    /// Writes the key `key` of an attribute of an element as `renamed`.
+    pub(super) fn rename_attribute(&mut self, id: NodeId, key: &str, renamed: &str) {
+        if let Some(Kind::Element { open, name_len, .. }) =
+            self.nodes.get_mut(id.0).map(|node| &mut node.kind)
+        {
+            *open = with_key(open, *name_len, key, renamed);
+        }
+    }
+
     /// Removes the attribute `key` of an element. Returns whether the element had it.
     pub(super) fn remove_attribute(&mut self, id: NodeId, key: &str) -> bool {
         let Some(Kind::Element { open, name_len, .. }) =
@@ -217,8 +241,8 @@ impl Merge<'_> {
     /// declarations of the root are left to [`declare_prefixes`](Self::declare_prefixes).
     pub(super) fn merge_attributes(&mut self, triple: Triple) {
         let (base_doc, new_doc) = (self.base.doc, self.new.doc);
-        let base_attributes = base_doc.named_attributes(&self.base.parents, triple.base);
-        let new_attributes = new_doc.named_attributes(&self.new.parents, triple.new);
+        let base_attributes = base_doc.named_attributes(&self.base.scopes, triple.base);
+        let new_attributes = new_doc.named_attributes(&self.new.scopes, triple.new);
         let skipped = |key: &str| triple.depth == 0 && is_declaration(key);
         for (name, key, raw) in &new_attributes {
             let unchanged = base_attributes
@@ -244,7 +268,7 @@ impl Merge<'_> {
     /// The key under which `old` has the attribute `name` at the element `id`.
     fn old_attribute(&self, id: NodeId, name: &AttributeName) -> Option<String> {
         self.old
-            .named_attributes(&self.old_parents, id)
+            .named_attributes(&self.old_scopes, id)
             .into_iter()
             .find(|(n, ..)| n == name)
             .map(|(_, key, _)| key)
@@ -254,68 +278,24 @@ impl Merge<'_> {
     /// in `new`, where `new` writes it with the key `key`. An attribute that `old` has keeps
     /// its key. A new attribute of the XML Schema instance namespace takes the prefix `old`
     /// binds to it at the element, and the key of `new` when `old` binds none, in which case
-    /// the declaration of the prefix is added to the root.
+    /// the declaration of the prefix is added to the root. A prefix that the attribute writes
+    /// and that `old` binds to another namespace at the element is a conflict.
     fn write_attribute(&mut self, id: NodeId, name: &AttributeName, (key, raw): (&str, &str)) {
-        let target = match name {
-            AttributeName::Plain(_) => {
-                track_key_prefix(&mut self.prefixes, key);
-                key.to_owned()
-            }
-            AttributeName::Xsi(local) => {
-                if let Some(existing) = self.old_attribute(id, name) {
-                    existing
-                } else if let Some(prefix) = self.old.xsi_prefix(&self.old_parents, id) {
-                    format!("{prefix}:{local}")
-                } else {
-                    // The prefix of `new` is declared on the root, which no declaration of
-                    // the prefix between the root and the element may contradict.
-                    if let Some((prefix, _)) = key.split_once(':') {
-                        if !self
-                            .old
-                            .declarations(&self.old_parents, id, prefix)
-                            .is_empty()
-                        {
-                            self.conflict = true;
-                        }
-                    }
-                    track_key_prefix(&mut self.prefixes, key);
-                    key.to_owned()
-                }
-            }
+        let existing = match name {
+            AttributeName::Xsi(_) => self.old_attribute(id, name),
+            AttributeName::Plain(_) => None,
         };
-        if matches!(name, AttributeName::Xsi(local) if local == "type") {
-            self.track_type_value(id, raw);
-        }
+        let landing = Landing {
+            old: &self.old_scopes,
+            at: id,
+            new: &self.new.scopes,
+            new_root: self.new.doc.root,
+        };
+        let target = self
+            .prefixes
+            .attribute_key(&landing, name, (key, raw), existing);
         if self.old.set_attribute(id, &target, raw) {
             self.accounts.added.attributes += 1;
-        }
-    }
-
-    /// Records the prefix of the qualified name in `raw`, the value of an `xsi:type` attribute
-    /// written at the element `id`. The prefix resolves where it is written: a declaration of
-    /// it between the root and the element that binds another namespace than the root of `new`
-    /// gives is a conflict, one that binds the same namespace needs no declaration on the root.
-    fn track_type_value(&mut self, id: NodeId, raw: &str) {
-        let mut prefixes = BTreeSet::new();
-        track_type_prefix(&mut prefixes, raw);
-        let new_root = self.new.doc.root;
-        for prefix in prefixes {
-            let key = format!("xmlns:{prefix}");
-            let uri = self
-                .new
-                .doc
-                .attributes(new_root)
-                .into_iter()
-                .find(|&(k, _)| k == key)
-                .map(|(_, value)| decode(value).into_owned());
-            let declared = self.old.declarations(&self.old_parents, id, &prefix);
-            match (declared.first(), uri) {
-                (Some(nearest), Some(uri)) if *nearest != uri => self.conflict = true,
-                (Some(_), _) => {}
-                (None, _) => {
-                    self.prefixes.insert(prefix);
-                }
-            }
         }
     }
 
@@ -325,11 +305,11 @@ impl Merge<'_> {
         let base = self
             .base
             .doc
-            .named_attributes(&self.base.parents, triple.base);
-        let new = self.new.doc.named_attributes(&self.new.parents, triple.new);
+            .named_attributes(&self.base.scopes, triple.base);
+        let new = self.new.doc.named_attributes(&self.new.scopes, triple.new);
         let kept: Vec<(String, String)> = self
             .old
-            .named_attributes(&self.old_parents, triple.old)
+            .named_attributes(&self.old_scopes, triple.old)
             .into_iter()
             .filter(|(name, ..)| {
                 !base.iter().any(|(n, ..)| n == name) && !new.iter().any(|(n, ..)| n == name)

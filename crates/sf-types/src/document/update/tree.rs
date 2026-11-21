@@ -2,24 +2,24 @@
 //! changing the content of an element, copying a subtree of another document, and compacting
 //! the node list.
 
-use super::attributes::AttributeName;
 use super::layout::line_ending;
-use super::namespaces::{track_key_prefix, track_type_prefix, with_name_prefix, NamePrefix};
+use super::namespaces::{with_name_prefix, Landing, NamePrefix, Prefixes};
 use super::verify::{not_applied, Accounts};
 use crate::document::node::{Kind, Node, NodeId};
 use crate::document::{Document, UpdateError};
 use quick_xml::escape::unescape;
 use std::borrow::Cow;
-use std::collections::BTreeSet;
 
 /// What copying a subtree of `new` into `old` records and applies.
 pub(super) struct Imports<'m> {
-    /// The namespace prefixes of the attributes copied.
-    pub(super) prefixes: &'m mut BTreeSet<String>,
+    /// The namespace prefixes of the attributes copied, and whether one of them is bound to
+    /// another namespace where the copy lands.
+    pub(super) prefixes: &'m mut Prefixes,
     /// How the names of the elements copied are written.
     pub(super) name_prefix: &'m NamePrefix,
-    /// The parent of each node of the document copied from.
-    pub(super) parents: &'m [Option<NodeId>],
+    /// The element of `old` that the copies are placed in, with the prefix declarations in
+    /// scope in `old` and in the document copied from.
+    pub(super) landing: Landing<'m>,
     /// The content copied is added to `added`, and the content of `old` that copying replaces
     /// is added to `dropped`.
     pub(super) accounts: &'m mut Accounts,
@@ -100,12 +100,14 @@ impl Document {
         self.child_elements(id).next().is_none()
     }
 
-    /// Whether an element has a child that is a comment.
-    pub(super) fn holds_comment(&self, id: NodeId) -> bool {
-        self.nodes[id.0]
-            .children
-            .iter()
-            .any(|&child| matches!(self.nodes[child.0].kind, Kind::Comment(_)))
+    /// Whether an element has a child that is a comment or a processing instruction.
+    pub(super) fn holds_comment_or_instruction(&self, id: NodeId) -> bool {
+        self.nodes[id.0].children.iter().any(|&child| {
+            matches!(
+                self.nodes[child.0].kind,
+                Kind::Comment(_) | Kind::ProcessingInstruction(_)
+            )
+        })
     }
 
     /// The name of an element without its namespace prefix.
@@ -139,19 +141,6 @@ impl Document {
         text.unwrap_or(Cow::Borrowed(""))
     }
 
-    /// The parent of each node, `None` for a node at the top of the document.
-    pub(super) fn parents(&self) -> Vec<Option<NodeId>> {
-        let mut parents = vec![None; self.nodes.len()];
-        for (index, node) in self.nodes.iter().enumerate() {
-            for child in &node.children {
-                if let Some(slot) = parents.get_mut(child.0) {
-                    *slot = Some(NodeId(index));
-                }
-            }
-        }
-        parents
-    }
-
     /// Replaces the content of the element `id` by copies of the content of `source` in
     /// `from`.
     pub(super) fn set_content(
@@ -181,6 +170,10 @@ impl Document {
 
     /// Appends copies of the content of `source` in `from` to the children of the element
     /// `id`.
+    ///
+    /// A run of whitespace that ends the children is removed first when there is content to
+    /// append: the text that follows it would otherwise be read as one run with it, and the
+    /// element would read back with the whitespace in its text.
     pub(super) fn append_content(
         &mut self,
         id: NodeId,
@@ -196,7 +189,15 @@ impl Document {
             return;
         }
         self.expand_empty(id);
-        self.nodes[id.0].children.extend(content);
+        let mut children = std::mem::take(&mut self.nodes[id.0].children);
+        while children
+            .last()
+            .is_some_and(|&last| self.whitespace(last).is_some())
+        {
+            children.pop();
+        }
+        children.extend(content);
+        self.nodes[id.0].children = children;
     }
 
     /// Removes the runs of text, other than whitespace, and the CDATA sections that are
@@ -235,8 +236,15 @@ impl Document {
         }
     }
 
-    /// Adds a node that has no children and no parent yet.
+    /// Whether the merge has added more bytes of text than the limits of the document allow
+    /// the whole text.
+    pub(super) fn over_budget(&self) -> bool {
+        self.added_bytes > self.limits.max_input_bytes()
+    }
+
+    /// Adds a node that has no children and no parent yet, and counts its text as added.
     pub(super) fn push_node(&mut self, kind: Kind) -> NodeId {
+        self.added_bytes = self.added_bytes.saturating_add(kind.text_len());
         let id = NodeId(self.nodes.len());
         self.nodes.push(Node {
             kind,
@@ -256,6 +264,7 @@ impl Document {
     ) -> NodeId {
         let root = NodeId(self.nodes.len());
         let mut pending = vec![(id, None::<NodeId>)];
+        let mut renamed: Vec<(String, String)> = Vec::new();
         while let Some((source, parent)) = pending.pop() {
             let Some(node) = from.nodes.get(source.0) else {
                 continue;
@@ -264,11 +273,16 @@ impl Document {
             match &node.kind {
                 Kind::Element { .. } => {
                     added.elements += 1;
-                    for (name, key, raw) in from.named_attributes(imports.parents, source) {
+                    for (name, key, raw) in from.named_attributes(imports.landing.new, source) {
                         added.attributes += 1;
-                        track_key_prefix(imports.prefixes, &key);
-                        if matches!(name, AttributeName::Xsi(local) if local == "type") {
-                            track_type_prefix(imports.prefixes, &raw);
+                        let written = imports.prefixes.attribute_key(
+                            &imports.landing,
+                            &name,
+                            (&key, &raw),
+                            None,
+                        );
+                        if written != key {
+                            renamed.push((key, written));
                         }
                     }
                 }
@@ -278,6 +292,9 @@ impl Document {
             }
             let kind = with_name_prefix(&node.kind, imports.name_prefix);
             let copy = self.push_node(kind);
+            for (key, written) in renamed.drain(..) {
+                self.rename_attribute(copy, &key, &written);
+            }
             if let Some(parent) = parent {
                 self.nodes[parent.0].children.push(copy);
             }

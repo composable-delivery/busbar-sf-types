@@ -41,6 +41,9 @@ use serde::{Deserialize, Deserializer, Serialize};
 /// and `@xsi:nil` alone would match no attribute. The fields therefore also accept the keys
 /// `@type` and `@nil`, and the XML reader reads an attribute named `type` or `nil`, in any
 /// namespace or none, as `xsi:type` or `xsi:nil`. The writer always writes the `xsi` prefix.
+/// [`Document::update`](crate::document::Document::update) of an element that carries such an
+/// attribute without the instance namespace is refused with
+/// [`UpdateError::NotApplied`](crate::document::UpdateError::NotApplied).
 ///
 /// The struct is `#[non_exhaustive]`: build one with [`new`](Self::new) and the `with_`
 /// methods.

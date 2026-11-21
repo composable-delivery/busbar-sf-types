@@ -33,7 +33,9 @@ use crate::document::{scan, Limits, Sink, Token};
 /// whether the value of an `xsi:type` attribute uses the prefix `xsd`.
 ///
 /// The text is scanned, so the characters of a text value or an attribute value other than
-/// `xsi:type` are not taken for an attribute.
+/// `xsi:type` are not taken for an attribute. It is the serializer's own text and is scanned
+/// under [`Limits::UNBOUNDED`], so that whether a value serializes does not depend on the
+/// [`XsiNamespaces`] of its type.
 fn xsi_use(xml: &str) -> Result<(bool, bool), XmlError> {
     #[derive(Default)]
     struct Use {
@@ -59,7 +61,7 @@ fn xsi_use(xml: &str) -> Result<(bool, bool), XmlError> {
         }
     }
     let mut found = Use::default();
-    scan(xml, &Limits::DEFAULT, &mut found).map_err(|e| XmlError::Serialize(Box::new(e)))?;
+    scan(xml, &Limits::UNBOUNDED, &mut found).map_err(|e| XmlError::Serialize(Box::new(e)))?;
     Ok((found.xsi, found.xsd))
 }
 

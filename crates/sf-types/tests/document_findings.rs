@@ -1,7 +1,7 @@
 //! `from_metadata_xml` and `to_metadata_xml` against hand-written metadata types: the limits,
 //! the root element and the attributes of the root.
 
-use busbar_sf_types::component::MetadataType;
+use busbar_sf_types::component::{MetadataType, XsiNamespaces};
 use busbar_sf_types::descriptor::{
     Described, FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind, TypeDescriptor,
     TypeKind, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
@@ -191,6 +191,53 @@ fn to_metadata_xml_keeps_an_attribute_the_serializer_wrote_on_the_root() {
         "{xml}"
     );
     assert_eq!(Gadget::from_metadata_xml(&xml).expect("reads back"), gadget);
+}
+
+/// Defines a type of elements nested in one another, whose namespaces are declared as
+/// `namespaces` says.
+macro_rules! nested_type {
+    ($name:ident, $namespaces:expr) => {
+        #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+        struct $name {
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            x: Option<Box<$name>>,
+        }
+
+        impl Described for $name {
+            const DESCRIPTOR: &'static TypeDescriptor = &WIDGET_DESCRIPTOR;
+        }
+
+        impl MetadataType for $name {
+            const METADATA_TYPE_NAME: &'static str = stringify!($name);
+            const XSI_NAMESPACES: XsiNamespaces = $namespaces;
+
+            fn api_name(&self) -> Option<&str> {
+                None
+            }
+        }
+
+        impl $name {
+            fn nested(depth: usize) -> Self {
+                (1..depth).fold(Self { x: None }, |inner, _| Self {
+                    x: Some(Box::new(inner)),
+                })
+            }
+        }
+    };
+}
+
+nested_type!(NeverNested, XsiNamespaces::Never);
+nested_type!(WhenUsedNested, XsiNamespaces::WhenUsed);
+nested_type!(AlwaysNested, XsiNamespaces::Always);
+
+#[test]
+fn whether_a_value_serializes_does_not_depend_on_the_namespaces_of_its_type() {
+    // Deeper than a document that is read: the serializer's own text is not read under limits.
+    let depth = UNDECLARED_MAX_DEPTH + 2;
+    assert!(NeverNested::nested(depth).to_metadata_xml().is_ok());
+    assert!(AlwaysNested::nested(depth).to_metadata_xml().is_ok());
+    let written = WhenUsedNested::nested(depth).to_metadata_xml();
+    assert!(written.is_ok(), "{written:?}");
 }
 
 #[test]

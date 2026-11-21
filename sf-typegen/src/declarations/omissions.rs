@@ -113,15 +113,16 @@ pub enum OmissionsError {
         /// The entry.
         entry: String,
     },
-    /// The name of an element or an attribute is not an ASCII XML name without a colon: it does
-    /// not start with an ASCII letter or `_`, or has a character other than ASCII letters and
-    /// digits, `_`, `.` and `-`. Such a name is never matched by the XML reader, or is not
-    /// well-formed XML.
-    #[error("{entry} has the {kind} name `{name}`, which is not an XML name without a colon: it must start with a letter or `_` and hold only letters, digits, `_`, `.` and `-`")]
+    /// The name of an element, an attribute or the root element of a type is not an ASCII XML
+    /// name without a colon: it does not start with an ASCII letter or `_`, has a character
+    /// other than ASCII letters and digits, `_`, `.` and `-`, or begins with `xml` in any letter
+    /// case, which XML reserves, as `xmlns` does. Such a name is never matched by the XML
+    /// reader, is not well-formed XML, or declares a namespace.
+    #[error("{entry} has the {kind} name `{name}`, which is not an XML name without a colon: it must start with a letter or `_`, hold only letters, digits, `_`, `.` and `-`, and not begin with `xml` in any letter case")]
     InvalidXmlName {
         /// The entry.
         entry: String,
-        /// `element` or `attribute`.
+        /// `element`, `attribute` or `root element`.
         kind: &'static str,
         /// The name.
         name: String,
@@ -230,6 +231,8 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
     let mut names = BTreeSet::new();
     for entry in &omissions.types {
         let label = entry.entry();
+        // The name of a type is the name of the root element of a document of the type.
+        check_xml_name(&label, "root element", &entry.name)?;
         if !names.insert(entry.name.as_str()) {
             return Err(OmissionsError::Repeated { entry: label });
         }
@@ -379,15 +382,21 @@ fn check_correction<'e>(
     check_not_repeated_xsi_value(&label, &entry.name, &entry.type_name, entry.list)
 }
 
-/// Refuses a `name` of an element or an attribute, as `kind`, that is not an XML name without a
-/// colon: the first character is an ASCII letter or `_`, and each other one is an ASCII letter
-/// or digit, `_`, `.` or `-`.
+/// Refuses a `name` of an element, an attribute or a root element, as `kind`, that is not an XML
+/// name without a colon: the first character is an ASCII letter or `_`, each other one is an
+/// ASCII letter or digit, `_`, `.` or `-`, and the name does not begin with `xml` in any letter
+/// case, which XML reserves.
 fn check_xml_name(entry: &str, kind: &'static str, name: &str) -> Result<(), OmissionsError> {
     let mut characters = name.chars();
     let starts_well = characters
         .next()
         .is_some_and(|c| c.is_ascii_alphabetic() || c == '_');
-    if starts_well && characters.all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-'))
+    let reserved = name
+        .get(..3)
+        .is_some_and(|start| start.eq_ignore_ascii_case("xml"));
+    if starts_well
+        && !reserved
+        && characters.all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-'))
     {
         Ok(())
     } else {

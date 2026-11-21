@@ -826,6 +826,58 @@ fn an_attribute_or_element_name_that_is_not_an_xml_name_is_an_error_that_names_t
     }
 }
 
+/// Names that XML reserves: `xmlns`, and every name that begins with `xml` in any letter case.
+const RESERVED_XML_NAMES: [&str; 5] = ["xmlns", "xml", "xmlFoo", "XMLns", "Xml1"];
+
+#[test]
+fn a_reserved_name_is_refused_wherever_it_names_an_element_or_an_attribute() {
+    for name in RESERVED_XML_NAMES {
+        let expected = |entry: String, kind: &'static str| OmissionsError::InvalidXmlName {
+            entry,
+            kind,
+            name: name.to_owned(),
+        };
+        assert_eq!(
+            refused(&names(name, "ok")),
+            expected("type `ZzTagged`".to_owned(), "attribute"),
+            "attribute {name:?}"
+        );
+        assert_eq!(
+            refused(&names("ok", name)),
+            expected("type `ZzTagged`".to_owned(), "element"),
+            "element {name:?}"
+        );
+        assert_eq!(
+            refused(&element("ZzWidget", "ok", "string").replace("\"ok\"", &format!("{name:?}"))),
+            expected(format!("element `ZzWidget.{name}`"), "element"),
+            "[[element]] {name:?}"
+        );
+        let text = correction("string", "int")
+            .replace("name = \"declaredOptional\"", &format!("name = {name:?}"));
+        assert_eq!(
+            refused(&text),
+            expected(format!("correction `ZzWidget.{name}`"), "element"),
+            "[[correction]] {name:?}"
+        );
+    }
+}
+
+#[test]
+fn a_type_name_that_is_not_an_xml_name_is_refused_because_it_is_a_root_element() {
+    for name in NOT_XML_NAMES.into_iter().chain(RESERVED_XML_NAMES) {
+        let text = format!("[[type]]\nname = {name:?}\nevidence = \"a fixture\"\n");
+        assert_eq!(
+            refused(&text),
+            OmissionsError::InvalidXmlName {
+                entry: format!("type `{name}`"),
+                kind: "root element",
+                name: name.to_owned()
+            },
+            "type {name:?}"
+        );
+    }
+}
+
 #[test]
 fn names_with_letters_digits_underscore_dot_and_hyphen_are_accepted() {
     let generated =

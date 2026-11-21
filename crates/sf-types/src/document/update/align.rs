@@ -1,6 +1,7 @@
 //! The comparison and alignment of the items of one name in `base` and `new`: structural
 //! hashes, equality of trees, grouping of child elements, and the matching of equal items.
 
+use super::namespaces::Scopes;
 use super::tree::decode;
 use super::Merge;
 use crate::document::node::NodeId;
@@ -13,14 +14,15 @@ use std::ops::Range;
 pub(super) struct Side<'a> {
     pub(super) doc: &'a Document,
     hashes: Vec<u64>,
-    pub(super) parents: Vec<Option<NodeId>>,
+    /// The prefix declarations in scope at each element of the document.
+    pub(super) scopes: Scopes,
 }
 
 impl<'a> Side<'a> {
     pub(super) fn new(doc: &'a Document, state: &impl BuildHasher) -> Self {
         Self {
             hashes: structural_hashes(doc, state),
-            parents: doc.parents(),
+            scopes: Scopes::of(doc),
             doc,
         }
     }

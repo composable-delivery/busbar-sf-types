@@ -2,11 +2,13 @@
 //! declarations the root of `old` needs, and which prefixes are bound to the XML Schema
 //! instance namespace.
 
+use super::attributes::AttributeName;
 use super::tree::decode;
 use super::Merge;
 use crate::document::node::{Kind, NodeId};
 use crate::document::Document;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
+use std::iter;
 
 /// The namespace of the `xsi:type` and `xsi:nil` attributes.
 const XSI_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema-instance";
@@ -90,116 +92,224 @@ pub(super) fn with_name_prefix(kind: &Kind, prefix: &NamePrefix) -> Kind {
     }
 }
 
-/// Records the namespace prefix of the attribute `key`, if it has one that is not `xmlns` or
-/// `xml`.
-pub(super) fn track_key_prefix(prefixes: &mut BTreeSet<String>, key: &str) {
-    if let Some((prefix, _)) = key.split_once(':') {
-        if prefix != "xmlns" && prefix != "xml" {
-            prefixes.insert(prefix.to_owned());
-        }
-    }
+/// One start tag's namespace declarations and the declarations in scope outside it.
+struct Entry {
+    /// The entry of the nearest ancestor that declares a prefix.
+    outer: Option<usize>,
+    /// Each prefix the start tag declares, with its decoded namespace.
+    declared: Vec<(String, String)>,
 }
 
-/// Records the prefix of the qualified name in `raw`, the value of an `xsi:type` attribute.
-pub(super) fn track_type_prefix(prefixes: &mut BTreeSet<String>, raw: &str) {
-    if let Some((prefix, _)) = decode(raw).trim().split_once(':') {
-        if !prefix.is_empty() {
-            prefixes.insert(prefix.to_owned());
-        }
-    }
+/// The prefix declarations in scope at each element of a document.
+///
+/// They are found in one walk over the document, so a lookup does not scan a start tag: it
+/// follows the elements that declare a prefix, from the nearest outward.
+pub(super) struct Scopes {
+    /// The entry in scope at each node of the document when the walk was made, by node index.
+    at: Vec<Option<usize>>,
+    entries: Vec<Entry>,
 }
 
-impl Document {
-    /// Whether `prefix` is bound to the XML Schema instance namespace at the element `id`: its
-    /// nearest declaration, on the element or an ancestor, is of that namespace.
-    pub(super) fn binds_xsi(&self, parents: &[Option<NodeId>], id: NodeId, prefix: &str) -> bool {
-        let wanted = format!("xmlns:{prefix}");
-        let mut at = Some(id);
-        while let Some(element) = at {
-            if let Some((_, raw)) = self
-                .attributes(element)
-                .into_iter()
-                .find(|&(key, _)| key == wanted)
-            {
-                return decode(raw) == XSI_NAMESPACE;
+impl Scopes {
+    /// The declarations in scope at the elements of `doc`.
+    pub(super) fn of(doc: &Document) -> Self {
+        let mut scopes = Self {
+            at: vec![None; doc.nodes.len()],
+            entries: Vec::new(),
+        };
+        let mut pending: Vec<(NodeId, Option<usize>)> =
+            doc.top.iter().rev().map(|&id| (id, None)).collect();
+        while let Some((id, outer)) = pending.pop() {
+            let Some(node) = doc.nodes.get(id.0) else {
+                continue;
+            };
+            if !matches!(node.kind, Kind::Element { .. }) {
+                continue;
             }
-            at = parents.get(element.0).copied().flatten();
+            let declared: Vec<(String, String)> = doc
+                .attributes(id)
+                .into_iter()
+                .filter_map(|(key, raw)| {
+                    let prefix = key.strip_prefix("xmlns:")?;
+                    Some((prefix.to_owned(), decode(raw).into_owned()))
+                })
+                .collect();
+            let here = if declared.is_empty() {
+                outer
+            } else {
+                scopes.entries.push(Entry { outer, declared });
+                Some(scopes.entries.len() - 1)
+            };
+            if let Some(slot) = scopes.at.get_mut(id.0) {
+                *slot = here;
+            }
+            pending.extend(node.children.iter().rev().map(|&child| (child, here)));
         }
-        false
+        scopes
     }
 
-    /// The decoded values of the declarations of `prefix` on the element `id` and its
-    /// ancestors, nearest first.
-    pub(super) fn declarations(
-        &self,
-        parents: &[Option<NodeId>],
-        id: NodeId,
-        prefix: &str,
-    ) -> Vec<String> {
-        let wanted = format!("xmlns:{prefix}");
-        let mut found = Vec::new();
-        let mut at = Some(id);
-        while let Some(element) = at {
-            found.extend(
-                self.attributes(element)
-                    .into_iter()
-                    .filter(|&(key, _)| key == wanted)
-                    .map(|(_, raw)| decode(raw).into_owned()),
-            );
-            at = parents.get(element.0).copied().flatten();
-        }
-        found
+    /// The entries in scope at the element `id`, nearest first.
+    fn chain(&self, id: NodeId) -> impl Iterator<Item = &Entry> + '_ {
+        let mut next = self.at.get(id.0).copied().flatten();
+        iter::from_fn(move || {
+            let entry = self.entries.get(next?)?;
+            next = entry.outer;
+            Some(entry)
+        })
     }
 
-    /// A prefix that is bound to the XML Schema instance namespace at the element `id`.
-    pub(super) fn xsi_prefix(&self, parents: &[Option<NodeId>], id: NodeId) -> Option<String> {
-        let mut at = Some(id);
-        while let Some(element) = at {
-            let found = self.attributes(element).into_iter().find_map(|(key, raw)| {
-                let prefix = key.strip_prefix("xmlns:")?;
-                (decode(raw) == XSI_NAMESPACE && self.binds_xsi(parents, id, prefix))
-                    .then(|| prefix.to_owned())
-            });
+    /// The namespace that `prefix` is bound to at the element `id`: the value of its nearest
+    /// declaration, on the element or an ancestor.
+    pub(super) fn declaration(&self, id: NodeId, prefix: &str) -> Option<&str> {
+        self.chain(id).find_map(|entry| {
+            entry
+                .declared
+                .iter()
+                .find(|(declared, _)| declared == prefix)
+                .map(|(_, namespace)| namespace.as_str())
+        })
+    }
+
+    /// Whether `prefix` is bound to the XML Schema instance namespace at the element `id`.
+    pub(super) fn binds_xsi(&self, id: NodeId, prefix: &str) -> bool {
+        self.declaration(id, prefix) == Some(XSI_NAMESPACE)
+    }
+
+    /// A prefix that is bound to the XML Schema instance namespace at the element `id`: the
+    /// nearest declaration of such a prefix that no nearer declaration of the same prefix
+    /// binds to another namespace.
+    pub(super) fn xsi_prefix(&self, id: NodeId) -> Option<&str> {
+        let mut shadowed: HashSet<&str> = HashSet::new();
+        for entry in self.chain(id) {
+            let found = entry
+                .declared
+                .iter()
+                .find(|(prefix, namespace)| {
+                    namespace == XSI_NAMESPACE && !shadowed.contains(prefix.as_str())
+                })
+                .map(|(prefix, _)| prefix.as_str());
             if found.is_some() {
                 return found;
             }
-            at = parents.get(element.0).copied().flatten();
+            shadowed.extend(entry.declared.iter().map(|(prefix, _)| prefix.as_str()));
         }
         None
+    }
+}
+
+/// The element of `old` that a prefix is written at, with the declarations in scope in `old`
+/// and in the document `new` that the value serializes to.
+#[derive(Clone, Copy)]
+pub(super) struct Landing<'a> {
+    pub(super) old: &'a Scopes,
+    /// The element of `old` that is the parent of what is written, or that is written on.
+    pub(super) at: NodeId,
+    pub(super) new: &'a Scopes,
+    pub(super) new_root: NodeId,
+}
+
+/// The prefixes that the merge needs declared on the root of `old`, and whether it needs a
+/// binding that `old` does not allow.
+#[derive(Default)]
+pub(super) struct Prefixes {
+    /// The prefixes that nothing declares where they are written.
+    pub(super) needed: BTreeSet<String>,
+    /// Set when a prefix that is written is bound to another namespace where it is written.
+    pub(super) conflict: bool,
+}
+
+impl Prefixes {
+    /// Checks the prefix `prefix`, which the update writes at `landing`, against the namespace
+    /// that the root of `new` binds it to. A declaration in scope that binds another namespace
+    /// is a conflict, one that binds the same namespace needs nothing, and when none is in
+    /// scope the prefix is to be declared on the root, if the root of `new` declares it.
+    fn check(&mut self, landing: &Landing<'_>, prefix: &str) {
+        let nearest = landing.old.declaration(landing.at, prefix);
+        let wanted = landing.new.declaration(landing.new_root, prefix);
+        match (nearest, wanted) {
+            (Some(nearest), Some(wanted)) if nearest != wanted => self.conflict = true,
+            (Some(_), _) => {}
+            (None, _) => {
+                self.needed.insert(prefix.to_owned());
+            }
+        }
+    }
+
+    /// Checks the namespace prefix of the attribute `key`, if it has one that is not `xmlns`
+    /// or `xml`.
+    fn check_key(&mut self, landing: &Landing<'_>, key: &str) {
+        if let Some((prefix, _)) = key.split_once(':') {
+            if prefix != "xmlns" && prefix != "xml" {
+                self.check(landing, prefix);
+            }
+        }
+    }
+
+    /// Checks the prefix of the qualified name in `raw`, the value of an `xsi:type` attribute.
+    fn check_type_value(&mut self, landing: &Landing<'_>, raw: &str) {
+        if let Some((prefix, _)) = decode(raw).trim().split_once(':') {
+            if !prefix.is_empty() {
+                self.check(landing, prefix);
+            }
+        }
+    }
+
+    /// Returns the key under which the attribute `name`, which `new` writes as `key` with the
+    /// value `raw`, is written at `landing`, and checks the prefixes the attribute needs.
+    ///
+    /// An attribute of the XML Schema instance namespace keeps the key `existing` that `old`
+    /// has for it, and otherwise takes the prefix that `old` binds to that namespace at the
+    /// element, and the key of `new` when it binds none. Any other attribute keeps its key.
+    /// The prefix of a key of `new`, and the prefix in the value of an `xsi:type` attribute,
+    /// resolve where they are written.
+    pub(super) fn attribute_key(
+        &mut self,
+        landing: &Landing<'_>,
+        name: &AttributeName,
+        (key, raw): (&str, &str),
+        existing: Option<String>,
+    ) -> String {
+        let target = match name {
+            AttributeName::Xsi(local) => match existing {
+                Some(existing) => existing,
+                None => match landing.old.xsi_prefix(landing.at) {
+                    Some(prefix) => format!("{prefix}:{local}"),
+                    None => {
+                        self.check_key(landing, key);
+                        key.to_owned()
+                    }
+                },
+            },
+            AttributeName::Plain(_) => {
+                self.check_key(landing, key);
+                key.to_owned()
+            }
+        };
+        if matches!(name, AttributeName::Xsi(local) if local == "type") {
+            self.check_type_value(landing, raw);
+        }
+        target
     }
 }
 
 impl Merge<'_> {
     /// Adds to the root of `old` the declaration of each namespace prefix that an attribute
     /// written by the merge uses, or that the value of an `xsi:type` attribute written by the
-    /// merge uses, when the root of `new` declares it and the root of `old` does not. The
-    /// declarations are added in the order of the root of `new`. A prefix that the root of
-    /// `old` binds to another namespace is a conflict.
+    /// merge uses, when nothing declares it where it is written and the root of `new` declares
+    /// it. The declarations are added in the order of the root of `new`.
     pub(super) fn declare_prefixes(&mut self) {
         let new_doc = self.new.doc;
         let root = self.old.root;
-        let prefixes = std::mem::take(&mut self.prefixes);
+        let needed = std::mem::take(&mut self.prefixes.needed);
         for &(key, raw) in &new_doc.attributes(new_doc.root) {
             let Some(prefix) = key.strip_prefix("xmlns:") else {
                 continue;
             };
-            if !prefixes.contains(prefix) {
-                continue;
-            }
-            let declared = self
-                .old
-                .attributes(root)
-                .into_iter()
-                .find(|&(k, _)| k == key)
-                .map(|(_, existing)| decode(existing) == decode(raw));
-            match declared {
-                Some(true) => {}
-                Some(false) => self.conflict = true,
-                None => {
-                    if self.old.set_attribute(root, key, raw) {
-                        self.accounts.added.attributes += 1;
-                    }
-                }
+            if needed.contains(prefix)
+                && self.old_scopes.declaration(root, prefix).is_none()
+                && self.old.set_attribute(root, key, raw)
+            {
+                self.accounts.added.attributes += 1;
             }
         }
     }

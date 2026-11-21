@@ -217,6 +217,11 @@ impl Document {
     ///
     /// When `ws` gives no layout and `fallback` allows it, each item is written on a line of
     /// its own in the layout of [`Layout::fallback`] instead, and that layout is returned.
+    /// When neither gives a layout, an item is written with no whitespace added, as the
+    /// serializer writes it, and `ws` is not copied.
+    ///
+    /// The items stop being written when the merge has added more bytes than the limits of the
+    /// document allow.
     fn emit_items(
         &mut self,
         out: &mut Vec<NodeId>,
@@ -233,10 +238,13 @@ impl Document {
         };
         let mut stack: Vec<NodeId> = items.into_iter().rev().collect();
         while let Some(item) = stack.pop() {
+            if self.over_budget() {
+                break;
+            }
             if let Some(fallback) = &fallback {
                 let line = self.push_node(Kind::Text(fallback.line(0)));
                 self.push_child(out, line);
-            } else if let Some(ws) = ws {
+            } else if let (Some(ws), Some(_)) = (ws, &layout) {
                 let copy = self.push_node(Kind::Text(ws.to_owned()));
                 self.push_child(out, copy);
             }
@@ -274,6 +282,9 @@ impl Document {
     fn relayout(&mut self, root: NodeId, layout: &Layout) {
         let mut stack = vec![(root, 0_usize)];
         while let Some((id, level)) = stack.pop() {
+            if self.over_budget() {
+                return;
+            }
             let Some(children) = self
                 .nodes
                 .get_mut(id.0)

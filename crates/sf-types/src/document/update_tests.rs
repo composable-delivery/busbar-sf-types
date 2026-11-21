@@ -880,3 +880,113 @@ fn items_that_all_hash_alike_are_matched_only_when_they_are_equal() {
     assert_eq!(document.to_xml(), expected);
     assert_eq!(merged(old, base, new), expected);
 }
+
+const METADATA: &str = "http://soap.sforce.com/2006/04/metadata";
+
+/// The three texts of an update that inserts `<value xsi:type="xsd:string">t</value>` into the
+/// `values` item of a `CustomMetadata` document whose `values` start tag is `<values{inner}>`.
+fn inserted_value(inner: &str) -> (String, String, String) {
+    let root =
+        format!("<CustomMetadata xmlns=\"{METADATA}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\">");
+    let side =
+        |extra: &str| format!("{root}<values><field>f</field>{extra}</values></CustomMetadata>");
+    (
+        format!("{root}<values{inner}><field>f</field></values></CustomMetadata>"),
+        side(""),
+        side("<value xsi:type=\"xsd:string\">t</value>"),
+    )
+}
+
+#[test]
+fn an_inserted_subtree_is_refused_where_it_lands_under_a_rebound_prefix() {
+    for (name, inner) in [
+        ("the type prefix", " xmlns:xsd=\"urn:other\""),
+        ("the instance prefix", " xmlns:xsi=\"urn:other\""),
+    ] {
+        let (old, base, new) = inserted_value(inner);
+        let error = refused(&old, &base, &new);
+        assert!(matches!(error, UpdateError::Namespace), "{name}: {error:?}");
+    }
+}
+
+#[test]
+fn an_inserted_attribute_takes_the_prefix_the_document_binds_where_it_lands() {
+    let (old, base, new) = inserted_value(&format!(" xmlns:i=\"{XSI}\""));
+    assert_eq!(
+        merged(&old, &base, &new),
+        old.replace(
+            "</values>",
+            "<value i:type=\"xsd:string\">t</value></values>"
+        )
+    );
+}
+
+#[test]
+fn an_inserted_subtree_with_no_declaration_where_it_lands_is_written_as_it_is() {
+    let (old, base, new) = inserted_value("");
+    assert_eq!(merged(&old, &base, &new), new);
+}
+
+#[test]
+fn a_replaced_element_is_refused_where_it_lands_under_a_rebound_prefix() {
+    let root = format!("<r xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\">");
+    let side = |inner: &str| format!("{root}<o{inner}><p>t</p></o></r>");
+    let (base, new) = (
+        side(""),
+        format!("{root}<o><p><v xsi:type=\"xsd:int\">1</v></p></o></r>"),
+    );
+    for (name, inner) in [
+        ("the type prefix", " xmlns:xsd=\"urn:other\""),
+        ("the instance prefix", " xmlns:xsi=\"urn:other\""),
+    ] {
+        let error = refused(&side(inner), &base, &new);
+        assert!(matches!(error, UpdateError::Namespace), "{name}: {error:?}");
+    }
+    assert_eq!(
+        merged(&side(&format!(" xmlns:i=\"{XSI}\"")), &base, &new),
+        format!("{root}<o xmlns:i=\"{XSI}\"><p><v i:type=\"xsd:int\">1</v></p></o></r>")
+    );
+}
+
+#[test]
+fn a_processing_instruction_in_a_retexted_leaf_goes_with_the_text_as_a_comment_does() {
+    for inside in ["<!-- c -->", "<?pi x?>"] {
+        assert_eq!(
+            merged(
+                &format!("<r>\n  <a>1{inside}</a>\n</r>"),
+                "<r><a>1</a></r>",
+                "<r><a>2</a></r>"
+            ),
+            "<r>\n  <a>2</a>\n</r>",
+            "{inside}"
+        );
+    }
+}
+
+#[test]
+fn a_leaf_that_holds_a_processing_instruction_keeps_it_when_it_gets_children() {
+    for inside in ["<!-- c -->", "<?pi x?>"] {
+        assert_eq!(
+            merged(
+                &format!("<r>\n  <o>{inside}</o>\n</r>"),
+                "<r><o/></r>",
+                "<r><o><x>1</x></o></r>"
+            ),
+            format!("<r>\n  <o>{inside}<x>1</x></o>\n</r>")
+        );
+    }
+}
+
+#[test]
+fn an_element_that_loses_text_and_gets_children_keeps_a_processing_instruction() {
+    for inside in ["<!-- c -->", "<?pi x?>"] {
+        assert_eq!(
+            merged(
+                &format!("<r>\n  <o>old{inside}</o>\n</r>"),
+                "<r><o>old</o></r>",
+                "<r><o><x>1</x></o></r>"
+            ),
+            format!("<r>\n  <o>{inside}<x>1</x></o>\n</r>")
+        );
+    }
+}

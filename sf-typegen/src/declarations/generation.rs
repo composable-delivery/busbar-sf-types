@@ -45,8 +45,9 @@ pub type FormatterError = Box<dyn std::error::Error + Send + Sync>;
 
 /// Replaces the text of each file of `files` with what `format` returns for it.
 ///
-/// The files are formatted in ascending order of path, and the error is that of the first file
-/// `format` refuses.
+/// The files are formatted in ascending order of path. The error is that of the first file
+/// `format` refuses, or whose formatted text does not begin with the generated-file header as
+/// its first line, which [`stale_files`] looks for.
 fn format_files<F>(
     source_dir: &Path,
     files: BTreeMap<PathBuf, String>,
@@ -57,12 +58,13 @@ where
 {
     files
         .into_iter()
-        .map(|(relative, text)| match format(&text) {
-            Ok(text) => Ok((relative, text)),
-            Err(source) => Err(GenerationError::Format {
-                path: source_dir.join(&relative),
-                source,
-            }),
+        .map(|(relative, text)| {
+            let path = source_dir.join(&relative);
+            match format(&text) {
+                Ok(text) if emit::is_generated(text.as_bytes()) => Ok((relative, text)),
+                Ok(_) => Err(GenerationError::FormattedWithoutHeader { path }),
+                Err(source) => Err(GenerationError::Format { path, source }),
+            }
         })
         .collect()
 }
@@ -70,10 +72,12 @@ where
 /// Writes `text` to `path`, creating its directory, unless `path` already holds exactly
 /// `text`, and returns whether it wrote.
 ///
-/// The text goes to a sibling temporary file, which replaces `path` by a rename, so `path`
-/// holds the old text or the new text and never a part of either. A temporary file that an
-/// interrupted write left is replaced. A file whose text is unchanged is not touched, so its
-/// modification time stays and a build that depends on it is not repeated.
+/// The text goes to a sibling temporary file, which replaces `path` by a rename. When the
+/// process is interrupted, `path` holds the old text or the new text and never a part of
+/// either. The file is not synced to the disk, so after a power loss `path` can hold neither.
+/// A temporary file that an interrupted write left is replaced. A file whose text is unchanged
+/// is not touched, so its modification time stays and a build that depends on it is not
+/// repeated.
 fn write(path: &Path, text: &str) -> Result<bool, GenerationError> {
     match std::fs::read(path) {
         Ok(existing) if existing == text.as_bytes() => return Ok(false),
@@ -677,8 +681,9 @@ impl DeclarationSources {
     /// # Errors
     ///
     /// Returns [`GenerationError::Format`] for the first file, in ascending order of path, that
-    /// `format` refuses, and the errors of [`generate`](Self::generate). Nothing is written
-    /// then.
+    /// `format` refuses, [`GenerationError::FormattedWithoutHeader`] for the first file whose
+    /// returned text does not have the header as its first line, and the errors of
+    /// [`generate`](Self::generate). Nothing is written then.
     pub fn generate_formatted<F>(
         &self,
         output: &OutputCrate,
@@ -1090,6 +1095,14 @@ pub enum GenerationError {
         /// The formatter's error.
         #[source]
         source: FormatterError,
+    },
+    /// The formatter given to [`DeclarationSources::generate_formatted`] returned text whose
+    /// first line is not the generated-file header, so a later run would not recognise the file
+    /// as generated and would never remove it.
+    #[error("the formatted text of {} does not begin with the generated-file header", path.display())]
+    FormattedWithoutHeader {
+        /// The file that would have been written.
+        path: PathBuf,
     },
     /// Reading an input or writing an output failed.
     #[error("cannot access {}", path.display())]
