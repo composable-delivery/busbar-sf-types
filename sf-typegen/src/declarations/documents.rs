@@ -137,7 +137,7 @@ impl Resolver<'_> {
             .model
             .fields(parent_type)
             .iter()
-            .find(|field| field.wire_name == element)
+            .find(|field| field.wire_name == element && !field.attribute)
             .ok_or_else(|| UnparsedReason::NoFieldForElement {
                 element: element.to_owned(),
             })?;
@@ -261,6 +261,7 @@ pub(super) fn string_field<'f>(
 ) -> Option<&'f super::model::Field> {
     fields.iter().find(|field| {
         field.wire_name == element
+            && !field.attribute
             && field.multiplicity == super::Multiplicity::One
             && !field.boxed
             && field.target == Target::Scalar(ScalarKind::String)

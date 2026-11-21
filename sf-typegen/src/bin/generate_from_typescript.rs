@@ -40,21 +40,24 @@
 //!
 //! Beside the sources it writes `missing_categories.json` (types no category matches) and
 //! `missing_overlays.json` (structs without an overlay) in the working directory, which
-//! `scripts/generate.sh` collects for CI. Every written Rust file is formatted with `rustfmt`.
+//! `scripts/generate.sh` collects for CI. Every Rust file is formatted with
+//! `rustfmt --edition 2021` before it is compared with the file on disk, so a run whose result
+//! is already on disk writes nothing and reports `0 files written`.
 
 use anyhow::{bail, Context, Result};
 use serde::Deserialize;
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
-    DeclarationSource, DeclarationSources, FieldTarget, Generation, OutputCrate, PackageName,
-    TypeKind, BASELINE_FILE, REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
+    DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation, OutputCrate,
+    PackageName, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
 };
 use sf_typegen::graph::{RelationshipType, TypeGraph};
 use sf_typegen::registry::read_registry;
 use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 /// The command line, with each option's default.
 struct Options {
@@ -181,7 +184,8 @@ fn main() -> Result<()> {
         &options.baseline,
     )?;
     let output = OutputCrate::new(&options.output_dir).with_manifest(&options.manifest);
-    let generation = sources.generate(&output)?;
+    let generation =
+        sources.generate_formatted(&output, rustfmt(&existing_ancestor(&options.output_dir)))?;
     let dropped: BTreeSet<String> = generation
         .requirements
         .cycle_exclusions
@@ -189,7 +193,6 @@ fn main() -> Result<()> {
         .map(|exclusion| exclusion.component.clone())
         .collect();
     let categorizer = sources.categorizer()?.without(&dropped);
-    format(&generation)?;
     summarize(&generation);
     if let Some(path) = &options.report {
         write_text(path, &json(&serde_json::to_value(&generation.unresolved)?)?)?;
@@ -201,22 +204,60 @@ fn main() -> Result<()> {
     Ok(())
 }
 
-/// Formats every Rust file the generation wrote.
-fn format(generation: &Generation) -> Result<()> {
-    let files: Vec<&PathBuf> = generation
-        .files_written
-        .iter()
-        .filter(|f| f.extension().is_some_and(|e| e == "rs"))
-        .collect();
-    let status = Command::new("rustfmt")
+/// Returns the formatter of Rust text: `rustfmt --edition 2021`, given the text on standard
+/// input, whose standard output is the formatted text.
+///
+/// `rustfmt` runs in `directory` (the output directory, or its nearest existing ancestor), so
+/// it finds the same `rustfmt.toml` that `rustfmt <file>` finds for a file there.
+fn rustfmt(directory: &Path) -> impl Fn(&str) -> Result<String, FormatterError> {
+    let directory = directory.to_path_buf();
+    move |text| run_rustfmt(&directory, text).map_err(Into::into)
+}
+
+/// Formats `text` with `rustfmt --edition 2021` run in `directory`.
+fn run_rustfmt(directory: &Path, text: &str) -> Result<String> {
+    let mut child = Command::new("rustfmt")
         .args(["--edition", "2021"])
-        .args(&files)
-        .status()
+        .current_dir(directory)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
         .context("running rustfmt")?;
-    if !status.success() {
-        bail!("rustfmt failed: {status}");
+    let mut stdin = child.stdin.take().context("rustfmt's standard input")?;
+    // The text goes in from another thread, so a full pipe to rustfmt's output cannot block
+    // both sides.
+    let output = std::thread::scope(|scope| {
+        let writer = scope.spawn(move || stdin.write_all(text.as_bytes()));
+        let output = child.wait_with_output().context("waiting for rustfmt");
+        let written = writer
+            .join()
+            .map_err(|_| anyhow::anyhow!("writing to rustfmt panicked"))?;
+        // A refused text closes the pipe early; rustfmt's own error says why.
+        output.and_then(|output| match written {
+            Err(error) if output.status.success() => Err(error).context("writing to rustfmt"),
+            _ => Ok(output),
+        })
+    })?;
+    if !output.status.success() {
+        bail!(
+            "rustfmt failed: {}: {}",
+            output.status,
+            String::from_utf8_lossy(&output.stderr).trim()
+        );
     }
-    Ok(())
+    String::from_utf8(output.stdout).context("rustfmt's output")
+}
+
+/// The directory `rustfmt` runs in for the output at `path`: the nearest ancestor of `path`,
+/// or `path` itself, that exists.
+fn existing_ancestor(path: &Path) -> PathBuf {
+    let absolute = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+    absolute
+        .ancestors()
+        .find(|ancestor| ancestor.is_dir())
+        .unwrap_or(Path::new("."))
+        .to_path_buf()
 }
 
 /// Prints what was generated and what stays untyped.

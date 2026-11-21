@@ -186,7 +186,8 @@ impl RecordCrate {
         let output = self.cargo_output(command, features);
         assert!(
             output.status.success(),
-            "cargo {command:?} --features {features:?} failed:\n{}",
+            "cargo {command:?} --features {features:?} failed:\n{}\n{}",
+            String::from_utf8_lossy(&output.stdout),
             String::from_utf8_lossy(&output.stderr)
         );
     }

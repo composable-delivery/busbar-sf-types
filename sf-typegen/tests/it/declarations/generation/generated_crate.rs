@@ -9,7 +9,10 @@
 //! generation lists, sharing one target directory.
 
 use crate::generated::{fixture, named, package, sources};
-use sf_typegen::declarations::{DeclarationSource, Generation, OutputCrate, HAND_WRITTEN_MODULES};
+use sf_typegen::declarations::{
+    DeclarationSource, DeclarationSources, Generation, OutputCrate, HAND_WRITTEN_MODULES,
+};
+use sf_typegen::schema_additions::Omissions;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -92,6 +95,40 @@ pub(super) struct FixtureCrate {
 
 /// Generates a crate from the declarations under `fixture(declarations)`.
 pub(super) fn fixture_crate(declarations: &str) -> FixtureCrate {
+    fixture_crate_with(declarations, |sources| sources)
+}
+
+/// Generates a crate from the declarations under `fixture(declarations)` and `omissions`.
+pub(super) fn fixture_crate_with_omissions(
+    declarations: &str,
+    omissions: Omissions,
+) -> FixtureCrate {
+    fixture_crate_with(declarations, |sources| sources.with_omissions(omissions))
+}
+
+/// Runs `cargo check` on `krate` with `feature` alone, and panics with cargo's output when it
+/// fails.
+pub(super) fn cargo_check(krate: &FixtureCrate, feature: &str) {
+    let output = Command::new(env!("CARGO"))
+        .args(["check", "--offline", "--quiet", "--no-default-features"])
+        .args(["--features", feature])
+        .arg("--manifest-path")
+        .arg(&krate.manifest)
+        .env("CARGO_TARGET_DIR", krate.dir.path().join("target"))
+        .env_remove("RUSTFLAGS")
+        .output()
+        .expect("running cargo");
+    assert!(
+        output.status.success(),
+        "cargo check --features {feature} failed:\n{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
+fn fixture_crate_with(
+    declarations: &str,
+    configure: impl FnOnce(DeclarationSources) -> DeclarationSources,
+) -> FixtureCrate {
     let workspace = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .expect("the workspace root");
@@ -107,10 +144,10 @@ pub(super) fn fixture_crate(declarations: &str) -> FixtureCrate {
     for module in hand_written_paths(&hand_written) {
         copy(&hand_written.join(&module), &src.join(&module));
     }
-    let generation = sources([DeclarationSource::all_under_root(
+    let generation = configure(sources([DeclarationSource::all_under_root(
         package("fixture"),
         fixture(declarations),
-    )])
+    )]))
     .generate(&OutputCrate::new(&src).with_manifest(&manifest))
     .unwrap_or_else(|e| panic!("generating failed: {e}"));
     FixtureCrate {

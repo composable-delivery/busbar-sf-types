@@ -2,7 +2,7 @@
 //! file replaced whole, and only the generated files and the directories it emptied removed.
 
 use crate::generated::{fixture_source, sources};
-use sf_typegen::declarations::{GenerationError, OutputCrate};
+use sf_typegen::declarations::{FormatterError, GenerationError, OutputCrate};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
@@ -188,4 +188,289 @@ fn how_the_output_directory_is_spelled_does_not_change_what_is_removed() {
         assert!(generation.files_removed.is_empty(), "{spelling}");
         assert_eq!(snapshot(dir.path()), first, "{spelling}");
     }
+}
+
+/// The relative path of a file that a generation into a fresh directory writes in a
+/// subdirectory, and that subdirectory's name.
+fn emitted_nested_file() -> (std::path::PathBuf, String) {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    let generation = generate_into(&OutputCrate::new(&src)).expect("generating");
+    let file = generation
+        .files_written
+        .iter()
+        .filter_map(|path| path.strip_prefix(&src).ok())
+        .find(|relative| relative.components().count() > 1)
+        .expect("the fixture writes a file in a subdirectory")
+        .to_path_buf();
+    let top = file
+        .components()
+        .next()
+        .expect("a component")
+        .as_os_str()
+        .to_string_lossy()
+        .into_owned();
+    (file, top)
+}
+
+#[cfg(unix)]
+#[test]
+fn a_symbolic_link_named_like_an_emitted_module_directory_is_an_error_and_writes_nothing() {
+    let (_, top) = emitted_nested_file();
+    let dir = tempfile::tempdir().expect("a temporary directory");
+    let outside = dir.path().join("outside");
+    fs::create_dir_all(&outside).expect("a directory");
+    let src = dir.path().join("src");
+    fs::create_dir_all(&src).expect("a directory");
+    let link = src.join(&top);
+    std::os::unix::fs::symlink(&outside, &link).expect("a link");
+    let before = snapshot(dir.path());
+    let error = generate_into(&OutputCrate::new(&src)).expect_err("a link on an emitted path");
+    assert!(
+        matches!(&error, GenerationError::SymbolicLink { path } if path == &link),
+        "got {error}"
+    );
+    assert_eq!(snapshot(dir.path()), before);
+}
+
+#[cfg(unix)]
+#[test]
+fn a_symbolic_link_at_an_emitted_file_is_an_error_and_writes_nothing() {
+    let dir = tempfile::tempdir().expect("a temporary directory");
+    let target = dir.path().join("target.rs");
+    fs::write(&target, "// kept\n").expect("a file");
+    let src = dir.path().join("src");
+    fs::create_dir_all(&src).expect("a directory");
+    let link = src.join("lib.rs");
+    std::os::unix::fs::symlink(&target, &link).expect("a link");
+    let before = snapshot(dir.path());
+    let error = generate_into(&OutputCrate::new(&src)).expect_err("a link at lib.rs");
+    assert!(
+        matches!(&error, GenerationError::SymbolicLink { path } if path == &link),
+        "got {error}"
+    );
+    assert_eq!(snapshot(dir.path()), before);
+}
+
+#[cfg(unix)]
+#[test]
+fn a_symbolic_link_at_the_manifest_is_an_error_and_writes_nothing() {
+    let dir = tempfile::tempdir().expect("a temporary directory");
+    let real = dir.path().join("real.toml");
+    fs::write(
+        &real,
+        format!(
+            "[features]\n{}\n{}\n",
+            sf_typegen::declarations::GENERATED_FEATURES_BEGIN,
+            sf_typegen::declarations::GENERATED_FEATURES_END
+        ),
+    )
+    .expect("a manifest");
+    let manifest = dir.path().join("Cargo.toml");
+    std::os::unix::fs::symlink(&real, &manifest).expect("a link");
+    let src = dir.path().join("src");
+    let before = snapshot(dir.path());
+    let output = OutputCrate::new(&src).with_manifest(&manifest);
+    let error = generate_into(&output).expect_err("a link at the manifest");
+    assert!(
+        matches!(&error, GenerationError::SymbolicLink { path } if path == &manifest),
+        "got {error}"
+    );
+    assert_eq!(snapshot(dir.path()), before);
+}
+
+/// Every regular file under `root` with its modification time.
+fn modification_times(root: &Path) -> BTreeMap<std::path::PathBuf, std::time::SystemTime> {
+    let mut times = BTreeMap::new();
+    let mut directories = vec![root.to_path_buf()];
+    while let Some(directory) = directories.pop() {
+        for entry in fs::read_dir(&directory).expect("a readable directory") {
+            let path = entry.expect("a directory entry").path();
+            if path.is_dir() {
+                directories.push(path);
+            } else {
+                let modified = fs::metadata(&path)
+                    .and_then(|m| m.modified())
+                    .expect("a modification time");
+                times.insert(path, modified);
+            }
+        }
+    }
+    times
+}
+
+/// Sets the modification time of every regular file under `root` to a time long past.
+fn age_files(root: &Path) {
+    let past = std::time::UNIX_EPOCH + std::time::Duration::from_secs(1_000_000);
+    for path in modification_times(root).into_keys() {
+        fs::File::options()
+            .write(true)
+            .open(&path)
+            .and_then(|file| file.set_modified(past))
+            .expect("an aged file");
+    }
+}
+
+fn manifest_with_markers() -> String {
+    format!(
+        "[features]\n{}\n{}\n",
+        sf_typegen::declarations::GENERATED_FEATURES_BEGIN,
+        sf_typegen::declarations::GENERATED_FEATURES_END
+    )
+}
+
+#[test]
+fn a_run_whose_output_is_on_disk_writes_nothing_and_keeps_every_modification_time() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    let manifest = dir.path().join("Cargo.toml");
+    fs::write(&manifest, manifest_with_markers()).expect("a manifest");
+    let output = OutputCrate::new(&src).with_manifest(&manifest);
+    let first = generate_into(&output).expect("the first run");
+    assert!(!first.files_written.is_empty());
+    age_files(dir.path());
+    let before = modification_times(dir.path());
+    let second = generate_into(&output).expect("the second run");
+    assert!(
+        second.files_written.is_empty(),
+        "{:?}",
+        second.files_written
+    );
+    assert!(second.files_removed.is_empty());
+    assert_eq!(modification_times(dir.path()), before);
+}
+
+#[test]
+fn only_a_file_whose_text_changed_is_written_again() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    let output = OutputCrate::new(&src);
+    generate_into(&output).expect("the first run");
+    let changed = src.join("lib.rs");
+    fs::write(&changed, "changed by hand\n").expect("a changed file");
+    age_files(dir.path());
+    let second = generate_into(&output).expect("the second run");
+    assert_eq!(second.files_written, vec![changed.clone()]);
+    assert!(fs::read_to_string(&changed)
+        .expect("the file")
+        .starts_with(HEADER));
+}
+
+#[test]
+fn a_hand_written_module_that_is_not_utf8_does_not_stop_the_run_and_stays() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    fs::create_dir_all(&src).expect("a directory");
+    let binary = src.join("binary.rs");
+    fs::write(&binary, [0xff, 0xfe, 0x00, b'\n', 0x80]).expect("a non-text file");
+    generate_into(&OutputCrate::new(&src)).unwrap_or_else(|e| panic!("generating failed: {e}"));
+    assert_eq!(
+        fs::read(&binary).expect("the file stays"),
+        [0xff, 0xfe, 0x00, b'\n', 0x80]
+    );
+}
+
+#[test]
+fn a_generated_file_with_bytes_that_are_not_text_after_its_first_line_is_removed() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    fs::create_dir_all(&src).expect("a directory");
+    let stale = src.join("stale.rs");
+    let mut bytes = format!("{HEADER}\n").into_bytes();
+    bytes.extend([0xff, 0xfe]);
+    fs::write(&stale, bytes).expect("a stale module");
+    let generation =
+        generate_into(&OutputCrate::new(&src)).unwrap_or_else(|e| panic!("generating failed: {e}"));
+    assert_eq!(generation.files_removed, vec![stale.clone()]);
+    assert!(!stale.exists());
+}
+
+#[test]
+fn a_file_whose_first_line_is_longer_than_the_header_is_not_generated() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    fs::create_dir_all(&src).expect("a directory");
+    let long = src.join("long.rs");
+    fs::write(&long, format!("{HEADER}{}", "x".repeat(100_000))).expect("a long line");
+    generate_into(&OutputCrate::new(&src)).unwrap_or_else(|e| panic!("generating failed: {e}"));
+    assert!(long.is_file());
+}
+
+/// A formatter that changes every text: it appends a line.
+fn appends_a_line(text: &str) -> Result<String, FormatterError> {
+    Ok(format!("{text}// formatted\n"))
+}
+
+fn generate_formatted_into<F>(
+    output: &OutputCrate,
+    format: F,
+) -> Result<sf_typegen::declarations::Generation, GenerationError>
+where
+    F: Fn(&str) -> Result<String, FormatterError>,
+{
+    sources([fixture_source("feature_dependencies")]).generate_formatted(output, format)
+}
+
+#[test]
+fn a_run_with_a_formatter_writes_the_formatted_text_and_the_next_run_writes_nothing() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    let output = OutputCrate::new(&src);
+    let first = generate_formatted_into(&output, appends_a_line).expect("the first run");
+    assert!(!first.files_written.is_empty());
+    for path in &first.files_written {
+        let text = fs::read_to_string(path).expect("a written file");
+        assert!(text.ends_with("// formatted\n"), "{}", path.display());
+        assert_eq!(
+            text.matches("// formatted").count(),
+            1,
+            "{}",
+            path.display()
+        );
+    }
+    age_files(dir.path());
+    let before = modification_times(dir.path());
+    let second = generate_formatted_into(&output, appends_a_line).expect("the second run");
+    assert!(
+        second.files_written.is_empty(),
+        "{:?}",
+        second.files_written
+    );
+    assert_eq!(modification_times(dir.path()), before);
+}
+
+#[test]
+fn a_formatter_that_fails_for_one_file_names_it_and_nothing_is_written_or_removed() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    fs::create_dir_all(src.join("old")).expect("a directory");
+    fs::write(src.join("old").join("mod.rs"), format!("{HEADER}\n")).expect("a stale module");
+    let before = snapshot(dir.path());
+    let error = generate_formatted_into(&OutputCrate::new(&src), |text| {
+        if text.contains("pub mod apex") || text.contains("ApexComp") {
+            Err("refused".into())
+        } else {
+            Ok(text.to_owned())
+        }
+    })
+    .expect_err("the formatter refuses a file");
+    let GenerationError::Format { path, source } = &error else {
+        panic!("not a format error: {error}");
+    };
+    assert!(path.starts_with(&src) && path.extension().is_some_and(|e| e == "rs"));
+    assert_eq!(source.to_string(), "refused");
+    assert_eq!(snapshot(dir.path()), before);
+}
+
+#[test]
+fn the_stale_file_check_recognises_a_formatted_generated_file() {
+    let dir = tempfile::tempdir().expect("a temporary output crate");
+    let src = dir.path().join("src");
+    let output = OutputCrate::new(&src);
+    generate_formatted_into(&output, appends_a_line).expect("the first run");
+    let stale = src.join("stale.rs");
+    fs::write(&stale, format!("{HEADER}\n// formatted\n")).expect("a formatted stale module");
+    let generation = generate_formatted_into(&output, appends_a_line).expect("the second run");
+    assert_eq!(generation.files_removed, vec![stale.clone()]);
+    assert!(!stale.exists());
 }

@@ -4,11 +4,12 @@
 
 use crate::error_chains::chain;
 use crate::generated::{
-    fixture, fixture_source, generate_error_from, generate_from, list, named, opt, sources,
-    Generated, Shape,
+    fixture, fixture_source, generate_error_from, generate_from, list, named, opt, package,
+    sources, Generated, Shape,
 };
 use sf_typegen::declarations::{
-    DeclarationSources, GenerationError, OmissionsError, OutputCrate, TypeKind,
+    DeclarationSource, DeclarationSources, FieldTarget, GenerationError, OmissionsError,
+    OutputCrate, TypeKind,
 };
 use sf_typegen::schema_additions::{Omissions, OmissionsReadError, SchemaAdditions};
 use std::collections::BTreeMap;
@@ -678,15 +679,158 @@ fn a_type_with_attributes_says_so_in_its_documentation() {
     assert!(documentation.contains("JSON"), "{documentation}");
 }
 
+/// A type with the attribute `id` and the element `id`, which `ZzWidget` holds.
+const ATTRIBUTE_AND_ELEMENT_OF_ONE_NAME: &str = r#"
+[[type]]
+name = "ZzTagged"
+evidence = "a fixture"
+
+[[type.attribute]]
+name = "id"
+type = "string"
+optional = false
+
+[[type.element]]
+name = "id"
+type = "string"
+optional = true
+list = false
+
+[[element]]
+on = "ZzWidget"
+name = "tagged"
+type = "ZzTagged"
+optional = true
+list = false
+evidence = "a fixture"
+"#;
+
 #[test]
-fn an_attribute_is_not_an_element_of_the_type_that_holds_it() {
-    let text = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = \"id\"\ntype = \"string\"\noptional = true\nlist = false\n";
+fn an_attribute_and_an_element_of_one_name_are_two_fields_of_the_type() {
+    let generated =
+        generate_from(declared().with_omissions(omissions(ATTRIBUTE_AND_ELEMENT_OF_ONE_NAME)));
     assert_eq!(
-        refused(text),
-        OmissionsError::Repeated {
-            entry: "element `ZzTagged.id`".to_owned()
-        }
+        generated.serde_names("ZzTagged"),
+        [
+            ("id".to_owned(), Some("@id".to_owned())),
+            ("id_2".to_owned(), Some("id".to_owned())),
+        ]
     );
+    assert_eq!(generated.shape("ZzTagged", "id"), primitive("String"));
+    assert_eq!(
+        generated.shape("ZzTagged", "id_2"),
+        opt(primitive("String"))
+    );
+    let wire_names: Vec<String> = generated
+        .descriptor("ZzTagged")
+        .fields
+        .iter()
+        .map(|field| field.wire_name.clone())
+        .collect();
+    assert_eq!(wire_names, ["@id", "id"]);
+}
+
+#[test]
+fn an_attribute_and_an_element_of_one_name_compile_in_the_generated_crate() {
+    let krate = super::generated_crate::fixture_crate_with_omissions(
+        "buildable_crate/declarations",
+        omissions(
+            r#"
+[[type]]
+name = "ZzTagged"
+evidence = "a fixture"
+
+[[type.attribute]]
+name = "id"
+type = "string"
+optional = false
+
+[[type.element]]
+name = "id"
+type = "string"
+optional = true
+list = false
+
+[[element]]
+on = "ApexCycle"
+name = "tagged"
+type = "ZzTagged"
+optional = true
+list = false
+evidence = "a fixture"
+"#,
+        ),
+    );
+    super::generated_crate::cargo_check(&krate, "full");
+}
+
+#[test]
+fn two_names_that_make_one_rust_field_name_are_two_distinct_fields() {
+    let text = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"fooBar\"\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = \"foo_bar\"\ntype = \"string\"\noptional = true\nlist = false\n";
+    let generated = generate_from(declared().with_omissions(omissions(text)));
+    assert_eq!(generated.field_names("ZzTagged"), ["foo_bar", "foo_bar_2"]);
+}
+
+/// A type with an attribute named `attribute` and an element named `element`.
+fn names(attribute: &str, element: &str) -> String {
+    format!(
+        "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = {attribute:?}\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = {element:?}\ntype = \"string\"\noptional = true\nlist = false\n"
+    )
+}
+
+/// Names that are not XML NCNames: a colon, a space, a quote, `=`, a leading digit or hyphen,
+/// and nothing.
+const NOT_XML_NAMES: [&str; 8] = ["a:b", "a b", "a\"b", "a=b", "1a", "-a", "", "a<b"];
+
+#[test]
+fn an_attribute_or_element_name_that_is_not_an_xml_name_is_an_error_that_names_the_entry() {
+    for name in NOT_XML_NAMES {
+        assert_eq!(
+            refused(&names(name, "ok")),
+            OmissionsError::InvalidXmlName {
+                entry: "type `ZzTagged`".to_owned(),
+                kind: "attribute",
+                name: name.to_owned()
+            },
+            "attribute {name:?}"
+        );
+        assert_eq!(
+            refused(&names("ok", name)),
+            OmissionsError::InvalidXmlName {
+                entry: "type `ZzTagged`".to_owned(),
+                kind: "element",
+                name: name.to_owned()
+            },
+            "element {name:?}"
+        );
+        assert_eq!(
+            refused(&element("ZzWidget", "ok", "string").replace("\"ok\"", &format!("{name:?}"))),
+            OmissionsError::InvalidXmlName {
+                entry: format!("element `ZzWidget.{name}`"),
+                kind: "element",
+                name: name.to_owned()
+            },
+            "[[element]] {name:?}"
+        );
+        let text = correction("string", "int")
+            .replace("name = \"declaredOptional\"", &format!("name = {name:?}"));
+        assert_eq!(
+            refused(&text),
+            OmissionsError::InvalidXmlName {
+                entry: format!("correction `ZzWidget.{name}`"),
+                kind: "element",
+                name: name.to_owned()
+            },
+            "[[correction]] {name:?}"
+        );
+    }
+}
+
+#[test]
+fn names_with_letters_digits_underscore_dot_and_hyphen_are_accepted() {
+    let generated =
+        generate_from(declared().with_omissions(omissions(&names("_a.b-c9", "Zed_1.x-y"))));
+    assert_eq!(generated.field_names("ZzTagged").len(), 2);
 }
 
 #[test]
@@ -909,6 +1053,115 @@ fn a_correction_of_an_element_the_additions_declare_is_checked_against_the_addit
         matches!(&error, OmissionsError::DeclaredTypeDiffers { stated, .. } if stated == "number"),
         "{error:?}"
     );
+}
+
+/// Generates from the declaration files `files`, written to a temporary directory as one
+/// source, with the omissions `toml`.
+fn generate_files(files: &[(&str, &str)], toml: &str) -> Generated {
+    let dir = tempfile::tempdir().expect("a temporary source directory");
+    for (name, text) in files {
+        fs::write(dir.path().join(name), text).expect("a declaration file");
+    }
+    let source = DeclarationSource::all_under_root(package("fixture"), dir.path().to_path_buf());
+    generate_from(sources([source]).with_omissions(omissions(toml)))
+}
+
+/// A correction of `Base.m`, declared `string`, to a required list of `int`.
+const CORRECTION_OF_BASE: &str = "[[correction]]\non = \"Base\"\nname = \"m\"\ndeclared = \"string\"\ntype = \"int\"\noptional = false\nlist = true\nevidence = \"a fixture\"\n";
+
+#[test]
+fn a_correction_changes_the_element_in_every_type_that_extends_or_intersects_the_corrected_type() {
+    let generated = generate_files(
+        &[(
+            "types.d.ts",
+            "export type Base = { m?: string; k: number };\n\
+             export interface Derived extends Base { d: number }\n\
+             export type Inter = Base & { i: number };\n",
+        )],
+        CORRECTION_OF_BASE,
+    );
+    for owner in ["Base", "Derived", "Inter"] {
+        assert_eq!(
+            generated.shape(owner, "m"),
+            list(primitive("i32")),
+            "{owner}"
+        );
+    }
+}
+
+#[test]
+fn a_correction_replaces_optionality_and_list_shape_with_the_type_and_compares_only_the_type() {
+    let text = "[[correction]]\non = \"ZzWidget\"\nname = \"declaredList\"\ndeclared = \"string[]\"\ntype = \"int\"\noptional = false\nlist = false\nevidence = \"a fixture\"\n";
+    let generated = generate_from(declared().with_omissions(omissions(text)));
+    assert_eq!(
+        generated.shape("ZzWidget", "declared_list"),
+        primitive("i32")
+    );
+    let wrong_shape = text.replace("string[]", "string");
+    assert!(matches!(
+        refused(&wrong_shape),
+        OmissionsError::DeclaredTypeDiffers { found, .. } if found == "string[]"
+    ));
+}
+
+/// The struct a field of the type with Rust name `owner` holds, by the field's Rust name, as
+/// the Rust names of the struct's fields.
+fn held_fields(generated: &Generated, owner: &str, field: &str) -> Vec<String> {
+    let types = &generated.generation.types;
+    let holder = types
+        .iter()
+        .find(|t| t.rust_name == owner)
+        .unwrap_or_else(|| panic!("no type {owner}"));
+    let FieldTarget::Type(path) = &holder
+        .fields
+        .iter()
+        .find(|f| f.rust_name == field)
+        .unwrap_or_else(|| panic!("{owner} has no field {field}"))
+        .target
+    else {
+        panic!("{owner}.{field} does not hold a type");
+    };
+    let held = types
+        .iter()
+        .find(|t| t.module == path.module && t.rust_name == path.rust_name)
+        .expect("the held type");
+    held.fields.iter().map(|f| f.rust_name.clone()).collect()
+}
+
+#[test]
+fn a_correction_does_not_change_what_a_namespace_of_the_file_resolves_a_name_to() {
+    let generated = generate_files(
+        &[
+            (
+                "a.d.ts",
+                "export type Holder = { n?: string };\n\
+                 export namespace Outer {\n\
+                 \x20   export type N = { inner: string };\n\
+                 \x20   export type User = { n: N };\n\
+                 }\n",
+            ),
+            ("g.d.ts", "type N = { global: string };\n"),
+        ],
+        "[[correction]]\non = \"Holder\"\nname = \"n\"\ndeclared = \"string\"\ntype = \"N\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n",
+    );
+    assert_eq!(held_fields(&generated, "Holder", "n"), ["global"]);
+    assert_eq!(held_fields(&generated, "User", "n"), ["inner"]);
+}
+
+#[test]
+fn a_correction_to_a_type_the_file_imports_gives_the_imported_type() {
+    let generated = generate_files(
+        &[
+            (
+                "a.d.ts",
+                "import { M } from './m';\nexport type Holder = { n?: string; w: M };\n",
+            ),
+            ("m.d.ts", "export type M = { x: string };\n"),
+        ],
+        "[[correction]]\non = \"Holder\"\nname = \"n\"\ndeclared = \"string\"\ntype = \"M\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n",
+    );
+    assert_eq!(held_fields(&generated, "Holder", "n"), ["x"]);
+    assert_eq!(held_fields(&generated, "Holder", "w"), ["x"]);
 }
 
 #[test]

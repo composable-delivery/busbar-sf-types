@@ -115,13 +115,17 @@ pub enum AdditionsError {
 /// An enumeration whose name a declaration gives to an alias of `string` replaces that alias,
 /// so every field the alias typed is typed by the enumeration.
 ///
-/// When this returns an error, `program` may already have been changed and must not be used;
-/// [`Program::read`], which calls this directly and through the merge of the omissions,
-/// returns the error and drops the program.
+/// Takes `program` and returns it merged. An error drops the program, which may be partly
+/// merged by then.
 pub(super) fn merge(
-    program: &mut Program,
+    mut program: Program,
     additions: &SchemaAdditions,
-) -> Result<(), GenerationError> {
+) -> Result<Program, GenerationError> {
+    merge_into(&mut program, additions)?;
+    Ok(program)
+}
+
+fn merge_into(program: &mut Program, additions: &SchemaAdditions) -> Result<(), GenerationError> {
     let replaced = replace_string_aliases(program, additions)?;
     let added: BTreeSet<&str> = additions
         .types
@@ -244,7 +248,16 @@ pub(super) fn merge(
 }
 
 /// Gives the member `element.name` of the struct `owner` the type, optionality and list shape
-/// of `element`.
+/// of `element`, all three together, whatever the declared member had.
+///
+/// The declared member is changed in place, so every type that extends `owner`, or has it as
+/// an operand of an intersection, has the changed member too.
+///
+/// Binding the names of the corrected type into the file of `owner` cannot change what another
+/// declaration of that file resolves to. A name resolves to the file's own declarations and
+/// imports first, and the bound names are consulted last; a name is bound only to its one
+/// top-level declaration, and top-level declarations are only ever added, so a name already
+/// bound is bound to the same declaration.
 ///
 /// `added` holds the names of the types and enumerations that were merged before this call;
 /// a name of `element`'s type that is not one of them is bound to its one declaration in the

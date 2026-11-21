@@ -113,6 +113,19 @@ pub enum OmissionsError {
         /// The entry.
         entry: String,
     },
+    /// The name of an element or an attribute is not an ASCII XML name without a colon: it does
+    /// not start with an ASCII letter or `_`, or has a character other than ASCII letters and
+    /// digits, `_`, `.` and `-`. Such a name is never matched by the XML reader, or is not
+    /// well-formed XML.
+    #[error("{entry} has the {kind} name `{name}`, which is not an XML name without a colon: it must start with a letter or `_` and hold only letters, digits, `_`, `.` and `-`")]
+    InvalidXmlName {
+        /// The entry.
+        entry: String,
+        /// `element` or `attribute`.
+        kind: &'static str,
+        /// The name.
+        name: String,
+    },
     /// A correction names an element that its type does not declare.
     #[error(
         "{entry} names an element that `{on}` does not declare, so there is nothing to correct"
@@ -135,16 +148,26 @@ pub enum OmissionsError {
     },
 }
 
-/// Checks `omissions` against `program` and merges them into it.
-pub(super) fn merge(program: &mut Program, omissions: &Omissions) -> Result<(), GenerationError> {
-    check(program, omissions)?;
-    additions::merge(program, &omissions.to_additions())?;
+/// Checks `omissions` against `program` and returns `program` with them merged. An error drops
+/// the program, which may be partly merged by then.
+pub(super) fn merge(
+    mut program: Program,
+    omissions: &Omissions,
+) -> Result<Program, GenerationError> {
+    check(&program, omissions)?;
+    program = additions::merge(program, &omissions.to_additions())?;
+    merge_checked(&mut program, omissions)?;
+    Ok(program)
+}
+
+/// Merges `omissions`, which [`check`] accepted against `program`, into it.
+fn merge_checked(program: &mut Program, omissions: &Omissions) -> Result<(), GenerationError> {
     program.xsi_values.extend(omissions.xsi_value_elements());
     for entry in &omissions.types {
-        for attribute in &entry.attributes {
+        if !entry.attributes.is_empty() {
             program
                 .attributes
-                .insert((entry.name.clone(), attribute.name.clone()));
+                .insert(entry.name.clone(), entry.attributes.len());
         }
     }
     let added: BTreeSet<&str> = omissions
@@ -221,12 +244,14 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
                 });
             }
         }
-        let mut own = BTreeSet::new();
+        let mut own_attributes = BTreeSet::new();
+        let mut own_elements = BTreeSet::new();
         if !entry.attributes.is_empty() && entry.base.is_some() {
             return Err(OmissionsError::AttributesWithBase { entry: label });
         }
         for attribute in &entry.attributes {
-            if !own.insert(attribute.name.as_str()) {
+            check_xml_name(&label, "attribute", &attribute.name)?;
+            if !own_attributes.insert(attribute.name.as_str()) {
                 return Err(OmissionsError::Repeated {
                     entry: format!("attribute `{}.{}`", entry.name, attribute.name),
                 });
@@ -240,7 +265,8 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
             }
         }
         for element in &entry.elements {
-            if !own.insert(element.name.as_str()) {
+            check_xml_name(&label, "element", &element.name)?;
+            if !own_elements.insert(element.name.as_str()) {
                 return Err(OmissionsError::Repeated {
                     entry: format!("element `{}.{}`", entry.name, element.name),
                 });
@@ -306,6 +332,10 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
     Ok(())
 }
 
+/// Checks a correction against the declarations. Only the text of the declared type is compared
+/// with the entry's `declared`: the entry's `optional` and `list` describe the corrected
+/// element, which replaces the declared type, optionality and list shape together, so the
+/// source's own are not compared.
 fn check_correction<'e>(
     program: &Program,
     entry: &'e OmittedCorrection,
@@ -313,6 +343,7 @@ fn check_correction<'e>(
     check_type_name: &impl Fn(&str, &str, &str) -> Result<(), OmissionsError>,
 ) -> Result<(), OmissionsError> {
     let label = entry.entry();
+    check_xml_name(&label, "element", &entry.name)?;
     if !seen.insert((entry.on.as_str(), entry.name.as_str())) {
         return Err(OmissionsError::Repeated { entry: label });
     }
@@ -348,6 +379,26 @@ fn check_correction<'e>(
     check_not_repeated_xsi_value(&label, &entry.name, &entry.type_name, entry.list)
 }
 
+/// Refuses a `name` of an element or an attribute, as `kind`, that is not an XML name without a
+/// colon: the first character is an ASCII letter or `_`, and each other one is an ASCII letter
+/// or digit, `_`, `.` or `-`.
+fn check_xml_name(entry: &str, kind: &'static str, name: &str) -> Result<(), OmissionsError> {
+    let mut characters = name.chars();
+    let starts_well = characters
+        .next()
+        .is_some_and(|c| c.is_ascii_alphabetic() || c == '_');
+    if starts_well && characters.all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-'))
+    {
+        Ok(())
+    } else {
+        Err(OmissionsError::InvalidXmlName {
+            entry: entry.to_owned(),
+            kind,
+            name: name.to_owned(),
+        })
+    }
+}
+
 /// Refuses an element that is declared as `XsiValue` and repeats.
 fn check_not_repeated_xsi_value(
     entry: &str,
@@ -371,6 +422,7 @@ fn check_element<'e>(
     check_type_name: &impl Fn(&str, &str, &str) -> Result<(), OmissionsError>,
 ) -> Result<(), OmissionsError> {
     let label = entry.entry();
+    check_xml_name(&label, "element", &entry.name)?;
     if !seen.insert((entry.on.as_str(), entry.name.as_str())) {
         return Err(OmissionsError::Repeated { entry: label });
     }

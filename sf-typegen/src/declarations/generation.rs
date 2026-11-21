@@ -19,7 +19,7 @@ use crate::sobjects::{DescribeSObject, SObjectApi};
 use crate::type_requirements::{BaselineReadError, RequirementsReadError};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 /// The suffix of the sibling file that a file is written to before it replaces its target.
@@ -39,12 +39,48 @@ fn is_temporary(path: &Path) -> bool {
         .is_some_and(|name| name.ends_with(&format!(".rs{TEMPORARY_SUFFIX}")))
 }
 
-/// Writes `text` to `path`, creating its directory.
+/// The error of a formatter of Rust text, as [`DeclarationSources::generate_formatted`] takes
+/// it.
+pub type FormatterError = Box<dyn std::error::Error + Send + Sync>;
+
+/// Replaces the text of each file of `files` with what `format` returns for it.
+///
+/// The files are formatted in ascending order of path, and the error is that of the first file
+/// `format` refuses.
+fn format_files<F>(
+    source_dir: &Path,
+    files: BTreeMap<PathBuf, String>,
+    format: &F,
+) -> Result<BTreeMap<PathBuf, String>, GenerationError>
+where
+    F: Fn(&str) -> Result<String, FormatterError>,
+{
+    files
+        .into_iter()
+        .map(|(relative, text)| match format(&text) {
+            Ok(text) => Ok((relative, text)),
+            Err(source) => Err(GenerationError::Format {
+                path: source_dir.join(&relative),
+                source,
+            }),
+        })
+        .collect()
+}
+
+/// Writes `text` to `path`, creating its directory, unless `path` already holds exactly
+/// `text`, and returns whether it wrote.
 ///
 /// The text goes to a sibling temporary file, which replaces `path` by a rename, so `path`
 /// holds the old text or the new text and never a part of either. A temporary file that an
-/// interrupted write left is replaced.
-fn write(path: &Path, text: &str) -> Result<(), GenerationError> {
+/// interrupted write left is replaced. A file whose text is unchanged is not touched, so its
+/// modification time stays and a build that depends on it is not repeated.
+fn write(path: &Path, text: &str) -> Result<bool, GenerationError> {
+    match std::fs::read(path) {
+        Ok(existing) if existing == text.as_bytes() => return Ok(false),
+        Ok(_) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(io_error(path, error)),
+    }
     if let Some(directory) = path.parent() {
         std::fs::create_dir_all(directory).map_err(|e| io_error(directory, e))?;
     }
@@ -55,7 +91,50 @@ fn write(path: &Path, text: &str) -> Result<(), GenerationError> {
         // Best effort: the next run replaces or removes a temporary file that stays.
         let _ = std::fs::remove_file(&temporary);
         io_error(path, source)
-    })
+    })?;
+    Ok(true)
+}
+
+/// Checks that no path a generation writes passes through a symbolic link: not a component
+/// of an emitted file's path below `source_dir`, not the file itself, and not `manifest`.
+///
+/// The existing components of each path are inspected without following links, so the
+/// directories the write creates and the files it replaces are all inside `source_dir` by
+/// their real location. Writes nothing.
+///
+/// # Errors
+///
+/// Returns [`GenerationError::SymbolicLink`] for the first link found and
+/// [`GenerationError::Io`] when a component cannot be inspected.
+fn reject_links<'a>(
+    source_dir: &Path,
+    emitted: impl IntoIterator<Item = &'a PathBuf>,
+    manifest: Option<&Path>,
+) -> Result<(), GenerationError> {
+    let mut checked: BTreeSet<PathBuf> = BTreeSet::new();
+    let mut paths: Vec<PathBuf> = Vec::new();
+    for relative in emitted {
+        let mut path = source_dir.to_path_buf();
+        for component in relative.components() {
+            path.push(component);
+            paths.push(path.clone());
+        }
+    }
+    paths.extend(manifest.map(Path::to_path_buf));
+    for path in paths {
+        if !checked.insert(path.clone()) {
+            continue;
+        }
+        match std::fs::symlink_metadata(&path) {
+            Ok(metadata) if metadata.file_type().is_symlink() => {
+                return Err(GenerationError::SymbolicLink { path });
+            }
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(io_error(&path, error)),
+        }
+    }
+    Ok(())
 }
 
 /// Writes `text` to the new file `temporary` and renames it to `path`.
@@ -70,7 +149,6 @@ fn replace_file(path: &Path, temporary: &Path, text: &str) -> std::io::Result<()
         .create_new(true)
         .open(temporary)?;
     file.write_all(text.as_bytes())?;
-    file.sync_all()?;
     std::fs::rename(temporary, path)
 }
 
@@ -259,6 +337,17 @@ fn cycle_culprits(model: &Model) -> Vec<CycleExclusion> {
     culprits
 }
 
+/// The first bytes of the file at `path`, at most as many as [`emit::GENERATED_LINE_SCAN`]:
+/// enough to tell whether its first line is the generated-file header, since a longer first
+/// line cannot be it.
+fn first_line_start(path: &Path) -> std::io::Result<Vec<u8>> {
+    let mut start = Vec::new();
+    std::fs::File::open(path)?
+        .take(emit::GENERATED_LINE_SCAN)
+        .read_to_end(&mut start)?;
+    Ok(start)
+}
+
 /// The generated files under `source_dir` that are not among `kept`, the paths relative to
 /// `source_dir` that a generation writes, and the temporary files of an interrupted write, in
 /// ascending order. Deletes nothing.
@@ -292,8 +381,8 @@ fn stale_files<'a>(
                 if is_temporary(&path) {
                     found.push(path);
                 } else if path.extension().is_some_and(|e| e == "rs") && !kept.contains(relative) {
-                    let text = std::fs::read_to_string(&path).map_err(|e| io_error(&path, e))?;
-                    if emit::is_generated(&text) {
+                    let start = first_line_start(&path).map_err(|e| io_error(&path, e))?;
+                    if emit::is_generated(&start) {
                         found.push(path);
                     }
                 }
@@ -356,7 +445,9 @@ pub const MAX_MERGED_FEATURE_NAME_LEN: usize = 64;
 /// facts it wrote as descriptors.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Generation {
-    /// Every file written, the manifest included when one was rewritten.
+    /// Every file written, the manifest included when one was rewritten. A file whose text on
+    /// disk already equals the generated text is not written and is not listed, so a run that
+    /// changes nothing lists nothing.
     pub files_written: Vec<PathBuf>,
     /// Every generated file under the output's source directory that an earlier generation
     /// wrote and this one does not, deleted, in ascending order. A file is generated when its
@@ -560,8 +651,9 @@ impl DeclarationSources {
     /// Returns [`GenerationError`] for an ambiguous reference, an import or intersection base
     /// that does not resolve, an inline object type whose generated name is taken, a merged
     /// feature name over [`MAX_MERGED_FEATURE_NAME_LEN`] characters, an input that does not
-    /// parse, a manifest that does not parse or whose markers or features are wrong, or a
-    /// failed read or write.
+    /// parse, a manifest that does not parse or whose markers or features are wrong, a symbolic
+    /// link on the path of a file to write or at the manifest's path
+    /// ([`GenerationError::SymbolicLink`]), or a failed read or write.
     ///
     /// Every file's content, the manifest's new text and the generated files to delete are
     /// computed before the first write. When an error comes from that computation, no file
@@ -569,6 +661,32 @@ impl DeclarationSources {
     /// failed write or deletion can leave some files written; each file is written whole, to a
     /// temporary file that replaces it by a rename, so none is left truncated.
     pub fn generate(&self, output: &OutputCrate) -> Result<Generation, GenerationError> {
+        self.generate_formatted(output, |text| Ok(text.to_owned()))
+    }
+
+    /// Generates as [`generate`](Self::generate) does, with the text of every emitted Rust file
+    /// passed through `format` first.
+    ///
+    /// `format` receives the emitted text of one file and returns the text to write. The
+    /// comparison with the file on disk, and so the decision to write it, is made on the
+    /// returned text, so a run whose formatted output equals the disk writes nothing. The first
+    /// line of the returned text must be the generated-file header, which the removal of stale
+    /// files looks for. The closure is called for every file, in ascending order of path,
+    /// before any file is written.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`GenerationError::Format`] for the first file, in ascending order of path, that
+    /// `format` refuses, and the errors of [`generate`](Self::generate). Nothing is written
+    /// then.
+    pub fn generate_formatted<F>(
+        &self,
+        output: &OutputCrate,
+        format: F,
+    ) -> Result<Generation, GenerationError>
+    where
+        F: Fn(&str) -> Result<String, FormatterError>,
+    {
         let overlays = overlays::read(self.overlays())?;
         let program = Program::read(self)?;
         let (model, cycle_exclusions) = self.build_model(&program)?;
@@ -583,6 +701,7 @@ impl DeclarationSources {
             .map(|registry| documents::resolve(&model, registry))
             .unwrap_or_default();
         let emitted = emit::files(&model, &features, &overlays, &declared, &documents.types);
+        let emitted = format_files(output.source_dir(), emitted, &format)?;
         let manifest = manifest
             .map(|(path, text)| {
                 // A declared type that holds a secret makes its feature pull `secrecy`.
@@ -600,16 +719,23 @@ impl DeclarationSources {
                 manifest::with_features(path, &text, &table).map(|new_text| (path, new_text))
             })
             .transpose()?;
+        reject_links(
+            output.source_dir(),
+            emitted.keys(),
+            manifest.as_ref().map(|(path, _)| *path),
+        )?;
         let stale = stale_files(output.source_dir(), emitted.keys())?;
         let mut files_written = Vec::new();
         for (relative, text) in &emitted {
             let path = output.source_dir().join(relative);
-            write(&path, text)?;
-            files_written.push(path);
+            if write(&path, text)? {
+                files_written.push(path);
+            }
         }
         if let Some((path, text)) = &manifest {
-            write(path, text)?;
-            files_written.push(path.to_path_buf());
+            if write(path, text)? {
+                files_written.push(path.to_path_buf());
+            }
         }
         let files_removed = remove_files(output.source_dir(), stale)?;
         let requirements = self.requirements_report(&model, cycle_exclusions);
@@ -872,6 +998,17 @@ pub enum GenerationError {
         /// The feature it enables that does not exist.
         enables: String,
     },
+    /// A generated feature enables `dep:<dependency>`, and the manifest has no optional
+    /// dependency of that name, so Cargo would refuse the manifest.
+    #[error("{}: the generated feature `{feature}` enables `dep:{dependency}`, and the manifest has no optional dependency `{dependency}`", path.display())]
+    UnknownDependency {
+        /// The manifest.
+        path: PathBuf,
+        /// The generated feature.
+        feature: String,
+        /// The dependency it enables.
+        dependency: String,
+    },
     /// The requirements file is not a requirements file.
     #[error("{} is not a type requirements file", path.display())]
     Requirements {
@@ -936,6 +1073,23 @@ pub enum GenerationError {
         /// The TOML reader's error.
         #[source]
         source: toml_edit::de::Error,
+    },
+    /// A symbolic link lies on the path of a file the generation would write, or at the
+    /// manifest's path, so a write would reach a place outside the output directory or replace
+    /// the link.
+    #[error("{} is a symbolic link; the generator writes only to real paths", path.display())]
+    SymbolicLink {
+        /// The first symbolic link on the path, from the output directory down.
+        path: PathBuf,
+    },
+    /// The formatter given to [`DeclarationSources::generate_formatted`] refused a file.
+    #[error("cannot format {}", path.display())]
+    Format {
+        /// The file that would have been written.
+        path: PathBuf,
+        /// The formatter's error.
+        #[source]
+        source: FormatterError,
     },
     /// Reading an input or writing an output failed.
     #[error("cannot access {}", path.display())]

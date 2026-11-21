@@ -105,6 +105,8 @@ fn check_generated(
 /// or an entry it enables is not a feature name; [`GenerationError::Manifest`] when the result
 /// is not TOML; [`GenerationError::FeatureOutsideFeaturesTable`] when a generated feature is
 /// not, with its entries, in the `[features]` table of the result; and
+/// [`GenerationError::UnknownDependency`] when a generated feature enables `dep:<name>` and
+/// `<name>` is not an optional dependency of the manifest; and
 /// [`GenerationError::UnknownFeature`] when a feature outside the markers enables a feature
 /// that no entry of the table defines.
 pub(super) fn with_features(
@@ -146,8 +148,34 @@ pub(super) fn with_features(
             source,
         })?;
     check_generated(path, &document, features)?;
+    check_generated_dependencies(path, &document, features)?;
     check_hand_kept(path, &document, features)?;
     Ok(out)
+}
+
+/// Checks that every `dep:<name>` entry of the generated features names an optional
+/// dependency of `document`.
+fn check_generated_dependencies(
+    path: &Path,
+    document: &toml_edit::DocumentMut,
+    generated: &BTreeMap<String, BTreeSet<String>>,
+) -> Result<(), GenerationError> {
+    let optional = optional_dependencies(document);
+    for (feature, enabled) in generated {
+        let dependencies = enabled
+            .iter()
+            .filter_map(|entry| entry.strip_prefix("dep:"));
+        for dependency in dependencies {
+            if !optional.contains(dependency) {
+                return Err(GenerationError::UnknownDependency {
+                    path: path.to_path_buf(),
+                    feature: feature.clone(),
+                    dependency: dependency.to_owned(),
+                });
+            }
+        }
+    }
+    Ok(())
 }
 
 /// The names of the optional dependencies of `document`, from `[dependencies]` and every
@@ -250,7 +278,7 @@ mod tests {
     fn a_merged_name_with_a_plus_is_written_quoted() {
         let text = with_features(
             Path::new("Cargo.toml"),
-            &manifest(),
+            &manifest_with_dependency("secrecy"),
             &table("apex+objects", "dep:secrecy"),
         )
         .unwrap_or_else(|e| panic!("{e}"));
@@ -258,5 +286,51 @@ mod tests {
             text.contains("\"apex+objects\" = [\"dep:secrecy\"]"),
             "{text}"
         );
+    }
+
+    /// A manifest with the generated lines and an optional dependency `name`.
+    fn manifest_with_dependency(name: &str) -> String {
+        format!(
+            "[dependencies]\n{name} = {{ version = \"1\", optional = true }}\n\n{}",
+            manifest()
+        )
+    }
+
+    #[test]
+    fn a_generated_dep_entry_without_an_optional_dependency_is_refused_by_feature_and_dependency() {
+        for text in [
+            manifest(),
+            format!("[dependencies]\nsecrecy = \"1\"\n\n{}", manifest()),
+            manifest_with_dependency("other"),
+        ] {
+            let error = with_features(
+                Path::new("Cargo.toml"),
+                &text,
+                &table("objects", "dep:secrecy"),
+            )
+            .expect_err("no optional dependency secrecy");
+            assert!(
+                matches!(
+                    &error,
+                    GenerationError::UnknownDependency { feature, dependency, .. }
+                        if feature == "objects" && dependency == "secrecy"
+                ),
+                "got {error}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_generated_dep_entry_of_an_optional_target_dependency_is_accepted() {
+        let text = format!(
+            "[target.'cfg(unix)'.dependencies]\nsecrecy = {{ version = \"1\", optional = true }}\n\n{}",
+            manifest()
+        );
+        with_features(
+            Path::new("Cargo.toml"),
+            &text,
+            &table("objects", "dep:secrecy"),
+        )
+        .unwrap_or_else(|e| panic!("{e}"));
     }
 }

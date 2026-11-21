@@ -68,9 +68,24 @@ fn declared_type(type_name: &str) -> &str {
 /// evidence = "crates/sf-types/tests/fixtures/example.bundle-meta.xml"
 /// ```
 ///
+/// The `name` of an element or an attribute, in `[[type.element]]`, `[[type.attribute]]`,
+/// `[[element]]` and `[[correction]]`, is an XML name without a colon: it starts with an ASCII
+/// letter or `_`, and holds only ASCII letters, digits, `_`, `.` and `-`. The generator refuses
+/// any other name, because the XML reader never matches a name with a colon and a name with a
+/// space, a quote or `=` is not well-formed XML.
+///
+/// A `[[correction]]` replaces the type, the optionality and the list shape of a member that
+/// a source declares, all three together, by the `type`, `optional` and `list` of the entry.
+/// Only `declared` is compared with the source, to detect a source that changed. The change is
+/// made to the declared member itself, so every type that extends or intersects the corrected
+/// type has the corrected member too; a correction states what the element is wherever it is
+/// inherited.
+///
 /// A type may also hold members that are XML attributes, as `[[type.attribute]]` tables with
 /// a `name`, a `type` and `optional`. An attribute holds text, so its `type` is a scalar that
-/// the generator maps to a string. A type with attributes has no `base`.
+/// the generator maps to a string. A type with attributes has no `base`. An attribute and an
+/// element of one type may have the same name: they are two fields, the attribute serialized
+/// as `@name` and the element as `name`, and their Rust names are made distinct.
 ///
 /// ```toml
 /// [[type]]

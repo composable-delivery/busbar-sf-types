@@ -123,9 +123,10 @@ struct SourceRoot {
 pub(super) struct Program {
     /// The files, ordered by path.
     pub files: Vec<InputFile>,
-    /// The members that are XML attributes rather than child elements, each as the name of
-    /// the type that holds it and the member's name.
-    pub attributes: BTreeSet<(String, String)>,
+    /// The number of leading members of each type that are XML attributes rather than child
+    /// elements, by the name of the type that holds them. A type may have an attribute and
+    /// an element of one name, so the members are told apart by position.
+    pub attributes: BTreeMap<String, usize>,
     /// The members the omissions declare as `XsiValue`, each as the name of the type that
     /// holds it and the member's name.
     pub xsi_values: BTreeSet<(String, String)>,
@@ -174,16 +175,16 @@ impl Program {
             .collect();
         let mut program = Self {
             files,
-            attributes: BTreeSet::new(),
+            attributes: BTreeMap::new(),
             xsi_values: BTreeSet::new(),
             by_path,
             roots,
         };
         if let Some(additions) = sources.additions() {
-            additions::merge(&mut program, additions)?;
+            program = additions::merge(program, additions)?;
         }
         if let Some(omissions) = sources.omissions() {
-            omissions::merge(&mut program, omissions)?;
+            program = omissions::merge(program, omissions)?;
         }
         Ok(program)
     }

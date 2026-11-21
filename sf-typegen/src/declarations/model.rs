@@ -485,7 +485,7 @@ impl<'p> Builder<'p> {
         members: &[&Member],
     ) -> Result<Vec<Field>, GenerationError> {
         let mut fields = Vec::new();
-        for member in members {
+        for (position, member) in members.iter().enumerate() {
             let context = Owner {
                 id: owner,
                 member: member.name.clone(),
@@ -522,11 +522,9 @@ impl<'p> Builder<'p> {
             } else {
                 Presence::Required
             };
-            let attribute = owner_name.is_some_and(|owner| {
-                self.program
-                    .attributes
-                    .contains(&(owner.to_owned(), member.name.clone()))
-            });
+            let attribute = owner_name
+                .and_then(|owner| self.program.attributes.get(owner))
+                .is_some_and(|count| position < *count);
             fields.push(Field {
                 rust_name: String::new(),
                 wire_name: member.name.clone(),
@@ -822,7 +820,10 @@ impl<'p> Builder<'p> {
         declarations.push(self.own_fields[id].clone());
         let mut fields: Vec<Field> = Vec::new();
         for field in declarations.into_iter().flatten() {
-            match fields.iter_mut().find(|f| f.wire_name == field.wire_name) {
+            match fields
+                .iter_mut()
+                .find(|f| f.wire_name == field.wire_name && f.attribute == field.attribute)
+            {
                 Some(existing) => {
                     if field.presence == Presence::Required {
                         existing.presence = Presence::Required;
