@@ -2,6 +2,7 @@
 //! [`WsdlUnion`], the union of several files.
 
 use super::additions::{Element, Source, XSD_NAMESPACE, XSD_SCALARS};
+use quick_xml::escape::unescape;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
 use std::collections::BTreeMap;
@@ -179,7 +180,7 @@ struct Parser {
 
 impl Parser {
     fn enter(&mut self, start: &BytesStart<'_>) -> Result<(), WsdlReadError> {
-        let name = String::from_utf8_lossy(start.local_name().as_ref()).into_owned();
+        let name = start.local_name().as_ref().to_owned();
         let declarations = namespace_declarations(start)?;
         let declared = declarations.len();
         self.namespaces.extend(declarations);
@@ -316,14 +317,14 @@ fn namespace_declarations(start: &BytesStart<'_>) -> Result<Vec<(String, String)
     for attribute in start.attributes() {
         let attribute = attribute.map_err(|error| xml(&error))?;
         let key = attribute.key.as_ref();
-        let prefix = if key == b"xmlns" {
+        let prefix = if key == "xmlns" {
             String::new()
-        } else if let Some(prefix) = key.strip_prefix(b"xmlns:") {
-            String::from_utf8_lossy(prefix).into_owned()
+        } else if let Some(prefix) = key.strip_prefix("xmlns:") {
+            prefix.to_owned()
         } else {
             continue;
         };
-        let uri = attribute.unescape_value().map_err(|error| xml(&error))?;
+        let uri = unescape(&attribute.value).map_err(|error| xml(&error))?;
         declarations.push((prefix, uri.into_owned()));
     }
     Ok(declarations)
@@ -375,8 +376,8 @@ fn attribute(start: &BytesStart<'_>, key: &str) -> Result<Option<String>, WsdlRe
     };
     for attribute in start.attributes() {
         let attribute = attribute.map_err(|error| xml(&error))?;
-        if attribute.key.local_name().as_ref() == key.as_bytes() {
-            let value = attribute.unescape_value().map_err(|error| xml(&error))?;
+        if attribute.key.local_name().as_ref() == key {
+            let value = unescape(&attribute.value).map_err(|error| xml(&error))?;
             return Ok(Some(value.into_owned()));
         }
     }

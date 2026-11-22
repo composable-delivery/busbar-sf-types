@@ -50,10 +50,10 @@ fn xsi_use(xml: &str) -> Result<(bool, bool), XmlError> {
                 return Ok(());
             };
             for attribute in start.attributes().flatten() {
-                if attribute.key.as_ref().starts_with(b"xsi:") {
+                if attribute.key.as_ref().starts_with("xsi:") {
                     self.xsi = true;
-                    if attribute.key.as_ref() == b"xsi:type" {
-                        self.xsd |= attribute.value.starts_with(b"xsd:");
+                    if attribute.key.as_ref() == "xsi:type" {
+                        self.xsd |= attribute.value.starts_with("xsd:");
                     }
                 }
             }
@@ -169,17 +169,41 @@ pub trait XmlSerializable: MetadataType {
     /// refusal by the scan does not quote the document.
     fn from_metadata_xml(xml: &str) -> Result<Self, XmlError> {
         check_root(xml, Self::XML_ROOT_ELEMENT)?;
-        deserialize_unchecked(xml)
+        deserialize_unchecked(xml, &Limits::DEFAULT)
     }
 }
 
-/// Deserializes `xml` into `T` without checking its limits or its root element.
+/// Deserializes `xml` into `T` without scanning it, under the bounds `limits` gives.
 ///
-/// The caller has scanned the text already.
-pub(crate) fn deserialize_unchecked<T: MetadataType>(xml: &str) -> Result<T, XmlError> {
+/// The caller has scanned the text under `limits` already, so the deserializer's own limits are
+/// the ones that follow from `limits`:
+///
+/// - Namespace declarations in scope: [`namespace_bindings_bound`], at most
+///   [`Limits::max_attributes`] declarations on each of at most [`Limits::max_depth`] open
+///   elements.
+/// - Nesting of structures: [`Limits::max_depth`]. The deserializer counts the elements that
+///   are being read as a structure, a map or an enum. The element being read is one of them at
+///   most once, because a generated type is a structure or an enum whose variants hold no
+///   value, and the open elements number at most [`Limits::max_depth`].
+///
+/// A text that exceeds either is an [`XmlError::Deserialize`].
+pub(crate) fn deserialize_unchecked<T: MetadataType>(
+    xml: &str,
+    limits: &Limits,
+) -> Result<T, XmlError> {
     let mut deserializer = quick_xml::de::Deserializer::from_str(xml);
     deserializer.event_buffer_size(NonZeroUsize::new(SEPARATED_LIST_MAX_EVENTS));
+    deserializer
+        .resolver_mut()
+        .set_max_namespace_bindings(namespace_bindings_bound(limits));
+    deserializer.recursion_limit(limits.max_depth());
     T::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(Box::new(e)))
+}
+
+/// The most namespace declarations that a text within `limits` has in scope at once: each of at
+/// most [`Limits::max_depth`] open elements declares at most [`Limits::max_attributes`].
+fn namespace_bindings_bound(limits: &Limits) -> usize {
+    limits.max_attributes().saturating_mul(limits.max_depth())
 }
 
 /// The most XML events [`XmlSerializable::from_metadata_xml`] holds between two items of one
@@ -204,3 +228,112 @@ pub trait PackageComponent: MetadataType {
 }
 
 impl<T: MetadataType> PackageComponent for T {}
+
+#[cfg(all(test, feature = "ai"))]
+mod tests {
+    use super::*;
+    use crate::metadata::ai::{MLDataDefinition, MLField};
+
+    /// `count` namespace declarations of distinct prefixes.
+    fn declarations(count: usize) -> String {
+        (0..count)
+            .map(|index| format!(" xmlns:p{index}=\"u{index}\""))
+            .collect()
+    }
+
+    /// An `MLDataDefinition` of `depth` open elements, the root included, each an element the
+    /// type reads, that declares `per_element` namespaces on each element and `extra` more on
+    /// the root.
+    fn declaring_definition(depth: usize, per_element: usize, extra: usize) -> String {
+        let mut names = vec!["MLDataDefinition", "joinFields"];
+        names.resize(depth, "relatedField");
+        let declared = declarations(per_element);
+        let mut xml = String::new();
+        for (index, name) in names.iter().enumerate() {
+            let more: String = if index == 0 {
+                (0..extra)
+                    .map(|number| format!(" xmlns:x{number}=\"v{number}\""))
+                    .collect()
+            } else {
+                String::new()
+            };
+            xml.push_str(&format!("<{name}{declared}{more}>"));
+        }
+        for name in names.iter().rev() {
+            xml.push_str(&format!("</{name}>"));
+        }
+        xml
+    }
+
+    /// An `MLDataDefinition` whose `fields` are nested `fields` deep, so its text is `fields + 1`
+    /// elements deep.
+    fn nested_definition(fields: usize) -> MLDataDefinition {
+        let mut field = MLField::default();
+        for _ in 1..fields {
+            field = MLField {
+                related_field: Some(Box::new(field)),
+                ..MLField::default()
+            };
+        }
+        let mut definition = MLDataDefinition::default();
+        definition.join_fields.push(field);
+        definition
+    }
+
+    #[test]
+    fn a_text_with_the_most_declarations_in_scope_the_limits_allow_is_read() {
+        let limits = Limits::DEFAULT;
+        let xml = declaring_definition(limits.max_depth(), limits.max_attributes(), 0);
+        let read = deserialize_unchecked::<MLDataDefinition>(&xml, &limits);
+        assert!(read.is_ok(), "{read:?}");
+    }
+
+    #[test]
+    fn a_text_with_one_more_declaration_in_scope_than_the_limits_allow_is_not_read() {
+        let limits = Limits::DEFAULT;
+        let xml = declaring_definition(limits.max_depth(), limits.max_attributes(), 1);
+        let error = deserialize_unchecked::<MLDataDefinition>(&xml, &limits).expect_err("not read");
+        let bound = namespace_bindings_bound(&limits);
+        assert_eq!(bound, 8192);
+        assert!(
+            format!("{error:?}").contains(&format!("TooManyBindings({bound})")),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn a_text_nested_as_deep_as_the_limits_allow_is_read() {
+        let limits = Limits::DEFAULT;
+        let definition = nested_definition(limits.max_depth() - 1);
+        let xml = definition.to_metadata_xml().expect("serializes");
+        let read = deserialize_unchecked::<MLDataDefinition>(&xml, &limits).expect("read");
+        assert_eq!(read, definition);
+    }
+
+    #[test]
+    fn a_text_nested_one_deeper_than_the_limits_allow_is_not_read() {
+        let limits = Limits::DEFAULT;
+        let definition = nested_definition(limits.max_depth());
+        let xml = definition.to_metadata_xml().expect("serializes");
+        let error = deserialize_unchecked::<MLDataDefinition>(&xml, &limits).expect_err("not read");
+        assert!(
+            format!("{error:?}").contains(&format!("TooDeeplyNested({})", limits.max_depth())),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn the_bounds_follow_the_limits_they_are_given() {
+        let limits = Limits::DEFAULT.with_max_depth(4).with_max_attributes(3);
+        assert_eq!(namespace_bindings_bound(&limits), 12);
+        let at = declaring_definition(4, 3, 0);
+        assert!(deserialize_unchecked::<MLDataDefinition>(&at, &limits).is_ok());
+        let over = declaring_definition(4, 3, 1);
+        assert!(deserialize_unchecked::<MLDataDefinition>(&over, &limits).is_err());
+        let definition = nested_definition(3);
+        let xml = definition.to_metadata_xml().expect("serializes");
+        assert!(deserialize_unchecked::<MLDataDefinition>(&xml, &limits).is_ok());
+        let xml = nested_definition(4).to_metadata_xml().expect("serializes");
+        assert!(deserialize_unchecked::<MLDataDefinition>(&xml, &limits).is_err());
+    }
+}

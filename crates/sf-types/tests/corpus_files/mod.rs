@@ -52,7 +52,7 @@ pub fn root_name(xml: &str) -> Option<String> {
     loop {
         match reader.read_event().ok()? {
             Event::Start(start) | Event::Empty(start) => {
-                return String::from_utf8(start.local_name().into_inner().to_vec()).ok();
+                return Some(start.local_name().into_inner().to_owned());
             }
             Event::Eof => return None,
             _ => {}

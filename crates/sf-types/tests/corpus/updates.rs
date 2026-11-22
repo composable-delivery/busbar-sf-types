@@ -369,8 +369,8 @@ fn mark_of(start: &quick_xml::events::BytesStart<'_>) -> Option<u32> {
     start
         .attributes()
         .flatten()
-        .find(|a| a.key.as_ref() == MARK.as_bytes())
-        .and_then(|a| String::from_utf8_lossy(&a.value).parse().ok())
+        .find(|a| a.key.as_ref() == MARK)
+        .and_then(|a| a.value.parse().ok())
 }
 
 /// Returns the marked document `marked` with an undeclared element and a comment added as the
@@ -662,9 +662,9 @@ fn facts(xml: &str) -> Facts {
         let id = start
             .attributes()
             .flatten()
-            .find(|a| a.key.as_ref() == MARK.as_bytes())
-            .and_then(|a| String::from_utf8_lossy(&a.value).parse().ok());
-        let local = String::from_utf8_lossy(start.local_name().as_ref()).into_owned();
+            .find(|a| a.key.as_ref() == MARK)
+            .and_then(|a| a.value.parse().ok());
+        let local = start.local_name().as_ref().to_owned();
         let path = open
             .iter()
             .map(|(_, name)| name.as_str())
@@ -685,10 +685,7 @@ fn facts(xml: &str) -> Facts {
         match event {
             Event::Start(start) => {
                 let fact = element(&start, &open);
-                open.push((
-                    fact.id,
-                    String::from_utf8_lossy(start.local_name().as_ref()).into_owned(),
-                ));
+                open.push((fact.id, start.local_name().as_ref().to_owned()));
                 if let Some(parent) = texts.last_mut() {
                     parent.1 = None;
                 }
@@ -713,23 +710,22 @@ fn facts(xml: &str) -> Facts {
             }
             Event::Text(text) => {
                 if let Some((_, Some(so_far))) = texts.last_mut() {
-                    so_far.push_str(&String::from_utf8_lossy(&text));
+                    so_far.push_str(&text);
                 }
             }
             Event::GeneralRef(reference) => {
                 if let Some((_, Some(so_far))) = texts.last_mut() {
-                    so_far.push_str(&format!("&{};", String::from_utf8_lossy(&reference)));
+                    so_far.push_str(&format!("&{};", &*reference));
                 }
             }
             Event::CData(data) => {
                 if let Some((_, Some(so_far))) = texts.last_mut() {
-                    so_far.push_str(&format!("<![CDATA[{}]]>", String::from_utf8_lossy(&data)));
+                    so_far.push_str(&format!("<![CDATA[{}]]>", &*data));
                 }
             }
-            Event::Comment(comment) => facts.comments.push((
-                String::from_utf8_lossy(&comment).into_owned(),
-                open.last().and_then(|(id, _)| *id),
-            )),
+            Event::Comment(comment) => facts
+                .comments
+                .push(((*comment).to_owned(), open.last().and_then(|(id, _)| *id))),
             Event::Eof => break,
             _ => {}
         }
@@ -790,17 +786,9 @@ fn shapes(xml: &str) -> Option<Shapes> {
         let to = usize::try_from(reader.buffer_position()).ok()?;
         let raw = body.get(from..to)?.to_owned();
         tokens.push(match event {
-            Event::Start(start) => Token::Start(
-                raw,
-                String::from_utf8_lossy(start.name().as_ref()).into_owned(),
-            ),
-            Event::End(end) => {
-                Token::End(String::from_utf8_lossy(end.name().as_ref()).into_owned())
-            }
-            Event::Empty(start) => Token::Empty(
-                raw,
-                String::from_utf8_lossy(start.name().as_ref()).into_owned(),
-            ),
+            Event::Start(start) => Token::Start(raw, start.name().as_ref().to_owned()),
+            Event::End(end) => Token::End(end.name().as_ref().to_owned()),
+            Event::Empty(start) => Token::Empty(raw, start.name().as_ref().to_owned()),
             Event::Eof => break,
             Event::Text(_) | Event::GeneralRef(_) | Event::CData(_) => Token::Content(raw),
             _ => Token::Other(raw),
@@ -888,12 +876,12 @@ fn first_divergence(a: &str, b: &str) -> String {
             let at = format!("/{}", path.join("/"));
             match event {
                 Event::Start(start) => {
-                    let name = String::from_utf8_lossy(start.name().as_ref()).into_owned();
+                    let name = start.name().as_ref().to_owned();
                     out.push((format!("<{name}"), at));
                     path.push(name);
                 }
                 Event::Empty(start) => {
-                    let name = String::from_utf8_lossy(start.name().as_ref()).into_owned();
+                    let name = start.name().as_ref().to_owned();
                     out.push((format!("<{name}"), at.clone()));
                     out.push(("end".to_owned(), at));
                 }
@@ -902,7 +890,7 @@ fn first_divergence(a: &str, b: &str) -> String {
                     path.pop();
                 }
                 Event::Text(text) => {
-                    let raw = String::from_utf8_lossy(&text).into_owned();
+                    let raw = (*text).to_owned();
                     if !raw.trim().is_empty() {
                         out.push((raw, at));
                     }

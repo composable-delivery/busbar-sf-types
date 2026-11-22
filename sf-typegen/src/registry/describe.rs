@@ -136,7 +136,7 @@ impl MetadataDescribe {
         loop {
             match reader.read_event().map_err(|error| xml_error(&error))? {
                 Event::Start(start) => {
-                    let name = local_name(start.local_name().as_ref());
+                    let name = start.local_name().as_ref().to_owned();
                     if entry.is_none() {
                         if name == "metadataObjects" {
                             count += 1;
@@ -148,7 +148,7 @@ impl MetadataDescribe {
                     }
                 }
                 Event::Empty(empty) => {
-                    let name = local_name(empty.local_name().as_ref());
+                    let name = empty.local_name().as_ref().to_owned();
                     if let Some(current) = entry.as_mut() {
                         store(current, &name, String::new(), count)?;
                     } else if name == "metadataObjects" {
@@ -158,7 +158,7 @@ impl MetadataDescribe {
                 }
                 Event::Text(chunk) => {
                     if member.is_some() {
-                        text.push_str(&chunk.decode().map_err(|error| xml_error(&error))?);
+                        text.push_str(&chunk);
                     }
                 }
                 Event::GeneralRef(reference) => {
@@ -169,8 +169,8 @@ impl MetadataDescribe {
                         {
                             Some(character) => character.to_string(),
                             None => {
-                                let name = reference.decode().map_err(|error| xml_error(&error))?;
-                                quick_xml::escape::resolve_predefined_entity(&name)
+                                let name: &str = &reference;
+                                quick_xml::escape::resolve_predefined_entity(name)
                                     .ok_or_else(|| xml_error(&format!("unknown entity &{name};")))?
                                     .to_owned()
                             }
@@ -179,7 +179,7 @@ impl MetadataDescribe {
                     }
                 }
                 Event::End(end) => {
-                    let name = local_name(end.local_name().as_ref());
+                    let name = end.local_name().as_ref().to_owned();
                     if name == "metadataObjects" {
                         if let Some(done) = entry.take() {
                             objects.push(done.finish(count)?);
@@ -209,10 +209,6 @@ impl MetadataDescribe {
             objects,
         })
     }
-}
-
-fn local_name(bytes: &[u8]) -> String {
-    String::from_utf8_lossy(bytes).into_owned()
 }
 
 fn store(

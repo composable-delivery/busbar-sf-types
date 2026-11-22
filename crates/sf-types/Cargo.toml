@@ -18,7 +18,7 @@ serde_json.workspace = true
 schemars = { version = "1.2", optional = true, features = ["derive"] }
 # Decimal, the type of a field the schema gives as xsd:double; serde-str reads it from text.
 rust_decimal = { version = "1.43.0", default-features = false, features = ["serde-str"] }
-quick-xml = { version = "0.39.0", features = ["serialize", "overlapped-lists"] }
+quick-xml = { version = "0.42.0", features = ["serialize", "overlapped-lists"] }
 jiff = { version = "1.0.1", features = ["serde"] }
 # record_id::ParseRecordIdError and ParseKeyPrefixError
 thiserror.workspace = true
@@ -100,6 +100,10 @@ required-features = ["full", "dyn-component"]
 [[test]]
 name = "omitted_types"
 required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "hostile_readers"
+required-features = ["apex", "dyn-component"]
 
 [[test]]
 name = "numeric_values"

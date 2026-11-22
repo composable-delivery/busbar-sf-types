@@ -4,6 +4,7 @@
 use super::{catalog, FieldDescriptor, FieldTarget, Multiplicity, TypeDescriptor};
 use crate::document::{scan, Limits, Sink, Token};
 use crate::traits::XmlError;
+use quick_xml::escape::unescape;
 use quick_xml::events::BytesStart;
 
 /// One element of a document that the type it was checked against does not declare.
@@ -146,7 +147,7 @@ impl Sink for Checker {
     fn token(&mut self, token: Token<'_>, _offset: usize) -> Result<(), XmlError> {
         match token {
             Token::Open { start, empty, .. } => {
-                let name = local_name(start)?;
+                let name = local_name(start);
                 let scope = if let Some(&parent) = self.scopes.last() {
                     child_scope(parent, name, start, &self.path, &mut self.found)?
                 } else if self.descriptor.salesforce_name() == Some(name) {
@@ -243,12 +244,12 @@ fn subtype(
     for attribute in start.attributes() {
         let attribute = attribute.map_err(malformed)?;
         let key = attribute.key;
-        let is_xsi_type = key.local_name().as_ref() == b"type"
-            && key.prefix().is_some_and(|prefix| prefix.as_ref() == b"xsi");
+        let is_xsi_type = key.local_name().as_ref() == "type"
+            && key.prefix().is_some_and(|prefix| prefix.as_ref() == "xsi");
         if !is_xsi_type {
             continue;
         }
-        let value = attribute.unescape_value().map_err(malformed)?;
+        let value = unescape(&attribute.value).map_err(malformed)?;
         let named = value.rsplit(':').next().unwrap_or_default();
         return Ok(catalog()
             .types_named(named)
@@ -258,8 +259,8 @@ fn subtype(
 }
 
 /// Returns the local name of an element.
-fn local_name<'a>(start: &'a BytesStart<'_>) -> Result<&'a str, XmlError> {
-    std::str::from_utf8(start.local_name().into_inner()).map_err(malformed)
+fn local_name<'a>(start: &'a BytesStart<'_>) -> &'a str {
+    start.local_name().into_inner()
 }
 
 fn malformed(error: impl std::error::Error + Send + Sync + 'static) -> XmlError {

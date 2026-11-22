@@ -47,27 +47,33 @@ mod parser;
 
 use crate::component::MetadataType;
 use crate::descriptor::{undeclared_elements, Described, TypeDescriptor, UndeclaredElement};
-use crate::document::{check_root, Document, UpdateError};
+use crate::document::{check_root, Document, Limits, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use std::any::Any;
 use std::fmt;
 use thiserror::Error;
+
+/// Deserializes a document, scanned under the limits, into a component.
+type ParseFn = fn(&str, &Limits) -> Result<Box<dyn DynComponent>, XmlError>;
 
 /// How to parse a document into one component type; the generated table holds one for each
 /// enabled type.
 struct Parser {
     /// The local name the root element of a document of the type must have.
     root: &'static str,
-    /// Deserializes a document into the type. The caller has checked the limits and the root
-    /// element.
-    parse: fn(&str) -> Result<Box<dyn DynComponent>, XmlError>,
+    /// Deserializes a document into the type. The caller has checked the root element and has
+    /// scanned the document under the limits it passes.
+    parse: ParseFn,
 }
 
 /// The parser of the type `T` with the descriptor of `T`; the generated table holds one for
 /// each enabled type.
 fn entry<T: MetadataType + fmt::Debug>() -> (Parser, &'static TypeDescriptor) {
-    fn parse<T: MetadataType + fmt::Debug>(xml: &str) -> Result<Box<dyn DynComponent>, XmlError> {
-        deserialize_unchecked::<T>(xml)
+    fn parse<T: MetadataType + fmt::Debug>(
+        xml: &str,
+        limits: &Limits,
+    ) -> Result<Box<dyn DynComponent>, XmlError> {
+        deserialize_unchecked::<T>(xml, limits)
             .map(|component| Box::new(component) as Box<dyn DynComponent>)
     }
     let parser = Parser {
@@ -239,7 +245,7 @@ pub fn parse_component(
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
     let (parser, _descriptor) = lookup(type_name)?;
     check_root(xml, parser.root)?;
-    Ok((parser.parse)(xml)?)
+    Ok((parser.parse)(xml, &Limits::DEFAULT)?)
 }
 
 /// Reads the [`Document`] `document` into the generated type whose Salesforce name is
@@ -284,7 +290,7 @@ pub fn parse_component_strict(
     if !undeclared.is_empty() {
         return Err(ParseComponentError::Undeclared(undeclared));
     }
-    Ok((parser.parse)(xml)?)
+    Ok((parser.parse)(xml, &Limits::DEFAULT)?)
 }
 
 /// Writes `component` into `document`, changing only what differs from what the type of
@@ -305,7 +311,7 @@ pub fn parse_component_strict(
 /// [`UpdateError::Serialized`] when the serialized component is not a document this crate
 /// reads, [`UpdateError::Namespace`] when a prefix declaration or an attribute the update
 /// writes is bound to another namespace in the document, [`UpdateError::ExceedsLimits`] when
-/// the result passes the [`Limits`](crate::document::Limits) the document was parsed under,
+/// the result passes the [`Limits`] the document was parsed under,
 /// and [`UpdateError::NotApplied`] when the result lost content of the document or does not
 /// read back as the component. The document is unchanged when an error is returned.
 pub fn update_component(

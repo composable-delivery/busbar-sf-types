@@ -122,12 +122,8 @@ pub fn child_components(
                 walk.leave()?;
             }
             Event::End(_) => walk.leave()?,
-            Event::Text(text) if walk.collecting() => {
-                walk.push(&text.decode().map_err(|_| malformed())?)?;
-            }
-            Event::CData(data) if walk.collecting() => {
-                walk.push(&data.decode().map_err(|_| malformed())?)?;
-            }
+            Event::Text(text) if walk.collecting() => walk.push(&text)?,
+            Event::CData(data) if walk.collecting() => walk.push(&data)?,
             Event::GeneralRef(reference) if walk.collecting() => walk.push_reference(&reference)?,
             Event::Eof => break,
             _ => {}
@@ -170,7 +166,7 @@ impl Walk {
     }
 
     /// Takes the start of an element with the local name `local`.
-    fn enter(&mut self, local: &[u8]) -> Result<(), XmlError> {
+    fn enter(&mut self, local: &str) -> Result<(), XmlError> {
         if self.depth >= CHILDREN_MAX_DEPTH {
             return Err(XmlError::Deserialize(
                 format!("the document is nested deeper than {CHILDREN_MAX_DEPTH} elements").into(),
@@ -190,7 +186,7 @@ impl Walk {
                     .parent
                     .children()
                     .iter()
-                    .find(|child| element_name(child).as_bytes() == local)
+                    .find(|child| element_name(child) == local)
                     .map(|child_type| OpenChild {
                         child_type,
                         name: String::new(),
@@ -200,8 +196,7 @@ impl Walk {
             }
             2 => {
                 if let Some(open) = self.open.as_mut() {
-                    if !open.identified && identifying_element(open.child_type).as_bytes() == local
-                    {
+                    if !open.identified && identifying_element(open.child_type) == local {
                         open.identified = true;
                         open.collecting = true;
                     }
@@ -262,8 +257,7 @@ impl Walk {
         if let Some(character) = reference.resolve_char_ref().map_err(|_| malformed())? {
             return self.push(character.encode_utf8(&mut [0; 4]));
         }
-        let entity = reference.decode().map_err(|_| malformed())?;
-        let text = resolve_predefined_entity(&entity).ok_or_else(|| {
+        let text = resolve_predefined_entity(reference).ok_or_else(|| {
             XmlError::Deserialize("an entity reference is not a predefined entity".into())
         })?;
         self.push(text)

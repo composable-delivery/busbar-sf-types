@@ -442,12 +442,12 @@ impl Document {
     pub(crate) fn read_as<T>(
         &self,
         root: &str,
-        read: impl FnOnce(&str) -> Result<T, XmlError>,
+        read: impl FnOnce(&str, &Limits) -> Result<T, XmlError>,
     ) -> Result<T, XmlError> {
         if self.root_local_name() != root {
             return Err(XmlError::Deserialize(root_mismatch(root).into()));
         }
-        read(&self.to_xml())
+        read(&self.to_xml(), &self.limits)
     }
 }
 
@@ -498,7 +498,7 @@ pub(crate) fn check_root(xml: &str, expected: &str) -> Result<(), XmlError> {
         fn token(&mut self, token: Token<'_>, _offset: usize) -> Result<(), XmlError> {
             if let (Token::Open { start, .. }, false) = (token, self.checked) {
                 self.checked = true;
-                if start.local_name().as_ref() != self.expected.as_bytes() {
+                if start.local_name().as_ref() != self.expected {
                     return Err(XmlError::Deserialize(root_mismatch(self.expected).into()));
                 }
             }

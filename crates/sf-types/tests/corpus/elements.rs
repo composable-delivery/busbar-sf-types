@@ -1,6 +1,7 @@
 //! The elements of an XML document, as compared before and after a write.
 use std::collections::BTreeMap;
 
+use quick_xml::escape::unescape;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
 
@@ -57,13 +58,13 @@ pub fn elements(xml: &str) -> Option<Vec<Element>> {
                 });
                 path.pop();
             }
-            Event::Text(t) => text.push_str(&t.decode().ok()?),
-            Event::CData(t) => text.push_str(&t.decode().ok()?),
+            Event::Text(t) => text.push_str(&t),
+            Event::CData(t) => text.push_str(&t),
             Event::GeneralRef(reference) => {
                 if let Some(character) = reference.resolve_char_ref().ok()? {
                     text.push(character);
                 } else {
-                    text.push(match reference.decode().ok()?.as_ref() {
+                    text.push(match &*reference {
                         "amp" => '&',
                         "lt" => '<',
                         "gt" => '>',
@@ -88,15 +89,15 @@ pub fn elements(xml: &str) -> Option<Vec<Element>> {
 }
 
 fn local_name(start: &BytesStart) -> Option<String> {
-    String::from_utf8(start.local_name().into_inner().to_vec()).ok()
+    Some(start.local_name().into_inner().to_owned())
 }
 
 fn attributes(start: &BytesStart) -> Option<Vec<(String, String)>> {
     let mut out = Vec::new();
     for attribute in start.attributes() {
         let attribute = attribute.ok()?;
-        let name = String::from_utf8(attribute.key.as_ref().to_vec()).ok()?;
-        out.push((name, attribute.unescape_value().ok()?.into_owned()));
+        let name = attribute.key.as_ref().to_owned();
+        out.push((name, unescape(&attribute.value).ok()?.into_owned()));
     }
     out.sort();
     Some(out)
