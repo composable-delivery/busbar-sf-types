@@ -11,9 +11,10 @@ use super::resolution::Program;
 use super::typescript::TsKind;
 use super::GenerationError;
 use crate::schema_additions::{
-    Omissions, OmittedCorrection, OmittedElement, XSD_SCALARS, XSI_VALUE_TYPE,
+    Element, Omissions, OmittedCorrection, OmittedDeclaredAttribute, OmittedElement, XSD_SCALARS,
+    XSI_VALUE_TYPE,
 };
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Why [`DeclarationSources::with_omissions`](super::DeclarationSources::with_omissions) could
 /// not merge its omissions. Each variant names the entry: a type by its name, an element by
@@ -180,6 +181,17 @@ fn merge_checked(program: &mut Program, omissions: &Omissions) -> Result<(), Gen
     for entry in &omissions.corrections {
         additions::correct_element(program, &entry.on, &entry.element(), &added)?;
     }
+    let mut attributes: BTreeMap<&str, Vec<Element>> = BTreeMap::new();
+    for entry in &omissions.attributes {
+        attributes
+            .entry(entry.on.as_str())
+            .or_default()
+            .push(entry.element());
+    }
+    for (owner, elements) in attributes {
+        additions::prepend_text_members(program, owner, &elements)?;
+        program.attributes.insert(owner.to_owned(), elements.len());
+    }
     Ok(())
 }
 
@@ -307,6 +319,10 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
     for entry in &omissions.corrections {
         check_correction(program, entry, &mut corrected, &check_type_name)?;
     }
+    let mut attributes = BTreeSet::new();
+    for entry in &omissions.attributes {
+        check_declared_attribute(program, omissions, entry, &mut attributes)?;
+    }
     let mut values = BTreeSet::new();
     for entry in &omissions.enum_values {
         let label = entry.entry();
@@ -330,6 +346,55 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
             if declared.contains(&entry.value.as_str()) {
                 return Err(OmissionsError::NoLongerAnOmission { entry: label });
             }
+        }
+    }
+    Ok(())
+}
+
+/// Checks an attribute of a declared type: a name that is an XML name, a text type, one entry
+/// for each attribute, and a type that a source declares once, as a struct.
+fn check_declared_attribute<'e>(
+    program: &Program,
+    omissions: &Omissions,
+    entry: &'e OmittedDeclaredAttribute,
+    seen: &mut BTreeSet<(&'e str, &'e str)>,
+) -> Result<(), OmissionsError> {
+    let label = entry.entry();
+    check_xml_name(&label, "attribute", &entry.name)?;
+    if !seen.insert((entry.on.as_str(), entry.name.as_str())) {
+        return Err(OmissionsError::Repeated { entry: label });
+    }
+    if !matches!(mapped_scalar(&entry.type_name), Some(TsKind::String)) {
+        return Err(OmissionsError::AttributeNotText {
+            entry: label,
+            attribute: entry.name.clone(),
+            type_name: entry.type_name.clone(),
+        });
+    }
+    if omissions
+        .types
+        .iter()
+        .any(|omitted| omitted.name == entry.on)
+    {
+        return Err(OmissionsError::WrongKind {
+            entry: label,
+            name: entry.on.clone(),
+            expected: "a type the sources declare, not an omitted one",
+        });
+    }
+    if program.top_level(&entry.on).is_empty() {
+        return Err(OmissionsError::NotDeclared {
+            entry: label,
+            name: entry.on.clone(),
+        });
+    }
+    if let Some(definition) = single(program, &entry.on) {
+        if struct_members(definition).is_none() {
+            return Err(OmissionsError::WrongKind {
+                entry: label,
+                name: entry.on.clone(),
+                expected: "a struct",
+            });
         }
     }
     Ok(())

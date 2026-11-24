@@ -98,6 +98,21 @@ fn declared_type(type_name: &str) -> &str {
 /// optional = false
 /// ```
 ///
+/// An `[[attribute]]` table adds an XML attribute of the root element to a type that a source
+/// declares, with the `on` type's name, the attribute's `name`, its scalar `type`, `optional`
+/// and an `evidence`. The attribute is generated as the type's first field, before the fields
+/// of its bases, because a serializer writes attributes before child elements. The type must be
+/// declared as a struct: an omitted type states its own attributes with `[[type.attribute]]`.
+///
+/// ```toml
+/// [[attribute]]                 # <ExampleBundle fqn="...">
+/// on = "ExampleBundle"
+/// name = "fqn"
+/// type = "string"
+/// optional = true
+/// evidence = "crates/sf-types/tests/fixtures/example.bundle-meta.xml"
+/// ```
+///
 /// An element, or an element of a type, whose `type` is [`XSI_VALUE_TYPE`] (`"XsiValue"`)
 /// is written as the generated crate's `XsiValue`, which keeps the `xsi:type` and `xsi:nil`
 /// attributes of the element, and its `list` is `false`. The generated crate compiles
@@ -124,6 +139,47 @@ pub struct Omissions {
     /// Each element a source declares with a type other than the one documents hold.
     #[serde(default, rename = "correction")]
     pub corrections: Vec<OmittedCorrection>,
+    /// Each XML attribute of the root element of a declared type that no source declares.
+    #[serde(default, rename = "attribute")]
+    pub attributes: Vec<OmittedDeclaredAttribute>,
+}
+
+/// An XML attribute that a declared type lacks, as an entry of the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedDeclaredAttribute {
+    /// The name of the declared type that has the attribute.
+    pub on: String,
+    /// The attribute's name.
+    pub name: String,
+    /// An XML Schema scalar name that the generator maps to a string.
+    #[serde(rename = "type")]
+    pub type_name: String,
+    /// Whether the attribute may be absent.
+    pub optional: bool,
+    /// Where the attribute was observed.
+    #[serde(default)]
+    pub evidence: String,
+}
+
+impl OmittedDeclaredAttribute {
+    /// Returns the name that errors give the entry.
+    #[must_use]
+    pub fn entry(&self) -> String {
+        format!("attribute `{}.{}`", self.on, self.name)
+    }
+
+    /// Returns the attribute in the form the additions have a member: an element that does not
+    /// repeat.
+    #[must_use]
+    pub fn element(&self) -> Element {
+        Element {
+            name: self.name.clone(),
+            type_name: self.type_name.clone(),
+            optional: self.optional,
+            list: false,
+        }
+    }
 }
 
 /// A type that no source declares, as an entry of the omissions file.
@@ -372,6 +428,12 @@ impl Omissions {
                     .iter()
                     .find(|entry| blank(&entry.evidence))
                     .map(OmittedCorrection::entry)
+            })
+            .or_else(|| {
+                self.attributes
+                    .iter()
+                    .find(|entry| blank(&entry.evidence))
+                    .map(OmittedDeclaredAttribute::entry)
             })
     }
 

@@ -772,6 +772,27 @@ fn definition_mut<'p>(program: &'p mut Program, id: &DeclarationId) -> Option<&'
     Some(&mut declared.definition)
 }
 
+/// Where added members go among the members a struct declares.
+#[derive(Clone, Copy)]
+enum Placement {
+    /// Before every declared member.
+    Front,
+    /// After every declared member.
+    Back,
+}
+
+impl Placement {
+    /// Puts `members` into `own` at this placement.
+    fn put(self, own: &mut Vec<Member>, members: Vec<Member>) {
+        match self {
+            Self::Front => {
+                own.splice(0..0, members);
+            }
+            Self::Back => own.extend(members),
+        }
+    }
+}
+
 /// Appends `members` to the struct `id` declares, or returns `Err` when it is not written as
 /// an interface or an object type or intersection.
 fn extend_struct(
@@ -779,32 +800,86 @@ fn extend_struct(
     id: &DeclarationId,
     members: Vec<Member>,
 ) -> Result<(), ()> {
+    place_in_struct(program, id, members, Placement::Back)
+}
+
+/// Puts `members` at the front of the members the struct `owner` declares, so they lead the
+/// members of the type, or returns an error when `owner` is not declared once, as a struct.
+///
+/// The members are text-typed attributes: they name no type, so nothing is bound.
+pub(super) fn prepend_text_members(
+    program: &mut Program,
+    owner: &str,
+    elements: &[Element],
+) -> Result<(), GenerationError> {
+    let id = match program.top_level(owner).as_slice() {
+        [] => {
+            return Err(AdditionsError::NotDeclared {
+                name: owner.to_owned(),
+            }
+            .into())
+        }
+        [one] => one.clone(),
+        many => return Err(ambiguous(program, owner.to_owned(), many).into()),
+    };
+    let added = BTreeSet::new();
+    let mut typer = Typer::new(&added, &[]);
+    let members = elements
+        .iter()
+        .map(|element| typer.member(element))
+        .collect();
+    place_in_struct(program, &id, members, Placement::Front).map_err(|()| {
+        AdditionsError::NotExtensible {
+            name: owner.to_owned(),
+            added: "attributes",
+            expected: "a struct",
+        }
+        .into()
+    })
+}
+
+/// Puts `members` into the struct `id` declares, or returns `Err` when it is not written as
+/// an interface or an object type or intersection.
+///
+/// In an intersection the members go to the first object operand for [`Placement::Front`], and
+/// to the last for [`Placement::Back`], because a struct's own members are those of its object
+/// operands in order.
+fn place_in_struct(
+    program: &mut Program,
+    id: &DeclarationId,
+    members: Vec<Member>,
+    placement: Placement,
+) -> Result<(), ()> {
     match definition_mut(program, id).ok_or(())? {
         Definition::Interface {
             generic: false,
             members: own,
             ..
         } => {
-            own.extend(members);
+            placement.put(own, members);
             Ok(())
         }
         Definition::Alias {
             generic: false, ty, ..
         } => match &mut ty.kind {
             TsKind::Object { members: own, .. } => {
-                own.extend(members);
+                placement.put(own, members);
                 Ok(())
             }
             TsKind::Intersection(operands) => {
-                let own = operands
-                    .iter_mut()
-                    .rev()
-                    .find_map(|operand| match &mut operand.kind {
-                        TsKind::Object { members, .. } => Some(members),
-                        _ => None,
-                    });
+                let mut objects =
+                    operands
+                        .iter_mut()
+                        .filter_map(|operand| match &mut operand.kind {
+                            TsKind::Object { members, .. } => Some(members),
+                            _ => None,
+                        });
+                let own = match placement {
+                    Placement::Front => objects.next(),
+                    Placement::Back => objects.last(),
+                };
                 match own {
-                    Some(own) => own.extend(members),
+                    Some(own) => placement.put(own, members),
                     None => operands.push(object(members)),
                 }
                 Ok(())

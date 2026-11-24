@@ -832,6 +832,9 @@ impl<'p> Builder<'p> {
                 None => fields.push(field),
             }
         }
+        // XML attributes lead the fields: the serializer writes them before any child element,
+        // and a base's fields would otherwise precede a derived type's own attributes.
+        fields.sort_by_key(|field| !field.attribute);
         visiting.remove(&id);
         if let Some(slot) = merged.get_mut(id) {
             *slot = Some(fields.clone());

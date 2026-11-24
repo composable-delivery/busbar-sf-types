@@ -957,6 +957,183 @@ fn an_attribute_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_i
     ));
 }
 
+/// An attribute entry on `on`.
+fn declared_attribute(on: &str, name: &str, type_name: &str) -> String {
+    format!(
+        "[[attribute]]\non = \"{on}\"\nname = \"{name}\"\ntype = \"{type_name}\"\noptional = true\nevidence = \"a fixture\"\n"
+    )
+}
+
+/// Two attributes of the declared type `ZzWidget`, which extends `Metadata`.
+fn attributes_of_a_declared_type() -> String {
+    format!(
+        "{}\n{}",
+        declared_attribute("ZzWidget", "fqn", "string"),
+        declared_attribute("ZzWidget", "tag", "string")
+    )
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_comes_before_the_fields_of_its_base() {
+    let generated =
+        generate_from(declared().with_omissions(omissions(&attributes_of_a_declared_type())));
+    assert_eq!(
+        generated.field_names("ZzWidget"),
+        [
+            "fqn",
+            "tag",
+            "full_name",
+            "count",
+            "declared_list",
+            "declared_optional",
+            "status"
+        ]
+    );
+    assert_eq!(generated.shape("ZzWidget", "fqn"), opt(primitive("String")));
+    let serde_names = generated.serde_names("ZzWidget");
+    assert_eq!(
+        serde_names[..3],
+        [
+            ("fqn".to_owned(), Some("@fqn".to_owned())),
+            ("tag".to_owned(), Some("@tag".to_owned())),
+            ("full_name".to_owned(), Some("fullName".to_owned())),
+        ]
+    );
+}
+
+#[test]
+fn the_descriptor_of_an_attribute_of_a_declared_type_names_it_with_an_at_sign() {
+    let generated =
+        generate_from(declared().with_omissions(omissions(&attributes_of_a_declared_type())));
+    let wire_names: Vec<&str> = generated
+        .descriptor("ZzWidget")
+        .fields
+        .iter()
+        .map(|field| field.wire_name.as_str())
+        .collect();
+    assert_eq!(wire_names[..3], ["@fqn", "@tag", "fullName"]);
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_leaves_the_other_types_as_they_were() {
+    let plain = generate_from(declared());
+    let with =
+        generate_from(declared().with_omissions(omissions(&attributes_of_a_declared_type())));
+    assert_eq!(
+        plain.field_names("ZzNumbers"),
+        with.field_names("ZzNumbers")
+    );
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_compiles_in_the_generated_crate() {
+    let krate = super::generated_crate::fixture_crate_with_omissions(
+        "buildable_crate/declarations",
+        omissions(&declared_attribute("ApexCycle", "fqn", "string")),
+    );
+    super::generated_crate::cargo_check(&krate, "full");
+}
+
+#[test]
+fn an_attribute_of_a_type_nothing_declares_is_an_error_that_names_the_entry() {
+    assert_eq!(
+        refused(&declared_attribute("ZzMissing", "fqn", "string")),
+        OmissionsError::NotDeclared {
+            entry: "attribute `ZzMissing.fqn`".to_owned(),
+            name: "ZzMissing".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_attribute_of_a_declaration_that_is_not_a_struct_is_an_error() {
+    assert_eq!(
+        refused(&declared_attribute("ZzStatus", "fqn", "string")),
+        OmissionsError::WrongKind {
+            entry: "attribute `ZzStatus.fqn`".to_owned(),
+            name: "ZzStatus".to_owned(),
+            expected: "a struct"
+        }
+    );
+}
+
+#[test]
+fn an_attribute_of_an_omitted_type_belongs_to_the_type_entry() {
+    let text = format!(
+        "{}\n{}",
+        "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n",
+        declared_attribute("ZzTagged", "fqn", "string")
+    );
+    assert_eq!(
+        refused(&text),
+        OmissionsError::WrongKind {
+            entry: "attribute `ZzTagged.fqn`".to_owned(),
+            name: "ZzTagged".to_owned(),
+            expected: "a type the sources declare, not an omitted one"
+        }
+    );
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_given_twice_is_an_error_that_names_it() {
+    let text = format!(
+        "{}\n{}",
+        declared_attribute("ZzWidget", "fqn", "string"),
+        declared_attribute("ZzWidget", "fqn", "string")
+    );
+    assert_eq!(
+        refused(&text),
+        OmissionsError::Repeated {
+            entry: "attribute `ZzWidget.fqn`".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_that_is_not_text_is_an_error() {
+    assert_eq!(
+        refused(&declared_attribute("ZzWidget", "fqn", "int")),
+        OmissionsError::AttributeNotText {
+            entry: "attribute `ZzWidget.fqn`".to_owned(),
+            attribute: "fqn".to_owned(),
+            type_name: "int".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_with_a_name_that_is_not_an_xml_name_is_an_error() {
+    assert_eq!(
+        refused(&declared_attribute("ZzWidget", "a:b", "string")),
+        OmissionsError::InvalidXmlName {
+            entry: "attribute `ZzWidget.a:b`".to_owned(),
+            kind: "attribute",
+            name: "a:b".to_owned()
+        }
+    );
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_without_evidence_is_refused_when_the_file_is_read() {
+    let text = declared_attribute("ZzWidget", "fqn", "string").replace("a fixture", " ");
+    assert!(matches!(
+        Omissions::from_toml(&text),
+        Err(OmissionsReadError::NoEvidence { entry }) if entry == "attribute `ZzWidget.fqn`"
+    ));
+}
+
+#[test]
+fn an_attribute_of_a_declared_type_with_a_missing_fact_or_an_unknown_key_is_refused() {
+    let missing = "[[attribute]]\non = \"ZzWidget\"\nname = \"fqn\"\ntype = \"string\"\nevidence = \"a fixture\"\n";
+    let error = Omissions::from_toml(missing).expect_err("no optional");
+    assert!(chain(&error).contains("optional"), "{}", chain(&error));
+    let unknown = declared_attribute("ZzWidget", "fqn", "string") + "list = true\n";
+    assert!(matches!(
+        Omissions::from_toml(&unknown),
+        Err(OmissionsReadError::Toml(_))
+    ));
+}
+
 /// A correction of `ZzWidget.declaredOptional`, which the fixture declares as `string`.
 fn correction(declared: &str, type_name: &str) -> String {
     format!(
