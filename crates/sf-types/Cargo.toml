@@ -56,6 +56,10 @@ name = "xml_demo"
 required-features = ["settings"]
 
 [[test]]
+name = "fidelity"
+required-features = ["reports"]
+
+[[test]]
 name = "xml_complex_test"
 required-features = ["settings"]
 

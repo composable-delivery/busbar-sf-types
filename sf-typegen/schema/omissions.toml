@@ -267,6 +267,17 @@ optional = true
 list = false
 evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
 
+# The TypeScript declarations give `blockId` as a string; a report writes `<blockId xsi:nil="true"/>`
+# for a block that has no id, which a string does not keep.
+[[correction]]
+on = "ReportBlockInfo"
+name = "blockId"
+declared = "string"
+type = "XsiValue"
+optional = false
+list = false
+evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/reports/reports/NPSP_Fundraising_Reports/GAU_Allocations_Payments.report"
+
 # Documents write the value in lower case.
 [[enum_value]]
 enum = "ActionOverrideType"

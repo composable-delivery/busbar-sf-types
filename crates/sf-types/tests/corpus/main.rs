@@ -53,7 +53,7 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
     ("npsp-source", [3709, 5710, 229, 0, 0]),
-    ("npsp-mdapi", [656, 129, 6, 0, 0]),
+    ("npsp-mdapi", [657, 129, 5, 0, 0]),
     ("sdr", [490, 48, 61, 0, 0]),
 ];
 
@@ -64,7 +64,6 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("npsp-mdapi", "CustomMetadata", 1),
     ("npsp-mdapi", "CustomObject", 1),
     ("npsp-mdapi", "PermissionSet", 1),
-    ("npsp-mdapi", "Report", 1),
     ("npsp-mdapi", "StandardValueSet", 1),
     ("npsp-source", "ApexClass", 79),
     ("npsp-source", "ApexComponent", 1),

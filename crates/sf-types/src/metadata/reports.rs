@@ -3398,6 +3398,8 @@ impl crate::descriptor::Described for Report {
 }
 impl crate::component::MetadataType for Report {
     const METADATA_TYPE_NAME: &'static str = "Report";
+    const XSI_NAMESPACES: crate::component::XsiNamespaces =
+        crate::component::XsiNamespaces::WhenUsed;
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
@@ -3705,7 +3707,7 @@ pub struct ReportBlockInfo {
     #[serde(rename = "aggregateReferences", default)]
     pub aggregate_references: Vec<ReportAggregateReference>,
     #[serde(rename = "blockId", default)]
-    pub block_id: String,
+    pub block_id: crate::xsi_value::XsiValue,
     #[serde(rename = "joinTable", default)]
     pub join_table: String,
 }
@@ -3734,7 +3736,7 @@ pub(crate) static REPORT_BLOCK_INFO_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::String,
+                    crate::descriptor::ScalarKind::XsiValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
