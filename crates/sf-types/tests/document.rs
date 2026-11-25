@@ -24,7 +24,7 @@ fn a_byte_order_mark_is_kept() {
 #[test]
 fn comments_are_kept_in_every_position() {
     round_trip("<!-- before --><a><!-- inside -->text<!----></a><!-- after -->");
-    round_trip("<a>\n  <!-- a --\n  comment -->\n</a>");
+    round_trip("<a>\n  <!-- a -\n  comment -->\n</a>");
 }
 
 #[test]
@@ -47,8 +47,12 @@ fn attribute_order_and_quoting_are_kept() {
 
 #[test]
 fn entity_and_character_reference_forms_are_kept() {
-    round_trip("<a>&amp; &lt; &gt; &quot; &apos; &#65; &#x41; &#X41; &#x0041;</a>");
+    round_trip("<a>&amp; &lt; &gt; &quot; &apos; &#65; &#x41; &#x0041;</a>");
     round_trip("<a b=\"&amp;&#10;&#x9;&quot;\">&#65;&amp;</a>");
+    assert_eq!(
+        Document::parse("<a>&#X41;</a>"),
+        Err(DocumentError::NotWellFormed { offset: 3 })
+    );
 }
 
 #[test]
@@ -411,4 +415,75 @@ fn no_error_holds_text_of_the_document() {
     }
     let error = Document::parse(&format!("<a>{secret}</b>")).expect_err("mismatched");
     assert!(!format!("{error}{error:?}").contains(secret));
+}
+
+#[test]
+fn a_reference_that_is_not_well_formed_is_refused_at_its_offset() {
+    for (xml, offset) in [
+        ("<a>&foo;</a>", 3),
+        ("<a>x&foo;y</a>", 4),
+        ("<a>&#0;</a>", 3),
+        ("<a>&#xD800;</a>", 3),
+        ("<a>&#xFFFE;</a>", 3),
+        ("<a>&#x110000;</a>", 3),
+        ("<a>&#1;</a>", 3),
+        ("\u{feff}<a>&foo;</a>", 6),
+    ] {
+        assert_eq!(
+            Document::parse(xml),
+            Err(DocumentError::NotWellFormed { offset }),
+            "{xml:?}"
+        );
+    }
+}
+
+#[test]
+fn a_reference_in_an_attribute_value_that_is_not_well_formed_is_refused() {
+    for xml in [
+        "<a b=\"&foo;\"/>",
+        "<a b=\"&#0;\"/>",
+        "<a b='&#xD800;'/>",
+        "<a b=\"x &amp; &foo; y\"/>",
+        "<a b=\"&amp\"/>",
+    ] {
+        assert_eq!(
+            Document::parse(xml),
+            Err(DocumentError::NotWellFormed { offset: 0 }),
+            "{xml:?}"
+        );
+    }
+}
+
+#[test]
+fn a_comment_containing_two_hyphens_is_refused() {
+    assert!(matches!(
+        Document::parse("<a><!-- x -- y --></a>"),
+        Err(DocumentError::NotWellFormed { .. })
+    ));
+    assert!(matches!(
+        Document::parse("<a><!-- x --- --></a>"),
+        Err(DocumentError::NotWellFormed { .. })
+    ));
+    assert!(matches!(
+        Document::parse("<a>\n  <!-- a --\n  comment -->\n</a>"),
+        Err(DocumentError::NotWellFormed { .. })
+    ));
+}
+
+#[test]
+fn a_less_than_sign_in_an_attribute_value_is_refused() {
+    for xml in ["<a b=\"<\"/>", "<a b='x<y'/>", "<a b=\"<\">t</a>"] {
+        assert_eq!(
+            Document::parse(xml),
+            Err(DocumentError::NotWellFormed { offset: 0 }),
+            "{xml:?}"
+        );
+    }
+}
+
+#[test]
+fn predefined_entities_and_legal_character_references_are_kept_as_written() {
+    round_trip("<a>&amp;&lt;&gt;&quot;&apos;&#39;&#xA;&#xa;&#10;&#x9;&#xD;&#x20AC;&#x10FFFF;</a>");
+    round_trip("<a b=\"&amp;&lt;&gt;&quot;&apos;&#39;&#xA;&#x9;\" c='&#x1F600;'>t</a>");
+    round_trip("<a><!-- a - b - c --></a>");
 }

@@ -6,7 +6,8 @@
 //! sink decides what is kept: a tree, a list of undeclared elements, or nothing.
 
 use super::{DocumentError, Limits};
-use quick_xml::events::{BytesStart, Event};
+use quick_xml::escape::resolve_predefined_entity;
+use quick_xml::events::{BytesRef, BytesStart, Event};
 use quick_xml::Reader;
 
 /// A token of a document, as written.
@@ -98,6 +99,7 @@ struct Scan<'a> {
 impl<'a> Scan<'a> {
     fn run<S: Sink>(mut self, sink: &mut S) -> Result<(), S::Error> {
         let mut reader = Reader::from_str(self.body);
+        reader.config_mut().check_comments = true;
         loop {
             let before = position(reader.buffer_position());
             let event = reader
@@ -106,6 +108,14 @@ impl<'a> Scan<'a> {
                     offset: self.bom + position(reader.error_position()),
                 })?;
             let after = position(reader.buffer_position());
+            if let Event::GeneralRef(ref reference) = event {
+                if !is_well_formed_reference(reference) {
+                    return Err(DocumentError::NotWellFormed {
+                        offset: self.bom + before,
+                    }
+                    .into());
+                }
+            }
             if matches!(event, Event::Text(_) | Event::GeneralRef(_)) {
                 let start = self.text.map_or(before, |(start, _)| start);
                 self.text = Some((start, after));
@@ -249,9 +259,52 @@ impl<'a> Scan<'a> {
             if attribute.key.as_ref().len() > self.limits.max_name_len() {
                 return Err(name_too_long);
             }
+            if !is_well_formed_attribute_value(&attribute.value) {
+                return Err(DocumentError::NotWellFormed { offset });
+            }
         }
         Ok(())
     }
+}
+
+/// Whether `reference`, the text between `&` and `;`, is one of the five predefined entities
+/// or a character reference to an XML character.
+fn is_well_formed_reference(reference: &str) -> bool {
+    if reference.starts_with('#') {
+        matches!(
+            BytesRef::new(reference).resolve_char_ref(),
+            Ok(Some(character)) if is_xml_character(character)
+        )
+    } else {
+        resolve_predefined_entity(reference).is_some()
+    }
+}
+
+/// Whether `character` is an XML 1.0 `Char`.
+fn is_xml_character(character: char) -> bool {
+    matches!(
+        character,
+        '\u{9}' | '\u{A}' | '\u{D}' | '\u{20}'..='\u{D7FF}' | '\u{E000}'..='\u{FFFD}' | '\u{10000}'..='\u{10FFFF}'
+    )
+}
+
+/// Whether the raw value of an attribute holds no `<` and only well-formed references.
+fn is_well_formed_attribute_value(value: &str) -> bool {
+    if value.contains('<') {
+        return false;
+    }
+    let mut rest = value;
+    while let Some(start) = rest.find('&') {
+        let after = rest.get(start + 1..).unwrap_or_default();
+        let Some((reference, tail)) = after.split_once(';') else {
+            return false;
+        };
+        if !is_well_formed_reference(reference) {
+            return false;
+        }
+        rest = tail;
+    }
+    true
 }
 
 /// Converts a position of the reader to an index.
