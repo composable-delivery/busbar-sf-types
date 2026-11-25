@@ -140,8 +140,8 @@ impl crate::component::MetadataType for PricingActionParameters {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PricingElementType {
     #[default]
     ListPrice,
@@ -157,6 +157,86 @@ pub enum PricingElementType {
     RuleFetch,
     AssetDiscovery,
     PriceRevision,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PricingElementType {
+    const DECLARED: &'static [&'static str] = &[
+        "ListPrice",
+        "AttributeDiscount",
+        "VolumeDiscount",
+        "BundleDiscount",
+        "PriceAdjustmentMatrix",
+        "PromotionsDiscount",
+        "VolumeTierDiscount",
+        "DerivedPricing",
+        "DiscountDistributionService",
+        "MinimumPrice",
+        "RuleFetch",
+        "AssetDiscovery",
+        "PriceRevision",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ListPrice" => Some(Self::ListPrice),
+            "AttributeDiscount" => Some(Self::AttributeDiscount),
+            "VolumeDiscount" => Some(Self::VolumeDiscount),
+            "BundleDiscount" => Some(Self::BundleDiscount),
+            "PriceAdjustmentMatrix" => Some(Self::PriceAdjustmentMatrix),
+            "PromotionsDiscount" => Some(Self::PromotionsDiscount),
+            "VolumeTierDiscount" => Some(Self::VolumeTierDiscount),
+            "DerivedPricing" => Some(Self::DerivedPricing),
+            "DiscountDistributionService" => Some(Self::DiscountDistributionService),
+            "MinimumPrice" => Some(Self::MinimumPrice),
+            "RuleFetch" => Some(Self::RuleFetch),
+            "AssetDiscovery" => Some(Self::AssetDiscovery),
+            "PriceRevision" => Some(Self::PriceRevision),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ListPrice => "ListPrice",
+            Self::AttributeDiscount => "AttributeDiscount",
+            Self::VolumeDiscount => "VolumeDiscount",
+            Self::BundleDiscount => "BundleDiscount",
+            Self::PriceAdjustmentMatrix => "PriceAdjustmentMatrix",
+            Self::PromotionsDiscount => "PromotionsDiscount",
+            Self::VolumeTierDiscount => "VolumeTierDiscount",
+            Self::DerivedPricing => "DerivedPricing",
+            Self::DiscountDistributionService => "DiscountDistributionService",
+            Self::MinimumPrice => "MinimumPrice",
+            Self::RuleFetch => "RuleFetch",
+            Self::AssetDiscovery => "AssetDiscovery",
+            Self::PriceRevision => "PriceRevision",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PricingElementType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PricingElementType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PricingElementType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PricingElementType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PricingElementType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PricingElementType`].
 pub(crate) static PRICING_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

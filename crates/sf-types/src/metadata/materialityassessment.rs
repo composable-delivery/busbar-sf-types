@@ -62,12 +62,57 @@ impl crate::component::MetadataType for BldgEnrgyIntensityCnfg {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BuildingEnergyIntensityType {
     #[default]
     BuildingEnergyIntensity,
     RegionalBuildingEnergyIntensity,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BuildingEnergyIntensityType {
+    const DECLARED: &'static [&'static str] =
+        &["BuildingEnergyIntensity", "RegionalBuildingEnergyIntensity"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "BuildingEnergyIntensity" => Some(Self::BuildingEnergyIntensity),
+            "RegionalBuildingEnergyIntensity" => Some(Self::RegionalBuildingEnergyIntensity),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::BuildingEnergyIntensity => "BuildingEnergyIntensity",
+            Self::RegionalBuildingEnergyIntensity => "RegionalBuildingEnergyIntensity",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BuildingEnergyIntensityType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BuildingEnergyIntensityType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BuildingEnergyIntensityType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BuildingEnergyIntensityType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BuildingEnergyIntensityType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BuildingEnergyIntensityType`].
 pub(crate) static BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -303,12 +348,56 @@ impl crate::component::MetadataType for FuelTypeSustnUom {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum StationaryAssetType {
     #[default]
     CommercialBuilding,
     DataCenter,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for StationaryAssetType {
+    const DECLARED: &'static [&'static str] = &["CommercialBuilding", "DataCenter"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "CommercialBuilding" => Some(Self::CommercialBuilding),
+            "DataCenter" => Some(Self::DataCenter),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::CommercialBuilding => "CommercialBuilding",
+            Self::DataCenter => "DataCenter",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for StationaryAssetType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for StationaryAssetType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for StationaryAssetType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "StationaryAssetType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::StationaryAssetType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`StationaryAssetType`].
 pub(crate) static STATIONARY_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -672,14 +761,62 @@ impl crate::component::MetadataType for SustnUomConversion {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum UnitType {
     #[default]
     Volume,
     Weight,
     Energy,
     Other,
+    /// A value that is not one of the declared ones, with its text.
+    Undeclared(String),
+}
+impl crate::open_enum::OpenEnum for UnitType {
+    const DECLARED: &'static [&'static str] = &["Volume", "Weight", "Energy", "Other"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Volume" => Some(Self::Volume),
+            "Weight" => Some(Self::Weight),
+            "Energy" => Some(Self::Energy),
+            "Other" => Some(Self::Other),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Undeclared(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Volume => "Volume",
+            Self::Weight => "Weight",
+            Self::Energy => "Energy",
+            Self::Other => "Other",
+            Self::Undeclared(text) => text,
+        }
+    }
+}
+impl serde::Serialize for UnitType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for UnitType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for UnitType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "UnitType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::UnitType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`UnitType`].
 pub(crate) static UNIT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -756,12 +893,56 @@ impl crate::component::MetadataType for VehicleAssetEmssnSrcCnfg {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum VehicleAssetType {
     #[default]
     FleetVehicle,
     PrivateJet,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for VehicleAssetType {
+    const DECLARED: &'static [&'static str] = &["FleetVehicle", "PrivateJet"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "FleetVehicle" => Some(Self::FleetVehicle),
+            "PrivateJet" => Some(Self::PrivateJet),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::FleetVehicle => "FleetVehicle",
+            Self::PrivateJet => "PrivateJet",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for VehicleAssetType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for VehicleAssetType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for VehicleAssetType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "VehicleAssetType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::VehicleAssetType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`VehicleAssetType`].
 pub(crate) static VEHICLE_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

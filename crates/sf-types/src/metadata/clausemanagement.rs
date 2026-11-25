@@ -93,12 +93,56 @@ impl crate::component::MetadataType for ClauseCatgConfiguration {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ClmCategoryUsageType {
     #[default]
     DisclosureCategory,
     ContractClauseCategory,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ClmCategoryUsageType {
+    const DECLARED: &'static [&'static str] = &["DisclosureCategory", "ContractClauseCategory"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "DisclosureCategory" => Some(Self::DisclosureCategory),
+            "ContractClauseCategory" => Some(Self::ContractClauseCategory),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::DisclosureCategory => "DisclosureCategory",
+            Self::ContractClauseCategory => "ContractClauseCategory",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ClmCategoryUsageType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ClmCategoryUsageType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ClmCategoryUsageType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ClmCategoryUsageType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ClmCategoryUsageType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ClmCategoryUsageType`].
 pub(crate) static CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

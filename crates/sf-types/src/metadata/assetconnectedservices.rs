@@ -70,8 +70,8 @@ impl crate::traits::JsonSerializable for IndustriesConnectedServiceSettings {}
 impl crate::traits::SettingsType for IndustriesConnectedServiceSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesConnectedServiceSettings";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum TelActnDefStepAttrDataType {
     #[default]
     Float,
@@ -86,6 +86,73 @@ pub enum TelActnDefStepAttrDataType {
     Int8,
     Int16,
     Int32,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for TelActnDefStepAttrDataType {
+    const DECLARED: &'static [&'static str] = &[
+        "Float", "Integer", "Double", "Boolean", "String", "Uint8", "Uint16", "Uint32", "Uint64",
+        "Int8", "Int16", "Int32",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Float" => Some(Self::Float),
+            "Integer" => Some(Self::Integer),
+            "Double" => Some(Self::Double),
+            "Boolean" => Some(Self::Boolean),
+            "String" => Some(Self::String),
+            "Uint8" => Some(Self::Uint8),
+            "Uint16" => Some(Self::Uint16),
+            "Uint32" => Some(Self::Uint32),
+            "Uint64" => Some(Self::Uint64),
+            "Int8" => Some(Self::Int8),
+            "Int16" => Some(Self::Int16),
+            "Int32" => Some(Self::Int32),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Float => "Float",
+            Self::Integer => "Integer",
+            Self::Double => "Double",
+            Self::Boolean => "Boolean",
+            Self::String => "String",
+            Self::Uint8 => "Uint8",
+            Self::Uint16 => "Uint16",
+            Self::Uint32 => "Uint32",
+            Self::Uint64 => "Uint64",
+            Self::Int8 => "Int8",
+            Self::Int16 => "Int16",
+            Self::Int32 => "Int32",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for TelActnDefStepAttrDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for TelActnDefStepAttrDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for TelActnDefStepAttrDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "TelActnDefStepAttrDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::TelActnDefStepAttrDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`TelActnDefStepAttrDataType`].
 pub(crate) static TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -584,12 +651,56 @@ impl crate::component::MetadataType for TelemetryActnDefStepAttr {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum TelemetryActnDefStepAttrType {
     #[default]
     Actuator,
     Sensor,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for TelemetryActnDefStepAttrType {
+    const DECLARED: &'static [&'static str] = &["Actuator", "Sensor"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Actuator" => Some(Self::Actuator),
+            "Sensor" => Some(Self::Sensor),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Actuator => "Actuator",
+            Self::Sensor => "Sensor",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for TelemetryActnDefStepAttrType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for TelemetryActnDefStepAttrType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for TelemetryActnDefStepAttrType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "TelemetryActnDefStepAttrType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::TelemetryActnDefStepAttrType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`TelemetryActnDefStepAttrType`].
 pub(crate) static TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -606,12 +717,56 @@ impl crate::descriptor::Described for TelemetryActnDefStepAttrType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum TelemetryActnDefStepOpType {
     #[default]
     Retrieve,
     Submit,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for TelemetryActnDefStepOpType {
+    const DECLARED: &'static [&'static str] = &["Retrieve", "Submit"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Retrieve" => Some(Self::Retrieve),
+            "Submit" => Some(Self::Submit),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Retrieve => "Retrieve",
+            Self::Submit => "Submit",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for TelemetryActnDefStepOpType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for TelemetryActnDefStepOpType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for TelemetryActnDefStepOpType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "TelemetryActnDefStepOpType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::TelemetryActnDefStepOpType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`TelemetryActnDefStepOpType`].
 pub(crate) static TELEMETRY_ACTN_DEF_STEP_OP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

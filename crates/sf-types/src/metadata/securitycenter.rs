@@ -153,8 +153,8 @@ impl crate::descriptor::Described for SecuritySignalSourceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SECURITY_SIGNAL_SOURCE_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SecuritySignalStatus {
     #[default]
     Pending,
@@ -162,6 +162,57 @@ pub enum SecuritySignalStatus {
     Active,
     Deleting,
     Error,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SecuritySignalStatus {
+    const DECLARED: &'static [&'static str] =
+        &["Pending", "Provisioning", "Active", "Deleting", "Error"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Pending" => Some(Self::Pending),
+            "Provisioning" => Some(Self::Provisioning),
+            "Active" => Some(Self::Active),
+            "Deleting" => Some(Self::Deleting),
+            "Error" => Some(Self::Error),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Pending => "Pending",
+            Self::Provisioning => "Provisioning",
+            Self::Active => "Active",
+            Self::Deleting => "Deleting",
+            Self::Error => "Error",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SecuritySignalStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SecuritySignalStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SecuritySignalStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SecuritySignalStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SecuritySignalStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SecuritySignalStatus`].
 pub(crate) static SECURITY_SIGNAL_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

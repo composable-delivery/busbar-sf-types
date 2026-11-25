@@ -543,12 +543,56 @@ impl crate::traits::JsonSerializable for AccountingSettings {}
 impl crate::traits::SettingsType for AccountingSettings {
     const SCRATCH_DEF_KEY: &'static str = "accountingSettings";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum AccountingType {
     #[default]
     Revenue,
     Expense,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for AccountingType {
+    const DECLARED: &'static [&'static str] = &["Revenue", "Expense"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Revenue" => Some(Self::Revenue),
+            "Expense" => Some(Self::Expense),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Revenue => "Revenue",
+            Self::Expense => "Expense",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for AccountingType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for AccountingType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for AccountingType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "AccountingType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::AccountingType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`AccountingType`].
 pub(crate) static ACCOUNTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -650,8 +694,8 @@ impl crate::descriptor::Described for BatchCalcJobActivity {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobActivityType {
     #[default]
     RunDataStreamActivity,
@@ -661,6 +705,68 @@ pub enum BatchCalcJobActivityType {
     RunIdentityResolutionActivity,
     RefreshDataGraphActivity,
     RunCalculatedInsightsActivity,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobActivityType {
+    const DECLARED: &'static [&'static str] = &[
+        "RunDataStreamActivity",
+        "RunDataTransformActivity",
+        "RefreshSegmentActivity",
+        "TriggerActivationActivity",
+        "RunIdentityResolutionActivity",
+        "RefreshDataGraphActivity",
+        "RunCalculatedInsightsActivity",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "RunDataStreamActivity" => Some(Self::RunDataStreamActivity),
+            "RunDataTransformActivity" => Some(Self::RunDataTransformActivity),
+            "RefreshSegmentActivity" => Some(Self::RefreshSegmentActivity),
+            "TriggerActivationActivity" => Some(Self::TriggerActivationActivity),
+            "RunIdentityResolutionActivity" => Some(Self::RunIdentityResolutionActivity),
+            "RefreshDataGraphActivity" => Some(Self::RefreshDataGraphActivity),
+            "RunCalculatedInsightsActivity" => Some(Self::RunCalculatedInsightsActivity),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::RunDataStreamActivity => "RunDataStreamActivity",
+            Self::RunDataTransformActivity => "RunDataTransformActivity",
+            Self::RefreshSegmentActivity => "RefreshSegmentActivity",
+            Self::TriggerActivationActivity => "TriggerActivationActivity",
+            Self::RunIdentityResolutionActivity => "RunIdentityResolutionActivity",
+            Self::RefreshDataGraphActivity => "RefreshDataGraphActivity",
+            Self::RunCalculatedInsightsActivity => "RunCalculatedInsightsActivity",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobActivityType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobActivityType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobActivityType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobActivityType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobActivityType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobActivityType`].
 pub(crate) static BATCH_CALC_JOB_ACTIVITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -822,8 +928,8 @@ impl crate::descriptor::Described for BatchCalcJobAggregateField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobAggregateFunction {
     #[default]
     Unique,
@@ -836,6 +942,68 @@ pub enum BatchCalcJobAggregateFunction {
     Var,
     VarP,
     Count,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobAggregateFunction {
+    const DECLARED: &'static [&'static str] = &[
+        "Unique", "Sum", "Max", "Min", "Avg", "Std", "StdP", "Var", "VarP", "Count",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Unique" => Some(Self::Unique),
+            "Sum" => Some(Self::Sum),
+            "Max" => Some(Self::Max),
+            "Min" => Some(Self::Min),
+            "Avg" => Some(Self::Avg),
+            "Std" => Some(Self::Std),
+            "StdP" => Some(Self::StdP),
+            "Var" => Some(Self::Var),
+            "VarP" => Some(Self::VarP),
+            "Count" => Some(Self::Count),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Unique => "Unique",
+            Self::Sum => "Sum",
+            Self::Max => "Max",
+            Self::Min => "Min",
+            Self::Avg => "Avg",
+            Self::Std => "Std",
+            Self::StdP => "StdP",
+            Self::Var => "Var",
+            Self::VarP => "VarP",
+            Self::Count => "Count",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobAggregateFunction {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobAggregateFunction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobAggregateFunction {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobAggregateFunction".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobAggregateFunction").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobAggregateFunction`].
 pub(crate) static BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1030,8 +1198,8 @@ impl crate::descriptor::Described for BatchCalcJobAtomicWritebackRelationship {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobCSVDelimiter {
     #[default]
     COMMA,
@@ -1040,6 +1208,59 @@ pub enum BatchCalcJobCSVDelimiter {
     PIPE,
     SEMICOLON,
     TAB,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobCSVDelimiter {
+    const DECLARED: &'static [&'static str] =
+        &["COMMA", "BACKQUOTE", "CARET", "PIPE", "SEMICOLON", "TAB"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "COMMA" => Some(Self::COMMA),
+            "BACKQUOTE" => Some(Self::BACKQUOTE),
+            "CARET" => Some(Self::CARET),
+            "PIPE" => Some(Self::PIPE),
+            "SEMICOLON" => Some(Self::SEMICOLON),
+            "TAB" => Some(Self::TAB),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::COMMA => "COMMA",
+            Self::BACKQUOTE => "BACKQUOTE",
+            Self::CARET => "CARET",
+            Self::PIPE => "PIPE",
+            Self::SEMICOLON => "SEMICOLON",
+            Self::TAB => "TAB",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobCSVDelimiter {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobCSVDelimiter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobCSVDelimiter {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobCSVDelimiter".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobCSVDelimiter").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobCSVDelimiter`].
 pub(crate) static BATCH_CALC_JOB_CSV_DELIMITER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1201,8 +1422,8 @@ impl crate::descriptor::Described for BatchCalcJobCustomNodeParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobDataType {
     #[default]
     Text,
@@ -1211,6 +1432,65 @@ pub enum BatchCalcJobDataType {
     DateTime,
     MultiValue,
     Boolean,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobDataType {
+    const DECLARED: &'static [&'static str] = &[
+        "Text",
+        "Numeric",
+        "Date",
+        "DateTime",
+        "MultiValue",
+        "Boolean",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Text" => Some(Self::Text),
+            "Numeric" => Some(Self::Numeric),
+            "Date" => Some(Self::Date),
+            "DateTime" => Some(Self::DateTime),
+            "MultiValue" => Some(Self::MultiValue),
+            "Boolean" => Some(Self::Boolean),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Text => "Text",
+            Self::Numeric => "Numeric",
+            Self::Date => "Date",
+            Self::DateTime => "DateTime",
+            Self::MultiValue => "MultiValue",
+            Self::Boolean => "Boolean",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobDataType`].
 pub(crate) static BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1482,8 +1762,8 @@ impl crate::descriptor::Described for BatchCalcJobDatasourceField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobDatasourceType {
     #[default]
     StandardObject,
@@ -1494,6 +1774,71 @@ pub enum BatchCalcJobDatasourceType {
     CSV,
     DataLakeObject,
     Context,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobDatasourceType {
+    const DECLARED: &'static [&'static str] = &[
+        "StandardObject",
+        "Analytics",
+        "DataModelObject",
+        "CalculatedInsightsObject",
+        "CRMObject",
+        "CSV",
+        "DataLakeObject",
+        "Context",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "StandardObject" => Some(Self::StandardObject),
+            "Analytics" => Some(Self::Analytics),
+            "DataModelObject" => Some(Self::DataModelObject),
+            "CalculatedInsightsObject" => Some(Self::CalculatedInsightsObject),
+            "CRMObject" => Some(Self::CRMObject),
+            "CSV" => Some(Self::CSV),
+            "DataLakeObject" => Some(Self::DataLakeObject),
+            "Context" => Some(Self::Context),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::StandardObject => "StandardObject",
+            Self::Analytics => "Analytics",
+            Self::DataModelObject => "DataModelObject",
+            Self::CalculatedInsightsObject => "CalculatedInsightsObject",
+            Self::CRMObject => "CRMObject",
+            Self::CSV => "CSV",
+            Self::DataLakeObject => "DataLakeObject",
+            Self::Context => "Context",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobDatasourceType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobDatasourceType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobDatasourceType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobDatasourceType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobDatasourceType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobDatasourceType`].
 pub(crate) static BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1510,12 +1855,56 @@ impl crate::descriptor::Described for BatchCalcJobDatasourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobDefRunMode {
     #[default]
     Batch,
     OnDemand,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobDefRunMode {
+    const DECLARED: &'static [&'static str] = &["Batch", "OnDemand"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Batch" => Some(Self::Batch),
+            "OnDemand" => Some(Self::OnDemand),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Batch => "Batch",
+            Self::OnDemand => "OnDemand",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobDefRunMode {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobDefRunMode {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobDefRunMode {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobDefRunMode".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobDefRunMode").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobDefRunMode`].
 pub(crate) static BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1532,12 +1921,56 @@ impl crate::descriptor::Described for BatchCalcJobDefRunMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobDefType {
     #[default]
     Calcservice,
     DataStudio,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobDefType {
+    const DECLARED: &'static [&'static str] = &["Calcservice", "DataStudio"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Calcservice" => Some(Self::Calcservice),
+            "DataStudio" => Some(Self::DataStudio),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Calcservice => "Calcservice",
+            Self::DataStudio => "DataStudio",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobDefType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobDefType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobDefType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobDefType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobDefType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobDefType`].
 pub(crate) static BATCH_CALC_JOB_DEF_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1994,12 +2427,56 @@ impl crate::component::MetadataType for BatchCalcJobDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobFileSource {
     #[default]
     ContentManagement,
     ContextInstance,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobFileSource {
+    const DECLARED: &'static [&'static str] = &["ContentManagement", "ContextInstance"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ContentManagement" => Some(Self::ContentManagement),
+            "ContextInstance" => Some(Self::ContextInstance),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ContentManagement => "ContentManagement",
+            Self::ContextInstance => "ContextInstance",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobFileSource {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFileSource {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobFileSource {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobFileSource".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobFileSource").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobFileSource`].
 pub(crate) static BATCH_CALC_JOB_FILE_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2220,8 +2697,8 @@ impl crate::descriptor::Described for BatchCalcJobFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobFilterOperator {
     #[default]
     Equals,
@@ -2238,6 +2715,89 @@ pub enum BatchCalcJobFilterOperator {
     IsNotNull,
     In,
     NotIn,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobFilterOperator {
+    const DECLARED: &'static [&'static str] = &[
+        "Equals",
+        "NotEquals",
+        "GreaterThan",
+        "GreaterThanOrEquals",
+        "LessThan",
+        "LessThanOrEquals",
+        "StartsWith",
+        "EndsWith",
+        "Contains",
+        "DoesNotContain",
+        "IsNull",
+        "IsNotNull",
+        "In",
+        "NotIn",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Equals" => Some(Self::Equals),
+            "NotEquals" => Some(Self::NotEquals),
+            "GreaterThan" => Some(Self::GreaterThan),
+            "GreaterThanOrEquals" => Some(Self::GreaterThanOrEquals),
+            "LessThan" => Some(Self::LessThan),
+            "LessThanOrEquals" => Some(Self::LessThanOrEquals),
+            "StartsWith" => Some(Self::StartsWith),
+            "EndsWith" => Some(Self::EndsWith),
+            "Contains" => Some(Self::Contains),
+            "DoesNotContain" => Some(Self::DoesNotContain),
+            "IsNull" => Some(Self::IsNull),
+            "IsNotNull" => Some(Self::IsNotNull),
+            "In" => Some(Self::In),
+            "NotIn" => Some(Self::NotIn),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Equals => "Equals",
+            Self::NotEquals => "NotEquals",
+            Self::GreaterThan => "GreaterThan",
+            Self::GreaterThanOrEquals => "GreaterThanOrEquals",
+            Self::LessThan => "LessThan",
+            Self::LessThanOrEquals => "LessThanOrEquals",
+            Self::StartsWith => "StartsWith",
+            Self::EndsWith => "EndsWith",
+            Self::Contains => "Contains",
+            Self::DoesNotContain => "DoesNotContain",
+            Self::IsNull => "IsNull",
+            Self::IsNotNull => "IsNotNull",
+            Self::In => "In",
+            Self::NotIn => "NotIn",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobFilterOperator {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFilterOperator {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobFilterOperator {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobFilterOperator".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobFilterOperator").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobFilterOperator`].
 pub(crate) static BATCH_CALC_JOB_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2465,13 +3025,59 @@ impl crate::descriptor::Described for BatchCalcJobForecast {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FORECAST_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobFrcstAccuracy {
     #[default]
     None,
     Eighty,
     NinetyFive,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobFrcstAccuracy {
+    const DECLARED: &'static [&'static str] = &["None", "Eighty", "NinetyFive"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Eighty" => Some(Self::Eighty),
+            "NinetyFive" => Some(Self::NinetyFive),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Eighty => "Eighty",
+            Self::NinetyFive => "NinetyFive",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobFrcstAccuracy {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFrcstAccuracy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobFrcstAccuracy {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobFrcstAccuracy".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobFrcstAccuracy").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobFrcstAccuracy`].
 pub(crate) static BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2530,13 +3136,59 @@ impl crate::descriptor::Described for BatchCalcJobFrcstGrpFld {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobFrcstModel {
     #[default]
     Additive,
     Multiplicative,
     Auto,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobFrcstModel {
+    const DECLARED: &'static [&'static str] = &["Additive", "Multiplicative", "Auto"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Additive" => Some(Self::Additive),
+            "Multiplicative" => Some(Self::Multiplicative),
+            "Auto" => Some(Self::Auto),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Additive => "Additive",
+            Self::Multiplicative => "Multiplicative",
+            Self::Auto => "Auto",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobFrcstModel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFrcstModel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobFrcstModel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobFrcstModel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobFrcstModel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobFrcstModel`].
 pub(crate) static BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2553,8 +3205,8 @@ impl crate::descriptor::Described for BatchCalcJobFrcstModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobFrcstPeriodType {
     #[default]
     Year,
@@ -2566,6 +3218,74 @@ pub enum BatchCalcJobFrcstPeriodType {
     FiscalYearQuarter,
     FiscalYearMonth,
     FiscalYearWeek,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobFrcstPeriodType {
+    const DECLARED: &'static [&'static str] = &[
+        "Year",
+        "YearQuarter",
+        "YearMonth",
+        "YearWeek",
+        "YearMonthDay",
+        "FiscalYear",
+        "FiscalYearQuarter",
+        "FiscalYearMonth",
+        "FiscalYearWeek",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Year" => Some(Self::Year),
+            "YearQuarter" => Some(Self::YearQuarter),
+            "YearMonth" => Some(Self::YearMonth),
+            "YearWeek" => Some(Self::YearWeek),
+            "YearMonthDay" => Some(Self::YearMonthDay),
+            "FiscalYear" => Some(Self::FiscalYear),
+            "FiscalYearQuarter" => Some(Self::FiscalYearQuarter),
+            "FiscalYearMonth" => Some(Self::FiscalYearMonth),
+            "FiscalYearWeek" => Some(Self::FiscalYearWeek),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Year => "Year",
+            Self::YearQuarter => "YearQuarter",
+            Self::YearMonth => "YearMonth",
+            Self::YearWeek => "YearWeek",
+            Self::YearMonthDay => "YearMonthDay",
+            Self::FiscalYear => "FiscalYear",
+            Self::FiscalYearQuarter => "FiscalYearQuarter",
+            Self::FiscalYearMonth => "FiscalYearMonth",
+            Self::FiscalYearWeek => "FiscalYearWeek",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobFrcstPeriodType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFrcstPeriodType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobFrcstPeriodType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobFrcstPeriodType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobFrcstPeriodType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobFrcstPeriodType`].
 pub(crate) static BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2582,8 +3302,8 @@ impl crate::descriptor::Described for BatchCalcJobFrcstPeriodType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobFrcstSeasonality {
     #[default]
     Auto,
@@ -2611,6 +3331,122 @@ pub enum BatchCalcJobFrcstSeasonality {
     TwentyTwo,
     TwentyThree,
     TwentyFour,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobFrcstSeasonality {
+    const DECLARED: &'static [&'static str] = &[
+        "Auto",
+        "None",
+        "Two",
+        "Three",
+        "Four",
+        "Five",
+        "Six",
+        "Seven",
+        "Eight",
+        "Nine",
+        "Ten",
+        "Eleven",
+        "Twelve",
+        "Thirteen",
+        "Fourteen",
+        "Fifteen",
+        "Sixteen",
+        "Seventeen",
+        "Eighteen",
+        "Nineteen",
+        "Twenty",
+        "TwentyOne",
+        "TwentyTwo",
+        "TwentyThree",
+        "TwentyFour",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Auto" => Some(Self::Auto),
+            "None" => Some(Self::None),
+            "Two" => Some(Self::Two),
+            "Three" => Some(Self::Three),
+            "Four" => Some(Self::Four),
+            "Five" => Some(Self::Five),
+            "Six" => Some(Self::Six),
+            "Seven" => Some(Self::Seven),
+            "Eight" => Some(Self::Eight),
+            "Nine" => Some(Self::Nine),
+            "Ten" => Some(Self::Ten),
+            "Eleven" => Some(Self::Eleven),
+            "Twelve" => Some(Self::Twelve),
+            "Thirteen" => Some(Self::Thirteen),
+            "Fourteen" => Some(Self::Fourteen),
+            "Fifteen" => Some(Self::Fifteen),
+            "Sixteen" => Some(Self::Sixteen),
+            "Seventeen" => Some(Self::Seventeen),
+            "Eighteen" => Some(Self::Eighteen),
+            "Nineteen" => Some(Self::Nineteen),
+            "Twenty" => Some(Self::Twenty),
+            "TwentyOne" => Some(Self::TwentyOne),
+            "TwentyTwo" => Some(Self::TwentyTwo),
+            "TwentyThree" => Some(Self::TwentyThree),
+            "TwentyFour" => Some(Self::TwentyFour),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Auto => "Auto",
+            Self::None => "None",
+            Self::Two => "Two",
+            Self::Three => "Three",
+            Self::Four => "Four",
+            Self::Five => "Five",
+            Self::Six => "Six",
+            Self::Seven => "Seven",
+            Self::Eight => "Eight",
+            Self::Nine => "Nine",
+            Self::Ten => "Ten",
+            Self::Eleven => "Eleven",
+            Self::Twelve => "Twelve",
+            Self::Thirteen => "Thirteen",
+            Self::Fourteen => "Fourteen",
+            Self::Fifteen => "Fifteen",
+            Self::Sixteen => "Sixteen",
+            Self::Seventeen => "Seventeen",
+            Self::Eighteen => "Eighteen",
+            Self::Nineteen => "Nineteen",
+            Self::Twenty => "Twenty",
+            Self::TwentyOne => "TwentyOne",
+            Self::TwentyTwo => "TwentyTwo",
+            Self::TwentyThree => "TwentyThree",
+            Self::TwentyFour => "TwentyFour",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobFrcstSeasonality {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFrcstSeasonality {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobFrcstSeasonality {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobFrcstSeasonality".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobFrcstSeasonality").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobFrcstSeasonality`].
 pub(crate) static BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2627,12 +3463,56 @@ impl crate::descriptor::Described for BatchCalcJobFrcstSeasonality {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobHierPathAggrFunc {
     #[default]
     Sum,
     Count,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobHierPathAggrFunc {
+    const DECLARED: &'static [&'static str] = &["Sum", "Count"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Sum" => Some(Self::Sum),
+            "Count" => Some(Self::Count),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Sum => "Sum",
+            Self::Count => "Count",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobHierPathAggrFunc {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobHierPathAggrFunc {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobHierPathAggrFunc {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobHierPathAggrFunc".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobHierPathAggrFunc").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobHierPathAggrFunc`].
 pub(crate) static BATCH_CALC_JOB_HIER_PATH_AGGR_FUNC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3018,12 +3898,56 @@ impl crate::descriptor::Described for BatchCalcJobOrderByField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobOrderType {
     #[default]
     Ascending,
     Descending,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobOrderType {
+    const DECLARED: &'static [&'static str] = &["Ascending", "Descending"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Ascending" => Some(Self::Ascending),
+            "Descending" => Some(Self::Descending),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Ascending => "Ascending",
+            Self::Descending => "Descending",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobOrderType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobOrderType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobOrderType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobOrderType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobOrderType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobOrderType`].
 pub(crate) static BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3136,8 +4060,8 @@ impl crate::descriptor::Described for BatchCalcJobParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobParameterDataType {
     #[default]
     Text,
@@ -3148,6 +4072,71 @@ pub enum BatchCalcJobParameterDataType {
     Expression,
     FileIdentifier,
     ContextInstanceIdentifier,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobParameterDataType {
+    const DECLARED: &'static [&'static str] = &[
+        "Text",
+        "Numeric",
+        "Date",
+        "DateTime",
+        "Filter",
+        "Expression",
+        "FileIdentifier",
+        "ContextInstanceIdentifier",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Text" => Some(Self::Text),
+            "Numeric" => Some(Self::Numeric),
+            "Date" => Some(Self::Date),
+            "DateTime" => Some(Self::DateTime),
+            "Filter" => Some(Self::Filter),
+            "Expression" => Some(Self::Expression),
+            "FileIdentifier" => Some(Self::FileIdentifier),
+            "ContextInstanceIdentifier" => Some(Self::ContextInstanceIdentifier),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Text => "Text",
+            Self::Numeric => "Numeric",
+            Self::Date => "Date",
+            Self::DateTime => "DateTime",
+            Self::Filter => "Filter",
+            Self::Expression => "Expression",
+            Self::FileIdentifier => "FileIdentifier",
+            Self::ContextInstanceIdentifier => "ContextInstanceIdentifier",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobParameterDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobParameterDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobParameterDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobParameterDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobParameterDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobParameterDataType`].
 pub(crate) static BATCH_CALC_JOB_PARAMETER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3294,8 +4283,8 @@ impl crate::descriptor::Described for BatchCalcJobSourceJoin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobSourceJoinType {
     #[default]
     LeftOuter,
@@ -3303,6 +4292,57 @@ pub enum BatchCalcJobSourceJoinType {
     Inner,
     Outer,
     Lookup,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobSourceJoinType {
+    const DECLARED: &'static [&'static str] =
+        &["LeftOuter", "RightOuter", "Inner", "Outer", "Lookup"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "LeftOuter" => Some(Self::LeftOuter),
+            "RightOuter" => Some(Self::RightOuter),
+            "Inner" => Some(Self::Inner),
+            "Outer" => Some(Self::Outer),
+            "Lookup" => Some(Self::Lookup),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::LeftOuter => "LeftOuter",
+            Self::RightOuter => "RightOuter",
+            Self::Inner => "Inner",
+            Self::Outer => "Outer",
+            Self::Lookup => "Lookup",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobSourceJoinType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobSourceJoinType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobSourceJoinType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobSourceJoinType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobSourceJoinType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobSourceJoinType`].
 pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3433,11 +4473,53 @@ impl crate::descriptor::Described for BatchCalcJobStepProcNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobSubtype {
     #[default]
     ContextNode,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobSubtype {
+    const DECLARED: &'static [&'static str] = &["ContextNode"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ContextNode" => Some(Self::ContextNode),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ContextNode => "ContextNode",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobSubtype {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobSubtype {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobSubtype {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobSubtype".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobSubtype").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobSubtype`].
 pub(crate) static BATCH_CALC_JOB_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3709,13 +4791,59 @@ impl crate::descriptor::Described for BatchCalcJobTransformDroppedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobTransformType {
     #[default]
     Expression,
     Slice,
     ComputeRelative,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobTransformType {
+    const DECLARED: &'static [&'static str] = &["Expression", "Slice", "ComputeRelative"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Expression" => Some(Self::Expression),
+            "Slice" => Some(Self::Slice),
+            "ComputeRelative" => Some(Self::ComputeRelative),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Expression => "Expression",
+            Self::Slice => "Slice",
+            Self::ComputeRelative => "ComputeRelative",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobTransformType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobTransformType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobTransformType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobTransformType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobTransformType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobTransformType`].
 pub(crate) static BATCH_CALC_JOB_TRANSFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3817,13 +4945,59 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for BatchCalcJobUnion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BATCH_CALC_JOB_UNION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobWbJsonStructType {
     #[default]
     Hierarchy,
     Group,
     Simple,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobWbJsonStructType {
+    const DECLARED: &'static [&'static str] = &["Hierarchy", "Group", "Simple"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Hierarchy" => Some(Self::Hierarchy),
+            "Group" => Some(Self::Group),
+            "Simple" => Some(Self::Simple),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Hierarchy => "Hierarchy",
+            Self::Group => "Group",
+            Self::Simple => "Simple",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobWbJsonStructType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobWbJsonStructType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobWbJsonStructType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobWbJsonStructType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobWbJsonStructType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobWbJsonStructType`].
 pub(crate) static BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3840,13 +5014,59 @@ impl crate::descriptor::Described for BatchCalcJobWbJsonStructType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobWbTargetObjCateg {
     #[default]
     Profile,
     Engagement,
     Other,
+    /// A value that is not one of the declared ones, with its text.
+    Undeclared(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobWbTargetObjCateg {
+    const DECLARED: &'static [&'static str] = &["Profile", "Engagement", "Other"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Profile" => Some(Self::Profile),
+            "Engagement" => Some(Self::Engagement),
+            "Other" => Some(Self::Other),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Undeclared(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Profile => "Profile",
+            Self::Engagement => "Engagement",
+            Self::Other => "Other",
+            Self::Undeclared(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobWbTargetObjCateg {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobWbTargetObjCateg {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobWbTargetObjCateg {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobWbTargetObjCateg".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobWbTargetObjCateg").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobWbTargetObjCateg`].
 pub(crate) static BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3863,8 +5083,8 @@ impl crate::descriptor::Described for BatchCalcJobWbTargetObjCateg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobWritebackKeyType {
     #[default]
     PrimaryKey,
@@ -3872,6 +5092,62 @@ pub enum BatchCalcJobWritebackKeyType {
     RecordIdentifierField,
     ParentRecordIdentifierField,
     EventTimeField,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobWritebackKeyType {
+    const DECLARED: &'static [&'static str] = &[
+        "PrimaryKey",
+        "QualifierKey",
+        "RecordIdentifierField",
+        "ParentRecordIdentifierField",
+        "EventTimeField",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "PrimaryKey" => Some(Self::PrimaryKey),
+            "QualifierKey" => Some(Self::QualifierKey),
+            "RecordIdentifierField" => Some(Self::RecordIdentifierField),
+            "ParentRecordIdentifierField" => Some(Self::ParentRecordIdentifierField),
+            "EventTimeField" => Some(Self::EventTimeField),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::PrimaryKey => "PrimaryKey",
+            Self::QualifierKey => "QualifierKey",
+            Self::RecordIdentifierField => "RecordIdentifierField",
+            Self::ParentRecordIdentifierField => "ParentRecordIdentifierField",
+            Self::EventTimeField => "EventTimeField",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobWritebackKeyType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobWritebackKeyType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobWritebackKeyType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobWritebackKeyType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobWritebackKeyType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobWritebackKeyType`].
 pub(crate) static BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4362,8 +5638,8 @@ impl crate::descriptor::Described for BatchCalcJobWritebackObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobWritebackOpn {
     #[default]
     Insert,
@@ -4371,6 +5647,57 @@ pub enum BatchCalcJobWritebackOpn {
     Upsert,
     Delete,
     Overwrite,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobWritebackOpn {
+    const DECLARED: &'static [&'static str] =
+        &["Insert", "Update", "Upsert", "Delete", "Overwrite"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Insert" => Some(Self::Insert),
+            "Update" => Some(Self::Update),
+            "Upsert" => Some(Self::Upsert),
+            "Delete" => Some(Self::Delete),
+            "Overwrite" => Some(Self::Overwrite),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Insert => "Insert",
+            Self::Update => "Update",
+            Self::Upsert => "Upsert",
+            Self::Delete => "Delete",
+            Self::Overwrite => "Overwrite",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobWritebackOpn {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobWritebackOpn {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobWritebackOpn {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobWritebackOpn".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobWritebackOpn").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobWritebackOpn`].
 pub(crate) static BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4387,17 +5714,75 @@ impl crate::descriptor::Described for BatchCalcJobWritebackOpn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcJobWritebackType {
     #[default]
-    #[serde(rename = "sObject")]
     SObject,
     Analytics,
     DataLakeObject,
     DataModelObject,
     CalculatedInsights,
     Json,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcJobWritebackType {
+    const DECLARED: &'static [&'static str] = &[
+        "sObject",
+        "Analytics",
+        "DataLakeObject",
+        "DataModelObject",
+        "CalculatedInsights",
+        "Json",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "sObject" => Some(Self::SObject),
+            "Analytics" => Some(Self::Analytics),
+            "DataLakeObject" => Some(Self::DataLakeObject),
+            "DataModelObject" => Some(Self::DataModelObject),
+            "CalculatedInsights" => Some(Self::CalculatedInsights),
+            "Json" => Some(Self::Json),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::SObject => "sObject",
+            Self::Analytics => "Analytics",
+            Self::DataLakeObject => "DataLakeObject",
+            Self::DataModelObject => "DataModelObject",
+            Self::CalculatedInsights => "CalculatedInsights",
+            Self::Json => "Json",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcJobWritebackType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobWritebackType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcJobWritebackType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcJobWritebackType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcJobWritebackType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcJobWritebackType`].
 pub(crate) static BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4414,8 +5799,8 @@ impl crate::descriptor::Described for BatchCalcJobWritebackType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchCalcProcessType {
     #[default]
     DataProcessingEngine,
@@ -4476,6 +5861,235 @@ pub enum BatchCalcProcessType {
     PublicSector,
     MktPlnOpsGoalRollup,
     SoftwareLicenseIngestion,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchCalcProcessType {
+    const DECLARED: &'static [&'static str] = &[
+        "DataProcessingEngine",
+        "Rebates",
+        "Loyalty",
+        "AdvancedAccountForecast",
+        "LoyaltyPartnerManagement",
+        "LoyaltyPointsAggregation",
+        "NetZero",
+        "ProgramBasedBusiness",
+        "ProviderSearch",
+        "ActionableList",
+        "DecisionMatrixDataUpload",
+        "ProgramManagementRollups",
+        "CriteriaBsdSearchAndFilter",
+        "RecordAggregation",
+        "Education",
+        "CDPEnrichment",
+        "BenefitManagement",
+        "BillingSchedulesforInvoiceGeneration",
+        "Recruitment",
+        "InvoiceGeneration",
+        "AccountingPeriodClosure",
+        "PnmRosterFileUpload",
+        "FinancialSummaryRollup",
+        "PriceProtection",
+        "Decisiontable",
+        "UsageManagement",
+        "TestProcessType",
+        "ProductCatalogManagement",
+        "ChannelInventoryManagement",
+        "SalesAgreement",
+        "LegalEntityAccountingPeriodClosureAdvanced",
+        "LifeSciencesCommercialTerritoryAlignment",
+        "RevenueTransactionManagement",
+        "FundraisingRollups",
+        "EmployeeService",
+        "LifeSciencesCustomerEngagement",
+        "PatientServicesProgram",
+        "Fundraising",
+        "TestAtomicWritebackScale",
+        "GeneralLedgerAccountBalancesSummary",
+        "ForeignExchangeGainLossCalculations",
+        "InventorySearch",
+        "InventoryBatchSearch",
+        "CollectionsAndRecovery",
+        "StockRotation",
+        "FlexibleHierarchy",
+        "RebateAndAccrualManagementAdvanced",
+        "AccrualsAndPayoutEngine",
+        "PlanningAndForecasting",
+        "EnergyUtilitiesSales",
+        "AutomotiveFoundation",
+        "MediaAdSales",
+        "HRServiceWorkComMigration",
+        "ContextService",
+        "PennyPerfectPricing",
+        "PublicSector",
+        "MktPlnOpsGoalRollup",
+        "SoftwareLicenseIngestion",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "DataProcessingEngine" => Some(Self::DataProcessingEngine),
+            "Rebates" => Some(Self::Rebates),
+            "Loyalty" => Some(Self::Loyalty),
+            "AdvancedAccountForecast" => Some(Self::AdvancedAccountForecast),
+            "LoyaltyPartnerManagement" => Some(Self::LoyaltyPartnerManagement),
+            "LoyaltyPointsAggregation" => Some(Self::LoyaltyPointsAggregation),
+            "NetZero" => Some(Self::NetZero),
+            "ProgramBasedBusiness" => Some(Self::ProgramBasedBusiness),
+            "ProviderSearch" => Some(Self::ProviderSearch),
+            "ActionableList" => Some(Self::ActionableList),
+            "DecisionMatrixDataUpload" => Some(Self::DecisionMatrixDataUpload),
+            "ProgramManagementRollups" => Some(Self::ProgramManagementRollups),
+            "CriteriaBsdSearchAndFilter" => Some(Self::CriteriaBsdSearchAndFilter),
+            "RecordAggregation" => Some(Self::RecordAggregation),
+            "Education" => Some(Self::Education),
+            "CDPEnrichment" => Some(Self::CDPEnrichment),
+            "BenefitManagement" => Some(Self::BenefitManagement),
+            "BillingSchedulesforInvoiceGeneration" => {
+                Some(Self::BillingSchedulesforInvoiceGeneration)
+            }
+            "Recruitment" => Some(Self::Recruitment),
+            "InvoiceGeneration" => Some(Self::InvoiceGeneration),
+            "AccountingPeriodClosure" => Some(Self::AccountingPeriodClosure),
+            "PnmRosterFileUpload" => Some(Self::PnmRosterFileUpload),
+            "FinancialSummaryRollup" => Some(Self::FinancialSummaryRollup),
+            "PriceProtection" => Some(Self::PriceProtection),
+            "Decisiontable" => Some(Self::Decisiontable),
+            "UsageManagement" => Some(Self::UsageManagement),
+            "TestProcessType" => Some(Self::TestProcessType),
+            "ProductCatalogManagement" => Some(Self::ProductCatalogManagement),
+            "ChannelInventoryManagement" => Some(Self::ChannelInventoryManagement),
+            "SalesAgreement" => Some(Self::SalesAgreement),
+            "LegalEntityAccountingPeriodClosureAdvanced" => {
+                Some(Self::LegalEntityAccountingPeriodClosureAdvanced)
+            }
+            "LifeSciencesCommercialTerritoryAlignment" => {
+                Some(Self::LifeSciencesCommercialTerritoryAlignment)
+            }
+            "RevenueTransactionManagement" => Some(Self::RevenueTransactionManagement),
+            "FundraisingRollups" => Some(Self::FundraisingRollups),
+            "EmployeeService" => Some(Self::EmployeeService),
+            "LifeSciencesCustomerEngagement" => Some(Self::LifeSciencesCustomerEngagement),
+            "PatientServicesProgram" => Some(Self::PatientServicesProgram),
+            "Fundraising" => Some(Self::Fundraising),
+            "TestAtomicWritebackScale" => Some(Self::TestAtomicWritebackScale),
+            "GeneralLedgerAccountBalancesSummary" => {
+                Some(Self::GeneralLedgerAccountBalancesSummary)
+            }
+            "ForeignExchangeGainLossCalculations" => {
+                Some(Self::ForeignExchangeGainLossCalculations)
+            }
+            "InventorySearch" => Some(Self::InventorySearch),
+            "InventoryBatchSearch" => Some(Self::InventoryBatchSearch),
+            "CollectionsAndRecovery" => Some(Self::CollectionsAndRecovery),
+            "StockRotation" => Some(Self::StockRotation),
+            "FlexibleHierarchy" => Some(Self::FlexibleHierarchy),
+            "RebateAndAccrualManagementAdvanced" => Some(Self::RebateAndAccrualManagementAdvanced),
+            "AccrualsAndPayoutEngine" => Some(Self::AccrualsAndPayoutEngine),
+            "PlanningAndForecasting" => Some(Self::PlanningAndForecasting),
+            "EnergyUtilitiesSales" => Some(Self::EnergyUtilitiesSales),
+            "AutomotiveFoundation" => Some(Self::AutomotiveFoundation),
+            "MediaAdSales" => Some(Self::MediaAdSales),
+            "HRServiceWorkComMigration" => Some(Self::HRServiceWorkComMigration),
+            "ContextService" => Some(Self::ContextService),
+            "PennyPerfectPricing" => Some(Self::PennyPerfectPricing),
+            "PublicSector" => Some(Self::PublicSector),
+            "MktPlnOpsGoalRollup" => Some(Self::MktPlnOpsGoalRollup),
+            "SoftwareLicenseIngestion" => Some(Self::SoftwareLicenseIngestion),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::DataProcessingEngine => "DataProcessingEngine",
+            Self::Rebates => "Rebates",
+            Self::Loyalty => "Loyalty",
+            Self::AdvancedAccountForecast => "AdvancedAccountForecast",
+            Self::LoyaltyPartnerManagement => "LoyaltyPartnerManagement",
+            Self::LoyaltyPointsAggregation => "LoyaltyPointsAggregation",
+            Self::NetZero => "NetZero",
+            Self::ProgramBasedBusiness => "ProgramBasedBusiness",
+            Self::ProviderSearch => "ProviderSearch",
+            Self::ActionableList => "ActionableList",
+            Self::DecisionMatrixDataUpload => "DecisionMatrixDataUpload",
+            Self::ProgramManagementRollups => "ProgramManagementRollups",
+            Self::CriteriaBsdSearchAndFilter => "CriteriaBsdSearchAndFilter",
+            Self::RecordAggregation => "RecordAggregation",
+            Self::Education => "Education",
+            Self::CDPEnrichment => "CDPEnrichment",
+            Self::BenefitManagement => "BenefitManagement",
+            Self::BillingSchedulesforInvoiceGeneration => "BillingSchedulesforInvoiceGeneration",
+            Self::Recruitment => "Recruitment",
+            Self::InvoiceGeneration => "InvoiceGeneration",
+            Self::AccountingPeriodClosure => "AccountingPeriodClosure",
+            Self::PnmRosterFileUpload => "PnmRosterFileUpload",
+            Self::FinancialSummaryRollup => "FinancialSummaryRollup",
+            Self::PriceProtection => "PriceProtection",
+            Self::Decisiontable => "Decisiontable",
+            Self::UsageManagement => "UsageManagement",
+            Self::TestProcessType => "TestProcessType",
+            Self::ProductCatalogManagement => "ProductCatalogManagement",
+            Self::ChannelInventoryManagement => "ChannelInventoryManagement",
+            Self::SalesAgreement => "SalesAgreement",
+            Self::LegalEntityAccountingPeriodClosureAdvanced => {
+                "LegalEntityAccountingPeriodClosureAdvanced"
+            }
+            Self::LifeSciencesCommercialTerritoryAlignment => {
+                "LifeSciencesCommercialTerritoryAlignment"
+            }
+            Self::RevenueTransactionManagement => "RevenueTransactionManagement",
+            Self::FundraisingRollups => "FundraisingRollups",
+            Self::EmployeeService => "EmployeeService",
+            Self::LifeSciencesCustomerEngagement => "LifeSciencesCustomerEngagement",
+            Self::PatientServicesProgram => "PatientServicesProgram",
+            Self::Fundraising => "Fundraising",
+            Self::TestAtomicWritebackScale => "TestAtomicWritebackScale",
+            Self::GeneralLedgerAccountBalancesSummary => "GeneralLedgerAccountBalancesSummary",
+            Self::ForeignExchangeGainLossCalculations => "ForeignExchangeGainLossCalculations",
+            Self::InventorySearch => "InventorySearch",
+            Self::InventoryBatchSearch => "InventoryBatchSearch",
+            Self::CollectionsAndRecovery => "CollectionsAndRecovery",
+            Self::StockRotation => "StockRotation",
+            Self::FlexibleHierarchy => "FlexibleHierarchy",
+            Self::RebateAndAccrualManagementAdvanced => "RebateAndAccrualManagementAdvanced",
+            Self::AccrualsAndPayoutEngine => "AccrualsAndPayoutEngine",
+            Self::PlanningAndForecasting => "PlanningAndForecasting",
+            Self::EnergyUtilitiesSales => "EnergyUtilitiesSales",
+            Self::AutomotiveFoundation => "AutomotiveFoundation",
+            Self::MediaAdSales => "MediaAdSales",
+            Self::HRServiceWorkComMigration => "HRServiceWorkComMigration",
+            Self::ContextService => "ContextService",
+            Self::PennyPerfectPricing => "PennyPerfectPricing",
+            Self::PublicSector => "PublicSector",
+            Self::MktPlnOpsGoalRollup => "MktPlnOpsGoalRollup",
+            Self::SoftwareLicenseIngestion => "SoftwareLicenseIngestion",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchCalcProcessType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcProcessType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchCalcProcessType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchCalcProcessType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchCalcProcessType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchCalcProcessType`].
 pub(crate) static BATCH_CALC_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4492,12 +6106,56 @@ impl crate::descriptor::Described for BatchCalcProcessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_PROCESS_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BatchJobDefinitionStatus {
     #[default]
     Active,
     Inactive,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BatchJobDefinitionStatus {
+    const DECLARED: &'static [&'static str] = &["Active", "Inactive"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Active" => Some(Self::Active),
+            "Inactive" => Some(Self::Inactive),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Active => "Active",
+            Self::Inactive => "Inactive",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BatchJobDefinitionStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BatchJobDefinitionStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BatchJobDefinitionStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BatchJobDefinitionStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BatchJobDefinitionStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BatchJobDefinitionStatus`].
 pub(crate) static BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4567,13 +6225,59 @@ impl crate::descriptor::Described for BtchCalcJobFrcstAggrFld {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum CurrencyConversion {
     #[default]
     None,
     Enabled,
     Disabled,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for CurrencyConversion {
+    const DECLARED: &'static [&'static str] = &["None", "Enabled", "Disabled"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Enabled" => Some(Self::Enabled),
+            "Disabled" => Some(Self::Disabled),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Enabled => "Enabled",
+            Self::Disabled => "Disabled",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for CurrencyConversion {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for CurrencyConversion {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for CurrencyConversion {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "CurrencyConversion".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::CurrencyConversion").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`CurrencyConversion`].
 pub(crate) static CURRENCY_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4607,14 +6311,67 @@ impl crate::descriptor::Described for DpeToRecipeTranslateAbstractMetadataValue 
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExecutionPlatformObjectType {
     #[default]
     None,
     DataModelObject,
     DataLakeObject,
     CalculatedInsightsObject,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExecutionPlatformObjectType {
+    const DECLARED: &'static [&'static str] = &[
+        "None",
+        "DataModelObject",
+        "DataLakeObject",
+        "CalculatedInsightsObject",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "DataModelObject" => Some(Self::DataModelObject),
+            "DataLakeObject" => Some(Self::DataLakeObject),
+            "CalculatedInsightsObject" => Some(Self::CalculatedInsightsObject),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::DataModelObject => "DataModelObject",
+            Self::DataLakeObject => "DataLakeObject",
+            Self::CalculatedInsightsObject => "CalculatedInsightsObject",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExecutionPlatformObjectType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExecutionPlatformObjectType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExecutionPlatformObjectType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExecutionPlatformObjectType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExecutionPlatformObjectType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExecutionPlatformObjectType`].
 pub(crate) static EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4631,13 +6388,59 @@ impl crate::descriptor::Described for ExecutionPlatformObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExecutionPlatformType {
     #[default]
     CRMA,
     CDP,
     CORE,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExecutionPlatformType {
+    const DECLARED: &'static [&'static str] = &["CRMA", "CDP", "CORE"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "CRMA" => Some(Self::CRMA),
+            "CDP" => Some(Self::CDP),
+            "CORE" => Some(Self::CORE),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::CRMA => "CRMA",
+            Self::CDP => "CDP",
+            Self::CORE => "CORE",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExecutionPlatformType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExecutionPlatformType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExecutionPlatformType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExecutionPlatformType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExecutionPlatformType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExecutionPlatformType`].
 pub(crate) static EXECUTION_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4654,12 +6457,56 @@ impl crate::descriptor::Described for ExecutionPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXECUTION_PLATFORM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpectedCashFlowGrouping {
     #[default]
     GroupByFundAccount,
     GroupByFundAndDueDate,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpectedCashFlowGrouping {
+    const DECLARED: &'static [&'static str] = &["GroupByFundAccount", "GroupByFundAndDueDate"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "GroupByFundAccount" => Some(Self::GroupByFundAccount),
+            "GroupByFundAndDueDate" => Some(Self::GroupByFundAndDueDate),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::GroupByFundAccount => "GroupByFundAccount",
+            Self::GroupByFundAndDueDate => "GroupByFundAndDueDate",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpectedCashFlowGrouping {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpectedCashFlowGrouping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpectedCashFlowGrouping {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpectedCashFlowGrouping".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpectedCashFlowGrouping").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpectedCashFlowGrouping`].
 pub(crate) static EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4676,12 +6523,56 @@ impl crate::descriptor::Described for ExpectedCashFlowGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum MappingBehaviorType {
     #[default]
     PointInTime,
     CurrentValue,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for MappingBehaviorType {
+    const DECLARED: &'static [&'static str] = &["PointInTime", "CurrentValue"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "PointInTime" => Some(Self::PointInTime),
+            "CurrentValue" => Some(Self::CurrentValue),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::PointInTime => "PointInTime",
+            Self::CurrentValue => "CurrentValue",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for MappingBehaviorType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for MappingBehaviorType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for MappingBehaviorType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "MappingBehaviorType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::MappingBehaviorType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`MappingBehaviorType`].
 pub(crate) static MAPPING_BEHAVIOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4698,12 +6589,56 @@ impl crate::descriptor::Described for MappingBehaviorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MAPPING_BEHAVIOR_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PaidCashFlowGrouping {
     #[default]
     GroupBySummary,
     GroupByFundAccount,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PaidCashFlowGrouping {
+    const DECLARED: &'static [&'static str] = &["GroupBySummary", "GroupByFundAccount"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "GroupBySummary" => Some(Self::GroupBySummary),
+            "GroupByFundAccount" => Some(Self::GroupByFundAccount),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::GroupBySummary => "GroupBySummary",
+            Self::GroupByFundAccount => "GroupByFundAccount",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PaidCashFlowGrouping {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PaidCashFlowGrouping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PaidCashFlowGrouping {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PaidCashFlowGrouping".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PaidCashFlowGrouping").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PaidCashFlowGrouping`].
 pub(crate) static PAID_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =

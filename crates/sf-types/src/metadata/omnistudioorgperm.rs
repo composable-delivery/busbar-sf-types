@@ -122,8 +122,8 @@ impl crate::descriptor::Described for AssessmentDefinitionMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ODTItemFilterDataType {
     #[default]
     ADDRESS,
@@ -151,6 +151,122 @@ pub enum ODTItemFilterDataType {
     TEXTAREA,
     TIME,
     URL,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ODTItemFilterDataType {
+    const DECLARED: &'static [&'static str] = &[
+        "ADDRESS",
+        "ANYTYPE",
+        "BASE64",
+        "BOOLEAN",
+        "COMBOBOX",
+        "CURRENCY",
+        "DATACATEGORY",
+        "GROUPREFERENCE",
+        "DATE",
+        "DATETIME",
+        "DOUBLE",
+        "EMAIL",
+        "ENCRYPTEDSTRING",
+        "ID",
+        "INTEGER",
+        "LONG",
+        "MULTIPICKLIST",
+        "PERCENT",
+        "PHONE",
+        "PICKLIST",
+        "REFERENCE",
+        "STRING",
+        "TEXTAREA",
+        "TIME",
+        "URL",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ADDRESS" => Some(Self::ADDRESS),
+            "ANYTYPE" => Some(Self::ANYTYPE),
+            "BASE64" => Some(Self::BASE64),
+            "BOOLEAN" => Some(Self::BOOLEAN),
+            "COMBOBOX" => Some(Self::COMBOBOX),
+            "CURRENCY" => Some(Self::CURRENCY),
+            "DATACATEGORY" => Some(Self::DATACATEGORY),
+            "GROUPREFERENCE" => Some(Self::GROUPREFERENCE),
+            "DATE" => Some(Self::DATE),
+            "DATETIME" => Some(Self::DATETIME),
+            "DOUBLE" => Some(Self::DOUBLE),
+            "EMAIL" => Some(Self::EMAIL),
+            "ENCRYPTEDSTRING" => Some(Self::ENCRYPTEDSTRING),
+            "ID" => Some(Self::ID),
+            "INTEGER" => Some(Self::INTEGER),
+            "LONG" => Some(Self::LONG),
+            "MULTIPICKLIST" => Some(Self::MULTIPICKLIST),
+            "PERCENT" => Some(Self::PERCENT),
+            "PHONE" => Some(Self::PHONE),
+            "PICKLIST" => Some(Self::PICKLIST),
+            "REFERENCE" => Some(Self::REFERENCE),
+            "STRING" => Some(Self::STRING),
+            "TEXTAREA" => Some(Self::TEXTAREA),
+            "TIME" => Some(Self::TIME),
+            "URL" => Some(Self::URL),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ADDRESS => "ADDRESS",
+            Self::ANYTYPE => "ANYTYPE",
+            Self::BASE64 => "BASE64",
+            Self::BOOLEAN => "BOOLEAN",
+            Self::COMBOBOX => "COMBOBOX",
+            Self::CURRENCY => "CURRENCY",
+            Self::DATACATEGORY => "DATACATEGORY",
+            Self::GROUPREFERENCE => "GROUPREFERENCE",
+            Self::DATE => "DATE",
+            Self::DATETIME => "DATETIME",
+            Self::DOUBLE => "DOUBLE",
+            Self::EMAIL => "EMAIL",
+            Self::ENCRYPTEDSTRING => "ENCRYPTEDSTRING",
+            Self::ID => "ID",
+            Self::INTEGER => "INTEGER",
+            Self::LONG => "LONG",
+            Self::MULTIPICKLIST => "MULTIPICKLIST",
+            Self::PERCENT => "PERCENT",
+            Self::PHONE => "PHONE",
+            Self::PICKLIST => "PICKLIST",
+            Self::REFERENCE => "REFERENCE",
+            Self::STRING => "STRING",
+            Self::TEXTAREA => "TEXTAREA",
+            Self::TIME => "TIME",
+            Self::URL => "URL",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ODTItemFilterDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ODTItemFilterDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ODTItemFilterDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ODTItemFilterDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ODTItemFilterDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ODTItemFilterDataType`].
 pub(crate) static ODT_ITEM_FILTER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -938,14 +1054,62 @@ impl crate::component::MetadataType for OmniDataTransform {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniDataTransformInputType {
     #[default]
     JSON,
     XML,
     SObject,
     Custom,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniDataTransformInputType {
+    const DECLARED: &'static [&'static str] = &["JSON", "XML", "SObject", "Custom"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "JSON" => Some(Self::JSON),
+            "XML" => Some(Self::XML),
+            "SObject" => Some(Self::SObject),
+            "Custom" => Some(Self::Custom),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::JSON => "JSON",
+            Self::XML => "XML",
+            Self::SObject => "SObject",
+            Self::Custom => "Custom",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniDataTransformInputType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniDataTransformInputType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniDataTransformInputType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniDataTransformInputType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniDataTransformInputType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniDataTransformInputType`].
 pub(crate) static OMNI_DATA_TRANSFORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2359,11 +2523,53 @@ pub(crate) static OMNI_PROCESS_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for OmniProcessElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_PROCESS_ELEMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniProcessType {
     #[default]
     OmniScript,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniProcessType {
+    const DECLARED: &'static [&'static str] = &["OmniScript"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "OmniScript" => Some(Self::OmniScript),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::OmniScript => "OmniScript",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniProcessType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniProcessType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniProcessType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniProcessType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniProcessType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniProcessType`].
 pub(crate) static OMNI_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3118,12 +3324,56 @@ impl crate::component::MetadataType for OmniUiCard {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniUiCardType {
     #[default]
     Parent,
     Child,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniUiCardType {
+    const DECLARED: &'static [&'static str] = &["Parent", "Child"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Parent" => Some(Self::Parent),
+            "Child" => Some(Self::Child),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Parent => "Parent",
+            Self::Child => "Child",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniUiCardType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniUiCardType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniUiCardType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniUiCardType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniUiCardType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniUiCardType`].
 pub(crate) static OMNI_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

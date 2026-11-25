@@ -3,7 +3,7 @@
 
 use busbar_sf_types::dyn_component::parse_component;
 use busbar_sf_types::metadata::identity::Certificate;
-use busbar_sf_types::metadata::objects::CustomObjectTranslation;
+use busbar_sf_types::metadata::objects::{CustomObjectTranslation, Gender};
 use busbar_sf_types::settings::org_settings::AccountSettings;
 use busbar_sf_types::traits::XmlSerializable;
 
@@ -115,10 +115,11 @@ fn an_empty_optional_string_stays_an_empty_string() {
     assert_eq!(parsed.full_name.as_deref(), Some("  \n "));
 }
 
+/// A number or a boolean that does not parse is an error. An enum has no invalid non-empty
+/// value: see `an_optional_enum_keeps_an_undeclared_value_and_an_empty_one_is_none`.
 #[test]
 fn a_non_empty_invalid_value_is_still_an_error() {
     let cases = [
-        ("CustomObjectTranslation", "<gender>Sleeping</gender>"),
         ("Certificate", "<keySize>big</keySize>"),
         (
             "Certificate",
@@ -154,9 +155,36 @@ fn padded_values_parse_as_they_did_before() {
     let parsed = Certificate::from_metadata_xml(&xml).expect("padded numbers and booleans parse");
     assert_eq!(parsed.key_size, Some(2048));
     assert_eq!(parsed.private_key_exportable, Some(true));
-    // An enum value is not trimmed, so padding is an unknown variant.
+    // An enum value is not trimmed, so padded text is not the declared value it pads.
     let xml = document("CustomObjectTranslation", "<gender> Feminine </gender>");
-    assert!(CustomObjectTranslation::from_metadata_xml(&xml).is_err());
+    let parsed = CustomObjectTranslation::from_metadata_xml(&xml).expect("a valid document");
+    assert_eq!(parsed.gender, Some(Gender::Other(" Feminine ".to_owned())));
+}
+
+/// An optional enum reads a value it does not declare as the catch-all variant with its text,
+/// and a declared value as its own variant; an empty element stays `None`.
+#[test]
+fn an_optional_enum_keeps_an_undeclared_value_and_an_empty_one_is_none() {
+    let read = |body: &str| {
+        CustomObjectTranslation::from_metadata_xml(&document("CustomObjectTranslation", body))
+            .unwrap_or_else(|error| panic!("{body:?}: {error}"))
+            .gender
+    };
+    assert_eq!(read("<gender>Feminine</gender>"), Some(Gender::Feminine));
+    assert_eq!(
+        read("<gender>Plural</gender>"),
+        Some(Gender::Other("Plural".to_owned()))
+    );
+    for empty in spellings("gender") {
+        assert_eq!(read(&empty), None, "{empty:?}");
+    }
+    let parsed = CustomObjectTranslation::from_metadata_xml(&document(
+        "CustomObjectTranslation",
+        "<fullName>t</fullName><gender>Plural</gender>",
+    ))
+    .expect("a valid document");
+    let written = parsed.to_metadata_xml().expect("serializes");
+    assert!(written.contains("<gender>Plural</gender>"), "{written}");
 }
 
 /// Parses `body` as `root` and writes it back.

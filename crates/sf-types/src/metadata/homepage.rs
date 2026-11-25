@@ -205,18 +205,63 @@ impl crate::component::MetadataType for HomePageLayout {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PageComponentType {
     #[default]
-    #[serde(rename = "links")]
     Links,
-    #[serde(rename = "htmlArea")]
     HtmlArea,
-    #[serde(rename = "imageOrNote")]
     ImageOrNote,
-    #[serde(rename = "visualforcePage")]
     VisualforcePage,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PageComponentType {
+    const DECLARED: &'static [&'static str] =
+        &["links", "htmlArea", "imageOrNote", "visualforcePage"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "links" => Some(Self::Links),
+            "htmlArea" => Some(Self::HtmlArea),
+            "imageOrNote" => Some(Self::ImageOrNote),
+            "visualforcePage" => Some(Self::VisualforcePage),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Links => "links",
+            Self::HtmlArea => "htmlArea",
+            Self::ImageOrNote => "imageOrNote",
+            Self::VisualforcePage => "visualforcePage",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PageComponentType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PageComponentType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PageComponentType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PageComponentType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PageComponentType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PageComponentType`].
 pub(crate) static PAGE_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -232,14 +277,56 @@ pub(crate) static PAGE_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for PageComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PAGE_COMPONENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PageComponentWidth {
     #[default]
-    #[serde(rename = "narrow")]
     Narrow,
-    #[serde(rename = "wide")]
     Wide,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PageComponentWidth {
+    const DECLARED: &'static [&'static str] = &["narrow", "wide"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "narrow" => Some(Self::Narrow),
+            "wide" => Some(Self::Wide),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Narrow => "narrow",
+            Self::Wide => "wide",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PageComponentWidth {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PageComponentWidth {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PageComponentWidth {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PageComponentWidth".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PageComponentWidth").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PageComponentWidth`].
 pub(crate) static PAGE_COMPONENT_WIDTH_DESCRIPTOR: crate::descriptor::TypeDescriptor =

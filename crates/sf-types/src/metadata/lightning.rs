@@ -224,8 +224,8 @@ impl crate::component::MetadataType for LightningBolt {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LightningBoltCategory {
     #[default]
     Communications,
@@ -242,6 +242,89 @@ pub enum LightningBoltCategory {
     TravelTransportationHospitality,
     HighTech,
     GeneralBusiness,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LightningBoltCategory {
+    const DECLARED: &'static [&'static str] = &[
+        "Communications",
+        "Education",
+        "FinancialServices",
+        "Government",
+        "HealthcareLifeSciences",
+        "Manufacturing",
+        "Media",
+        "Nonprofits",
+        "ProfessionalServices",
+        "RealEstate",
+        "Retail",
+        "TravelTransportationHospitality",
+        "HighTech",
+        "GeneralBusiness",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Communications" => Some(Self::Communications),
+            "Education" => Some(Self::Education),
+            "FinancialServices" => Some(Self::FinancialServices),
+            "Government" => Some(Self::Government),
+            "HealthcareLifeSciences" => Some(Self::HealthcareLifeSciences),
+            "Manufacturing" => Some(Self::Manufacturing),
+            "Media" => Some(Self::Media),
+            "Nonprofits" => Some(Self::Nonprofits),
+            "ProfessionalServices" => Some(Self::ProfessionalServices),
+            "RealEstate" => Some(Self::RealEstate),
+            "Retail" => Some(Self::Retail),
+            "TravelTransportationHospitality" => Some(Self::TravelTransportationHospitality),
+            "HighTech" => Some(Self::HighTech),
+            "GeneralBusiness" => Some(Self::GeneralBusiness),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Communications => "Communications",
+            Self::Education => "Education",
+            Self::FinancialServices => "FinancialServices",
+            Self::Government => "Government",
+            Self::HealthcareLifeSciences => "HealthcareLifeSciences",
+            Self::Manufacturing => "Manufacturing",
+            Self::Media => "Media",
+            Self::Nonprofits => "Nonprofits",
+            Self::ProfessionalServices => "ProfessionalServices",
+            Self::RealEstate => "RealEstate",
+            Self::Retail => "Retail",
+            Self::TravelTransportationHospitality => "TravelTransportationHospitality",
+            Self::HighTech => "HighTech",
+            Self::GeneralBusiness => "GeneralBusiness",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LightningBoltCategory {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LightningBoltCategory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LightningBoltCategory {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LightningBoltCategory".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LightningBoltCategory").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LightningBoltCategory`].
 pub(crate) static LIGHTNING_BOLT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -516,13 +599,56 @@ impl crate::component::MetadataType for LightningOutApp {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LightningOutAppRuntimeType {
     #[default]
     CLWR,
-    #[serde(rename = "LWR_CORE")]
     LWRCORE,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LightningOutAppRuntimeType {
+    const DECLARED: &'static [&'static str] = &["CLWR", "LWR_CORE"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "CLWR" => Some(Self::CLWR),
+            "LWR_CORE" => Some(Self::LWRCORE),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::CLWR => "CLWR",
+            Self::LWRCORE => "LWR_CORE",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LightningOutAppRuntimeType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LightningOutAppRuntimeType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LightningOutAppRuntimeType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LightningOutAppRuntimeType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LightningOutAppRuntimeType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LightningOutAppRuntimeType`].
 pub(crate) static LIGHTNING_OUT_APP_RUNTIME_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -292,11 +292,57 @@ impl crate::component::MetadataType for SearchCriteriaConfiguration {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SearchCriteriaConfigurationConfigurationType {
     #[default]
     DefaultSearch,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SearchCriteriaConfigurationConfigurationType {
+    const DECLARED: &'static [&'static str] = &["DefaultSearch"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "DefaultSearch" => Some(Self::DefaultSearch),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::DefaultSearch => "DefaultSearch",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SearchCriteriaConfigurationConfigurationType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SearchCriteriaConfigurationConfigurationType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SearchCriteriaConfigurationConfigurationType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SearchCriteriaConfigurationConfigurationType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(
+            module_path!(),
+            "::SearchCriteriaConfigurationConfigurationType"
+        )
+        .into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SearchCriteriaConfigurationConfigurationType`].
 pub(crate) static SEARCH_CRITERIA_CONFIGURATION_CONFIGURATION_TYPE_DESCRIPTOR:
@@ -313,14 +359,56 @@ impl crate::descriptor::Described for SearchCriteriaConfigurationConfigurationTy
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_CRITERIA_CONFIGURATION_CONFIGURATION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SearchCriteriaConfigurationFilterType {
     #[default]
-    #[serde(rename = "GROUPING_AND_AGGREGATION")]
     GROUPINGANDAGGREGATION,
-    #[serde(rename = "MULTIPLE_FIELDS")]
     MULTIPLEFIELDS,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SearchCriteriaConfigurationFilterType {
+    const DECLARED: &'static [&'static str] = &["GROUPING_AND_AGGREGATION", "MULTIPLE_FIELDS"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "GROUPING_AND_AGGREGATION" => Some(Self::GROUPINGANDAGGREGATION),
+            "MULTIPLE_FIELDS" => Some(Self::MULTIPLEFIELDS),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::GROUPINGANDAGGREGATION => "GROUPING_AND_AGGREGATION",
+            Self::MULTIPLEFIELDS => "MULTIPLE_FIELDS",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SearchCriteriaConfigurationFilterType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SearchCriteriaConfigurationFilterType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SearchCriteriaConfigurationFilterType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SearchCriteriaConfigurationFilterType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SearchCriteriaConfigurationFilterType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SearchCriteriaConfigurationFilterType`].
 pub(crate) static SEARCH_CRITERIA_CONFIGURATION_FILTER_TYPE_DESCRIPTOR:
@@ -337,12 +425,60 @@ impl crate::descriptor::Described for SearchCriteriaConfigurationFilterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_CRITERIA_CONFIGURATION_FILTER_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SearchCriteriaConfigurationResultDisplayFormat {
     #[default]
     LIST,
     CARD,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SearchCriteriaConfigurationResultDisplayFormat {
+    const DECLARED: &'static [&'static str] = &["LIST", "CARD"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "LIST" => Some(Self::LIST),
+            "CARD" => Some(Self::CARD),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::LIST => "LIST",
+            Self::CARD => "CARD",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SearchCriteriaConfigurationResultDisplayFormat {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SearchCriteriaConfigurationResultDisplayFormat {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SearchCriteriaConfigurationResultDisplayFormat {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SearchCriteriaConfigurationResultDisplayFormat".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(
+            module_path!(),
+            "::SearchCriteriaConfigurationResultDisplayFormat"
+        )
+        .into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SearchCriteriaConfigurationResultDisplayFormat`].
 pub(crate) static SEARCH_CRITERIA_CONFIGURATION_RESULT_DISPLAY_FORMAT_DESCRIPTOR:
@@ -994,12 +1130,56 @@ impl crate::component::MetadataType for SearchResultActionConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SearchResultActionScope {
     #[default]
     Global,
     Inline,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SearchResultActionScope {
+    const DECLARED: &'static [&'static str] = &["Global", "Inline"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Global" => Some(Self::Global),
+            "Inline" => Some(Self::Inline),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Global => "Global",
+            Self::Inline => "Inline",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SearchResultActionScope {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SearchResultActionScope {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SearchResultActionScope {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SearchResultActionScope".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SearchResultActionScope").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SearchResultActionScope`].
 pub(crate) static SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1016,13 +1196,60 @@ impl crate::descriptor::Described for SearchResultActionScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SearchResultActionType {
     #[default]
     FlowDefinition,
     OmniScript,
     LightningWebComponent,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SearchResultActionType {
+    const DECLARED: &'static [&'static str] =
+        &["FlowDefinition", "OmniScript", "LightningWebComponent"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "FlowDefinition" => Some(Self::FlowDefinition),
+            "OmniScript" => Some(Self::OmniScript),
+            "LightningWebComponent" => Some(Self::LightningWebComponent),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::FlowDefinition => "FlowDefinition",
+            Self::OmniScript => "OmniScript",
+            Self::LightningWebComponent => "LightningWebComponent",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SearchResultActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SearchResultActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SearchResultActionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SearchResultActionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SearchResultActionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SearchResultActionType`].
 pub(crate) static SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1039,13 +1266,63 @@ impl crate::descriptor::Described for SearchResultActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SearchResultActionVisibility {
     #[default]
     InternalUsers,
     InternalAndPartnerUsers,
     InternalPartnerAndGuestUsers,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SearchResultActionVisibility {
+    const DECLARED: &'static [&'static str] = &[
+        "InternalUsers",
+        "InternalAndPartnerUsers",
+        "InternalPartnerAndGuestUsers",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "InternalUsers" => Some(Self::InternalUsers),
+            "InternalAndPartnerUsers" => Some(Self::InternalAndPartnerUsers),
+            "InternalPartnerAndGuestUsers" => Some(Self::InternalPartnerAndGuestUsers),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::InternalUsers => "InternalUsers",
+            Self::InternalAndPartnerUsers => "InternalAndPartnerUsers",
+            Self::InternalPartnerAndGuestUsers => "InternalPartnerAndGuestUsers",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SearchResultActionVisibility {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SearchResultActionVisibility {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SearchResultActionVisibility {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SearchResultActionVisibility".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SearchResultActionVisibility").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SearchResultActionVisibility`].
 pub(crate) static SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =

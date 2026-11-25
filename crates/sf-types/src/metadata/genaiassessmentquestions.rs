@@ -279,14 +279,62 @@ impl crate::component::MetadataType for CareLimitType {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum CareLimitTypeMetricType {
     #[default]
     Money,
     Percentage,
     Amount,
     Text,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for CareLimitTypeMetricType {
+    const DECLARED: &'static [&'static str] = &["Money", "Percentage", "Amount", "Text"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Money" => Some(Self::Money),
+            "Percentage" => Some(Self::Percentage),
+            "Amount" => Some(Self::Amount),
+            "Text" => Some(Self::Text),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Money => "Money",
+            Self::Percentage => "Percentage",
+            Self::Amount => "Amount",
+            Self::Text => "Text",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for CareLimitTypeMetricType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for CareLimitTypeMetricType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for CareLimitTypeMetricType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "CareLimitTypeMetricType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::CareLimitTypeMetricType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`CareLimitTypeMetricType`].
 pub(crate) static CARE_LIMIT_TYPE_METRIC_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -400,11 +448,53 @@ impl crate::component::MetadataType for CareProviderAfflRoleConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum CareProviderAfflType {
     #[default]
     HospitalAffiliation,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for CareProviderAfflType {
+    const DECLARED: &'static [&'static str] = &["HospitalAffiliation"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "HospitalAffiliation" => Some(Self::HospitalAffiliation),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::HospitalAffiliation => "HospitalAffiliation",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for CareProviderAfflType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for CareProviderAfflType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for CareProviderAfflType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "CareProviderAfflType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::CareProviderAfflType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`CareProviderAfflType`].
 pub(crate) static CARE_PROVIDER_AFFL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -825,15 +915,62 @@ impl crate::traits::JsonSerializable for IndustriesLsCommercialSettings {}
 impl crate::traits::SettingsType for IndustriesLsCommercialSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesLsCommercialSettings";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ObjectRelationshipType {
     #[default]
     Direct,
     Indirect,
-    #[serde(rename = "Self")]
     SelfValue,
     InverseDirect,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ObjectRelationshipType {
+    const DECLARED: &'static [&'static str] = &["Direct", "Indirect", "Self", "InverseDirect"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Direct" => Some(Self::Direct),
+            "Indirect" => Some(Self::Indirect),
+            "Self" => Some(Self::SelfValue),
+            "InverseDirect" => Some(Self::InverseDirect),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Direct => "Direct",
+            Self::Indirect => "Indirect",
+            Self::SelfValue => "Self",
+            Self::InverseDirect => "InverseDirect",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ObjectRelationshipType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ObjectRelationshipType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ObjectRelationshipType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ObjectRelationshipType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ObjectRelationshipType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ObjectRelationshipType`].
 pub(crate) static OBJECT_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -850,12 +987,57 @@ impl crate::descriptor::Described for ObjectRelationshipType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OBJECT_RELATIONSHIP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ProviderSearchObjectMapping {
     #[default]
     HealthcareProvider,
     HealthcarePractitionerFacility,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ProviderSearchObjectMapping {
+    const DECLARED: &'static [&'static str] =
+        &["HealthcareProvider", "HealthcarePractitionerFacility"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "HealthcareProvider" => Some(Self::HealthcareProvider),
+            "HealthcarePractitionerFacility" => Some(Self::HealthcarePractitionerFacility),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::HealthcareProvider => "HealthcareProvider",
+            Self::HealthcarePractitionerFacility => "HealthcarePractitionerFacility",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ProviderSearchObjectMapping {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ProviderSearchObjectMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ProviderSearchObjectMapping {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ProviderSearchObjectMapping".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ProviderSearchObjectMapping").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ProviderSearchObjectMapping`].
 pub(crate) static PROVIDER_SEARCH_OBJECT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1152,8 +1334,8 @@ impl crate::descriptor::Described for ScoreRangeClassification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SCORE_RANGE_CLASSIFICATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SourceSystemFieldRole {
     #[default]
     NotApplicable,
@@ -1161,6 +1343,62 @@ pub enum SourceSystemFieldRole {
     ServiceProvider,
     RemoteMonitoringPatient,
     RemoteMonitoringDevice,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SourceSystemFieldRole {
+    const DECLARED: &'static [&'static str] = &[
+        "NotApplicable",
+        "Patient",
+        "ServiceProvider",
+        "RemoteMonitoringPatient",
+        "RemoteMonitoringDevice",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "NotApplicable" => Some(Self::NotApplicable),
+            "Patient" => Some(Self::Patient),
+            "ServiceProvider" => Some(Self::ServiceProvider),
+            "RemoteMonitoringPatient" => Some(Self::RemoteMonitoringPatient),
+            "RemoteMonitoringDevice" => Some(Self::RemoteMonitoringDevice),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::NotApplicable => "NotApplicable",
+            Self::Patient => "Patient",
+            Self::ServiceProvider => "ServiceProvider",
+            Self::RemoteMonitoringPatient => "RemoteMonitoringPatient",
+            Self::RemoteMonitoringDevice => "RemoteMonitoringDevice",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SourceSystemFieldRole {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SourceSystemFieldRole {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SourceSystemFieldRole {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SourceSystemFieldRole".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SourceSystemFieldRole").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SourceSystemFieldRole`].
 pub(crate) static SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

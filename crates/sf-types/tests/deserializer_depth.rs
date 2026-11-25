@@ -29,7 +29,8 @@
 //!   several candidate structures;
 //! - `deserialize_with` or `with` naming a function that is not in `AUDITED_FUNCTIONS`, whose
 //!   own reads are not visible here;
-//! - an `impl Deserialize` written by hand;
+//! - an `impl Deserialize` written by hand, unless its `deserialize` is one call to a function
+//!   of `AUDITED_FUNCTIONS`, which then reads the type in place of its fields and variants;
 //! - a field of a type that this crate does not define and `AUDITED_EXTERNAL_TYPES` does not
 //!   name.
 //!
@@ -46,12 +47,15 @@ use syn::punctuated::Punctuated;
 use syn::visit::Visit;
 use syn::{Attribute, Expr, ExprLit, Fields, Item, Lit, Meta, Token, Type, UseTree};
 
-/// The functions that `deserialize_with` may name. Each reads a scalar, a unit enum or a
-/// string, or reads one structure at the element it is given, and so counts that element once.
+/// The functions that `deserialize_with` may name, or that a hand-written `impl Deserialize` may
+/// consist of one call to. Each reads a scalar, a unit enum or a string, or reads one structure
+/// at the element it is given, and so counts that element once. `open_enum::deserialize` asks
+/// the deserializer for a string only, as the last test shows.
 const AUDITED_FUNCTIONS: &[&str] = &[
     "crate::empty_element::none_if_empty",
     "crate::enum_list::from_text",
     "crate::enum_list::optional_from_text",
+    "crate::open_enum::deserialize",
     "crate::xsi_value::some",
 ];
 
@@ -99,6 +103,35 @@ struct Sources {
     globs: BTreeMap<ModulePath, Vec<Vec<String>>>,
     components: Vec<Written>,
     hand_written: Vec<Written>,
+    /// The types whose hand-written `impl Deserialize` is one call to a function of
+    /// [`AUDITED_FUNCTIONS`], which reads the type in place of its fields and variants.
+    read_by_audited_function: Vec<Written>,
+}
+
+/// Whether the `deserialize` function of `implementation` is one call to a function of
+/// [`AUDITED_FUNCTIONS`], with the deserializer as its only argument.
+fn calls_one_audited_function(implementation: &syn::ItemImpl) -> bool {
+    implementation.items.iter().any(|item| {
+        let syn::ImplItem::Fn(function) = item else {
+            return false;
+        };
+        if function.sig.ident != "deserialize" {
+            return false;
+        }
+        let [syn::Stmt::Expr(Expr::Call(call), None)] = function.block.stmts.as_slice() else {
+            return false;
+        };
+        let Expr::Path(callee) = &*call.func else {
+            return false;
+        };
+        let path: Vec<String> = callee
+            .path
+            .segments
+            .iter()
+            .map(|s| s.ident.to_string())
+            .collect();
+        call.args.len() == 1 && AUDITED_FUNCTIONS.contains(&path.join("::").as_str())
+    })
 }
 
 /// The key of the item `name` of `module`.
@@ -227,7 +260,13 @@ impl Sources {
                     };
                     match trait_path.segments.last().map(|s| s.ident.to_string()) {
                         Some(t) if t == "MetadataType" => self.components.push(written),
-                        Some(t) if t == "Deserialize" => self.hand_written.push(written),
+                        Some(t) if t == "Deserialize" => {
+                            if calls_one_audited_function(implementation) {
+                                self.read_by_audited_function.push(written);
+                            } else {
+                                self.hand_written.push(written);
+                            }
+                        }
                         _ => {}
                     }
                 }
@@ -514,16 +553,19 @@ fn name_of_key(key: &str) -> &str {
 fn violations(sources: &Sources) -> (Vec<String>, BTreeSet<String>) {
     let mut found = Vec::new();
     let mut reached: BTreeSet<String> = BTreeSet::new();
-    let hand_written: BTreeSet<String> = sources
-        .hand_written
-        .iter()
-        .filter_map(
-            |written| match sources.resolve(&written.module, &written.segments) {
-                Target::Defined(key) => Some(key),
-                Target::External(_) => None,
-            },
-        )
-        .collect();
+    let defined = |written: &[Written]| -> BTreeSet<String> {
+        written
+            .iter()
+            .filter_map(
+                |written| match sources.resolve(&written.module, &written.segments) {
+                    Target::Defined(key) => Some(key),
+                    Target::External(_) => None,
+                },
+            )
+            .collect()
+    };
+    let hand_written = defined(&sources.hand_written);
+    let read_by_audited_function = defined(&sources.read_by_audited_function);
     let mut queue: VecDeque<(Target, String)> = sources
         .components
         .iter()
@@ -554,6 +596,10 @@ fn violations(sources: &Sources) -> (Vec<String>, BTreeSet<String>) {
             found.push(format!(
                 "`{name}` has an `impl Deserialize` written by hand"
             ));
+        }
+        if read_by_audited_function.contains(&key) && !hand_written.contains(&key) {
+            // The audited function reads the type; its fields and variants are not read.
+            continue;
         }
         let module = module_of_key(&key);
         for definition in &sources.definitions[&key] {
@@ -723,6 +769,42 @@ fn an_implementation_written_by_hand_is_reported() {
          impl<'de> Deserialize<'de> for Inner {}",
     );
     assert_eq!(found, ["`Inner` has an `impl Deserialize` written by hand"]);
+}
+
+/// An `impl Deserialize` that is one call to an audited function reads the type through that
+/// function, so a variant that holds a value is not read; any other body is reported, and the
+/// variant with it.
+#[test]
+fn an_implementation_that_calls_one_audited_function_is_accepted_and_no_other() {
+    let implementation = |body: &str| {
+        format!(
+            "impl MetadataType for Outer {{}}
+             struct Outer {{ kind: Kind }}
+             enum Kind {{ A, Other(String) }}
+             impl<'de> Deserialize<'de> for Kind {{
+                 fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {{
+                     {body}
+                 }}
+             }}"
+        )
+    };
+    assert_eq!(
+        reported(&implementation(
+            "crate::open_enum::deserialize(deserializer)"
+        )),
+        Vec::<String>::new()
+    );
+    let expected = [
+        "`Kind` (inline.rs): the variant `Other` holds a value",
+        "`Kind` has an `impl Deserialize` written by hand",
+    ];
+    for body in [
+        "crate::elsewhere::read(deserializer)",
+        "let kind = crate::open_enum::deserialize(deserializer); kind",
+        "crate::open_enum::deserialize(deserializer, 1)",
+    ] {
+        assert_eq!(reported(&implementation(body)), expected, "{body}");
+    }
 }
 
 #[test]
@@ -901,4 +983,138 @@ fn quick_xml_counts_an_enum_that_holds_a_value_a_second_time() {
     assert_eq!(text, "x");
     let error = read::<Root>(xml, 1).expect_err("a count of two does not fit a limit of one");
     assert!(error.contains("TooDeeplyNested(1)"), "{error}");
+}
+
+/// An enum read through `open_enum::deserialize`, as every generated enum is.
+#[derive(Debug, PartialEq)]
+enum Open {
+    A,
+    Other(String),
+}
+
+impl busbar_sf_types::open_enum::OpenEnum for Open {
+    const DECLARED: &'static [&'static str] = &["A"];
+
+    fn declared(text: &str) -> Option<Self> {
+        (text == "A").then_some(Self::A)
+    }
+
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+
+    fn as_str(&self) -> &str {
+        match self {
+            Self::A => "A",
+            Self::Other(text) => text,
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for Open {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        busbar_sf_types::open_enum::deserialize(deserializer)
+    }
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct OpenHolder {
+    kind: Open,
+    kinds: Vec<Open>,
+    leaf: Leaf,
+}
+
+#[test]
+fn quick_xml_counts_an_open_enum_not_at_all() {
+    let xml = "<OpenHolder><kind>B</kind><kinds>A</kinds><kinds>C</kinds>\
+               <leaf><text>x</text></leaf></OpenHolder>";
+    // As for a unit enum field, only `OpenHolder` and `leaf` count, whichever variant is read.
+    let holder = read::<OpenHolder>(xml, 2).expect("two structures fit a limit of two");
+    assert_eq!(holder.kind, Open::Other("B".to_owned()));
+    assert_eq!(holder.kinds, [Open::A, Open::Other("C".to_owned())]);
+    assert_eq!(holder.leaf.text, "x");
+    let error = read::<OpenHolder>(xml, 1).expect_err("two structures do not fit a limit of one");
+    assert!(error.contains("TooDeeplyNested(1)"), "{error}");
+}
+
+/// Typed reads of a generated self-nesting type through a `Document` parsed under raised limits.
+#[cfg(feature = "ai")]
+mod typed_read_bound {
+    use busbar_sf_types::descriptor::UNDECLARED_MAX_DEPTH;
+    use busbar_sf_types::document::{Document, Limits};
+    use busbar_sf_types::metadata::ai::{MLDataDefinition, MLField};
+    use busbar_sf_types::traits::XmlSerializable;
+
+    /// An `MLDataDefinition` whose text has `depth` open elements at the deepest point: the root,
+    /// then `depth - 1` nested `MLField` elements.
+    fn nested_definition(depth: usize) -> MLDataDefinition {
+        let mut field = MLField::default();
+        for _ in 2..depth {
+            field = MLField {
+                related_field: Some(Box::new(field)),
+                ..MLField::default()
+            };
+        }
+        let mut definition = MLDataDefinition::default();
+        definition.join_fields.push(field);
+        definition
+    }
+
+    fn raised() -> Limits {
+        Limits::DEFAULT.with_max_depth(1_000_000)
+    }
+
+    fn document(depth: usize) -> Document {
+        let xml = nested_definition(depth)
+            .to_metadata_xml()
+            .expect("the value serializes");
+        Document::parse_within(&xml, &raised()).expect("the raised limits allow the depth")
+    }
+
+    #[test]
+    fn read_follows_the_bound_and_refuses_one_deeper() {
+        let at = document(UNDECLARED_MAX_DEPTH);
+        assert_eq!(
+            at.read::<MLDataDefinition>().expect("reads at the bound"),
+            nested_definition(UNDECLARED_MAX_DEPTH)
+        );
+        let past = document(UNDECLARED_MAX_DEPTH + 1);
+        let error = past
+            .read::<MLDataDefinition>()
+            .expect_err("one past the bound is refused");
+        assert!(
+            format!("{error:?}").contains(&format!("TooDeeplyNested({UNDECLARED_MAX_DEPTH})")),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn update_follows_the_bound_and_refuses_one_deeper() {
+        let value = nested_definition(UNDECLARED_MAX_DEPTH);
+        let mut at = document(UNDECLARED_MAX_DEPTH);
+        at.update(&value).expect("updates at the bound");
+        let mut past = document(UNDECLARED_MAX_DEPTH + 1);
+        let error = past
+            .update(&value)
+            .expect_err("one past the bound is refused");
+        assert!(
+            matches!(error, busbar_sf_types::document::UpdateError::Read(_)),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn a_very_deep_document_is_an_error_not_a_stack_overflow() {
+        let depth = 200_000;
+        let mut xml = String::from("<MLDataDefinition><joinFields>");
+        xml.push_str(&"<relatedField>".repeat(depth));
+        xml.push_str(&"</relatedField>".repeat(depth));
+        xml.push_str("</joinFields></MLDataDefinition>");
+        let mut document =
+            Document::parse_within(&xml, &raised()).expect("the raised limits allow the depth");
+        assert!(document.read::<MLDataDefinition>().is_err());
+        assert!(document.update(&MLDataDefinition::default()).is_err());
+        assert_eq!(document.to_xml(), xml);
+        drop(document.clone());
+    }
 }

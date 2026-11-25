@@ -1195,8 +1195,8 @@ impl crate::component::MetadataType for ExperienceContainer {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExperienceContainerType {
     #[default]
     SFS,
@@ -1207,6 +1207,71 @@ pub enum ExperienceContainerType {
     SAPPMOBILEHOME,
     Cama,
     MNRCLT,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExperienceContainerType {
+    const DECLARED: &'static [&'static str] = &[
+        "SFS",
+        "SAPP",
+        "TEST",
+        "LEX",
+        "SCMA",
+        "SAPPMOBILEHOME",
+        "Cama",
+        "MNRCLT",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "SFS" => Some(Self::SFS),
+            "SAPP" => Some(Self::SAPP),
+            "TEST" => Some(Self::TEST),
+            "LEX" => Some(Self::LEX),
+            "SCMA" => Some(Self::SCMA),
+            "SAPPMOBILEHOME" => Some(Self::SAPPMOBILEHOME),
+            "Cama" => Some(Self::Cama),
+            "MNRCLT" => Some(Self::MNRCLT),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::SFS => "SFS",
+            Self::SAPP => "SAPP",
+            Self::TEST => "TEST",
+            Self::LEX => "LEX",
+            Self::SCMA => "SCMA",
+            Self::SAPPMOBILEHOME => "SAPPMOBILEHOME",
+            Self::Cama => "Cama",
+            Self::MNRCLT => "MNRCLT",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExperienceContainerType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExperienceContainerType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExperienceContainerType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExperienceContainerType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExperienceContainerType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExperienceContainerType`].
 pub(crate) static EXPERIENCE_CONTAINER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1737,14 +1802,63 @@ pub(crate) static REPUTATION_LEVELS_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for ReputationLevels {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPUTATION_LEVELS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SiteClickjackProtectionLevel {
     #[default]
     AllowAllFraming,
     External,
     SameOriginOnly,
     NoFraming,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SiteClickjackProtectionLevel {
+    const DECLARED: &'static [&'static str] =
+        &["AllowAllFraming", "External", "SameOriginOnly", "NoFraming"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "AllowAllFraming" => Some(Self::AllowAllFraming),
+            "External" => Some(Self::External),
+            "SameOriginOnly" => Some(Self::SameOriginOnly),
+            "NoFraming" => Some(Self::NoFraming),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::AllowAllFraming => "AllowAllFraming",
+            Self::External => "External",
+            Self::SameOriginOnly => "SameOriginOnly",
+            Self::NoFraming => "NoFraming",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SiteClickjackProtectionLevel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SiteClickjackProtectionLevel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SiteClickjackProtectionLevel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SiteClickjackProtectionLevel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SiteClickjackProtectionLevel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SiteClickjackProtectionLevel`].
 pub(crate) static SITE_CLICKJACK_PROTECTION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1864,12 +1978,56 @@ impl crate::descriptor::Described for SiteIframeWhiteListUrl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SITE_IFRAME_WHITE_LIST_URL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SiteRedirect {
     #[default]
     Permanent,
     Temporary,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SiteRedirect {
+    const DECLARED: &'static [&'static str] = &["Permanent", "Temporary"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Permanent" => Some(Self::Permanent),
+            "Temporary" => Some(Self::Temporary),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Permanent => "Permanent",
+            Self::Temporary => "Temporary",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SiteRedirect {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SiteRedirect {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SiteRedirect {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SiteRedirect".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SiteRedirect").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SiteRedirect`].
 pub(crate) static SITE_REDIRECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

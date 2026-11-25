@@ -276,32 +276,95 @@ pub(crate) static CONTEXT_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for ContextAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_ATTRIBUTE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ContextAttributeDataType {
     #[default]
-    #[serde(rename = "string")]
     String,
-    #[serde(rename = "number")]
     Number,
-    #[serde(rename = "boolean")]
     Boolean,
-    #[serde(rename = "date")]
     Date,
-    #[serde(rename = "datetime")]
     Datetime,
-    #[serde(rename = "percent")]
     Percent,
-    #[serde(rename = "picklist")]
     Picklist,
-    #[serde(rename = "currency")]
     Currency,
-    #[serde(rename = "reference")]
     Reference,
-    #[serde(rename = "selfreference")]
     Selfreference,
-    #[serde(rename = "lookup")]
     Lookup,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ContextAttributeDataType {
+    const DECLARED: &'static [&'static str] = &[
+        "string",
+        "number",
+        "boolean",
+        "date",
+        "datetime",
+        "percent",
+        "picklist",
+        "currency",
+        "reference",
+        "selfreference",
+        "lookup",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "string" => Some(Self::String),
+            "number" => Some(Self::Number),
+            "boolean" => Some(Self::Boolean),
+            "date" => Some(Self::Date),
+            "datetime" => Some(Self::Datetime),
+            "percent" => Some(Self::Percent),
+            "picklist" => Some(Self::Picklist),
+            "currency" => Some(Self::Currency),
+            "reference" => Some(Self::Reference),
+            "selfreference" => Some(Self::Selfreference),
+            "lookup" => Some(Self::Lookup),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::String => "string",
+            Self::Number => "number",
+            Self::Boolean => "boolean",
+            Self::Date => "date",
+            Self::Datetime => "datetime",
+            Self::Percent => "percent",
+            Self::Picklist => "picklist",
+            Self::Currency => "currency",
+            Self::Reference => "reference",
+            Self::Selfreference => "selfreference",
+            Self::Lookup => "lookup",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ContextAttributeDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ContextAttributeDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ContextAttributeDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ContextAttributeDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ContextAttributeDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ContextAttributeDataType`].
 pub(crate) static CONTEXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -318,18 +381,62 @@ impl crate::descriptor::Described for ContextAttributeDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ContextAttributeFieldType {
     #[default]
-    #[serde(rename = "input")]
     Input,
-    #[serde(rename = "output")]
     Output,
-    #[serde(rename = "inputoutput")]
     Inputoutput,
-    #[serde(rename = "aggregate")]
     Aggregate,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ContextAttributeFieldType {
+    const DECLARED: &'static [&'static str] = &["input", "output", "inputoutput", "aggregate"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "input" => Some(Self::Input),
+            "output" => Some(Self::Output),
+            "inputoutput" => Some(Self::Inputoutput),
+            "aggregate" => Some(Self::Aggregate),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Input => "input",
+            Self::Output => "output",
+            Self::Inputoutput => "inputoutput",
+            Self::Aggregate => "aggregate",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ContextAttributeFieldType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ContextAttributeFieldType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ContextAttributeFieldType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ContextAttributeFieldType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ContextAttributeFieldType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ContextAttributeFieldType`].
 pub(crate) static CONTEXT_ATTRIBUTE_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1255,14 +1362,67 @@ impl crate::component::MetadataType for ContextMappingConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ContextMappingConfigUsageType {
     #[default]
     Claim,
     CaseIntakeForm,
     DiseaseDefinition,
     GenericDocumentProcessing,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ContextMappingConfigUsageType {
+    const DECLARED: &'static [&'static str] = &[
+        "Claim",
+        "CaseIntakeForm",
+        "DiseaseDefinition",
+        "GenericDocumentProcessing",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Claim" => Some(Self::Claim),
+            "CaseIntakeForm" => Some(Self::CaseIntakeForm),
+            "DiseaseDefinition" => Some(Self::DiseaseDefinition),
+            "GenericDocumentProcessing" => Some(Self::GenericDocumentProcessing),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Claim => "Claim",
+            Self::CaseIntakeForm => "CaseIntakeForm",
+            Self::DiseaseDefinition => "DiseaseDefinition",
+            Self::GenericDocumentProcessing => "GenericDocumentProcessing",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ContextMappingConfigUsageType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ContextMappingConfigUsageType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ContextMappingConfigUsageType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ContextMappingConfigUsageType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ContextMappingConfigUsageType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ContextMappingConfigUsageType`].
 pub(crate) static CONTEXT_MAPPING_CONFIG_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1308,18 +1468,63 @@ impl crate::descriptor::Described for ContextMappingIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_MAPPING_INTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ContextMappingIntentType {
     #[default]
-    #[serde(rename = "hydration")]
     Hydration,
-    #[serde(rename = "association")]
     Association,
-    #[serde(rename = "persistence")]
     Persistence,
-    #[serde(rename = "translation")]
     Translation,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ContextMappingIntentType {
+    const DECLARED: &'static [&'static str] =
+        &["hydration", "association", "persistence", "translation"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "hydration" => Some(Self::Hydration),
+            "association" => Some(Self::Association),
+            "persistence" => Some(Self::Persistence),
+            "translation" => Some(Self::Translation),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Hydration => "hydration",
+            Self::Association => "association",
+            Self::Persistence => "persistence",
+            Self::Translation => "translation",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ContextMappingIntentType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ContextMappingIntentType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ContextMappingIntentType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ContextMappingIntentType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ContextMappingIntentType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ContextMappingIntentType`].
 pub(crate) static CONTEXT_MAPPING_INTENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1695,12 +1900,53 @@ pub(crate) static CONTEXT_TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ContextTag {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_TAG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ContextTfrmSourceType {
     #[default]
-    #[serde(rename = "dpe")]
     Dpe,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ContextTfrmSourceType {
+    const DECLARED: &'static [&'static str] = &["dpe"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "dpe" => Some(Self::Dpe),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Dpe => "dpe",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ContextTfrmSourceType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ContextTfrmSourceType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ContextTfrmSourceType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ContextTfrmSourceType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ContextTfrmSourceType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ContextTfrmSourceType`].
 pub(crate) static CONTEXT_TFRM_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1884,21 +2130,83 @@ impl crate::component::MetadataType for InsPolicyLifecycleConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum InsPolicyLifecycleProcess {
     #[default]
     Renew,
     Repurpose,
     Endorse,
     Cancel,
-    #[serde(rename = "Bulk_Renew")]
     BulkRenew,
     Reinstate,
-    #[serde(rename = "Bulk_Reinstate")]
     BulkReinstate,
-    #[serde(rename = "Bulk_Endorse_Draft")]
     BulkEndorseDraft,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for InsPolicyLifecycleProcess {
+    const DECLARED: &'static [&'static str] = &[
+        "Renew",
+        "Repurpose",
+        "Endorse",
+        "Cancel",
+        "Bulk_Renew",
+        "Reinstate",
+        "Bulk_Reinstate",
+        "Bulk_Endorse_Draft",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Renew" => Some(Self::Renew),
+            "Repurpose" => Some(Self::Repurpose),
+            "Endorse" => Some(Self::Endorse),
+            "Cancel" => Some(Self::Cancel),
+            "Bulk_Renew" => Some(Self::BulkRenew),
+            "Reinstate" => Some(Self::Reinstate),
+            "Bulk_Reinstate" => Some(Self::BulkReinstate),
+            "Bulk_Endorse_Draft" => Some(Self::BulkEndorseDraft),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Renew => "Renew",
+            Self::Repurpose => "Repurpose",
+            Self::Endorse => "Endorse",
+            Self::Cancel => "Cancel",
+            Self::BulkRenew => "Bulk_Renew",
+            Self::Reinstate => "Reinstate",
+            Self::BulkReinstate => "Bulk_Reinstate",
+            Self::BulkEndorseDraft => "Bulk_Endorse_Draft",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for InsPolicyLifecycleProcess {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for InsPolicyLifecycleProcess {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for InsPolicyLifecycleProcess {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "InsPolicyLifecycleProcess".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::InsPolicyLifecycleProcess").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`InsPolicyLifecycleProcess`].
 pub(crate) static INS_POLICY_LIFECYCLE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

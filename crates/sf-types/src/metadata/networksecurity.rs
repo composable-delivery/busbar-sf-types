@@ -133,8 +133,8 @@ impl crate::component::MetadataType for CorsWhitelistOrigin {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExternalConnectionStatus {
     #[default]
     Unprovisioned,
@@ -145,6 +145,71 @@ pub enum ExternalConnectionStatus {
     DeletedRemotely,
     TeardownInProgress,
     Ready,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExternalConnectionStatus {
+    const DECLARED: &'static [&'static str] = &[
+        "Unprovisioned",
+        "Allocating",
+        "PendingAcceptance",
+        "PendingActivation",
+        "RejectedRemotely",
+        "DeletedRemotely",
+        "TeardownInProgress",
+        "Ready",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Unprovisioned" => Some(Self::Unprovisioned),
+            "Allocating" => Some(Self::Allocating),
+            "PendingAcceptance" => Some(Self::PendingAcceptance),
+            "PendingActivation" => Some(Self::PendingActivation),
+            "RejectedRemotely" => Some(Self::RejectedRemotely),
+            "DeletedRemotely" => Some(Self::DeletedRemotely),
+            "TeardownInProgress" => Some(Self::TeardownInProgress),
+            "Ready" => Some(Self::Ready),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Unprovisioned => "Unprovisioned",
+            Self::Allocating => "Allocating",
+            Self::PendingAcceptance => "PendingAcceptance",
+            Self::PendingActivation => "PendingActivation",
+            Self::RejectedRemotely => "RejectedRemotely",
+            Self::DeletedRemotely => "DeletedRemotely",
+            Self::TeardownInProgress => "TeardownInProgress",
+            Self::Ready => "Ready",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExternalConnectionStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExternalConnectionStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExternalConnectionStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExternalConnectionStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExternalConnectionStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExternalConnectionStatus`].
 pub(crate) static EXTERNAL_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -161,12 +226,56 @@ impl crate::descriptor::Described for ExternalConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_CONNECTION_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExternalConnectionType {
     #[default]
     AwsPrivateLink,
     DataCloudPrivateConnection,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExternalConnectionType {
+    const DECLARED: &'static [&'static str] = &["AwsPrivateLink", "DataCloudPrivateConnection"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "AwsPrivateLink" => Some(Self::AwsPrivateLink),
+            "DataCloudPrivateConnection" => Some(Self::DataCloudPrivateConnection),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::AwsPrivateLink => "AwsPrivateLink",
+            Self::DataCloudPrivateConnection => "DataCloudPrivateConnection",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExternalConnectionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExternalConnectionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExternalConnectionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExternalConnectionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExternalConnectionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExternalConnectionType`].
 pub(crate) static EXTERNAL_CONNECTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -183,11 +292,53 @@ impl crate::descriptor::Described for ExternalConnectionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_CONNECTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IPAddressFeature {
     #[default]
     EmailIpFiltering,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for IPAddressFeature {
+    const DECLARED: &'static [&'static str] = &["EmailIpFiltering"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "EmailIpFiltering" => Some(Self::EmailIpFiltering),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::EmailIpFiltering => "EmailIpFiltering",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IPAddressFeature {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IPAddressFeature {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IPAddressFeature {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IPAddressFeature".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::IPAddressFeature").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IPAddressFeature`].
 pub(crate) static IP_ADDRESS_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -327,12 +478,56 @@ impl crate::component::MetadataType for IPAddressRange {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IPAddressUsageScope {
     #[default]
     Exclusion,
     Inclusion,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for IPAddressUsageScope {
+    const DECLARED: &'static [&'static str] = &["Exclusion", "Inclusion"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Exclusion" => Some(Self::Exclusion),
+            "Inclusion" => Some(Self::Inclusion),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Exclusion => "Exclusion",
+            Self::Inclusion => "Inclusion",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IPAddressUsageScope {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IPAddressUsageScope {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IPAddressUsageScope {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IPAddressUsageScope".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::IPAddressUsageScope").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IPAddressUsageScope`].
 pub(crate) static IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -349,13 +544,59 @@ impl crate::descriptor::Described for IPAddressUsageScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum InboundConnPropertyName {
     #[default]
     Region,
     AwsVpcEndpointId,
     SourceIpRanges,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for InboundConnPropertyName {
+    const DECLARED: &'static [&'static str] = &["Region", "AwsVpcEndpointId", "SourceIpRanges"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Region" => Some(Self::Region),
+            "AwsVpcEndpointId" => Some(Self::AwsVpcEndpointId),
+            "SourceIpRanges" => Some(Self::SourceIpRanges),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Region => "Region",
+            Self::AwsVpcEndpointId => "AwsVpcEndpointId",
+            Self::SourceIpRanges => "SourceIpRanges",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for InboundConnPropertyName {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for InboundConnPropertyName {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for InboundConnPropertyName {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "InboundConnPropertyName".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::InboundConnPropertyName").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`InboundConnPropertyName`].
 pub(crate) static INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -519,8 +760,8 @@ impl crate::component::MetadataType for InboundNetworkConnection {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OutboundConnPropertyName {
     #[default]
     Region,
@@ -542,6 +783,122 @@ pub enum OutboundConnPropertyName {
     EndpointServiceVariant,
     AssociatedPNRId,
     AzureResourceId,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OutboundConnPropertyName {
+    const DECLARED: &'static [&'static str] = &[
+        "Region",
+        "AwsVpcEndpointId",
+        "AwsVpcEndpointServiceName",
+        "DataCloudPrivateNetworkUrl",
+        "DataCloudPrivateNetworkProvider",
+        "DataCloudPrivateNetworkFunctionalDomain",
+        "DataCloudPrivateNetworkFalconInstance",
+        "DataCloudPrivateNetworkCustomUrls",
+        "DataCloudPrivateNetworkAwsVpcEndpointId",
+        "DataCloudPrivateNetworkAwsVpcEndpointServiceName",
+        "DataCloudPrivateNetworkDefaultUrl",
+        "DataCloudPrivateNetworkStatusCode",
+        "DataCloudPrivateConnectDcVpcEndpointId",
+        "DataCloudPrivateConnectDcDnsName",
+        "TargetCloudProvider",
+        "PNRSubType",
+        "EndpointServiceVariant",
+        "AssociatedPNRId",
+        "AzureResourceId",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Region" => Some(Self::Region),
+            "AwsVpcEndpointId" => Some(Self::AwsVpcEndpointId),
+            "AwsVpcEndpointServiceName" => Some(Self::AwsVpcEndpointServiceName),
+            "DataCloudPrivateNetworkUrl" => Some(Self::DataCloudPrivateNetworkUrl),
+            "DataCloudPrivateNetworkProvider" => Some(Self::DataCloudPrivateNetworkProvider),
+            "DataCloudPrivateNetworkFunctionalDomain" => {
+                Some(Self::DataCloudPrivateNetworkFunctionalDomain)
+            }
+            "DataCloudPrivateNetworkFalconInstance" => {
+                Some(Self::DataCloudPrivateNetworkFalconInstance)
+            }
+            "DataCloudPrivateNetworkCustomUrls" => Some(Self::DataCloudPrivateNetworkCustomUrls),
+            "DataCloudPrivateNetworkAwsVpcEndpointId" => {
+                Some(Self::DataCloudPrivateNetworkAwsVpcEndpointId)
+            }
+            "DataCloudPrivateNetworkAwsVpcEndpointServiceName" => {
+                Some(Self::DataCloudPrivateNetworkAwsVpcEndpointServiceName)
+            }
+            "DataCloudPrivateNetworkDefaultUrl" => Some(Self::DataCloudPrivateNetworkDefaultUrl),
+            "DataCloudPrivateNetworkStatusCode" => Some(Self::DataCloudPrivateNetworkStatusCode),
+            "DataCloudPrivateConnectDcVpcEndpointId" => {
+                Some(Self::DataCloudPrivateConnectDcVpcEndpointId)
+            }
+            "DataCloudPrivateConnectDcDnsName" => Some(Self::DataCloudPrivateConnectDcDnsName),
+            "TargetCloudProvider" => Some(Self::TargetCloudProvider),
+            "PNRSubType" => Some(Self::PNRSubType),
+            "EndpointServiceVariant" => Some(Self::EndpointServiceVariant),
+            "AssociatedPNRId" => Some(Self::AssociatedPNRId),
+            "AzureResourceId" => Some(Self::AzureResourceId),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Region => "Region",
+            Self::AwsVpcEndpointId => "AwsVpcEndpointId",
+            Self::AwsVpcEndpointServiceName => "AwsVpcEndpointServiceName",
+            Self::DataCloudPrivateNetworkUrl => "DataCloudPrivateNetworkUrl",
+            Self::DataCloudPrivateNetworkProvider => "DataCloudPrivateNetworkProvider",
+            Self::DataCloudPrivateNetworkFunctionalDomain => {
+                "DataCloudPrivateNetworkFunctionalDomain"
+            }
+            Self::DataCloudPrivateNetworkFalconInstance => "DataCloudPrivateNetworkFalconInstance",
+            Self::DataCloudPrivateNetworkCustomUrls => "DataCloudPrivateNetworkCustomUrls",
+            Self::DataCloudPrivateNetworkAwsVpcEndpointId => {
+                "DataCloudPrivateNetworkAwsVpcEndpointId"
+            }
+            Self::DataCloudPrivateNetworkAwsVpcEndpointServiceName => {
+                "DataCloudPrivateNetworkAwsVpcEndpointServiceName"
+            }
+            Self::DataCloudPrivateNetworkDefaultUrl => "DataCloudPrivateNetworkDefaultUrl",
+            Self::DataCloudPrivateNetworkStatusCode => "DataCloudPrivateNetworkStatusCode",
+            Self::DataCloudPrivateConnectDcVpcEndpointId => {
+                "DataCloudPrivateConnectDcVpcEndpointId"
+            }
+            Self::DataCloudPrivateConnectDcDnsName => "DataCloudPrivateConnectDcDnsName",
+            Self::TargetCloudProvider => "TargetCloudProvider",
+            Self::PNRSubType => "PNRSubType",
+            Self::EndpointServiceVariant => "EndpointServiceVariant",
+            Self::AssociatedPNRId => "AssociatedPNRId",
+            Self::AzureResourceId => "AzureResourceId",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OutboundConnPropertyName {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OutboundConnPropertyName {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OutboundConnPropertyName {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OutboundConnPropertyName".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OutboundConnPropertyName").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OutboundConnPropertyName`].
 pub(crate) static OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =

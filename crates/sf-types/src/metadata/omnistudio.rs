@@ -214,12 +214,53 @@ impl crate::descriptor::Described for ComponentInstancePropertyListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ComponentInstancePropertyTypeEnum {
     #[default]
-    #[serde(rename = "decorator")]
     Decorator,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ComponentInstancePropertyTypeEnum {
+    const DECLARED: &'static [&'static str] = &["decorator"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "decorator" => Some(Self::Decorator),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Decorator => "decorator",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ComponentInstancePropertyTypeEnum {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ComponentInstancePropertyTypeEnum {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ComponentInstancePropertyTypeEnum {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ComponentInstancePropertyTypeEnum".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ComponentInstancePropertyTypeEnum").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ComponentInstancePropertyTypeEnum`].
 pub(crate) static COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR:
@@ -912,13 +953,59 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for FlexiPageRegion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_REGION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum FlexiPageRegionMode {
     #[default]
     Append,
     Prepend,
     Replace,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for FlexiPageRegionMode {
+    const DECLARED: &'static [&'static str] = &["Append", "Prepend", "Replace"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Append" => Some(Self::Append),
+            "Prepend" => Some(Self::Prepend),
+            "Replace" => Some(Self::Replace),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Append => "Append",
+            Self::Prepend => "Prepend",
+            Self::Replace => "Replace",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for FlexiPageRegionMode {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for FlexiPageRegionMode {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for FlexiPageRegionMode {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "FlexiPageRegionMode".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::FlexiPageRegionMode").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`FlexiPageRegionMode`].
 pub(crate) static FLEXI_PAGE_REGION_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -935,13 +1022,59 @@ impl crate::descriptor::Described for FlexiPageRegionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXI_PAGE_REGION_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum FlexiPageRegionType {
     #[default]
     Region,
     Facet,
     Background,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for FlexiPageRegionType {
+    const DECLARED: &'static [&'static str] = &["Region", "Facet", "Background"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Region" => Some(Self::Region),
+            "Facet" => Some(Self::Facet),
+            "Background" => Some(Self::Background),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Region => "Region",
+            Self::Facet => "Facet",
+            Self::Background => "Background",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for FlexiPageRegionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for FlexiPageRegionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for FlexiPageRegionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "FlexiPageRegionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::FlexiPageRegionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`FlexiPageRegionType`].
 pub(crate) static FLEXI_PAGE_REGION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1000,8 +1133,8 @@ impl crate::descriptor::Described for FlexiPageTemplateInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum FlexiPageType {
     #[default]
     AppPage,
@@ -1049,6 +1182,182 @@ pub enum FlexiPageType {
     MobileAppPage,
     CCShellPage,
     QuickAction,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for FlexiPageType {
+    const DECLARED: &'static [&'static str] = &[
+        "AppPage",
+        "ObjectPage",
+        "RecordPage",
+        "HomePage",
+        "ForecastingPage",
+        "MailAppAppPage",
+        "CommAppPage",
+        "CommForgotPasswordPage",
+        "CommLoginPage",
+        "CommObjectPage",
+        "CommQuickActionCreatePage",
+        "CommRecordPage",
+        "CommRelatedListPage",
+        "CommSearchResultPage",
+        "CommGlobalSearchResultPage",
+        "CommSelfRegisterPage",
+        "CommThemeLayoutPage",
+        "UtilityBar",
+        "RecordPreview",
+        "EmbeddedServicePage",
+        "CommCheckoutPage",
+        "CommOrderConfirmationPage",
+        "CommFlowPage",
+        "EmailTemplatePage",
+        "ApplicationLayout",
+        "CommNoSearchResultsPage",
+        "CommElectronicSignaturePage",
+        "CommContractDocumentsPage",
+        "CommContractDetailViewPage",
+        "EmailContentPage",
+        "ServiceDocument",
+        "LandingPage",
+        "CdpRecordPage",
+        "SlackAppHome",
+        "SlackMessage",
+        "SlackModal",
+        "SlackNotification",
+        "EasyHomePage",
+        "CardPage",
+        "VoiceExtension",
+        "ConfiguratorAppPage",
+        "OmniSupervisorPage",
+        "MobileAppPage",
+        "CCShellPage",
+        "QuickAction",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "AppPage" => Some(Self::AppPage),
+            "ObjectPage" => Some(Self::ObjectPage),
+            "RecordPage" => Some(Self::RecordPage),
+            "HomePage" => Some(Self::HomePage),
+            "ForecastingPage" => Some(Self::ForecastingPage),
+            "MailAppAppPage" => Some(Self::MailAppAppPage),
+            "CommAppPage" => Some(Self::CommAppPage),
+            "CommForgotPasswordPage" => Some(Self::CommForgotPasswordPage),
+            "CommLoginPage" => Some(Self::CommLoginPage),
+            "CommObjectPage" => Some(Self::CommObjectPage),
+            "CommQuickActionCreatePage" => Some(Self::CommQuickActionCreatePage),
+            "CommRecordPage" => Some(Self::CommRecordPage),
+            "CommRelatedListPage" => Some(Self::CommRelatedListPage),
+            "CommSearchResultPage" => Some(Self::CommSearchResultPage),
+            "CommGlobalSearchResultPage" => Some(Self::CommGlobalSearchResultPage),
+            "CommSelfRegisterPage" => Some(Self::CommSelfRegisterPage),
+            "CommThemeLayoutPage" => Some(Self::CommThemeLayoutPage),
+            "UtilityBar" => Some(Self::UtilityBar),
+            "RecordPreview" => Some(Self::RecordPreview),
+            "EmbeddedServicePage" => Some(Self::EmbeddedServicePage),
+            "CommCheckoutPage" => Some(Self::CommCheckoutPage),
+            "CommOrderConfirmationPage" => Some(Self::CommOrderConfirmationPage),
+            "CommFlowPage" => Some(Self::CommFlowPage),
+            "EmailTemplatePage" => Some(Self::EmailTemplatePage),
+            "ApplicationLayout" => Some(Self::ApplicationLayout),
+            "CommNoSearchResultsPage" => Some(Self::CommNoSearchResultsPage),
+            "CommElectronicSignaturePage" => Some(Self::CommElectronicSignaturePage),
+            "CommContractDocumentsPage" => Some(Self::CommContractDocumentsPage),
+            "CommContractDetailViewPage" => Some(Self::CommContractDetailViewPage),
+            "EmailContentPage" => Some(Self::EmailContentPage),
+            "ServiceDocument" => Some(Self::ServiceDocument),
+            "LandingPage" => Some(Self::LandingPage),
+            "CdpRecordPage" => Some(Self::CdpRecordPage),
+            "SlackAppHome" => Some(Self::SlackAppHome),
+            "SlackMessage" => Some(Self::SlackMessage),
+            "SlackModal" => Some(Self::SlackModal),
+            "SlackNotification" => Some(Self::SlackNotification),
+            "EasyHomePage" => Some(Self::EasyHomePage),
+            "CardPage" => Some(Self::CardPage),
+            "VoiceExtension" => Some(Self::VoiceExtension),
+            "ConfiguratorAppPage" => Some(Self::ConfiguratorAppPage),
+            "OmniSupervisorPage" => Some(Self::OmniSupervisorPage),
+            "MobileAppPage" => Some(Self::MobileAppPage),
+            "CCShellPage" => Some(Self::CCShellPage),
+            "QuickAction" => Some(Self::QuickAction),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::AppPage => "AppPage",
+            Self::ObjectPage => "ObjectPage",
+            Self::RecordPage => "RecordPage",
+            Self::HomePage => "HomePage",
+            Self::ForecastingPage => "ForecastingPage",
+            Self::MailAppAppPage => "MailAppAppPage",
+            Self::CommAppPage => "CommAppPage",
+            Self::CommForgotPasswordPage => "CommForgotPasswordPage",
+            Self::CommLoginPage => "CommLoginPage",
+            Self::CommObjectPage => "CommObjectPage",
+            Self::CommQuickActionCreatePage => "CommQuickActionCreatePage",
+            Self::CommRecordPage => "CommRecordPage",
+            Self::CommRelatedListPage => "CommRelatedListPage",
+            Self::CommSearchResultPage => "CommSearchResultPage",
+            Self::CommGlobalSearchResultPage => "CommGlobalSearchResultPage",
+            Self::CommSelfRegisterPage => "CommSelfRegisterPage",
+            Self::CommThemeLayoutPage => "CommThemeLayoutPage",
+            Self::UtilityBar => "UtilityBar",
+            Self::RecordPreview => "RecordPreview",
+            Self::EmbeddedServicePage => "EmbeddedServicePage",
+            Self::CommCheckoutPage => "CommCheckoutPage",
+            Self::CommOrderConfirmationPage => "CommOrderConfirmationPage",
+            Self::CommFlowPage => "CommFlowPage",
+            Self::EmailTemplatePage => "EmailTemplatePage",
+            Self::ApplicationLayout => "ApplicationLayout",
+            Self::CommNoSearchResultsPage => "CommNoSearchResultsPage",
+            Self::CommElectronicSignaturePage => "CommElectronicSignaturePage",
+            Self::CommContractDocumentsPage => "CommContractDocumentsPage",
+            Self::CommContractDetailViewPage => "CommContractDetailViewPage",
+            Self::EmailContentPage => "EmailContentPage",
+            Self::ServiceDocument => "ServiceDocument",
+            Self::LandingPage => "LandingPage",
+            Self::CdpRecordPage => "CdpRecordPage",
+            Self::SlackAppHome => "SlackAppHome",
+            Self::SlackMessage => "SlackMessage",
+            Self::SlackModal => "SlackModal",
+            Self::SlackNotification => "SlackNotification",
+            Self::EasyHomePage => "EasyHomePage",
+            Self::CardPage => "CardPage",
+            Self::VoiceExtension => "VoiceExtension",
+            Self::ConfiguratorAppPage => "ConfiguratorAppPage",
+            Self::OmniSupervisorPage => "OmniSupervisorPage",
+            Self::MobileAppPage => "MobileAppPage",
+            Self::CCShellPage => "CCShellPage",
+            Self::QuickAction => "QuickAction",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for FlexiPageType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for FlexiPageType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for FlexiPageType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "FlexiPageType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::FlexiPageType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`FlexiPageType`].
 pub(crate) static FLEXI_PAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1064,11 +1373,53 @@ pub(crate) static FLEXI_PAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlexiPageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum FlexipageEventSourceTypeEnum {
     #[default]
     Component,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for FlexipageEventSourceTypeEnum {
+    const DECLARED: &'static [&'static str] = &["Component"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Component" => Some(Self::Component),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Component => "Component",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for FlexipageEventSourceTypeEnum {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for FlexipageEventSourceTypeEnum {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for FlexipageEventSourceTypeEnum {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "FlexipageEventSourceTypeEnum".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::FlexipageEventSourceTypeEnum").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`FlexipageEventSourceTypeEnum`].
 pub(crate) static FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1085,8 +1436,8 @@ impl crate::descriptor::Described for FlexipageEventSourceTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum FlexipageEventTargetTypeEnum {
     #[default]
     FlexipageServices,
@@ -1095,6 +1446,65 @@ pub enum FlexipageEventTargetTypeEnum {
     InvocableExternalServices,
     ActionServices,
     ViewServices,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for FlexipageEventTargetTypeEnum {
+    const DECLARED: &'static [&'static str] = &[
+        "FlexipageServices",
+        "LwcServices",
+        "InvocableApexServices",
+        "InvocableExternalServices",
+        "ActionServices",
+        "ViewServices",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "FlexipageServices" => Some(Self::FlexipageServices),
+            "LwcServices" => Some(Self::LwcServices),
+            "InvocableApexServices" => Some(Self::InvocableApexServices),
+            "InvocableExternalServices" => Some(Self::InvocableExternalServices),
+            "ActionServices" => Some(Self::ActionServices),
+            "ViewServices" => Some(Self::ViewServices),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::FlexipageServices => "FlexipageServices",
+            Self::LwcServices => "LwcServices",
+            Self::InvocableApexServices => "InvocableApexServices",
+            Self::InvocableExternalServices => "InvocableExternalServices",
+            Self::ActionServices => "ActionServices",
+            Self::ViewServices => "ViewServices",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for FlexipageEventTargetTypeEnum {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for FlexipageEventTargetTypeEnum {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for FlexipageEventTargetTypeEnum {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "FlexipageEventTargetTypeEnum".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::FlexipageEventTargetTypeEnum").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`FlexipageEventTargetTypeEnum`].
 pub(crate) static FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1160,12 +1570,56 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ItemInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_INSTANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniAnalyticsComponentType {
     #[default]
     Omniscript,
     Flexcard,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniAnalyticsComponentType {
+    const DECLARED: &'static [&'static str] = &["Omniscript", "Flexcard"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Omniscript" => Some(Self::Omniscript),
+            "Flexcard" => Some(Self::Flexcard),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Omniscript => "Omniscript",
+            Self::Flexcard => "Flexcard",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniAnalyticsComponentType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniAnalyticsComponentType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniAnalyticsComponentType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniAnalyticsComponentType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniAnalyticsComponentType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniAnalyticsComponentType`].
 pub(crate) static OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1441,14 +1895,56 @@ impl crate::component::MetadataType for OmniTrackingComponentDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum RegionFlagStatus {
     #[default]
-    #[serde(rename = "disabled")]
     Disabled,
-    #[serde(rename = "enabled")]
     Enabled,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for RegionFlagStatus {
+    const DECLARED: &'static [&'static str] = &["disabled", "enabled"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "disabled" => Some(Self::Disabled),
+            "enabled" => Some(Self::Enabled),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Disabled => "disabled",
+            Self::Enabled => "enabled",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for RegionFlagStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for RegionFlagStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for RegionFlagStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "RegionFlagStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::RegionFlagStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`RegionFlagStatus`].
 pub(crate) static REGION_FLAG_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -28,12 +28,56 @@ impl crate::descriptor::Described for OmniSpvsrConfigAIAgent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniSuperSkillVisibilityType {
     #[default]
     AllSkills,
     AnySkill,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniSuperSkillVisibilityType {
+    const DECLARED: &'static [&'static str] = &["AllSkills", "AnySkill"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "AllSkills" => Some(Self::AllSkills),
+            "AnySkill" => Some(Self::AnySkill),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::AllSkills => "AllSkills",
+            Self::AnySkill => "AnySkill",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniSuperSkillVisibilityType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniSuperSkillVisibilityType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniSuperSkillVisibilityType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniSuperSkillVisibilityType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniSuperSkillVisibilityType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniSuperSkillVisibilityType`].
 pub(crate) static OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -50,8 +94,8 @@ impl crate::descriptor::Described for OmniSuperSkillVisibilityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniSupervisorActionName {
     #[default]
     ChangeQueues,
@@ -61,6 +105,68 @@ pub enum OmniSupervisorActionName {
     ManageQueues,
     CustomAction,
     ChangeGroups,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniSupervisorActionName {
+    const DECLARED: &'static [&'static str] = &[
+        "ChangeQueues",
+        "ChangeSkills",
+        "AssignLearning",
+        "AWSDashboard",
+        "ManageQueues",
+        "CustomAction",
+        "ChangeGroups",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ChangeQueues" => Some(Self::ChangeQueues),
+            "ChangeSkills" => Some(Self::ChangeSkills),
+            "AssignLearning" => Some(Self::AssignLearning),
+            "AWSDashboard" => Some(Self::AWSDashboard),
+            "ManageQueues" => Some(Self::ManageQueues),
+            "CustomAction" => Some(Self::CustomAction),
+            "ChangeGroups" => Some(Self::ChangeGroups),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ChangeQueues => "ChangeQueues",
+            Self::ChangeSkills => "ChangeSkills",
+            Self::AssignLearning => "AssignLearning",
+            Self::AWSDashboard => "AWSDashboard",
+            Self::ManageQueues => "ManageQueues",
+            Self::CustomAction => "CustomAction",
+            Self::ChangeGroups => "ChangeGroups",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniSupervisorActionName {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniSupervisorActionName {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniSupervisorActionName {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniSupervisorActionName".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniSupervisorActionName").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniSupervisorActionName`].
 pub(crate) static OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -77,8 +183,8 @@ impl crate::descriptor::Described for OmniSupervisorActionName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniSupervisorActionTab {
     #[default]
     AllAgents,
@@ -89,6 +195,71 @@ pub enum OmniSupervisorActionTab {
     AssignedWorkDetails,
     SkillsBacklog,
     SkillDetails,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniSupervisorActionTab {
+    const DECLARED: &'static [&'static str] = &[
+        "AllAgents",
+        "AgentDetails",
+        "QueuesBacklog",
+        "QueueDetails",
+        "AssignedWork",
+        "AssignedWorkDetails",
+        "SkillsBacklog",
+        "SkillDetails",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "AllAgents" => Some(Self::AllAgents),
+            "AgentDetails" => Some(Self::AgentDetails),
+            "QueuesBacklog" => Some(Self::QueuesBacklog),
+            "QueueDetails" => Some(Self::QueueDetails),
+            "AssignedWork" => Some(Self::AssignedWork),
+            "AssignedWorkDetails" => Some(Self::AssignedWorkDetails),
+            "SkillsBacklog" => Some(Self::SkillsBacklog),
+            "SkillDetails" => Some(Self::SkillDetails),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::AllAgents => "AllAgents",
+            Self::AgentDetails => "AgentDetails",
+            Self::QueuesBacklog => "QueuesBacklog",
+            Self::QueueDetails => "QueueDetails",
+            Self::AssignedWork => "AssignedWork",
+            Self::AssignedWorkDetails => "AssignedWorkDetails",
+            Self::SkillsBacklog => "SkillsBacklog",
+            Self::SkillDetails => "SkillDetails",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniSupervisorActionTab {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniSupervisorActionTab {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniSupervisorActionTab {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniSupervisorActionTab".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniSupervisorActionTab").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniSupervisorActionTab`].
 pub(crate) static OMNI_SUPERVISOR_ACTION_TAB_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -522,8 +693,8 @@ impl crate::descriptor::Described for OmniSupervisorConfigUser {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniSupervisorTabType {
     #[default]
     Wallboard,
@@ -536,6 +707,77 @@ pub enum OmniSupervisorTabType {
     AgentforceSDR,
     Reports,
     Alerts,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniSupervisorTabType {
+    const DECLARED: &'static [&'static str] = &[
+        "Wallboard",
+        "Agents",
+        "QueuesBacklog",
+        "AssignedWork",
+        "SkillsBacklog",
+        "FlexipageType",
+        "AIAgents",
+        "AgentforceSDR",
+        "Reports",
+        "Alerts",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Wallboard" => Some(Self::Wallboard),
+            "Agents" => Some(Self::Agents),
+            "QueuesBacklog" => Some(Self::QueuesBacklog),
+            "AssignedWork" => Some(Self::AssignedWork),
+            "SkillsBacklog" => Some(Self::SkillsBacklog),
+            "FlexipageType" => Some(Self::FlexipageType),
+            "AIAgents" => Some(Self::AIAgents),
+            "AgentforceSDR" => Some(Self::AgentforceSDR),
+            "Reports" => Some(Self::Reports),
+            "Alerts" => Some(Self::Alerts),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Wallboard => "Wallboard",
+            Self::Agents => "Agents",
+            Self::QueuesBacklog => "QueuesBacklog",
+            Self::AssignedWork => "AssignedWork",
+            Self::SkillsBacklog => "SkillsBacklog",
+            Self::FlexipageType => "FlexipageType",
+            Self::AIAgents => "AIAgents",
+            Self::AgentforceSDR => "AgentforceSDR",
+            Self::Reports => "Reports",
+            Self::Alerts => "Alerts",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniSupervisorTabType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniSupervisorTabType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniSupervisorTabType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniSupervisorTabType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniSupervisorTabType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniSupervisorTabType`].
 pub(crate) static OMNI_SUPERVISOR_TAB_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

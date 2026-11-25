@@ -21,6 +21,7 @@ pub mod empty_element;
 pub mod enum_list;
 /// The `metadata` modules.
 pub mod metadata;
+pub mod open_enum;
 /// The `packaging` modules.
 pub mod packaging;
 pub mod prelude;

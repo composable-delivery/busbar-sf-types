@@ -103,12 +103,56 @@ impl crate::component::MetadataType for CourseWaitlistConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum CourseWaitlistConfigSortOrder {
     #[default]
     Ascending,
     Descending,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for CourseWaitlistConfigSortOrder {
+    const DECLARED: &'static [&'static str] = &["Ascending", "Descending"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Ascending" => Some(Self::Ascending),
+            "Descending" => Some(Self::Descending),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Ascending => "Ascending",
+            Self::Descending => "Descending",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for CourseWaitlistConfigSortOrder {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for CourseWaitlistConfigSortOrder {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for CourseWaitlistConfigSortOrder {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "CourseWaitlistConfigSortOrder".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::CourseWaitlistConfigSortOrder").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`CourseWaitlistConfigSortOrder`].
 pub(crate) static COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -125,12 +169,56 @@ impl crate::descriptor::Described for CourseWaitlistConfigSortOrder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum CourseWaitlistConfigType {
     #[default]
     EnrollmentOfferExpiration,
     WaitlistPosition,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for CourseWaitlistConfigType {
+    const DECLARED: &'static [&'static str] = &["EnrollmentOfferExpiration", "WaitlistPosition"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "EnrollmentOfferExpiration" => Some(Self::EnrollmentOfferExpiration),
+            "WaitlistPosition" => Some(Self::WaitlistPosition),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::EnrollmentOfferExpiration => "EnrollmentOfferExpiration",
+            Self::WaitlistPosition => "WaitlistPosition",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for CourseWaitlistConfigType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for CourseWaitlistConfigType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for CourseWaitlistConfigType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "CourseWaitlistConfigType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::CourseWaitlistConfigType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`CourseWaitlistConfigType`].
 pub(crate) static COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -357,13 +445,59 @@ impl crate::component::MetadataType for DelegateAccessDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DelegateAccessDefStatus {
     #[default]
     Draft,
     Active,
     Archived,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DelegateAccessDefStatus {
+    const DECLARED: &'static [&'static str] = &["Draft", "Active", "Archived"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Draft" => Some(Self::Draft),
+            "Active" => Some(Self::Active),
+            "Archived" => Some(Self::Archived),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Draft => "Draft",
+            Self::Active => "Active",
+            Self::Archived => "Archived",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DelegateAccessDefStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DelegateAccessDefStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DelegateAccessDefStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DelegateAccessDefStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DelegateAccessDefStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DelegateAccessDefStatus`].
 pub(crate) static DELEGATE_ACCESS_DEF_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -490,13 +624,59 @@ impl crate::component::MetadataType for DelegateAccsDataSetObj {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DelegateAccsDataSetObjAccessLevel {
     #[default]
     None,
     Read,
     Edit,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DelegateAccsDataSetObjAccessLevel {
+    const DECLARED: &'static [&'static str] = &["None", "Read", "Edit"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Read" => Some(Self::Read),
+            "Edit" => Some(Self::Edit),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Read => "Read",
+            Self::Edit => "Edit",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DelegateAccsDataSetObjAccessLevel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DelegateAccsDataSetObjAccessLevel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DelegateAccsDataSetObjAccessLevel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DelegateAccsDataSetObjAccessLevel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DelegateAccsDataSetObjAccessLevel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DelegateAccsDataSetObjAccessLevel`].
 pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR:
@@ -513,13 +693,59 @@ impl crate::descriptor::Described for DelegateAccsDataSetObjAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DelegateAccsDataSetObjFieldType {
     #[default]
     Account,
     Contact,
     User,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DelegateAccsDataSetObjFieldType {
+    const DECLARED: &'static [&'static str] = &["Account", "Contact", "User"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Account" => Some(Self::Account),
+            "Contact" => Some(Self::Contact),
+            "User" => Some(Self::User),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Account => "Account",
+            Self::Contact => "Contact",
+            Self::User => "User",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DelegateAccsDataSetObjFieldType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DelegateAccsDataSetObjFieldType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DelegateAccsDataSetObjFieldType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DelegateAccsDataSetObjFieldType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DelegateAccsDataSetObjFieldType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DelegateAccsDataSetObjFieldType`].
 pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_FIELD_TYPE_DESCRIPTOR:
@@ -650,8 +876,8 @@ impl crate::component::MetadataType for LearningAchievementConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LearningAchievementType {
     #[default]
     LearningCourse,
@@ -660,6 +886,65 @@ pub enum LearningAchievementType {
     AchievementGroupAll,
     Skill,
     Custom,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LearningAchievementType {
+    const DECLARED: &'static [&'static str] = &[
+        "LearningCourse",
+        "LearningProgram",
+        "AchievementGroup",
+        "AchievementGroupAll",
+        "Skill",
+        "Custom",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "LearningCourse" => Some(Self::LearningCourse),
+            "LearningProgram" => Some(Self::LearningProgram),
+            "AchievementGroup" => Some(Self::AchievementGroup),
+            "AchievementGroupAll" => Some(Self::AchievementGroupAll),
+            "Skill" => Some(Self::Skill),
+            "Custom" => Some(Self::Custom),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::LearningCourse => "LearningCourse",
+            Self::LearningProgram => "LearningProgram",
+            Self::AchievementGroup => "AchievementGroup",
+            Self::AchievementGroupAll => "AchievementGroupAll",
+            Self::Skill => "Skill",
+            Self::Custom => "Custom",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LearningAchievementType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LearningAchievementType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LearningAchievementType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LearningAchievementType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LearningAchievementType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LearningAchievementType`].
 pub(crate) static LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

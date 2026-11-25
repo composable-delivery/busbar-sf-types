@@ -136,11 +136,53 @@ impl crate::descriptor::Described for FieldSourceTargetMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FIELD_SOURCE_TARGET_MAP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ObjFldValMapUsageType {
     #[default]
     RiskManagement,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ObjFldValMapUsageType {
+    const DECLARED: &'static [&'static str] = &["RiskManagement"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "RiskManagement" => Some(Self::RiskManagement),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::RiskManagement => "RiskManagement",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ObjFldValMapUsageType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ObjFldValMapUsageType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ObjFldValMapUsageType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ObjFldValMapUsageType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ObjFldValMapUsageType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ObjFldValMapUsageType`].
 pub(crate) static OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

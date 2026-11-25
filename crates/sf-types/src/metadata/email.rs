@@ -229,8 +229,8 @@ impl crate::descriptor::Described for EmailServicesAddress {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMAIL_SERVICES_ADDRESS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmailServicesAttOptions {
     #[default]
     None,
@@ -238,6 +238,57 @@ pub enum EmailServicesAttOptions {
     BinaryOnly,
     All,
     NoContent,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmailServicesAttOptions {
+    const DECLARED: &'static [&'static str] =
+        &["None", "TextOnly", "BinaryOnly", "All", "NoContent"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "TextOnly" => Some(Self::TextOnly),
+            "BinaryOnly" => Some(Self::BinaryOnly),
+            "All" => Some(Self::All),
+            "NoContent" => Some(Self::NoContent),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::TextOnly => "TextOnly",
+            Self::BinaryOnly => "BinaryOnly",
+            Self::All => "All",
+            Self::NoContent => "NoContent",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmailServicesAttOptions {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmailServicesAttOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmailServicesAttOptions {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmailServicesAttOptions".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmailServicesAttOptions").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmailServicesAttOptions`].
 pub(crate) static EMAIL_SERVICES_ATT_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -254,14 +305,62 @@ impl crate::descriptor::Described for EmailServicesAttOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMAIL_SERVICES_ATT_OPTIONS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmailServicesErrorAction {
     #[default]
     UseSystemDefault,
     Bounce,
     Discard,
     Requeue,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmailServicesErrorAction {
+    const DECLARED: &'static [&'static str] = &["UseSystemDefault", "Bounce", "Discard", "Requeue"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "UseSystemDefault" => Some(Self::UseSystemDefault),
+            "Bounce" => Some(Self::Bounce),
+            "Discard" => Some(Self::Discard),
+            "Requeue" => Some(Self::Requeue),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::UseSystemDefault => "UseSystemDefault",
+            Self::Bounce => "Bounce",
+            Self::Discard => "Discard",
+            Self::Requeue => "Requeue",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmailServicesErrorAction {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmailServicesErrorAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmailServicesErrorAction {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmailServicesErrorAction".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmailServicesErrorAction").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmailServicesErrorAction`].
 pub(crate) static EMAIL_SERVICES_ERROR_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -882,24 +981,79 @@ impl crate::component::MetadataType for EmailTemplateFolder {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmailTemplateStyle {
     #[default]
-    #[serde(rename = "none")]
     None,
-    #[serde(rename = "freeForm")]
     FreeForm,
-    #[serde(rename = "formalLetter")]
     FormalLetter,
-    #[serde(rename = "promotionRight")]
     PromotionRight,
-    #[serde(rename = "promotionLeft")]
     PromotionLeft,
-    #[serde(rename = "newsletter")]
     Newsletter,
-    #[serde(rename = "products")]
     Products,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmailTemplateStyle {
+    const DECLARED: &'static [&'static str] = &[
+        "none",
+        "freeForm",
+        "formalLetter",
+        "promotionRight",
+        "promotionLeft",
+        "newsletter",
+        "products",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "none" => Some(Self::None),
+            "freeForm" => Some(Self::FreeForm),
+            "formalLetter" => Some(Self::FormalLetter),
+            "promotionRight" => Some(Self::PromotionRight),
+            "promotionLeft" => Some(Self::PromotionLeft),
+            "newsletter" => Some(Self::Newsletter),
+            "products" => Some(Self::Products),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "none",
+            Self::FreeForm => "freeForm",
+            Self::FormalLetter => "formalLetter",
+            Self::PromotionRight => "promotionRight",
+            Self::PromotionLeft => "promotionLeft",
+            Self::Newsletter => "newsletter",
+            Self::Products => "products",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmailTemplateStyle {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmailTemplateStyle {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmailTemplateStyle {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmailTemplateStyle".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmailTemplateStyle").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmailTemplateStyle`].
 pub(crate) static EMAIL_TEMPLATE_STYLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -915,18 +1069,62 @@ pub(crate) static EMAIL_TEMPLATE_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for EmailTemplateStyle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EMAIL_TEMPLATE_STYLE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmailTemplateType {
     #[default]
-    #[serde(rename = "text")]
     Text,
-    #[serde(rename = "html")]
     Html,
-    #[serde(rename = "custom")]
     Custom,
-    #[serde(rename = "visualforce")]
     Visualforce,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmailTemplateType {
+    const DECLARED: &'static [&'static str] = &["text", "html", "custom", "visualforce"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "text" => Some(Self::Text),
+            "html" => Some(Self::Html),
+            "custom" => Some(Self::Custom),
+            "visualforce" => Some(Self::Visualforce),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Text => "text",
+            Self::Html => "html",
+            Self::Custom => "custom",
+            Self::Visualforce => "visualforce",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmailTemplateType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmailTemplateType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmailTemplateType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmailTemplateType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmailTemplateType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmailTemplateType`].
 pub(crate) static EMAIL_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -942,14 +1140,59 @@ pub(crate) static EMAIL_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for EmailTemplateType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EMAIL_TEMPLATE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmailTemplateUiType {
     #[default]
     Aloha,
     SFX,
-    #[serde(rename = "SFX_Sample")]
     SFXSample,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmailTemplateUiType {
+    const DECLARED: &'static [&'static str] = &["Aloha", "SFX", "SFX_Sample"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Aloha" => Some(Self::Aloha),
+            "SFX" => Some(Self::SFX),
+            "SFX_Sample" => Some(Self::SFXSample),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Aloha => "Aloha",
+            Self::SFX => "SFX",
+            Self::SFXSample => "SFX_Sample",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmailTemplateUiType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmailTemplateUiType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmailTemplateUiType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmailTemplateUiType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmailTemplateUiType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmailTemplateUiType`].
 pub(crate) static EMAIL_TEMPLATE_UI_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1201,14 +1444,62 @@ impl crate::descriptor::Described for LetterheadHeaderFooter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LETTERHEAD_HEADER_FOOTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LetterheadHorizontalAlignment {
     #[default]
     None,
     Left,
     Center,
     Right,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LetterheadHorizontalAlignment {
+    const DECLARED: &'static [&'static str] = &["None", "Left", "Center", "Right"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Left" => Some(Self::Left),
+            "Center" => Some(Self::Center),
+            "Right" => Some(Self::Right),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Left => "Left",
+            Self::Center => "Center",
+            Self::Right => "Right",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LetterheadHorizontalAlignment {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LetterheadHorizontalAlignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LetterheadHorizontalAlignment {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LetterheadHorizontalAlignment".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LetterheadHorizontalAlignment").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LetterheadHorizontalAlignment`].
 pub(crate) static LETTERHEAD_HORIZONTAL_ALIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1264,14 +1555,62 @@ pub(crate) static LETTERHEAD_LINE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for LetterheadLine {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LETTERHEAD_LINE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LetterheadVerticalAlignment {
     #[default]
     None,
     Top,
     Middle,
     Bottom,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LetterheadVerticalAlignment {
+    const DECLARED: &'static [&'static str] = &["None", "Top", "Middle", "Bottom"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Top" => Some(Self::Top),
+            "Middle" => Some(Self::Middle),
+            "Bottom" => Some(Self::Bottom),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Top => "Top",
+            Self::Middle => "Middle",
+            Self::Bottom => "Bottom",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LetterheadVerticalAlignment {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LetterheadVerticalAlignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LetterheadVerticalAlignment {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LetterheadVerticalAlignment".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LetterheadVerticalAlignment").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LetterheadVerticalAlignment`].
 pub(crate) static LETTERHEAD_VERTICAL_ALIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -94,27 +94,91 @@ pub(crate) static MAP_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MapExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAP_EXPRESSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum RecommendationConditionOperator {
     #[default]
     EQUALS,
-    #[serde(rename = "GREATER_THAN")]
     GREATERTHAN,
-    #[serde(rename = "GREATER_THAN_OR_EQUAL_TO")]
     GREATERTHANOREQUALTO,
-    #[serde(rename = "LESS_THAN")]
     LESSTHAN,
-    #[serde(rename = "LESS_THAN_OR_EQUAL_TO")]
     LESSTHANOREQUALTO,
-    #[serde(rename = "NOT_EQUALS")]
     NOTEQUALS,
     LIKE,
-    #[serde(rename = "STARTS_WITH")]
     STARTSWITH,
-    #[serde(rename = "ENDS_WITH")]
     ENDSWITH,
     CONTAINS,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for RecommendationConditionOperator {
+    const DECLARED: &'static [&'static str] = &[
+        "EQUALS",
+        "GREATER_THAN",
+        "GREATER_THAN_OR_EQUAL_TO",
+        "LESS_THAN",
+        "LESS_THAN_OR_EQUAL_TO",
+        "NOT_EQUALS",
+        "LIKE",
+        "STARTS_WITH",
+        "ENDS_WITH",
+        "CONTAINS",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "EQUALS" => Some(Self::EQUALS),
+            "GREATER_THAN" => Some(Self::GREATERTHAN),
+            "GREATER_THAN_OR_EQUAL_TO" => Some(Self::GREATERTHANOREQUALTO),
+            "LESS_THAN" => Some(Self::LESSTHAN),
+            "LESS_THAN_OR_EQUAL_TO" => Some(Self::LESSTHANOREQUALTO),
+            "NOT_EQUALS" => Some(Self::NOTEQUALS),
+            "LIKE" => Some(Self::LIKE),
+            "STARTS_WITH" => Some(Self::STARTSWITH),
+            "ENDS_WITH" => Some(Self::ENDSWITH),
+            "CONTAINS" => Some(Self::CONTAINS),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::EQUALS => "EQUALS",
+            Self::GREATERTHAN => "GREATER_THAN",
+            Self::GREATERTHANOREQUALTO => "GREATER_THAN_OR_EQUAL_TO",
+            Self::LESSTHAN => "LESS_THAN",
+            Self::LESSTHANOREQUALTO => "LESS_THAN_OR_EQUAL_TO",
+            Self::NOTEQUALS => "NOT_EQUALS",
+            Self::LIKE => "LIKE",
+            Self::STARTSWITH => "STARTS_WITH",
+            Self::ENDSWITH => "ENDS_WITH",
+            Self::CONTAINS => "CONTAINS",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for RecommendationConditionOperator {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for RecommendationConditionOperator {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for RecommendationConditionOperator {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "RecommendationConditionOperator".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::RecommendationConditionOperator").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`RecommendationConditionOperator`].
 pub(crate) static RECOMMENDATION_CONDITION_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -173,17 +237,69 @@ impl crate::descriptor::Described for RecommendationConditionValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECOMMENDATION_CONDITION_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum RecommendationConditionValueType {
     #[default]
     TEXT,
     NUMBER,
     BOOLEAN,
     DATE,
-    #[serde(rename = "DATE_TIME")]
     DATETIME,
     TIME,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for RecommendationConditionValueType {
+    const DECLARED: &'static [&'static str] =
+        &["TEXT", "NUMBER", "BOOLEAN", "DATE", "DATE_TIME", "TIME"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "TEXT" => Some(Self::TEXT),
+            "NUMBER" => Some(Self::NUMBER),
+            "BOOLEAN" => Some(Self::BOOLEAN),
+            "DATE" => Some(Self::DATE),
+            "DATE_TIME" => Some(Self::DATETIME),
+            "TIME" => Some(Self::TIME),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::TEXT => "TEXT",
+            Self::NUMBER => "NUMBER",
+            Self::BOOLEAN => "BOOLEAN",
+            Self::DATE => "DATE",
+            Self::DATETIME => "DATE_TIME",
+            Self::TIME => "TIME",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for RecommendationConditionValueType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for RecommendationConditionValueType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for RecommendationConditionValueType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "RecommendationConditionValueType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::RecommendationConditionValueType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`RecommendationConditionValueType`].
 pub(crate) static RECOMMENDATION_CONDITION_VALUE_TYPE_DESCRIPTOR:
@@ -2044,12 +2160,56 @@ impl crate::descriptor::Described for StrategyNodeUnionBase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_UNION_BASE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum StrategyReactionType {
     #[default]
     Accepted,
     Rejected,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for StrategyReactionType {
+    const DECLARED: &'static [&'static str] = &["Accepted", "Rejected"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Accepted" => Some(Self::Accepted),
+            "Rejected" => Some(Self::Rejected),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Accepted => "Accepted",
+            Self::Rejected => "Rejected",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for StrategyReactionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for StrategyReactionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for StrategyReactionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "StrategyReactionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::StrategyReactionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`StrategyReactionType`].
 pub(crate) static STRATEGY_REACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -543,8 +543,8 @@ impl crate::component::MetadataType for AuthProvider {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum AuthProviderType {
     #[default]
     Facebook,
@@ -567,6 +567,107 @@ pub enum AuthProviderType {
     MuleSoftAnypointPlatform,
     Confluence3LO,
     CommerceCloudAccountManager,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for AuthProviderType {
+    const DECLARED: &'static [&'static str] = &[
+        "Facebook",
+        "Janrain",
+        "Salesforce",
+        "OpenIdConnect",
+        "MicrosoftACS",
+        "LinkedIn",
+        "Twitter",
+        "Google",
+        "GitHub",
+        "Custom",
+        "Apple",
+        "Evergreen",
+        "Slack",
+        "HubSpot",
+        "Microsoft",
+        "MuleSoft",
+        "Bitbucket",
+        "MuleSoftAnypointPlatform",
+        "Confluence3LO",
+        "CommerceCloudAccountManager",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Facebook" => Some(Self::Facebook),
+            "Janrain" => Some(Self::Janrain),
+            "Salesforce" => Some(Self::Salesforce),
+            "OpenIdConnect" => Some(Self::OpenIdConnect),
+            "MicrosoftACS" => Some(Self::MicrosoftACS),
+            "LinkedIn" => Some(Self::LinkedIn),
+            "Twitter" => Some(Self::Twitter),
+            "Google" => Some(Self::Google),
+            "GitHub" => Some(Self::GitHub),
+            "Custom" => Some(Self::Custom),
+            "Apple" => Some(Self::Apple),
+            "Evergreen" => Some(Self::Evergreen),
+            "Slack" => Some(Self::Slack),
+            "HubSpot" => Some(Self::HubSpot),
+            "Microsoft" => Some(Self::Microsoft),
+            "MuleSoft" => Some(Self::MuleSoft),
+            "Bitbucket" => Some(Self::Bitbucket),
+            "MuleSoftAnypointPlatform" => Some(Self::MuleSoftAnypointPlatform),
+            "Confluence3LO" => Some(Self::Confluence3LO),
+            "CommerceCloudAccountManager" => Some(Self::CommerceCloudAccountManager),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Facebook => "Facebook",
+            Self::Janrain => "Janrain",
+            Self::Salesforce => "Salesforce",
+            Self::OpenIdConnect => "OpenIdConnect",
+            Self::MicrosoftACS => "MicrosoftACS",
+            Self::LinkedIn => "LinkedIn",
+            Self::Twitter => "Twitter",
+            Self::Google => "Google",
+            Self::GitHub => "GitHub",
+            Self::Custom => "Custom",
+            Self::Apple => "Apple",
+            Self::Evergreen => "Evergreen",
+            Self::Slack => "Slack",
+            Self::HubSpot => "HubSpot",
+            Self::Microsoft => "Microsoft",
+            Self::MuleSoft => "MuleSoft",
+            Self::Bitbucket => "Bitbucket",
+            Self::MuleSoftAnypointPlatform => "MuleSoftAnypointPlatform",
+            Self::Confluence3LO => "Confluence3LO",
+            Self::CommerceCloudAccountManager => "CommerceCloudAccountManager",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for AuthProviderType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for AuthProviderType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for AuthProviderType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "AuthProviderType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::AuthProviderType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`AuthProviderType`].
 pub(crate) static AUTH_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -753,12 +854,56 @@ impl crate::component::MetadataType for IdentityResolution {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IdentityVerificationDataSourceType {
     #[default]
     Salesforce,
     External,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for IdentityVerificationDataSourceType {
+    const DECLARED: &'static [&'static str] = &["Salesforce", "External"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Salesforce" => Some(Self::Salesforce),
+            "External" => Some(Self::External),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Salesforce => "Salesforce",
+            Self::External => "External",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IdentityVerificationDataSourceType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IdentityVerificationDataSourceType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IdentityVerificationDataSourceType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IdentityVerificationDataSourceType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::IdentityVerificationDataSourceType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IdentityVerificationDataSourceType`].
 pub(crate) static IDENTITY_VERIFICATION_DATA_SOURCE_TYPE_DESCRIPTOR:
@@ -1220,12 +1365,60 @@ impl crate::component::MetadataType for IdentityVerificationProcFld {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IdentityVerificationProcFldDataSourceType {
     #[default]
     Salesforce,
     External,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for IdentityVerificationProcFldDataSourceType {
+    const DECLARED: &'static [&'static str] = &["Salesforce", "External"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Salesforce" => Some(Self::Salesforce),
+            "External" => Some(Self::External),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Salesforce => "Salesforce",
+            Self::External => "External",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IdentityVerificationProcFldDataSourceType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IdentityVerificationProcFldDataSourceType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IdentityVerificationProcFldDataSourceType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IdentityVerificationProcFldDataSourceType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(
+            module_path!(),
+            "::IdentityVerificationProcFldDataSourceType"
+        )
+        .into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IdentityVerificationProcFldDataSourceType`].
 pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_DATA_SOURCE_TYPE_DESCRIPTOR:
@@ -1242,40 +1435,111 @@ impl crate::descriptor::Described for IdentityVerificationProcFldDataSourceType 
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTITY_VERIFICATION_PROC_FLD_DATA_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IdentityVerificationProcFldFieldDataType {
     #[default]
-    #[serde(rename = "address")]
     Address,
-    #[serde(rename = "checkbox")]
     Checkbox,
-    #[serde(rename = "currency")]
     Currency,
-    #[serde(rename = "dateonly")]
     Dateonly,
-    #[serde(rename = "datetime")]
     Datetime,
-    #[serde(rename = "email")]
     Email,
-    #[serde(rename = "number")]
     Number,
-    #[serde(rename = "percent")]
     Percent,
-    #[serde(rename = "phone")]
     Phone,
-    #[serde(rename = "picklist")]
     Picklist,
-    #[serde(rename = "reference")]
     Reference,
-    #[serde(rename = "text")]
     Text,
-    #[serde(rename = "timeonly")]
     Timeonly,
-    #[serde(rename = "url")]
     Url,
-    #[serde(rename = "other")]
     Other,
+    /// A value that is not one of the declared ones, with its text.
+    Undeclared(String),
+}
+impl crate::open_enum::OpenEnum for IdentityVerificationProcFldFieldDataType {
+    const DECLARED: &'static [&'static str] = &[
+        "address",
+        "checkbox",
+        "currency",
+        "dateonly",
+        "datetime",
+        "email",
+        "number",
+        "percent",
+        "phone",
+        "picklist",
+        "reference",
+        "text",
+        "timeonly",
+        "url",
+        "other",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "address" => Some(Self::Address),
+            "checkbox" => Some(Self::Checkbox),
+            "currency" => Some(Self::Currency),
+            "dateonly" => Some(Self::Dateonly),
+            "datetime" => Some(Self::Datetime),
+            "email" => Some(Self::Email),
+            "number" => Some(Self::Number),
+            "percent" => Some(Self::Percent),
+            "phone" => Some(Self::Phone),
+            "picklist" => Some(Self::Picklist),
+            "reference" => Some(Self::Reference),
+            "text" => Some(Self::Text),
+            "timeonly" => Some(Self::Timeonly),
+            "url" => Some(Self::Url),
+            "other" => Some(Self::Other),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Undeclared(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Address => "address",
+            Self::Checkbox => "checkbox",
+            Self::Currency => "currency",
+            Self::Dateonly => "dateonly",
+            Self::Datetime => "datetime",
+            Self::Email => "email",
+            Self::Number => "number",
+            Self::Percent => "percent",
+            Self::Phone => "phone",
+            Self::Picklist => "picklist",
+            Self::Reference => "reference",
+            Self::Text => "text",
+            Self::Timeonly => "timeonly",
+            Self::Url => "url",
+            Self::Other => "other",
+            Self::Undeclared(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IdentityVerificationProcFldFieldDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IdentityVerificationProcFldFieldDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IdentityVerificationProcFldFieldDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IdentityVerificationProcFldFieldDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::IdentityVerificationProcFldFieldDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IdentityVerificationProcFldFieldDataType`].
 pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_FIELD_DATA_TYPE_DESCRIPTOR:
@@ -1292,22 +1556,75 @@ impl crate::descriptor::Described for IdentityVerificationProcFldFieldDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTITY_VERIFICATION_PROC_FLD_FIELD_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IdentityVerificationProcFldFieldType {
     #[default]
-    #[serde(rename = "requiredVerifier")]
     RequiredVerifier,
-    #[serde(rename = "optionalVerifier")]
     OptionalVerifier,
-    #[serde(rename = "searchField")]
     SearchField,
-    #[serde(rename = "resultField")]
     ResultField,
-    #[serde(rename = "additionalResultField")]
     AdditionalResultField,
-    #[serde(rename = "searchFilter")]
     SearchFilter,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for IdentityVerificationProcFldFieldType {
+    const DECLARED: &'static [&'static str] = &[
+        "requiredVerifier",
+        "optionalVerifier",
+        "searchField",
+        "resultField",
+        "additionalResultField",
+        "searchFilter",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "requiredVerifier" => Some(Self::RequiredVerifier),
+            "optionalVerifier" => Some(Self::OptionalVerifier),
+            "searchField" => Some(Self::SearchField),
+            "resultField" => Some(Self::ResultField),
+            "additionalResultField" => Some(Self::AdditionalResultField),
+            "searchFilter" => Some(Self::SearchFilter),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::RequiredVerifier => "requiredVerifier",
+            Self::OptionalVerifier => "optionalVerifier",
+            Self::SearchField => "searchField",
+            Self::ResultField => "resultField",
+            Self::AdditionalResultField => "additionalResultField",
+            Self::SearchFilter => "searchFilter",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IdentityVerificationProcFldFieldType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IdentityVerificationProcFldFieldType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IdentityVerificationProcFldFieldType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IdentityVerificationProcFldFieldType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::IdentityVerificationProcFldFieldType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IdentityVerificationProcFldFieldType`].
 pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_FIELD_TYPE_DESCRIPTOR:
@@ -1324,14 +1641,56 @@ impl crate::descriptor::Described for IdentityVerificationProcFldFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTITY_VERIFICATION_PROC_FLD_FIELD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IdentityVerificationSearchType {
     #[default]
-    #[serde(rename = "Text-Based")]
     TextBased,
-    #[serde(rename = "Object-Based")]
     ObjectBased,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for IdentityVerificationSearchType {
+    const DECLARED: &'static [&'static str] = &["Text-Based", "Object-Based"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Text-Based" => Some(Self::TextBased),
+            "Object-Based" => Some(Self::ObjectBased),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::TextBased => "Text-Based",
+            Self::ObjectBased => "Object-Based",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IdentityVerificationSearchType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IdentityVerificationSearchType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IdentityVerificationSearchType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IdentityVerificationSearchType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::IdentityVerificationSearchType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IdentityVerificationSearchType`].
 pub(crate) static IDENTITY_VERIFICATION_SEARCH_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1348,13 +1707,59 @@ impl crate::descriptor::Described for IdentityVerificationSearchType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTITY_VERIFICATION_SEARCH_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum MuleSoftControlPlane {
     #[default]
     None,
     US,
     EU,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for MuleSoftControlPlane {
+    const DECLARED: &'static [&'static str] = &["None", "US", "EU"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "US" => Some(Self::US),
+            "EU" => Some(Self::EU),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::US => "US",
+            Self::EU => "EU",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for MuleSoftControlPlane {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for MuleSoftControlPlane {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for MuleSoftControlPlane {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "MuleSoftControlPlane".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::MuleSoftControlPlane").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`MuleSoftControlPlane`].
 pub(crate) static MULE_SOFT_CONTROL_PLANE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1862,12 +2267,56 @@ impl crate::component::MetadataType for OauthTokenExchangeHandler {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SamlIdentityLocationType {
     #[default]
     SubjectNameId,
     Attribute,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SamlIdentityLocationType {
+    const DECLARED: &'static [&'static str] = &["SubjectNameId", "Attribute"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "SubjectNameId" => Some(Self::SubjectNameId),
+            "Attribute" => Some(Self::Attribute),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::SubjectNameId => "SubjectNameId",
+            Self::Attribute => "Attribute",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SamlIdentityLocationType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SamlIdentityLocationType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SamlIdentityLocationType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SamlIdentityLocationType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SamlIdentityLocationType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SamlIdentityLocationType`].
 pub(crate) static SAML_IDENTITY_LOCATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1884,13 +2333,59 @@ impl crate::descriptor::Described for SamlIdentityLocationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SAML_IDENTITY_LOCATION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SamlIdentityType {
     #[default]
     Username,
     FederationId,
     UserId,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SamlIdentityType {
+    const DECLARED: &'static [&'static str] = &["Username", "FederationId", "UserId"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Username" => Some(Self::Username),
+            "FederationId" => Some(Self::FederationId),
+            "UserId" => Some(Self::UserId),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Username => "Username",
+            Self::FederationId => "FederationId",
+            Self::UserId => "UserId",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SamlIdentityType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SamlIdentityType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SamlIdentityType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SamlIdentityType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SamlIdentityType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SamlIdentityType`].
 pub(crate) static SAML_IDENTITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1906,12 +2401,56 @@ pub(crate) static SAML_IDENTITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for SamlIdentityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_IDENTITY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SamlSpSLOBinding {
     #[default]
     RedirectBinding,
     PostBinding,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SamlSpSLOBinding {
+    const DECLARED: &'static [&'static str] = &["RedirectBinding", "PostBinding"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "RedirectBinding" => Some(Self::RedirectBinding),
+            "PostBinding" => Some(Self::PostBinding),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::RedirectBinding => "RedirectBinding",
+            Self::PostBinding => "PostBinding",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SamlSpSLOBinding {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SamlSpSLOBinding {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SamlSpSLOBinding {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SamlSpSLOBinding".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SamlSpSLOBinding").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SamlSpSLOBinding`].
 pub(crate) static SAML_SP_SLO_BINDING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2305,14 +2844,56 @@ impl crate::component::MetadataType for SamlSsoConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SamlType {
     #[default]
-    #[serde(rename = "SAML1_1")]
     SAML11,
-    #[serde(rename = "SAML2_0")]
     SAML20,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SamlType {
+    const DECLARED: &'static [&'static str] = &["SAML1_1", "SAML2_0"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "SAML1_1" => Some(Self::SAML11),
+            "SAML2_0" => Some(Self::SAML20),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::SAML11 => "SAML1_1",
+            Self::SAML20 => "SAML2_0",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SamlType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SamlType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SamlType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SamlType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SamlType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SamlType`].
 pub(crate) static SAML_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

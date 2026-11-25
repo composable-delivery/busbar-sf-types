@@ -149,13 +149,59 @@ impl crate::descriptor::Described for AgentConfigUserAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmbeddedServiceFontSize {
     #[default]
     Small,
     Medium,
     Large,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmbeddedServiceFontSize {
+    const DECLARED: &'static [&'static str] = &["Small", "Medium", "Large"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Small" => Some(Self::Small),
+            "Medium" => Some(Self::Medium),
+            "Large" => Some(Self::Large),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Small => "Small",
+            Self::Medium => "Medium",
+            Self::Large => "Large",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmbeddedServiceFontSize {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceFontSize {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmbeddedServiceFontSize {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmbeddedServiceFontSize".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmbeddedServiceFontSize").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmbeddedServiceFontSize`].
 pub(crate) static EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -525,12 +571,56 @@ impl crate::descriptor::Described for EmbeddedServiceQuickAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmbeddedServiceQuickActionType {
     #[default]
     Prechat,
     OfflineCase,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmbeddedServiceQuickActionType {
+    const DECLARED: &'static [&'static str] = &["Prechat", "OfflineCase"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Prechat" => Some(Self::Prechat),
+            "OfflineCase" => Some(Self::OfflineCase),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Prechat => "Prechat",
+            Self::OfflineCase => "OfflineCase",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmbeddedServiceQuickActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceQuickActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmbeddedServiceQuickActionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmbeddedServiceQuickActionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmbeddedServiceQuickActionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmbeddedServiceQuickActionType`].
 pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -547,13 +637,59 @@ impl crate::descriptor::Described for EmbeddedServiceQuickActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum EmbeddedServiceScenario {
     #[default]
     Sales,
     Service,
     Basic,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for EmbeddedServiceScenario {
+    const DECLARED: &'static [&'static str] = &["Sales", "Service", "Basic"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Sales" => Some(Self::Sales),
+            "Service" => Some(Self::Service),
+            "Basic" => Some(Self::Basic),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Sales => "Sales",
+            Self::Service => "Service",
+            Self::Basic => "Basic",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for EmbeddedServiceScenario {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceScenario {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for EmbeddedServiceScenario {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmbeddedServiceScenario".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::EmbeddedServiceScenario").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`EmbeddedServiceScenario`].
 pub(crate) static EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1638,8 +1774,8 @@ impl crate::descriptor::Described for LiveChatButtonDeployments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LiveChatButtonInviteEndPosition {
     #[default]
     TopLeft,
@@ -1651,6 +1787,74 @@ pub enum LiveChatButtonInviteEndPosition {
     BottomLeft,
     Bottom,
     BottomRight,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LiveChatButtonInviteEndPosition {
+    const DECLARED: &'static [&'static str] = &[
+        "TopLeft",
+        "Top",
+        "TopRight",
+        "Left",
+        "Center",
+        "Right",
+        "BottomLeft",
+        "Bottom",
+        "BottomRight",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "TopLeft" => Some(Self::TopLeft),
+            "Top" => Some(Self::Top),
+            "TopRight" => Some(Self::TopRight),
+            "Left" => Some(Self::Left),
+            "Center" => Some(Self::Center),
+            "Right" => Some(Self::Right),
+            "BottomLeft" => Some(Self::BottomLeft),
+            "Bottom" => Some(Self::Bottom),
+            "BottomRight" => Some(Self::BottomRight),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::TopLeft => "TopLeft",
+            Self::Top => "Top",
+            Self::TopRight => "TopRight",
+            Self::Left => "Left",
+            Self::Center => "Center",
+            Self::Right => "Right",
+            Self::BottomLeft => "BottomLeft",
+            Self::Bottom => "Bottom",
+            Self::BottomRight => "BottomRight",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LiveChatButtonInviteEndPosition {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LiveChatButtonInviteEndPosition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LiveChatButtonInviteEndPosition {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LiveChatButtonInviteEndPosition".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LiveChatButtonInviteEndPosition").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LiveChatButtonInviteEndPosition`].
 pub(crate) static LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR:
@@ -1667,8 +1871,8 @@ impl crate::descriptor::Described for LiveChatButtonInviteEndPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LiveChatButtonInviteStartPosition {
     #[default]
     TopLeft,
@@ -1687,6 +1891,95 @@ pub enum LiveChatButtonInviteStartPosition {
     BottomLeftLeft,
     Left,
     TopLeftLeft,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LiveChatButtonInviteStartPosition {
+    const DECLARED: &'static [&'static str] = &[
+        "TopLeft",
+        "TopLeftTop",
+        "Top",
+        "TopRightTop",
+        "TopRight",
+        "TopRightRight",
+        "Right",
+        "BottomRightRight",
+        "BottomRight",
+        "BottomRightBottom",
+        "Bottom",
+        "BottomLeftBottom",
+        "BottomLeft",
+        "BottomLeftLeft",
+        "Left",
+        "TopLeftLeft",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "TopLeft" => Some(Self::TopLeft),
+            "TopLeftTop" => Some(Self::TopLeftTop),
+            "Top" => Some(Self::Top),
+            "TopRightTop" => Some(Self::TopRightTop),
+            "TopRight" => Some(Self::TopRight),
+            "TopRightRight" => Some(Self::TopRightRight),
+            "Right" => Some(Self::Right),
+            "BottomRightRight" => Some(Self::BottomRightRight),
+            "BottomRight" => Some(Self::BottomRight),
+            "BottomRightBottom" => Some(Self::BottomRightBottom),
+            "Bottom" => Some(Self::Bottom),
+            "BottomLeftBottom" => Some(Self::BottomLeftBottom),
+            "BottomLeft" => Some(Self::BottomLeft),
+            "BottomLeftLeft" => Some(Self::BottomLeftLeft),
+            "Left" => Some(Self::Left),
+            "TopLeftLeft" => Some(Self::TopLeftLeft),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::TopLeft => "TopLeft",
+            Self::TopLeftTop => "TopLeftTop",
+            Self::Top => "Top",
+            Self::TopRightTop => "TopRightTop",
+            Self::TopRight => "TopRight",
+            Self::TopRightRight => "TopRightRight",
+            Self::Right => "Right",
+            Self::BottomRightRight => "BottomRightRight",
+            Self::BottomRight => "BottomRight",
+            Self::BottomRightBottom => "BottomRightBottom",
+            Self::Bottom => "Bottom",
+            Self::BottomLeftBottom => "BottomLeftBottom",
+            Self::BottomLeft => "BottomLeft",
+            Self::BottomLeftLeft => "BottomLeftLeft",
+            Self::Left => "Left",
+            Self::TopLeftLeft => "TopLeftLeft",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LiveChatButtonInviteStartPosition {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LiveChatButtonInviteStartPosition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LiveChatButtonInviteStartPosition {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LiveChatButtonInviteStartPosition".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LiveChatButtonInviteStartPosition").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LiveChatButtonInviteStartPosition`].
 pub(crate) static LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR:
@@ -1703,14 +1996,62 @@ impl crate::descriptor::Described for LiveChatButtonInviteStartPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LiveChatButtonPresentation {
     #[default]
     Slide,
     Fade,
     Appear,
     Custom,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LiveChatButtonPresentation {
+    const DECLARED: &'static [&'static str] = &["Slide", "Fade", "Appear", "Custom"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Slide" => Some(Self::Slide),
+            "Fade" => Some(Self::Fade),
+            "Appear" => Some(Self::Appear),
+            "Custom" => Some(Self::Custom),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Slide => "Slide",
+            Self::Fade => "Fade",
+            Self::Appear => "Appear",
+            Self::Custom => "Custom",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LiveChatButtonPresentation {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LiveChatButtonPresentation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LiveChatButtonPresentation {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LiveChatButtonPresentation".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LiveChatButtonPresentation").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LiveChatButtonPresentation`].
 pub(crate) static LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1727,13 +2068,59 @@ impl crate::descriptor::Described for LiveChatButtonPresentation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LiveChatButtonRoutingType {
     #[default]
     Choice,
     LeastActive,
     MostAvailable,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LiveChatButtonRoutingType {
+    const DECLARED: &'static [&'static str] = &["Choice", "LeastActive", "MostAvailable"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Choice" => Some(Self::Choice),
+            "LeastActive" => Some(Self::LeastActive),
+            "MostAvailable" => Some(Self::MostAvailable),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Choice => "Choice",
+            Self::LeastActive => "LeastActive",
+            Self::MostAvailable => "MostAvailable",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LiveChatButtonRoutingType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LiveChatButtonRoutingType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LiveChatButtonRoutingType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LiveChatButtonRoutingType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LiveChatButtonRoutingType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LiveChatButtonRoutingType`].
 pub(crate) static LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1777,12 +2164,56 @@ impl crate::descriptor::Described for LiveChatButtonSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LiveChatButtonType {
     #[default]
     Standard,
     Invite,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LiveChatButtonType {
+    const DECLARED: &'static [&'static str] = &["Standard", "Invite"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Standard" => Some(Self::Standard),
+            "Invite" => Some(Self::Invite),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Standard => "Standard",
+            Self::Invite => "Invite",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LiveChatButtonType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LiveChatButtonType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LiveChatButtonType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LiveChatButtonType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LiveChatButtonType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LiveChatButtonType`].
 pub(crate) static LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2045,13 +2476,59 @@ impl crate::descriptor::Described for SupervisorAgentConfigSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SupervisorAgentStatusFilter {
     #[default]
     Online,
     Away,
     Offline,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SupervisorAgentStatusFilter {
+    const DECLARED: &'static [&'static str] = &["Online", "Away", "Offline"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Online" => Some(Self::Online),
+            "Away" => Some(Self::Away),
+            "Offline" => Some(Self::Offline),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Online => "Online",
+            Self::Away => "Away",
+            Self::Offline => "Offline",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SupervisorAgentStatusFilter {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SupervisorAgentStatusFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SupervisorAgentStatusFilter {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SupervisorAgentStatusFilter".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SupervisorAgentStatusFilter").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SupervisorAgentStatusFilter`].
 pub(crate) static SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =

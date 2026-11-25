@@ -130,8 +130,8 @@ pub(crate) static DEPLOY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for DeployOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_OPTIONS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum TestLevel {
     #[default]
     NoTestRun,
@@ -139,6 +139,62 @@ pub enum TestLevel {
     RunLocalTests,
     RunAllTestsInOrg,
     RunRelevantTests,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for TestLevel {
+    const DECLARED: &'static [&'static str] = &[
+        "NoTestRun",
+        "RunSpecifiedTests",
+        "RunLocalTests",
+        "RunAllTestsInOrg",
+        "RunRelevantTests",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "NoTestRun" => Some(Self::NoTestRun),
+            "RunSpecifiedTests" => Some(Self::RunSpecifiedTests),
+            "RunLocalTests" => Some(Self::RunLocalTests),
+            "RunAllTestsInOrg" => Some(Self::RunAllTestsInOrg),
+            "RunRelevantTests" => Some(Self::RunRelevantTests),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::NoTestRun => "NoTestRun",
+            Self::RunSpecifiedTests => "RunSpecifiedTests",
+            Self::RunLocalTests => "RunLocalTests",
+            Self::RunAllTestsInOrg => "RunAllTestsInOrg",
+            Self::RunRelevantTests => "RunRelevantTests",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for TestLevel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for TestLevel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for TestLevel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "TestLevel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::TestLevel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`TestLevel`].
 pub(crate) static TEST_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =

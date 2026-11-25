@@ -117,13 +117,59 @@ impl crate::descriptor::Described for AccountSharingRuleSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum CategoryGroupVisibility {
     #[default]
     ALL,
     NONE,
     CUSTOM,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for CategoryGroupVisibility {
+    const DECLARED: &'static [&'static str] = &["ALL", "NONE", "CUSTOM"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ALL" => Some(Self::ALL),
+            "NONE" => Some(Self::NONE),
+            "CUSTOM" => Some(Self::CUSTOM),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ALL => "ALL",
+            Self::NONE => "NONE",
+            Self::CUSTOM => "CUSTOM",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for CategoryGroupVisibility {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for CategoryGroupVisibility {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for CategoryGroupVisibility {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "CategoryGroupVisibility".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::CategoryGroupVisibility").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`CategoryGroupVisibility`].
 pub(crate) static CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -457,11 +503,53 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for LoginFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOGIN_FLOW_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoginFlowType {
     #[default]
     UI,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoginFlowType {
+    const DECLARED: &'static [&'static str] = &["UI"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "UI" => Some(Self::UI),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::UI => "UI",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoginFlowType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoginFlowType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoginFlowType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoginFlowType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoginFlowType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoginFlowType`].
 pub(crate) static LOGIN_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2210,13 +2298,59 @@ impl crate::descriptor::Described for PermissionSetTabSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PERMISSION_SET_TAB_SETTING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PermissionSetTabVisibility {
     #[default]
     None,
     Available,
     Visible,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PermissionSetTabVisibility {
+    const DECLARED: &'static [&'static str] = &["None", "Available", "Visible"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Available" => Some(Self::Available),
+            "Visible" => Some(Self::Visible),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Available => "Available",
+            Self::Visible => "Visible",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PermissionSetTabVisibility {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PermissionSetTabVisibility {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PermissionSetTabVisibility {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PermissionSetTabVisibility".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PermissionSetTabVisibility").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PermissionSetTabVisibility`].
 pub(crate) static PERMISSION_SET_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3995,12 +4129,56 @@ impl crate::descriptor::Described for ProfileUserPermission {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_USER_PERMISSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PsldComponentAccess {
     #[default]
     None,
     Namespace,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PsldComponentAccess {
+    const DECLARED: &'static [&'static str] = &["None", "Namespace"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Namespace" => Some(Self::Namespace),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Namespace => "Namespace",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PsldComponentAccess {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PsldComponentAccess {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PsldComponentAccess {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PsldComponentAccess".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PsldComponentAccess").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PsldComponentAccess`].
 pub(crate) static PSLD_COMPONENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5084,13 +5262,59 @@ impl crate::component::MetadataType for SharingTerritoryRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum TabVisibility {
     #[default]
     Hidden,
     DefaultOff,
     DefaultOn,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for TabVisibility {
+    const DECLARED: &'static [&'static str] = &["Hidden", "DefaultOff", "DefaultOn"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Hidden" => Some(Self::Hidden),
+            "DefaultOff" => Some(Self::DefaultOff),
+            "DefaultOn" => Some(Self::DefaultOn),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Hidden => "Hidden",
+            Self::DefaultOff => "DefaultOff",
+            Self::DefaultOn => "DefaultOn",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for TabVisibility {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for TabVisibility {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for TabVisibility {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "TabVisibility".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::TabVisibility").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`TabVisibility`].
 pub(crate) static TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5106,12 +5330,56 @@ pub(crate) static TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for TabVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TAB_VISIBILITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum UiLoginFlowType {
     #[default]
     VisualWorkflow,
     VisualForce,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for UiLoginFlowType {
+    const DECLARED: &'static [&'static str] = &["VisualWorkflow", "VisualForce"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "VisualWorkflow" => Some(Self::VisualWorkflow),
+            "VisualForce" => Some(Self::VisualForce),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::VisualWorkflow => "VisualWorkflow",
+            Self::VisualForce => "VisualForce",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for UiLoginFlowType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for UiLoginFlowType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for UiLoginFlowType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "UiLoginFlowType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::UiLoginFlowType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`UiLoginFlowType`].
 pub(crate) static UI_LOGIN_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

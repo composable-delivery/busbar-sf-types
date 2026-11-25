@@ -150,13 +150,59 @@ impl crate::component::WithContent for ContentAsset {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ContentAssetAccess {
     #[default]
     VIEWER,
     COLLABORATOR,
     INFERRED,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ContentAssetAccess {
+    const DECLARED: &'static [&'static str] = &["VIEWER", "COLLABORATOR", "INFERRED"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "VIEWER" => Some(Self::VIEWER),
+            "COLLABORATOR" => Some(Self::COLLABORATOR),
+            "INFERRED" => Some(Self::INFERRED),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::VIEWER => "VIEWER",
+            Self::COLLABORATOR => "COLLABORATOR",
+            Self::INFERRED => "INFERRED",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ContentAssetAccess {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ContentAssetAccess {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ContentAssetAccess {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ContentAssetAccess".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ContentAssetAccess").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ContentAssetAccess`].
 pub(crate) static CONTENT_ASSET_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -172,12 +218,56 @@ pub(crate) static CONTENT_ASSET_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ContentAssetAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_ASSET_ACCESS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ContentAssetFormat {
     #[default]
     Original,
     ZippedVersions,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ContentAssetFormat {
+    const DECLARED: &'static [&'static str] = &["Original", "ZippedVersions"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Original" => Some(Self::Original),
+            "ZippedVersions" => Some(Self::ZippedVersions),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Original => "Original",
+            Self::ZippedVersions => "ZippedVersions",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ContentAssetFormat {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ContentAssetFormat {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ContentAssetFormat {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ContentAssetFormat".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ContentAssetFormat").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ContentAssetFormat`].
 pub(crate) static CONTENT_ASSET_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -992,12 +1082,56 @@ impl crate::component::MetadataType for DocProcDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DocProcDefinitionType {
     #[default]
     DataExtraction,
     Classification,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DocProcDefinitionType {
+    const DECLARED: &'static [&'static str] = &["DataExtraction", "Classification"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "DataExtraction" => Some(Self::DataExtraction),
+            "Classification" => Some(Self::Classification),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::DataExtraction => "DataExtraction",
+            Self::Classification => "Classification",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DocProcDefinitionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DocProcDefinitionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DocProcDefinitionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DocProcDefinitionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DocProcDefinitionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DocProcDefinitionType`].
 pub(crate) static DOC_PROC_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1110,13 +1244,59 @@ impl crate::descriptor::Described for DocProcDefinitionVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DOC_PROC_DEFINITION_VER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DocProcDefinitionVerStatus {
     #[default]
     Draft,
     Active,
     Inactive,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DocProcDefinitionVerStatus {
+    const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Draft" => Some(Self::Draft),
+            "Active" => Some(Self::Active),
+            "Inactive" => Some(Self::Inactive),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Draft => "Draft",
+            Self::Active => "Active",
+            Self::Inactive => "Inactive",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DocProcDefinitionVerStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DocProcDefinitionVerStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DocProcDefinitionVerStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DocProcDefinitionVerStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DocProcDefinitionVerStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DocProcDefinitionVerStatus`].
 pub(crate) static DOC_PROC_DEFINITION_VER_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1349,14 +1529,62 @@ impl crate::component::MetadataType for DocumentFolder {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum WsPermType {
     #[default]
     Admin,
     Author,
     Viewer,
     Custom,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for WsPermType {
+    const DECLARED: &'static [&'static str] = &["Admin", "Author", "Viewer", "Custom"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Admin" => Some(Self::Admin),
+            "Author" => Some(Self::Author),
+            "Viewer" => Some(Self::Viewer),
+            "Custom" => Some(Self::Custom),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Admin => "Admin",
+            Self::Author => "Author",
+            Self::Viewer => "Viewer",
+            Self::Custom => "Custom",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for WsPermType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for WsPermType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for WsPermType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "WsPermType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::WsPermType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`WsPermType`].
 pub(crate) static WS_PERM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

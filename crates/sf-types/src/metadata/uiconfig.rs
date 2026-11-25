@@ -415,12 +415,56 @@ impl crate::descriptor::Described for DynUiCardEvntActionDtasrc {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardActionOpenIn {
     #[default]
     Current,
     NewWindow,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardActionOpenIn {
+    const DECLARED: &'static [&'static str] = &["Current", "NewWindow"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Current" => Some(Self::Current),
+            "NewWindow" => Some(Self::NewWindow),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Current => "Current",
+            Self::NewWindow => "NewWindow",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardActionOpenIn {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardActionOpenIn {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardActionOpenIn {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardActionOpenIn".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardActionOpenIn").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardActionOpenIn`].
 pub(crate) static DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -437,13 +481,59 @@ impl crate::descriptor::Described for DynamicUiCardActionOpenIn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardActionType {
     #[default]
     Event,
     Data,
     CardAction,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardActionType {
+    const DECLARED: &'static [&'static str] = &["Event", "Data", "CardAction"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Event" => Some(Self::Event),
+            "Data" => Some(Self::Data),
+            "CardAction" => Some(Self::CardAction),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Event => "Event",
+            Self::Data => "Data",
+            Self::CardAction => "CardAction",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardActionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardActionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardActionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardActionType`].
 pub(crate) static DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -460,8 +550,8 @@ impl crate::descriptor::Described for DynamicUiCardActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardBaseElementType {
     #[default]
     Block,
@@ -493,6 +583,134 @@ pub enum DynamicUiCardBaseElementType {
     LiveDataTable,
     LiveMenu,
     LiveImg,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardBaseElementType {
+    const DECLARED: &'static [&'static str] = &[
+        "Block",
+        "Toggle",
+        "Radio",
+        "MultiSelect",
+        "DataTable",
+        "Chart",
+        "Menu",
+        "Image",
+        "Icon",
+        "TextBlock",
+        "Action",
+        "State",
+        "OutputField",
+        "CustomLwc",
+        "ChildCardPreview",
+        "FlexLiveFilter",
+        "FlexLivePills",
+        "FlexLiveChart",
+        "BaseInputElement",
+        "RichText",
+        "LiveButton",
+        "LiveTreeGrid",
+        "LiveSlider",
+        "LiveOutputField",
+        "LiveRichText",
+        "LiveIcon",
+        "LiveDataTable",
+        "LiveMenu",
+        "LiveImg",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Block" => Some(Self::Block),
+            "Toggle" => Some(Self::Toggle),
+            "Radio" => Some(Self::Radio),
+            "MultiSelect" => Some(Self::MultiSelect),
+            "DataTable" => Some(Self::DataTable),
+            "Chart" => Some(Self::Chart),
+            "Menu" => Some(Self::Menu),
+            "Image" => Some(Self::Image),
+            "Icon" => Some(Self::Icon),
+            "TextBlock" => Some(Self::TextBlock),
+            "Action" => Some(Self::Action),
+            "State" => Some(Self::State),
+            "OutputField" => Some(Self::OutputField),
+            "CustomLwc" => Some(Self::CustomLwc),
+            "ChildCardPreview" => Some(Self::ChildCardPreview),
+            "FlexLiveFilter" => Some(Self::FlexLiveFilter),
+            "FlexLivePills" => Some(Self::FlexLivePills),
+            "FlexLiveChart" => Some(Self::FlexLiveChart),
+            "BaseInputElement" => Some(Self::BaseInputElement),
+            "RichText" => Some(Self::RichText),
+            "LiveButton" => Some(Self::LiveButton),
+            "LiveTreeGrid" => Some(Self::LiveTreeGrid),
+            "LiveSlider" => Some(Self::LiveSlider),
+            "LiveOutputField" => Some(Self::LiveOutputField),
+            "LiveRichText" => Some(Self::LiveRichText),
+            "LiveIcon" => Some(Self::LiveIcon),
+            "LiveDataTable" => Some(Self::LiveDataTable),
+            "LiveMenu" => Some(Self::LiveMenu),
+            "LiveImg" => Some(Self::LiveImg),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Block => "Block",
+            Self::Toggle => "Toggle",
+            Self::Radio => "Radio",
+            Self::MultiSelect => "MultiSelect",
+            Self::DataTable => "DataTable",
+            Self::Chart => "Chart",
+            Self::Menu => "Menu",
+            Self::Image => "Image",
+            Self::Icon => "Icon",
+            Self::TextBlock => "TextBlock",
+            Self::Action => "Action",
+            Self::State => "State",
+            Self::OutputField => "OutputField",
+            Self::CustomLwc => "CustomLwc",
+            Self::ChildCardPreview => "ChildCardPreview",
+            Self::FlexLiveFilter => "FlexLiveFilter",
+            Self::FlexLivePills => "FlexLivePills",
+            Self::FlexLiveChart => "FlexLiveChart",
+            Self::BaseInputElement => "BaseInputElement",
+            Self::RichText => "RichText",
+            Self::LiveButton => "LiveButton",
+            Self::LiveTreeGrid => "LiveTreeGrid",
+            Self::LiveSlider => "LiveSlider",
+            Self::LiveOutputField => "LiveOutputField",
+            Self::LiveRichText => "LiveRichText",
+            Self::LiveIcon => "LiveIcon",
+            Self::LiveDataTable => "LiveDataTable",
+            Self::LiveMenu => "LiveMenu",
+            Self::LiveImg => "LiveImg",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardBaseElementType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardBaseElementType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardBaseElementType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardBaseElementType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardBaseElementType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardBaseElementType`].
 pub(crate) static DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -581,14 +799,62 @@ impl crate::descriptor::Described for DynamicUiCardDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardDatasourceType {
     #[default]
     IDS,
     CardLoadApi,
     Custom,
     None,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardDatasourceType {
+    const DECLARED: &'static [&'static str] = &["IDS", "CardLoadApi", "Custom", "None"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "IDS" => Some(Self::IDS),
+            "CardLoadApi" => Some(Self::CardLoadApi),
+            "Custom" => Some(Self::Custom),
+            "None" => Some(Self::None),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::IDS => "IDS",
+            Self::CardLoadApi => "CardLoadApi",
+            Self::Custom => "Custom",
+            Self::None => "None",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardDatasourceType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardDatasourceType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardDatasourceType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardDatasourceType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardDatasourceType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardDatasourceType`].
 pub(crate) static DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -951,18 +1217,62 @@ impl crate::descriptor::Described for DynamicUiCardEventDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardEventType {
     #[default]
-    #[serde(rename = "pubsub")]
     Pubsub,
-    #[serde(rename = "custom")]
     Custom,
-    #[serde(rename = "load")]
     Load,
-    #[serde(rename = "event")]
     Event,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardEventType {
+    const DECLARED: &'static [&'static str] = &["pubsub", "custom", "load", "event"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "pubsub" => Some(Self::Pubsub),
+            "custom" => Some(Self::Custom),
+            "load" => Some(Self::Load),
+            "event" => Some(Self::Event),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Pubsub => "pubsub",
+            Self::Custom => "custom",
+            Self::Load => "load",
+            Self::Event => "event",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardEventType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardEventType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardEventType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardEventType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardEventType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardEventType`].
 pub(crate) static DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -979,16 +1289,59 @@ impl crate::descriptor::Described for DynamicUiCardEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardSelectableMode {
     #[default]
-    #[serde(rename = "none")]
     None,
-    #[serde(rename = "single")]
     Single,
-    #[serde(rename = "multi")]
     Multi,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardSelectableMode {
+    const DECLARED: &'static [&'static str] = &["none", "single", "multi"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "none" => Some(Self::None),
+            "single" => Some(Self::Single),
+            "multi" => Some(Self::Multi),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "none",
+            Self::Single => "single",
+            Self::Multi => "multi",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardSelectableMode {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardSelectableMode {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardSelectableMode {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardSelectableMode".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardSelectableMode").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardSelectableMode`].
 pub(crate) static DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1034,22 +1387,75 @@ impl crate::descriptor::Described for DynamicUiCardTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_TARGET_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardTargetType {
     #[default]
-    #[serde(rename = "lightning__HomePage")]
     LightningHomePage,
-    #[serde(rename = "lightning__AppPage")]
     LightningAppPage,
-    #[serde(rename = "lightning__RecordPage")]
     LightningRecordPage,
-    #[serde(rename = "lightningCommunity__Default")]
     LightningCommunityDefault,
-    #[serde(rename = "lightningCommunity__Page")]
     LightningCommunityPage,
-    #[serde(rename = "lightning__CCShellPage")]
     LightningCCShellPage,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardTargetType {
+    const DECLARED: &'static [&'static str] = &[
+        "lightning__HomePage",
+        "lightning__AppPage",
+        "lightning__RecordPage",
+        "lightningCommunity__Default",
+        "lightningCommunity__Page",
+        "lightning__CCShellPage",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "lightning__HomePage" => Some(Self::LightningHomePage),
+            "lightning__AppPage" => Some(Self::LightningAppPage),
+            "lightning__RecordPage" => Some(Self::LightningRecordPage),
+            "lightningCommunity__Default" => Some(Self::LightningCommunityDefault),
+            "lightningCommunity__Page" => Some(Self::LightningCommunityPage),
+            "lightning__CCShellPage" => Some(Self::LightningCCShellPage),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::LightningHomePage => "lightning__HomePage",
+            Self::LightningAppPage => "lightning__AppPage",
+            Self::LightningRecordPage => "lightning__RecordPage",
+            Self::LightningCommunityDefault => "lightningCommunity__Default",
+            Self::LightningCommunityPage => "lightningCommunity__Page",
+            Self::LightningCCShellPage => "lightning__CCShellPage",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardTargetType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardTargetType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardTargetType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardTargetType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardTargetType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardTargetType`].
 pub(crate) static DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1066,11 +1472,53 @@ impl crate::descriptor::Described for DynamicUiCardTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum DynamicUiCardType {
     #[default]
     LiveCard,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for DynamicUiCardType {
+    const DECLARED: &'static [&'static str] = &["LiveCard"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "LiveCard" => Some(Self::LiveCard),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::LiveCard => "LiveCard",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for DynamicUiCardType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DynamicUiCardType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DynamicUiCardType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DynamicUiCardType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`DynamicUiCardType`].
 pub(crate) static DYNAMIC_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1592,11 +2040,53 @@ impl crate::descriptor::Described for DynamicUiCardVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_VERSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum FormatType {
     #[default]
     ICON,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for FormatType {
+    const DECLARED: &'static [&'static str] = &["ICON"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ICON" => Some(Self::ICON),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ICON => "ICON",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for FormatType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for FormatType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for FormatType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "FormatType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::FormatType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`FormatType`].
 pub(crate) static FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

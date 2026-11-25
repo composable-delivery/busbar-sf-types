@@ -218,13 +218,56 @@ impl crate::component::MetadataType for BusinessProcessGroup {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpFeedbackCollType {
     #[default]
     SURVEY,
-    #[serde(rename = "PHONE_CALL")]
     PHONECALL,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpFeedbackCollType {
+    const DECLARED: &'static [&'static str] = &["SURVEY", "PHONE_CALL"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "SURVEY" => Some(Self::SURVEY),
+            "PHONE_CALL" => Some(Self::PHONECALL),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::SURVEY => "SURVEY",
+            Self::PHONECALL => "PHONE_CALL",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpFeedbackCollType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpFeedbackCollType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpFeedbackCollType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpFeedbackCollType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpFeedbackCollType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpFeedbackCollType`].
 pub(crate) static EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -241,8 +284,8 @@ impl crate::descriptor::Described for ExpFeedbackCollType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum SurveyQuestionType {
     #[default]
     MultiChoice,
@@ -265,6 +308,107 @@ pub enum SurveyQuestionType {
     ShortText,
     Attachment,
     Matrix,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for SurveyQuestionType {
+    const DECLARED: &'static [&'static str] = &[
+        "MultiChoice",
+        "RadioButton",
+        "FreeText",
+        "Date",
+        "Rating",
+        "CSAT",
+        "Slider",
+        "Picklist",
+        "NPS",
+        "StackRank",
+        "Currency",
+        "Number",
+        "DateTime",
+        "Toggle",
+        "MultiSelectPicklist",
+        "Image",
+        "Boolean",
+        "ShortText",
+        "Attachment",
+        "Matrix",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "MultiChoice" => Some(Self::MultiChoice),
+            "RadioButton" => Some(Self::RadioButton),
+            "FreeText" => Some(Self::FreeText),
+            "Date" => Some(Self::Date),
+            "Rating" => Some(Self::Rating),
+            "CSAT" => Some(Self::CSAT),
+            "Slider" => Some(Self::Slider),
+            "Picklist" => Some(Self::Picklist),
+            "NPS" => Some(Self::NPS),
+            "StackRank" => Some(Self::StackRank),
+            "Currency" => Some(Self::Currency),
+            "Number" => Some(Self::Number),
+            "DateTime" => Some(Self::DateTime),
+            "Toggle" => Some(Self::Toggle),
+            "MultiSelectPicklist" => Some(Self::MultiSelectPicklist),
+            "Image" => Some(Self::Image),
+            "Boolean" => Some(Self::Boolean),
+            "ShortText" => Some(Self::ShortText),
+            "Attachment" => Some(Self::Attachment),
+            "Matrix" => Some(Self::Matrix),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::MultiChoice => "MultiChoice",
+            Self::RadioButton => "RadioButton",
+            Self::FreeText => "FreeText",
+            Self::Date => "Date",
+            Self::Rating => "Rating",
+            Self::CSAT => "CSAT",
+            Self::Slider => "Slider",
+            Self::Picklist => "Picklist",
+            Self::NPS => "NPS",
+            Self::StackRank => "StackRank",
+            Self::Currency => "Currency",
+            Self::Number => "Number",
+            Self::DateTime => "DateTime",
+            Self::Toggle => "Toggle",
+            Self::MultiSelectPicklist => "MultiSelectPicklist",
+            Self::Image => "Image",
+            Self::Boolean => "Boolean",
+            Self::ShortText => "ShortText",
+            Self::Attachment => "Attachment",
+            Self::Matrix => "Matrix",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for SurveyQuestionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SurveyQuestionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SurveyQuestionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SurveyQuestionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SurveyQuestionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`SurveyQuestionType`].
 pub(crate) static SURVEY_QUESTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

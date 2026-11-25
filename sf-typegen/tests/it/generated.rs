@@ -673,15 +673,14 @@ impl Generated {
             .collect()
     }
 
-    /// The variants of the one generated enum named `name` as (Rust name, the name its
-    /// `#[serde(rename = "…")]` gives, if any), in declaration order.
-    pub fn enum_variants(&self, name: &str) -> Vec<(String, Option<String>)> {
-        let found: Vec<&syn::ItemEnum> = self
+    /// The one generated enum named `name`, with the file that defines it.
+    fn enum_named(&self, name: &str) -> (&File, &syn::ItemEnum) {
+        let found: Vec<(&File, &syn::ItemEnum)> = self
             .modules
             .values()
             .flat_map(|file| {
-                file.items.iter().filter_map(|item| match item {
-                    Item::Enum(e) if e.ident == name => Some(e),
+                file.items.iter().filter_map(move |item| match item {
+                    Item::Enum(e) if e.ident == name => Some((file, e)),
                     _ => None,
                 })
             })
@@ -689,9 +688,65 @@ impl Generated {
         let [one] = found.as_slice() else {
             panic!("{} generated enums are named {name}", found.len());
         };
-        one.variants
+        *one
+    }
+
+    /// The declared variants of the one generated enum named `name` as (Rust name, its wire
+    /// text when that differs from the Rust name), in declaration order.
+    ///
+    /// The wire texts are the enum's `OpenEnum::DECLARED`, one for each unit variant in the
+    /// same order; the catch-all variant, which holds a field, is not listed.
+    pub fn enum_variants(&self, name: &str) -> Vec<(String, Option<String>)> {
+        let (file, item) = self.enum_named(name);
+        let units: Vec<String> = item
+            .variants
             .iter()
-            .map(|v| (unraw(&v.ident), serde_rename(&v.attrs)))
+            .filter(|v| matches!(v.fields, syn::Fields::Unit))
+            .map(|v| unraw(&v.ident))
+            .collect();
+        let wires = declared_wires(file, name);
+        assert_eq!(
+            units.len(),
+            wires.len(),
+            "{name}: one DECLARED text for each unit variant"
+        );
+        units
+            .into_iter()
+            .zip(wires)
+            .map(|(rust, wire)| {
+                let differs = (rust != wire).then_some(wire);
+                (rust, differs)
+            })
+            .collect()
+    }
+
+    /// The variants of the one generated enum named `name` that hold fields, by Rust name: the
+    /// catch-all variant.
+    pub fn enum_field_variants(&self, name: &str) -> Vec<String> {
+        self.enum_named(name)
+            .1
+            .variants
+            .iter()
+            .filter(|v| !matches!(v.fields, syn::Fields::Unit))
+            .map(|v| unraw(&v.ident))
+            .collect()
+    }
+
+    /// The attributes of the one generated enum named `name`, each as its path, such as
+    /// `derive` or `non_exhaustive`.
+    pub fn enum_attribute_paths(&self, name: &str) -> Vec<String> {
+        self.enum_named(name)
+            .1
+            .attrs
+            .iter()
+            .map(|attr| {
+                attr.path()
+                    .segments
+                    .iter()
+                    .map(|s| s.ident.to_string())
+                    .collect::<Vec<_>>()
+                    .join("::")
+            })
             .collect()
     }
 
@@ -898,6 +953,51 @@ impl Generated {
     fn item_at(&self, path: &str) -> Option<(&str, &Item)> {
         item_at(&self.modules, path)
     }
+}
+
+/// The texts of `const DECLARED: &[&str] = &[…]` in the `OpenEnum` implementation of the enum
+/// named `name` in `file`.
+fn declared_wires(file: &File, name: &str) -> Vec<String> {
+    let implementation = file
+        .items
+        .iter()
+        .find_map(|item| match item {
+            Item::Impl(i)
+                if i.trait_.as_ref().is_some_and(|(path, _)| {
+                    path.segments.last().is_some_and(|s| s.ident == "OpenEnum")
+                }) && matches!(&*i.self_ty, Type::Path(p)
+                    if p.path.segments.last().is_some_and(|s| s.ident == name)) =>
+            {
+                Some(i)
+            }
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no OpenEnum implementation for {name}"));
+    let value = implementation
+        .items
+        .iter()
+        .find_map(|item| match item {
+            syn::ImplItem::Const(c) if c.ident == "DECLARED" => Some(&c.expr),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no DECLARED in the OpenEnum implementation for {name}"));
+    let Expr::Reference(reference) = value else {
+        panic!("{name}: DECLARED is not a reference to an array");
+    };
+    let Expr::Array(array) = &*reference.expr else {
+        panic!("{name}: DECLARED is not a reference to an array");
+    };
+    array
+        .elems
+        .iter()
+        .map(|element| match element {
+            Expr::Lit(syn::ExprLit {
+                lit: syn::Lit::Str(text),
+                ..
+            }) => text.value(),
+            other => panic!("{name}: a DECLARED item is not a string literal: {other:?}"),
+        })
+        .collect()
 }
 
 /// The value of `rename = "…"` in a `#[serde(…)]` attribute, if any.

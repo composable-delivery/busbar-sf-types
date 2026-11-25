@@ -5,7 +5,7 @@ use busbar_sf_types::descriptor::{UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN}
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, DynComponent, ParseComponentError,
 };
-use busbar_sf_types::metadata::apex::ApexClass;
+use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
 use busbar_sf_types::metadata::objects::CustomFieldTranslation;
 use busbar_sf_types::settings::org_settings::AccountSettings;
 
@@ -89,8 +89,18 @@ fn a_document_that_is_not_xml_is_an_xml_error() {
 }
 
 #[test]
-fn an_invalid_enum_value_is_an_xml_error() {
+fn an_undeclared_enum_value_is_kept_and_an_empty_one_is_an_xml_error() {
     let xml = apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>");
+    let component = parse_component("ApexClass", &xml).expect("an undeclared value is kept");
+    let class = component
+        .as_any()
+        .downcast_ref::<ApexClass>()
+        .expect("an ApexClass");
+    assert_eq!(
+        class.status,
+        ApexCodeUnitStatus::Other("Sleeping".to_owned())
+    );
+    let xml = apex_class("").replace("<status>Active</status>", "<status></status>");
     assert!(matches!(
         error(parse_component("ApexClass", &xml)),
         ParseComponentError::Xml(_)

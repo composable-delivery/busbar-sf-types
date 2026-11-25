@@ -580,12 +580,56 @@ impl crate::component::MetadataType for MobileSecurityAssignment {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum MobileSecurityCertPinType {
     #[default]
     AuthServer,
     Resource,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for MobileSecurityCertPinType {
+    const DECLARED: &'static [&'static str] = &["AuthServer", "Resource"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "AuthServer" => Some(Self::AuthServer),
+            "Resource" => Some(Self::Resource),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::AuthServer => "AuthServer",
+            Self::Resource => "Resource",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for MobileSecurityCertPinType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for MobileSecurityCertPinType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for MobileSecurityCertPinType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "MobileSecurityCertPinType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::MobileSecurityCertPinType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`MobileSecurityCertPinType`].
 pub(crate) static MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -602,13 +646,56 @@ impl crate::descriptor::Described for MobileSecurityCertPinType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum MobileSecurityMobilePlatform {
     #[default]
     Android,
-    #[serde(rename = "iOS")]
     IOS,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for MobileSecurityMobilePlatform {
+    const DECLARED: &'static [&'static str] = &["Android", "iOS"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Android" => Some(Self::Android),
+            "iOS" => Some(Self::IOS),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Android => "Android",
+            Self::IOS => "iOS",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for MobileSecurityMobilePlatform {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for MobileSecurityMobilePlatform {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for MobileSecurityMobilePlatform {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "MobileSecurityMobilePlatform".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::MobileSecurityMobilePlatform").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`MobileSecurityMobilePlatform`].
 pub(crate) static MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -792,13 +879,59 @@ impl crate::component::MetadataType for MobileSecurityPolicy {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum MobileSecurityPolicyRuleValueType {
     #[default]
     Boolean,
     Text,
     TextList,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for MobileSecurityPolicyRuleValueType {
+    const DECLARED: &'static [&'static str] = &["Boolean", "Text", "TextList"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Boolean" => Some(Self::Boolean),
+            "Text" => Some(Self::Text),
+            "TextList" => Some(Self::TextList),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Boolean => "Boolean",
+            Self::Text => "Text",
+            Self::TextList => "TextList",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for MobileSecurityPolicyRuleValueType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for MobileSecurityPolicyRuleValueType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for MobileSecurityPolicyRuleValueType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "MobileSecurityPolicyRuleValueType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::MobileSecurityPolicyRuleValueType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`MobileSecurityPolicyRuleValueType`].
 pub(crate) static MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR:
@@ -815,14 +948,62 @@ impl crate::descriptor::Described for MobileSecurityPolicyRuleValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum MobileSecurityPolicySeverityLevel {
     #[default]
     Warn,
     Error,
     Critical,
     Info,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for MobileSecurityPolicySeverityLevel {
+    const DECLARED: &'static [&'static str] = &["Warn", "Error", "Critical", "Info"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Warn" => Some(Self::Warn),
+            "Error" => Some(Self::Error),
+            "Critical" => Some(Self::Critical),
+            "Info" => Some(Self::Info),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Warn => "Warn",
+            Self::Error => "Error",
+            Self::Critical => "Critical",
+            Self::Info => "Info",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for MobileSecurityPolicySeverityLevel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for MobileSecurityPolicySeverityLevel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for MobileSecurityPolicySeverityLevel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "MobileSecurityPolicySeverityLevel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::MobileSecurityPolicySeverityLevel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`MobileSecurityPolicySeverityLevel`].
 pub(crate) static MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR:
@@ -839,8 +1020,8 @@ impl crate::descriptor::Described for MobileSecurityPolicySeverityLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum MobileSecurityPolicyType {
     #[default]
     JailbrokenDevice,
@@ -878,6 +1059,152 @@ pub enum MobileSecurityPolicyType {
     AllowedDeviceList,
     LogCertPin,
     BlockEditingMenu,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for MobileSecurityPolicyType {
+    const DECLARED: &'static [&'static str] = &[
+        "JailbrokenDevice",
+        "MinimumOsVersion",
+        "MaximumOsVersion",
+        "MinimumSecurityPatchVersion",
+        "ManInMiddle",
+        "MinimumAppVersion",
+        "MininumAppVersion",
+        "MaximumAppVersion",
+        "DevicePasscode",
+        "BlockedDeviceList",
+        "BlockCustomKeyboard",
+        "BlockFileBackup",
+        "Block3dTouch",
+        "Screenshot",
+        "LogScreenshot",
+        "LogEmail",
+        "LogPhonecall",
+        "LogTextmessage",
+        "LogPolicyResult",
+        "BlockMicrophone",
+        "BlockCamera",
+        "MalwareDetection",
+        "DisableUrlCaching",
+        "MaxOffline",
+        "LogoutAfterRestart",
+        "LogoutOnBiometricChange",
+        "BlockOsSharing",
+        "BrowserUriScheme",
+        "CheckBiometric",
+        "BlockContacts",
+        "BlockCalendar",
+        "PhonecallUriScheme",
+        "AllowedDeviceList",
+        "LogCertPin",
+        "BlockEditingMenu",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "JailbrokenDevice" => Some(Self::JailbrokenDevice),
+            "MinimumOsVersion" => Some(Self::MinimumOsVersion),
+            "MaximumOsVersion" => Some(Self::MaximumOsVersion),
+            "MinimumSecurityPatchVersion" => Some(Self::MinimumSecurityPatchVersion),
+            "ManInMiddle" => Some(Self::ManInMiddle),
+            "MinimumAppVersion" => Some(Self::MinimumAppVersion),
+            "MininumAppVersion" => Some(Self::MininumAppVersion),
+            "MaximumAppVersion" => Some(Self::MaximumAppVersion),
+            "DevicePasscode" => Some(Self::DevicePasscode),
+            "BlockedDeviceList" => Some(Self::BlockedDeviceList),
+            "BlockCustomKeyboard" => Some(Self::BlockCustomKeyboard),
+            "BlockFileBackup" => Some(Self::BlockFileBackup),
+            "Block3dTouch" => Some(Self::Block3dTouch),
+            "Screenshot" => Some(Self::Screenshot),
+            "LogScreenshot" => Some(Self::LogScreenshot),
+            "LogEmail" => Some(Self::LogEmail),
+            "LogPhonecall" => Some(Self::LogPhonecall),
+            "LogTextmessage" => Some(Self::LogTextmessage),
+            "LogPolicyResult" => Some(Self::LogPolicyResult),
+            "BlockMicrophone" => Some(Self::BlockMicrophone),
+            "BlockCamera" => Some(Self::BlockCamera),
+            "MalwareDetection" => Some(Self::MalwareDetection),
+            "DisableUrlCaching" => Some(Self::DisableUrlCaching),
+            "MaxOffline" => Some(Self::MaxOffline),
+            "LogoutAfterRestart" => Some(Self::LogoutAfterRestart),
+            "LogoutOnBiometricChange" => Some(Self::LogoutOnBiometricChange),
+            "BlockOsSharing" => Some(Self::BlockOsSharing),
+            "BrowserUriScheme" => Some(Self::BrowserUriScheme),
+            "CheckBiometric" => Some(Self::CheckBiometric),
+            "BlockContacts" => Some(Self::BlockContacts),
+            "BlockCalendar" => Some(Self::BlockCalendar),
+            "PhonecallUriScheme" => Some(Self::PhonecallUriScheme),
+            "AllowedDeviceList" => Some(Self::AllowedDeviceList),
+            "LogCertPin" => Some(Self::LogCertPin),
+            "BlockEditingMenu" => Some(Self::BlockEditingMenu),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::JailbrokenDevice => "JailbrokenDevice",
+            Self::MinimumOsVersion => "MinimumOsVersion",
+            Self::MaximumOsVersion => "MaximumOsVersion",
+            Self::MinimumSecurityPatchVersion => "MinimumSecurityPatchVersion",
+            Self::ManInMiddle => "ManInMiddle",
+            Self::MinimumAppVersion => "MinimumAppVersion",
+            Self::MininumAppVersion => "MininumAppVersion",
+            Self::MaximumAppVersion => "MaximumAppVersion",
+            Self::DevicePasscode => "DevicePasscode",
+            Self::BlockedDeviceList => "BlockedDeviceList",
+            Self::BlockCustomKeyboard => "BlockCustomKeyboard",
+            Self::BlockFileBackup => "BlockFileBackup",
+            Self::Block3dTouch => "Block3dTouch",
+            Self::Screenshot => "Screenshot",
+            Self::LogScreenshot => "LogScreenshot",
+            Self::LogEmail => "LogEmail",
+            Self::LogPhonecall => "LogPhonecall",
+            Self::LogTextmessage => "LogTextmessage",
+            Self::LogPolicyResult => "LogPolicyResult",
+            Self::BlockMicrophone => "BlockMicrophone",
+            Self::BlockCamera => "BlockCamera",
+            Self::MalwareDetection => "MalwareDetection",
+            Self::DisableUrlCaching => "DisableUrlCaching",
+            Self::MaxOffline => "MaxOffline",
+            Self::LogoutAfterRestart => "LogoutAfterRestart",
+            Self::LogoutOnBiometricChange => "LogoutOnBiometricChange",
+            Self::BlockOsSharing => "BlockOsSharing",
+            Self::BrowserUriScheme => "BrowserUriScheme",
+            Self::CheckBiometric => "CheckBiometric",
+            Self::BlockContacts => "BlockContacts",
+            Self::BlockCalendar => "BlockCalendar",
+            Self::PhonecallUriScheme => "PhonecallUriScheme",
+            Self::AllowedDeviceList => "AllowedDeviceList",
+            Self::LogCertPin => "LogCertPin",
+            Self::BlockEditingMenu => "BlockEditingMenu",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for MobileSecurityPolicyType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for MobileSecurityPolicyType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for MobileSecurityPolicyType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "MobileSecurityPolicyType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::MobileSecurityPolicyType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`MobileSecurityPolicyType`].
 pub(crate) static MOBILE_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

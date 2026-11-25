@@ -586,7 +586,10 @@ fn a_document_of_another_type_is_refused_and_left_unchanged() {
 
 #[test]
 fn a_document_that_does_not_read_as_the_type_is_refused_and_left_unchanged() {
-    let xml = format!("<ApexClass xmlns=\"{NAMESPACE}\"><status>Secret-state</status></ApexClass>");
+    // An enum keeps any non-empty text, so the value that does not read is a number.
+    let xml = format!(
+        "<ApexClass xmlns=\"{NAMESPACE}\"><apiVersion>Secret-state</apiVersion></ApexClass>"
+    );
     let mut document = Document::parse(&xml).expect("parses");
     let error = document
         .update(&ApexClass::default())
@@ -718,8 +721,9 @@ fn a_component_is_refused_by_a_document_of_another_type() {
         "{error:?}"
     );
     assert_eq!(document.to_xml(), xml);
-    let broken =
-        format!("<ApexClass xmlns=\"{NAMESPACE}\"><status>Secret-state</status></ApexClass>");
+    let broken = format!(
+        "<ApexClass xmlns=\"{NAMESPACE}\"><apiVersion>Secret-state</apiVersion></ApexClass>"
+    );
     let mut document = Document::parse(&broken).expect("parses");
     let error = update_component(&mut document, &*component).expect_err("does not read");
     assert!(

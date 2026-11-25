@@ -381,6 +381,7 @@ pub use crate::metadata::voice::*;
 pub use crate::metadata::webstoredefinitionenabled::*;
 #[cfg(feature = "workflowflowactionfeature")]
 pub use crate::metadata::workflowflowactionfeature::*;
+pub use crate::open_enum::OpenEnum;
 #[cfg(feature = "packagebundles")]
 pub use crate::packaging::bundles::*;
 #[cfg(feature = "packaging")]

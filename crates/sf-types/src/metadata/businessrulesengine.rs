@@ -156,13 +156,56 @@ impl crate::descriptor::Described for ExpressionSetObjectAliasField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetObjectDataType {
     #[default]
-    #[serde(rename = "sObject")]
     SObject,
     JSON,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetObjectDataType {
+    const DECLARED: &'static [&'static str] = &["sObject", "JSON"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "sObject" => Some(Self::SObject),
+            "JSON" => Some(Self::JSON),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::SObject => "sObject",
+            Self::JSON => "JSON",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetObjectDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetObjectDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetObjectDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetObjectDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetObjectDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetObjectDataType`].
 pub(crate) static EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

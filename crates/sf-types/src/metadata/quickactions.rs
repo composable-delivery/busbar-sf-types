@@ -132,13 +132,59 @@ impl crate::component::MetadataType for ActionLauncherItemDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ActionLinkExecutionsAllowed {
     #[default]
     Once,
     OncePerUser,
     Unlimited,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ActionLinkExecutionsAllowed {
+    const DECLARED: &'static [&'static str] = &["Once", "OncePerUser", "Unlimited"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Once" => Some(Self::Once),
+            "OncePerUser" => Some(Self::OncePerUser),
+            "Unlimited" => Some(Self::Unlimited),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Once => "Once",
+            Self::OncePerUser => "OncePerUser",
+            Self::Unlimited => "Unlimited",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ActionLinkExecutionsAllowed {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ActionLinkExecutionsAllowed {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ActionLinkExecutionsAllowed {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ActionLinkExecutionsAllowed".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ActionLinkExecutionsAllowed").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ActionLinkExecutionsAllowed`].
 pub(crate) static ACTION_LINK_EXECUTIONS_ALLOWED_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -263,8 +309,8 @@ impl crate::component::MetadataType for ActionLinkGroupTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ActionLinkHttpMethod {
     #[default]
     HttpDelete,
@@ -273,6 +319,65 @@ pub enum ActionLinkHttpMethod {
     HttpPatch,
     HttpPost,
     HttpPut,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ActionLinkHttpMethod {
+    const DECLARED: &'static [&'static str] = &[
+        "HttpDelete",
+        "HttpHead",
+        "HttpGet",
+        "HttpPatch",
+        "HttpPost",
+        "HttpPut",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "HttpDelete" => Some(Self::HttpDelete),
+            "HttpHead" => Some(Self::HttpHead),
+            "HttpGet" => Some(Self::HttpGet),
+            "HttpPatch" => Some(Self::HttpPatch),
+            "HttpPost" => Some(Self::HttpPost),
+            "HttpPut" => Some(Self::HttpPut),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::HttpDelete => "HttpDelete",
+            Self::HttpHead => "HttpHead",
+            Self::HttpGet => "HttpGet",
+            Self::HttpPatch => "HttpPatch",
+            Self::HttpPost => "HttpPost",
+            Self::HttpPut => "HttpPut",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ActionLinkHttpMethod {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ActionLinkHttpMethod {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ActionLinkHttpMethod {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ActionLinkHttpMethod".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ActionLinkHttpMethod").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ActionLinkHttpMethod`].
 pub(crate) static ACTION_LINK_HTTP_METHOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -442,14 +547,62 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ActionLinkTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_LINK_TEMPLATE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ActionLinkType {
     #[default]
     API,
     APIAsync,
     Download,
     UI,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ActionLinkType {
+    const DECLARED: &'static [&'static str] = &["API", "APIAsync", "Download", "UI"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "API" => Some(Self::API),
+            "APIAsync" => Some(Self::APIAsync),
+            "Download" => Some(Self::Download),
+            "UI" => Some(Self::UI),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::API => "API",
+            Self::APIAsync => "APIAsync",
+            Self::Download => "Download",
+            Self::UI => "UI",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ActionLinkType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ActionLinkType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ActionLinkType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ActionLinkType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ActionLinkType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ActionLinkType`].
 pub(crate) static ACTION_LINK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -465,8 +618,8 @@ pub(crate) static ACTION_LINK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for ActionLinkType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_LINK_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ActionLinkUserVisibility {
     #[default]
     Creator,
@@ -475,6 +628,65 @@ pub enum ActionLinkUserVisibility {
     Manager,
     CustomUser,
     CustomExcludedUser,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ActionLinkUserVisibility {
+    const DECLARED: &'static [&'static str] = &[
+        "Creator",
+        "Everyone",
+        "EveryoneButCreator",
+        "Manager",
+        "CustomUser",
+        "CustomExcludedUser",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Creator" => Some(Self::Creator),
+            "Everyone" => Some(Self::Everyone),
+            "EveryoneButCreator" => Some(Self::EveryoneButCreator),
+            "Manager" => Some(Self::Manager),
+            "CustomUser" => Some(Self::CustomUser),
+            "CustomExcludedUser" => Some(Self::CustomExcludedUser),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Creator => "Creator",
+            Self::Everyone => "Everyone",
+            Self::EveryoneButCreator => "EveryoneButCreator",
+            Self::Manager => "Manager",
+            Self::CustomUser => "CustomUser",
+            Self::CustomExcludedUser => "CustomExcludedUser",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ActionLinkUserVisibility {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ActionLinkUserVisibility {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ActionLinkUserVisibility {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ActionLinkUserVisibility".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ActionLinkUserVisibility").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ActionLinkUserVisibility`].
 pub(crate) static ACTION_LINK_USER_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -491,14 +703,62 @@ impl crate::descriptor::Described for ActionLinkUserVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_LINK_USER_VISIBILITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ActionSubtype {
     #[default]
     ScreenAction,
     Action,
     Create,
     Update,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ActionSubtype {
+    const DECLARED: &'static [&'static str] = &["ScreenAction", "Action", "Create", "Update"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "ScreenAction" => Some(Self::ScreenAction),
+            "Action" => Some(Self::Action),
+            "Create" => Some(Self::Create),
+            "Update" => Some(Self::Update),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::ScreenAction => "ScreenAction",
+            Self::Action => "Action",
+            Self::Create => "Create",
+            Self::Update => "Update",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ActionSubtype {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ActionSubtype {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ActionSubtype {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ActionSubtype".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ActionSubtype").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ActionSubtype`].
 pub(crate) static ACTION_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -570,13 +830,59 @@ pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FieldOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_OVERRIDE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ItemActionType {
     #[default]
     Omniscript,
     Aura,
     LWC,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ItemActionType {
+    const DECLARED: &'static [&'static str] = &["Omniscript", "Aura", "LWC"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Omniscript" => Some(Self::Omniscript),
+            "Aura" => Some(Self::Aura),
+            "LWC" => Some(Self::LWC),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Omniscript => "Omniscript",
+            Self::Aura => "Aura",
+            Self::LWC => "LWC",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ItemActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ItemActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ItemActionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ItemActionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ItemActionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ItemActionType`].
 pub(crate) static ITEM_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -592,14 +898,56 @@ pub(crate) static ITEM_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for ItemActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ItemCategory {
     #[default]
-    #[serde(rename = "dbBased")]
     DbBased,
-    #[serde(rename = "fileBased")]
     FileBased,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ItemCategory {
+    const DECLARED: &'static [&'static str] = &["dbBased", "fileBased"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "dbBased" => Some(Self::DbBased),
+            "fileBased" => Some(Self::FileBased),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::DbBased => "dbBased",
+            Self::FileBased => "fileBased",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ItemCategory {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ItemCategory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ItemCategory {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ItemCategory".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ItemCategory").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ItemCategory`].
 pub(crate) static ITEM_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -615,12 +963,56 @@ pub(crate) static ITEM_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ItemCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_CATEGORY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PlatformActionGroupCategory {
     #[default]
     Primary,
     Overflow,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PlatformActionGroupCategory {
+    const DECLARED: &'static [&'static str] = &["Primary", "Overflow"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Primary" => Some(Self::Primary),
+            "Overflow" => Some(Self::Overflow),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Primary => "Primary",
+            Self::Overflow => "Overflow",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PlatformActionGroupCategory {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PlatformActionGroupCategory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PlatformActionGroupCategory {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PlatformActionGroupCategory".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PlatformActionGroupCategory").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PlatformActionGroupCategory`].
 pub(crate) static PLATFORM_ACTION_GROUP_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1005,8 +1397,8 @@ impl crate::component::MetadataType for QuickAction {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum QuickActionLabel {
     #[default]
     LogACall,
@@ -1054,6 +1446,182 @@ pub enum QuickActionLabel {
     ReplaceAsset,
     OfflineAssessment,
     CloseCase,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for QuickActionLabel {
+    const DECLARED: &'static [&'static str] = &[
+        "LogACall",
+        "LogANote",
+        "New",
+        "NewRecordType",
+        "Update",
+        "NewChild",
+        "NewChildRecordType",
+        "CreateNew",
+        "CreateNewRecordType",
+        "SendEmail",
+        "QuickRecordType",
+        "Quick",
+        "EditDescription",
+        "Defer",
+        "ChangeDueDate",
+        "ChangePriority",
+        "ChangeStatus",
+        "SocialPost",
+        "Escalate",
+        "EscalateToRecord",
+        "OfferFeedback",
+        "RequestFeedback",
+        "AddRecord",
+        "AddMember",
+        "Reply",
+        "ReplyAll",
+        "Forward",
+        "ScheduleAppointment",
+        "EnrollInProgram",
+        "ModifyAppointment",
+        "PatientDetails",
+        "AcceptBroadcast",
+        "SelectCoverage",
+        "AssetHierarchy",
+        "PartReturnRequest",
+        "PerformCount",
+        "ViewCoverage",
+        "Quip",
+        "SendConversationMessage",
+        "NewQuote",
+        "LaunchDataCapture",
+        "RelocateAsset",
+        "ReplaceAsset",
+        "OfflineAssessment",
+        "CloseCase",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "LogACall" => Some(Self::LogACall),
+            "LogANote" => Some(Self::LogANote),
+            "New" => Some(Self::New),
+            "NewRecordType" => Some(Self::NewRecordType),
+            "Update" => Some(Self::Update),
+            "NewChild" => Some(Self::NewChild),
+            "NewChildRecordType" => Some(Self::NewChildRecordType),
+            "CreateNew" => Some(Self::CreateNew),
+            "CreateNewRecordType" => Some(Self::CreateNewRecordType),
+            "SendEmail" => Some(Self::SendEmail),
+            "QuickRecordType" => Some(Self::QuickRecordType),
+            "Quick" => Some(Self::Quick),
+            "EditDescription" => Some(Self::EditDescription),
+            "Defer" => Some(Self::Defer),
+            "ChangeDueDate" => Some(Self::ChangeDueDate),
+            "ChangePriority" => Some(Self::ChangePriority),
+            "ChangeStatus" => Some(Self::ChangeStatus),
+            "SocialPost" => Some(Self::SocialPost),
+            "Escalate" => Some(Self::Escalate),
+            "EscalateToRecord" => Some(Self::EscalateToRecord),
+            "OfferFeedback" => Some(Self::OfferFeedback),
+            "RequestFeedback" => Some(Self::RequestFeedback),
+            "AddRecord" => Some(Self::AddRecord),
+            "AddMember" => Some(Self::AddMember),
+            "Reply" => Some(Self::Reply),
+            "ReplyAll" => Some(Self::ReplyAll),
+            "Forward" => Some(Self::Forward),
+            "ScheduleAppointment" => Some(Self::ScheduleAppointment),
+            "EnrollInProgram" => Some(Self::EnrollInProgram),
+            "ModifyAppointment" => Some(Self::ModifyAppointment),
+            "PatientDetails" => Some(Self::PatientDetails),
+            "AcceptBroadcast" => Some(Self::AcceptBroadcast),
+            "SelectCoverage" => Some(Self::SelectCoverage),
+            "AssetHierarchy" => Some(Self::AssetHierarchy),
+            "PartReturnRequest" => Some(Self::PartReturnRequest),
+            "PerformCount" => Some(Self::PerformCount),
+            "ViewCoverage" => Some(Self::ViewCoverage),
+            "Quip" => Some(Self::Quip),
+            "SendConversationMessage" => Some(Self::SendConversationMessage),
+            "NewQuote" => Some(Self::NewQuote),
+            "LaunchDataCapture" => Some(Self::LaunchDataCapture),
+            "RelocateAsset" => Some(Self::RelocateAsset),
+            "ReplaceAsset" => Some(Self::ReplaceAsset),
+            "OfflineAssessment" => Some(Self::OfflineAssessment),
+            "CloseCase" => Some(Self::CloseCase),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::LogACall => "LogACall",
+            Self::LogANote => "LogANote",
+            Self::New => "New",
+            Self::NewRecordType => "NewRecordType",
+            Self::Update => "Update",
+            Self::NewChild => "NewChild",
+            Self::NewChildRecordType => "NewChildRecordType",
+            Self::CreateNew => "CreateNew",
+            Self::CreateNewRecordType => "CreateNewRecordType",
+            Self::SendEmail => "SendEmail",
+            Self::QuickRecordType => "QuickRecordType",
+            Self::Quick => "Quick",
+            Self::EditDescription => "EditDescription",
+            Self::Defer => "Defer",
+            Self::ChangeDueDate => "ChangeDueDate",
+            Self::ChangePriority => "ChangePriority",
+            Self::ChangeStatus => "ChangeStatus",
+            Self::SocialPost => "SocialPost",
+            Self::Escalate => "Escalate",
+            Self::EscalateToRecord => "EscalateToRecord",
+            Self::OfferFeedback => "OfferFeedback",
+            Self::RequestFeedback => "RequestFeedback",
+            Self::AddRecord => "AddRecord",
+            Self::AddMember => "AddMember",
+            Self::Reply => "Reply",
+            Self::ReplyAll => "ReplyAll",
+            Self::Forward => "Forward",
+            Self::ScheduleAppointment => "ScheduleAppointment",
+            Self::EnrollInProgram => "EnrollInProgram",
+            Self::ModifyAppointment => "ModifyAppointment",
+            Self::PatientDetails => "PatientDetails",
+            Self::AcceptBroadcast => "AcceptBroadcast",
+            Self::SelectCoverage => "SelectCoverage",
+            Self::AssetHierarchy => "AssetHierarchy",
+            Self::PartReturnRequest => "PartReturnRequest",
+            Self::PerformCount => "PerformCount",
+            Self::ViewCoverage => "ViewCoverage",
+            Self::Quip => "Quip",
+            Self::SendConversationMessage => "SendConversationMessage",
+            Self::NewQuote => "NewQuote",
+            Self::LaunchDataCapture => "LaunchDataCapture",
+            Self::RelocateAsset => "RelocateAsset",
+            Self::ReplaceAsset => "ReplaceAsset",
+            Self::OfflineAssessment => "OfflineAssessment",
+            Self::CloseCase => "CloseCase",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for QuickActionLabel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for QuickActionLabel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for QuickActionLabel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "QuickActionLabel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::QuickActionLabel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`QuickActionLabel`].
 pub(crate) static QUICK_ACTION_LABEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1202,13 +1770,59 @@ impl crate::descriptor::Described for QuickActionLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum QuickActionModalSize {
     #[default]
     Small,
     Medium,
     Large,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for QuickActionModalSize {
+    const DECLARED: &'static [&'static str] = &["Small", "Medium", "Large"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Small" => Some(Self::Small),
+            "Medium" => Some(Self::Medium),
+            "Large" => Some(Self::Large),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Small => "Small",
+            Self::Medium => "Medium",
+            Self::Large => "Large",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for QuickActionModalSize {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for QuickActionModalSize {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for QuickActionModalSize {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "QuickActionModalSize".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::QuickActionModalSize").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`QuickActionModalSize`].
 pub(crate) static QUICK_ACTION_MODAL_SIZE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1271,8 +1885,8 @@ impl crate::descriptor::Described for QuickActionSendEmailOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum QuickActionType {
     #[default]
     Create,
@@ -1290,6 +1904,92 @@ pub enum QuickActionType {
     Quip,
     SendConversationMessage,
     Flexipage,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for QuickActionType {
+    const DECLARED: &'static [&'static str] = &[
+        "Create",
+        "VisualforcePage",
+        "Post",
+        "SendEmail",
+        "LogACall",
+        "SocialPost",
+        "Canvas",
+        "Update",
+        "LightningComponent",
+        "LightningWebComponent",
+        "Flow",
+        "MobileExtension",
+        "Quip",
+        "SendConversationMessage",
+        "Flexipage",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Create" => Some(Self::Create),
+            "VisualforcePage" => Some(Self::VisualforcePage),
+            "Post" => Some(Self::Post),
+            "SendEmail" => Some(Self::SendEmail),
+            "LogACall" => Some(Self::LogACall),
+            "SocialPost" => Some(Self::SocialPost),
+            "Canvas" => Some(Self::Canvas),
+            "Update" => Some(Self::Update),
+            "LightningComponent" => Some(Self::LightningComponent),
+            "LightningWebComponent" => Some(Self::LightningWebComponent),
+            "Flow" => Some(Self::Flow),
+            "MobileExtension" => Some(Self::MobileExtension),
+            "Quip" => Some(Self::Quip),
+            "SendConversationMessage" => Some(Self::SendConversationMessage),
+            "Flexipage" => Some(Self::Flexipage),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Create => "Create",
+            Self::VisualforcePage => "VisualforcePage",
+            Self::Post => "Post",
+            Self::SendEmail => "SendEmail",
+            Self::LogACall => "LogACall",
+            Self::SocialPost => "SocialPost",
+            Self::Canvas => "Canvas",
+            Self::Update => "Update",
+            Self::LightningComponent => "LightningComponent",
+            Self::LightningWebComponent => "LightningWebComponent",
+            Self::Flow => "Flow",
+            Self::MobileExtension => "MobileExtension",
+            Self::Quip => "Quip",
+            Self::SendConversationMessage => "SendConversationMessage",
+            Self::Flexipage => "Flexipage",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for QuickActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for QuickActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for QuickActionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "QuickActionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::QuickActionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`QuickActionType`].
 pub(crate) static QUICK_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

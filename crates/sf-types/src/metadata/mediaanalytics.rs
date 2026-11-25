@@ -148,8 +148,8 @@ impl crate::component::MetadataType for PipelineInspMetricConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PipelineInspectionMetric {
     #[default]
     TotalPipeline,
@@ -159,6 +159,68 @@ pub enum PipelineInspectionMetric {
     BestCase,
     OpenPipeline,
     ClosedLost,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PipelineInspectionMetric {
+    const DECLARED: &'static [&'static str] = &[
+        "TotalPipeline",
+        "ClosedWon",
+        "Commit",
+        "MostLikely",
+        "BestCase",
+        "OpenPipeline",
+        "ClosedLost",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "TotalPipeline" => Some(Self::TotalPipeline),
+            "ClosedWon" => Some(Self::ClosedWon),
+            "Commit" => Some(Self::Commit),
+            "MostLikely" => Some(Self::MostLikely),
+            "BestCase" => Some(Self::BestCase),
+            "OpenPipeline" => Some(Self::OpenPipeline),
+            "ClosedLost" => Some(Self::ClosedLost),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::TotalPipeline => "TotalPipeline",
+            Self::ClosedWon => "ClosedWon",
+            Self::Commit => "Commit",
+            Self::MostLikely => "MostLikely",
+            Self::BestCase => "BestCase",
+            Self::OpenPipeline => "OpenPipeline",
+            Self::ClosedLost => "ClosedLost",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PipelineInspectionMetric {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PipelineInspectionMetric {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PipelineInspectionMetric {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PipelineInspectionMetric".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PipelineInspectionMetric").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PipelineInspectionMetric`].
 pub(crate) static PIPELINE_INSPECTION_METRIC_DESCRIPTOR: crate::descriptor::TypeDescriptor =

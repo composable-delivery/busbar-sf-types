@@ -443,13 +443,59 @@ impl crate::descriptor::Described for ActionPlanTemplateItemValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ActionPlanTemplateType {
     #[default]
     Industries,
     Retail,
     ITSM,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ActionPlanTemplateType {
+    const DECLARED: &'static [&'static str] = &["Industries", "Retail", "ITSM"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Industries" => Some(Self::Industries),
+            "Retail" => Some(Self::Retail),
+            "ITSM" => Some(Self::ITSM),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Industries => "Industries",
+            Self::Retail => "Retail",
+            Self::ITSM => "ITSM",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ActionPlanTemplateType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ActionPlanTemplateType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ActionPlanTemplateType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ActionPlanTemplateType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ActionPlanTemplateType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ActionPlanTemplateType`].
 pub(crate) static ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -466,12 +512,56 @@ impl crate::descriptor::Described for ActionPlanTemplateType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExternalTrackingVendor {
     #[default]
     Google,
     Mixpanel,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExternalTrackingVendor {
+    const DECLARED: &'static [&'static str] = &["Google", "Mixpanel"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Google" => Some(Self::Google),
+            "Mixpanel" => Some(Self::Mixpanel),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Google => "Google",
+            Self::Mixpanel => "Mixpanel",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExternalTrackingVendor {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExternalTrackingVendor {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExternalTrackingVendor {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExternalTrackingVendor".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExternalTrackingVendor").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExternalTrackingVendor`].
 pub(crate) static EXTERNAL_TRACKING_VENDOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1048,12 +1138,56 @@ impl crate::component::MetadataType for OmniTrackingGroup {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniTrackingGroupType {
     #[default]
     Internal,
     External,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniTrackingGroupType {
+    const DECLARED: &'static [&'static str] = &["Internal", "External"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Internal" => Some(Self::Internal),
+            "External" => Some(Self::External),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Internal => "Internal",
+            Self::External => "External",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniTrackingGroupType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniTrackingGroupType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniTrackingGroupType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniTrackingGroupType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniTrackingGroupType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniTrackingGroupType`].
 pub(crate) static OMNI_TRACKING_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

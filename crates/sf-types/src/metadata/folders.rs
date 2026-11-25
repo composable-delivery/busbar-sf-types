@@ -435,13 +435,56 @@ impl crate::descriptor::Described for PublicKeyCertificateSetKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PUBLIC_KEY_CERTIFICATE_SET_KEY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum PublicKeyCertificateSetType {
     #[default]
     JWKS,
-    #[serde(rename = "JWKS_URL")]
     JWKSURL,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for PublicKeyCertificateSetType {
+    const DECLARED: &'static [&'static str] = &["JWKS", "JWKS_URL"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "JWKS" => Some(Self::JWKS),
+            "JWKS_URL" => Some(Self::JWKSURL),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::JWKS => "JWKS",
+            Self::JWKSURL => "JWKS_URL",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for PublicKeyCertificateSetType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PublicKeyCertificateSetType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PublicKeyCertificateSetType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PublicKeyCertificateSetType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PublicKeyCertificateSetType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`PublicKeyCertificateSetType`].
 pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

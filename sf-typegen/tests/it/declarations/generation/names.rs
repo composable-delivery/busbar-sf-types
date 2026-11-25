@@ -6,11 +6,15 @@ use crate::generated::{generate, named, ty};
 use std::fs;
 use std::process::Command;
 
-/// Each enum of the `enum_variants` fixture with its variants, in declaration order, as
-/// (Rust name, literal): one row per clause of the variant rule.
-const ENUMS: &[(&str, &[(&str, &str)])] = &[
+/// The declared variants of an enum, in declaration order, as (Rust name, literal).
+type Variants = &'static [(&'static str, &'static str)];
+
+/// Each enum of the `enum_variants` fixture with the name of its catch-all variant and its
+/// declared variants: one row per clause of the variant rule.
+const ENUMS: &[(&str, &str, Variants)] = &[
     (
         "ZzMode",
+        "Other",
         &[
             // A hyphen is not an identifier character: it becomes `_`, and each part is
             // capitalised.
@@ -36,6 +40,7 @@ const ENUMS: &[(&str, &[(&str, &str)])] = &[
     ),
     (
         "ZzSymbols",
+        "Other",
         &[
             // The empty literal.
             ("Empty", ""),
@@ -49,26 +54,56 @@ const ENUMS: &[(&str, &[(&str, &str)])] = &[
     ),
     (
         "ZzEmptyFirst",
+        "Other",
         &[
             // The literal `Empty` first keeps the name; the empty literal after it takes `2`.
             ("Empty", "Empty"),
             ("Empty2", ""),
         ],
     ),
+    (
+        "ZzOtherTaken",
+        // `Other` and `Undeclared` are declared values, so the catch-all is `Undeclared2`.
+        "Undeclared2",
+        &[
+            ("Other", "Other"),
+            ("Undeclared", "Undeclared"),
+            ("Fast", "fast"),
+        ],
+    ),
 ];
 
 #[test]
-fn enum_variant_names_follow_the_variant_rule_with_a_rename_exactly_where_they_differ() {
+fn enum_variant_names_follow_the_variant_rule_with_their_wire_text_where_it_differs() {
     let generated = generate("enum_variants");
-    for (name, variants) in ENUMS {
+    for (name, _, variants) in ENUMS {
         let expected: Vec<(String, Option<String>)> = variants
             .iter()
             .map(|(rust, literal)| {
-                let rename = (rust != literal).then(|| (*literal).to_owned());
-                ((*rust).to_owned(), rename)
+                let wire = (rust != literal).then(|| (*literal).to_owned());
+                ((*rust).to_owned(), wire)
             })
             .collect();
         assert_eq!(generated.enum_variants(name), expected, "{name}");
+    }
+}
+
+/// Every generated enum is `#[non_exhaustive]` and ends with one catch-all variant: `Other`,
+/// or the first free name of `Undeclared`, `Undeclared2`, … when a declared value takes it.
+#[test]
+fn every_enum_is_non_exhaustive_with_one_catch_all_variant() {
+    let generated = generate("enum_variants");
+    for (name, catch_all, _) in ENUMS {
+        assert_eq!(
+            generated.enum_field_variants(name),
+            [(*catch_all).to_owned()],
+            "{name}"
+        );
+        let attributes = generated.enum_attribute_paths(name);
+        assert!(
+            attributes.iter().any(|path| path == "non_exhaustive"),
+            "{name}: {attributes:?}"
+        );
     }
 }
 
@@ -77,13 +112,23 @@ fn enum_variant_names_follow_the_variant_rule_with_a_rename_exactly_where_they_d
 const ROUND_TRIP_MODULE_PREFIX: &str = "variant_round_trip_";
 
 /// A `#[cfg(test)]` module for the generated crate asserting that each variant of the enum at
-/// `path` is its literal on the wire, both ways, and that the first is the `Default`.
-fn round_trip_tests(index: usize, path: &str, variants: &[(&str, &str)]) -> String {
+/// `path` is its literal on the wire, both ways, that the first is the `Default`, and that
+/// undeclared text is the `catch_all` variant holding it while blank text is refused.
+fn round_trip_tests(
+    index: usize,
+    path: &str,
+    catch_all: &str,
+    variants: &[(&str, &str)],
+) -> String {
     let mut cases = String::new();
     for (rust, literal) in variants {
         cases.push_str(&format!("        ({path}::{rust}, {literal:?}),\n"));
     }
     let (first_rust, first_literal) = variants[0];
+    let blank: Vec<&str> = [" ", "\t\n"]
+        .into_iter()
+        .chain((!variants.iter().any(|(_, literal)| literal.is_empty())).then_some(""))
+        .collect();
     format!(
         "\n#[cfg(test)]\nmod {ROUND_TRIP_MODULE_PREFIX}{index} {{\n\
          #[test]\n\
@@ -104,10 +149,27 @@ fn round_trip_tests(index: usize, path: &str, variants: &[(&str, &str)]) -> Stri
          );\n\
          assert_eq!(serde_json::to_string(&{path}::{first_rust}).expect(\"serializes\"), {quoted:?});\n\
          }}\n\
+         #[test]\n\
+         fn undeclared_text_is_the_catch_all_and_blank_text_is_refused() {{\n\
+         let read: {path} = serde_json::from_str(\"\\\"zz undeclared\\\"\").expect(\"deserializes\");\n\
+         assert_eq!(read, {path}::{catch_all}(\"zz undeclared\".to_owned()));\n\
+         assert_eq!(serde_json::to_string(&read).expect(\"serializes\"), \"\\\"zz undeclared\\\"\");\n\
+         for text in {blank:?} {{\n\
+         let result = serde_json::from_value::<{path}>(serde_json::Value::String(text.to_owned()));\n\
+         assert!(result.is_err(), \"{{text:?}}: {{result:?}}\");\n\
+         }}\n\
+         }}\n\
          }}\n",
         quoted = format!("\"{first_literal}\""),
     )
 }
+
+/// The tests [`round_trip_tests`] writes for each enum.
+const ROUND_TRIP_TESTS: [&str; 3] = [
+    "each_variant_is_its_literal_on_the_wire",
+    "the_first_variant_is_the_default",
+    "undeclared_text_is_the_catch_all_and_blank_text_is_refused",
+];
 
 #[test]
 fn each_enum_variant_round_trips_to_its_exact_literal_in_the_compiled_crate() {
@@ -115,11 +177,12 @@ fn each_enum_variant_round_trips_to_its_exact_literal_in_the_compiled_crate() {
     let lib = krate.src.join("lib.rs");
     let mut text = fs::read_to_string(&lib).expect("the generated lib.rs");
     let mut features = Vec::new();
-    for (index, (name, variants)) in ENUMS.iter().enumerate() {
+    for (index, (name, catch_all, variants)) in ENUMS.iter().enumerate() {
         let t = named(&krate.generation, name);
         text.push_str(&round_trip_tests(
             index,
             &format!("crate::{}::{}", t.module, t.rust_name),
+            catch_all,
             variants,
         ));
         features.push(t.feature.clone());
@@ -144,19 +207,16 @@ fn each_enum_variant_round_trips_to_its_exact_literal_in_the_compiled_crate() {
         String::from_utf8_lossy(&output.stderr)
     );
     for index in 0..ENUMS.len() {
-        for test in [
-            "each_variant_is_its_literal_on_the_wire",
-            "the_first_variant_is_the_default",
-        ] {
+        for test in ROUND_TRIP_TESTS {
             let line = format!("test {ROUND_TRIP_MODULE_PREFIX}{index}::{test} ... ok");
             assert!(stdout.contains(&line), "missing `{line}` in:\n{stdout}");
         }
     }
     // The filter selects only the modules this test appended, so the count line is exactly
-    // two tests for each enum, whatever other tests the crate has.
+    // the tests of each enum, whatever other tests the crate has.
     let expected = format!(
         "test result: ok. {} passed; 0 failed; 0 ignored; 0 measured;",
-        2 * ENUMS.len()
+        ROUND_TRIP_TESTS.len() * ENUMS.len()
     );
     assert!(
         stdout.contains(&expected),

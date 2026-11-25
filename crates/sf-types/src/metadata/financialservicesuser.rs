@@ -3422,8 +3422,8 @@ impl crate::descriptor::Described for OmniscriptDefinitionElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniscriptElementType {
     #[default]
     Aggregate,
@@ -3440,7 +3440,6 @@ pub enum OmniscriptElementType {
     Headline,
     Image,
     Lookup,
-    #[serde(rename = "Multi-select")]
     MultiSelect,
     Number,
     OmniScript,
@@ -3457,6 +3456,137 @@ pub enum OmniscriptElementType {
     Time,
     URL,
     Validation,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniscriptElementType {
+    const DECLARED: &'static [&'static str] = &[
+        "Aggregate",
+        "Block",
+        "Checkbox",
+        "Currency",
+        "Date",
+        "Disclosure",
+        "Email",
+        "File",
+        "Filter",
+        "Formula",
+        "Geolocation",
+        "Headline",
+        "Image",
+        "Lookup",
+        "Multi-select",
+        "Number",
+        "OmniScript",
+        "Password",
+        "Radio",
+        "Range",
+        "Section",
+        "Select",
+        "Signature",
+        "Step",
+        "Submit",
+        "Telephone",
+        "Text",
+        "Time",
+        "URL",
+        "Validation",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Aggregate" => Some(Self::Aggregate),
+            "Block" => Some(Self::Block),
+            "Checkbox" => Some(Self::Checkbox),
+            "Currency" => Some(Self::Currency),
+            "Date" => Some(Self::Date),
+            "Disclosure" => Some(Self::Disclosure),
+            "Email" => Some(Self::Email),
+            "File" => Some(Self::File),
+            "Filter" => Some(Self::Filter),
+            "Formula" => Some(Self::Formula),
+            "Geolocation" => Some(Self::Geolocation),
+            "Headline" => Some(Self::Headline),
+            "Image" => Some(Self::Image),
+            "Lookup" => Some(Self::Lookup),
+            "Multi-select" => Some(Self::MultiSelect),
+            "Number" => Some(Self::Number),
+            "OmniScript" => Some(Self::OmniScript),
+            "Password" => Some(Self::Password),
+            "Radio" => Some(Self::Radio),
+            "Range" => Some(Self::Range),
+            "Section" => Some(Self::Section),
+            "Select" => Some(Self::Select),
+            "Signature" => Some(Self::Signature),
+            "Step" => Some(Self::Step),
+            "Submit" => Some(Self::Submit),
+            "Telephone" => Some(Self::Telephone),
+            "Text" => Some(Self::Text),
+            "Time" => Some(Self::Time),
+            "URL" => Some(Self::URL),
+            "Validation" => Some(Self::Validation),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Aggregate => "Aggregate",
+            Self::Block => "Block",
+            Self::Checkbox => "Checkbox",
+            Self::Currency => "Currency",
+            Self::Date => "Date",
+            Self::Disclosure => "Disclosure",
+            Self::Email => "Email",
+            Self::File => "File",
+            Self::Filter => "Filter",
+            Self::Formula => "Formula",
+            Self::Geolocation => "Geolocation",
+            Self::Headline => "Headline",
+            Self::Image => "Image",
+            Self::Lookup => "Lookup",
+            Self::MultiSelect => "Multi-select",
+            Self::Number => "Number",
+            Self::OmniScript => "OmniScript",
+            Self::Password => "Password",
+            Self::Radio => "Radio",
+            Self::Range => "Range",
+            Self::Section => "Section",
+            Self::Select => "Select",
+            Self::Signature => "Signature",
+            Self::Step => "Step",
+            Self::Submit => "Submit",
+            Self::Telephone => "Telephone",
+            Self::Text => "Text",
+            Self::Time => "Time",
+            Self::URL => "URL",
+            Self::Validation => "Validation",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniscriptElementType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniscriptElementType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniscriptElementType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniscriptElementType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniscriptElementType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniscriptElementType`].
 pub(crate) static OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3473,12 +3603,56 @@ impl crate::descriptor::Described for OmniscriptElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum OmniscriptUsageType {
     #[default]
     Referral,
     HouseHold,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for OmniscriptUsageType {
+    const DECLARED: &'static [&'static str] = &["Referral", "HouseHold"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Referral" => Some(Self::Referral),
+            "HouseHold" => Some(Self::HouseHold),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Referral => "Referral",
+            Self::HouseHold => "HouseHold",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for OmniscriptUsageType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for OmniscriptUsageType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for OmniscriptUsageType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "OmniscriptUsageType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::OmniscriptUsageType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`OmniscriptUsageType`].
 pub(crate) static OMNISCRIPT_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -175,8 +175,8 @@ impl crate::component::MetadataType for BenefitAction {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BenefitActionDataType {
     #[default]
     String,
@@ -186,6 +186,68 @@ pub enum BenefitActionDataType {
     Picklist,
     EntityPicklist,
     Number,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BenefitActionDataType {
+    const DECLARED: &'static [&'static str] = &[
+        "String",
+        "Date",
+        "DateTime",
+        "Boolean",
+        "Picklist",
+        "EntityPicklist",
+        "Number",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "String" => Some(Self::String),
+            "Date" => Some(Self::Date),
+            "DateTime" => Some(Self::DateTime),
+            "Boolean" => Some(Self::Boolean),
+            "Picklist" => Some(Self::Picklist),
+            "EntityPicklist" => Some(Self::EntityPicklist),
+            "Number" => Some(Self::Number),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::String => "String",
+            Self::Date => "Date",
+            Self::DateTime => "DateTime",
+            Self::Boolean => "Boolean",
+            Self::Picklist => "Picklist",
+            Self::EntityPicklist => "EntityPicklist",
+            Self::Number => "Number",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BenefitActionDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BenefitActionDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BenefitActionDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BenefitActionDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BenefitActionDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BenefitActionDataType`].
 pub(crate) static BENEFIT_ACTION_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -327,8 +389,8 @@ impl crate::descriptor::Described for BenefitActionParameterValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum BusinessKnowledgeModel {
     #[default]
     CreditPoints,
@@ -459,6 +521,465 @@ pub enum BusinessKnowledgeModel {
     PennyPerfectPricingComputation,
     AdvancedPromotionExecution,
     GPMPromotionExecution,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for BusinessKnowledgeModel {
+    const DECLARED: &'static [&'static str] = &[
+        "CreditPoints",
+        "DebitPoints",
+        "IssueVoucher",
+        "IncreaseUsageForCumulativePromotion",
+        "UpdateUsageForCumulativePromotion",
+        "AssignParameterValues",
+        "RunFlow",
+        "GetOutputsFromDecisionTable",
+        "UpdatePointBalance",
+        "GetMemberPointBalance",
+        "GetMemberTier",
+        "BreAggregator",
+        "GetOutputsFromDecisionMatrix",
+        "GetMemberAttributesValues",
+        "UpdateCurrentValueForMemberAttribute",
+        "BreAggregatorAssignment",
+        "Crud",
+        "AssignBadgeToMember",
+        "CheckMemberBadgeAssignment",
+        "ChangeMemberTier",
+        "RunProgramProcess",
+        "GetMemberPromotions",
+        "TestCustomElement",
+        "AiAcceleratorSubscriberChurnPrediction",
+        "RedeemVoucher",
+        "ListPrice",
+        "PriceAdjustmentMatrix",
+        "SendMail",
+        "VolumeDiscount",
+        "GetUserData",
+        "ListGroupCalculation",
+        "RecordAlert",
+        "AutomatedClaimsProcessingValidation",
+        "EvaluateQualification",
+        "EvaluateCategoryQualification",
+        "EvaluateCategoryDisqualification",
+        "SampleBusinessElementWithContext",
+        "EvaluateDisqualification",
+        "SampleDynamicCustomElement",
+        "AttributeDiscount",
+        "GroupingAndAggregatePricing",
+        "ManualDiscount",
+        "SubscriptionPricing",
+        "Proration",
+        "BundleDiscount",
+        "ListGroup",
+        "StopPricing",
+        "PromotionsDiscount",
+        "RoundingValues",
+        "VolumeTierDiscount",
+        "SampleCustomElementWithExpressionAndListFilter",
+        "PricingSettings",
+        "ApexAction",
+        "DerivedPricing",
+        "RecordAction",
+        "IntegrationOrchestration",
+        "FormulaBasedPricing",
+        "ComplianceCheck",
+        "DiscountDistributionService",
+        "RatingVolumeDiscount",
+        "BaseRate",
+        "RatingAttributeDiscount",
+        "RatingSetting",
+        "RuleFetch",
+        "MapProduct",
+        "AssetDiscovery",
+        "RatingTierDiscount",
+        "AssignmentElement",
+        "ComplianceControlLog",
+        "CommercePricing",
+        "MinimumPrice",
+        "FormulaBasedRating",
+        "GroupingAndAggregateRating",
+        "RatingRoundingValues",
+        "StopRating",
+        "ManualRatingDiscount",
+        "RateAdjustmentMatrix",
+        "RateAssignment",
+        "PriceGuidance",
+        "RateCardResolution",
+        "RateCardEntryResolution",
+        "RateAdjustmentByTierResolution",
+        "Constraint",
+        "RateAdjustmentByAttributeResolution",
+        "ApexListAction",
+        "TermGpaCalculation",
+        "TermGpaReporting",
+        "MultiRecipientProductQualification",
+        "NegotiatedRateCardEntryResolution",
+        "UpsertRecord",
+        "NegotiatedBaseRate",
+        "BreakdownLineMapping",
+        "NegotiatedTierAdjustment",
+        "NegotiatedVolumeAdjustment",
+        "DiscoverySettings",
+        "IssueExtendedReward",
+        "GetCustomerPromotionAttrValue",
+        "UpdateCustomerPromotionAttrValue",
+        "CalculateQuantity",
+        "BindingObjectRateCardEntryResolution",
+        "BindingObjectRateAdjustmentResolution",
+        "PricingPropagation",
+        "PriceRevision",
+        "AteprlRecordCreator",
+        "PromotionExecution",
+        "AssignmentRuleCustomUser",
+        "AssignmentRuleCustomQueue",
+        "CommitmentAdjustment",
+        "RatingBreakdownLineMapping",
+        "DynamicRulesExecutor",
+        "AttributeAdjustmentMatrix",
+        "GetMemberPartnerLinkageStatus",
+        "InterNodeDataCopy",
+        "PredictiveAI",
+        "SampleTaxCalculatorCustomElement",
+        "SampleJavaBasedTaxCalculatorCustomElement",
+        "SampleOrderLineNetPriceCustomElement",
+        "SampleSalesContextValidationJavaCustomElement",
+        "SampleSalesContextValidationJsCustomElement",
+        "EvaluateCatalogQualification",
+        "EvaluateCatalogDisqualification",
+        "PricingCalculationSchemaStep",
+        "PricingKeyType",
+        "PricingSpecification",
+        "PricingSearchStrategyStep",
+        "PennyPerfectPricingComputation",
+        "AdvancedPromotionExecution",
+        "GPMPromotionExecution",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "CreditPoints" => Some(Self::CreditPoints),
+            "DebitPoints" => Some(Self::DebitPoints),
+            "IssueVoucher" => Some(Self::IssueVoucher),
+            "IncreaseUsageForCumulativePromotion" => {
+                Some(Self::IncreaseUsageForCumulativePromotion)
+            }
+            "UpdateUsageForCumulativePromotion" => Some(Self::UpdateUsageForCumulativePromotion),
+            "AssignParameterValues" => Some(Self::AssignParameterValues),
+            "RunFlow" => Some(Self::RunFlow),
+            "GetOutputsFromDecisionTable" => Some(Self::GetOutputsFromDecisionTable),
+            "UpdatePointBalance" => Some(Self::UpdatePointBalance),
+            "GetMemberPointBalance" => Some(Self::GetMemberPointBalance),
+            "GetMemberTier" => Some(Self::GetMemberTier),
+            "BreAggregator" => Some(Self::BreAggregator),
+            "GetOutputsFromDecisionMatrix" => Some(Self::GetOutputsFromDecisionMatrix),
+            "GetMemberAttributesValues" => Some(Self::GetMemberAttributesValues),
+            "UpdateCurrentValueForMemberAttribute" => {
+                Some(Self::UpdateCurrentValueForMemberAttribute)
+            }
+            "BreAggregatorAssignment" => Some(Self::BreAggregatorAssignment),
+            "Crud" => Some(Self::Crud),
+            "AssignBadgeToMember" => Some(Self::AssignBadgeToMember),
+            "CheckMemberBadgeAssignment" => Some(Self::CheckMemberBadgeAssignment),
+            "ChangeMemberTier" => Some(Self::ChangeMemberTier),
+            "RunProgramProcess" => Some(Self::RunProgramProcess),
+            "GetMemberPromotions" => Some(Self::GetMemberPromotions),
+            "TestCustomElement" => Some(Self::TestCustomElement),
+            "AiAcceleratorSubscriberChurnPrediction" => {
+                Some(Self::AiAcceleratorSubscriberChurnPrediction)
+            }
+            "RedeemVoucher" => Some(Self::RedeemVoucher),
+            "ListPrice" => Some(Self::ListPrice),
+            "PriceAdjustmentMatrix" => Some(Self::PriceAdjustmentMatrix),
+            "SendMail" => Some(Self::SendMail),
+            "VolumeDiscount" => Some(Self::VolumeDiscount),
+            "GetUserData" => Some(Self::GetUserData),
+            "ListGroupCalculation" => Some(Self::ListGroupCalculation),
+            "RecordAlert" => Some(Self::RecordAlert),
+            "AutomatedClaimsProcessingValidation" => {
+                Some(Self::AutomatedClaimsProcessingValidation)
+            }
+            "EvaluateQualification" => Some(Self::EvaluateQualification),
+            "EvaluateCategoryQualification" => Some(Self::EvaluateCategoryQualification),
+            "EvaluateCategoryDisqualification" => Some(Self::EvaluateCategoryDisqualification),
+            "SampleBusinessElementWithContext" => Some(Self::SampleBusinessElementWithContext),
+            "EvaluateDisqualification" => Some(Self::EvaluateDisqualification),
+            "SampleDynamicCustomElement" => Some(Self::SampleDynamicCustomElement),
+            "AttributeDiscount" => Some(Self::AttributeDiscount),
+            "GroupingAndAggregatePricing" => Some(Self::GroupingAndAggregatePricing),
+            "ManualDiscount" => Some(Self::ManualDiscount),
+            "SubscriptionPricing" => Some(Self::SubscriptionPricing),
+            "Proration" => Some(Self::Proration),
+            "BundleDiscount" => Some(Self::BundleDiscount),
+            "ListGroup" => Some(Self::ListGroup),
+            "StopPricing" => Some(Self::StopPricing),
+            "PromotionsDiscount" => Some(Self::PromotionsDiscount),
+            "RoundingValues" => Some(Self::RoundingValues),
+            "VolumeTierDiscount" => Some(Self::VolumeTierDiscount),
+            "SampleCustomElementWithExpressionAndListFilter" => {
+                Some(Self::SampleCustomElementWithExpressionAndListFilter)
+            }
+            "PricingSettings" => Some(Self::PricingSettings),
+            "ApexAction" => Some(Self::ApexAction),
+            "DerivedPricing" => Some(Self::DerivedPricing),
+            "RecordAction" => Some(Self::RecordAction),
+            "IntegrationOrchestration" => Some(Self::IntegrationOrchestration),
+            "FormulaBasedPricing" => Some(Self::FormulaBasedPricing),
+            "ComplianceCheck" => Some(Self::ComplianceCheck),
+            "DiscountDistributionService" => Some(Self::DiscountDistributionService),
+            "RatingVolumeDiscount" => Some(Self::RatingVolumeDiscount),
+            "BaseRate" => Some(Self::BaseRate),
+            "RatingAttributeDiscount" => Some(Self::RatingAttributeDiscount),
+            "RatingSetting" => Some(Self::RatingSetting),
+            "RuleFetch" => Some(Self::RuleFetch),
+            "MapProduct" => Some(Self::MapProduct),
+            "AssetDiscovery" => Some(Self::AssetDiscovery),
+            "RatingTierDiscount" => Some(Self::RatingTierDiscount),
+            "AssignmentElement" => Some(Self::AssignmentElement),
+            "ComplianceControlLog" => Some(Self::ComplianceControlLog),
+            "CommercePricing" => Some(Self::CommercePricing),
+            "MinimumPrice" => Some(Self::MinimumPrice),
+            "FormulaBasedRating" => Some(Self::FormulaBasedRating),
+            "GroupingAndAggregateRating" => Some(Self::GroupingAndAggregateRating),
+            "RatingRoundingValues" => Some(Self::RatingRoundingValues),
+            "StopRating" => Some(Self::StopRating),
+            "ManualRatingDiscount" => Some(Self::ManualRatingDiscount),
+            "RateAdjustmentMatrix" => Some(Self::RateAdjustmentMatrix),
+            "RateAssignment" => Some(Self::RateAssignment),
+            "PriceGuidance" => Some(Self::PriceGuidance),
+            "RateCardResolution" => Some(Self::RateCardResolution),
+            "RateCardEntryResolution" => Some(Self::RateCardEntryResolution),
+            "RateAdjustmentByTierResolution" => Some(Self::RateAdjustmentByTierResolution),
+            "Constraint" => Some(Self::Constraint),
+            "RateAdjustmentByAttributeResolution" => {
+                Some(Self::RateAdjustmentByAttributeResolution)
+            }
+            "ApexListAction" => Some(Self::ApexListAction),
+            "TermGpaCalculation" => Some(Self::TermGpaCalculation),
+            "TermGpaReporting" => Some(Self::TermGpaReporting),
+            "MultiRecipientProductQualification" => Some(Self::MultiRecipientProductQualification),
+            "NegotiatedRateCardEntryResolution" => Some(Self::NegotiatedRateCardEntryResolution),
+            "UpsertRecord" => Some(Self::UpsertRecord),
+            "NegotiatedBaseRate" => Some(Self::NegotiatedBaseRate),
+            "BreakdownLineMapping" => Some(Self::BreakdownLineMapping),
+            "NegotiatedTierAdjustment" => Some(Self::NegotiatedTierAdjustment),
+            "NegotiatedVolumeAdjustment" => Some(Self::NegotiatedVolumeAdjustment),
+            "DiscoverySettings" => Some(Self::DiscoverySettings),
+            "IssueExtendedReward" => Some(Self::IssueExtendedReward),
+            "GetCustomerPromotionAttrValue" => Some(Self::GetCustomerPromotionAttrValue),
+            "UpdateCustomerPromotionAttrValue" => Some(Self::UpdateCustomerPromotionAttrValue),
+            "CalculateQuantity" => Some(Self::CalculateQuantity),
+            "BindingObjectRateCardEntryResolution" => {
+                Some(Self::BindingObjectRateCardEntryResolution)
+            }
+            "BindingObjectRateAdjustmentResolution" => {
+                Some(Self::BindingObjectRateAdjustmentResolution)
+            }
+            "PricingPropagation" => Some(Self::PricingPropagation),
+            "PriceRevision" => Some(Self::PriceRevision),
+            "AteprlRecordCreator" => Some(Self::AteprlRecordCreator),
+            "PromotionExecution" => Some(Self::PromotionExecution),
+            "AssignmentRuleCustomUser" => Some(Self::AssignmentRuleCustomUser),
+            "AssignmentRuleCustomQueue" => Some(Self::AssignmentRuleCustomQueue),
+            "CommitmentAdjustment" => Some(Self::CommitmentAdjustment),
+            "RatingBreakdownLineMapping" => Some(Self::RatingBreakdownLineMapping),
+            "DynamicRulesExecutor" => Some(Self::DynamicRulesExecutor),
+            "AttributeAdjustmentMatrix" => Some(Self::AttributeAdjustmentMatrix),
+            "GetMemberPartnerLinkageStatus" => Some(Self::GetMemberPartnerLinkageStatus),
+            "InterNodeDataCopy" => Some(Self::InterNodeDataCopy),
+            "PredictiveAI" => Some(Self::PredictiveAI),
+            "SampleTaxCalculatorCustomElement" => Some(Self::SampleTaxCalculatorCustomElement),
+            "SampleJavaBasedTaxCalculatorCustomElement" => {
+                Some(Self::SampleJavaBasedTaxCalculatorCustomElement)
+            }
+            "SampleOrderLineNetPriceCustomElement" => {
+                Some(Self::SampleOrderLineNetPriceCustomElement)
+            }
+            "SampleSalesContextValidationJavaCustomElement" => {
+                Some(Self::SampleSalesContextValidationJavaCustomElement)
+            }
+            "SampleSalesContextValidationJsCustomElement" => {
+                Some(Self::SampleSalesContextValidationJsCustomElement)
+            }
+            "EvaluateCatalogQualification" => Some(Self::EvaluateCatalogQualification),
+            "EvaluateCatalogDisqualification" => Some(Self::EvaluateCatalogDisqualification),
+            "PricingCalculationSchemaStep" => Some(Self::PricingCalculationSchemaStep),
+            "PricingKeyType" => Some(Self::PricingKeyType),
+            "PricingSpecification" => Some(Self::PricingSpecification),
+            "PricingSearchStrategyStep" => Some(Self::PricingSearchStrategyStep),
+            "PennyPerfectPricingComputation" => Some(Self::PennyPerfectPricingComputation),
+            "AdvancedPromotionExecution" => Some(Self::AdvancedPromotionExecution),
+            "GPMPromotionExecution" => Some(Self::GPMPromotionExecution),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::CreditPoints => "CreditPoints",
+            Self::DebitPoints => "DebitPoints",
+            Self::IssueVoucher => "IssueVoucher",
+            Self::IncreaseUsageForCumulativePromotion => "IncreaseUsageForCumulativePromotion",
+            Self::UpdateUsageForCumulativePromotion => "UpdateUsageForCumulativePromotion",
+            Self::AssignParameterValues => "AssignParameterValues",
+            Self::RunFlow => "RunFlow",
+            Self::GetOutputsFromDecisionTable => "GetOutputsFromDecisionTable",
+            Self::UpdatePointBalance => "UpdatePointBalance",
+            Self::GetMemberPointBalance => "GetMemberPointBalance",
+            Self::GetMemberTier => "GetMemberTier",
+            Self::BreAggregator => "BreAggregator",
+            Self::GetOutputsFromDecisionMatrix => "GetOutputsFromDecisionMatrix",
+            Self::GetMemberAttributesValues => "GetMemberAttributesValues",
+            Self::UpdateCurrentValueForMemberAttribute => "UpdateCurrentValueForMemberAttribute",
+            Self::BreAggregatorAssignment => "BreAggregatorAssignment",
+            Self::Crud => "Crud",
+            Self::AssignBadgeToMember => "AssignBadgeToMember",
+            Self::CheckMemberBadgeAssignment => "CheckMemberBadgeAssignment",
+            Self::ChangeMemberTier => "ChangeMemberTier",
+            Self::RunProgramProcess => "RunProgramProcess",
+            Self::GetMemberPromotions => "GetMemberPromotions",
+            Self::TestCustomElement => "TestCustomElement",
+            Self::AiAcceleratorSubscriberChurnPrediction => {
+                "AiAcceleratorSubscriberChurnPrediction"
+            }
+            Self::RedeemVoucher => "RedeemVoucher",
+            Self::ListPrice => "ListPrice",
+            Self::PriceAdjustmentMatrix => "PriceAdjustmentMatrix",
+            Self::SendMail => "SendMail",
+            Self::VolumeDiscount => "VolumeDiscount",
+            Self::GetUserData => "GetUserData",
+            Self::ListGroupCalculation => "ListGroupCalculation",
+            Self::RecordAlert => "RecordAlert",
+            Self::AutomatedClaimsProcessingValidation => "AutomatedClaimsProcessingValidation",
+            Self::EvaluateQualification => "EvaluateQualification",
+            Self::EvaluateCategoryQualification => "EvaluateCategoryQualification",
+            Self::EvaluateCategoryDisqualification => "EvaluateCategoryDisqualification",
+            Self::SampleBusinessElementWithContext => "SampleBusinessElementWithContext",
+            Self::EvaluateDisqualification => "EvaluateDisqualification",
+            Self::SampleDynamicCustomElement => "SampleDynamicCustomElement",
+            Self::AttributeDiscount => "AttributeDiscount",
+            Self::GroupingAndAggregatePricing => "GroupingAndAggregatePricing",
+            Self::ManualDiscount => "ManualDiscount",
+            Self::SubscriptionPricing => "SubscriptionPricing",
+            Self::Proration => "Proration",
+            Self::BundleDiscount => "BundleDiscount",
+            Self::ListGroup => "ListGroup",
+            Self::StopPricing => "StopPricing",
+            Self::PromotionsDiscount => "PromotionsDiscount",
+            Self::RoundingValues => "RoundingValues",
+            Self::VolumeTierDiscount => "VolumeTierDiscount",
+            Self::SampleCustomElementWithExpressionAndListFilter => {
+                "SampleCustomElementWithExpressionAndListFilter"
+            }
+            Self::PricingSettings => "PricingSettings",
+            Self::ApexAction => "ApexAction",
+            Self::DerivedPricing => "DerivedPricing",
+            Self::RecordAction => "RecordAction",
+            Self::IntegrationOrchestration => "IntegrationOrchestration",
+            Self::FormulaBasedPricing => "FormulaBasedPricing",
+            Self::ComplianceCheck => "ComplianceCheck",
+            Self::DiscountDistributionService => "DiscountDistributionService",
+            Self::RatingVolumeDiscount => "RatingVolumeDiscount",
+            Self::BaseRate => "BaseRate",
+            Self::RatingAttributeDiscount => "RatingAttributeDiscount",
+            Self::RatingSetting => "RatingSetting",
+            Self::RuleFetch => "RuleFetch",
+            Self::MapProduct => "MapProduct",
+            Self::AssetDiscovery => "AssetDiscovery",
+            Self::RatingTierDiscount => "RatingTierDiscount",
+            Self::AssignmentElement => "AssignmentElement",
+            Self::ComplianceControlLog => "ComplianceControlLog",
+            Self::CommercePricing => "CommercePricing",
+            Self::MinimumPrice => "MinimumPrice",
+            Self::FormulaBasedRating => "FormulaBasedRating",
+            Self::GroupingAndAggregateRating => "GroupingAndAggregateRating",
+            Self::RatingRoundingValues => "RatingRoundingValues",
+            Self::StopRating => "StopRating",
+            Self::ManualRatingDiscount => "ManualRatingDiscount",
+            Self::RateAdjustmentMatrix => "RateAdjustmentMatrix",
+            Self::RateAssignment => "RateAssignment",
+            Self::PriceGuidance => "PriceGuidance",
+            Self::RateCardResolution => "RateCardResolution",
+            Self::RateCardEntryResolution => "RateCardEntryResolution",
+            Self::RateAdjustmentByTierResolution => "RateAdjustmentByTierResolution",
+            Self::Constraint => "Constraint",
+            Self::RateAdjustmentByAttributeResolution => "RateAdjustmentByAttributeResolution",
+            Self::ApexListAction => "ApexListAction",
+            Self::TermGpaCalculation => "TermGpaCalculation",
+            Self::TermGpaReporting => "TermGpaReporting",
+            Self::MultiRecipientProductQualification => "MultiRecipientProductQualification",
+            Self::NegotiatedRateCardEntryResolution => "NegotiatedRateCardEntryResolution",
+            Self::UpsertRecord => "UpsertRecord",
+            Self::NegotiatedBaseRate => "NegotiatedBaseRate",
+            Self::BreakdownLineMapping => "BreakdownLineMapping",
+            Self::NegotiatedTierAdjustment => "NegotiatedTierAdjustment",
+            Self::NegotiatedVolumeAdjustment => "NegotiatedVolumeAdjustment",
+            Self::DiscoverySettings => "DiscoverySettings",
+            Self::IssueExtendedReward => "IssueExtendedReward",
+            Self::GetCustomerPromotionAttrValue => "GetCustomerPromotionAttrValue",
+            Self::UpdateCustomerPromotionAttrValue => "UpdateCustomerPromotionAttrValue",
+            Self::CalculateQuantity => "CalculateQuantity",
+            Self::BindingObjectRateCardEntryResolution => "BindingObjectRateCardEntryResolution",
+            Self::BindingObjectRateAdjustmentResolution => "BindingObjectRateAdjustmentResolution",
+            Self::PricingPropagation => "PricingPropagation",
+            Self::PriceRevision => "PriceRevision",
+            Self::AteprlRecordCreator => "AteprlRecordCreator",
+            Self::PromotionExecution => "PromotionExecution",
+            Self::AssignmentRuleCustomUser => "AssignmentRuleCustomUser",
+            Self::AssignmentRuleCustomQueue => "AssignmentRuleCustomQueue",
+            Self::CommitmentAdjustment => "CommitmentAdjustment",
+            Self::RatingBreakdownLineMapping => "RatingBreakdownLineMapping",
+            Self::DynamicRulesExecutor => "DynamicRulesExecutor",
+            Self::AttributeAdjustmentMatrix => "AttributeAdjustmentMatrix",
+            Self::GetMemberPartnerLinkageStatus => "GetMemberPartnerLinkageStatus",
+            Self::InterNodeDataCopy => "InterNodeDataCopy",
+            Self::PredictiveAI => "PredictiveAI",
+            Self::SampleTaxCalculatorCustomElement => "SampleTaxCalculatorCustomElement",
+            Self::SampleJavaBasedTaxCalculatorCustomElement => {
+                "SampleJavaBasedTaxCalculatorCustomElement"
+            }
+            Self::SampleOrderLineNetPriceCustomElement => "SampleOrderLineNetPriceCustomElement",
+            Self::SampleSalesContextValidationJavaCustomElement => {
+                "SampleSalesContextValidationJavaCustomElement"
+            }
+            Self::SampleSalesContextValidationJsCustomElement => {
+                "SampleSalesContextValidationJsCustomElement"
+            }
+            Self::EvaluateCatalogQualification => "EvaluateCatalogQualification",
+            Self::EvaluateCatalogDisqualification => "EvaluateCatalogDisqualification",
+            Self::PricingCalculationSchemaStep => "PricingCalculationSchemaStep",
+            Self::PricingKeyType => "PricingKeyType",
+            Self::PricingSpecification => "PricingSpecification",
+            Self::PricingSearchStrategyStep => "PricingSearchStrategyStep",
+            Self::PennyPerfectPricingComputation => "PennyPerfectPricingComputation",
+            Self::AdvancedPromotionExecution => "AdvancedPromotionExecution",
+            Self::GPMPromotionExecution => "GPMPromotionExecution",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for BusinessKnowledgeModel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for BusinessKnowledgeModel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for BusinessKnowledgeModel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "BusinessKnowledgeModel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::BusinessKnowledgeModel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`BusinessKnowledgeModel`].
 pub(crate) static BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2034,8 +2555,8 @@ impl crate::descriptor::Described for ExpressionSetVariableField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetAggregationFunction {
     #[default]
     Sum,
@@ -2045,6 +2566,61 @@ pub enum ExpsSetAggregationFunction {
     ListSum,
     ListAvg,
     ListSize,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetAggregationFunction {
+    const DECLARED: &'static [&'static str] =
+        &["Sum", "Avg", "Min", "Max", "ListSum", "ListAvg", "ListSize"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Sum" => Some(Self::Sum),
+            "Avg" => Some(Self::Avg),
+            "Min" => Some(Self::Min),
+            "Max" => Some(Self::Max),
+            "ListSum" => Some(Self::ListSum),
+            "ListAvg" => Some(Self::ListAvg),
+            "ListSize" => Some(Self::ListSize),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Sum => "Sum",
+            Self::Avg => "Avg",
+            Self::Min => "Min",
+            Self::Max => "Max",
+            Self::ListSum => "ListSum",
+            Self::ListAvg => "ListAvg",
+            Self::ListSize => "ListSize",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetAggregationFunction {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetAggregationFunction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetAggregationFunction {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetAggregationFunction".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetAggregationFunction").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetAggregationFunction`].
 pub(crate) static EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2061,8 +2637,8 @@ impl crate::descriptor::Described for ExpsSetAggregationFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetConditionOperator {
     #[default]
     Equals,
@@ -2075,6 +2651,77 @@ pub enum ExpsSetConditionOperator {
     DoesNotContain,
     IsNull,
     IsNotNull,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetConditionOperator {
+    const DECLARED: &'static [&'static str] = &[
+        "Equals",
+        "NotEquals",
+        "GreaterThan",
+        "GreaterThanOrEquals",
+        "LessThan",
+        "LessThanOrEquals",
+        "Contains",
+        "DoesNotContain",
+        "IsNull",
+        "IsNotNull",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Equals" => Some(Self::Equals),
+            "NotEquals" => Some(Self::NotEquals),
+            "GreaterThan" => Some(Self::GreaterThan),
+            "GreaterThanOrEquals" => Some(Self::GreaterThanOrEquals),
+            "LessThan" => Some(Self::LessThan),
+            "LessThanOrEquals" => Some(Self::LessThanOrEquals),
+            "Contains" => Some(Self::Contains),
+            "DoesNotContain" => Some(Self::DoesNotContain),
+            "IsNull" => Some(Self::IsNull),
+            "IsNotNull" => Some(Self::IsNotNull),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Equals => "Equals",
+            Self::NotEquals => "NotEquals",
+            Self::GreaterThan => "GreaterThan",
+            Self::GreaterThanOrEquals => "GreaterThanOrEquals",
+            Self::LessThan => "LessThan",
+            Self::LessThanOrEquals => "LessThanOrEquals",
+            Self::Contains => "Contains",
+            Self::DoesNotContain => "DoesNotContain",
+            Self::IsNull => "IsNull",
+            Self::IsNotNull => "IsNotNull",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetConditionOperator {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetConditionOperator {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetConditionOperator {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetConditionOperator".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetConditionOperator").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetConditionOperator`].
 pub(crate) static EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2091,8 +2738,8 @@ impl crate::descriptor::Described for ExpsSetConditionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetStatus {
     #[default]
     Draft,
@@ -2100,6 +2747,57 @@ pub enum ExpsSetStatus {
     Inactive,
     InvalidDraft,
     Obsolete,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetStatus {
+    const DECLARED: &'static [&'static str] =
+        &["Draft", "Active", "Inactive", "InvalidDraft", "Obsolete"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Draft" => Some(Self::Draft),
+            "Active" => Some(Self::Active),
+            "Inactive" => Some(Self::Inactive),
+            "InvalidDraft" => Some(Self::InvalidDraft),
+            "Obsolete" => Some(Self::Obsolete),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Draft => "Draft",
+            Self::Active => "Active",
+            Self::Inactive => "Inactive",
+            Self::InvalidDraft => "InvalidDraft",
+            Self::Obsolete => "Obsolete",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetStatus`].
 pub(crate) static EXPS_SET_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2115,8 +2813,8 @@ pub(crate) static EXPS_SET_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for ExpsSetStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetStepType {
     #[default]
     Condition,
@@ -2129,6 +2827,77 @@ pub enum ExpsSetStepType {
     ListFilter,
     AdvancedListFilter,
     ListBranch,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetStepType {
+    const DECLARED: &'static [&'static str] = &[
+        "Condition",
+        "AdvancedCondition",
+        "Branch",
+        "DefaultPath",
+        "SubExpression",
+        "BusinessKnowledgeModel",
+        "ListGroup",
+        "ListFilter",
+        "AdvancedListFilter",
+        "ListBranch",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Condition" => Some(Self::Condition),
+            "AdvancedCondition" => Some(Self::AdvancedCondition),
+            "Branch" => Some(Self::Branch),
+            "DefaultPath" => Some(Self::DefaultPath),
+            "SubExpression" => Some(Self::SubExpression),
+            "BusinessKnowledgeModel" => Some(Self::BusinessKnowledgeModel),
+            "ListGroup" => Some(Self::ListGroup),
+            "ListFilter" => Some(Self::ListFilter),
+            "AdvancedListFilter" => Some(Self::AdvancedListFilter),
+            "ListBranch" => Some(Self::ListBranch),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Condition => "Condition",
+            Self::AdvancedCondition => "AdvancedCondition",
+            Self::Branch => "Branch",
+            Self::DefaultPath => "DefaultPath",
+            Self::SubExpression => "SubExpression",
+            Self::BusinessKnowledgeModel => "BusinessKnowledgeModel",
+            Self::ListGroup => "ListGroup",
+            Self::ListFilter => "ListFilter",
+            Self::AdvancedListFilter => "AdvancedListFilter",
+            Self::ListBranch => "ListBranch",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetStepType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetStepType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetStepType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetStepType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetStepType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetStepType`].
 pub(crate) static EXPS_SET_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2144,8 +2913,8 @@ pub(crate) static EXPS_SET_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for ExpsSetStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STEP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetValueType {
     #[default]
     Literal,
@@ -2153,6 +2922,57 @@ pub enum ExpsSetValueType {
     PickList,
     Formula,
     Lookup,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetValueType {
+    const DECLARED: &'static [&'static str] =
+        &["Literal", "Parameter", "PickList", "Formula", "Lookup"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Literal" => Some(Self::Literal),
+            "Parameter" => Some(Self::Parameter),
+            "PickList" => Some(Self::PickList),
+            "Formula" => Some(Self::Formula),
+            "Lookup" => Some(Self::Lookup),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Literal => "Literal",
+            Self::Parameter => "Parameter",
+            Self::PickList => "PickList",
+            Self::Formula => "Formula",
+            Self::Lookup => "Lookup",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetValueType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetValueType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetValueType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetValueType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetValueType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetValueType`].
 pub(crate) static EXPS_SET_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2168,13 +2988,59 @@ pub(crate) static EXPS_SET_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for ExpsSetValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetVariableLookupType {
     #[default]
     SubExpression,
     DecisionMatrix,
     DecisionTable,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetVariableLookupType {
+    const DECLARED: &'static [&'static str] = &["SubExpression", "DecisionMatrix", "DecisionTable"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "SubExpression" => Some(Self::SubExpression),
+            "DecisionMatrix" => Some(Self::DecisionMatrix),
+            "DecisionTable" => Some(Self::DecisionTable),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::SubExpression => "SubExpression",
+            Self::DecisionMatrix => "DecisionMatrix",
+            Self::DecisionTable => "DecisionTable",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetVariableLookupType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetVariableLookupType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetVariableLookupType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetVariableLookupType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetVariableLookupType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetVariableLookupType`].
 pub(crate) static EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2191,8 +3057,8 @@ impl crate::descriptor::Described for ExpsSetVariableLookupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ExpsSetVariableType {
     #[default]
     Variable,
@@ -2203,6 +3069,71 @@ pub enum ExpsSetVariableType {
     ContextCustomAttributeTag,
     LocalNode,
     LocalListVariable,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ExpsSetVariableType {
+    const DECLARED: &'static [&'static str] = &[
+        "Variable",
+        "Constant",
+        "Formula",
+        "ExecutableContextDefinitionTag",
+        "ContextDynamicAttributeTag",
+        "ContextCustomAttributeTag",
+        "LocalNode",
+        "LocalListVariable",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Variable" => Some(Self::Variable),
+            "Constant" => Some(Self::Constant),
+            "Formula" => Some(Self::Formula),
+            "ExecutableContextDefinitionTag" => Some(Self::ExecutableContextDefinitionTag),
+            "ContextDynamicAttributeTag" => Some(Self::ContextDynamicAttributeTag),
+            "ContextCustomAttributeTag" => Some(Self::ContextCustomAttributeTag),
+            "LocalNode" => Some(Self::LocalNode),
+            "LocalListVariable" => Some(Self::LocalListVariable),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Variable => "Variable",
+            Self::Constant => "Constant",
+            Self::Formula => "Formula",
+            Self::ExecutableContextDefinitionTag => "ExecutableContextDefinitionTag",
+            Self::ContextDynamicAttributeTag => "ContextDynamicAttributeTag",
+            Self::ContextCustomAttributeTag => "ContextCustomAttributeTag",
+            Self::LocalNode => "LocalNode",
+            Self::LocalListVariable => "LocalListVariable",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ExpsSetVariableType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExpsSetVariableType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ExpsSetVariableType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ExpsSetVariableType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ExpsSetVariableType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ExpsSetVariableType`].
 pub(crate) static EXPS_SET_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2689,11 +3620,53 @@ impl crate::traits::JsonSerializable for IndustriesLoyaltySettings {}
 impl crate::traits::SettingsType for IndustriesLoyaltySettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesLoyaltySettings";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcActParamOper {
     #[default]
     Equals,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcActParamOper {
+    const DECLARED: &'static [&'static str] = &["Equals"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Equals" => Some(Self::Equals),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Equals => "Equals",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcActParamOper {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcActParamOper {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcActParamOper {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcActParamOper".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcActParamOper").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcActParamOper`].
 pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2710,12 +3683,56 @@ impl crate::descriptor::Described for LoyaltyPgmProcActParamOper {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcActParamType {
     #[default]
     Literal,
     Parameter,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcActParamType {
+    const DECLARED: &'static [&'static str] = &["Literal", "Parameter"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Literal" => Some(Self::Literal),
+            "Parameter" => Some(Self::Parameter),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Literal => "Literal",
+            Self::Parameter => "Parameter",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcActParamType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcActParamType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcActParamType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcActParamType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcActParamType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcActParamType`].
 pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2732,8 +3749,8 @@ impl crate::descriptor::Described for LoyaltyPgmProcActParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcActionType {
     #[default]
     CreditPoints,
@@ -2761,6 +3778,126 @@ pub enum LoyaltyPgmProcActionType {
     GetCustomerPromotionAttrValue,
     UpdateCustomerPromotionAttrValue,
     GetMemberPartnerLinkageStatus,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcActionType {
+    const DECLARED: &'static [&'static str] = &[
+        "CreditPoints",
+        "DebitPoints",
+        "IssueVoucher",
+        "IncreaseUsageForCumulativePromotion",
+        "UpdateUsageForCumulativePromotion",
+        "AssignParameterValues",
+        "RunFlow",
+        "GetOutputsFromDecisionTable",
+        "UpdatePointBalance",
+        "GetMemberPointBalance",
+        "GetMemberTier",
+        "GetMemberAttributesValues",
+        "UpdateCurrentValueForMemberAttribute",
+        "RunProgramProcess",
+        "Crud",
+        "AssignBadgeToMember",
+        "CheckMemberBadgeAssignment",
+        "ChangeMemberTier",
+        "GetMemberPromotions",
+        "RedeemVoucher",
+        "SendMail",
+        "IssueExtendedReward",
+        "GetCustomerPromotionAttrValue",
+        "UpdateCustomerPromotionAttrValue",
+        "GetMemberPartnerLinkageStatus",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "CreditPoints" => Some(Self::CreditPoints),
+            "DebitPoints" => Some(Self::DebitPoints),
+            "IssueVoucher" => Some(Self::IssueVoucher),
+            "IncreaseUsageForCumulativePromotion" => {
+                Some(Self::IncreaseUsageForCumulativePromotion)
+            }
+            "UpdateUsageForCumulativePromotion" => Some(Self::UpdateUsageForCumulativePromotion),
+            "AssignParameterValues" => Some(Self::AssignParameterValues),
+            "RunFlow" => Some(Self::RunFlow),
+            "GetOutputsFromDecisionTable" => Some(Self::GetOutputsFromDecisionTable),
+            "UpdatePointBalance" => Some(Self::UpdatePointBalance),
+            "GetMemberPointBalance" => Some(Self::GetMemberPointBalance),
+            "GetMemberTier" => Some(Self::GetMemberTier),
+            "GetMemberAttributesValues" => Some(Self::GetMemberAttributesValues),
+            "UpdateCurrentValueForMemberAttribute" => {
+                Some(Self::UpdateCurrentValueForMemberAttribute)
+            }
+            "RunProgramProcess" => Some(Self::RunProgramProcess),
+            "Crud" => Some(Self::Crud),
+            "AssignBadgeToMember" => Some(Self::AssignBadgeToMember),
+            "CheckMemberBadgeAssignment" => Some(Self::CheckMemberBadgeAssignment),
+            "ChangeMemberTier" => Some(Self::ChangeMemberTier),
+            "GetMemberPromotions" => Some(Self::GetMemberPromotions),
+            "RedeemVoucher" => Some(Self::RedeemVoucher),
+            "SendMail" => Some(Self::SendMail),
+            "IssueExtendedReward" => Some(Self::IssueExtendedReward),
+            "GetCustomerPromotionAttrValue" => Some(Self::GetCustomerPromotionAttrValue),
+            "UpdateCustomerPromotionAttrValue" => Some(Self::UpdateCustomerPromotionAttrValue),
+            "GetMemberPartnerLinkageStatus" => Some(Self::GetMemberPartnerLinkageStatus),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::CreditPoints => "CreditPoints",
+            Self::DebitPoints => "DebitPoints",
+            Self::IssueVoucher => "IssueVoucher",
+            Self::IncreaseUsageForCumulativePromotion => "IncreaseUsageForCumulativePromotion",
+            Self::UpdateUsageForCumulativePromotion => "UpdateUsageForCumulativePromotion",
+            Self::AssignParameterValues => "AssignParameterValues",
+            Self::RunFlow => "RunFlow",
+            Self::GetOutputsFromDecisionTable => "GetOutputsFromDecisionTable",
+            Self::UpdatePointBalance => "UpdatePointBalance",
+            Self::GetMemberPointBalance => "GetMemberPointBalance",
+            Self::GetMemberTier => "GetMemberTier",
+            Self::GetMemberAttributesValues => "GetMemberAttributesValues",
+            Self::UpdateCurrentValueForMemberAttribute => "UpdateCurrentValueForMemberAttribute",
+            Self::RunProgramProcess => "RunProgramProcess",
+            Self::Crud => "Crud",
+            Self::AssignBadgeToMember => "AssignBadgeToMember",
+            Self::CheckMemberBadgeAssignment => "CheckMemberBadgeAssignment",
+            Self::ChangeMemberTier => "ChangeMemberTier",
+            Self::GetMemberPromotions => "GetMemberPromotions",
+            Self::RedeemVoucher => "RedeemVoucher",
+            Self::SendMail => "SendMail",
+            Self::IssueExtendedReward => "IssueExtendedReward",
+            Self::GetCustomerPromotionAttrValue => "GetCustomerPromotionAttrValue",
+            Self::UpdateCustomerPromotionAttrValue => "UpdateCustomerPromotionAttrValue",
+            Self::GetMemberPartnerLinkageStatus => "GetMemberPartnerLinkageStatus",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcActionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcActionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcActionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcActionType`].
 pub(crate) static LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2777,8 +3914,8 @@ impl crate::descriptor::Described for LoyaltyPgmProcActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcCondOperator {
     #[default]
     Equals,
@@ -2791,6 +3928,77 @@ pub enum LoyaltyPgmProcCondOperator {
     DoesNotContain,
     IsNull,
     IsNotNull,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcCondOperator {
+    const DECLARED: &'static [&'static str] = &[
+        "Equals",
+        "NotEquals",
+        "GreaterThan",
+        "GreaterThanOrEquals",
+        "LessThan",
+        "LessThanOrEquals",
+        "Contains",
+        "DoesNotContain",
+        "IsNull",
+        "IsNotNull",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Equals" => Some(Self::Equals),
+            "NotEquals" => Some(Self::NotEquals),
+            "GreaterThan" => Some(Self::GreaterThan),
+            "GreaterThanOrEquals" => Some(Self::GreaterThanOrEquals),
+            "LessThan" => Some(Self::LessThan),
+            "LessThanOrEquals" => Some(Self::LessThanOrEquals),
+            "Contains" => Some(Self::Contains),
+            "DoesNotContain" => Some(Self::DoesNotContain),
+            "IsNull" => Some(Self::IsNull),
+            "IsNotNull" => Some(Self::IsNotNull),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Equals => "Equals",
+            Self::NotEquals => "NotEquals",
+            Self::GreaterThan => "GreaterThan",
+            Self::GreaterThanOrEquals => "GreaterThanOrEquals",
+            Self::LessThan => "LessThan",
+            Self::LessThanOrEquals => "LessThanOrEquals",
+            Self::Contains => "Contains",
+            Self::DoesNotContain => "DoesNotContain",
+            Self::IsNull => "IsNull",
+            Self::IsNotNull => "IsNotNull",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcCondOperator {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcCondOperator {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcCondOperator {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcCondOperator".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcCondOperator").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcCondOperator`].
 pub(crate) static LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2807,14 +4015,62 @@ impl crate::descriptor::Described for LoyaltyPgmProcCondOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcCondType {
     #[default]
     Literal,
     Parameter,
     Formula,
     Lookup,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcCondType {
+    const DECLARED: &'static [&'static str] = &["Literal", "Parameter", "Formula", "Lookup"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Literal" => Some(Self::Literal),
+            "Parameter" => Some(Self::Parameter),
+            "Formula" => Some(Self::Formula),
+            "Lookup" => Some(Self::Lookup),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Literal => "Literal",
+            Self::Parameter => "Parameter",
+            Self::Formula => "Formula",
+            Self::Lookup => "Lookup",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcCondType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcCondType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcCondType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcCondType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcCondType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcCondType`].
 pub(crate) static LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2831,14 +4087,56 @@ impl crate::descriptor::Described for LoyaltyPgmProcCondType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcCrudActType {
     #[default]
-    #[serde(rename = "create")]
     Create,
-    #[serde(rename = "update")]
     Update,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcCrudActType {
+    const DECLARED: &'static [&'static str] = &["create", "update"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "create" => Some(Self::Create),
+            "update" => Some(Self::Update),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Create => "create",
+            Self::Update => "update",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcCrudActType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcCrudActType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcCrudActType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcCrudActType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcCrudActType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcCrudActType`].
 pub(crate) static LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2855,13 +4153,59 @@ impl crate::descriptor::Described for LoyaltyPgmProcCrudActType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcExecutionType {
     #[default]
     RealTime,
     Batch,
     BatchAndRealTime,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcExecutionType {
+    const DECLARED: &'static [&'static str] = &["RealTime", "Batch", "BatchAndRealTime"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "RealTime" => Some(Self::RealTime),
+            "Batch" => Some(Self::Batch),
+            "BatchAndRealTime" => Some(Self::BatchAndRealTime),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::RealTime => "RealTime",
+            Self::Batch => "Batch",
+            Self::BatchAndRealTime => "BatchAndRealTime",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcExecutionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcExecutionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcExecutionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcExecutionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcExecutionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcExecutionType`].
 pub(crate) static LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2878,8 +4222,8 @@ impl crate::descriptor::Described for LoyaltyPgmProcExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcParmDataType {
     #[default]
     Text,
@@ -2888,6 +4232,59 @@ pub enum LoyaltyPgmProcParmDataType {
     DateTime,
     Sobject,
     Boolean,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcParmDataType {
+    const DECLARED: &'static [&'static str] =
+        &["Text", "Numeric", "Date", "DateTime", "Sobject", "Boolean"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Text" => Some(Self::Text),
+            "Numeric" => Some(Self::Numeric),
+            "Date" => Some(Self::Date),
+            "DateTime" => Some(Self::DateTime),
+            "Sobject" => Some(Self::Sobject),
+            "Boolean" => Some(Self::Boolean),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Text => "Text",
+            Self::Numeric => "Numeric",
+            Self::Date => "Date",
+            Self::DateTime => "DateTime",
+            Self::Sobject => "Sobject",
+            Self::Boolean => "Boolean",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcParmDataType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcParmDataType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcParmDataType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcParmDataType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcParmDataType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcParmDataType`].
 pub(crate) static LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2904,13 +4301,59 @@ impl crate::descriptor::Described for LoyaltyPgmProcParmDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcParmType {
     #[default]
     Variable,
     Constant,
     Formula,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcParmType {
+    const DECLARED: &'static [&'static str] = &["Variable", "Constant", "Formula"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Variable" => Some(Self::Variable),
+            "Constant" => Some(Self::Constant),
+            "Formula" => Some(Self::Formula),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Variable => "Variable",
+            Self::Constant => "Constant",
+            Self::Formula => "Formula",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcParmType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcParmType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcParmType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcParmType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcParmType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcParmType`].
 pub(crate) static LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2927,13 +4370,59 @@ impl crate::descriptor::Described for LoyaltyPgmProcParmType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcRuleStatus {
     #[default]
     Draft,
     Active,
     Inactive,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcRuleStatus {
+    const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Draft" => Some(Self::Draft),
+            "Active" => Some(Self::Active),
+            "Inactive" => Some(Self::Inactive),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Draft => "Draft",
+            Self::Active => "Active",
+            Self::Inactive => "Inactive",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcRuleStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcRuleStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcRuleStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcRuleStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcRuleStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcRuleStatus`].
 pub(crate) static LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2950,14 +4439,63 @@ impl crate::descriptor::Described for LoyaltyPgmProcRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcRuleType {
     #[default]
     Condition,
     Action,
     ConditionGroup,
     DefaultPath,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcRuleType {
+    const DECLARED: &'static [&'static str] =
+        &["Condition", "Action", "ConditionGroup", "DefaultPath"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Condition" => Some(Self::Condition),
+            "Action" => Some(Self::Action),
+            "ConditionGroup" => Some(Self::ConditionGroup),
+            "DefaultPath" => Some(Self::DefaultPath),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Condition => "Condition",
+            Self::Action => "Action",
+            Self::ConditionGroup => "ConditionGroup",
+            Self::DefaultPath => "DefaultPath",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcRuleType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcRuleType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcRuleType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcRuleType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcRuleType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcRuleType`].
 pub(crate) static LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2974,13 +4512,59 @@ impl crate::descriptor::Described for LoyaltyPgmProcRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum LoyaltyPgmProcStatus {
     #[default]
     Draft,
     Active,
     Inactive,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for LoyaltyPgmProcStatus {
+    const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Draft" => Some(Self::Draft),
+            "Active" => Some(Self::Active),
+            "Inactive" => Some(Self::Inactive),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Draft => "Draft",
+            Self::Active => "Active",
+            Self::Inactive => "Inactive",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for LoyaltyPgmProcStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for LoyaltyPgmProcStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LoyaltyPgmProcStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::LoyaltyPgmProcStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`LoyaltyPgmProcStatus`].
 pub(crate) static LOYALTY_PGM_PROC_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

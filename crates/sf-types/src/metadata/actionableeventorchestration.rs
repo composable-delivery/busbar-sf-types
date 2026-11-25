@@ -60,12 +60,56 @@ impl crate::traits::JsonSerializable for AssociationEngineSettings {}
 impl crate::traits::SettingsType for AssociationEngineSettings {
     const SCRATCH_DEF_KEY: &'static str = "associationEngineSettings";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum AssociationEventType {
     #[default]
     Create,
     Update,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for AssociationEventType {
+    const DECLARED: &'static [&'static str] = &["Create", "Update"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Create" => Some(Self::Create),
+            "Update" => Some(Self::Update),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Create => "Create",
+            Self::Update => "Update",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for AssociationEventType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for AssociationEventType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for AssociationEventType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "AssociationEventType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::AssociationEventType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`AssociationEventType`].
 pub(crate) static ASSOCIATION_EVENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -82,13 +126,59 @@ impl crate::descriptor::Described for AssociationEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ASSOCIATION_EVENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum AssociationStatusType {
     #[default]
     Draft,
     Active,
     Inactive,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for AssociationStatusType {
+    const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Draft" => Some(Self::Draft),
+            "Active" => Some(Self::Active),
+            "Inactive" => Some(Self::Inactive),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Draft => "Draft",
+            Self::Active => "Active",
+            Self::Inactive => "Inactive",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for AssociationStatusType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for AssociationStatusType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for AssociationStatusType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "AssociationStatusType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::AssociationStatusType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`AssociationStatusType`].
 pub(crate) static ASSOCIATION_STATUS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -105,11 +195,53 @@ impl crate::descriptor::Described for AssociationStatusType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ASSOCIATION_STATUS_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum AssociationType {
     #[default]
     BranchManagement,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for AssociationType {
+    const DECLARED: &'static [&'static str] = &["BranchManagement"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "BranchManagement" => Some(Self::BranchManagement),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::BranchManagement => "BranchManagement",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for AssociationType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for AssociationType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for AssociationType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "AssociationType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::AssociationType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`AssociationType`].
 pub(crate) static ASSOCIATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -373,8 +505,8 @@ impl crate::component::MetadataType for Icon {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum IconUsageType {
     #[default]
     PersonLifeEvent,
@@ -384,6 +516,68 @@ pub enum IconUsageType {
     AssetMilestone,
     FinancialAccountMilestone,
     CollectionPlanMilestone,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for IconUsageType {
+    const DECLARED: &'static [&'static str] = &[
+        "PersonLifeEvent",
+        "InsurancePolicy",
+        "BusinessMilestone",
+        "Interaction",
+        "AssetMilestone",
+        "FinancialAccountMilestone",
+        "CollectionPlanMilestone",
+    ];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "PersonLifeEvent" => Some(Self::PersonLifeEvent),
+            "InsurancePolicy" => Some(Self::InsurancePolicy),
+            "BusinessMilestone" => Some(Self::BusinessMilestone),
+            "Interaction" => Some(Self::Interaction),
+            "AssetMilestone" => Some(Self::AssetMilestone),
+            "FinancialAccountMilestone" => Some(Self::FinancialAccountMilestone),
+            "CollectionPlanMilestone" => Some(Self::CollectionPlanMilestone),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::PersonLifeEvent => "PersonLifeEvent",
+            Self::InsurancePolicy => "InsurancePolicy",
+            Self::BusinessMilestone => "BusinessMilestone",
+            Self::Interaction => "Interaction",
+            Self::AssetMilestone => "AssetMilestone",
+            Self::FinancialAccountMilestone => "FinancialAccountMilestone",
+            Self::CollectionPlanMilestone => "CollectionPlanMilestone",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for IconUsageType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for IconUsageType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for IconUsageType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "IconUsageType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::IconUsageType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`IconUsageType`].
 pub(crate) static ICON_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -718,13 +912,59 @@ impl crate::component::MetadataType for ParticipantRole {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, Default)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum ParticipantRoleAccessLevel {
     #[default]
     None,
     Read,
     Edit,
+    /// A value that is not one of the declared ones, with its text.
+    Other(String),
+}
+impl crate::open_enum::OpenEnum for ParticipantRoleAccessLevel {
+    const DECLARED: &'static [&'static str] = &["None", "Read", "Edit"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "None" => Some(Self::None),
+            "Read" => Some(Self::Read),
+            "Edit" => Some(Self::Edit),
+            _ => None,
+        }
+    }
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+    fn as_str(&self) -> &str {
+        match self {
+            Self::None => "None",
+            Self::Read => "Read",
+            Self::Edit => "Edit",
+            Self::Other(text) => text,
+        }
+    }
+}
+impl serde::Serialize for ParticipantRoleAccessLevel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::open_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ParticipantRoleAccessLevel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::open_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for ParticipantRoleAccessLevel {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "ParticipantRoleAccessLevel".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::ParticipantRoleAccessLevel").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::open_enum::json_schema::<Self>(None)
+    }
 }
 /// The descriptor of [`ParticipantRoleAccessLevel`].
 pub(crate) static PARTICIPANT_ROLE_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
