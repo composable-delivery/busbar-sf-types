@@ -2581,7 +2581,8 @@ pub struct ListedSObject {
     pub api: crate::sobjects::SObjectApi,
     /// The Cargo feature that compiles it in: `sobject-` and the API name in kebab case.
     pub feature: &'static str,
-    /// What the Busbar crates do with its records, which is why it is listed.
+    /// What the object is in Salesforce and why a typed record of it is generally useful,
+    /// which is why it is listed.
     pub reason: &'static str,
     /// The declared type that is this same Salesforce object, as its path in
     /// `busbar-sf-types` and the feature that compiles it, such as
@@ -2599,12 +2600,12 @@ pub struct ListedSObject {
 /// The sObjects `busbar-sf-types` ships records and descriptors for, ordered by API, then
 /// API name.
 ///
-/// The rule for adding an entry: a published Busbar crate states that it reads or writes the
-/// object's records, and the entry's `reason` says what it does with them. An object is never
-/// added for being common or useful in general: what describe returns depends on the org's
-/// edition and enabled features, so one org's describe is not a fact of the platform, and an
-/// org's own schema belongs to the org schema store. Any other object's records are generated into
-/// the user's own crate by the `sobject_records` command
+/// The rule for adding an entry: the object is a standard part of the Salesforce platform,
+/// and the entry's `reason` states what the object is and why a typed record of it is
+/// generally useful. An object is not added for being common alone: what describe returns
+/// depends on the org's edition and enabled features, so one org's describe is not a fact of
+/// the platform, and an org's own schema is its own to keep. Any other object's records are
+/// generated into the user's own crate by the `sobject_records` command
 /// ([`SObjectCommand`](crate::sobjects::SObjectCommand)). The committed generator input is
 /// the filtered describe of exactly these objects.
 ///
@@ -2622,75 +2623,77 @@ pub const SOBJECTS: &[ListedSObject] = &[
         api: crate::sobjects::SObjectApi::Rest,
         feature: "sobject-active-scratch-org",
         declared_type: None,
-        reason: "a Dev Hub record per live scratch org; deleting it deletes the scratch org",
+        reason: "the Dev Hub record of a live scratch org; deleting it deletes the scratch org",
     },
     ListedSObject {
         api_name: "Organization",
         api: crate::sobjects::SObjectApi::Rest,
         feature: "sobject-organization",
         declared_type: None,
-        reason: "the connected org's own facts: its ID, edition, instance and whether it is a \
-                 sandbox or a scratch org",
+        reason: "the org's own facts: its ID, edition, instance and whether it is a sandbox or \
+                 a scratch org",
     },
     ListedSObject {
         api_name: "PermissionSet",
         api: crate::sobjects::SObjectApi::Rest,
         feature: "sobject-permission-set",
         declared_type: None,
-        reason: "finding a permission set's ID by name before assigning it",
+        reason: "a named bundle of permissions that can be assigned to users; its ID is what an \
+                 assignment refers to",
     },
     ListedSObject {
         api_name: "PermissionSetAssignment",
         api: crate::sobjects::SObjectApi::Rest,
         feature: "sobject-permission-set-assignment",
         declared_type: None,
-        reason: "granting and revoking a permission set for a user, such as the run-as user",
+        reason: "the record that grants a permission set to a user; deleting it revokes the \
+                 grant",
     },
     ListedSObject {
         api_name: "ScratchOrgInfo",
         api: crate::sobjects::SObjectApi::Rest,
         feature: "sobject-scratch-org-info",
         declared_type: None,
-        reason: "a Dev Hub request for a scratch org; replaces the hand-written type in \
-                 busbar-sf-rest",
+        reason: "the record a Dev Hub creates a scratch org from, and that reports the \
+                 creation's status",
     },
     ListedSObject {
         api_name: "User",
         api: crate::sobjects::SObjectApi::Rest,
         feature: "sobject-user",
         declared_type: None,
-        reason: "the run-as user and the scratch org's admin user: their IDs and user names",
+        reason: "a person or integration that can log in to the org: its ID, user name and \
+                 profile",
     },
     ListedSObject {
         api_name: "ApexClass",
         api: crate::sobjects::SObjectApi::Tooling,
         feature: "sobject-apex-class",
         declared_type: None,
-        reason: "busbar-sf-tooling reads an Apex class by name: its ID, body, API version and \
-                 status",
+        reason: "an Apex class in the org: its ID, name, body, API version and status",
     },
     ListedSObject {
         api_name: "ApexTrigger",
         api: crate::sobjects::SObjectApi::Tooling,
         feature: "sobject-apex-trigger",
         declared_type: None,
-        reason: "busbar-sf-tooling reads an Apex trigger by name: its ID, body, object and \
-                 status",
+        reason: "an Apex trigger in the org: its ID, name, body, object and status",
     },
     ListedSObject {
         api_name: "PackageInstallRequest",
         api: crate::sobjects::SObjectApi::Tooling,
         feature: "sobject-package-install-request",
         declared_type: Some(("packaging::packages::PackageInstallRequest", "packaging")),
-        reason: "installing a package version into an org, and polling the install",
+        reason: "the request that installs a package version into an org, and reports the \
+                 install's status",
     },
     ListedSObject {
         api_name: "SubscriberPackageVersion",
         api: crate::sobjects::SObjectApi::Tooling,
         feature: "sobject-subscriber-package-version",
         declared_type: Some(("packaging::packages::SubscriberPackageVersion", "packaging")),
-        reason: "resolving a package version's ID, key protection and dependencies before an \
-                 install",
+        reason: "a package version as seen from a subscriber org: its ID, key protection and \
+                 dependencies",
     },
 ];
 

@@ -1,7 +1,7 @@
 //! Checked Salesforce values: text and numbers whose platform rule is stricter than the
 //! describe type of the fields that hold them.
 //!
-//! | Type | Rule | Feature | Fields that hold it (`sf-typegen`'s `VALUE_TYPE_FIELDS`) |
+//! | Type | Rule | Feature | Fields that hold it |
 //! |---|---|---|---|
 //! | [`DurationDays`] | 1 to 30 | always | `ScratchOrgInfo.DurationDays` |
 //! | [`Features`] | `;`-separated names | always | `ScratchOrgInfo.Features` |
@@ -16,8 +16,6 @@
 //! pattern matches". `TextPattern` needs the `regex` crate, so it and the types that use it
 //! sit behind `text-pattern`; with no feature on, this module compiles only [`DurationDays`]
 //! and [`Features`].
-//!
-//! `busbar-sf-client` and `busbar-sf-rest` re-export these types at their earlier paths.
 
 mod duration_days;
 mod features;

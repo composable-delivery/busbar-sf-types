@@ -30,7 +30,7 @@ fn committed_features() -> BTreeSet<String> {
 }
 
 #[test]
-fn sobjects_lists_the_10_objects_a_busbar_crate_needs() {
+fn sobjects_lists_the_10_listed_objects() {
     let listed: Vec<(SObjectApi, &str)> = SOBJECTS.iter().map(|l| (l.api, l.api_name)).collect();
     assert_eq!(
         listed,
@@ -85,55 +85,57 @@ fn every_sobjects_entry_states_its_need_and_its_feature_by_the_naming_rule() {
 }
 
 #[test]
-fn each_listed_object_states_the_need_of_a_busbar_crate() {
+fn each_listed_object_states_what_it_is_in_salesforce() {
     let needs: Vec<(&str, &str)> = SOBJECTS.iter().map(|l| (l.api_name, l.reason)).collect();
     assert_eq!(
         needs,
         [
             (
                 "ActiveScratchOrg",
-                "a Dev Hub record per live scratch org; deleting it deletes the scratch org"
+                "the Dev Hub record of a live scratch org; deleting it deletes the scratch org"
             ),
             (
                 "Organization",
-                "the connected org's own facts: its ID, edition, instance and whether it is a \
-                 sandbox or a scratch org"
+                "the org's own facts: its ID, edition, instance and whether it is a sandbox or \
+                 a scratch org"
             ),
             (
                 "PermissionSet",
-                "finding a permission set's ID by name before assigning it"
+                "a named bundle of permissions that can be assigned to users; its ID is what an \
+                 assignment refers to"
             ),
             (
                 "PermissionSetAssignment",
-                "granting and revoking a permission set for a user, such as the run-as user"
+                "the record that grants a permission set to a user; deleting it revokes the \
+                 grant"
             ),
             (
                 "ScratchOrgInfo",
-                "a Dev Hub request for a scratch org; replaces the hand-written type in \
-                 busbar-sf-rest"
+                "the record a Dev Hub creates a scratch org from, and that reports the \
+                 creation's status"
             ),
             (
                 "User",
-                "the run-as user and the scratch org's admin user: their IDs and user names"
+                "a person or integration that can log in to the org: its ID, user name and \
+                 profile"
             ),
             (
                 "ApexClass",
-                "busbar-sf-tooling reads an Apex class by name: its ID, body, API version and \
-                 status"
+                "an Apex class in the org: its ID, name, body, API version and status"
             ),
             (
                 "ApexTrigger",
-                "busbar-sf-tooling reads an Apex trigger by name: its ID, body, object and \
-                 status"
+                "an Apex trigger in the org: its ID, name, body, object and status"
             ),
             (
                 "PackageInstallRequest",
-                "installing a package version into an org, and polling the install"
+                "the request that installs a package version into an org, and reports the \
+                 install's status"
             ),
             (
                 "SubscriberPackageVersion",
-                "resolving a package version's ID, key protection and dependencies before an \
-                 install"
+                "a package version as seen from a subscriber org: its ID, key protection and \
+                 dependencies"
             ),
         ]
     );

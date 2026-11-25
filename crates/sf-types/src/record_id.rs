@@ -1,9 +1,7 @@
 //! Salesforce record IDs and the key prefixes that name their object.
 //!
-//! These types moved here from `busbar_sf_client::record_id`, which re-exports them at that
-//! path, so one [`RecordId`] type exists across the crates. Their behaviour is unchanged: a
-//! 15-character ID is normalised to 18 characters, an 18-character ID with a wrong checksum is
-//! refused, and both serialize as the 18-character text.
+//! A 15-character ID is normalised to 18 characters, an 18-character ID with a wrong checksum
+//! is refused, and both serialize as the 18-character text.
 
 use std::fmt;
 use std::str::FromStr;

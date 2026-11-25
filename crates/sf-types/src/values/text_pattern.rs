@@ -19,9 +19,6 @@ use std::sync::OnceLock;
 /// | [`OrgName`](super::OrgName) | [`ORG_NAME_PATTERN`](super::ORG_NAME_PATTERN) | `TextPattern` |
 /// | `Origin` (feature `origin`) | `ORIGIN_PATTERN` | `TextPattern` |
 ///
-/// `busbar-sf-client` uses it for its own types too, such as `QueryPagePath`; its
-/// `operation::TextPattern` is this type, re-exported.
-///
 /// Each pattern is a regular expression without look-around or back-references, so it means
 /// the same to the [`regex`] crate and to an ECMA-262 validator.
 ///

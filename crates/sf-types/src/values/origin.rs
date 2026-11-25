@@ -50,8 +50,7 @@ use super::TextPattern;
 /// accepts exactly the texts that pattern matches, by the rule of
 /// [`TextPattern`](super::TextPattern), and its JSON Schema is a string with that pattern.
 ///
-/// [`Origin::join`] puts an origin in front of the origin-relative URI that
-/// `busbar-sf-client`'s `Operation::to_request` renders.
+/// [`Origin::join`] puts an origin in front of an origin-relative URI.
 ///
 /// # Examples
 ///
@@ -91,8 +90,6 @@ impl Origin {
 
     /// Returns the absolute URL of `path` and `query` at this origin; the host of the result
     /// is always this origin's.
-    ///
-    /// `busbar-sf-client`'s `url_for(&ApiPath)` is this, given the path's parts.
     ///
     /// # Examples
     ///

@@ -127,7 +127,7 @@ pub const VALUE_TYPE_FIELDS: &[ValueTypeField] = &[
         scope: ValueTypeScope::RecordAndNew,
         source: RuleSource::ToBeConfirmed {
             page: "Salesforce DX Developer Guide: Scratch Org Definition File",
-            belief: "a scratch org lives 1 to 30 days; the earlier busbar-sf-rest rule",
+            belief: "a scratch org lives 1 to 30 days",
         },
     },
     ValueTypeField {
