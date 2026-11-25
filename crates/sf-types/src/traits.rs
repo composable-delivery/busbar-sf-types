@@ -3,6 +3,7 @@
 //! These traits can be used as bounds in API client generics to enable
 //! type-safe metadata operations.
 
+use crate::descriptor::UNDECLARED_MAX_DEPTH;
 use crate::document::check_root;
 use serde::{de::DeserializeOwned, Serialize};
 use std::num::NonZeroUsize;
@@ -181,12 +182,14 @@ pub trait XmlSerializable: MetadataType {
 /// - Namespace declarations in scope: [`namespace_bindings_bound`], at most
 ///   [`Limits::max_attributes`] declarations on each of at most [`Limits::max_depth`] open
 ///   elements.
-/// - Nesting of structures: [`Limits::max_depth`]. The deserializer counts the elements that
-///   are being read as a structure, a map or an enum. The element being read is one of them at
-///   most once, because a generated type is a structure or an enum whose variants hold no
-///   value, and the open elements number at most [`Limits::max_depth`]. The integration test
-///   `deserializer_depth` parses the sources of this crate and fails for a type that a
-///   component reaches and that breaks this.
+/// - Nesting of structures: [`typed_read_depth`], the smaller of [`Limits::max_depth`] and
+///   [`UNDECLARED_MAX_DEPTH`]. The deserializer counts the elements that are being read as a
+///   structure, a map or an enum. The element being read is one of them at most once, because
+///   a generated type is a structure or an enum whose variants hold no value, and the open
+///   elements number at most [`Limits::max_depth`]. The deserializer recurses on the call
+///   stack, so the count is bounded by [`UNDECLARED_MAX_DEPTH`] whatever `limits` allow. The
+///   integration test `deserializer_depth` parses the sources of this crate and fails for a
+///   type that a component reaches and that breaks the count.
 ///
 /// A text that exceeds either is an [`XmlError::Deserialize`].
 pub(crate) fn deserialize_unchecked<T: MetadataType>(
@@ -198,8 +201,14 @@ pub(crate) fn deserialize_unchecked<T: MetadataType>(
     deserializer
         .resolver_mut()
         .set_max_namespace_bindings(namespace_bindings_bound(limits));
-    deserializer.recursion_limit(limits.max_depth());
+    deserializer.recursion_limit(typed_read_depth(limits));
     T::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(Box::new(e)))
+}
+
+/// The most elements a typed read follows open at once under `limits`: the smaller of
+/// [`Limits::max_depth`] and [`UNDECLARED_MAX_DEPTH`].
+fn typed_read_depth(limits: &Limits) -> usize {
+    limits.max_depth().min(UNDECLARED_MAX_DEPTH)
 }
 
 /// The most namespace declarations that a text within `limits` has in scope at once: each of at

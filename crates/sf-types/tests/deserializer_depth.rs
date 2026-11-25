@@ -1,8 +1,10 @@
 //! The deserializer's recursion limit is enough because no type it can reach nests a structure
 //! inside an open element that already counts as one.
 //!
-//! `traits::deserialize_unchecked` sets quick-xml's recursion limit to `Limits::max_depth`, the
-//! number of elements a scanned text may have open. That is enough only if, while one element is
+//! `traits::deserialize_unchecked` sets quick-xml's recursion limit to the smaller of
+//! `Limits::max_depth` and `UNDECLARED_MAX_DEPTH`, so the number of elements a scanned text may
+//! have open and the number the deserializer follows on the call stack are both bounded. That is
+//! enough only if, while one element is
 //! being read, the deserializer's depth counter has gone up for it at most once. The counter
 //! (`Deserializer::depth` in quick-xml 0.42, compared with `max_depth`) goes up in exactly two
 //! places:

@@ -73,6 +73,12 @@ impl Limits {
     }
 
     /// Returns the most elements that may be open at once, the root included.
+    ///
+    /// Scanning, [`Document::parse_within`](super::Document::parse_within) and the tree use no
+    /// call stack, so this may be any value. A typed read recurses on the call stack and
+    /// follows at most [`UNDECLARED_MAX_DEPTH`] open elements, so a document nested deeper
+    /// parses under a higher value and is refused by [`Document::read`](super::Document::read)
+    /// and [`Document::update`](super::Document::update).
     #[must_use]
     pub const fn max_depth(&self) -> usize {
         self.max_depth
@@ -116,6 +122,9 @@ impl Limits {
     }
 
     /// Returns the limits with [`max_depth`](Self::max_depth) set to `value`.
+    ///
+    /// A value above [`UNDECLARED_MAX_DEPTH`] raises the depth a document may be parsed to,
+    /// not the depth a typed read follows, which stays at [`UNDECLARED_MAX_DEPTH`].
     #[must_use]
     pub const fn with_max_depth(mut self, value: usize) -> Self {
         self.max_depth = value;

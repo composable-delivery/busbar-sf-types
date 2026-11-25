@@ -64,9 +64,12 @@ use std::str::FromStr;
 /// `<a/>` or `<a></a>`, and whether the text ends with a newline. Nothing is normalised.
 ///
 /// [`parse`](Self::parse) builds one in a single pass over the text and checks [`Limits`] on
-/// the way. The tree is held in a flat list, so a deep document costs heap and no call stack,
-/// in [`parse`](Self::parse), [`to_xml`](Self::to_xml), [`update`](Self::update), `Drop`
-/// and `Clone` alike.
+/// the way. The tree is held in a flat list, so a deep document costs heap and no call stack
+/// in [`parse`](Self::parse), [`to_xml`](Self::to_xml), `Drop` and `Clone`. A typed read
+/// ([`read`](Self::read), and the read inside [`update`](Self::update)) deserializes on the
+/// call stack, so it follows nesting only as deep as
+/// [`UNDECLARED_MAX_DEPTH`](crate::descriptor::UNDECLARED_MAX_DEPTH) and returns an error for
+/// a deeper document, whatever [`Limits`] the document was parsed under.
 ///
 /// [`Display`](fmt::Display) writes the text of [`to_xml`](Self::to_xml), and
 /// [`FromStr`] is [`parse`](Self::parse). [`Debug`](fmt::Debug) writes the name of the root
@@ -215,7 +218,9 @@ impl Document {
     ///
     /// Returns [`XmlError::Deserialize`] when the local name of the root element is not
     /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), and when the content is not
-    /// valid for `T`.
+    /// valid for `T`, including when the document is nested deeper than
+    /// [`UNDECLARED_MAX_DEPTH`](crate::descriptor::UNDECLARED_MAX_DEPTH) elements, even if the
+    /// limits it was parsed under allow more.
     pub fn read<T: MetadataType>(&self) -> Result<T, XmlError> {
         self.read_as(T::XML_ROOT_ELEMENT, deserialize_unchecked::<T>)
     }
@@ -415,7 +420,9 @@ impl Document {
     ///
     /// Returns [`UpdateError::RootMismatch`] when the local name of the root element is not
     /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), [`UpdateError::Read`] when
-    /// the document does not read as `T`, [`UpdateError::Serialize`] when a value does not
+    /// the document does not read as `T`, which includes a document nested deeper than
+    /// [`UNDECLARED_MAX_DEPTH`](crate::descriptor::UNDECLARED_MAX_DEPTH) elements whatever its
+    /// limits allow, [`UpdateError::Serialize`] when a value does not
     /// serialize, [`UpdateError::Serialized`] when a serialized text is not a document
     /// that [`parse_within`](Self::parse_within) reads under the limits of the document, for
     /// instance because it is nested deeper than they allow, [`UpdateError::Namespace`]

@@ -26,9 +26,16 @@ impl UndeclaredElement {
     }
 }
 
-/// The most elements [`undeclared_elements`] accepts open at once, the root included.
+/// The most elements [`undeclared_elements`] accepts open at once, the root included, and the
+/// deepest nesting a typed read follows.
 ///
-/// A document nested deeper is an error.
+/// A document nested deeper is an error for [`undeclared_elements`]. A typed read
+/// ([`Document::read`](crate::document::Document::read),
+/// [`Document::update`](crate::document::Document::update),
+/// [`XmlSerializable::from_metadata_xml`](crate::traits::XmlSerializable::from_metadata_xml))
+/// returns an error for a document nested deeper, whatever [`Limits`](crate::document::Limits)
+/// the document was parsed under, because the deserializer recurses on the call stack.
+/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT) has this value as its `max_depth`.
 pub const UNDECLARED_MAX_DEPTH: usize = 128;
 
 /// The longest local name, in bytes, that [`undeclared_elements`] accepts for an element.

@@ -1052,7 +1052,7 @@ fn an_attribute_of_the_root_the_type_declares_is_updated() {
 }
 
 #[test]
-fn a_document_parsed_with_larger_limits_is_updated_within_them() {
+fn a_document_parsed_with_larger_limits_is_not_read_or_updated_past_the_typed_read_bound() {
     let depth = Limits::DEFAULT.max_depth() + 2;
     let mut field = MLField::default();
     for _ in 0..depth {
@@ -1068,15 +1068,17 @@ fn a_document_parsed_with_larger_limits_is_updated_within_them() {
     let limits = Limits::DEFAULT.with_max_depth(2 * depth);
     let mut document = Document::parse_within(&xml, &limits).expect("parses under larger limits");
     assert_eq!(document.limits(), &limits);
-    let mut value: MLDataDefinition = document.read().expect("reads");
-    value.join_fields.push(MLField::default());
-    document.update(&value).expect("the update is accepted");
-    assert_eq!(document.limits(), &limits);
-    let read: MLDataDefinition = document.read().expect("reads");
-    assert_eq!(
-        read.to_metadata_xml().expect("serializes"),
-        value.to_metadata_xml().expect("serializes")
+    let before = document.to_xml();
+    assert!(
+        document.read::<MLDataDefinition>().is_err(),
+        "a typed read stops at the bound whatever the limits allow"
     );
+    let error = document
+        .update(&MLDataDefinition::default())
+        .expect_err("an update reads the document first");
+    assert!(matches!(error, UpdateError::Read(_)), "{error:?}");
+    assert_eq!(document.to_xml(), before);
+    assert_eq!(document.limits(), &limits);
 }
 
 #[test]
