@@ -242,3 +242,50 @@ fn serialization_after_a_parse_is_unchanged() {
     .expect("a valid document");
     assert_eq!(parsed.to_metadata_xml().expect("serializes"), account);
 }
+
+/// JSON null on a field read through the empty-element function is `None`, like a plain
+/// optional field; an absent field is `None` and a valid value is `Some`.
+#[test]
+fn json_null_on_an_optional_field_is_none() {
+    let parsed: Certificate = serde_json::from_str(
+        r#"{"caSigned": true, "masterLabel": "m", "keySize": null, "privateKeyExportable": null}"#,
+    )
+    .expect("null reads as None");
+    assert_eq!(parsed.key_size, None);
+    assert_eq!(parsed.private_key_exportable, None);
+    let parsed: CustomObjectTranslation =
+        serde_json::from_str(r#"{"gender": null}"#).expect("null reads as None");
+    assert_eq!(parsed.gender, None);
+}
+
+#[test]
+fn a_json_field_that_is_absent_is_none() {
+    let parsed: Certificate = serde_json::from_str(r#"{"caSigned": true, "masterLabel": "m"}"#)
+        .expect("absent fields are None");
+    assert_eq!(parsed.key_size, None);
+    assert_eq!(parsed.private_key_exportable, None);
+}
+
+#[test]
+fn a_json_value_on_an_optional_field_is_some() {
+    let parsed: Certificate = serde_json::from_str(
+        r#"{"caSigned": true, "masterLabel": "m", "keySize": 2048, "privateKeyExportable": true}"#,
+    )
+    .expect("valid values");
+    assert_eq!(parsed.key_size, Some(2048));
+    assert_eq!(parsed.private_key_exportable, Some(true));
+    let parsed: CustomObjectTranslation =
+        serde_json::from_str(r#"{"gender": "Feminine"}"#).expect("a declared value");
+    assert_eq!(parsed.gender, Some(Gender::Feminine));
+}
+
+#[test]
+fn a_json_value_of_the_wrong_type_is_still_an_error() {
+    for json in [
+        r#"{"caSigned": true, "masterLabel": "m", "keySize": "big"}"#,
+        r#"{"caSigned": true, "masterLabel": "m", "privateKeyExportable": "maybe"}"#,
+        r#"{"caSigned": true, "masterLabel": "m", "keySize": true}"#,
+    ] {
+        assert!(serde_json::from_str::<Certificate>(json).is_err(), "{json}");
+    }
+}

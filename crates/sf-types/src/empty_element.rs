@@ -10,13 +10,17 @@ use serde::de::{Deserialize, Deserializer, IntoDeserializer, Visitor};
 use serde::forward_to_deserialize_any;
 use std::cell::Cell;
 use std::fmt;
+use std::marker::PhantomData;
 
 /// Reads `Some(value)` from an element with a value and `None` from an element that is empty
 /// or holds only whitespace.
 ///
-/// An element with content that is not a valid `T` is an error. `T` is an enum of unit
-/// variants, a number, a [`Decimal`](crate::Decimal) or a boolean; the generated types name this function in
-/// `#[serde(deserialize_with = "...")]` on their optional fields of those types.
+/// A value the format marks as absent, such as JSON `null`, is `None`. An element with content
+/// that is not a valid `T` is an error. `T` is a generated enum (an
+/// [`OpenEnum`](crate::open_enum::OpenEnum), which reads any other non-empty text as its
+/// catch-all variant), a number, a [`Decimal`](crate::Decimal) or a boolean; the generated
+/// types name this function in `#[serde(deserialize_with = "...")]` on their optional fields of
+/// those types.
 ///
 /// # Errors
 ///
@@ -26,14 +30,42 @@ where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
 {
-    let empty = Cell::new(false);
-    match T::deserialize(Probe {
-        inner: deserializer,
-        empty: &empty,
-    }) {
-        Ok(value) => Ok(Some(value)),
-        Err(_) if empty.get() => Ok(None),
-        Err(error) => Err(error),
+    deserializer.deserialize_option(OptionProbe {
+        marker: PhantomData,
+    })
+}
+
+/// Reads an optional `T`: an absent value (JSON `null`, or an XML element the deserializer
+/// reports as absent) is `None`, and a present value is read through a [`Probe`].
+struct OptionProbe<T> {
+    marker: PhantomData<T>,
+}
+
+impl<'de, T: Deserialize<'de>> Visitor<'de> for OptionProbe<T> {
+    type Value = Option<T>;
+
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str("an optional value")
+    }
+
+    fn visit_none<E: serde::de::Error>(self) -> Result<Self::Value, E> {
+        Ok(None)
+    }
+
+    fn visit_unit<E: serde::de::Error>(self) -> Result<Self::Value, E> {
+        Ok(None)
+    }
+
+    fn visit_some<D: Deserializer<'de>>(self, deserializer: D) -> Result<Self::Value, D::Error> {
+        let empty = Cell::new(false);
+        match T::deserialize(Probe {
+            inner: deserializer,
+            empty: &empty,
+        }) {
+            Ok(value) => Ok(Some(value)),
+            Err(_) if empty.get() => Ok(None),
+            Err(error) => Err(error),
+        }
     }
 }
 
