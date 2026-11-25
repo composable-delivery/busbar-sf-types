@@ -3,6 +3,8 @@
 //! Salesforce Metadata API types, generated from the TypeScript declarations of `@salesforce/types` and `@salesforce/packaging`.
 //!
 //! Each category of types is a module behind a Cargo feature; `full` enables them all. Every type implements [`Described`](descriptor::Described), and [`catalog`](descriptor::catalog) lists the enabled types, modules and features. Metadata components implement [`MetadataType`](component::MetadataType).
+/// The Salesforce API version these types were generated for.
+pub const API_VERSION: &str = "68.0";
 #[cfg(feature = "common")]
 /// The types that components of two or more categories use; always compiled.
 pub mod common;

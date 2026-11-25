@@ -772,3 +772,15 @@ fn every_gated_component_is_in_its_features_module_and_no_component_the_baseline
     );
     assert!(wrong.is_empty(), "{wrong:#?}");
 }
+
+/// The committed crate's `API_VERSION` is the version in the generator's input file.
+#[test]
+fn the_committed_api_version_is_the_generators_input() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let version = std::fs::read_to_string(root.join("describe/api-version.txt"))
+        .expect("describe/api-version.txt is read");
+    let lib = std::fs::read_to_string(root.join("../crates/sf-types/src/lib.rs"))
+        .expect("the committed lib.rs is read");
+    let constant = format!("pub const API_VERSION: &str = \"{}\";", version.trim());
+    assert!(lib.contains(&constant), "lib.rs does not hold `{constant}`");
+}

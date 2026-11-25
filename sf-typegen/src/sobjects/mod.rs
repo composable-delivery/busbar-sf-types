@@ -47,7 +47,7 @@ pub use describe::{
 };
 pub use describe_field_type::{DescribeFieldType, Equality, RustType};
 pub use filter::{filter, DroppedMembers, FilterError, FilteredDescribe, ParseErrorCategory};
-pub(crate) use generation::{committed_declared_describes, declared_items};
+pub(crate) use generation::{committed_api_version, committed_declared_describes, declared_items};
 pub use generation::{
     GeneratedObject, SObjectGeneration, SObjectGenerationError, SObjectOutput, SObjectTarget,
 };

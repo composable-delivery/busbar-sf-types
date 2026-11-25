@@ -463,16 +463,10 @@ fn check_names(
 }
 
 /// The committed describes, in `sf-typegen/describe`, of the objects of
-/// `ListedSObject::declared_type`, with their API version; an object whose describe is not
-/// committed is left out.
+/// `ListedSObject::declared_type`; an object whose describe is not committed is left out.
 pub(crate) fn committed_declared_describes(
-) -> Result<(String, Vec<(SObjectApi, DescribeSObject)>), SObjectGenerationError> {
+) -> Result<Vec<(SObjectApi, DescribeSObject)>, SObjectGenerationError> {
     let describe_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("describe");
-    let version_path = describe_dir.join("api-version.txt");
-    if !version_path.is_file() {
-        return Ok((String::new(), Vec::new()));
-    }
-    let version = read_text(&version_path)?.trim().to_owned();
     let mut found = Vec::new();
     for listed in crate::categories::SOBJECTS {
         if listed.declared_type.is_none() {
@@ -502,7 +496,15 @@ pub(crate) fn committed_declared_describes(
             .map_err(filter_error)?;
         found.push((listed.api, describe));
     }
-    Ok((version, found))
+    Ok(found)
+}
+
+/// The API version in `sf-typegen/describe/api-version.txt`, without surrounding whitespace.
+pub(crate) fn committed_api_version() -> Result<String, SObjectGenerationError> {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("describe")
+        .join("api-version.txt");
+    Ok(read_text(&path)?.trim().to_owned())
 }
 
 /// The text of the items the declarations generator writes for `record` in its declared

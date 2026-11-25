@@ -106,11 +106,14 @@ pub(super) fn files(
     overlays: &Overlays,
     declared: &BTreeMap<TypeId, DeclaredItems>,
     documents: &BTreeMap<TypeId, Document>,
+    api_version: &str,
 ) -> BTreeMap<PathBuf, String> {
-    Emitter::new(model, features, overlays, declared, documents).files()
+    Emitter::new(model, features, overlays, declared, documents, api_version).files()
 }
 
 struct Emitter<'m> {
+    /// The Salesforce API version the types are generated for.
+    api_version: &'m str,
     model: &'m Model,
     features: &'m Features,
     overlays: &'m Overlays,
@@ -223,6 +226,7 @@ impl<'m> Emitter<'m> {
         overlays: &'m Overlays,
         declared: &'m BTreeMap<TypeId, DeclaredItems>,
         documents: &'m BTreeMap<TypeId, Document>,
+        api_version: &'m str,
     ) -> Self {
         let mut modules: BTreeMap<String, Vec<TypeId>> = BTreeMap::new();
         for (id, t) in model.types.iter().enumerate() {
@@ -249,6 +253,7 @@ impl<'m> Emitter<'m> {
             }
         }
         Self {
+            api_version,
             model,
             features,
             overlays,
@@ -320,7 +325,7 @@ impl<'m> Emitter<'m> {
         lib.extend(self.root_re_exports());
         files.insert(
             PathBuf::from("lib.rs"),
-            render(lib_rs(lib, &self.xsi_value_features())),
+            render(lib_rs(lib, &self.xsi_value_features(), self.api_version)),
         );
         files.insert(
             PathBuf::from("descriptor_table.rs"),
@@ -972,7 +977,11 @@ impl<'m> Emitter<'m> {
     }
 }
 
-fn lib_rs(children: TokenStream, xsi_value_features: &BTreeSet<String>) -> TokenStream {
+fn lib_rs(
+    children: TokenStream,
+    xsi_value_features: &BTreeSet<String>,
+    api_version: &str,
+) -> TokenStream {
     let hand_written = HAND_WRITTEN_MODULES.iter().map(|name| {
         let module = ident(name);
         if *name == XSI_VALUE_MODULE && !xsi_value_features.is_empty() {
@@ -993,6 +1002,8 @@ fn lib_rs(children: TokenStream, xsi_value_features: &BTreeSet<String>) -> Token
         #![doc = " Salesforce Metadata API types, generated from the TypeScript declarations of `@salesforce/types` and `@salesforce/packaging`."]
         #![doc = ""]
         #![doc = " Each category of types is a module behind a Cargo feature; `full` enables them all. Every type implements [`Described`](descriptor::Described), and [`catalog`](descriptor::catalog) lists the enabled types, modules and features. Metadata components implement [`MetadataType`](component::MetadataType)."]
+        /// The Salesforce API version these types were generated for.
+        pub const API_VERSION: &str = #api_version;
         #(#hand_written)*
         mod descriptor_table;
         pub mod prelude;

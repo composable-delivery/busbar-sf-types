@@ -158,13 +158,16 @@ fn replace_file(path: &Path, temporary: &Path, text: &str) -> std::io::Result<()
 
 /// The items written in place of each declared type that an object of
 /// `ListedSObject::declared_type` has, from the object's committed describe.
-fn declared_items(model: &Model) -> Result<BTreeMap<TypeId, emit::DeclaredItems>, GenerationError> {
+fn declared_items(
+    model: &Model,
+    api_version: &str,
+) -> Result<BTreeMap<TypeId, emit::DeclaredItems>, GenerationError> {
     let describe_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("describe");
     let io = |error: String| GenerationError::Io {
         path: describe_dir.clone(),
         source: std::io::Error::other(error),
     };
-    let (api_version, describes) =
+    let describes =
         crate::sobjects::committed_declared_describes().map_err(|e| io(e.to_string()))?;
     let refs: Vec<(SObjectApi, &DescribeSObject)> = describes
         .iter()
@@ -178,7 +181,7 @@ fn declared_items(model: &Model) -> Result<BTreeMap<TypeId, emit::DeclaredItems>
         else {
             continue;
         };
-        let (text, secret) = crate::sobjects::declared_items(*api, describe, &api_version, &record);
+        let (text, secret) = crate::sobjects::declared_items(*api, describe, api_version, &record);
         let tokens: proc_macro2::TokenStream = text
             .parse()
             .map_err(|e: proc_macro2::LexError| io(format!("{}: {e}", record.api_name)))?;
@@ -700,12 +703,24 @@ impl DeclarationSources {
             .manifest()
             .map(|path| manifest::read(path).map(|text| (path, text)))
             .transpose()?;
-        let declared = declared_items(&model)?;
+        let api_version =
+            crate::sobjects::committed_api_version().map_err(|e| GenerationError::Io {
+                path: Path::new(env!("CARGO_MANIFEST_DIR")).join("describe/api-version.txt"),
+                source: std::io::Error::other(e.to_string()),
+            })?;
+        let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()
             .map(|registry| documents::resolve(&model, registry))
             .unwrap_or_default();
-        let emitted = emit::files(&model, &features, &overlays, &declared, &documents.types);
+        let emitted = emit::files(
+            &model,
+            &features,
+            &overlays,
+            &declared,
+            &documents.types,
+            &api_version,
+        );
         let emitted = format_files(output.source_dir(), emitted, &format)?;
         let manifest = manifest
             .map(|(path, text)| {
