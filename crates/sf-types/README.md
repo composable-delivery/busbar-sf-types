@@ -1,4 +1,4 @@
-# sf-generated-types
+# busbar-sf-types
 
 Auto-generated Salesforce metadata types with modular feature flags.
 
@@ -134,19 +134,19 @@ Add to your `Cargo.toml`:
 ```toml
 [dependencies]
 # For org settings only (minimal footprint, ~5s compile)
-sf-generated-types = { version = "0.1", features = ["settings"] }
+busbar-sf-types = { version = "0.1", features = ["settings"] }
 
 # For deployment operations (~20s compile)
-sf-generated-types = { version = "0.1", features = ["deployments"] }
+busbar-sf-types = { version = "0.1", features = ["deployments"] }
 
 # For AI/ML development
-sf-generated-types = { version = "0.1", features = ["ai-dev"] }
+busbar-sf-types = { version = "0.1", features = ["ai-dev"] }
 
 # For sales operations
-sf-generated-types = { version = "0.1", features = ["sales-operations"] }
+busbar-sf-types = { version = "0.1", features = ["sales-operations"] }
 
 # For all types (~1.5min compile)
-sf-generated-types = { version = "0.1", features = ["full"] }
+busbar-sf-types = { version = "0.1", features = ["full"] }
 ```
 
 ## Usage
@@ -241,7 +241,7 @@ let objects: Vec<CustomObject> = client
 ## Module Structure
 
 ```
-sf-generated-types/
+busbar-sf-types/
 ├── common/              # Core enums (FieldType, DeployStatus, etc.)
 ├── metadata/            # Core metadata types (80+ modules)
 │   ├── objects.rs       # CustomObject, CustomField, etc.
