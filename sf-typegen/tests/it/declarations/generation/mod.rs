@@ -3,6 +3,7 @@
 //! re-exports and the manifest.
 
 mod additions;
+mod checked_tables;
 mod cross_category;
 mod descriptors;
 mod dyn_component_parser;

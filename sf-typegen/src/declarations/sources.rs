@@ -67,6 +67,8 @@ pub struct DeclarationSources {
     requirements: Option<TypeRequirements>,
     ignored_features: Option<IgnoredFeatures>,
     baseline: Option<BaselineTypes>,
+    checked_categories: bool,
+    checked_overlays: bool,
 }
 
 impl DeclarationSources {
@@ -96,6 +98,8 @@ impl DeclarationSources {
             requirements: None,
             ignored_features: None,
             baseline: None,
+            checked_categories: false,
+            checked_overlays: false,
         })
     }
 
@@ -357,6 +361,48 @@ impl DeclarationSources {
     pub fn with_overlays(mut self, path: impl Into<std::path::PathBuf>) -> Self {
         self.overlays = Some(path.into());
         self
+    }
+
+    /// The same set, whose generation checks that the table of
+    /// [`CATEGORIES`](crate::categories::CATEGORIES) matches the declarations.
+    ///
+    /// [`generate`](Self::generate) then returns, before it writes anything,
+    /// [`GenerationError::UncategorizedComponents`](super::GenerationError::UncategorizedComponents)
+    /// for a metadata component or settings type that no category claims, and
+    /// [`GenerationError::UnmatchedCategoryEntries`](super::GenerationError::UnmatchedCategoryEntries)
+    /// for a type name that a category lists and no declaration declares. Each error names
+    /// every offending entry.
+    #[must_use]
+    pub fn with_checked_categories(mut self) -> Self {
+        self.checked_categories = true;
+        self
+    }
+
+    /// Whether the generation checks the categories; see
+    /// [`with_checked_categories`](Self::with_checked_categories).
+    #[must_use]
+    pub fn checks_categories(&self) -> bool {
+        self.checked_categories
+    }
+
+    /// The same set, whose generation checks that the documentation overlays of
+    /// [`with_overlays`](Self::with_overlays) match the generated types.
+    ///
+    /// [`generate`](Self::generate) then returns, before it writes anything,
+    /// [`GenerationError::UnmatchedOverlays`](super::GenerationError::UnmatchedOverlays) for an
+    /// overlay of a type that is not generated or of a member the type lacks. The error names
+    /// every offending entry.
+    #[must_use]
+    pub fn with_checked_overlays(mut self) -> Self {
+        self.checked_overlays = true;
+        self
+    }
+
+    /// Whether the generation checks the overlays; see
+    /// [`with_checked_overlays`](Self::with_checked_overlays).
+    #[must_use]
+    pub fn checks_overlays(&self) -> bool {
+        self.checked_overlays
     }
 
     /// Returns the path of the documentation overlays, if the set has one.

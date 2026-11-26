@@ -8,6 +8,7 @@ use super::manifest;
 use super::model::{Model, Target, TypeId};
 use super::overlays;
 use super::resolution::Program;
+use super::tables;
 use super::{
     AdditionsError, CycleExclusion, DeclarationSources, DocumentType, FieldDescriptor, FieldTarget,
     ModuleDescriptor, OmissionsError, OutputCrate, RequirementsReport, SharedRustName,
@@ -428,7 +429,7 @@ fn remove_files(source_dir: &Path, files: Vec<PathBuf>) -> Result<Vec<PathBuf>, 
 }
 
 /// The module, and feature, of the components that match no category.
-const UNCATEGORIZED: &str = "uncategorized";
+pub(super) const UNCATEGORIZED: &str = "uncategorized";
 
 /// The default path, under the workspace, of the file of what each metadata type needs.
 pub const REQUIREMENTS_FILE: &str = "sf-typegen/schema/type-requirements.json";
@@ -698,6 +699,12 @@ impl DeclarationSources {
         let overlays = overlays::read(self.overlays())?;
         let program = Program::read(self)?;
         let (model, cycle_exclusions) = self.build_model(&program)?;
+        if self.checks_categories() {
+            tables::check_categories(&model)?;
+        }
+        if self.checks_overlays() {
+            tables::check_overlays(&model, &overlays)?;
+        }
         let features = Features::of(&model)?;
         let manifest = output
             .manifest()
@@ -1056,6 +1063,30 @@ pub enum GenerationError {
     /// The omissions do not apply to the declarations and the additions.
     #[error(transparent)]
     Omissions(#[from] OmissionsError),
+    /// A metadata component or settings type is claimed by no category, and the generation
+    /// checks the categories ([`DeclarationSources::with_checked_categories`]).
+    #[error("no category claims the components {names:?}; add each to a category of the categories table")]
+    UncategorizedComponents {
+        /// The Salesforce names, in ascending order.
+        names: Vec<String>,
+    },
+    /// An entry of the documentation overlays names a type the generation does not write, or a
+    /// member that the type does not have, and the generation checks the overlays
+    /// ([`DeclarationSources::with_checked_overlays`]).
+    #[error(
+        "the overlays have entries that match no generated type or field: {entries:?}; remove them"
+    )]
+    UnmatchedOverlays {
+        /// Each entry as `Type` or `Type.member`, in ascending order.
+        entries: Vec<String>,
+    },
+    /// A type name listed by a category names no declared type, and the generation checks the
+    /// categories ([`DeclarationSources::with_checked_categories`]).
+    #[error("the categories list types that no declaration declares: {entries:?}; remove them")]
+    UnmatchedCategoryEntries {
+        /// Each entry as `category: Type`, in ascending order.
+        entries: Vec<String>,
+    },
     /// The features of one strongly connected component would merge into a feature whose name
     /// is longer than [`MAX_MERGED_FEATURE_NAME_LEN`] characters.
     #[error(

@@ -167,7 +167,7 @@ fn workspace_root() -> PathBuf {
 
 /// The sources `generate_from_typescript` reads by default: the declarations, the schema
 /// additions and omissions, and the requirements, ignored features and baseline.
-fn committed_sources() -> DeclarationSources {
+pub fn committed_sources() -> DeclarationSources {
     let root = workspace_root();
     let types_root = root.join("node_modules/@salesforce/types/lib");
     let listed = DeclarationSource::listed(

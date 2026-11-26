@@ -32,6 +32,7 @@ mod report;
 mod resolution;
 mod source;
 mod sources;
+mod tables;
 mod typescript;
 
 pub use additions::AdditionsError;

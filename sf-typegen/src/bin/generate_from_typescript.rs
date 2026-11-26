@@ -183,6 +183,7 @@ fn main() -> Result<()> {
         &options.requirement_categories,
         &options.baseline,
     )?;
+    let sources = sources.with_checked_categories().with_checked_overlays();
     let output = OutputCrate::new(&options.output_dir).with_manifest(&options.manifest);
     let generation =
         sources.generate_formatted(&output, rustfmt(&existing_ancestor(&options.output_dir)))?;
