@@ -635,3 +635,47 @@ fn the_committed_file_loads_and_is_in_the_form_the_writer_gives() {
         .iter()
         .all(|name| !committed.types.contains_key(name)));
 }
+
+#[test]
+fn an_error_page_with_no_type_heading_is_refused_naming_the_file() {
+    let error = Page::read(&fixture("error_page.html")).expect_err("no type heading");
+    assert!(
+        matches!(&error, PageReadError::NoTypeHeading { path } if path.ends_with("error_page.html")),
+        "{error}"
+    );
+    assert!(error.to_string().contains("error_page.html"), "{error}");
+}
+
+#[test]
+fn a_page_of_type_headings_with_no_definition_is_refused_with_the_type_count() {
+    let error = Page::read(&fixture("no_definitions.html")).expect_err("no definition");
+    assert!(
+        matches!(
+            &error,
+            PageReadError::NoSampleDefinition { type_count: 2, .. }
+        ),
+        "{error}"
+    );
+}
+
+#[test]
+fn the_command_refuses_a_page_that_is_not_the_report() {
+    let command = TypeRequirementsCommand::parse([
+        "--page",
+        fixture("error_page.html").to_str().expect("UTF-8 path"),
+        "67.0",
+        "error page",
+        "--out",
+        fixture("never_written.json").to_str().expect("UTF-8 path"),
+    ])
+    .expect("the arguments parse");
+    let error = command.run().expect_err("the page is refused");
+    assert!(
+        matches!(
+            error,
+            TypeRequirementsError::Page(PageReadError::NoTypeHeading { .. })
+        ),
+        "{error}"
+    );
+    assert!(!fixture("never_written.json").exists());
+}

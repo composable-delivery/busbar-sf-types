@@ -20,6 +20,15 @@ The table of metadata types in the `registry` module is generated from a file of
 - **Original License**: Apache-2.0
 - **Copyright**: Salesforce, Inc.
 
+## Metadata Type Requirements
+
+The file `sf-typegen/schema/type-requirements.json`, which lists the scratch org features and settings each metadata type needs, is read from Salesforce's Metadata Coverage Report:
+
+- **Page**: `https://developer.salesforce.com/docs/success/metadata-coverage-report/references/metadata-types/v<version>/metadata-types.html`, saved from a browser as HTML
+- **Source**: the page is Salesforce documentation; no licence is stated here for it
+- **Copyright**: © Salesforce, Inc.
+- **Kept**: the file holds type names and the feature names and setting keys of their sample scratch org definitions; the page is not copied into the repository
+
 ## Test Fixtures
 
 The tests and benchmarks of `busbar-sf-types` parse metadata documents copied from two public repositories into `crates/sf-types/tests/fixtures/`:

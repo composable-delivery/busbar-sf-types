@@ -23,7 +23,11 @@ const LISTED_FEATURES: usize = 10;
 /// ```
 ///
 /// Each `--page` names a saved page of the Metadata Coverage Report, the API version of the
-/// page and the label recorded for it. The path, the API version and the label do not start
+/// page and the label recorded for it. The page of an API version is at
+/// `https://developer.salesforce.com/docs/success/metadata-coverage-report/references/metadata-types/v<version>/metadata-types.html`
+/// and is saved from a browser as HTML, because the site does not serve it to a program. A saved
+/// page with no metadata type heading, or on which no type has a sample definition, is refused.
+/// The path, the API version and the label do not start
 /// with `--`, and a label is given once.
 /// `--out` is the requirements file; it is given at most once, and its value does not start with
 /// `--`. Its default is `sf-typegen/schema/type-requirements.json`, relative to the current

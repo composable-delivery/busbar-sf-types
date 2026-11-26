@@ -2,7 +2,13 @@
 //!
 //! Salesforce's Metadata Coverage Report lists, for every metadata type, a sample scratch org
 //! definition per org edition. The definition names the `features` and the `settings` an org
-//! needs to hold the type. The flow:
+//! needs to hold the type.
+//!
+//! The input is one page per API version, at
+//! `https://developer.salesforce.com/docs/success/metadata-coverage-report/references/metadata-types/v<version>/metadata-types.html`
+//! (for example `v67.0`). The site does not serve the page to a program, so the page is saved
+//! from a browser as HTML. A saved page with no metadata type heading, or on which no type has
+//! a sample definition, is refused. The flow:
 //!
 //! | Step | Item | Result |
 //! |---|---|---|

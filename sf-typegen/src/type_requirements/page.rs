@@ -52,6 +52,25 @@ pub enum PageReadError {
         #[source]
         source: std::io::Error,
     },
+    /// The file has no heading of a metadata type, so it is not a page of the report in the
+    /// layout that is read.
+    #[error("{} has no heading of a metadata type", path.display())]
+    NoTypeHeading {
+        /// The file.
+        path: PathBuf,
+    },
+    /// The file lists metadata types but none has a sample definition, so the layout of the
+    /// page is not the one that is read.
+    #[error(
+        "{} lists {type_count} metadata types and none has a sample definition",
+        path.display()
+    )]
+    NoSampleDefinition {
+        /// The file.
+        path: PathBuf,
+        /// The number of types listed.
+        type_count: usize,
+    },
     /// The page lists a type name twice.
     #[error("the page lists the type {type_name} more than once")]
     DuplicateType {
@@ -139,18 +158,37 @@ struct Heading<'p> {
 }
 
 impl Page {
-    /// Reads the page in the file at `path`.
+    /// Reads the page in the file at `path`, which is a saved copy of a page of the report.
+    ///
+    /// A saved page that is not the report, such as an error page, or whose layout has changed,
+    /// is refused rather than read as a page with no types.
     ///
     /// # Errors
     ///
-    /// Returns [`PageReadError::Io`] when the file cannot be read as UTF-8, and the error of
-    /// [`parse`](Self::parse) otherwise.
+    /// Returns [`PageReadError::Io`] when the file cannot be read as UTF-8,
+    /// [`NoTypeHeading`](PageReadError::NoTypeHeading) when the page has no heading of a
+    /// metadata type, [`NoSampleDefinition`](PageReadError::NoSampleDefinition) when no type of
+    /// the page has a sample definition, and the error of [`parse`](Self::parse) otherwise.
     pub fn read(path: &Path) -> Result<Self, PageReadError> {
         let html = std::fs::read_to_string(path).map_err(|source| PageReadError::Io {
             path: path.to_owned(),
             source,
         })?;
-        Self::parse(&html)
+        let page = Self::parse(&html)?;
+        if page.defined.is_empty() {
+            let error = if page.undefined.is_empty() {
+                PageReadError::NoTypeHeading {
+                    path: path.to_owned(),
+                }
+            } else {
+                PageReadError::NoSampleDefinition {
+                    path: path.to_owned(),
+                    type_count: page.undefined.len(),
+                }
+            };
+            return Err(error);
+        }
+        Ok(page)
     }
 
     /// Reads the page in `html`.
