@@ -16,11 +16,12 @@
 //! that value. The JSON Schema of the enum lists the declared values and accepts any string:
 //! `{"anyOf": [{"type": "string", "enum": [<declared>]}, {"type": "string"}]}`.
 //!
-//! Empty text is an error rather than a value so that an optional field read through
-//! [`none_if_empty`](crate::empty_element::none_if_empty) reads an empty element as `None`.
+//! Empty text is an error rather than a value so that an optional field of such an enum
+//! reads an empty element as `None`.
 //!
-//! The generated `Serialize`, `Deserialize` and `JsonSchema` implementations call
-//! [`serialize`], [`deserialize`] and, with the `schemars` feature, `json_schema`.
+//! The generated `Serialize`, `Deserialize` and `JsonSchema` implementations of these enums
+//! are written through the trait, so a caller uses [`OpenEnum::from_wire`] and
+//! [`OpenEnum::as_str`] and does not call a function of this module.
 //!
 //! # Examples
 //!
@@ -103,7 +104,10 @@ pub trait OpenEnum: Sized {
 /// # Errors
 ///
 /// Returns the serializer's error when it cannot write a string.
-pub fn serialize<T: OpenEnum, S: Serializer>(value: &T, serializer: S) -> Result<S::Ok, S::Error> {
+pub(crate) fn serialize<T: OpenEnum, S: Serializer>(
+    value: &T,
+    serializer: S,
+) -> Result<S::Ok, S::Error> {
     serializer.serialize_str(value.as_str())
 }
 
@@ -117,7 +121,9 @@ pub fn serialize<T: OpenEnum, S: Serializer>(value: &T, serializer: S) -> Result
 ///
 /// Returns the deserializer's error when the value is not text, and an invalid-value error
 /// when the text is not declared and is empty or only whitespace.
-pub fn deserialize<'de, T: OpenEnum, D: Deserializer<'de>>(deserializer: D) -> Result<T, D::Error> {
+pub(crate) fn deserialize<'de, T: OpenEnum, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<T, D::Error> {
     deserializer.deserialize_str(WireText(PhantomData))
 }
 
@@ -167,7 +173,7 @@ impl<T: OpenEnum> Visitor<'_> for WireText<T> {
 /// whitespace, which is what [`deserialize`] accepts; and `description` when there is one.
 #[cfg(feature = "schemars")]
 #[must_use]
-pub fn json_schema<T: OpenEnum>(description: Option<&str>) -> schemars::Schema {
+pub(crate) fn json_schema<T: OpenEnum>(description: Option<&str>) -> schemars::Schema {
     let mut schema = schemars::json_schema!({
         "anyOf": [
             { "type": "string", "enum": T::DECLARED },

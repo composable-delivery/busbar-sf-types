@@ -60,12 +60,20 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "traits",
     "values",
     "xsi_value",
+    "xsi_value_reader",
 ];
 
 /// The names in [`HAND_WRITTEN_MODULES`] whose `pub mod` the generated `lib.rs` gates on a
 /// Cargo feature, each with the feature.
 const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] =
     &[("dyn_component", "dyn-component"), ("registry", "registry")];
+
+/// The names in [`HAND_WRITTEN_MODULES`] that the generated `lib.rs` declares as `pub(crate)`
+/// because only the generated code of the crate names what they hold. It also gates each on
+/// the Cargo features of the types whose generated code names it, so that no item of the
+/// module is unused in a build that has none.
+pub const CRATE_PRIVATE_HAND_WRITTEN_MODULES: &[&str] =
+    &["empty_element", "enum_list", "xsi_value_reader"];
 
 /// The hand-written module that holds `XsiValue`, which the generated `lib.rs` gates on the
 /// Cargo features of the types that hold an `XsiValue` field.
@@ -163,7 +171,7 @@ fn decimal_schema(field: &Field) -> Option<TokenStream> {
 }
 
 /// Whether `field` is one `XsiValue`, which the XML reader would read as `None` for an element
-/// with `xsi:nil="true"` unless `crate::xsi_value::some` reads it.
+/// with `xsi:nil="true"` unless `crate::xsi_value_reader::some` reads it.
 fn holds_one_xsi_value(field: &Field) -> bool {
     field.multiplicity == Multiplicity::One
         && !field.boxed
@@ -389,6 +397,29 @@ impl<'m> Emitter<'m> {
             .collect()
     }
 
+    /// For each module of [`CRATE_PRIVATE_HAND_WRITTEN_MODULES`], the Cargo features of the
+    /// types that have a field read through a function of it.
+    fn reader_features(&self) -> BTreeMap<&'static str, BTreeSet<String>> {
+        let mut features: BTreeMap<&'static str, BTreeSet<String>> = BTreeMap::new();
+        for (id, t) in self.model.types.iter().enumerate() {
+            if self.declared.contains_key(&id) || !matches!(t.body, Body::Struct(_)) {
+                continue;
+            }
+            for field in self.model.fields(id) {
+                let Some(reader) = self.field_reader(field) else {
+                    continue;
+                };
+                if let Some(module) = CRATE_PRIVATE_HAND_WRITTEN_MODULES
+                    .iter()
+                    .find(|module| reader.starts_with(&format!("crate::{module}::")))
+                {
+                    features.entry(module).or_default().insert(self.feature(t));
+                }
+            }
+        }
+        features
+    }
+
     fn files(&self) -> BTreeMap<PathBuf, String> {
         let mut all: BTreeSet<String> = BTreeSet::new();
         for module in self.modules.keys() {
@@ -423,7 +454,12 @@ impl<'m> Emitter<'m> {
         lib.extend(self.root_re_exports());
         files.insert(
             PathBuf::from("lib.rs"),
-            render(lib_rs(lib, &self.xsi_value_features(), self.api_version)),
+            render(lib_rs(
+                lib,
+                &self.xsi_value_features(),
+                &self.reader_features(),
+                self.api_version,
+            )),
         );
         files.insert(
             PathBuf::from("descriptor_table.rs"),
@@ -634,10 +670,24 @@ impl<'m> Emitter<'m> {
         {
             return None;
         }
-        Some(match field.presence {
-            Presence::Required => "crate::enum_list::from_text",
-            Presence::Optional => "crate::enum_list::optional_from_text",
-        })
+        Some("crate::enum_list::from_text")
+    }
+
+    /// The path of the function `field` is read through with `deserialize_with`, if any.
+    fn field_reader(&self, field: &Field) -> Option<&'static str> {
+        if let Some(reader) = self.enum_list_reader(field) {
+            return Some(reader);
+        }
+        if field.presence != Presence::Optional {
+            return None;
+        }
+        if holds_one_xsi_value(field) {
+            Some("crate::xsi_value_reader::some")
+        } else if self.empty_is_absent(field) {
+            Some("crate::empty_element::none_if_empty")
+        } else {
+            None
+        }
     }
 
     /// Whether the written type of a required `field` has a `Default`.
@@ -676,26 +726,18 @@ impl<'m> Emitter<'m> {
                     let ty = self.field_type(f, &t.module);
                     let overlay_name = &f.wire_name;
                     let wire = &f.serde_name();
-                    let serde = match f.presence {
-                        Presence::Optional if self.enum_list_reader(f).is_some() => {
-                            let reader = self.enum_list_reader(f);
+                    let serde = match (f.presence, self.field_reader(f)) {
+                        (Presence::Optional, Some(reader)) => {
                             quote! { #[serde(rename = #wire, default, deserialize_with = #reader, skip_serializing_if = "Option::is_none")] }
                         }
-                        Presence::Required if self.enum_list_reader(f).is_some() => {
-                            let reader = self.enum_list_reader(f);
+                        (Presence::Required, Some(reader)) => {
                             quote! { #[serde(rename = #wire, default, deserialize_with = #reader)] }
                         }
-                        Presence::Optional if holds_one_xsi_value(f) => {
-                            quote! { #[serde(rename = #wire, default, deserialize_with = "crate::xsi_value::some", skip_serializing_if = "Option::is_none")] }
-                        }
-                        Presence::Optional if self.empty_is_absent(f) => {
-                            quote! { #[serde(rename = #wire, default, deserialize_with = "crate::empty_element::none_if_empty", skip_serializing_if = "Option::is_none")] }
-                        }
-                        Presence::Optional => {
+                        (Presence::Optional, None) => {
                             quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
                         }
-                        Presence::Required if self.has_default(f) => quote! { #[serde(rename = #wire, default)] },
-                        Presence::Required => quote! { #[serde(rename = #wire)] },
+                        (Presence::Required, None) if self.has_default(f) => quote! { #[serde(rename = #wire, default)] },
+                        (Presence::Required, None) => quote! { #[serde(rename = #wire)] },
                     };
                     let field_doc = overlay.and_then(|o| o.fields.get(overlay_name)).map(|text| {
                         let text = format!(" {text}");
@@ -1068,6 +1110,7 @@ impl<'m> Emitter<'m> {
 fn lib_rs(
     children: TokenStream,
     xsi_value_features: &BTreeSet<String>,
+    reader_features: &BTreeMap<&'static str, BTreeSet<String>>,
     api_version: &str,
 ) -> TokenStream {
     let hand_written = HAND_WRITTEN_MODULES.iter().map(|name| {
@@ -1075,6 +1118,18 @@ fn lib_rs(
         if *name == XSI_VALUE_MODULE && !xsi_value_features.is_empty() {
             let features = xsi_value_features.iter();
             return quote! { #[cfg(any(#(feature = #features),*))] pub mod #module; };
+        }
+        if CRATE_PRIVATE_HAND_WRITTEN_MODULES.contains(name) {
+            return match reader_features
+                .get(*name)
+                .filter(|features| !features.is_empty())
+            {
+                Some(features) => {
+                    let features = features.iter();
+                    quote! { #[cfg(any(#(feature = #features),*))] pub(crate) mod #module; }
+                }
+                None => quote! { pub(crate) mod #module; },
+            };
         }
         match GATED_HAND_WRITTEN_MODULES
             .iter()

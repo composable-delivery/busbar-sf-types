@@ -1,12 +1,13 @@
 //! [`HAND_WRITTEN_MODULES`]: a regeneration never drops a hand-written module.
 //!
-//! The generated `lib.rs` declares `pub mod <name>;` for each name of the list, the generator
+//! The generated `lib.rs` declares `pub mod <name>;` for each name of the list (`pub(crate) mod`
+//! for those in `CRATE_PRIVATE_HAND_WRITTEN_MODULES`), the generator
 //! never writes or deletes a file of one, and every module of `busbar-sf-types` that holds a
 //! file not marked as generated is named in the list.
 
 use super::generated_crate::{fixture_crate, hand_written_paths};
 use crate::generated::every_fixture;
-use sf_typegen::declarations::HAND_WRITTEN_MODULES;
+use sf_typegen::declarations::{CRATE_PRIVATE_HAND_WRITTEN_MODULES, HAND_WRITTEN_MODULES};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -52,26 +53,38 @@ fn every_hand_written_module_is_declared_pub_in_every_generated_lib_rs() {
     let fixtures = every_fixture();
     assert!(!fixtures.is_empty(), "no fixture generates");
     for (case, generated) in &fixtures {
-        let declared: BTreeSet<String> = generated
-            .lib()
-            .items
-            .iter()
-            .filter_map(|item| match item {
-                Item::Mod(module)
-                    if module.content.is_none() && matches!(module.vis, Visibility::Public(_)) =>
-                {
-                    Some(module.ident.to_string())
-                }
-                _ => None,
-            })
-            .collect();
+        let lib = generated.lib();
+        let declared_with = |wanted: fn(&Visibility) -> bool| -> BTreeSet<String> {
+            lib.items
+                .iter()
+                .filter_map(|item| match item {
+                    Item::Mod(module) if module.content.is_none() && wanted(&module.vis) => {
+                        Some(module.ident.to_string())
+                    }
+                    _ => None,
+                })
+                .collect()
+        };
+        let public = declared_with(|vis| matches!(vis, Visibility::Public(_)));
+        let crate_private = declared_with(|vis| {
+            matches!(vis, Visibility::Restricted(restricted)
+                if restricted.in_token.is_none() && restricted.path.is_ident("crate"))
+        });
         let missing: Vec<&&str> = HAND_WRITTEN_MODULES
             .iter()
-            .filter(|name| !declared.contains(**name))
+            .filter(|name| {
+                let wanted = if CRATE_PRIVATE_HAND_WRITTEN_MODULES.contains(name) {
+                    &crate_private
+                } else {
+                    &public
+                };
+                !wanted.contains(**name)
+            })
             .collect();
         assert!(
             missing.is_empty(),
-            "{case}: the generated lib.rs has no `pub mod` for {missing:?}"
+            "{case}: the generated lib.rs has no `pub mod` (or `pub(crate) mod` for \
+             CRATE_PRIVATE_HAND_WRITTEN_MODULES) for {missing:?}"
         );
     }
 }

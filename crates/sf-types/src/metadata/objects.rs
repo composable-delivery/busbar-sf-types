@@ -6202,7 +6202,7 @@ pub struct QuickActionParametersTranslation {
     #[serde(
         rename = "value",
         default,
-        deserialize_with = "crate::xsi_value::some",
+        deserialize_with = "crate::xsi_value_reader::some",
         skip_serializing_if = "Option::is_none"
     )]
     pub value: Option<crate::xsi_value::XsiValue>,

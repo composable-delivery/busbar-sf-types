@@ -41,7 +41,7 @@ pub use descriptor::{
     FieldDescriptor, FieldTarget, ModuleDescriptor, Multiplicity, ParseTypePathError, Presence,
     ScalarKind, TypeDescriptor, TypeKind, TypePath,
 };
-pub use emit::HAND_WRITTEN_MODULES;
+pub use emit::{CRATE_PRIVATE_HAND_WRITTEN_MODULES, HAND_WRITTEN_MODULES};
 pub use generation::{
     FormatterError, Generation, GenerationError, BASELINE_FILE, MAX_MERGED_FEATURE_NAME_LEN,
     REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,

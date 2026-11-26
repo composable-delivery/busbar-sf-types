@@ -1455,7 +1455,7 @@ fn an_omitted_element_declared_xsi_value_is_written_as_an_xsi_value() {
     assert_eq!(generated.shape("ZzWidget", "payload"), opt(Shape::XsiValue));
     assert_eq!(
         generated.deserialize_with("ZzWidget", "payload").as_deref(),
-        Some("crate::xsi_value::some")
+        Some("crate::xsi_value_reader::some")
     );
     assert!(!generated
         .generation

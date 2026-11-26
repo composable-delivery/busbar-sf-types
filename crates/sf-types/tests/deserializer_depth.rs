@@ -56,9 +56,8 @@ use syn::{Attribute, Expr, ExprLit, Fields, Item, Lit, Meta, Token, Type, UseTre
 const AUDITED_FUNCTIONS: &[&str] = &[
     "crate::empty_element::none_if_empty",
     "crate::enum_list::from_text",
-    "crate::enum_list::optional_from_text",
     "crate::open_enum::deserialize",
-    "crate::xsi_value::some",
+    "crate::xsi_value_reader::some",
 ];
 
 /// The types that a field may have without this crate defining them. Each is a wrapper that
@@ -987,37 +986,8 @@ fn quick_xml_counts_an_enum_that_holds_a_value_a_second_time() {
     assert!(error.contains("TooDeeplyNested(1)"), "{error}");
 }
 
-/// An enum read through `open_enum::deserialize`, as every generated enum is.
-#[derive(Debug, PartialEq)]
-enum Open {
-    A,
-    Other(String),
-}
-
-impl busbar_sf_types::open_enum::OpenEnum for Open {
-    const DECLARED: &'static [&'static str] = &["A"];
-
-    fn declared(text: &str) -> Option<Self> {
-        (text == "A").then_some(Self::A)
-    }
-
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-
-    fn as_str(&self) -> &str {
-        match self {
-            Self::A => "A",
-            Self::Other(text) => text,
-        }
-    }
-}
-
-impl<'de> serde::Deserialize<'de> for Open {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        busbar_sf_types::open_enum::deserialize(deserializer)
-    }
-}
+// An enum read through `open_enum::deserialize`, as every generated enum is.
+use busbar_sf_types::sobjects::FieldType as Open;
 
 #[derive(Debug, serde::Deserialize)]
 struct OpenHolder {
@@ -1028,12 +998,12 @@ struct OpenHolder {
 
 #[test]
 fn quick_xml_counts_an_open_enum_not_at_all() {
-    let xml = "<OpenHolder><kind>B</kind><kinds>A</kinds><kinds>C</kinds>\
+    let xml = "<OpenHolder><kind>B</kind><kinds>id</kinds><kinds>C</kinds>\
                <leaf><text>x</text></leaf></OpenHolder>";
     // As for a unit enum field, only `OpenHolder` and `leaf` count, whichever variant is read.
     let holder = read::<OpenHolder>(xml, 2).expect("two structures fit a limit of two");
     assert_eq!(holder.kind, Open::Other("B".to_owned()));
-    assert_eq!(holder.kinds, [Open::A, Open::Other("C".to_owned())]);
+    assert_eq!(holder.kinds, [Open::Id, Open::Other("C".to_owned())]);
     assert_eq!(holder.leaf.text, "x");
     let error = read::<OpenHolder>(xml, 1).expect_err("two structures do not fit a limit of one");
     assert!(error.contains("TooDeeplyNested(1)"), "{error}");

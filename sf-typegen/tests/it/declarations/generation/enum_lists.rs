@@ -23,7 +23,7 @@ fn an_optional_list_of_an_enum_reads_its_items_from_text() {
     let generated = generate("cross_file_references");
     assert_eq!(
         with(&generated, "optional_list_kind").as_deref(),
-        Some("crate::enum_list::optional_from_text")
+        Some("crate::enum_list::from_text")
     );
 }
 

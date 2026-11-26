@@ -9,7 +9,7 @@
 
 use jiff::civil::Date;
 use jiff::Timestamp;
-use serde::{Deserialize, Deserializer, Serialize};
+use serde::{Deserialize, Serialize};
 
 /// An element with an optional `xsi:type` attribute, an optional `xsi:nil` attribute and
 /// optional text.
@@ -84,21 +84,6 @@ pub struct XsiValue {
     /// The text of the element.
     #[serde(rename = "$text", default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
-}
-
-/// Reads `Some(value)` from an element, including one with `xsi:nil="true"`.
-///
-/// The XML reader gives `None` for an optional field whose element has `xsi:nil="true"`, which
-/// drops the element. The generated types name this function in
-/// `#[serde(deserialize_with = "...")]` on their `Option<XsiValue>` fields so that the element
-/// is read as an [`XsiValue`] with its `xsi:nil` attribute. The field is `None` only when the
-/// element is absent.
-///
-/// # Errors
-///
-/// Returns the deserializer's error when the element is not a valid [`XsiValue`].
-pub fn some<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<XsiValue>, D::Error> {
-    XsiValue::deserialize(deserializer).map(Some)
 }
 
 impl XsiValue {
