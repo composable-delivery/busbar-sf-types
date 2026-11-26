@@ -784,3 +784,63 @@ fn the_committed_api_version_is_the_generators_input() {
     let constant = format!("pub const API_VERSION: &str = \"{}\";", version.trim());
     assert!(lib.contains(&constant), "lib.rs does not hold `{constant}`");
 }
+
+/// The newest API version the Metadata Coverage Report is published for.
+///
+/// The report's per-type page,
+/// `https://developer.salesforce.com/docs/success/metadata-coverage-report/references/metadata-types/v<version>/metadata-types.html`,
+/// is published some time after a release: on 2026-11-25 the 67.0 page was the newest and the
+/// 68.0 page did not exist. When a newer page is published, `schema/type-requirements.json` is
+/// rewritten from it with the `type_requirements` command and this constant follows.
+const NEWEST_COVERAGE_REPORT: &str = "67.0";
+
+/// The API version of every `sources` entry of the JSON file at `path` under the generator's
+/// directory.
+fn source_versions(path: &str) -> Vec<String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = std::fs::read_to_string(root.join(path)).unwrap_or_else(|e| panic!("{path}: {e}"));
+    let file: serde_json::Value =
+        serde_json::from_str(&text).unwrap_or_else(|e| panic!("{path}: {e}"));
+    let sources = file["sources"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{path} has no `sources` array"));
+    assert!(!sources.is_empty(), "{path} names no source");
+    sources
+        .iter()
+        .map(|source| {
+            source["api_version"]
+                .as_str()
+                .unwrap_or_else(|| panic!("a source of {path} has no `api_version`"))
+                .to_owned()
+        })
+        .collect()
+}
+
+/// Every input captured from an org is of the API version the crate states, and the coverage
+/// report is the newest one published.
+#[test]
+fn every_captured_input_is_of_the_committed_api_version() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let read = |path: &str| {
+        std::fs::read_to_string(root.join(path))
+            .unwrap_or_else(|e| panic!("{path}: {e}"))
+            .trim()
+            .to_owned()
+    };
+    let version = read("describe/api-version.txt");
+    assert_eq!(
+        read("describe/metadata/api-version.txt"),
+        version,
+        "describe/metadata/api-version.txt"
+    );
+    for path in ["schema/baseline-types.json", "schema/wsdl-additions.json"] {
+        for source in source_versions(path) {
+            assert_eq!(source, version, "a source of {path}");
+        }
+    }
+    assert_eq!(
+        source_versions("schema/type-requirements.json"),
+        [NEWEST_COVERAGE_REPORT],
+        "schema/type-requirements.json"
+    );
+}

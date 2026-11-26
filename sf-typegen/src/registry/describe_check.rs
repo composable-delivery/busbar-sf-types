@@ -58,15 +58,27 @@ fn malformed_describes_are_refused() {
 /// as the type name and the field: `missing`, `directoryName`, `suffix` or `inFolder`, sorted
 /// by name.
 ///
-/// The describe is one org's `describeMetadata` result and the registry is Salesforce's file
-/// of a later commit, so a few entries differ. A change of either input that changes this list
-/// fails the test below, so the change is looked at.
+/// The describe is the `describeMetadata` result, as of the API version in
+/// `describe/metadata/api-version.txt`, of an Enterprise scratch org with no added feature. The
+/// registry is the file of the source-deploy-retrieve commit named in its `SOURCE`, which lists
+/// neither every type an org reports nor always the suffix the org reports, so a few entries
+/// differ. A change of either input that changes this list fails the test below, so the change
+/// is looked at.
 const EXPECTED_DIFFERENCES: &[(&str, &str)] = &[
+    ("AppFrameworkApp", "missing"),
     ("ContentTypeBundle", "suffix"),
+    ("ContentWorkspace", "missing"),
+    ("ContentWorkspacePermission", "missing"),
     ("Document", "suffix"),
+    ("EngmtChannelTypeConfig", "missing"),
     ("ExperiencePropertyTypeBundle", "suffix"),
     ("LightningTypeBundle", "suffix"),
-    ("SchedulingRule", "suffix"),
+    ("MailAppOwaWhitelist", "missing"),
+    ("PlatformEventMigration", "missing"),
+    ("ReplyEmailConfig", "missing"),
+    ("SecurityCustomBaseline", "missing"),
+    ("SrvcMgmtCollabAppFldDef", "missing"),
+    ("SrvcMgmtCollabAppObjDef", "missing"),
     ("StaticDynamicValMapping", "missing"),
     ("TagSet", "missing"),
 ];
