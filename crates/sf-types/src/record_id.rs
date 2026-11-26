@@ -222,6 +222,7 @@ impl From<RecordId> for String {
 /// );
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, thiserror::Error)]
+#[non_exhaustive]
 pub enum ParseRecordIdError {
     /// The text is not 15 or 18 characters long.
     #[error("a record ID has 15 or 18 characters, not {length}")]
@@ -361,6 +362,7 @@ impl FromStr for KeyPrefix {
 /// assert_eq!(error.to_string(), "a key prefix has 3 characters, not 2");
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, thiserror::Error)]
+#[non_exhaustive]
 pub enum ParseKeyPrefixError {
     /// The text is not 3 bytes long.
     #[error("a key prefix has 3 characters, not {length}")]

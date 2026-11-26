@@ -19,7 +19,7 @@ const PERMISSION_SET_ASSIGNMENT_DESCRIPTOR: &SObjectDescriptor =
 
 /// A synthetic value of a field of type `field_type`, as a REST reply writes it.
 fn sample(field: &SObjectFieldDescriptor) -> Value {
-    match field.field_type {
+    match &field.field_type {
         FieldType::Id | FieldType::Reference => json!("000000000000001"),
         FieldType::DateTime => json!("2024-05-01T12:34:56.000+0000"),
         FieldType::Boolean => json!(true),
@@ -104,12 +104,13 @@ fn the_schema_has_one_optional_property_per_field_and_no_other() {
     );
     for field in PERMISSION_SET_ASSIGNMENT_DESCRIPTOR.fields {
         if field.field_type == FieldType::DateTime {
-            // The property, or a definition it refers to, is a `date-time` string.
+            // The property, or a definition it refers to, is a string with the pattern of
+            // `DateTime`.
             let property = &schema["properties"][field.api_name];
             let mut pending = vec![property];
             let mut found = false;
             while let Some(next) = pending.pop() {
-                found |= next["format"] == "date-time";
+                found |= next["pattern"] == busbar_sf_types::sobjects::DATE_TIME_PATTERN;
                 if let Some(reference) = next["$ref"].as_str() {
                     let pointer = reference.trim_start_matches('#');
                     pending.extend(schema.pointer(pointer));

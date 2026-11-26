@@ -163,7 +163,7 @@ pub mod user;
 pub use address::Address;
 pub use catalog::{catalog, SObjectCatalog, SnapshotSource};
 pub use child_relationship::ChildRelationship;
-pub use date_time::{DateTime, ParseDateTimeError};
+pub use date_time::{DateTime, ParseDateTimeError, DATE_TIME_PATTERN};
 pub use field_descriptor::SObjectFieldDescriptor;
 pub use field_type::FieldType;
 pub use location::Location;

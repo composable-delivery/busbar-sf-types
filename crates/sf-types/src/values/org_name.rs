@@ -140,6 +140,7 @@ impl fmt::Display for OrgName {
 /// assert_eq!("CI!".parse::<OrgName>(), Err(ParseOrgNameError::Disallowed));
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, thiserror::Error)]
+#[non_exhaustive]
 pub enum ParseOrgNameError {
     /// The text is longer than [`OrgName::MAX_CHARS`] characters.
     #[error("the org name is longer than 80 characters")]

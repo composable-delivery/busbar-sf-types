@@ -140,6 +140,7 @@ impl fmt::Display for Username {
 /// assert_eq!("admin\u{FEFF}@example.com".parse::<Username>(), Err(ParseUsernameError::Control));
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, thiserror::Error)]
+#[non_exhaustive]
 pub enum ParseUsernameError {
     /// The text is longer than [`Username::MAX_CHARS`] characters.
     #[error("the user name is longer than 80 characters")]

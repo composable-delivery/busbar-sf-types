@@ -23,7 +23,7 @@ use super::FieldType;
 /// assert!(!expiration.secret);
 /// # }
 /// ```
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[non_exhaustive]
 pub struct SObjectFieldDescriptor {
@@ -184,209 +184,194 @@ impl SObjectFieldDescriptor {
 
     /// Sets [`extra_type_info`](Self::extra_type_info).
     #[must_use]
-    pub const fn with_extra_type_info(self, extra_type_info: &'static str) -> Self {
-        Self {
-            extra_type_info: Some(extra_type_info),
-            ..self
-        }
+    pub const fn with_extra_type_info(mut self, extra_type_info: &'static str) -> Self {
+        self.extra_type_info = Some(extra_type_info);
+        self
     }
 
     /// Sets [`nillable`](Self::nillable).
     #[must_use]
-    pub const fn with_nillable(self, nillable: bool) -> Self {
-        Self { nillable, ..self }
+    pub const fn with_nillable(mut self, nillable: bool) -> Self {
+        self.nillable = nillable;
+        self
     }
 
     /// Sets [`createable`](Self::createable), and [`supplied_at_send`](Self::supplied_at_send)
     /// to `secret && createable`.
     #[must_use]
-    pub const fn with_createable(self, createable: bool) -> Self {
-        Self {
-            createable,
-            supplied_at_send: self.secret && createable,
-            ..self
-        }
+    pub const fn with_createable(mut self, createable: bool) -> Self {
+        self.createable = createable;
+        self.supplied_at_send = self.secret && createable;
+        self
     }
 
     /// Sets [`updateable`](Self::updateable).
     #[must_use]
-    pub const fn with_updateable(self, updateable: bool) -> Self {
-        Self { updateable, ..self }
+    pub const fn with_updateable(mut self, updateable: bool) -> Self {
+        self.updateable = updateable;
+        self
     }
 
     /// Sets [`defaulted_on_create`](Self::defaulted_on_create).
     #[must_use]
-    pub const fn with_defaulted_on_create(self, defaulted_on_create: bool) -> Self {
-        Self {
-            defaulted_on_create,
-            ..self
-        }
+    pub const fn with_defaulted_on_create(mut self, defaulted_on_create: bool) -> Self {
+        self.defaulted_on_create = defaulted_on_create;
+        self
     }
 
     /// Sets [`filterable`](Self::filterable).
     #[must_use]
-    pub const fn with_filterable(self, filterable: bool) -> Self {
-        Self { filterable, ..self }
+    pub const fn with_filterable(mut self, filterable: bool) -> Self {
+        self.filterable = filterable;
+        self
     }
 
     /// Sets [`sortable`](Self::sortable).
     #[must_use]
-    pub const fn with_sortable(self, sortable: bool) -> Self {
-        Self { sortable, ..self }
+    pub const fn with_sortable(mut self, sortable: bool) -> Self {
+        self.sortable = sortable;
+        self
     }
 
     /// Sets [`groupable`](Self::groupable).
     #[must_use]
-    pub const fn with_groupable(self, groupable: bool) -> Self {
-        Self { groupable, ..self }
+    pub const fn with_groupable(mut self, groupable: bool) -> Self {
+        self.groupable = groupable;
+        self
     }
 
     /// Sets [`unique`](Self::unique).
     #[must_use]
-    pub const fn with_unique(self, unique: bool) -> Self {
-        Self { unique, ..self }
+    pub const fn with_unique(mut self, unique: bool) -> Self {
+        self.unique = unique;
+        self
     }
 
     /// Sets [`external_id`](Self::external_id).
     #[must_use]
-    pub const fn with_external_id(self, external_id: bool) -> Self {
-        Self {
-            external_id,
-            ..self
-        }
+    pub const fn with_external_id(mut self, external_id: bool) -> Self {
+        self.external_id = external_id;
+        self
     }
 
     /// Sets [`id_lookup`](Self::id_lookup).
     #[must_use]
-    pub const fn with_id_lookup(self, id_lookup: bool) -> Self {
-        Self { id_lookup, ..self }
+    pub const fn with_id_lookup(mut self, id_lookup: bool) -> Self {
+        self.id_lookup = id_lookup;
+        self
     }
 
     /// Sets [`calculated`](Self::calculated).
     #[must_use]
-    pub const fn with_calculated(self, calculated: bool) -> Self {
-        Self { calculated, ..self }
+    pub const fn with_calculated(mut self, calculated: bool) -> Self {
+        self.calculated = calculated;
+        self
     }
 
     /// Sets [`encrypted`](Self::encrypted).
     #[must_use]
-    pub const fn with_encrypted(self, encrypted: bool) -> Self {
-        Self { encrypted, ..self }
+    pub const fn with_encrypted(mut self, encrypted: bool) -> Self {
+        self.encrypted = encrypted;
+        self
     }
 
     /// Sets [`length`](Self::length).
     #[must_use]
-    pub const fn with_length(self, length: u32) -> Self {
-        Self { length, ..self }
+    pub const fn with_length(mut self, length: u32) -> Self {
+        self.length = length;
+        self
     }
 
     /// Sets [`byte_length`](Self::byte_length).
     #[must_use]
-    pub const fn with_byte_length(self, byte_length: u32) -> Self {
-        Self {
-            byte_length,
-            ..self
-        }
+    pub const fn with_byte_length(mut self, byte_length: u32) -> Self {
+        self.byte_length = byte_length;
+        self
     }
 
     /// Sets [`precision`](Self::precision).
     #[must_use]
-    pub const fn with_precision(self, precision: u32) -> Self {
-        Self { precision, ..self }
+    pub const fn with_precision(mut self, precision: u32) -> Self {
+        self.precision = precision;
+        self
     }
 
     /// Sets [`scale`](Self::scale).
     #[must_use]
-    pub const fn with_scale(self, scale: u32) -> Self {
-        Self { scale, ..self }
+    pub const fn with_scale(mut self, scale: u32) -> Self {
+        self.scale = scale;
+        self
     }
 
     /// Sets [`digits`](Self::digits).
     #[must_use]
-    pub const fn with_digits(self, digits: u32) -> Self {
-        Self { digits, ..self }
+    pub const fn with_digits(mut self, digits: u32) -> Self {
+        self.digits = digits;
+        self
     }
 
     /// Sets [`reference_to`](Self::reference_to).
     #[must_use]
-    pub const fn with_reference_to(self, reference_to: &'static [&'static str]) -> Self {
-        Self {
-            reference_to,
-            ..self
-        }
+    pub const fn with_reference_to(mut self, reference_to: &'static [&'static str]) -> Self {
+        self.reference_to = reference_to;
+        self
     }
 
     /// Sets [`relationship_name`](Self::relationship_name).
     #[must_use]
-    pub const fn with_relationship_name(self, relationship_name: &'static str) -> Self {
-        Self {
-            relationship_name: Some(relationship_name),
-            ..self
-        }
+    pub const fn with_relationship_name(mut self, relationship_name: &'static str) -> Self {
+        self.relationship_name = Some(relationship_name);
+        self
     }
 
     /// Sets [`polymorphic_foreign_key`](Self::polymorphic_foreign_key).
     #[must_use]
-    pub const fn with_polymorphic_foreign_key(self, polymorphic_foreign_key: bool) -> Self {
-        Self {
-            polymorphic_foreign_key,
-            ..self
-        }
+    pub const fn with_polymorphic_foreign_key(mut self, polymorphic_foreign_key: bool) -> Self {
+        self.polymorphic_foreign_key = polymorphic_foreign_key;
+        self
     }
 
     /// Sets [`cascade_delete`](Self::cascade_delete).
     #[must_use]
-    pub const fn with_cascade_delete(self, cascade_delete: bool) -> Self {
-        Self {
-            cascade_delete,
-            ..self
-        }
+    pub const fn with_cascade_delete(mut self, cascade_delete: bool) -> Self {
+        self.cascade_delete = cascade_delete;
+        self
     }
 
     /// Sets [`restricted_delete`](Self::restricted_delete).
     #[must_use]
-    pub const fn with_restricted_delete(self, restricted_delete: bool) -> Self {
-        Self {
-            restricted_delete,
-            ..self
-        }
+    pub const fn with_restricted_delete(mut self, restricted_delete: bool) -> Self {
+        self.restricted_delete = restricted_delete;
+        self
     }
 
     /// Sets [`compound_field_name`](Self::compound_field_name).
     #[must_use]
-    pub const fn with_compound_field_name(self, compound_field_name: &'static str) -> Self {
-        Self {
-            compound_field_name: Some(compound_field_name),
-            ..self
-        }
+    pub const fn with_compound_field_name(mut self, compound_field_name: &'static str) -> Self {
+        self.compound_field_name = Some(compound_field_name);
+        self
     }
 
     /// Sets [`restricted_picklist`](Self::restricted_picklist).
     #[must_use]
-    pub const fn with_restricted_picklist(self, restricted_picklist: bool) -> Self {
-        Self {
-            restricted_picklist,
-            ..self
-        }
+    pub const fn with_restricted_picklist(mut self, restricted_picklist: bool) -> Self {
+        self.restricted_picklist = restricted_picklist;
+        self
     }
 
     /// Sets [`picklist_values`](Self::picklist_values).
     #[must_use]
-    pub const fn with_picklist_values(self, picklist_values: &'static [&'static str]) -> Self {
-        Self {
-            picklist_values,
-            ..self
-        }
+    pub const fn with_picklist_values(mut self, picklist_values: &'static [&'static str]) -> Self {
+        self.picklist_values = picklist_values;
+        self
     }
 
     /// Sets [`secret`](Self::secret), and [`supplied_at_send`](Self::supplied_at_send) to
     /// `secret && createable`.
     #[must_use]
-    pub const fn with_secret(self, secret: bool) -> Self {
-        Self {
-            secret,
-            supplied_at_send: secret && self.createable,
-            ..self
-        }
+    pub const fn with_secret(mut self, secret: bool) -> Self {
+        self.secret = secret;
+        self.supplied_at_send = secret && self.createable;
+        self
     }
 }

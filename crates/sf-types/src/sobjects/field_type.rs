@@ -1,12 +1,19 @@
 //! [`FieldType`].
 
-use serde::{Deserialize, Serialize};
+use crate::open_enum::{self, OpenEnum};
 
 /// The type of a field's value, as the describe names it (describe `type`).
 ///
-/// Each variant serializes as the describe's name and says which Rust type a generated record
-/// holds such a value in. The list is the 26 types a standard describe at API version 68.0
-/// uses; it grows with Salesforce, so the enum is `#[non_exhaustive]`.
+/// Each declared variant is the describe's name for a type and says which Rust type a
+/// generated record holds such a value in. The 26 declared variants are the types a standard
+/// describe at API version 68.0 uses. The enum is an [`OpenEnum`]: a describe that names any
+/// other type, such as one a later Salesforce release adds, reads into
+/// [`Other`](Self::Other) with the text exactly as the describe gave it, and is written back
+/// as that text. A declared name is matched exactly, so `DateTime` is not
+/// [`DateTime`](Self::DateTime), and blank text is refused.
+///
+/// Its JSON Schema lists the declared names and accepts any string with a character other than
+/// whitespace.
 ///
 /// # Examples
 ///
@@ -16,57 +23,47 @@ use serde::{Deserialize, Serialize};
 /// let field_type: FieldType = serde_json::from_str("\"datetime\"")?;
 /// assert_eq!(field_type, FieldType::DateTime);
 /// assert_eq!(serde_json::to_value(FieldType::AnyType)?, "anyType");
+///
+/// let later: FieldType = serde_json::from_str("\"vector\"")?;
+/// assert_eq!(later, FieldType::Other("vector".to_owned()));
+/// assert_eq!(serde_json::to_value(&later)?, "vector");
+/// assert!(serde_json::from_str::<FieldType>("\" \"").is_err());
 /// # Ok::<(), serde_json::Error>(())
 /// ```
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum FieldType {
     /// The record's own ID (`id`): a [`RecordId`](crate::record_id::RecordId).
-    #[serde(rename = "id")]
     Id,
     /// The ID of another record (`reference`): a [`RecordId`](crate::record_id::RecordId),
     /// whatever the number of target objects.
-    #[serde(rename = "reference")]
     Reference,
     /// `true` or `false` (`boolean`): a `bool`.
-    #[serde(rename = "boolean")]
     Boolean,
     /// Text of at most [`length`](super::SObjectFieldDescriptor::length) characters
     /// (`string`): a `String`.
-    #[serde(rename = "string")]
     String,
     /// Long or rich text (`textarea`): a `String`.
-    #[serde(rename = "textarea")]
     TextArea,
     /// One value of a list (`picklist`): the field's `<Object><Field>Value` enum when the
     /// picklist is restricted, a `String` otherwise.
-    #[serde(rename = "picklist")]
     Picklist,
     /// Several values of a list, joined by `;` on the wire (`multipicklist`): a
     /// `Vec<String>`, or a `Vec` of the field's value enum when restricted.
-    #[serde(rename = "multipicklist")]
     MultiPicklist,
     /// A picklist that also accepts other text (`combobox`): a `String`.
-    #[serde(rename = "combobox")]
     Combobox,
     /// A 32-bit integer (`int`): an `i32`.
-    #[serde(rename = "int")]
     Int,
     /// A 64-bit integer (`long`): an `i64`.
-    #[serde(rename = "long")]
     Long,
     /// A floating-point number (`double`): an `f64`.
-    #[serde(rename = "double")]
     Double,
     /// An amount of money (`currency`): a `rust_decimal::Decimal`, so no cent is rounded.
-    #[serde(rename = "currency")]
     Currency,
     /// A percentage (`percent`): an `f64`.
-    #[serde(rename = "percent")]
     Percent,
     /// A calendar date (`date`): a [`jiff::civil::Date`].
-    #[serde(rename = "date")]
     Date,
     /// An instant to the millisecond (`datetime`): a [`DateTime`](super::DateTime), which
     /// wraps a [`jiff::Timestamp`].
@@ -74,45 +71,161 @@ pub enum FieldType {
     /// Salesforce writes it as `2024-05-01T12:34:56.000+0000`. A record writes it in RFC 3339
     /// form in UTC, `2024-05-01T12:34:56Z`, and with exactly three fraction digits when the
     /// millisecond is not zero, `2024-05-01T12:34:56.789Z`; anything finer is truncated.
-    /// That Salesforce accepts this form on create and update is to be confirmed.
-    #[serde(rename = "datetime")]
+    /// Salesforce accepts both forms on input.
     DateTime,
     /// A time of day (`time`), written as `12:34:56.000Z`: a [`TimeOfDay`](super::TimeOfDay).
-    #[serde(rename = "time")]
     Time,
     /// A URL (`url`): a `String`.
-    #[serde(rename = "url")]
     Url,
     /// An email address (`email`): a `String`.
-    #[serde(rename = "email")]
     Email,
     /// A telephone number (`phone`): a `String`.
-    #[serde(rename = "phone")]
     Phone,
     /// Text Salesforce stores encrypted and shows masked (`encryptedstring`): a
     /// `secrecy::SecretString`; the field is always [`secret`](super::SObjectFieldDescriptor::secret).
-    #[serde(rename = "encryptedstring")]
     EncryptedString,
     /// Binary content (`base64`): a `String`, the URL of the content in a REST record body.
-    #[serde(rename = "base64")]
     Base64,
     /// A compound postal address (`address`): an [`Address`](super::Address).
-    #[serde(rename = "address")]
     Address,
     /// A compound geolocation (`location`): a [`Location`](super::Location).
-    #[serde(rename = "location")]
     Location,
     /// A value whose type another field decides, such as `OldValue` of a history record
     /// (`anyType`): a `serde_json::Value`.
-    #[serde(rename = "anyType")]
     AnyType,
     /// A structured value whose type the [`soap_type`](super::SObjectFieldDescriptor::soap_type)
     /// names (`complexvalue`): a `serde_json::Value` in a generated record. In an object
     /// that also has a declared type, such as `SubscriberPackageVersion`, the field keeps
     /// the declared struct (see [one type per object](super#one-type-per-salesforce-object)).
-    #[serde(rename = "complexvalue")]
     ComplexValue,
     /// A JSON document (`json`): a `serde_json::Value`.
-    #[serde(rename = "json")]
     Json,
+    /// A type the declared variants do not name, with the describe's text exactly.
+    Other(String),
+}
+
+impl OpenEnum for FieldType {
+    const DECLARED: &'static [&'static str] = &[
+        "id",
+        "reference",
+        "boolean",
+        "string",
+        "textarea",
+        "picklist",
+        "multipicklist",
+        "combobox",
+        "int",
+        "long",
+        "double",
+        "currency",
+        "percent",
+        "date",
+        "datetime",
+        "time",
+        "url",
+        "email",
+        "phone",
+        "encryptedstring",
+        "base64",
+        "address",
+        "location",
+        "anyType",
+        "complexvalue",
+        "json",
+    ];
+
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "id" => Some(Self::Id),
+            "reference" => Some(Self::Reference),
+            "boolean" => Some(Self::Boolean),
+            "string" => Some(Self::String),
+            "textarea" => Some(Self::TextArea),
+            "picklist" => Some(Self::Picklist),
+            "multipicklist" => Some(Self::MultiPicklist),
+            "combobox" => Some(Self::Combobox),
+            "int" => Some(Self::Int),
+            "long" => Some(Self::Long),
+            "double" => Some(Self::Double),
+            "currency" => Some(Self::Currency),
+            "percent" => Some(Self::Percent),
+            "date" => Some(Self::Date),
+            "datetime" => Some(Self::DateTime),
+            "time" => Some(Self::Time),
+            "url" => Some(Self::Url),
+            "email" => Some(Self::Email),
+            "phone" => Some(Self::Phone),
+            "encryptedstring" => Some(Self::EncryptedString),
+            "base64" => Some(Self::Base64),
+            "address" => Some(Self::Address),
+            "location" => Some(Self::Location),
+            "anyType" => Some(Self::AnyType),
+            "complexvalue" => Some(Self::ComplexValue),
+            "json" => Some(Self::Json),
+            _ => None,
+        }
+    }
+
+    fn undeclared(text: String) -> Self {
+        Self::Other(text)
+    }
+
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Id => "id",
+            Self::Reference => "reference",
+            Self::Boolean => "boolean",
+            Self::String => "string",
+            Self::TextArea => "textarea",
+            Self::Picklist => "picklist",
+            Self::MultiPicklist => "multipicklist",
+            Self::Combobox => "combobox",
+            Self::Int => "int",
+            Self::Long => "long",
+            Self::Double => "double",
+            Self::Currency => "currency",
+            Self::Percent => "percent",
+            Self::Date => "date",
+            Self::DateTime => "datetime",
+            Self::Time => "time",
+            Self::Url => "url",
+            Self::Email => "email",
+            Self::Phone => "phone",
+            Self::EncryptedString => "encryptedstring",
+            Self::Base64 => "base64",
+            Self::Address => "address",
+            Self::Location => "location",
+            Self::AnyType => "anyType",
+            Self::ComplexValue => "complexvalue",
+            Self::Json => "json",
+            Self::Other(text) => text,
+        }
+    }
+}
+
+impl serde::Serialize for FieldType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        open_enum::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for FieldType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        open_enum::deserialize(deserializer)
+    }
+}
+
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for FieldType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "FieldType".into()
+    }
+
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::FieldType").into()
+    }
+
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        open_enum::json_schema::<Self>(None)
+    }
 }

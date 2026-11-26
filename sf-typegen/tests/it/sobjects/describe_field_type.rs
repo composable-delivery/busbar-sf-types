@@ -117,6 +117,48 @@ fn sf_types_wire_names(path: &str, name: &str) -> Vec<String> {
         .collect()
 }
 
+/// The strings of the `DECLARED` constant of the `OpenEnum` implementation for the type `name`
+/// in the file `path` of `busbar-sf-types`.
+fn sf_types_declared_names(path: &str, name: &str) -> Vec<String> {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../crates/sf-types/src")
+        .join(path);
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path:?}: {e}"));
+    let file = syn::parse_file(&text).unwrap_or_else(|e| panic!("{path:?}: {e}"));
+    let declared = file
+        .items
+        .iter()
+        .find_map(|item| match item {
+            syn::Item::Impl(item)
+                if matches!(&*item.self_ty, syn::Type::Path(p) if p.path.is_ident(name)) =>
+            {
+                item.items.iter().find_map(|member| match member {
+                    syn::ImplItem::Const(c) if c.ident == "DECLARED" => Some(&c.expr),
+                    _ => None,
+                })
+            }
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no DECLARED constant for {name} in {path:?}"));
+    let syn::Expr::Reference(reference) = declared else {
+        panic!("DECLARED of {name} is not a reference to an array");
+    };
+    let syn::Expr::Array(array) = &*reference.expr else {
+        panic!("DECLARED of {name} is not an array");
+    };
+    array
+        .elems
+        .iter()
+        .map(|element| match element {
+            syn::Expr::Lit(syn::ExprLit {
+                lit: syn::Lit::Str(text),
+                ..
+            }) => text.value(),
+            other => panic!("an element of DECLARED of {name} is not a string: {other:?}"),
+        })
+        .collect()
+}
+
 #[test]
 fn describe_field_type_mirrors_the_field_type_of_busbar_sf_types_by_wire_name() {
     let ours: Vec<String> = DescribeFieldType::ALL
@@ -131,7 +173,7 @@ fn describe_field_type_mirrors_the_field_type_of_busbar_sf_types_by_wire_name() 
         .collect();
     assert_eq!(
         ours,
-        sf_types_wire_names("sobjects/field_type.rs", "FieldType")
+        sf_types_declared_names("sobjects/field_type.rs", "FieldType")
     );
 }
 

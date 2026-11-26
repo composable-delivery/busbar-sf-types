@@ -7,7 +7,8 @@ use serde::{Deserialize, Serialize};
 /// Each variant names the [`RustType`] a generated record holds the value in, which
 /// [`rust_type`](Self::rust_type) returns. A describe file with any other type fails to
 /// parse, so a new Salesforce type stops the generation instead of becoming text. It mirrors
-/// `busbar_sf_types::sobjects::FieldType`.
+/// the declared variants of `busbar_sf_types::sobjects::FieldType`, which also holds any other
+/// type's text.
 ///
 /// The mapping reads the `type` alone. A describe may name targets (`referenceTo`) on a field
 /// whose type is not `reference`, such as `ApexTrigger.EntityDefinitionId`, a `string`

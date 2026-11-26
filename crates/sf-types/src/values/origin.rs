@@ -228,6 +228,7 @@ impl From<Origin> for String {
 /// assert_eq!(refused, Err(ParseOriginError::Scheme));
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, thiserror::Error)]
+#[non_exhaustive]
 pub enum ParseOriginError {
     /// The text is not a URL.
     #[error("not a URL")]
@@ -256,6 +257,7 @@ pub enum ParseOriginError {
 /// );
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, thiserror::Error)]
+#[non_exhaustive]
 pub enum JoinOriginError {
     /// The request's URI has a scheme or a host, or does not start with `/`.
     #[error("the request URI is not origin-relative")]

@@ -172,14 +172,14 @@ fn supplied_at_send_is_secret_and_createable_whichever_is_set_last() {
 
 #[test]
 fn the_builders_are_const() {
-    const SECRET: SObjectFieldDescriptor = SObjectFieldDescriptor::new(
+    static FIELDS: [SObjectFieldDescriptor; 1] = [SObjectFieldDescriptor::new(
         "Password",
         "password",
         FieldType::EncryptedString,
         "xsd:string",
     )
     .with_secret(true)
-    .with_createable(true);
+    .with_createable(true)];
     static OBJECT: SObjectDescriptor = SObjectDescriptor::new(
         "Widget",
         "Widget",
@@ -187,6 +187,6 @@ fn the_builders_are_const() {
         "sobject-widget",
         SObjectApi::Rest,
     )
-    .with_fields(&[SECRET]);
+    .with_fields(&FIELDS);
     assert!(OBJECT.fields[0].supplied_at_send);
 }
