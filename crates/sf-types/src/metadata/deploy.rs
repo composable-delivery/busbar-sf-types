@@ -22,7 +22,7 @@ pub struct DeployOptions {
     pub run_tests: Vec<String>,
     #[serde(rename = "singlePackage", default)]
     pub single_package: bool,
-    #[serde(rename = "testLevel", default)]
+    #[serde(rename = "testLevel")]
     pub test_level: TestLevel,
 }
 /// The descriptor of [`DeployOptions`].

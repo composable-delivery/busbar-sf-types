@@ -690,12 +690,19 @@ impl<'m> Emitter<'m> {
         }
     }
 
-    /// Whether the written type of a required `field` has a `Default`.
-    fn has_default(&self, field: &Field) -> bool {
+    /// Whether a document without the element of a required `field` reads as the `Default` of
+    /// the field's written type.
+    ///
+    /// One generated enum does not: its `Default` is its first declared value, which a document
+    /// that omits the element does not state, so the document is refused for the missing field.
+    /// A type without a `Default` is refused the same way.
+    fn absent_reads_as_default(&self, field: &Field) -> bool {
         match (&field.multiplicity, &field.target) {
             (Multiplicity::List | Multiplicity::Map, _) | (_, Target::Untyped(..)) => true,
             (_, Target::Scalar(kind)) => *kind != ScalarKind::DateOrTimestamp,
-            (_, Target::Type(id)) => self.model.types[*id].default,
+            (_, Target::Type(id)) => {
+                self.model.types[*id].default && !self.is_generated_enum(field)
+            }
         }
     }
 
@@ -736,7 +743,7 @@ impl<'m> Emitter<'m> {
                         (Presence::Optional, None) => {
                             quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
                         }
-                        (Presence::Required, None) if self.has_default(f) => quote! { #[serde(rename = #wire, default)] },
+                        (Presence::Required, None) if self.absent_reads_as_default(f) => quote! { #[serde(rename = #wire, default)] },
                         (Presence::Required, None) => quote! { #[serde(rename = #wire)] },
                     };
                     let field_doc = overlay.and_then(|o| o.fields.get(overlay_name)).map(|text| {

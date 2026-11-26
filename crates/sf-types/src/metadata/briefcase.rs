@@ -329,7 +329,7 @@ impl crate::descriptor::Described for BriefcaseRule {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BriefcaseRuleFilter {
-    #[serde(rename = "filterOperator", default)]
+    #[serde(rename = "filterOperator")]
     pub filter_operator: BriefcaseFilterOperator,
     #[serde(rename = "filterSeqNumber", default)]
     pub filter_seq_number: i32,

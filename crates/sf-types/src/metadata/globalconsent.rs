@@ -413,7 +413,7 @@ impl crate::component::MetadataType for GlobalConsentExtendedAttribute {
 pub struct GlobalConsentManagementLayout {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "consentType", default)]
+    #[serde(rename = "consentType")]
     pub consent_type: GlblConsentMgmtConsentType,
     #[serde(
         rename = "description",

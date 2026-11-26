@@ -81,7 +81,7 @@ pub struct AsyncResult {
     pub id: String,
     #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
-    #[serde(rename = "state", default)]
+    #[serde(rename = "state")]
     pub state: AsyncRequestState,
     #[serde(
         rename = "statusCode",
@@ -595,7 +595,7 @@ impl crate::descriptor::Described for DeployDetails {
 pub struct DeployExtensionResult {
     #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: DeployExtensionStatus,
     #[serde(rename = "type", default)]
     pub r#type: String,
@@ -1092,7 +1092,7 @@ pub struct DeployResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub state_detail: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: DeployStatus,
     #[serde(rename = "success", default)]
     pub success: bool,
@@ -1718,7 +1718,7 @@ pub struct Error {
     pub fields: Vec<String>,
     #[serde(rename = "message", default)]
     pub message: String,
-    #[serde(rename = "statusCode", default)]
+    #[serde(rename = "statusCode")]
     pub status_code: StatusCode,
 }
 /// The descriptor of [`Error`].
@@ -7799,7 +7799,7 @@ impl crate::descriptor::Described for ExtendedErrorCode {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtendedErrorDetails {
-    #[serde(rename = "extendedErrorCode", default)]
+    #[serde(rename = "extendedErrorCode")]
     pub extended_error_code: ExtendedErrorCode,
 }
 /// The descriptor of [`ExtendedErrorDetails`].
@@ -8004,7 +8004,7 @@ pub struct FlowCoverageResult {
     pub num_elements: i32,
     #[serde(rename = "numElementsNotCovered", default)]
     pub num_elements_not_covered: i32,
-    #[serde(rename = "processType", default)]
+    #[serde(rename = "processType")]
     pub process_type: crate::common::FlowProcessType,
 }
 /// The descriptor of [`FlowCoverageResult`].
@@ -8401,9 +8401,9 @@ impl crate::descriptor::Described for LogCategoryLevel {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LogInfo {
-    #[serde(rename = "category", default)]
+    #[serde(rename = "category")]
     pub category: LogCategory,
-    #[serde(rename = "level", default)]
+    #[serde(rename = "level")]
     pub level: LogCategoryLevel,
 }
 /// The descriptor of [`LogInfo`].
@@ -8794,7 +8794,7 @@ pub struct RetrieveResult {
     pub id: String,
     #[serde(rename = "messages", default)]
     pub messages: Vec<RetrieveMessage>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: RetrieveStatus,
     #[serde(rename = "success", default)]
     pub success: bool,

@@ -215,7 +215,7 @@ pub struct MarketSegmentDefinition {
     pub master_label: String,
     #[serde(rename = "segmentOn", default, skip_serializing_if = "Option::is_none")]
     pub segment_on: Option<String>,
-    #[serde(rename = "segmentType", default)]
+    #[serde(rename = "segmentType")]
     pub segment_type: MarketSegmentType,
 }
 /// The descriptor of [`MarketSegmentDefinition`].
@@ -413,7 +413,7 @@ pub struct MarketingHierarchyGroupDef {
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: MktHierarchyGroupUsageType,
 }
 /// The descriptor of [`MarketingHierarchyGroupDef`].
@@ -694,7 +694,7 @@ pub struct MktCalcInsightObjectDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_expression: Option<String>,
-    #[serde(rename = "creationType", default)]
+    #[serde(rename = "creationType")]
     pub creation_type: crate::common::CalculatedInsightCreationType,
     #[serde(
         rename = "description",
@@ -807,7 +807,7 @@ pub struct MktDataConnection {
         skip_serializing_if = "Option::is_none"
     )]
     pub base_connection: Option<String>,
-    #[serde(rename = "connectionMethod", default)]
+    #[serde(rename = "connectionMethod")]
     pub connection_method: MktDataConnectionMethod,
     #[serde(
         rename = "connectionStatus",
@@ -1397,7 +1397,7 @@ impl crate::descriptor::Described for MktDataConnectionStatus {
 pub struct MktDataTranField {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "creationType", default)]
+    #[serde(rename = "creationType")]
     pub creation_type: crate::common::DefinitionCreationType,
     #[serde(rename = "datatype", default)]
     pub datatype: String,
@@ -1577,7 +1577,7 @@ pub struct MktDataTranObject {
     pub full_name: Option<String>,
     #[serde(rename = "connector", default)]
     pub connector: String,
-    #[serde(rename = "creationType", default)]
+    #[serde(rename = "creationType")]
     pub creation_type: crate::common::DefinitionCreationType,
     #[serde(rename = "dataSource", default)]
     pub data_source: String,

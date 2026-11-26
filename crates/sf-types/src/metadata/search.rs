@@ -992,9 +992,9 @@ pub struct SearchResultActionConfig {
     pub full_name: Option<String>,
     #[serde(rename = "actionReference", default)]
     pub action_reference: String,
-    #[serde(rename = "actionScope", default)]
+    #[serde(rename = "actionScope")]
     pub action_scope: SearchResultActionScope,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: SearchResultActionType,
     #[serde(
         rename = "actionVisibility",

@@ -224,7 +224,7 @@ pub struct VoceEngmtMediaLblObjAsgnt {
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_workflow_name: Option<String>,
-    #[serde(rename = "referenceWorkflowType", default)]
+    #[serde(rename = "referenceWorkflowType")]
     pub reference_workflow_type: ReferenceWorkflowType,
     #[serde(rename = "voiceEngagementMediaUsage", default)]
     pub voice_engagement_media_usage: String,

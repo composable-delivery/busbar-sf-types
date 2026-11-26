@@ -6,7 +6,7 @@
 pub struct CustomFieldDisplay {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "displayType", default)]
+    #[serde(rename = "displayType")]
     pub display_type: CustomFieldDisplayType,
     #[serde(rename = "fieldApiName", default)]
     pub field_api_name: String,
@@ -232,7 +232,7 @@ pub struct WebStoreTemplate {
     pub default_currency: Option<String>,
     #[serde(rename = "defaultLanguage", default)]
     pub default_language: String,
-    #[serde(rename = "defaultTaxLocaleType", default)]
+    #[serde(rename = "defaultTaxLocaleType")]
     pub default_tax_locale_type: crate::common::TaxLocaleType,
     #[serde(
         rename = "description",
@@ -296,7 +296,7 @@ pub struct WebStoreTemplate {
     pub pagination_size: Option<i32>,
     #[serde(rename = "preserveGuestCartEnabled", default)]
     pub preserve_guest_cart_enabled: bool,
-    #[serde(rename = "pricingStrategy", default)]
+    #[serde(rename = "pricingStrategy")]
     pub pricing_strategy: crate::common::PricingStrategy,
     #[serde(
         rename = "productGrouping",
@@ -335,7 +335,7 @@ pub struct WebStoreTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub supported_ship_to_countries: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::WebStoreType,
 }
 /// The descriptor of [`WebStoreTemplate`].

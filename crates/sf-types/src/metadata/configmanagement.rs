@@ -394,7 +394,7 @@ pub struct CnfgItemAttrDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub cnfg_item_type_column_name: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: CIAttributeDataType,
     #[serde(rename = "displayName", default)]
     pub display_name: String,
@@ -1983,7 +1983,7 @@ pub struct CnfgItmTypCmplCond {
         skip_serializing_if = "Option::is_none"
     )]
     pub component_cnfg_item_type_def: Option<String>,
-    #[serde(rename = "conditionType", default)]
+    #[serde(rename = "conditionType")]
     pub condition_type: CnfgComplianceCondType,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -2146,7 +2146,7 @@ impl crate::component::MetadataType for CnfgItmTypCmplCond {
 pub struct CnfgItmTypCmplCrit {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "criteriaType", default)]
+    #[serde(rename = "criteriaType")]
     pub criteria_type: CnfgComplianceRuleLogic,
     #[serde(
         rename = "customLogic",
@@ -2184,7 +2184,7 @@ pub struct CnfgItmTypCmplCrit {
     pub is_applicable_to_all_ci_type: bool,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: CnfgComplianceRuleStatus,
 }
 /// The descriptor of [`CnfgItmTypCmplCrit`].
@@ -2505,9 +2505,9 @@ pub struct CnfgMgmtAssetStsQual {
     pub asset_status_value: String,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "qualifierType", default)]
+    #[serde(rename = "qualifierType")]
     pub qualifier_type: QualifierType,
-    #[serde(rename = "qualifierValue", default)]
+    #[serde(rename = "qualifierValue")]
     pub qualifier_value: QualifierValue,
 }
 /// The descriptor of [`CnfgMgmtAssetStsQual`].
@@ -2590,7 +2590,7 @@ pub struct CnfgMgmtDataBndl {
         skip_serializing_if = "Option::is_none"
     )]
     pub base_bundle_dependency: Option<String>,
-    #[serde(rename = "bundleType", default)]
+    #[serde(rename = "bundleType")]
     pub bundle_type: CnfgMgmtDataBndlType,
     #[serde(
         rename = "bundleVersion",
@@ -2600,7 +2600,7 @@ pub struct CnfgMgmtDataBndl {
     pub bundle_version: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "nonBaseType", default)]
+    #[serde(rename = "nonBaseType")]
     pub non_base_type: CnfgMgmtDataBndlNonBaseType,
 }
 /// The descriptor of [`CnfgMgmtDataBndl`].
@@ -2850,11 +2850,11 @@ pub struct CnfgMgmtItemFieldMap {
     pub label: String,
     #[serde(rename = "objectField", default)]
     pub object_field: String,
-    #[serde(rename = "objectName", default)]
+    #[serde(rename = "objectName")]
     pub object_name: CnfgItmSyncObjectType,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
-    #[serde(rename = "sourceOfTruth", default)]
+    #[serde(rename = "sourceOfTruth")]
     pub source_of_truth: CnfgItmObjSourceOfTruthType,
 }
 /// The descriptor of [`CnfgMgmtItemFieldMap`].

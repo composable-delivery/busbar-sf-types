@@ -581,7 +581,7 @@ pub struct CustomNotificationActionDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub action_target: Option<String>,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: NotificationActionType,
 }
 /// The descriptor of [`CustomNotificationActionDefinition`].
@@ -802,7 +802,7 @@ impl crate::component::MetadataType for CustomNotificationType {
 pub struct CustomPageWebLink {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "availability", default)]
+    #[serde(rename = "availability")]
     pub availability: crate::common::WebLinkAvailability,
     #[serde(
         rename = "description",
@@ -810,7 +810,7 @@ pub struct CustomPageWebLink {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "displayType", default)]
+    #[serde(rename = "displayType")]
     pub display_type: crate::common::WebLinkDisplayType,
     #[serde(
         rename = "encodingKey",
@@ -854,7 +854,7 @@ pub struct CustomPageWebLink {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_resizable: Option<bool>,
-    #[serde(rename = "linkType", default)]
+    #[serde(rename = "linkType")]
     pub link_type: crate::common::WebLinkType,
     #[serde(
         rename = "masterLabel",
@@ -862,7 +862,7 @@ pub struct CustomPageWebLink {
         skip_serializing_if = "Option::is_none"
     )]
     pub master_label: Option<String>,
-    #[serde(rename = "openType", default)]
+    #[serde(rename = "openType")]
     pub open_type: crate::common::WebLinkWindowType,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,

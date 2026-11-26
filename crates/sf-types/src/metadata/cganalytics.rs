@@ -91,7 +91,7 @@ pub struct DiscoveryAIModel {
     pub full_name: Option<String>,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[serde(rename = "algorithmType", default)]
+    #[serde(rename = "algorithmType")]
     pub algorithm_type: DiscoveryAlgorithmType,
     #[serde(
         rename = "classificationThreshold",
@@ -117,15 +117,15 @@ pub struct DiscoveryAIModel {
     pub label: String,
     #[serde(rename = "modelFields", default)]
     pub model_fields: Vec<DiscoveryModelField>,
-    #[serde(rename = "modelRuntimeType", default)]
+    #[serde(rename = "modelRuntimeType")]
     pub model_runtime_type: DiscoveryModelRuntimeType,
     #[serde(rename = "predictedField", default)]
     pub predicted_field: String,
-    #[serde(rename = "predictionType", default)]
+    #[serde(rename = "predictionType")]
     pub prediction_type: DiscoveryPredictionType,
-    #[serde(rename = "sourceType", default)]
+    #[serde(rename = "sourceType")]
     pub source_type: DiscoveryModelSourceType,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: DiscoveryAIModelStatus,
     #[serde(
         rename = "trainingMetrics",
@@ -612,7 +612,7 @@ pub struct DiscoveryFieldMap {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_field_join_key: Option<String>,
-    #[serde(rename = "sourceType", default)]
+    #[serde(rename = "sourceType")]
     pub source_type: DiscoveryFieldMapSourceType,
 }
 /// The descriptor of [`DiscoveryFieldMap`].
@@ -755,7 +755,7 @@ impl crate::descriptor::Described for DiscoveryFieldMapSourceType {
 pub struct DiscoveryFilter {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: DiscoveryFilterOperator,
     #[serde(
         rename = "type",
@@ -1017,7 +1017,7 @@ impl crate::descriptor::Described for DiscoveryFilterOperator {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryFilterValue {
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DiscoveryFilterValueType,
     #[serde(rename = "value", default)]
     pub value: String,
@@ -1137,7 +1137,7 @@ pub struct DiscoveryGoal {
     pub model_cards: Vec<DiscoveryModelCard>,
     #[serde(rename = "outcome", default)]
     pub outcome: DiscoveryGoalOutcome,
-    #[serde(rename = "predictionType", default)]
+    #[serde(rename = "predictionType")]
     pub prediction_type: DiscoveryPredictionType,
     #[serde(
         rename = "pushbackField",
@@ -1290,7 +1290,7 @@ pub struct DiscoveryGoalOutcome {
     pub field: String,
     #[serde(rename = "fieldLabel", default)]
     pub field_label: String,
-    #[serde(rename = "goal", default)]
+    #[serde(rename = "goal")]
     pub goal: DiscoveryOutcomeGoal,
     #[serde(
         rename = "mappedField",
@@ -1443,7 +1443,7 @@ pub struct DiscoveryModelField {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DiscoveryModelFieldType,
     #[serde(rename = "values", default)]
     pub values: Vec<String>,

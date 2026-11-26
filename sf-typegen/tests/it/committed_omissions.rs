@@ -1,5 +1,6 @@
 //! The committed `sf-typegen/schema/omissions.toml`: it loads, each entry's evidence that is a
-//! path names a file of the repository, and that file holds what the entry omits.
+//! path names a file of the repository, and that file holds what the entry omits, or lacks the
+//! element that the entry only makes optional.
 
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
@@ -164,6 +165,8 @@ enum Claim<'a> {
     },
     /// An element of the type `on`.
     Element { on: &'a str, name: &'a str },
+    /// An element named for the type `on` that has no child element `name`.
+    Absent { on: &'a str, name: &'a str },
     /// An XML attribute of the root element.
     RootAttribute { name: &'a str },
     /// An element whose text is one of these values.
@@ -196,6 +199,17 @@ impl Claim<'_> {
                     .iter()
                     .any(|node| node.children.iter().any(|c| c == name)))
                 .then(|| format!("no element has a child element `{name}`"))
+            }
+            Claim::Absent { on, name } => {
+                let mut owners = nodes
+                    .iter()
+                    .filter(|node| node.name == *on || node.name == lower_first(on))
+                    .peekable();
+                if owners.peek().is_none() {
+                    return Some(format!("no element is named `{on}`"));
+                }
+                (!owners.any(|node| !node.children.iter().any(|c| c == name)))
+                    .then(|| format!("every `{on}` element has a child element `{name}`"))
             }
             Claim::RootAttribute { name } => {
                 let holds = nodes
@@ -245,9 +259,16 @@ fn claims(omissions: &Omissions) -> Vec<(String, &str, Claim<'_>)> {
         claims.push((entry.entry(), entry.evidence.as_str(), claim));
     }
     for entry in &omissions.corrections {
-        let claim = Claim::Element {
-            on: &entry.on,
-            name: &entry.name,
+        let claim = if entry.only_makes_optional() {
+            Claim::Absent {
+                on: &entry.on,
+                name: &entry.name,
+            }
+        } else {
+            Claim::Element {
+                on: &entry.on,
+                name: &entry.name,
+            }
         };
         claims.push((entry.entry(), entry.evidence.as_str(), claim));
     }
@@ -324,6 +345,16 @@ fn a_claim_is_refuted_by_a_document_that_lacks_the_element() {
     };
     assert!(present.refuted_by(&nodes).is_none());
     assert!(absent.refuted_by(&nodes).is_some());
+    let omitted = |on, name| Claim::Absent { on, name }.refuted_by(&nodes);
+    assert_eq!(omitted("Root", "missing"), None);
+    assert_eq!(
+        omitted("Root", "item"),
+        Some("every `Root` element has a child element `item`".to_owned())
+    );
+    assert_eq!(
+        omitted("Elsewhere", "missing"),
+        Some("no element is named `Elsewhere`".to_owned())
+    );
     assert!(Claim::RootAttribute { name: "a" }
         .refuted_by(&nodes)
         .is_none());

@@ -377,7 +377,7 @@ pub struct DataCalcInsightTemplate {
     pub dataspace_name: String,
     #[serde(rename = "dataspacePrefix", default)]
     pub dataspace_prefix: String,
-    #[serde(rename = "definitionType", default)]
+    #[serde(rename = "definitionType")]
     pub definition_type: CalculatedInsightDefinitionType,
     #[serde(rename = "description", default)]
     pub description: String,
@@ -1090,7 +1090,7 @@ pub struct DataConnector {
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_connector: Option<String>,
-    #[serde(rename = "releaseLevel", default)]
+    #[serde(rename = "releaseLevel")]
     pub release_level: DataConnectorReleaseLevel,
     #[serde(
         rename = "supportEmail",
@@ -1308,7 +1308,7 @@ pub struct DataConnectorAttribute {
         skip_serializing_if = "Option::is_none"
     )]
     pub command_attributes: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: DataConnectorDataType,
     #[serde(
         rename = "defaultValue",
@@ -4713,7 +4713,7 @@ pub struct DataStreamDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub bulk_ingest: Option<bool>,
-    #[serde(rename = "creationType", default)]
+    #[serde(rename = "creationType")]
     pub creation_type: crate::common::DefinitionCreationType,
     #[serde(rename = "dataConnector", default)]
     pub data_connector: String,
@@ -6103,9 +6103,9 @@ pub struct InternalDataConnector {
     pub full_name: Option<String>,
     #[serde(rename = "alias", default)]
     pub alias: String,
-    #[serde(rename = "dataConnectionStatus", default)]
+    #[serde(rename = "dataConnectionStatus")]
     pub data_connection_status: crate::common::DataConnectionStatus,
-    #[serde(rename = "dataConnectorType", default)]
+    #[serde(rename = "dataConnectorType")]
     pub data_connector_type: crate::common::DataConnectorType,
     #[serde(rename = "dataPlatform", default)]
     pub data_platform: String,
@@ -6582,7 +6582,7 @@ pub struct StreamingAppDataConnector {
     pub app_identifier: String,
     #[serde(rename = "connectorParameters", default)]
     pub connector_parameters: Vec<serde_json::Value>,
-    #[serde(rename = "dataConnectorType", default)]
+    #[serde(rename = "dataConnectorType")]
     pub data_connector_type: crate::common::DataConnectorType,
     #[serde(
         rename = "isProtected",
@@ -6593,7 +6593,7 @@ pub struct StreamingAppDataConnector {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "streamingAppDataConnectorType", default)]
+    #[serde(rename = "streamingAppDataConnectorType")]
     pub streaming_app_data_connector_type: StreamingAppDataConnectorType,
 }
 /// The descriptor of [`StreamingAppDataConnector`].

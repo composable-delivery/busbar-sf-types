@@ -84,6 +84,23 @@ fn declared_type(type_name: &str) -> &str {
 /// type has the corrected member too; a correction states what the element is wherever it is
 /// inherited.
 ///
+/// A `[[correction]]` whose `type` is the text of `declared`, with `optional = true` and
+/// `list = false`, corrects only a source that declares the element required when documents
+/// omit it. Its `evidence` is a document that holds an element named for the `on` type without
+/// the element, and the generator refuses the entry once the source declares the element
+/// optional.
+///
+/// ```toml
+/// [[correction]]                # an element a source wrongly declares required
+/// on = "ExampleClass"
+/// name = "status"
+/// declared = "ExampleStatus"
+/// type = "ExampleStatus"
+/// optional = true
+/// list = false
+/// evidence = "crates/sf-types/tests/fixtures/example.cls-meta.xml"
+/// ```
+///
 /// A type may also hold members that are XML attributes, as `[[type.attribute]]` tables with
 /// a `name`, a `type` and `optional`. An attribute holds text, so its `type` is a scalar that
 /// the generator maps to a string. A type with attributes has no `base`. An attribute and an
@@ -239,7 +256,8 @@ pub struct OmittedCorrection {
     pub optional: bool,
     /// Whether the element repeats.
     pub list: bool,
-    /// Where the element was observed with this type.
+    /// Where the element was observed with this type, or where it was observed to be absent
+    /// when the entry [only makes it optional](Self::only_makes_optional).
     #[serde(default)]
     pub evidence: String,
 }
@@ -330,6 +348,17 @@ impl OmittedCorrection {
             optional: self.optional,
             list: self.list,
         }
+    }
+
+    /// Returns whether the entry changes nothing but the optionality: its `type` is the text
+    /// of `declared`, and the element may be absent and does not repeat.
+    ///
+    /// The evidence of such an entry is a document that holds the `on` element without the
+    /// element, where the evidence of every other correction is a document that holds the
+    /// element.
+    #[must_use]
+    pub fn only_makes_optional(&self) -> bool {
+        self.optional && !self.list && self.type_name == self.declared
     }
 }
 

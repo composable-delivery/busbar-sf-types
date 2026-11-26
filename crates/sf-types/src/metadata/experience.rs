@@ -642,7 +642,7 @@ pub struct CustomSite {
         skip_serializing_if = "Option::is_none"
     )]
     pub site_template: Option<String>,
-    #[serde(rename = "siteType", default)]
+    #[serde(rename = "siteType")]
     pub site_type: crate::common::SiteType,
     #[serde(rename = "subdomain", default, skip_serializing_if = "Option::is_none")]
     pub subdomain: Option<String>,
@@ -1133,7 +1133,7 @@ pub struct ExperienceContainer {
     pub master_label: String,
     #[serde(rename = "space", default)]
     pub space: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ExperienceContainerType,
 }
 /// The descriptor of [`ExperienceContainer`].
@@ -1884,7 +1884,7 @@ pub struct SiteDotCom {
     pub content: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "siteType", default)]
+    #[serde(rename = "siteType")]
     pub site_type: crate::common::SiteType,
 }
 /// The descriptor of [`SiteDotCom`].
@@ -2046,7 +2046,7 @@ impl crate::descriptor::Described for SiteRedirect {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SiteRedirectMapping {
-    #[serde(rename = "action", default)]
+    #[serde(rename = "action")]
     pub action: SiteRedirect,
     #[serde(
         rename = "isActive",

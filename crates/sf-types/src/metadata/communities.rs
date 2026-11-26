@@ -438,7 +438,7 @@ pub struct AudienceCriterion {
         skip_serializing_if = "Option::is_none"
     )]
     pub operator: Option<AudienceCriterionOperator>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: AudienceCriterionType,
 }
 /// The descriptor of [`AudienceCriterion`].
@@ -1012,7 +1012,7 @@ pub struct CMSConnectSource {
     pub cms_connect_personalization: Option<CMSConnectPersonalization>,
     #[serde(rename = "cmsConnectResourceType", default)]
     pub cms_connect_resource_type: Vec<CMSConnectResourceType>,
-    #[serde(rename = "connectionType", default)]
+    #[serde(rename = "connectionType")]
     pub connection_type: CMSSourceConnectionType,
     #[serde(rename = "cssScope", default, skip_serializing_if = "Option::is_none")]
     pub css_scope: Option<String>,
@@ -1042,9 +1042,9 @@ pub struct CMSConnectSource {
     pub root_path: Option<String>,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: CMSConnectionStatus,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: CMSConnectionSourceType,
     #[serde(
         rename = "websiteUrl",
@@ -1626,7 +1626,7 @@ pub struct CommunityTemplateBundleInfo {
     pub order: i32,
     #[serde(rename = "title", default)]
     pub title: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: CommunityTemplateBundleInfoType,
 }
 /// The descriptor of [`CommunityTemplateBundleInfo`].
@@ -1843,7 +1843,7 @@ pub struct CommunityTemplateDefinition {
     pub base_template: Option<CommunityBaseTemplate>,
     #[serde(rename = "bundlesInfo", default)]
     pub bundles_info: Vec<CommunityTemplateBundleInfo>,
-    #[serde(rename = "category", default)]
+    #[serde(rename = "category")]
     pub category: CommunityTemplateCategory,
     #[serde(
         rename = "defaultBrandingSet",
@@ -2064,7 +2064,7 @@ pub struct CommunityThemeBundleInfo {
     pub order: i32,
     #[serde(rename = "title", default)]
     pub title: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: CommunityTemplateBundleInfoType,
 }
 /// The descriptor of [`CommunityThemeBundleInfo`].
@@ -2571,7 +2571,7 @@ pub struct ExperienceBundle {
     pub experience_resources: Option<ExperienceResources>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::SiteType,
     #[serde(
         rename = "urlPathPrefix",
@@ -3023,7 +3023,7 @@ impl crate::descriptor::Described for ModeratedEntityField {
 pub struct ModerationRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "action", default)]
+    #[serde(rename = "action")]
     pub action: ModerationRuleAction,
     #[serde(
         rename = "actionLimit",
@@ -4057,7 +4057,7 @@ pub struct Network {
         skip_serializing_if = "Option::is_none"
     )]
     pub site_archive_status: Option<SitesArchiveStatus>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: NetworkStatus,
     #[serde(rename = "tabs", default)]
     pub tabs: NetworkTabSet,

@@ -158,7 +158,7 @@ impl crate::descriptor::Described for SrvcMgmtCollabAppRefObjType {
 pub struct SrvcMgmtObjCollabAppCnfg {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "collabApplication", default)]
+    #[serde(rename = "collabApplication")]
     pub collab_application: SrvcMgmtCollabAppChannelType,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,
@@ -183,7 +183,7 @@ pub struct SrvcMgmtObjCollabAppCnfg {
         skip_serializing_if = "Option::is_none"
     )]
     pub ref_obj_record_type: Option<String>,
-    #[serde(rename = "referenceObject", default)]
+    #[serde(rename = "referenceObject")]
     pub reference_object: SrvcMgmtCollabAppRefObjType,
     #[serde(rename = "targetApplication", default)]
     pub target_application: String,

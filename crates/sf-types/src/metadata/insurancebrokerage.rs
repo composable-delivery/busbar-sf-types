@@ -587,7 +587,7 @@ impl crate::component::MetadataType for InsPolicyManagementConfig {
 pub struct InsRatePlanCmsnConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "calculationType", default)]
+    #[serde(rename = "calculationType")]
     pub calculation_type: InsRatePlanCmsnConfigCalcType,
     #[serde(rename = "displayFields", default)]
     pub display_fields: String,

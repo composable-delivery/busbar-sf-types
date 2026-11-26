@@ -168,11 +168,11 @@ impl crate::descriptor::Described for ServiceAISetupDefStatus {
 pub struct ServiceAISetupDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "appSourceType", default)]
+    #[serde(rename = "appSourceType")]
     pub app_source_type: crate::common::ApplicationSourceType,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "setupStatus", default)]
+    #[serde(rename = "setupStatus")]
     pub setup_status: ServiceAISetupDefStatus,
     #[serde(
         rename = "supportedLanguages",
@@ -259,7 +259,7 @@ pub struct ServiceAISetupField {
     pub entity: String,
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "fieldMappingType", default)]
+    #[serde(rename = "fieldMappingType")]
     pub field_mapping_type: ServiceAISetupFieldType,
     #[serde(rename = "fieldPosition", default)]
     pub field_position: i32,
@@ -810,7 +810,7 @@ impl crate::descriptor::Described for ServiceChannelStatus {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceChannelStatusFieldMapping {
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: StatusFieldMappingType,
     #[serde(rename = "value", default)]
     pub value: String,

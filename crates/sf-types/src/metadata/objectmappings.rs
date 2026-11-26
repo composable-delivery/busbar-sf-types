@@ -210,7 +210,7 @@ pub struct ObjectFieldValueMapping {
     pub object_field: String,
     #[serde(rename = "objectName", default)]
     pub object_name: String,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: ObjFldValMapUsageType,
     #[serde(rename = "value", default)]
     pub value: i32,

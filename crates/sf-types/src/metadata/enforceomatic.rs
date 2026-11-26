@@ -166,9 +166,9 @@ pub struct PolicyRuleDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub action_scope: Option<String>,
-    #[serde(rename = "category", default)]
+    #[serde(rename = "category")]
     pub category: Category,
-    #[serde(rename = "effect", default)]
+    #[serde(rename = "effect")]
     pub effect: Effect,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -187,7 +187,7 @@ pub struct PolicyRuleDefinition {
     pub principal_authentication_level: Option<PrincipalAuthenticationLevel>,
     #[serde(rename = "principalDomain", default)]
     pub principal_domain: Vec<String>,
-    #[serde(rename = "principalScopeType", default)]
+    #[serde(rename = "principalScopeType")]
     pub principal_scope_type: RulePrincipalScopeType,
     #[serde(
         rename = "resourceExpression",
@@ -195,7 +195,7 @@ pub struct PolicyRuleDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub resource_expression: Option<serde_json::Value>,
-    #[serde(rename = "resourceScopeType", default)]
+    #[serde(rename = "resourceScopeType")]
     pub resource_scope_type: RuleResourceScopeType,
     #[serde(
         rename = "resourceTransform",

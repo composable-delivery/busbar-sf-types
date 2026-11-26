@@ -95,7 +95,7 @@ impl crate::component::MetadataType for CustomFeedFilter {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeedFilterCriterion {
-    #[serde(rename = "feedItemType", default)]
+    #[serde(rename = "feedItemType")]
     pub feed_item_type: crate::common::FeedItemType,
     #[serde(
         rename = "feedItemVisibility",

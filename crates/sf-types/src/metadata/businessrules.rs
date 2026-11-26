@@ -573,7 +573,7 @@ pub struct RuleDefinition {
     pub label: String,
     #[serde(rename = "rulePayload", default)]
     pub rule_payload: String,
-    #[serde(rename = "ruleStatus", default)]
+    #[serde(rename = "ruleStatus")]
     pub rule_status: ContextRuleStatus,
     #[serde(
         rename = "sequenceNumber",
@@ -703,7 +703,7 @@ pub struct RuleLibraryDefinition {
     pub full_name: Option<String>,
     #[serde(rename = "contextDefinition", default)]
     pub context_definition: String,
-    #[serde(rename = "contextRuleStatus", default)]
+    #[serde(rename = "contextRuleStatus")]
     pub context_rule_status: ContextRuleStatus,
     #[serde(
         rename = "description",
@@ -715,7 +715,7 @@ pub struct RuleLibraryDefinition {
     pub label: String,
     #[serde(rename = "rulesetDefinitions", default)]
     pub ruleset_definitions: Vec<RulesetDefinition>,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: ContextRuleUsageType,
 }
 /// The descriptor of [`RuleLibraryDefinition`].
@@ -812,7 +812,7 @@ pub struct RulesetDefinition {
     pub api_name: String,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
-    #[serde(rename = "executionType", default)]
+    #[serde(rename = "executionType")]
     pub execution_type: ExecutionType,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -820,7 +820,7 @@ pub struct RulesetDefinition {
     pub rule_definitions: Vec<RuleDefinition>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ContextRuleStatus,
     #[serde(rename = "usageType", default)]
     pub usage_type: String,

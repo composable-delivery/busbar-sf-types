@@ -318,7 +318,7 @@ pub struct PublicKeyCertificateSet {
     pub master_label: String,
     #[serde(rename = "publicKeyCertificateSetKeys", default)]
     pub public_key_certificate_set_keys: Vec<PublicKeyCertificateSetKey>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: PublicKeyCertificateSetType,
 }
 /// The descriptor of [`PublicKeyCertificateSet`].

@@ -228,11 +228,11 @@ pub struct RecordActionDefaultItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ui_remove_hidden: Option<bool>,
-    #[serde(rename = "pinned", default)]
+    #[serde(rename = "pinned")]
     pub pinned: PinnedAction,
     #[serde(rename = "position", default)]
     pub position: i32,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: RecordActionType,
 }
 /// The descriptor of [`RecordActionDefaultItem`].
@@ -484,7 +484,7 @@ impl crate::component::MetadataType for RecordActionDeployment {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordActionDeploymentChannel {
-    #[serde(rename = "channel", default)]
+    #[serde(rename = "channel")]
     pub channel: ChannelSource,
     #[serde(rename = "channelItems", default)]
     pub channel_items: Vec<RecordActionDefaultItem>,
@@ -703,7 +703,7 @@ pub struct RecordActionSelectableItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_frequent_action: Option<bool>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: RecordActionType,
 }
 /// The descriptor of [`RecordActionSelectableItem`].

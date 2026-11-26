@@ -367,9 +367,9 @@ pub struct IPAddressRange {
     pub description: Option<String>,
     #[serde(rename = "endIpAddress", default)]
     pub end_ip_address: String,
-    #[serde(rename = "ipAddressFeature", default)]
+    #[serde(rename = "ipAddressFeature")]
     pub ip_address_feature: IPAddressFeature,
-    #[serde(rename = "ipAddressUsageScope", default)]
+    #[serde(rename = "ipAddressUsageScope")]
     pub ip_address_usage_scope: IPAddressUsageScope,
     #[serde(
         rename = "isProtected",
@@ -616,7 +616,7 @@ impl crate::descriptor::Described for InboundConnPropertyName {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InboundNetworkConnProperty {
-    #[serde(rename = "propertyName", default)]
+    #[serde(rename = "propertyName")]
     pub property_name: InboundConnPropertyName,
     #[serde(rename = "propertyValue", default)]
     pub property_value: String,
@@ -660,7 +660,7 @@ impl crate::descriptor::Described for InboundNetworkConnProperty {
 pub struct InboundNetworkConnection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "connectionType", default)]
+    #[serde(rename = "connectionType")]
     pub connection_type: ExternalConnectionType,
     #[serde(rename = "description", default)]
     pub description: String,
@@ -670,7 +670,7 @@ pub struct InboundNetworkConnection {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
 }
 /// The descriptor of [`InboundNetworkConnection`].
@@ -918,7 +918,7 @@ impl crate::descriptor::Described for OutboundConnPropertyName {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OutboundNetworkConnProperty {
-    #[serde(rename = "propertyName", default)]
+    #[serde(rename = "propertyName")]
     pub property_name: OutboundConnPropertyName,
     #[serde(rename = "propertyValue", default)]
     pub property_value: String,
@@ -962,7 +962,7 @@ impl crate::descriptor::Described for OutboundNetworkConnProperty {
 pub struct OutboundNetworkConnection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "connectionType", default)]
+    #[serde(rename = "connectionType")]
     pub connection_type: ExternalConnectionType,
     #[serde(
         rename = "description",
@@ -976,7 +976,7 @@ pub struct OutboundNetworkConnection {
     pub label: String,
     #[serde(rename = "outboundNetworkConnProperties", default)]
     pub outbound_network_conn_properties: Vec<OutboundNetworkConnProperty>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
 }
 /// The descriptor of [`OutboundNetworkConnection`].

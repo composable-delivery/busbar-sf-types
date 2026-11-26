@@ -138,11 +138,11 @@ impl crate::descriptor::Described for ActionForSingleRecordFound {
 pub struct ChannelObjectLinkingRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "actionForNoRecordFound", default)]
+    #[serde(rename = "actionForNoRecordFound")]
     pub action_for_no_record_found: ActionForNoRecordFound,
-    #[serde(rename = "actionForSingleRecordFound", default)]
+    #[serde(rename = "actionForSingleRecordFound")]
     pub action_for_single_record_found: ActionForSingleRecordFound,
-    #[serde(rename = "channelType", default)]
+    #[serde(rename = "channelType")]
     pub channel_type: ChannelType,
     #[serde(
         rename = "description",
@@ -156,7 +156,7 @@ pub struct ChannelObjectLinkingRule {
     pub is_rule_active: bool,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "objectToLink", default)]
+    #[serde(rename = "objectToLink")]
     pub object_to_link: ObjectToLink,
     #[serde(rename = "ruleName", default)]
     pub rule_name: String,

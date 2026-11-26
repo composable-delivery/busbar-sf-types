@@ -114,7 +114,7 @@ impl crate::descriptor::Described for Domain {
 pub struct LightningBolt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "category", default)]
+    #[serde(rename = "category")]
     pub category: LightningBoltCategory,
     #[serde(rename = "lightningBoltFeatures", default)]
     pub lightning_bolt_features: Vec<LightningBoltFeatures>,

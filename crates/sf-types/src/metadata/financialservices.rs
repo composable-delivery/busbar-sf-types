@@ -379,7 +379,7 @@ impl crate::descriptor::Described for FinancialAppTabType {
 pub struct FinancialAppUiConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "appDomain", default)]
+    #[serde(rename = "appDomain")]
     pub app_domain: FinancialAppDomain,
     #[serde(
         rename = "description",
@@ -396,7 +396,7 @@ pub struct FinancialAppUiConfig {
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "platformType", default)]
+    #[serde(rename = "platformType")]
     pub platform_type: FinancialAppPlatformType,
     #[serde(rename = "tabs", default)]
     pub tabs: Vec<FinancialAppUiTabConfig>,
@@ -506,9 +506,9 @@ pub struct FinancialAppUiTabConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<i32>,
-    #[serde(rename = "tabLevel", default)]
+    #[serde(rename = "tabLevel")]
     pub tab_level: FinancialAppTabLevel,
-    #[serde(rename = "tabType", default)]
+    #[serde(rename = "tabType")]
     pub tab_type: FinancialAppTabType,
 }
 /// The descriptor of [`FinancialAppUiTabConfig`].
@@ -579,7 +579,7 @@ pub struct FinancialAppUiTabCpntConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub component_properties: Option<String>,
-    #[serde(rename = "componentType", default)]
+    #[serde(rename = "componentType")]
     pub component_type: FinancialAppComponentType,
     #[serde(
         rename = "displayOrder",
@@ -657,7 +657,7 @@ pub struct FinancialClientComponentConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub component_properties: Option<String>,
-    #[serde(rename = "componentType", default)]
+    #[serde(rename = "componentType")]
     pub component_type: FinancialAppComponentType,
     #[serde(
         rename = "isDefault",

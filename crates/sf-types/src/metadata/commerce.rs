@@ -269,7 +269,7 @@ pub struct PaymentGatewayProvider {
         skip_serializing_if = "Option::is_none"
     )]
     pub gateway_type: Option<GatewayType>,
-    #[serde(rename = "idempotencySupported", default)]
+    #[serde(rename = "idempotencySupported")]
     pub idempotency_supported: IdempotencySupportStatus,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -357,7 +357,7 @@ impl crate::component::MetadataType for PaymentGatewayProvider {
 pub struct ProductFamilyUsage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "productFamilyUsageType", default)]
+    #[serde(rename = "productFamilyUsageType")]
     pub product_family_usage_type: ProductFamilyUsageType,
 }
 /// The descriptor of [`ProductFamilyUsage`].

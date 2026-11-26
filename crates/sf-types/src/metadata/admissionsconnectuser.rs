@@ -605,7 +605,7 @@ pub struct OmniExtTrackingDef {
     pub omni_ext_tracking_event_defs: Vec<crate::metadata::omnistudio::OmniExtTrackingEventDef>,
     #[serde(rename = "trackingFrameworkInformation", default)]
     pub tracking_framework_information: String,
-    #[serde(rename = "trackingServiceProvider", default)]
+    #[serde(rename = "trackingServiceProvider")]
     pub tracking_service_provider: ExternalTrackingVendor,
 }
 /// The descriptor of [`OmniExtTrackingDef`].
@@ -979,7 +979,7 @@ pub struct OmniTrackingGroup {
     pub developer_name: String,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
-    #[serde(rename = "groupType", default)]
+    #[serde(rename = "groupType")]
     pub group_type: OmniTrackingGroupType,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,

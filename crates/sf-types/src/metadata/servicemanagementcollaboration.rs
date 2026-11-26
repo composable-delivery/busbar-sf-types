@@ -230,7 +230,7 @@ impl crate::component::MetadataType for SrvcMgmtCollabAppFldDef {
 pub struct SrvcMgmtCollabAppObjDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "collaborationChannel", default)]
+    #[serde(rename = "collaborationChannel")]
     pub collaboration_channel: CollabAppObjCollabAppType,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,
@@ -240,7 +240,7 @@ pub struct SrvcMgmtCollabAppObjDef {
     pub object_api_name: String,
     #[serde(rename = "tabName", default)]
     pub tab_name: String,
-    #[serde(rename = "targetApplication", default)]
+    #[serde(rename = "targetApplication")]
     pub target_application: CollabAppObjTargetApplication,
 }
 /// The descriptor of [`SrvcMgmtCollabAppObjDef`].

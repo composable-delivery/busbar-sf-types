@@ -647,9 +647,9 @@ pub struct CatalogedApi {
     pub instances: Vec<CatalogedApiInstance>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "providerType", default)]
+    #[serde(rename = "providerType")]
     pub provider_type: ExternalServiceRegistrationProviderType,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: APIType,
 }
 /// The descriptor of [`CatalogedApi`].
@@ -1397,7 +1397,7 @@ impl crate::descriptor::Described for ConnectedAppAttribute {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConnectedAppCanvasConfig {
-    #[serde(rename = "accessMethod", default)]
+    #[serde(rename = "accessMethod")]
     pub access_method: crate::common::AccessMethod,
     #[serde(rename = "canvasUrl", default)]
     pub canvas_url: String,
@@ -1600,7 +1600,7 @@ pub struct ConnectedAppMobileDetailConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub application_install_url: Option<String>,
-    #[serde(rename = "devicePlatform", default)]
+    #[serde(rename = "devicePlatform")]
     pub device_platform: crate::common::DevicePlatformType,
     #[serde(
         rename = "deviceType",
@@ -2691,7 +2691,7 @@ pub struct ConnectedAppSamlConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_subject_custom_attr: Option<String>,
-    #[serde(rename = "samlSubjectType", default)]
+    #[serde(rename = "samlSubjectType")]
     pub saml_subject_type: SamlSubjectType,
 }
 /// The descriptor of [`ConnectedAppSamlConfig`].
@@ -3643,7 +3643,7 @@ impl crate::descriptor::Described for EventRelayUsageType {
 pub struct ExternalCredential {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "authenticationProtocol", default)]
+    #[serde(rename = "authenticationProtocol")]
     pub authentication_protocol: AuthenticationProtocol,
     #[serde(
         rename = "description",
@@ -3908,7 +3908,7 @@ pub struct ExternalCredentialParameter {
     pub parameter_group: Option<String>,
     #[serde(rename = "parameterName", default)]
     pub parameter_name: String,
-    #[serde(rename = "parameterType", default)]
+    #[serde(rename = "parameterType")]
     pub parameter_type: ExternalCredentialParamType,
     #[serde(
         rename = "parameterValue",
@@ -4084,9 +4084,9 @@ pub struct ExternalDataSource {
     pub oauth_token: Option<String>,
     #[serde(rename = "password", default, skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
-    #[serde(rename = "principalType", default)]
+    #[serde(rename = "principalType")]
     pub principal_type: ExternalPrincipalType,
-    #[serde(rename = "protocol", default)]
+    #[serde(rename = "protocol")]
     pub protocol: AuthenticationProtocol,
     #[serde(
         rename = "repository",
@@ -4094,7 +4094,7 @@ pub struct ExternalDataSource {
         skip_serializing_if = "Option::is_none"
     )]
     pub repository: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ExternalDataSourceType,
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
@@ -5778,7 +5778,7 @@ pub struct NamedCredentialParameter {
     pub outbound_network_connection: Option<String>,
     #[serde(rename = "parameterName", default)]
     pub parameter_name: String,
-    #[serde(rename = "parameterType", default)]
+    #[serde(rename = "parameterType")]
     pub parameter_type: NamedCredentialParamType,
     #[serde(
         rename = "parameterValue",
@@ -6008,7 +6008,7 @@ impl crate::descriptor::Described for NamedCredentialType {
 pub struct PlatformEventChannel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "channelType", default)]
+    #[serde(rename = "channelType")]
     pub channel_type: PlatformEventChannelType,
     #[serde(
         rename = "eventType",

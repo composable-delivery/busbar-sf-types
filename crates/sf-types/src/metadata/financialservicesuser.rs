@@ -3280,7 +3280,7 @@ pub struct OmniscriptDefinitionElement {
         )
     )]
     pub sequence_number: Option<crate::Decimal>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: OmniscriptElementType,
     #[serde(
         rename = "propertySetConfigRaw",

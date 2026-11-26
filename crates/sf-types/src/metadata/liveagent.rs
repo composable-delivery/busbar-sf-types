@@ -231,7 +231,7 @@ pub struct EmbeddedServiceLiveAgent {
     pub embedded_service_quick_actions: Vec<EmbeddedServiceQuickAction>,
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
-    #[serde(rename = "fontSize", default)]
+    #[serde(rename = "fontSize")]
     pub font_size: EmbeddedServiceFontSize,
     #[serde(
         rename = "isOfflineCaseEnabled",
@@ -285,7 +285,7 @@ pub struct EmbeddedServiceLiveAgent {
         skip_serializing_if = "Option::is_none"
     )]
     pub prechat_json: Option<String>,
-    #[serde(rename = "scenario", default)]
+    #[serde(rename = "scenario")]
     pub scenario: EmbeddedServiceScenario,
     #[serde(
         rename = "smallCompanyLogoImg",
@@ -1382,7 +1382,7 @@ pub struct LiveChatButton {
         skip_serializing_if = "Option::is_none"
     )]
     pub push_time_out: Option<i32>,
-    #[serde(rename = "routingType", default)]
+    #[serde(rename = "routingType")]
     pub routing_type: LiveChatButtonRoutingType,
     #[serde(rename = "site", default, skip_serializing_if = "Option::is_none")]
     pub site: Option<String>,
@@ -1395,7 +1395,7 @@ pub struct LiveChatButton {
         skip_serializing_if = "Option::is_none"
     )]
     pub time_to_remove_invite: Option<i32>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: LiveChatButtonType,
     #[serde(
         rename = "windowLanguage",

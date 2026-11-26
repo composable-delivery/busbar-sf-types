@@ -15,7 +15,7 @@ pub struct CourseWaitlistConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_order: Option<CourseWaitlistConfigSortOrder>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: CourseWaitlistConfigType,
     #[serde(rename = "value", default)]
     pub value: String,
@@ -519,7 +519,7 @@ impl crate::descriptor::Described for DelegateAccessDefStatus {
 pub struct DelegateAccsDataSetObj {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "accessLevel", default)]
+    #[serde(rename = "accessLevel")]
     pub access_level: DelegateAccsDataSetObjAccessLevel,
     #[serde(rename = "delegateAccessDataSet", default)]
     pub delegate_access_data_set: String,
@@ -782,7 +782,7 @@ pub struct LearningAchievementConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
-    #[serde(rename = "learningAchievementType", default)]
+    #[serde(rename = "learningAchievementType")]
     pub learning_achievement_type: LearningAchievementType,
     #[serde(rename = "learningAchvRecordType", default)]
     pub learning_achv_record_type: String,

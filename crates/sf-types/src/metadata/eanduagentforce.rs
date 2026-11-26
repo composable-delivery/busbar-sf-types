@@ -444,9 +444,9 @@ impl crate::component::MetadataType for OmniSupervisorConfig {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniSupervisorConfigAction {
-    #[serde(rename = "actionName", default)]
+    #[serde(rename = "actionName")]
     pub action_name: OmniSupervisorActionName,
-    #[serde(rename = "actionTab", default)]
+    #[serde(rename = "actionTab")]
     pub action_tab: OmniSupervisorActionTab,
     #[serde(
         rename = "customActionFlow",
@@ -622,7 +622,7 @@ pub struct OmniSupervisorConfigTab {
     pub display_order: i32,
     #[serde(rename = "flexiPage", default, skip_serializing_if = "Option::is_none")]
     pub flexi_page: Option<String>,
-    #[serde(rename = "tabType", default)]
+    #[serde(rename = "tabType")]
     pub tab_type: OmniSupervisorTabType,
 }
 /// The descriptor of [`OmniSupervisorConfigTab`].

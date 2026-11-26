@@ -88,7 +88,7 @@ pub struct FieldRestrictionRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "enforcementType", default)]
+    #[serde(rename = "enforcementType")]
     pub enforcement_type: crate::common::EnforcementType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -227,7 +227,7 @@ impl crate::component::MetadataType for FieldRestrictionRule {
 pub struct FieldSrcTrgtRelationship {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "definitionCreationType", default)]
+    #[serde(rename = "definitionCreationType")]
     pub definition_creation_type: crate::common::DefinitionCreationType,
     #[serde(
         rename = "lookupFieldName",
@@ -237,9 +237,9 @@ pub struct FieldSrcTrgtRelationship {
     pub lookup_field_name: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "owner", default)]
+    #[serde(rename = "owner")]
     pub owner: FieldSrcTrgtRelationshipOwner,
-    #[serde(rename = "relationshipCardinality", default)]
+    #[serde(rename = "relationshipCardinality")]
     pub relationship_cardinality: RelationshipCardinality,
     #[serde(
         rename = "sourceEntity",

@@ -350,7 +350,7 @@ impl crate::descriptor::Described for ConsentPrefCstmzFormDef {
 pub struct ConsentPrefCstmzFormItem {
     #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
     pub item: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConsentPrefCstmzFormItemType,
     #[serde(rename = "value", default)]
     pub value: String,
@@ -701,7 +701,7 @@ pub struct ConsentPreferenceFormCmpnt {
     pub read_only: Option<bool>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConsentPrefFormCmpntType,
 }
 /// The descriptor of [`ConsentPreferenceFormCmpnt`].
@@ -1270,7 +1270,7 @@ pub struct ConsentTemplate {
     pub label: String,
     #[serde(rename = "objectFieldFilters", default)]
     pub object_field_filters: Vec<ConsentTemplateObjectFieldFilter>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConsentTemplateType,
 }
 /// The descriptor of [`ConsentTemplate`].
@@ -1366,7 +1366,7 @@ pub struct ConsentTemplateBasicFilter {
     pub field_type: String,
     #[serde(rename = "filterValue", default)]
     pub filter_value: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: ConsentTemplateFilterOperator,
 }
 /// The descriptor of [`ConsentTemplateBasicFilter`].
@@ -1415,7 +1415,7 @@ impl crate::descriptor::Described for ConsentTemplateBasicFilter {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplateContactPointFilter {
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ContactPointEntityType,
 }
 /// The descriptor of [`ConsentTemplateContactPointFilter`].
@@ -2115,7 +2115,7 @@ pub struct PrivacyOrgConfig {
     pub api_version: String,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: PrivacyOrgConfigType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,

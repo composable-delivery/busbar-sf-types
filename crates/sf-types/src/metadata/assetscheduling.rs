@@ -8,11 +8,11 @@ pub struct AppointmentAssignmentPolicy {
     pub full_name: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "policyApplicableDuration", default)]
+    #[serde(rename = "policyApplicableDuration")]
     pub policy_applicable_duration: PolicyApplicableDuration,
-    #[serde(rename = "policyType", default)]
+    #[serde(rename = "policyType")]
     pub policy_type: AssignmentPolicyType,
-    #[serde(rename = "utilizationFactor", default)]
+    #[serde(rename = "utilizationFactor")]
     pub utilization_factor: UtilizationFactor,
 }
 /// The descriptor of [`AppointmentAssignmentPolicy`].

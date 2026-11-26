@@ -849,12 +849,10 @@ impl Generated {
         resolve(&self.modules, module, &found.ty)
     }
 
-    /// The path named by the `deserialize_with` of field `field` (its Rust name) of struct
-    /// `owner`, if it has one.
-    pub fn deserialize_with(&self, owner: &str, field: &str) -> Option<String> {
+    /// The field `field` (its Rust name) of struct `owner`.
+    fn field(&self, owner: &str, field: &str) -> &syn::Field {
         let (_, item) = self.struct_named(owner);
-        let found = item
-            .fields
+        item.fields
             .iter()
             .find(|f| f.ident.as_ref().is_some_and(|i| unraw(i) == field))
             .unwrap_or_else(|| {
@@ -862,7 +860,32 @@ impl Generated {
                     "{owner} has no field {field}; it has {:?}",
                     field_names(item)
                 )
-            });
+            })
+    }
+
+    /// Whether the serde attribute of field `field` (its Rust name) of struct `owner` has
+    /// `default`, so that a document without the element reads as the `Default` of the type.
+    pub fn reads_absent_as_default(&self, owner: &str, field: &str) -> bool {
+        let mut default = false;
+        let found = self.field(owner, field);
+        for attr in found.attrs.iter().filter(|a| a.path().is_ident("serde")) {
+            attr.parse_nested_meta(|meta| {
+                if meta.path.is_ident("default") {
+                    default = true;
+                } else if meta.input.peek(syn::Token![=]) {
+                    let _: Expr = meta.value()?.parse()?;
+                }
+                Ok(())
+            })
+            .unwrap_or_else(|e| panic!("a serde attribute: {e}"));
+        }
+        default
+    }
+
+    /// The path named by the `deserialize_with` of field `field` (its Rust name) of struct
+    /// `owner`, if it has one.
+    pub fn deserialize_with(&self, owner: &str, field: &str) -> Option<String> {
+        let found = self.field(owner, field);
         let mut with = None;
         for attr in found.attrs.iter().filter(|a| a.path().is_ident("serde")) {
             attr.parse_nested_meta(|meta| {

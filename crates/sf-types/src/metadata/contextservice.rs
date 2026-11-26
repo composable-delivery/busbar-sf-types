@@ -89,7 +89,7 @@ pub struct ContextAttribute {
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_mapping_allowed: Option<bool>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: ContextAttributeDataType,
     #[serde(
         rename = "description",
@@ -105,7 +105,7 @@ pub struct ContextAttribute {
     pub display_name: Option<String>,
     #[serde(rename = "domainSet", default, skip_serializing_if = "Option::is_none")]
     pub domain_set: Option<String>,
-    #[serde(rename = "fieldType", default)]
+    #[serde(rename = "fieldType")]
     pub field_type: ContextAttributeFieldType,
     #[serde(
         rename = "inheritedFrom",
@@ -946,7 +946,7 @@ pub struct ContextDefinitionTfrm {
     pub inherited_from: Option<String>,
     #[serde(rename = "sourceTransformation", default)]
     pub source_transformation: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ContextTfrmSourceType,
 }
 /// The descriptor of [`ContextDefinitionTfrm`].
@@ -1442,7 +1442,7 @@ impl crate::descriptor::Described for ContextMappingConfigUsageType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextMappingIntent {
-    #[serde(rename = "mappingIntent", default)]
+    #[serde(rename = "mappingIntent")]
     pub mapping_intent: ContextMappingIntentType,
 }
 /// The descriptor of [`ContextMappingIntent`].
@@ -2028,7 +2028,7 @@ pub struct InsPolicyLifecycleConfig {
     pub custom_context_mapping: Option<String>,
     #[serde(rename = "displayFields", default)]
     pub display_fields: String,
-    #[serde(rename = "policyProcessType", default)]
+    #[serde(rename = "policyProcessType")]
     pub policy_process_type: InsPolicyLifecycleProcess,
     #[serde(
         rename = "standardContextDefinition",

@@ -969,7 +969,7 @@ impl crate::component::MetadataType for SecondaryTelephonyProvider {
 pub struct TelephonyProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "country", default)]
+    #[serde(rename = "country")]
     pub country: ByocCountryCode,
     #[serde(
         rename = "externalIdentifier",
@@ -983,7 +983,7 @@ pub struct TelephonyProvider {
     pub master_label: String,
     #[serde(rename = "providerName", default)]
     pub provider_name: String,
-    #[serde(rename = "trunkType", default)]
+    #[serde(rename = "trunkType")]
     pub trunk_type: TrunkType,
 }
 /// The descriptor of [`TelephonyProvider`].
@@ -1146,7 +1146,7 @@ pub struct TrustedTelephonyProvider {
     pub id: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "providerCarrier", default)]
+    #[serde(rename = "providerCarrier")]
     pub provider_carrier: ByocTrustedAggregator,
     #[serde(
         rename = "telephonyProvider",

@@ -405,7 +405,7 @@ impl Document {
     ///      \t<!-- kept -->\n\t<status>Active</status>\n\t<apiVersion>66.0</apiVersion>\n</ApexClass>\n",
     /// )?;
     /// let mut class: ApexClass = document.read()?;
-    /// class.status = ApexCodeUnitStatus::Deleted;
+    /// class.status = Some(ApexCodeUnitStatus::Deleted);
     /// document.update(&class)?;
     /// assert_eq!(
     ///     document.to_xml(),

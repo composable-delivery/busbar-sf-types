@@ -127,9 +127,9 @@ pub struct ActivationPlatform {
     pub master_label: String,
     #[serde(rename = "notes", default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
-    #[serde(rename = "outputFormat", default)]
+    #[serde(rename = "outputFormat")]
     pub output_format: ActivationPlatformFileOutputFormat,
-    #[serde(rename = "outputGrouping", default)]
+    #[serde(rename = "outputGrouping")]
     pub output_grouping: ActivationPlatformFileOutputGrouping,
     #[serde(
         rename = "periodicRefreshFrequecy",
@@ -145,11 +145,11 @@ pub struct ActivationPlatform {
         skip_serializing_if = "Option::is_none"
     )]
     pub platform_processing_type: Option<ActivationPlatformProcessingType>,
-    #[serde(rename = "platformType", default)]
+    #[serde(rename = "platformType")]
     pub platform_type: ActivationPlatformType,
-    #[serde(rename = "refreshFrequency", default)]
+    #[serde(rename = "refreshFrequency")]
     pub refresh_frequency: ActivationPlatformRefreshFrequency,
-    #[serde(rename = "refreshMode", default)]
+    #[serde(rename = "refreshMode")]
     pub refresh_mode: ActivationPlatformRefreshMode,
 }
 /// The descriptor of [`ActivationPlatform`].
@@ -1595,7 +1595,7 @@ pub struct ActvPlatformAdncIdentifier {
         skip_serializing_if = "Option::is_none"
     )]
     pub identifier_hash_method: Option<ActivationPlatformIdentifierHashMethod>,
-    #[serde(rename = "identifierType", default)]
+    #[serde(rename = "identifierType")]
     pub identifier_type: ActivationPlatformIdentifierType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -1759,7 +1759,7 @@ pub struct ActvPlatformOAuthConnector {
     pub full_name: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "oauthProvider", default)]
+    #[serde(rename = "oauthProvider")]
     pub oauth_provider: OAuthProviderType,
     #[serde(rename = "oauthUrl", default)]
     pub oauth_url: String,
@@ -1843,7 +1843,7 @@ pub struct EnablementCompetencyDef {
     pub evaluation_conditions: Option<String>,
     #[serde(rename = "evaluationInstructions", default)]
     pub evaluation_instructions: String,
-    #[serde(rename = "evaluationScope", default)]
+    #[serde(rename = "evaluationScope")]
     pub evaluation_scope: EvaluationScope,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,

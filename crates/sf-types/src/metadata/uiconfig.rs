@@ -6,7 +6,7 @@
 pub struct DynUiCardElmntActionDef {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: DynamicUiCardActionType,
     #[serde(
         rename = "conditionConfiguration",
@@ -162,7 +162,7 @@ pub struct DynUiCardElmntActnDtasrc {
         skip_serializing_if = "Option::is_none"
     )]
     pub property_configuration: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
 }
 /// The descriptor of [`DynUiCardElmntActnDtasrc`].
@@ -213,7 +213,7 @@ impl crate::descriptor::Described for DynUiCardElmntActnDtasrc {
 pub struct DynUiCardEventActionDef {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: DynamicUiCardActionType,
     #[serde(rename = "dynUiCardEvntActionDtasrc", default)]
     pub dyn_ui_card_evnt_action_dtasrc: Vec<DynUiCardEvntActionDtasrc>,
@@ -369,7 +369,7 @@ pub struct DynUiCardEvntActionDtasrc {
         skip_serializing_if = "Option::is_none"
     )]
     pub property_configuration: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
 }
 /// The descriptor of [`DynUiCardEvntActionDtasrc`].
@@ -744,7 +744,7 @@ pub struct DynamicUiCardDataSource {
         skip_serializing_if = "Option::is_none"
     )]
     pub sample_response: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
 }
 /// The descriptor of [`DynamicUiCardDataSource`].
@@ -1137,7 +1137,7 @@ pub struct DynamicUiCardEventDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_index: Option<i32>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DynamicUiCardEventType,
 }
 /// The descriptor of [`DynamicUiCardEventDef`].
@@ -1361,7 +1361,7 @@ impl crate::descriptor::Described for DynamicUiCardSelectableMode {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicUiCardTarget {
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DynamicUiCardTargetType,
 }
 /// The descriptor of [`DynamicUiCardTarget`].
@@ -1826,7 +1826,7 @@ pub struct DynamicUiCardVersion {
     pub summary: Option<String>,
     #[serde(rename = "theme", default, skip_serializing_if = "Option::is_none")]
     pub theme: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DynamicUiCardType,
     #[serde(
         rename = "userCustomPermission",
@@ -2220,7 +2220,7 @@ impl crate::component::MetadataType for UIBundle {
 pub struct UiFormatSpecification {
     #[serde(rename = "formatProperties", default)]
     pub format_properties: String,
-    #[serde(rename = "formatType", default)]
+    #[serde(rename = "formatType")]
     pub format_type: FormatType,
     #[serde(rename = "order", default)]
     pub order: i32,
@@ -2288,7 +2288,7 @@ pub struct UiFormatSpecificationSet {
     pub full_name: Option<String>,
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "formatType", default)]
+    #[serde(rename = "formatType")]
     pub format_type: FormatType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,

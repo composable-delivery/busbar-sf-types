@@ -19,8 +19,13 @@ pub struct ApexClass {
     pub api_version: crate::Decimal,
     #[serde(rename = "packageVersions", default)]
     pub package_versions: Vec<crate::packaging::packages::PackageVersion>,
-    #[serde(rename = "status", default)]
-    pub status: ApexCodeUnitStatus,
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub status: Option<ApexCodeUnitStatus>,
 }
 /// The descriptor of [`ApexClass`].
 pub(crate) static APEX_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -73,7 +78,7 @@ pub(crate) static APEX_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
                 wire_name: "status",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &APEX_CODE_UNIT_STATUS_DESCRIPTOR,
@@ -666,7 +671,7 @@ pub struct ApexTrigger {
     pub api_version: crate::Decimal,
     #[serde(rename = "packageVersions", default)]
     pub package_versions: Vec<crate::packaging::packages::PackageVersion>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ApexCodeUnitStatus,
 }
 /// The descriptor of [`ApexTrigger`].
@@ -747,11 +752,11 @@ impl crate::component::WithContent for ApexTrigger {
 pub struct DebugLevel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "apexCode", default)]
+    #[serde(rename = "apexCode")]
     pub apex_code: ApexLogLevel,
-    #[serde(rename = "apexProfiling", default)]
+    #[serde(rename = "apexProfiling")]
     pub apex_profiling: ApexLogLevel,
-    #[serde(rename = "callout", default)]
+    #[serde(rename = "callout")]
     pub callout: ApexLogLevel,
     #[serde(
         rename = "dataAccess",
@@ -760,21 +765,21 @@ pub struct DebugLevel {
         skip_serializing_if = "Option::is_none"
     )]
     pub data_access: Option<ApexLogLevel>,
-    #[serde(rename = "database", default)]
+    #[serde(rename = "database")]
     pub database: ApexLogLevel,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "nba", default)]
+    #[serde(rename = "nba")]
     pub nba: ApexLogLevel,
-    #[serde(rename = "system", default)]
+    #[serde(rename = "system")]
     pub system: ApexLogLevel,
-    #[serde(rename = "validation", default)]
+    #[serde(rename = "validation")]
     pub validation: ApexLogLevel,
-    #[serde(rename = "visualforce", default)]
+    #[serde(rename = "visualforce")]
     pub visualforce: ApexLogLevel,
-    #[serde(rename = "wave", default)]
+    #[serde(rename = "wave")]
     pub wave: ApexLogLevel,
-    #[serde(rename = "workflow", default)]
+    #[serde(rename = "workflow")]
     pub workflow: ApexLogLevel,
 }
 /// The descriptor of [`DebugLevel`].
@@ -1071,7 +1076,7 @@ pub struct Scontrol {
     pub full_name: Option<String>,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[serde(rename = "contentSource", default)]
+    #[serde(rename = "contentSource")]
     pub content_source: SControlContentSource,
     #[serde(
         rename = "description",
@@ -1079,7 +1084,7 @@ pub struct Scontrol {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "encodingKey", default)]
+    #[serde(rename = "encodingKey")]
     pub encoding_key: crate::common::Encoding,
     #[serde(
         rename = "fileContent",
@@ -1210,7 +1215,7 @@ pub struct StaticResource {
     pub full_name: Option<String>,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[serde(rename = "cacheControl", default)]
+    #[serde(rename = "cacheControl")]
     pub cache_control: StaticResourceCacheControl,
     #[serde(rename = "contentType", default)]
     pub content_type: String,

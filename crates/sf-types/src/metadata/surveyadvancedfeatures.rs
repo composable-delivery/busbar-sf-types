@@ -85,7 +85,7 @@ pub struct BusinessProcessFeedback {
     pub action_name: String,
     #[serde(rename = "actionParam", default)]
     pub action_param: String,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: ExpFeedbackCollType,
 }
 /// The descriptor of [`BusinessProcessFeedback`].
@@ -138,7 +138,7 @@ pub struct BusinessProcessGroup {
     pub full_name: Option<String>,
     #[serde(rename = "businessProcessDefinitions", default)]
     pub business_process_definitions: Vec<BusinessProcessDefinition>,
-    #[serde(rename = "customerSatisfactionMetric", default)]
+    #[serde(rename = "customerSatisfactionMetric")]
     pub customer_satisfaction_metric: SurveyQuestionType,
     #[serde(
         rename = "description",

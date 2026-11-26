@@ -135,7 +135,7 @@ pub struct IdentityRsolDataSyncDef {
     pub identity_resolution_identifier: String,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "objectType", default)]
+    #[serde(rename = "objectType")]
     pub object_type: IntegrationDataObjectType,
     #[serde(
         rename = "processorRecordIdentifier",
@@ -150,7 +150,7 @@ pub struct IdentityRsolDataSyncDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub processor_type: Option<IntegrationDataProcessorType>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: IntegrationDataStatus,
 }
 /// The descriptor of [`IdentityRsolDataSyncDef`].
@@ -508,7 +508,7 @@ pub struct MeetingPlaybookDefStage {
     pub mtg_plbk_def_stg_capability: Vec<MtgPlbkDefStgCapability>,
     #[serde(rename = "stageOrder", default)]
     pub stage_order: i32,
-    #[serde(rename = "stageType", default)]
+    #[serde(rename = "stageType")]
     pub stage_type: MeetingPlaybookStageType,
 }
 /// The descriptor of [`MeetingPlaybookDefStage`].

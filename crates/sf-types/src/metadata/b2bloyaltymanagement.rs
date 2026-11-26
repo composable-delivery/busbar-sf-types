@@ -267,7 +267,7 @@ impl crate::descriptor::Described for BenefitActionDataType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BenefitActionParameter {
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: BenefitActionDataType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -1126,7 +1126,7 @@ impl crate::descriptor::Described for ExpressionSetAdvancedCondition {
 pub struct ExpressionSetAggregation {
     #[serde(rename = "aggergatedParameter", default)]
     pub aggergated_parameter: String,
-    #[serde(rename = "aggregateFunction", default)]
+    #[serde(rename = "aggregateFunction")]
     pub aggregate_function: ExpsSetAggregationFunction,
     #[serde(rename = "expression", default)]
     pub expression: String,
@@ -1219,7 +1219,7 @@ impl crate::descriptor::Described for ExpressionSetAssignment {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetConditionCriteria {
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: ExpsSetConditionOperator,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
@@ -1506,7 +1506,7 @@ pub struct ExpressionSetDefinitionVersion {
     pub should_show_expl_externally: Option<bool>,
     #[serde(rename = "startDate", default)]
     pub start_date: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ExpsSetStatus,
     #[serde(rename = "steps", default, skip_serializing_if = "Option::is_none")]
     pub steps: Option<Vec<ExpressionSetStep>>,
@@ -1910,7 +1910,7 @@ pub struct ExpressionSetStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_expl_externally: Option<bool>,
-    #[serde(rename = "stepType", default)]
+    #[serde(rename = "stepType")]
     pub step_type: ExpsSetStepType,
     #[serde(
         rename = "subExpression",
@@ -2209,7 +2209,7 @@ pub struct ExpressionSetVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub collection: Option<bool>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::ExpsSetDataType,
     #[serde(
         rename = "decimalPlaces",
@@ -2279,7 +2279,7 @@ pub struct ExpressionSetVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub result_step: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ExpsSetVariableType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -2445,7 +2445,7 @@ impl crate::descriptor::Described for ExpressionSetVariable {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetVariableField {
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::ExpsSetDataType,
     #[serde(
         rename = "decimalPlaces",
@@ -4752,7 +4752,7 @@ pub struct LoyaltyProgramProcessAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub action_parameters: Option<Vec<LoyaltyProgramProcessActionParameter>>,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: LoyaltyPgmProcActionType,
     #[serde(
         rename = "crudActionType",
@@ -5053,7 +5053,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessCondition {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LoyaltyProgramProcessConditionFilterCriteria {
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: LoyaltyPgmProcCondOperator,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
@@ -5061,7 +5061,7 @@ pub struct LoyaltyProgramProcessConditionFilterCriteria {
     pub source_field_name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-    #[serde(rename = "valueType", default)]
+    #[serde(rename = "valueType")]
     pub value_type: LoyaltyPgmProcCondType,
 }
 /// The descriptor of [`LoyaltyProgramProcessConditionFilterCriteria`].

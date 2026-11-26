@@ -517,7 +517,7 @@ pub struct RelatedRecordAccessDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_object_filter_logic: Option<RRADSourceObjFilterLogic>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: RelatedRecordAccessDefStatus,
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
@@ -855,9 +855,9 @@ impl crate::descriptor::Described for RelatedRecordAccessDefStatus {
 pub struct RelatedRecordAccessFltr {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "objectType", default)]
+    #[serde(rename = "objectType")]
     pub object_type: RRAFObjectType,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: RRAFOperator,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
@@ -926,7 +926,7 @@ impl crate::descriptor::Described for RelatedRecordAccessFltr {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelatedRecordAccessMap {
-    #[serde(rename = "sourceObjAccessLevel", default)]
+    #[serde(rename = "sourceObjAccessLevel")]
     pub source_obj_access_level: ObjectAccessLevel,
     #[serde(
         rename = "sourceObjParticipantRole",
@@ -934,7 +934,7 @@ pub struct RelatedRecordAccessMap {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_obj_participant_role: Option<String>,
-    #[serde(rename = "targetObjAccessLevel", default)]
+    #[serde(rename = "targetObjAccessLevel")]
     pub target_obj_access_level: ObjectAccessLevel,
     #[serde(
         rename = "targetObjParticipantRole",

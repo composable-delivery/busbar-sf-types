@@ -8,7 +8,7 @@ pub struct AccountForecastFormula {
     pub ending_period: i32,
     #[serde(rename = "formula", default)]
     pub formula: String,
-    #[serde(rename = "formulaType", default)]
+    #[serde(rename = "formulaType")]
     pub formula_type: FormulaType,
     #[serde(rename = "startingPeriod", default)]
     pub starting_period: i32,
@@ -85,7 +85,7 @@ pub struct AccountForecastSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub acct_prdct_prd_frcst_vol_cnt: Option<i32>,
-    #[serde(rename = "calculationFrequency", default)]
+    #[serde(rename = "calculationFrequency")]
     pub calculation_frequency: CalculationFrequency,
     #[serde(rename = "displayDuration", default)]
     pub display_duration: i32,
@@ -97,7 +97,7 @@ pub struct AccountForecastSettings {
     pub editable_at_start_of_period: bool,
     #[serde(rename = "editsAllowedFor", default)]
     pub edits_allowed_for: i32,
-    #[serde(rename = "forecastFrequency", default)]
+    #[serde(rename = "forecastFrequency")]
     pub forecast_frequency: ForecastFrequency,
     #[serde(
         rename = "objectMapping",
@@ -377,7 +377,7 @@ pub struct AcctMgrTargetSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub acct_mgr_periodic_target_dstr_cnt: Option<i32>,
-    #[serde(rename = "periodType", default)]
+    #[serde(rename = "periodType")]
     pub period_type: crate::common::PeriodTypes,
     #[serde(
         rename = "pricebookId",
@@ -385,7 +385,7 @@ pub struct AcctMgrTargetSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub pricebook_id: Option<String>,
-    #[serde(rename = "teamMemberHierarchyType", default)]
+    #[serde(rename = "teamMemberHierarchyType")]
     pub team_member_hierarchy_type: TeamMemberHierarchyType,
 }
 /// The descriptor of [`AcctMgrTargetSettings`].
@@ -532,7 +532,7 @@ pub struct AdvAccountForecastFormula {
     pub end_period: i32,
     #[serde(rename = "formulaExpression", default)]
     pub formula_expression: String,
-    #[serde(rename = "formulaType", default)]
+    #[serde(rename = "formulaType")]
     pub formula_type: AdvAcctFcstFormulaType,
     #[serde(rename = "startPeriod", default)]
     pub start_period: i32,
@@ -592,7 +592,7 @@ pub struct AdvAccountForecastPeriod {
     pub display_duration: i32,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::PeriodTypes,
 }
 /// The descriptor of [`AdvAccountForecastPeriod`].
@@ -755,7 +755,7 @@ pub struct AdvAccountForecastSet {
         skip_serializing_if = "Option::is_none"
     )]
     pub rollover_frequency: Option<AdvAcctFcstCalcFrequency>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: AdvAccForecastSetStatus,
 }
 /// The descriptor of [`AdvAccountForecastSet`].
@@ -1132,7 +1132,7 @@ impl crate::descriptor::Described for AdvAcctFcstFormulaType {
 pub struct AdvAcctForecastAdjPeriod {
     #[serde(rename = "adjustmentDayCount", default)]
     pub adjustment_day_count: i32,
-    #[serde(rename = "frequency", default)]
+    #[serde(rename = "frequency")]
     pub frequency: crate::common::PeriodTypes,
     #[serde(
         rename = "profileName",
@@ -1333,7 +1333,7 @@ pub struct AdvAcctForecastPeriodGroup {
     pub forecast_periods: Option<Vec<AdvAccountForecastPeriod>>,
     #[serde(rename = "startPeriod", default)]
     pub start_period: i32,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ForecastPeriodGroupStatus,
 }
 /// The descriptor of [`AdvAcctForecastPeriodGroup`].
@@ -1764,7 +1764,7 @@ pub struct MfgProgramTemplate {
     pub program_template_items: Option<Vec<MfgProgramTemplateItem>>,
     #[serde(rename = "programTemplateName", default)]
     pub program_template_name: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: MfgProgramTemplateStatus,
 }
 /// The descriptor of [`MfgProgramTemplate`].
@@ -1872,7 +1872,7 @@ pub struct MfgProgramTemplateItem {
     pub template_item_name: String,
     #[serde(rename = "transformationDisplayOrder", default)]
     pub transformation_display_order: i32,
-    #[serde(rename = "transformationType", default)]
+    #[serde(rename = "transformationType")]
     pub transformation_type: MfgProgramTransformationType,
 }
 /// The descriptor of [`MfgProgramTemplateItem`].
@@ -2237,7 +2237,7 @@ pub struct ObjectHierarchyRelationship {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_reference_rela_field_name: Option<String>,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: MappingUsageType,
 }
 /// The descriptor of [`ObjectHierarchyRelationship`].

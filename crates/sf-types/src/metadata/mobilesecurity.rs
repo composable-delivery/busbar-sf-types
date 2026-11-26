@@ -36,9 +36,9 @@ pub struct MobSecurityCertPinConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_security_assignment: Option<String>,
-    #[serde(rename = "severityLevel", default)]
+    #[serde(rename = "severityLevel")]
     pub severity_level: MobileSecurityPolicySeverityLevel,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: MobileSecurityCertPinType,
 }
 /// The descriptor of [`MobSecurityCertPinConfig`].
@@ -325,7 +325,7 @@ pub struct MobileApplicationDetail {
         skip_serializing_if = "Option::is_none"
     )]
     pub application_install_url: Option<String>,
-    #[serde(rename = "devicePlatform", default)]
+    #[serde(rename = "devicePlatform")]
     pub device_platform: crate::common::DevicePlatformType,
     #[serde(
         rename = "deviceType",
@@ -749,11 +749,11 @@ pub struct MobileSecurityPolicy {
     pub mobile_security_assignment: Option<String>,
     #[serde(rename = "ruleValue", default)]
     pub rule_value: String,
-    #[serde(rename = "ruleValueType", default)]
+    #[serde(rename = "ruleValueType")]
     pub rule_value_type: MobileSecurityPolicyRuleValueType,
-    #[serde(rename = "severityLevel", default)]
+    #[serde(rename = "severityLevel")]
     pub severity_level: MobileSecurityPolicySeverityLevel,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: MobileSecurityPolicyType,
 }
 /// The descriptor of [`MobileSecurityPolicy`].

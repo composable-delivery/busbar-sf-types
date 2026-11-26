@@ -1041,7 +1041,7 @@ pub struct PlatformCachePartitionType {
     pub allocated_purchased_capacity: i32,
     #[serde(rename = "allocatedTrialCapacity", default)]
     pub allocated_trial_capacity: i32,
-    #[serde(rename = "cacheType", default)]
+    #[serde(rename = "cacheType")]
     pub cache_type: PlatformCacheType,
 }
 /// The descriptor of [`PlatformCachePartitionType`].

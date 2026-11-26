@@ -192,7 +192,7 @@ pub struct TelemetryActionDefStep {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "operationType", default)]
+    #[serde(rename = "operationType")]
     pub operation_type: TelemetryActnDefStepOpType,
     #[serde(
         rename = "remoteEndPointUrl",
@@ -463,7 +463,7 @@ pub struct TelemetryActnDefStepAttr {
     pub allowed_values: Option<String>,
     #[serde(rename = "attributeName", default)]
     pub attribute_name: String,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: TelActnDefStepAttrDataType,
     #[serde(
         rename = "description",
@@ -510,7 +510,7 @@ pub struct TelemetryActnDefStepAttr {
     pub minimum_value: Option<crate::Decimal>,
     #[serde(rename = "telemetryActnDefStep", default)]
     pub telemetry_actn_def_step: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: TelemetryActnDefStepAttrType,
     #[serde(
         rename = "unitOfMeasure",

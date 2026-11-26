@@ -530,7 +530,7 @@ pub struct CareProviderSearchConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
-    #[serde(rename = "mappedObject", default)]
+    #[serde(rename = "mappedObject")]
     pub mapped_object: ProviderSearchObjectMapping,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -661,7 +661,7 @@ pub struct CareSystemFieldMapping {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "role", default)]
+    #[serde(rename = "role")]
     pub role: SourceSystemFieldRole,
     #[serde(
         rename = "sourceSystem",
@@ -1471,7 +1471,7 @@ pub struct UIObjectRelationConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_object_record_type: Option<String>,
-    #[serde(rename = "relationshipType", default)]
+    #[serde(rename = "relationshipType")]
     pub relationship_type: ObjectRelationshipType,
 }
 /// The descriptor of [`UIObjectRelationConfig`].

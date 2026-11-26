@@ -867,7 +867,7 @@ pub struct AppProfileActionOverride {
     pub action_name: String,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[serde(rename = "formFactor", default)]
+    #[serde(rename = "formFactor")]
     pub form_factor: crate::common::FormFactor,
     #[serde(rename = "pageOrSobjectType", default)]
     pub page_or_sobject_type: String,
@@ -877,7 +877,7 @@ pub struct AppProfileActionOverride {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_type: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::ActionOverrideType,
     #[serde(rename = "profile", default)]
     pub profile: String,
@@ -1303,7 +1303,7 @@ pub struct ApptBookingUrlConfig {
     pub additional_headers: Option<String>,
     #[serde(rename = "apptBookingConfig", default)]
     pub appt_booking_config: String,
-    #[serde(rename = "endpointName", default)]
+    #[serde(rename = "endpointName")]
     pub endpoint_name: AppointmentEndpointName,
     #[serde(rename = "label", default)]
     pub label: String,

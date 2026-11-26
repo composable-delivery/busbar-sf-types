@@ -70,7 +70,8 @@ fn enums_separated_by_another_element() {
          <aggregateTypes>Average</aggregateTypes>\
          <showChanges>false</showChanges>\
          <aggregateTypes>Maximum</aggregateTypes>\
-         </columns>",
+         </columns>\
+         <format>Tabular</format>",
     );
     let report = Report::from_metadata_xml(&xml).expect("a valid document");
     assert_eq!(report.columns.len(), 1);

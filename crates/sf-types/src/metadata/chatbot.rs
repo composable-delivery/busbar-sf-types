@@ -399,7 +399,7 @@ pub struct BotBlockVersion {
         skip_serializing_if = "Option::is_none"
     )]
     pub permission_set: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ConvDefBlockVersionStatus,
 }
 /// The descriptor of [`BotBlockVersion`].
@@ -1527,7 +1527,7 @@ pub struct ConversationDefinitionNlpProvider {
         skip_serializing_if = "Option::is_none"
     )]
     pub nlp_provider_name: Option<String>,
-    #[serde(rename = "nlpProviderType", default)]
+    #[serde(rename = "nlpProviderType")]
     pub nlp_provider_type: ConversationDefinitionNlpProviderType,
 }
 /// The descriptor of [`ConversationDefinitionNlpProvider`].
@@ -1669,7 +1669,7 @@ impl crate::descriptor::Described for ConversationDefinitionPlanner {
 pub struct ConversationSystemDialog {
     #[serde(rename = "dialog", default)]
     pub dialog: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConversationSystemDialogType,
 }
 /// The descriptor of [`ConversationSystemDialog`].
@@ -2152,7 +2152,7 @@ impl crate::descriptor::Described for MlRelatedIntent {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MlSlotClass {
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: MlSlotClassDataType,
     #[serde(
         rename = "description",
@@ -2468,7 +2468,7 @@ pub struct PageContextVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub s_object_type: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::ConversationDataType,
     #[serde(
         rename = "description",

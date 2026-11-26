@@ -14,9 +14,9 @@ pub struct AIApplication {
         skip_serializing_if = "Option::is_none"
     )]
     pub master_label: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: AIApplicationStatus,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: AIApplicationType,
 }
 /// The descriptor of [`AIApplication`].
@@ -387,9 +387,9 @@ pub struct AIFeatureExtractor {
     pub class_name: Option<String>,
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
-    #[serde(rename = "extractorType", default)]
+    #[serde(rename = "extractorType")]
     pub extractor_type: ExtractorType,
-    #[serde(rename = "featureInputType", default)]
+    #[serde(rename = "featureInputType")]
     pub feature_input_type: FeatureInputType,
     #[serde(
         rename = "inputContext",
@@ -956,7 +956,7 @@ pub struct AIScoringModelDefVersion {
     pub developer_name: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "modelMode", default)]
+    #[serde(rename = "modelMode")]
     pub model_mode: AIScoringModelDefVersionMode,
     #[serde(
         rename = "status",
@@ -1356,7 +1356,7 @@ pub struct AIUsecaseDefinition {
     pub ai_usecase_field_mappings: Vec<AIUsecaseFieldMapping>,
     #[serde(rename = "aiUsecaseModels", default)]
     pub ai_usecase_models: Vec<AIUsecaseModel>,
-    #[serde(rename = "creatorType", default)]
+    #[serde(rename = "creatorType")]
     pub creator_type: CreatorType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -1679,7 +1679,7 @@ pub struct AIUsecaseFieldMapping {
     pub join_field_information: Option<String>,
     #[serde(rename = "mappedFieldName", default)]
     pub mapped_field_name: String,
-    #[serde(rename = "mappedFieldType", default)]
+    #[serde(rename = "mappedFieldType")]
     pub mapped_field_type: MappedFieldType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -1822,7 +1822,7 @@ pub struct AIUsecaseModel {
         skip_serializing_if = "Option::is_none"
     )]
     pub prediction_definition: Option<String>,
-    #[serde(rename = "predictionPlatform", default)]
+    #[serde(rename = "predictionPlatform")]
     pub prediction_platform: PredictionPlatform,
 }
 /// The descriptor of [`AIUsecaseModel`].
@@ -2783,7 +2783,7 @@ impl crate::component::MetadataType for AiAgentDefinition {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiAgentDefinitionFieldLevelRecordAccess {
-    #[serde(rename = "accessLevel", default)]
+    #[serde(rename = "accessLevel")]
     pub access_level: AiAgentRecordAccessLevel,
     #[serde(rename = "field", default)]
     pub field: String,
@@ -2862,7 +2862,7 @@ pub struct AiAgentDefinitionPlanner {
     pub master_label: String,
     #[serde(rename = "plannerSurfaces", default)]
     pub planner_surfaces: Vec<AiPlannerSurfaceDef>,
-    #[serde(rename = "plannerType", default)]
+    #[serde(rename = "plannerType")]
     pub planner_type: PlannerType,
     #[serde(rename = "ruleExpressionAssignments", default)]
     pub rule_expression_assignments: Vec<GenAiPlannerRuleExprAsgn>,
@@ -4232,7 +4232,7 @@ pub struct AiPlannerSurfOtbdRouteDef {
     pub escalation_message: Option<String>,
     #[serde(rename = "outboundRouteName", default)]
     pub outbound_route_name: String,
-    #[serde(rename = "outboundRouteType", default)]
+    #[serde(rename = "outboundRouteType")]
     pub outbound_route_type: OutboundRouteType,
 }
 /// The descriptor of [`AiPlannerSurfOtbdRouteDef`].
@@ -4299,7 +4299,7 @@ pub struct AiPlannerSurfaceDef {
     pub outbound_route_configs: Vec<AiPlannerSurfOtbdRouteDef>,
     #[serde(rename = "surface", default)]
     pub surface: String,
-    #[serde(rename = "surfaceType", default)]
+    #[serde(rename = "surfaceType")]
     pub surface_type: SurfaceType,
 }
 /// The descriptor of [`AiPlannerSurfaceDef`].
@@ -5153,7 +5153,7 @@ pub struct AiSurface {
     pub response_formats: Vec<AiSurfaceResponseFormat>,
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
-    #[serde(rename = "surfaceType", default)]
+    #[serde(rename = "surfaceType")]
     pub surface_type: SurfaceType,
 }
 /// The descriptor of [`AiSurface`].
@@ -5256,7 +5256,7 @@ impl crate::component::MetadataType for AiSurface {
 pub struct AiSurfaceInput {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::ConversationDataType,
     #[serde(
         rename = "defaultValue",
@@ -6270,7 +6270,7 @@ pub struct ConstraintOptDef {
     pub label: String,
     #[serde(rename = "optimizationLabel", default)]
     pub optimization_label: String,
-    #[serde(rename = "solverType", default)]
+    #[serde(rename = "solverType")]
     pub solver_type: ConstraintOptSolverType,
 }
 /// The descriptor of [`ConstraintOptDef`].
@@ -6382,7 +6382,7 @@ impl crate::descriptor::Described for ConstraintOptDefAiModel {
 pub struct ConstraintOptDefDataObj {
     #[serde(rename = "dataModelObject", default)]
     pub data_model_object: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConstraintOptIOType,
 }
 /// The descriptor of [`ConstraintOptDefDataObj`].
@@ -6914,7 +6914,7 @@ pub struct GenAiFunction {
         skip_serializing_if = "Option::is_none"
     )]
     pub invocation_target: Option<String>,
-    #[serde(rename = "invocationTargetType", default)]
+    #[serde(rename = "invocationTargetType")]
     pub invocation_target_type: PlannerFunctionInvocableTargetType,
     #[serde(
         rename = "isConfirmationRequired",
@@ -7121,7 +7121,7 @@ pub struct GenAiLocalPlugin {
     pub master_label: String,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "pluginType", default)]
+    #[serde(rename = "pluginType")]
     pub plugin_type: PluginType,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
@@ -7255,7 +7255,7 @@ pub struct GenAiPlannerAttr {
     pub name: String,
     #[serde(rename = "parameterName", default)]
     pub parameter_name: String,
-    #[serde(rename = "parameterType", default)]
+    #[serde(rename = "parameterType")]
     pub parameter_type: PlannerAttrMappingType,
 }
 /// The descriptor of [`GenAiPlannerAttr`].
@@ -7323,7 +7323,7 @@ impl crate::descriptor::Described for GenAiPlannerAttr {
 pub struct GenAiPlannerAttrMapping {
     #[serde(rename = "attributeName", default)]
     pub attribute_name: String,
-    #[serde(rename = "attributeType", default)]
+    #[serde(rename = "attributeType")]
     pub attribute_type: AttributeType,
     #[serde(
         rename = "constantValue",
@@ -7337,7 +7337,7 @@ pub struct GenAiPlannerAttrMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub mapping_target_name: Option<String>,
-    #[serde(rename = "mappingType", default)]
+    #[serde(rename = "mappingType")]
     pub mapping_type: AttributeMappingType,
 }
 /// The descriptor of [`GenAiPlannerAttrMapping`].
@@ -7492,7 +7492,7 @@ pub struct GenAiPlannerBundle {
         skip_serializing_if = "Option::is_none"
     )]
     pub planner_surfaces: Option<Vec<AiPlannerSurfaceDef>>,
-    #[serde(rename = "plannerType", default)]
+    #[serde(rename = "plannerType")]
     pub planner_type: PlannerType,
     #[serde(
         rename = "ruleExpressionAssignments",
@@ -7840,7 +7840,7 @@ impl crate::descriptor::Described for GenAiPlannerRuleExprAsgn {
 pub struct GenAiPlannerRuleExprCondition {
     #[serde(rename = "leftOperand", default)]
     pub left_operand: String,
-    #[serde(rename = "leftOperandType", default)]
+    #[serde(rename = "leftOperandType")]
     pub left_operand_type: GenAiAgentVariableType,
     #[serde(rename = "operator", default)]
     pub operator: String,
@@ -8031,7 +8031,7 @@ pub struct GenAiPlugin {
     pub local_developer_name: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "pluginType", default)]
+    #[serde(rename = "pluginType")]
     pub plugin_type: PluginType,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
@@ -8331,7 +8331,7 @@ pub struct MLDataDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub training_filter: Option<MLFilter>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: MLDataDefinitionType,
 }
 /// The descriptor of [`MLDataDefinition`].
@@ -8557,7 +8557,7 @@ pub struct MLField {
         skip_serializing_if = "Option::is_none"
     )]
     pub relation_type: Option<MLRelationType>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: MLFieldType,
 }
 /// The descriptor of [`MLField`].
@@ -8765,7 +8765,7 @@ pub struct MLFilter {
     pub lh_unit: Option<AIFilterUnit>,
     #[serde(rename = "lhValue", default, skip_serializing_if = "Option::is_none")]
     pub lh_value: Option<String>,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: AIFilterOperation,
     #[serde(rename = "rhFilter", default, skip_serializing_if = "Option::is_none")]
     pub rh_filter: Option<Box<MLFilter>>,
@@ -8981,9 +8981,9 @@ pub struct MLPredictionDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub pushback_field: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: MLPredictionDefinitionStatus,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: AIPredictionType,
 }
 /// The descriptor of [`MLPredictionDefinition`].
@@ -9226,7 +9226,7 @@ pub struct MLRecommendationDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub positive_expression: Option<MLFilter>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: MLRecommendationDefinitionStatus,
 }
 /// The descriptor of [`MLRecommendationDefinition`].
@@ -9818,7 +9818,7 @@ impl crate::descriptor::Described for McpServerResourceDefinition {
 pub struct McpServerToolApiDefinition {
     #[serde(rename = "apiIdentifier", default)]
     pub api_identifier: String,
-    #[serde(rename = "apiSource", default)]
+    #[serde(rename = "apiSource")]
     pub api_source: ApiSource,
     #[serde(rename = "operation", default)]
     pub operation: String,
@@ -10157,7 +10157,7 @@ pub struct MlModelConnection {
         skip_serializing_if = "Option::is_none"
     )]
     pub registered_model_api_name: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: MlModelConnectorType,
 }
 /// The descriptor of [`MlModelConnection`].
@@ -12169,7 +12169,7 @@ pub struct PromptVersion {
         skip_serializing_if = "Option::is_none"
     )]
     pub display_position: Option<PromptDisplayPosition>,
-    #[serde(rename = "displayType", default)]
+    #[serde(rename = "displayType")]
     pub display_type: PromptDisplayType,
     #[serde(
         rename = "elementRelativePosition",

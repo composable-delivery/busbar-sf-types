@@ -850,7 +850,7 @@ pub struct Dashboard {
     pub full_name: Option<String>,
     #[serde(rename = "backgroundEndColor", default)]
     pub background_end_color: String,
-    #[serde(rename = "backgroundFadeDirection", default)]
+    #[serde(rename = "backgroundFadeDirection")]
     pub background_fade_direction: ChartBackgroundDirection,
     #[serde(rename = "backgroundStartColor", default)]
     pub background_start_color: String,
@@ -1277,7 +1277,7 @@ pub struct DashboardComponent {
         skip_serializing_if = "Option::is_none"
     )]
     pub component_chart_theme: Option<ChartTheme>,
-    #[serde(rename = "componentType", default)]
+    #[serde(rename = "componentType")]
     pub component_type: DashboardComponentType,
     #[serde(rename = "dashboardComponentContents", default)]
     pub dashboard_component_contents: Vec<DashboardComponentContent>,
@@ -2468,7 +2468,7 @@ impl crate::descriptor::Described for DashboardComponentGroupingSortProperties {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardComponentSection {
-    #[serde(rename = "columnSize", default)]
+    #[serde(rename = "columnSize")]
     pub column_size: DashboardComponentSize,
     #[serde(rename = "components", default)]
     pub components: Vec<DashboardComponent>,
@@ -3049,7 +3049,7 @@ impl crate::descriptor::Described for DashboardFilterOperation {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardFilterOption {
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: DashboardFilterOperation,
     #[serde(rename = "values", default)]
     pub values: Vec<String>,
@@ -3828,7 +3828,7 @@ pub struct Report {
         skip_serializing_if = "Option::is_none"
     )]
     pub folder_name: Option<String>,
-    #[serde(rename = "format", default)]
+    #[serde(rename = "format")]
     pub format: ReportFormat,
     #[serde(rename = "formattingRules", default)]
     pub formatting_rules: Vec<ReportFormattingRule>,
@@ -4447,7 +4447,7 @@ pub struct ReportAggregate {
     pub across_grouping_context: Option<String>,
     #[serde(rename = "calculatedFormula", default)]
     pub calculated_formula: String,
-    #[serde(rename = "datatype", default)]
+    #[serde(rename = "datatype")]
     pub datatype: ReportAggregateDatatype,
     #[serde(
         rename = "description",
@@ -4804,7 +4804,7 @@ impl crate::descriptor::Described for ReportBlockInfo {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportBucketField {
-    #[serde(rename = "bucketType", default)]
+    #[serde(rename = "bucketType")]
     pub bucket_type: ReportBucketFieldType,
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
@@ -5114,7 +5114,7 @@ pub struct ReportChart {
     pub background_fade_dir: Option<ChartBackgroundDirection>,
     #[serde(rename = "chartSummaries", default)]
     pub chart_summaries: Vec<ChartSummary>,
-    #[serde(rename = "chartType", default)]
+    #[serde(rename = "chartType")]
     pub chart_type: ChartType,
     #[serde(
         rename = "enableHoverLabels",
@@ -5775,7 +5775,7 @@ impl crate::descriptor::Described for ReportColumn {
 pub struct ReportCrossFilter {
     #[serde(rename = "criteriaItems", default)]
     pub criteria_items: Vec<ReportFilterItem>,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: ObjectFilterOperator,
     #[serde(rename = "primaryTableColumn", default)]
     pub primary_table_column: String,
@@ -5939,7 +5939,7 @@ pub struct ReportDataCategoryFilter {
     pub data_category: String,
     #[serde(rename = "dataCategoryGroup", default)]
     pub data_category_group: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: DataCategoryFilterOperation,
 }
 /// The descriptor of [`ReportDataCategoryFilter`].
@@ -6065,7 +6065,7 @@ pub struct ReportFilterItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_unlocked: Option<bool>,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: crate::common::FilterOperation,
     #[serde(rename = "snapshot", default, skip_serializing_if = "Option::is_none")]
     pub snapshot: Option<String>,
@@ -6528,7 +6528,7 @@ pub struct ReportGrouping {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_by_name: Option<String>,
-    #[serde(rename = "sortOrder", default)]
+    #[serde(rename = "sortOrder")]
     pub sort_order: crate::common::SortOrder,
     #[serde(
         rename = "sortType",
@@ -6627,7 +6627,7 @@ pub struct ReportHierarchyScopeBinding {
         skip_serializing_if = "Option::is_none"
     )]
     pub hierarchy_node_api_name: Option<String>,
-    #[serde(rename = "scopeType", default)]
+    #[serde(rename = "scopeType")]
     pub scope_type: ReportHierarchyScopeType,
 }
 /// The descriptor of [`ReportHierarchyScopeBinding`].
@@ -6927,7 +6927,7 @@ pub struct ReportTimeFrameFilter {
     pub date_column: String,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
-    #[serde(rename = "interval", default)]
+    #[serde(rename = "interval")]
     pub interval: UserDateInterval,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,

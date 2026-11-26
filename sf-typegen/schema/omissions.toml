@@ -9,6 +9,10 @@
 # naming the entry, when the file is absent or lacks the element, attribute or value the entry
 # omits. An evidence that is not a path is a source note that this repository does not check.
 #
+# A [[correction]] whose `type` is its `declared`, with `optional = true` and `list = false`,
+# only makes a required element optional. Its evidence is a document that omits the element:
+# the test fails when the file has no element named for the `on` type that lacks it.
+#
 # Tables: [[type]] with [[type.element]] and [[type.attribute]], [[element]], [[attribute]],
 # [[correction]], [[enum]], [[enum_value]].
 
@@ -280,6 +284,16 @@ type = "XsiValue"
 optional = false
 list = false
 evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/reports/reports/NPSP_Fundraising_Reports/GAU_Allocations_Payments.report"
+
+# The TypeScript declarations give `status` as required; an Apex class is written without it.
+[[correction]]
+on = "ApexClass"
+name = "status"
+declared = "ApexCodeUnitStatus"
+type = "ApexCodeUnitStatus"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/npsp/force-app/infrastructure/apex-mocks/main/classes/fflib_IDGenerator.cls-meta.xml"
 
 # Documents write the value in lower case.
 [[enum_value]]

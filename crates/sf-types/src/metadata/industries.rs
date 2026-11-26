@@ -21,7 +21,7 @@ pub struct HealthInsDataSyncDefn {
     pub change_detection_field: Option<String>,
     #[serde(rename = "executionProcessReference", default)]
     pub execution_process_reference: String,
-    #[serde(rename = "executionProcessType", default)]
+    #[serde(rename = "executionProcessType")]
     pub execution_process_type: HealthInsExecutionType,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -41,7 +41,7 @@ pub struct HealthInsDataSyncDefn {
     pub retry_delay_seconds: Option<i32>,
     #[serde(rename = "sourceObjectApiName", default)]
     pub source_object_api_name: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: HealthInsDataSyncDefnStatus,
     #[serde(
         rename = "syncMode",

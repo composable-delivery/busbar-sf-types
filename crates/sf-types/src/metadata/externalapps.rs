@@ -191,11 +191,11 @@ impl crate::component::MetadataType for CanvasMetadata {
 pub struct ExternalAIModel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "applicationSourceType", default)]
+    #[serde(rename = "applicationSourceType")]
     pub application_source_type: crate::common::ApplicationSourceType,
     #[serde(rename = "externalModelKey", default)]
     pub external_model_key: String,
-    #[serde(rename = "externalModelStatus", default)]
+    #[serde(rename = "externalModelStatus")]
     pub external_model_status: ExternalModelStatus,
     #[serde(rename = "name", default)]
     pub name: String,
@@ -311,9 +311,9 @@ impl crate::component::MetadataType for ExternalAIModel {
 pub struct ExternalAuthIdentityProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "authenticationFlow", default)]
+    #[serde(rename = "authenticationFlow")]
     pub authentication_flow: IdentityProviderAuthFlow,
-    #[serde(rename = "authenticationProtocol", default)]
+    #[serde(rename = "authenticationProtocol")]
     pub authentication_protocol: IdentityProviderAuthProtocol,
     #[serde(
         rename = "description",
@@ -415,7 +415,7 @@ pub struct ExternalAuthIdentityProviderParameter {
     pub description: Option<String>,
     #[serde(rename = "parameterName", default)]
     pub parameter_name: String,
-    #[serde(rename = "parameterType", default)]
+    #[serde(rename = "parameterType")]
     pub parameter_type: ExtlIdentityProviderParmType,
     #[serde(
         rename = "parameterValue",
@@ -680,11 +680,11 @@ impl crate::component::MetadataType for ExternalClientApplication {
 pub struct ExternalDataConnector {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "dataConnectionStatus", default)]
+    #[serde(rename = "dataConnectionStatus")]
     pub data_connection_status: crate::common::DataConnectionStatus,
     #[serde(rename = "dataConnectorConfiguration", default)]
     pub data_connector_configuration: String,
-    #[serde(rename = "dataConnectorType", default)]
+    #[serde(rename = "dataConnectorType")]
     pub data_connector_type: crate::common::DataConnectorType,
     #[serde(rename = "dataPlatform", default)]
     pub data_platform: String,
@@ -932,11 +932,11 @@ pub struct ExternalDataSrcDescriptor {
     pub developer_name: String,
     #[serde(rename = "externalDataSource", default)]
     pub external_data_source: String,
-    #[serde(rename = "subtype", default)]
+    #[serde(rename = "subtype")]
     pub subtype: ExternalDataSrcDescSubtype,
     #[serde(rename = "systemVersion", default)]
     pub system_version: i32,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ExternalDataSrcDescType,
 }
 /// The descriptor of [`ExternalDataSrcDescriptor`].
@@ -1286,9 +1286,9 @@ impl crate::component::MetadataType for ExternalDataTranField {
 pub struct ExternalDataTranObject {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "availabilityStatus", default)]
+    #[serde(rename = "availabilityStatus")]
     pub availability_status: AvailabilityStatus,
-    #[serde(rename = "creationType", default)]
+    #[serde(rename = "creationType")]
     pub creation_type: crate::common::DefinitionCreationType,
     #[serde(
         rename = "extDataTranObjectTemplate",
@@ -1808,7 +1808,7 @@ pub struct ExtlClntAppMobileConfigurablePolicies {
     pub external_client_application: String,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(rename = "screenLockTimeout", default)]
+    #[serde(rename = "screenLockTimeout")]
     pub screen_lock_timeout: ScreenLockTimeout,
 }
 /// The descriptor of [`ExtlClntAppMobileConfigurablePolicies`].

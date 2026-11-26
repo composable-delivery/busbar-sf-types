@@ -433,7 +433,7 @@ pub struct FlexiPage {
     pub sobject_type: Option<String>,
     #[serde(rename = "template", default)]
     pub template: FlexiPageTemplateInstance,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: FlexiPageType,
 }
 /// The descriptor of [`FlexiPage`].
@@ -565,7 +565,7 @@ pub struct FlexiPageEvent {
     pub source_name: String,
     #[serde(rename = "sourceProperties", default)]
     pub source_properties: Vec<FlexiPageEventSourceProperty>,
-    #[serde(rename = "sourceType", default)]
+    #[serde(rename = "sourceType")]
     pub source_type: FlexipageEventSourceTypeEnum,
     #[serde(rename = "targets", default)]
     pub targets: Vec<FlexiPageEventTarget>,
@@ -716,7 +716,7 @@ pub struct FlexiPageEventTarget {
     pub name: String,
     #[serde(rename = "properties", default)]
     pub properties: Vec<FlexiPageEventTargetProperty>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: FlexipageEventTargetTypeEnum,
 }
 /// The descriptor of [`FlexiPageEventTarget`].
@@ -857,7 +857,7 @@ pub struct FlexiPageRegion {
         skip_serializing_if = "Option::is_none"
     )]
     pub replaceable: Option<RegionFlagStatus>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: FlexiPageRegionType,
     #[serde(
         rename = "componentInstances",
@@ -1641,7 +1641,7 @@ impl crate::descriptor::Described for OmniAnalyticsComponentType {
 pub struct OmniExtTrackingEventDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "componentType", default)]
+    #[serde(rename = "componentType")]
     pub component_type: OmniAnalyticsComponentType,
     #[serde(
         rename = "description",
@@ -1780,7 +1780,7 @@ impl crate::component::MetadataType for OmniExtTrackingEventDef {
 pub struct OmniTrackingComponentDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "componentType", default)]
+    #[serde(rename = "componentType")]
     pub component_type: OmniAnalyticsComponentType,
     #[serde(rename = "componentVersion", default)]
     #[cfg_attr(

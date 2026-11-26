@@ -8,9 +8,9 @@ pub struct ActionLauncherItemDef {
     pub full_name: Option<String>,
     #[serde(rename = "identifier", default)]
     pub identifier: String,
-    #[serde(rename = "itemActionType", default)]
+    #[serde(rename = "itemActionType")]
     pub item_action_type: ItemActionType,
-    #[serde(rename = "itemCategory", default)]
+    #[serde(rename = "itemCategory")]
     pub item_category: ItemCategory,
     #[serde(rename = "itemLanguage", default)]
     pub item_language: String,
@@ -208,9 +208,9 @@ pub struct ActionLinkGroupTemplate {
     pub full_name: Option<String>,
     #[serde(rename = "actionLinkTemplates", default)]
     pub action_link_templates: Vec<ActionLinkTemplate>,
-    #[serde(rename = "category", default)]
+    #[serde(rename = "category")]
     pub category: PlatformActionGroupCategory,
-    #[serde(rename = "executionsAllowed", default)]
+    #[serde(rename = "executionsAllowed")]
     pub executions_allowed: ActionLinkExecutionsAllowed,
     #[serde(
         rename = "hoursUntilExpiration",
@@ -409,9 +409,9 @@ pub struct ActionLinkTemplate {
     pub label: Option<String>,
     #[serde(rename = "labelKey", default)]
     pub label_key: String,
-    #[serde(rename = "linkType", default)]
+    #[serde(rename = "linkType")]
     pub link_type: ActionLinkType,
-    #[serde(rename = "method", default)]
+    #[serde(rename = "method")]
     pub method: ActionLinkHttpMethod,
     #[serde(rename = "position", default)]
     pub position: i32,
@@ -423,7 +423,7 @@ pub struct ActionLinkTemplate {
     pub request_body: Option<String>,
     #[serde(rename = "userAlias", default, skip_serializing_if = "Option::is_none")]
     pub user_alias: Option<String>,
-    #[serde(rename = "userVisibility", default)]
+    #[serde(rename = "userVisibility")]
     pub user_visibility: ActionLinkUserVisibility,
 }
 /// The descriptor of [`ActionLinkTemplate`].
@@ -1143,7 +1143,7 @@ pub struct QuickAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_record_type: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: QuickActionType,
     #[serde(
         rename = "width",
@@ -1640,7 +1640,7 @@ impl crate::descriptor::Described for QuickActionLabel {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickActionLayout {
-    #[serde(rename = "layoutSectionStyle", default)]
+    #[serde(rename = "layoutSectionStyle")]
     pub layout_section_style: crate::common::LayoutSectionStyle,
     #[serde(rename = "quickActionLayoutColumns", default)]
     pub quick_action_layout_columns: Vec<QuickActionLayoutColumn>,

@@ -346,7 +346,7 @@ pub struct FieldServiceMobileConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_travel_status: Option<String>,
-    #[serde(rename = "bgGeoLocationAccuracy", default)]
+    #[serde(rename = "bgGeoLocationAccuracy")]
     pub bg_geo_location_accuracy: BgGeoLocationAccuracy,
     #[serde(rename = "bgGeoLocationMinUpdateFreqMins", default)]
     pub bg_geo_location_min_update_freq_mins: i32,
@@ -395,7 +395,7 @@ pub struct FieldServiceMobileConfig {
     pub feedback_tertiary_color: Option<String>,
     #[serde(rename = "futureDaysInDatePicker", default)]
     pub future_days_in_date_picker: i32,
-    #[serde(rename = "geoLocationAccuracy", default)]
+    #[serde(rename = "geoLocationAccuracy")]
     pub geo_location_accuracy: GeoLocationAccuracy,
     #[serde(rename = "geoLocationMinUpdateFreqMins", default)]
     pub geo_location_min_update_freq_mins: i32,
@@ -1331,11 +1331,11 @@ pub struct SchedulingObjective {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "schedulingCategory", default)]
+    #[serde(rename = "schedulingCategory")]
     pub scheduling_category: SchedulingCategory,
     #[serde(rename = "schedulingObjectiveParameters", default)]
     pub scheduling_objective_parameters: Vec<SchedulingObjectiveParameter>,
-    #[serde(rename = "schedulingObjectiveType", default)]
+    #[serde(rename = "schedulingObjectiveType")]
     pub scheduling_objective_type: SchedulingObjectiveType,
 }
 /// The descriptor of [`SchedulingObjective`].
@@ -1427,7 +1427,7 @@ impl crate::component::MetadataType for SchedulingObjective {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingObjectiveParameter {
-    #[serde(rename = "parameterKey", default)]
+    #[serde(rename = "parameterKey")]
     pub parameter_key: ObjectiveParameterKey,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -1763,7 +1763,7 @@ pub struct SchedulingPolicy {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "schedulingCategory", default)]
+    #[serde(rename = "schedulingCategory")]
     pub scheduling_category: SchedulingCategory,
     #[serde(
         rename = "schedulingPolicyObjectives",
@@ -2010,11 +2010,11 @@ pub struct SchedulingRule {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "schedulingCategory", default)]
+    #[serde(rename = "schedulingCategory")]
     pub scheduling_category: SchedulingCategory,
     #[serde(rename = "schedulingRuleParameters", default)]
     pub scheduling_rule_parameters: Vec<SchedulingRuleParameter>,
-    #[serde(rename = "schedulingRuleType", default)]
+    #[serde(rename = "schedulingRuleType")]
     pub scheduling_rule_type: SchedulingRuleType,
 }
 /// The descriptor of [`SchedulingRule`].
@@ -2106,7 +2106,7 @@ impl crate::component::MetadataType for SchedulingRule {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingRuleParameter {
-    #[serde(rename = "schedulingParameterKey", default)]
+    #[serde(rename = "schedulingParameterKey")]
     pub scheduling_parameter_key: SchedulingParameterKey,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -2719,7 +2719,7 @@ impl crate::descriptor::Described for Territory2RuleAssociation {
 pub struct Territory2RuleItem {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -3007,7 +3007,7 @@ pub struct TimeSheetTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "frequency", default)]
+    #[serde(rename = "frequency")]
     pub frequency: TimeSheetFrequency,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -3015,9 +3015,9 @@ pub struct TimeSheetTemplate {
     pub start_date: crate::date_or_timestamp::DateOrTimestamp,
     #[serde(rename = "timeSheetTemplateAssignments", default)]
     pub time_sheet_template_assignments: Vec<TimeSheetTemplateAssignment>,
-    #[serde(rename = "workWeekEndDay", default)]
+    #[serde(rename = "workWeekEndDay")]
     pub work_week_end_day: DaysOfWeek,
-    #[serde(rename = "workWeekStartDay", default)]
+    #[serde(rename = "workWeekStartDay")]
     pub work_week_start_day: DaysOfWeek,
     #[serde(
         rename = "isDuplicatePreventionEnabled",

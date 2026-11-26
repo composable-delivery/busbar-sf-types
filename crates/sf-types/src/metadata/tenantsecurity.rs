@@ -430,7 +430,7 @@ pub struct TenantSecurityPlaybookDefVer {
     pub label: String,
     #[serde(rename = "playbookDef", default)]
     pub playbook_def: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: PlaybookDefVersionStatus,
     #[serde(rename = "versionNumber", default)]
     #[cfg_attr(
@@ -518,7 +518,7 @@ pub struct TenantSecurityStepDef {
     pub full_name: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: StepDefType,
 }
 /// The descriptor of [`TenantSecurityStepDef`].
@@ -577,7 +577,7 @@ impl crate::component::MetadataType for TenantSecurityStepDef {
 pub struct TenantSecurityStepDefVer {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: StepDefActionType,
     #[serde(
         rename = "description",
@@ -612,7 +612,7 @@ pub struct TenantSecurityStepDefVer {
         skip_serializing_if = "Option::is_none"
     )]
     pub standard_action_type: Option<StepStandardActionType>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: PlaybookDefVersionStatus,
     #[serde(rename = "stepDef", default)]
     pub step_def: String,

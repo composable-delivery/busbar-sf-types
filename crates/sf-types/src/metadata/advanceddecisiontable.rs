@@ -1282,7 +1282,7 @@ pub struct DecisionMatrixDefinitionVersion {
     pub rank: Option<i32>,
     #[serde(rename = "startDate", default)]
     pub start_date: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: DecisionMatrixDefStatus,
     #[serde(
         rename = "subGroupKeyValue",
@@ -1415,9 +1415,9 @@ impl crate::component::MetadataType for DecisionMatrixDefinitionVersion {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DecisionMatrixDefinitionVersionColumn {
-    #[serde(rename = "columnType", default)]
+    #[serde(rename = "columnType")]
     pub column_type: DecisionMatrixColumnType,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: DecisionMatrixDataType,
     #[serde(rename = "displaySequence", default)]
     pub display_sequence: i32,
@@ -1738,7 +1738,7 @@ pub struct DecisionTable {
     pub source_condition_logic: Option<String>,
     #[serde(rename = "sourceObject", default)]
     pub source_object: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: DecisionTableStatus,
     #[serde(
         rename = "type",
@@ -2596,7 +2596,7 @@ pub struct DecisionTableFileImportVersion {
     pub version_name: String,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
-    #[serde(rename = "versionStatus", default)]
+    #[serde(rename = "versionStatus")]
     pub version_status: DecisionTableStatus,
 }
 /// The descriptor of [`DecisionTableFileImportVersion`].
@@ -2988,7 +2988,7 @@ pub struct DecisionTableParameter {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_type: Option<DecisionTableSortType>,
-    #[serde(rename = "usage", default)]
+    #[serde(rename = "usage")]
     pub usage: DecisionTableParameterType,
 }
 /// The descriptor of [`DecisionTableParameter`].
@@ -3352,7 +3352,7 @@ impl crate::descriptor::Described for DecisionTableSortType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DecisionTableSourceCriteria {
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: DTSourceCriteriaOperator,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
@@ -3360,7 +3360,7 @@ pub struct DecisionTableSourceCriteria {
     pub source_field_name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-    #[serde(rename = "valueType", default)]
+    #[serde(rename = "valueType")]
     pub value_type: DTSourceCriteriaValueType,
 }
 /// The descriptor of [`DecisionTableSourceCriteria`].

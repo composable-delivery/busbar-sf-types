@@ -286,7 +286,7 @@ impl crate::descriptor::Described for ContentAssetFormat {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentAssetLink {
-    #[serde(rename = "access", default)]
+    #[serde(rename = "access")]
     pub access: ContentAssetAccess,
     #[serde(
         rename = "isManagingWorkspace",
@@ -1004,7 +1004,7 @@ pub struct DocProcDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_used_version_number: Option<i32>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DocProcDefinitionType,
 }
 /// The descriptor of [`DocProcDefinition`].
@@ -1171,7 +1171,7 @@ pub struct DocProcDefinitionVer {
         skip_serializing_if = "Option::is_none"
     )]
     pub schema_definition: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: DocProcDefinitionVerStatus,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,

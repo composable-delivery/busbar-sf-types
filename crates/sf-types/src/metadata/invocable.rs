@@ -511,7 +511,7 @@ pub struct InvocableActionExtensionTarget {
     pub attributes: Vec<InvocableActionExtensionTargetAttribute>,
     #[serde(rename = "targetName", default)]
     pub target_name: String,
-    #[serde(rename = "targetType", default)]
+    #[serde(rename = "targetType")]
     pub target_type: InvocableActionExtTargetType,
 }
 /// The descriptor of [`InvocableActionExtensionTarget`].
@@ -560,7 +560,7 @@ impl crate::descriptor::Described for InvocableActionExtensionTarget {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InvocableActionExtensionTargetAttribute {
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: InvocableActionExtAttributeDataType,
     #[serde(rename = "key", default)]
     pub key: String,

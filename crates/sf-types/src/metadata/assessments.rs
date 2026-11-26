@@ -6,7 +6,7 @@
 pub struct AssessmentConfiguration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "configuration", default)]
+    #[serde(rename = "configuration")]
     pub configuration: AssessmentConfigurationOption,
     #[serde(
         rename = "isProtected",
@@ -19,7 +19,7 @@ pub struct AssessmentConfiguration {
     pub master_label: String,
     #[serde(rename = "resolution", default)]
     pub resolution: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: AssessmentType,
 }
 /// The descriptor of [`AssessmentConfiguration`].

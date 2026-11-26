@@ -305,7 +305,7 @@ pub struct BotStepTranslation {
     pub bot_variable_operation: Option<BotVariableOperationTranslation>,
     #[serde(rename = "stepIdentifier", default)]
     pub step_identifier: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::BotStepType,
 }
 /// The descriptor of [`BotStepTranslation`].
@@ -468,7 +468,7 @@ pub struct BotVariableOperationTranslation {
     pub retry_messages: Vec<BotMessageTranslation>,
     #[serde(rename = "successMessages", default)]
     pub success_messages: Vec<BotMessageTranslation>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::BotVariableOperationType,
     #[serde(rename = "variableOperationIdentifier", default)]
     pub variable_operation_identifier: String,

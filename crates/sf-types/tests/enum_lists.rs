@@ -19,9 +19,12 @@ fn document(root: &str, body: &str) -> String {
     )
 }
 
-/// A `Report` whose single column holds `column`.
+/// A `Report` whose single column holds `column`, with the `format` a report must state.
 fn report(column: &str) -> String {
-    document("Report", &format!("<columns>{column}</columns>"))
+    document(
+        "Report",
+        &format!("<columns>{column}</columns><format>Tabular</format>"),
+    )
 }
 
 fn parse_column(column: &str) -> ReportColumn {
@@ -89,7 +92,8 @@ fn the_list_on_a_second_column_is_read_separately() {
         "Report",
         "<columns><aggregateTypes>Sum</aggregateTypes><field>A</field></columns>\
          <columns><field>B</field></columns>\
-         <columns><aggregateTypes>Average</aggregateTypes><field>C</field></columns>",
+         <columns><aggregateTypes>Average</aggregateTypes><field>C</field></columns>\
+         <format>Tabular</format>",
     );
     let parsed = Report::from_metadata_xml(&xml).expect("a valid document");
     let lists: Vec<&[ReportSummaryType]> = parsed

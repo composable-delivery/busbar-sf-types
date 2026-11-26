@@ -1872,7 +1872,7 @@ pub struct OmniIntegrationProcedure {
         skip_serializing_if = "Option::is_none"
     )]
     pub omni_process_key: Option<String>,
-    #[serde(rename = "omniProcessType", default)]
+    #[serde(rename = "omniProcessType")]
     pub omni_process_type: OmniProcessType,
     #[serde(
         rename = "overrideKey",
@@ -2711,7 +2711,7 @@ pub struct OmniScript {
         skip_serializing_if = "Option::is_none"
     )]
     pub omni_process_key: Option<String>,
-    #[serde(rename = "omniProcessType", default)]
+    #[serde(rename = "omniProcessType")]
     pub omni_process_type: OmniProcessType,
     #[serde(
         rename = "overrideKey",
@@ -3132,7 +3132,7 @@ pub struct OmniUiCard {
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "omniUiCardType", default)]
+    #[serde(rename = "omniUiCardType")]
     pub omni_ui_card_type: OmniUiCardType,
     #[serde(
         rename = "overrideKey",

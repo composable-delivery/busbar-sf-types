@@ -426,7 +426,7 @@ pub struct QueueRoutingConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub queue_overflow_assignee: Option<String>,
-    #[serde(rename = "routingModel", default)]
+    #[serde(rename = "routingModel")]
     pub routing_model: RoutingModel,
     #[serde(rename = "routingPriority", default)]
     pub routing_priority: i32,

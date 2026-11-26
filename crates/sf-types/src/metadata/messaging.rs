@@ -229,7 +229,7 @@ pub struct ChatterExtension {
     pub master_label: String,
     #[serde(rename = "renderComponent", default)]
     pub render_component: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ChatterExtensionType,
 }
 /// The descriptor of [`ChatterExtension`].
@@ -660,7 +660,7 @@ impl crate::descriptor::Described for ConvIntelligenceService {
 pub struct ConvIntelligenceSignalRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: ConvIntelligenceActionType,
     #[serde(
         rename = "actionValue",
@@ -687,7 +687,7 @@ pub struct ConvIntelligenceSignalRule {
     pub participant_role: Option<ConvParticipantRole>,
     #[serde(rename = "ruleName", default)]
     pub rule_name: String,
-    #[serde(rename = "service", default)]
+    #[serde(rename = "service")]
     pub service: ConvIntelligenceService,
     #[serde(rename = "subrule", default)]
     pub subrule: Vec<ConvIntelligenceSignalSubRule>,
@@ -829,11 +829,11 @@ impl crate::component::MetadataType for ConvIntelligenceSignalRule {
 pub struct ConvIntelligenceSignalSubRule {
     #[serde(rename = "operandValue", default)]
     pub operand_value: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: ConvIntelligenceOperator,
     #[serde(rename = "order", default)]
     pub order: i32,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConvIntelligenceType,
 }
 /// The descriptor of [`ConvIntelligenceSignalSubRule`].
@@ -1196,7 +1196,7 @@ pub struct ConvMsgExternalTemplateVersion {
         skip_serializing_if = "Option::is_none"
     )]
     pub rejection_reason: Option<ConvMsgExternalRejectionReason>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ConvMsgExternalTemplateVersionStatus,
     #[serde(rename = "templateName", default)]
     pub template_name: String,
@@ -1660,7 +1660,7 @@ impl crate::descriptor::Described for ConversationMessageCollectionType {
 pub struct ConversationMessageConstant {
     #[serde(rename = "compositeValues", default)]
     pub composite_values: Vec<ConversationMessageConstantCompositeValue>,
-    #[serde(rename = "constantType", default)]
+    #[serde(rename = "constantType")]
     pub constant_type: ConversationMessageConstantType,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -1797,7 +1797,7 @@ pub struct ConversationMessageConstantPrimitiveValue {
     pub content_asset_name: Option<String>,
     #[serde(rename = "textValue", default, skip_serializing_if = "Option::is_none")]
     pub text_value: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConversationMessageConstantValueType,
     #[serde(rename = "urlValue", default, skip_serializing_if = "Option::is_none")]
     pub url_value: Option<String>,
@@ -2120,7 +2120,7 @@ pub struct ConversationMessageDefinition {
     pub options_parameter: Option<ConversationMessageOptionsParameter>,
     #[serde(rename = "parameters", default)]
     pub parameters: Vec<ConversationMessageParameter>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConversationMessageDefinitionType,
 }
 /// The descriptor of [`ConversationMessageDefinition`].
@@ -2499,7 +2499,7 @@ pub struct ConversationMessageHandler {
     pub active_request_duration_minutes: i32,
     #[serde(rename = "handlerName", default)]
     pub handler_name: String,
-    #[serde(rename = "handlerType", default)]
+    #[serde(rename = "handlerType")]
     pub handler_type: ConversationMessageHandlerType,
 }
 /// The descriptor of [`ConversationMessageHandler`].
@@ -2637,7 +2637,7 @@ impl crate::descriptor::Described for ConversationMessageHandlerType {
 pub struct ConversationMessageLayout {
     #[serde(rename = "externalTemplates", default)]
     pub external_templates: Vec<ConvMsgExternalTemplateVersion>,
-    #[serde(rename = "formatType", default)]
+    #[serde(rename = "formatType")]
     pub format_type: ConversationMessageFormatType,
     #[serde(rename = "layoutItems", default)]
     pub layout_items: Vec<ConversationMessageLayoutItem>,
@@ -2648,7 +2648,7 @@ pub struct ConversationMessageLayout {
         skip_serializing_if = "Option::is_none"
     )]
     pub layout_variant: Option<ConversationMessageLayoutVariant>,
-    #[serde(rename = "messageType", default)]
+    #[serde(rename = "messageType")]
     pub message_type: ConversationMessageType,
 }
 /// The descriptor of [`ConversationMessageLayout`].
@@ -2768,7 +2768,7 @@ impl crate::descriptor::Described for ConversationMessageLayoutCompositeValue {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageLayoutItem {
-    #[serde(rename = "collectionType", default)]
+    #[serde(rename = "collectionType")]
     pub collection_type: ConversationMessageCollectionType,
     #[serde(rename = "compositeValues", default)]
     pub composite_values: Vec<ConversationMessageLayoutCompositeValue>,
@@ -2860,7 +2860,7 @@ pub struct ConversationMessageLayoutPrimitiveValue {
     pub long_literal_value: Option<String>,
     #[serde(rename = "mergeFields", default)]
     pub merge_fields: Vec<ConversationMessageMergeField>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConversationMessageLayoutValueType,
     #[serde(
         rename = "valueFormula",
@@ -3149,7 +3149,7 @@ impl crate::descriptor::Described for ConversationMessageLayoutVariant {
 pub struct ConversationMessageMergeField {
     #[serde(rename = "formulaTemplate", default)]
     pub formula_template: String,
-    #[serde(rename = "mergeFieldType", default)]
+    #[serde(rename = "mergeFieldType")]
     pub merge_field_type: ConversationMessageMergeFieldType,
     #[serde(rename = "name", default)]
     pub name: String,
@@ -3280,7 +3280,7 @@ pub struct ConversationMessageOptionsParameter {
         skip_serializing_if = "Option::is_none"
     )]
     pub composite_type_details: Option<ConversationMessageParameterCompositeDetails>,
-    #[serde(rename = "optionsParameterType", default)]
+    #[serde(rename = "optionsParameterType")]
     pub options_parameter_type: ConversationMessageOptionsParameterType,
     #[serde(
         rename = "primitiveTypeDetails",
@@ -3418,7 +3418,7 @@ pub struct ConversationMessageParameter {
         skip_serializing_if = "Option::is_none"
     )]
     pub composite_type_details: Option<ConversationMessageParameterCompositeDetails>,
-    #[serde(rename = "parameterType", default)]
+    #[serde(rename = "parameterType")]
     pub parameter_type: ConversationMessageParameterType,
     #[serde(
         rename = "primitiveTypeDetails",
@@ -4902,7 +4902,7 @@ pub struct MessagingAuthorization {
         skip_serializing_if = "Option::is_none"
     )]
     pub auth_provider_name: Option<String>,
-    #[serde(rename = "authorizationType", default)]
+    #[serde(rename = "authorizationType")]
     pub authorization_type: MessagingAuthorizationType,
     #[serde(
         rename = "enabled",
@@ -5048,7 +5048,7 @@ impl crate::descriptor::Described for MessagingAuthorizationType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingAutoResponse {
-    #[serde(rename = "autoResponseContentType", default)]
+    #[serde(rename = "autoResponseContentType")]
     pub auto_response_content_type: AutoResponseContentType,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
@@ -5067,7 +5067,7 @@ pub struct MessagingAutoResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub response_timeout_in_mins: Option<i32>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: MessagingAutoResponseType,
 }
 /// The descriptor of [`MessagingAutoResponse`].
@@ -5365,7 +5365,7 @@ pub struct MessagingChannel {
     pub is_voice_recording_enabled: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "messagingChannelType", default)]
+    #[serde(rename = "messagingChannelType")]
     pub messaging_channel_type: MessagingChannelType,
     #[serde(rename = "messagingKeywords", default)]
     pub messaging_keywords: Vec<MessagingKeyword>,
@@ -5399,7 +5399,7 @@ pub struct MessagingChannel {
         skip_serializing_if = "Option::is_none"
     )]
     pub session_handler_queue: Option<String>,
-    #[serde(rename = "sessionHandlerType", default)]
+    #[serde(rename = "sessionHandlerType")]
     pub session_handler_type: MessagingSessionHandlerType,
     #[serde(
         rename = "sessionHandlerUser",
@@ -5813,7 +5813,7 @@ pub struct MessagingChannelCustomParameter {
     pub max_length: Option<i32>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "parameterDataType", default)]
+    #[serde(rename = "parameterDataType")]
     pub parameter_data_type: crate::common::FlowDataType,
 }
 /// The descriptor of [`MessagingChannelCustomParameter`].
@@ -5889,7 +5889,7 @@ impl crate::descriptor::Described for MessagingChannelCustomParameter {
 pub struct MessagingChannelStandardParameter {
     #[serde(rename = "actionParameterMappings", default)]
     pub action_parameter_mappings: Vec<MessagingChannelActionParameterMapping>,
-    #[serde(rename = "parameterType", default)]
+    #[serde(rename = "parameterType")]
     pub parameter_type: MessagingChannelStandardParameterType,
 }
 /// The descriptor of [`MessagingChannelStandardParameter`].
@@ -6133,7 +6133,7 @@ pub struct MessagingChannelUsage {
         skip_serializing_if = "Option::is_none"
     )]
     pub channel_consent_type: Option<MessagingChannelConsentType>,
-    #[serde(rename = "deploymentType", default)]
+    #[serde(rename = "deploymentType")]
     pub deployment_type: MessagingChannelUsageDeploymentType,
 }
 /// The descriptor of [`MessagingChannelUsage`].
@@ -6252,7 +6252,7 @@ impl crate::descriptor::Described for MessagingChannelUsageDeploymentType {
 pub struct MessagingKeyword {
     #[serde(rename = "keyword", default)]
     pub keyword: Vec<String>,
-    #[serde(rename = "keywordType", default)]
+    #[serde(rename = "keywordType")]
     pub keyword_type: MessagingKeywordType,
     #[serde(rename = "language", default)]
     pub language: String,

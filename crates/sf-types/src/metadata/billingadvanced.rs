@@ -727,7 +727,7 @@ pub struct OrchestrationPlanCtxMapping {
     pub label: String,
     #[serde(rename = "objectName", default)]
     pub object_name: String,
-    #[serde(rename = "orchestrationType", default)]
+    #[serde(rename = "orchestrationType")]
     pub orchestration_type: PlanUsageType,
 }
 /// The descriptor of [`OrchestrationPlanCtxMapping`].

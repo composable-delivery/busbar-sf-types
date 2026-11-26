@@ -159,7 +159,7 @@ pub struct ForecastingFilterCondition {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,

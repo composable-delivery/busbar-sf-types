@@ -93,7 +93,7 @@ pub struct UiPreviewMessageTabDef {
     pub label: String,
     #[serde(rename = "lightningComponentDef", default)]
     pub lightning_component_def: String,
-    #[serde(rename = "supportedChannel", default)]
+    #[serde(rename = "supportedChannel")]
     pub supported_channel: SupportedChannel,
     #[serde(rename = "tabName", default)]
     pub tab_name: String,

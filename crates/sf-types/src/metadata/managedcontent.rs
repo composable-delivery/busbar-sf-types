@@ -251,7 +251,7 @@ pub struct ManagedContentNodeType {
     pub node_label: String,
     #[serde(rename = "nodeName", default)]
     pub node_name: String,
-    #[serde(rename = "nodeType", default)]
+    #[serde(rename = "nodeType")]
     pub node_type: MCNodeType,
     #[serde(
         rename = "placeholderText",

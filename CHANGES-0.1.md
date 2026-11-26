@@ -287,6 +287,12 @@ Comparison derives now follow the fields (`RustType::equality`): a type derives 
 
 New: `<object>::references` and `<object>::children`, one zero-sized `Reference` or `Children` type per relationship whose one target (or child) is a generated object, behind that object's feature; `RecordField::Record` and `RecordField::object()` on every field enum.
 
+## Breaking: a document that omits a required enum element is refused
+
+A required field whose type is one generated enum no longer has `#[serde(default)]`: 1431 fields. A document or a JSON value without the element used to read as the enum's first declared value, such as an `ApexTrigger` without `<status>` as `Inactive`; it is now refused with serde's ``missing field `status` ``. The enums and the structs still derive `Default`. Required fields of the other types (strings, booleans, numbers, structs, lists and maps) still read an absent element as their `Default`.
+
+`ApexClass.status` is now `Option<ApexCodeUnitStatus>`: real class documents omit the element, so the declaration's "required" is corrected in `sf-typegen/schema/omissions.toml`. An absent `<status>` reads as `None` and is written back without the element.
+
 ## Types whose module path changed
 
 | Type | Previous module | Module |

@@ -635,7 +635,7 @@ pub struct MetadataPackage {
     pub name: String,
     #[serde(rename = "NamespacePrefix", default)]
     pub namespace_prefix: String,
-    #[serde(rename = "PackageCategory", default)]
+    #[serde(rename = "PackageCategory")]
     pub package_category: MetadataPackagePackageCategory,
 }
 /// The descriptor of [`MetadataPackage`].
@@ -770,7 +770,7 @@ pub struct MetadataPackageVersion {
     pub metadata_package_id: String,
     #[serde(rename = "Name", default)]
     pub name: String,
-    #[serde(rename = "ReleaseState", default)]
+    #[serde(rename = "ReleaseState")]
     pub release_state: MetadataPackageVersionReleaseState,
     #[serde(rename = "MajorVersion", default)]
     pub major_version: f64,

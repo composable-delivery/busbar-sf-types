@@ -88,7 +88,7 @@ pub struct DgtAssetMgmtPrvdLghtCpnt {
     pub lightning_component_bundle: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DgtAssetMgmtPrvdLghtCpntType,
 }
 /// The descriptor of [`DgtAssetMgmtPrvdLghtCpnt`].

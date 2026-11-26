@@ -6,13 +6,13 @@
 pub struct ExpressionSetObjectAlias {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: ExpsSetObjectDataType,
     #[serde(rename = "mappings", default, skip_serializing_if = "Option::is_none")]
     pub mappings: Option<Vec<ExpressionSetObjectAliasField>>,
     #[serde(rename = "objectApiName", default)]
     pub object_api_name: String,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: crate::common::ExpsSetProcessType,
 }
 /// The descriptor of [`ExpressionSetObjectAlias`].

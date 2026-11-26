@@ -4,575 +4,575 @@
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApiSchemaTypes {
-    #[serde(rename = "DeployExtensionStatus", default)]
+    #[serde(rename = "DeployExtensionStatus")]
     pub deploy_extension_status: crate::metadata::metadata_api::DeployExtensionStatus,
-    #[serde(rename = "DeployProblemType", default)]
+    #[serde(rename = "DeployProblemType")]
     pub deploy_problem_type: crate::metadata::metadata_api::DeployProblemType,
-    #[serde(rename = "ManageableState", default)]
+    #[serde(rename = "ManageableState")]
     pub manageable_state: crate::metadata::metadata_api::ManageableState,
-    #[serde(rename = "RetrieveStatus", default)]
+    #[serde(rename = "RetrieveStatus")]
     pub retrieve_status: crate::metadata::metadata_api::RetrieveStatus,
-    #[serde(rename = "FlowProcessType", default)]
+    #[serde(rename = "FlowProcessType")]
     pub flow_process_type: crate::common::FlowProcessType,
-    #[serde(rename = "DeployStatus", default)]
+    #[serde(rename = "DeployStatus")]
     pub deploy_status: crate::metadata::metadata_api::DeployStatus,
-    #[serde(rename = "AIApplicationStatus", default)]
+    #[serde(rename = "AIApplicationStatus")]
     pub ai_application_status: crate::metadata::ai::AIApplicationStatus,
-    #[serde(rename = "AIApplicationType", default)]
+    #[serde(rename = "AIApplicationType")]
     pub ai_application_type: crate::metadata::ai::AIApplicationType,
-    #[serde(rename = "AIScoringMode", default)]
+    #[serde(rename = "AIScoringMode")]
     pub ai_scoring_mode: crate::metadata::ai::AIScoringMode,
-    #[serde(rename = "AIScoringModelDefVersionMode", default)]
+    #[serde(rename = "AIScoringModelDefVersionMode")]
     pub ai_scoring_model_def_version_mode: crate::metadata::ai::AIScoringModelDefVersionMode,
-    #[serde(rename = "AIScoringModelVersionStatus", default)]
+    #[serde(rename = "AIScoringModelVersionStatus")]
     pub ai_scoring_model_version_status: crate::metadata::ai::AIScoringModelVersionStatus,
-    #[serde(rename = "MappedFieldType", default)]
+    #[serde(rename = "MappedFieldType")]
     pub mapped_field_type: crate::metadata::ai::MappedFieldType,
-    #[serde(rename = "BatchInputSourceType", default)]
+    #[serde(rename = "BatchInputSourceType")]
     pub batch_input_source_type: crate::metadata::ai::BatchInputSourceType,
-    #[serde(rename = "ExtractorType", default)]
+    #[serde(rename = "ExtractorType")]
     pub extractor_type: crate::metadata::ai::ExtractorType,
-    #[serde(rename = "FeatureInputType", default)]
+    #[serde(rename = "FeatureInputType")]
     pub feature_input_type: crate::metadata::ai::FeatureInputType,
-    #[serde(rename = "PredictionPlatform", default)]
+    #[serde(rename = "PredictionPlatform")]
     pub prediction_platform: crate::metadata::ai::PredictionPlatform,
-    #[serde(rename = "CreatorType", default)]
+    #[serde(rename = "CreatorType")]
     pub creator_type: crate::metadata::ai::CreatorType,
-    #[serde(rename = "RcmdSourceType", default)]
+    #[serde(rename = "RcmdSourceType")]
     pub rcmd_source_type: crate::metadata::ai::RcmdSourceType,
-    #[serde(rename = "AIWorksheetTemplateCategory", default)]
+    #[serde(rename = "AIWorksheetTemplateCategory")]
     pub ai_worksheet_template_category: crate::metadata::ai::AIWorksheetTemplateCategory,
-    #[serde(rename = "AIWorksheetColumnType", default)]
+    #[serde(rename = "AIWorksheetColumnType")]
     pub ai_worksheet_column_type: crate::metadata::ai::AIWorksheetColumnType,
-    #[serde(rename = "AIWorksheetTemplateSource", default)]
+    #[serde(rename = "AIWorksheetTemplateSource")]
     pub ai_worksheet_template_source: crate::metadata::ai::AIWorksheetTemplateSource,
-    #[serde(rename = "UpdateMode", default)]
+    #[serde(rename = "UpdateMode")]
     pub update_mode: crate::metadata::ai::UpdateMode,
-    #[serde(rename = "ItemActionType", default)]
+    #[serde(rename = "ItemActionType")]
     pub item_action_type: crate::metadata::quickactions::ItemActionType,
-    #[serde(rename = "ItemCategory", default)]
+    #[serde(rename = "ItemCategory")]
     pub item_category: crate::metadata::quickactions::ItemCategory,
-    #[serde(rename = "ActionLinkType", default)]
+    #[serde(rename = "ActionLinkType")]
     pub action_link_type: crate::metadata::quickactions::ActionLinkType,
-    #[serde(rename = "ActionLinkHttpMethod", default)]
+    #[serde(rename = "ActionLinkHttpMethod")]
     pub action_link_http_method: crate::metadata::quickactions::ActionLinkHttpMethod,
-    #[serde(rename = "ActionLinkUserVisibility", default)]
+    #[serde(rename = "ActionLinkUserVisibility")]
     pub action_link_user_visibility: crate::metadata::quickactions::ActionLinkUserVisibility,
-    #[serde(rename = "PlatformActionGroupCategory", default)]
+    #[serde(rename = "PlatformActionGroupCategory")]
     pub platform_action_group_category: crate::metadata::quickactions::PlatformActionGroupCategory,
-    #[serde(rename = "ActionLinkExecutionsAllowed", default)]
+    #[serde(rename = "ActionLinkExecutionsAllowed")]
     pub action_link_executions_allowed: crate::metadata::quickactions::ActionLinkExecutionsAllowed,
-    #[serde(rename = "ActionPlanTemplateType", default)]
+    #[serde(rename = "ActionPlanTemplateType")]
     pub action_plan_template_type: crate::metadata::admissionsconnectuser::ActionPlanTemplateType,
-    #[serde(rename = "ActivationFlowType", default)]
+    #[serde(rename = "ActivationFlowType")]
     pub activation_flow_type: crate::metadata::activation::ActivationFlowType,
-    #[serde(rename = "ActivationPlatformConnectorType", default)]
+    #[serde(rename = "ActivationPlatformConnectorType")]
     pub activation_platform_connector_type: crate::metadata::activation::ActivationPlatformConnectorType,
-    #[serde(rename = "ActivationPlatformCreationType", default)]
+    #[serde(rename = "ActivationPlatformCreationType")]
     pub activation_platform_creation_type: crate::metadata::activation::ActivationPlatformCreationType,
-    #[serde(rename = "ActivationPlatformFileOutputFormat", default)]
+    #[serde(rename = "ActivationPlatformFileOutputFormat")]
     pub activation_platform_file_output_format: crate::metadata::activation::ActivationPlatformFileOutputFormat,
-    #[serde(rename = "ActivationPlatformFileOutputGrouping", default)]
+    #[serde(rename = "ActivationPlatformFileOutputGrouping")]
     pub activation_platform_file_output_grouping: crate::metadata::activation::ActivationPlatformFileOutputGrouping,
-    #[serde(rename = "ActivationPlatformPeriodicFullRefresh", default)]
+    #[serde(rename = "ActivationPlatformPeriodicFullRefresh")]
     pub activation_platform_periodic_full_refresh: crate::metadata::activation::ActivationPlatformPeriodicFullRefresh,
-    #[serde(rename = "ActivationPlatformProcessingType", default)]
+    #[serde(rename = "ActivationPlatformProcessingType")]
     pub activation_platform_processing_type: crate::metadata::activation::ActivationPlatformProcessingType,
-    #[serde(rename = "ActivationPlatformType", default)]
+    #[serde(rename = "ActivationPlatformType")]
     pub activation_platform_type: crate::metadata::activation::ActivationPlatformType,
-    #[serde(rename = "ActivationPlatformRefreshFrequency", default)]
+    #[serde(rename = "ActivationPlatformRefreshFrequency")]
     pub activation_platform_refresh_frequency: crate::metadata::activation::ActivationPlatformRefreshFrequency,
-    #[serde(rename = "ActivationPlatformRefreshMode", default)]
+    #[serde(rename = "ActivationPlatformRefreshMode")]
     pub activation_platform_refresh_mode: crate::metadata::activation::ActivationPlatformRefreshMode,
-    #[serde(rename = "ActivationPlatformFieldDataType", default)]
+    #[serde(rename = "ActivationPlatformFieldDataType")]
     pub activation_platform_field_data_type: crate::metadata::activation::ActivationPlatformFieldDataType,
-    #[serde(rename = "ActionableListKPIAggType", default)]
+    #[serde(rename = "ActionableListKPIAggType")]
     pub actionable_list_kpi_agg_type: crate::metadata::consentbannersettings::ActionableListKPIAggType,
-    #[serde(rename = "ActionableListKPIStType", default)]
+    #[serde(rename = "ActionableListKPIStType")]
     pub actionable_list_kpi_st_type: crate::metadata::consentbannersettings::ActionableListKPIStType,
-    #[serde(rename = "ActivationPlatformIdentifierHashMethod", default)]
+    #[serde(rename = "ActivationPlatformIdentifierHashMethod")]
     pub activation_platform_identifier_hash_method: crate::metadata::activation::ActivationPlatformIdentifierHashMethod,
-    #[serde(rename = "ActivationPlatformIdentifierType", default)]
+    #[serde(rename = "ActivationPlatformIdentifierType")]
     pub activation_platform_identifier_type: crate::metadata::activation::ActivationPlatformIdentifierType,
-    #[serde(rename = "OAuthProviderType", default)]
+    #[serde(rename = "OAuthProviderType")]
     pub o_auth_provider_type: crate::metadata::activation::OAuthProviderType,
-    #[serde(rename = "AgenticContextDecoratorType", default)]
+    #[serde(rename = "AgenticContextDecoratorType")]
     pub agentic_context_decorator_type: crate::metadata::benefitmanagement::AgenticContextDecoratorType,
-    #[serde(rename = "AgenticCtxtDecorDefinitionStatus", default)]
+    #[serde(rename = "AgenticCtxtDecorDefinitionStatus")]
     pub agentic_ctxt_decor_definition_status: crate::metadata::benefitmanagement::AgenticCtxtDecorDefinitionStatus,
     #[serde(rename = "GenAiAgentType", default)]
     pub gen_ai_agent_type: String,
-    #[serde(rename = "MessageType", default)]
+    #[serde(rename = "MessageType")]
     pub message_type: crate::common::MessageType,
-    #[serde(rename = "ConversationDataType", default)]
+    #[serde(rename = "ConversationDataType")]
     pub conversation_data_type: crate::common::ConversationDataType,
-    #[serde(rename = "BotType", default)]
+    #[serde(rename = "BotType")]
     pub bot_type: crate::common::BotType,
-    #[serde(rename = "AttributeType", default)]
+    #[serde(rename = "AttributeType")]
     pub attribute_type: crate::metadata::ai::AttributeType,
-    #[serde(rename = "AttributeMappingType", default)]
+    #[serde(rename = "AttributeMappingType")]
     pub attribute_mapping_type: crate::metadata::ai::AttributeMappingType,
-    #[serde(rename = "PluginType", default)]
+    #[serde(rename = "PluginType")]
     pub plugin_type: crate::metadata::ai::PluginType,
-    #[serde(rename = "OutboundRouteType", default)]
+    #[serde(rename = "OutboundRouteType")]
     pub outbound_route_type: crate::metadata::ai::OutboundRouteType,
-    #[serde(rename = "SurfaceType", default)]
+    #[serde(rename = "SurfaceType")]
     pub surface_type: crate::metadata::ai::SurfaceType,
-    #[serde(rename = "PlannerType", default)]
+    #[serde(rename = "PlannerType")]
     pub planner_type: crate::metadata::ai::PlannerType,
-    #[serde(rename = "GenAiAgentVariableType", default)]
+    #[serde(rename = "GenAiAgentVariableType")]
     pub gen_ai_agent_variable_type: crate::metadata::ai::GenAiAgentVariableType,
     #[serde(rename = "GenAiRuleExpressionOperator", default)]
     pub gen_ai_rule_expression_operator: String,
-    #[serde(rename = "ExpressionType", default)]
+    #[serde(rename = "ExpressionType")]
     pub expression_type: crate::metadata::ai::ExpressionType,
-    #[serde(rename = "AiAgentRecordAccessLevel", default)]
+    #[serde(rename = "AiAgentRecordAccessLevel")]
     pub ai_agent_record_access_level: crate::metadata::ai::AiAgentRecordAccessLevel,
-    #[serde(rename = "AgentBillingMode", default)]
+    #[serde(rename = "AgentBillingMode")]
     pub agent_billing_mode: crate::metadata::ai::AgentBillingMode,
-    #[serde(rename = "ConversationInvocableTargetType", default)]
+    #[serde(rename = "ConversationInvocableTargetType")]
     pub conversation_invocable_target_type: crate::common::ConversationInvocableTargetType,
-    #[serde(rename = "BotInvocationMappingType", default)]
+    #[serde(rename = "BotInvocationMappingType")]
     pub bot_invocation_mapping_type: crate::common::BotInvocationMappingType,
-    #[serde(rename = "ConversationVariableType", default)]
+    #[serde(rename = "ConversationVariableType")]
     pub conversation_variable_type: crate::common::ConversationVariableType,
-    #[serde(rename = "BotNavigationType", default)]
+    #[serde(rename = "BotNavigationType")]
     pub bot_navigation_type: crate::common::BotNavigationType,
-    #[serde(rename = "BotStepConditionOperatorType", default)]
+    #[serde(rename = "BotStepConditionOperatorType")]
     pub bot_step_condition_operator_type: crate::common::BotStepConditionOperatorType,
-    #[serde(rename = "ConversationVariableOperandSourceType", default)]
+    #[serde(rename = "ConversationVariableOperandSourceType")]
     pub conversation_variable_operand_source_type: crate::common::ConversationVariableOperandSourceType,
-    #[serde(rename = "ConversationMessageExecutionType", default)]
+    #[serde(rename = "ConversationMessageExecutionType")]
     pub conversation_message_execution_type: crate::common::ConversationMessageExecutionType,
-    #[serde(rename = "BotQuickReplyType", default)]
+    #[serde(rename = "BotQuickReplyType")]
     pub bot_quick_reply_type: crate::common::BotQuickReplyType,
-    #[serde(rename = "BotWidgetType", default)]
+    #[serde(rename = "BotWidgetType")]
     pub bot_widget_type: crate::common::BotWidgetType,
-    #[serde(rename = "BotVariableOperationType", default)]
+    #[serde(rename = "BotVariableOperationType")]
     pub bot_variable_operation_type: crate::common::BotVariableOperationType,
-    #[serde(rename = "ConversationDefinitionLogicalOperatorType", default)]
+    #[serde(rename = "ConversationDefinitionLogicalOperatorType")]
     pub conversation_definition_logical_operator_type: crate::common::ConversationDefinitionLogicalOperatorType,
-    #[serde(rename = "SortOrder", default)]
+    #[serde(rename = "SortOrder")]
     pub sort_order: crate::common::SortOrder,
-    #[serde(rename = "ConversationMappingType", default)]
+    #[serde(rename = "ConversationMappingType")]
     pub conversation_mapping_type: crate::common::ConversationMappingType,
-    #[serde(rename = "ConversationSystemMessageParamType", default)]
+    #[serde(rename = "ConversationSystemMessageParamType")]
     pub conversation_system_message_param_type: crate::common::ConversationSystemMessageParamType,
-    #[serde(rename = "ConversationSystemMessageType", default)]
+    #[serde(rename = "ConversationSystemMessageType")]
     pub conversation_system_message_type: crate::common::ConversationSystemMessageType,
-    #[serde(rename = "BotStepType", default)]
+    #[serde(rename = "BotStepType")]
     pub bot_step_type: crate::common::BotStepType,
-    #[serde(rename = "ConversationVariableCollectionType", default)]
+    #[serde(rename = "ConversationVariableCollectionType")]
     pub conversation_variable_collection_type: crate::common::ConversationVariableCollectionType,
-    #[serde(rename = "ConversationVariableVisibilityType", default)]
+    #[serde(rename = "ConversationVariableVisibilityType")]
     pub conversation_variable_visibility_type: crate::common::ConversationVariableVisibilityType,
-    #[serde(rename = "Language", default)]
+    #[serde(rename = "Language")]
     pub language: crate::common::Language,
-    #[serde(rename = "BotStatusCode", default)]
+    #[serde(rename = "BotStatusCode")]
     pub bot_status_code: crate::metadata::ai::BotStatusCode,
-    #[serde(rename = "GenAiBotToneType", default)]
+    #[serde(rename = "GenAiBotToneType")]
     pub gen_ai_bot_tone_type: crate::common::GenAiBotToneType,
     #[serde(rename = "AiAuthoringBundleType", default)]
     pub ai_authoring_bundle_type: String,
-    #[serde(rename = "AvatarReplicaKeyType", default)]
+    #[serde(rename = "AvatarReplicaKeyType")]
     pub avatar_replica_key_type: crate::metadata::ai::AvatarReplicaKeyType,
-    #[serde(rename = "ResponseFormatInvocableActionType", default)]
+    #[serde(rename = "ResponseFormatInvocableActionType")]
     pub response_format_invocable_action_type: crate::metadata::ai::ResponseFormatInvocableActionType,
-    #[serde(rename = "ReportSummaryType", default)]
+    #[serde(rename = "ReportSummaryType")]
     pub report_summary_type: crate::common::ReportSummaryType,
-    #[serde(rename = "ReportJobSourceTypes", default)]
+    #[serde(rename = "ReportJobSourceTypes")]
     pub report_job_source_types: crate::metadata::analytics::ReportJobSourceTypes,
-    #[serde(rename = "AnalyticsAgentDefinitionMode", default)]
+    #[serde(rename = "AnalyticsAgentDefinitionMode")]
     pub analytics_agent_definition_mode: crate::metadata::analytics::AnalyticsAgentDefinitionMode,
-    #[serde(rename = "AnalyticsAgentDefinitionType", default)]
+    #[serde(rename = "AnalyticsAgentDefinitionType")]
     pub analytics_agent_definition_type: crate::metadata::analytics::AnalyticsAgentDefinitionType,
-    #[serde(rename = "AnalyticsDynamicTokenType", default)]
+    #[serde(rename = "AnalyticsDynamicTokenType")]
     pub analytics_dynamic_token_type: crate::metadata::analytics::AnalyticsDynamicTokenType,
-    #[serde(rename = "AnalyticsWidgetType", default)]
+    #[serde(rename = "AnalyticsWidgetType")]
     pub analytics_widget_type: crate::metadata::analytics::AnalyticsWidgetType,
-    #[serde(rename = "AnalyticsActionType", default)]
+    #[serde(rename = "AnalyticsActionType")]
     pub analytics_action_type: crate::metadata::analytics::AnalyticsActionType,
-    #[serde(rename = "AnalyticsActionEventType", default)]
+    #[serde(rename = "AnalyticsActionEventType")]
     pub analytics_action_event_type: crate::metadata::analytics::AnalyticsActionEventType,
-    #[serde(rename = "AnalyticsWorkspaceAssetType", default)]
+    #[serde(rename = "AnalyticsWorkspaceAssetType")]
     pub analytics_workspace_asset_type: crate::metadata::analytics::AnalyticsWorkspaceAssetType,
-    #[serde(rename = "AnalyticsWorkspaceAssetUsageType", default)]
+    #[serde(rename = "AnalyticsWorkspaceAssetUsageType")]
     pub analytics_workspace_asset_usage_type: crate::metadata::analytics::AnalyticsWorkspaceAssetUsageType,
-    #[serde(rename = "AnalyticsWorkspaceAssetMetadataSourceType", default)]
+    #[serde(rename = "AnalyticsWorkspaceAssetMetadataSourceType")]
     pub analytics_workspace_asset_metadata_source_type: crate::metadata::analytics::AnalyticsWorkspaceAssetMetadataSourceType,
     #[serde(rename = "AnalyticsVizCreationSource", default)]
     pub analytics_viz_creation_source: String,
-    #[serde(rename = "VisualizationFieldDisplayCategoryType", default)]
+    #[serde(rename = "VisualizationFieldDisplayCategoryType")]
     pub visualization_field_display_category_type: crate::metadata::analytics::VisualizationFieldDisplayCategoryType,
-    #[serde(rename = "VisualizationFieldFunctionType", default)]
+    #[serde(rename = "VisualizationFieldFunctionType")]
     pub visualization_field_function_type: crate::metadata::analytics::VisualizationFieldFunctionType,
-    #[serde(rename = "VisualizationFieldRoleType", default)]
+    #[serde(rename = "VisualizationFieldRoleType")]
     pub visualization_field_role_type: crate::metadata::analytics::VisualizationFieldRoleType,
-    #[serde(rename = "VisualizationFieldType", default)]
+    #[serde(rename = "VisualizationFieldType")]
     pub visualization_field_type: crate::metadata::analytics::VisualizationFieldType,
-    #[serde(rename = "PolicyApplicableDuration", default)]
+    #[serde(rename = "PolicyApplicableDuration")]
     pub policy_applicable_duration: crate::metadata::assetscheduling::PolicyApplicableDuration,
-    #[serde(rename = "AssignmentPolicyType", default)]
+    #[serde(rename = "AssignmentPolicyType")]
     pub assignment_policy_type: crate::metadata::assetscheduling::AssignmentPolicyType,
-    #[serde(rename = "UtilizationFactor", default)]
+    #[serde(rename = "UtilizationFactor")]
     pub utilization_factor: crate::metadata::assetscheduling::UtilizationFactor,
-    #[serde(rename = "ProcessSubmitterType", default)]
+    #[serde(rename = "ProcessSubmitterType")]
     pub process_submitter_type: crate::metadata::automation::ProcessSubmitterType,
-    #[serde(rename = "WorkflowActionType", default)]
+    #[serde(rename = "WorkflowActionType")]
     pub workflow_action_type: crate::common::WorkflowActionType,
-    #[serde(rename = "NextOwnerType", default)]
+    #[serde(rename = "NextOwnerType")]
     pub next_owner_type: crate::metadata::automation::NextOwnerType,
-    #[serde(rename = "RoutingType", default)]
+    #[serde(rename = "RoutingType")]
     pub routing_type: crate::metadata::automation::RoutingType,
-    #[serde(rename = "FilterOperation", default)]
+    #[serde(rename = "FilterOperation")]
     pub filter_operation: crate::common::FilterOperation,
-    #[serde(rename = "StepCriteriaNotMetType", default)]
+    #[serde(rename = "StepCriteriaNotMetType")]
     pub step_criteria_not_met_type: crate::metadata::automation::StepCriteriaNotMetType,
-    #[serde(rename = "StepRejectBehaviorType", default)]
+    #[serde(rename = "StepRejectBehaviorType")]
     pub step_reject_behavior_type: crate::metadata::automation::StepRejectBehaviorType,
-    #[serde(rename = "RecordEditabilityType", default)]
+    #[serde(rename = "RecordEditabilityType")]
     pub record_editability_type: crate::metadata::automation::RecordEditabilityType,
-    #[serde(rename = "AppointmentEndpointName", default)]
+    #[serde(rename = "AppointmentEndpointName")]
     pub appointment_endpoint_name: crate::metadata::applications::AppointmentEndpointName,
-    #[serde(rename = "AssignToLookupValueType", default)]
+    #[serde(rename = "AssignToLookupValueType")]
     pub assign_to_lookup_value_type: crate::metadata::automation::AssignToLookupValueType,
-    #[serde(rename = "BusinessHoursSourceType", default)]
+    #[serde(rename = "BusinessHoursSourceType")]
     pub business_hours_source_type: crate::metadata::automation::BusinessHoursSourceType,
-    #[serde(rename = "EscalationStartTimeType", default)]
+    #[serde(rename = "EscalationStartTimeType")]
     pub escalation_start_time_type: crate::metadata::automation::EscalationStartTimeType,
-    #[serde(rename = "AudienceCriterionOperator", default)]
+    #[serde(rename = "AudienceCriterionOperator")]
     pub audience_criterion_operator: crate::metadata::communities::AudienceCriterionOperator,
-    #[serde(rename = "AudienceCriterionType", default)]
+    #[serde(rename = "AudienceCriterionType")]
     pub audience_criterion_type: crate::metadata::communities::AudienceCriterionType,
-    #[serde(rename = "FormulaFilterType", default)]
+    #[serde(rename = "FormulaFilterType")]
     pub formula_filter_type: crate::metadata::communities::FormulaFilterType,
-    #[serde(rename = "AuraBundleType", default)]
+    #[serde(rename = "AuraBundleType")]
     pub aura_bundle_type: crate::metadata::lwc::AuraBundleType,
-    #[serde(rename = "MuleSoftControlPlane", default)]
+    #[serde(rename = "MuleSoftControlPlane")]
     pub mule_soft_control_plane: crate::metadata::identity::MuleSoftControlPlane,
-    #[serde(rename = "AuthProviderType", default)]
+    #[serde(rename = "AuthProviderType")]
     pub auth_provider_type: crate::metadata::identity::AuthProviderType,
-    #[serde(rename = "AutomationPipelineStatus", default)]
+    #[serde(rename = "AutomationPipelineStatus")]
     pub automation_pipeline_status: crate::metadata::automation::AutomationPipelineStatus,
-    #[serde(rename = "AutomationPipelineTrigType", default)]
+    #[serde(rename = "AutomationPipelineTrigType")]
     pub automation_pipeline_trig_type: crate::metadata::automation::AutomationPipelineTrigType,
-    #[serde(rename = "MlSlotClassDataType", default)]
+    #[serde(rename = "MlSlotClassDataType")]
     pub ml_slot_class_data_type: crate::metadata::chatbot::MlSlotClassDataType,
-    #[serde(rename = "MlSlotClassExtractionType", default)]
+    #[serde(rename = "MlSlotClassExtractionType")]
     pub ml_slot_class_extraction_type: crate::metadata::chatbot::MlSlotClassExtractionType,
-    #[serde(rename = "BotSourceType", default)]
+    #[serde(rename = "BotSourceType")]
     pub bot_source_type: crate::metadata::chatbot::BotSourceType,
-    #[serde(rename = "ConversationSystemDialogType", default)]
+    #[serde(rename = "ConversationSystemDialogType")]
     pub conversation_system_dialog_type: crate::metadata::chatbot::ConversationSystemDialogType,
-    #[serde(rename = "ConversationDefinitionNlpProviderType", default)]
+    #[serde(rename = "ConversationDefinitionNlpProviderType")]
     pub conversation_definition_nlp_provider_type: crate::metadata::chatbot::ConversationDefinitionNlpProviderType,
-    #[serde(rename = "ConvDefBlockVersionStatus", default)]
+    #[serde(rename = "ConvDefBlockVersionStatus")]
     pub conv_def_block_version_status: crate::metadata::chatbot::ConvDefBlockVersionStatus,
-    #[serde(rename = "BriefcaseFilterOperator", default)]
+    #[serde(rename = "BriefcaseFilterOperator")]
     pub briefcase_filter_operator: crate::metadata::briefcase::BriefcaseFilterOperator,
-    #[serde(rename = "FilterScope", default)]
+    #[serde(rename = "FilterScope")]
     pub filter_scope: crate::common::FilterScope,
-    #[serde(rename = "BriefcaseRuleRelationshipType", default)]
+    #[serde(rename = "BriefcaseRuleRelationshipType")]
     pub briefcase_rule_relationship_type: crate::metadata::briefcase::BriefcaseRuleRelationshipType,
-    #[serde(rename = "ForecastCategories", default)]
+    #[serde(rename = "ForecastCategories")]
     pub forecast_categories: crate::common::ForecastCategories,
-    #[serde(rename = "ExpFeedbackCollType", default)]
+    #[serde(rename = "ExpFeedbackCollType")]
     pub exp_feedback_coll_type: crate::metadata::surveyadvancedfeatures::ExpFeedbackCollType,
-    #[serde(rename = "SurveyQuestionType", default)]
+    #[serde(rename = "SurveyQuestionType")]
     pub survey_question_type: crate::metadata::surveyadvancedfeatures::SurveyQuestionType,
-    #[serde(rename = "CMSSourceConnectionType", default)]
+    #[serde(rename = "CMSSourceConnectionType")]
     pub cms_source_connection_type: crate::metadata::communities::CMSSourceConnectionType,
-    #[serde(rename = "CMSConnectionStatus", default)]
+    #[serde(rename = "CMSConnectionStatus")]
     pub cms_connection_status: crate::metadata::communities::CMSConnectionStatus,
-    #[serde(rename = "CMSConnectionSourceType", default)]
+    #[serde(rename = "CMSConnectionSourceType")]
     pub cms_connection_source_type: crate::metadata::communities::CMSConnectionSourceType,
-    #[serde(rename = "FeedItemDisplayFormat", default)]
+    #[serde(rename = "FeedItemDisplayFormat")]
     pub feed_item_display_format: crate::settings::org_settings::FeedItemDisplayFormat,
-    #[serde(rename = "FeedItemType", default)]
+    #[serde(rename = "FeedItemType")]
     pub feed_item_type: crate::common::FeedItemType,
-    #[serde(rename = "EmailToCaseOnFailureActionType", default)]
+    #[serde(rename = "EmailToCaseOnFailureActionType")]
     pub email_to_case_on_failure_action_type: crate::settings::org_settings::EmailToCaseOnFailureActionType,
-    #[serde(rename = "EmailToCaseRoutingAddressType", default)]
+    #[serde(rename = "EmailToCaseRoutingAddressType")]
     pub email_to_case_routing_address_type: crate::settings::org_settings::EmailToCaseRoutingAddressType,
-    #[serde(rename = "CaseSubjectParticleType", default)]
+    #[serde(rename = "CaseSubjectParticleType")]
     pub case_subject_particle_type: crate::metadata::servicecloud::CaseSubjectParticleType,
-    #[serde(rename = "APIInstanceAccessStatus", default)]
+    #[serde(rename = "APIInstanceAccessStatus")]
     pub api_instance_access_status: crate::metadata::integration::APIInstanceAccessStatus,
-    #[serde(rename = "APIInstanceApprovalType", default)]
+    #[serde(rename = "APIInstanceApprovalType")]
     pub api_instance_approval_type: crate::metadata::integration::APIInstanceApprovalType,
-    #[serde(rename = "APIInstanceEndpointType", default)]
+    #[serde(rename = "APIInstanceEndpointType")]
     pub api_instance_endpoint_type: crate::metadata::integration::APIInstanceEndpointType,
-    #[serde(rename = "ExternalServiceRegistrationProviderType", default)]
+    #[serde(rename = "ExternalServiceRegistrationProviderType")]
     pub external_service_registration_provider_type: crate::metadata::integration::ExternalServiceRegistrationProviderType,
-    #[serde(rename = "APIType", default)]
+    #[serde(rename = "APIType")]
     pub api_type: crate::metadata::integration::APIType,
-    #[serde(rename = "ActionForNoRecordFound", default)]
+    #[serde(rename = "ActionForNoRecordFound")]
     pub action_for_no_record_found: crate::metadata::objectlinking::ActionForNoRecordFound,
-    #[serde(rename = "ActionForSingleRecordFound", default)]
+    #[serde(rename = "ActionForSingleRecordFound")]
     pub action_for_single_record_found: crate::metadata::objectlinking::ActionForSingleRecordFound,
-    #[serde(rename = "ChannelType", default)]
+    #[serde(rename = "ChannelType")]
     pub channel_type: crate::metadata::objectlinking::ChannelType,
-    #[serde(rename = "ObjectToLink", default)]
+    #[serde(rename = "ObjectToLink")]
     pub object_to_link: crate::metadata::objectlinking::ObjectToLink,
-    #[serde(rename = "ChatterExtensionType", default)]
+    #[serde(rename = "ChatterExtensionType")]
     pub chatter_extension_type: crate::metadata::messaging::ChatterExtensionType,
-    #[serde(rename = "EmbeddedServiceFeature", default)]
+    #[serde(rename = "EmbeddedServiceFeature")]
     pub embedded_service_feature: crate::common::EmbeddedServiceFeature,
-    #[serde(rename = "EmbeddedServiceLabelKey", default)]
+    #[serde(rename = "EmbeddedServiceLabelKey")]
     pub embedded_service_label_key: crate::common::EmbeddedServiceLabelKey,
-    #[serde(rename = "MappingOperation", default)]
+    #[serde(rename = "MappingOperation")]
     pub mapping_operation: crate::metadata::automation::MappingOperation,
-    #[serde(rename = "CleanRuleStatus", default)]
+    #[serde(rename = "CleanRuleStatus")]
     pub clean_rule_status: crate::metadata::automation::CleanRuleStatus,
-    #[serde(rename = "CIAttributeDataType", default)]
+    #[serde(rename = "CIAttributeDataType")]
     pub ci_attribute_data_type: crate::metadata::configmanagement::CIAttributeDataType,
-    #[serde(rename = "CnfgUsageStatus", default)]
+    #[serde(rename = "CnfgUsageStatus")]
     pub cnfg_usage_status: crate::metadata::configmanagement::CnfgUsageStatus,
-    #[serde(rename = "IdentificationRuleAttributePurpose", default)]
+    #[serde(rename = "IdentificationRuleAttributePurpose")]
     pub identification_rule_attribute_purpose: crate::metadata::configmanagement::IdentificationRuleAttributePurpose,
-    #[serde(rename = "CnfgComplianceCondType", default)]
+    #[serde(rename = "CnfgComplianceCondType")]
     pub cnfg_compliance_cond_type: crate::metadata::configmanagement::CnfgComplianceCondType,
-    #[serde(rename = "CnfgComplianceCondOperator", default)]
+    #[serde(rename = "CnfgComplianceCondOperator")]
     pub cnfg_compliance_cond_operator: crate::metadata::configmanagement::CnfgComplianceCondOperator,
-    #[serde(rename = "CnfgComplianceRuleLogic", default)]
+    #[serde(rename = "CnfgComplianceRuleLogic")]
     pub cnfg_compliance_rule_logic: crate::metadata::configmanagement::CnfgComplianceRuleLogic,
-    #[serde(rename = "CnfgComplianceRuleStatus", default)]
+    #[serde(rename = "CnfgComplianceRuleStatus")]
     pub cnfg_compliance_rule_status: crate::metadata::configmanagement::CnfgComplianceRuleStatus,
-    #[serde(rename = "CnfgMgmtDataBndlType", default)]
+    #[serde(rename = "CnfgMgmtDataBndlType")]
     pub cnfg_mgmt_data_bndl_type: crate::metadata::configmanagement::CnfgMgmtDataBndlType,
-    #[serde(rename = "CnfgMgmtDataBndlNonBaseType", default)]
+    #[serde(rename = "CnfgMgmtDataBndlNonBaseType")]
     pub cnfg_mgmt_data_bndl_non_base_type: crate::metadata::configmanagement::CnfgMgmtDataBndlNonBaseType,
-    #[serde(rename = "CnfgItmSyncObjectType", default)]
+    #[serde(rename = "CnfgItmSyncObjectType")]
     pub cnfg_itm_sync_object_type: crate::metadata::configmanagement::CnfgItmSyncObjectType,
-    #[serde(rename = "CnfgItmObjSourceOfTruthType", default)]
+    #[serde(rename = "CnfgItmObjSourceOfTruthType")]
     pub cnfg_itm_obj_source_of_truth_type: crate::metadata::configmanagement::CnfgItmObjSourceOfTruthType,
-    #[serde(rename = "AggregatorName", default)]
+    #[serde(rename = "AggregatorName")]
     pub aggregator_name: crate::metadata::channels::AggregatorName,
-    #[serde(rename = "CliStatus", default)]
+    #[serde(rename = "CliStatus")]
     pub cli_status: crate::metadata::channels::CliStatus,
-    #[serde(rename = "CodeAcquisitionType", default)]
+    #[serde(rename = "CodeAcquisitionType")]
     pub code_acquisition_type: crate::metadata::channels::CodeAcquisitionType,
-    #[serde(rename = "CodeFeature", default)]
+    #[serde(rename = "CodeFeature")]
     pub code_feature: crate::metadata::channels::CodeFeature,
-    #[serde(rename = "CodeProvider", default)]
+    #[serde(rename = "CodeProvider")]
     pub code_provider: crate::metadata::channels::CodeProvider,
-    #[serde(rename = "CodeProvisioningStatus", default)]
+    #[serde(rename = "CodeProvisioningStatus")]
     pub code_provisioning_status: crate::metadata::channels::CodeProvisioningStatus,
-    #[serde(rename = "CodeStatus", default)]
+    #[serde(rename = "CodeStatus")]
     pub code_status: crate::metadata::channels::CodeStatus,
-    #[serde(rename = "CodeSubType", default)]
+    #[serde(rename = "CodeSubType")]
     pub code_sub_type: crate::metadata::channels::CodeSubType,
-    #[serde(rename = "CommunicationChannelLineType", default)]
+    #[serde(rename = "CommunicationChannelLineType")]
     pub communication_channel_line_type: crate::metadata::channels::CommunicationChannelLineType,
-    #[serde(rename = "RegulatoryStatus", default)]
+    #[serde(rename = "RegulatoryStatus")]
     pub regulatory_status: crate::metadata::channels::RegulatoryStatus,
-    #[serde(rename = "SourceCountryCode", default)]
+    #[serde(rename = "SourceCountryCode")]
     pub source_country_code: crate::metadata::channels::SourceCountryCode,
-    #[serde(rename = "CommunityBaseTemplate", default)]
+    #[serde(rename = "CommunityBaseTemplate")]
     pub community_base_template: crate::metadata::communities::CommunityBaseTemplate,
-    #[serde(rename = "CommunityTemplateBundleInfoType", default)]
+    #[serde(rename = "CommunityTemplateBundleInfoType")]
     pub community_template_bundle_info_type: crate::metadata::communities::CommunityTemplateBundleInfoType,
-    #[serde(rename = "CommunityTemplateCategory", default)]
+    #[serde(rename = "CommunityTemplateCategory")]
     pub community_template_category: crate::metadata::communities::CommunityTemplateCategory,
-    #[serde(rename = "CommunityThemeLayoutType", default)]
+    #[serde(rename = "CommunityThemeLayoutType")]
     pub community_theme_layout_type: crate::metadata::communities::CommunityThemeLayoutType,
-    #[serde(rename = "AccessMethod", default)]
+    #[serde(rename = "AccessMethod")]
     pub access_method: crate::common::AccessMethod,
-    #[serde(rename = "CanvasLocationOptions", default)]
+    #[serde(rename = "CanvasLocationOptions")]
     pub canvas_location_options: crate::common::CanvasLocationOptions,
-    #[serde(rename = "CanvasOptions", default)]
+    #[serde(rename = "CanvasOptions")]
     pub canvas_options: crate::common::CanvasOptions,
-    #[serde(rename = "SamlInitiationMethod", default)]
+    #[serde(rename = "SamlInitiationMethod")]
     pub saml_initiation_method: crate::common::SamlInitiationMethod,
-    #[serde(rename = "DevicePlatformType", default)]
+    #[serde(rename = "DevicePlatformType")]
     pub device_platform_type: crate::common::DevicePlatformType,
-    #[serde(rename = "DeviceType", default)]
+    #[serde(rename = "DeviceType")]
     pub device_type: crate::metadata::integration::DeviceType,
-    #[serde(rename = "ConnectedAppOauthAccessScope", default)]
+    #[serde(rename = "ConnectedAppOauthAccessScope")]
     pub connected_app_oauth_access_scope: crate::metadata::integration::ConnectedAppOauthAccessScope,
-    #[serde(rename = "SamlEncryptionType", default)]
+    #[serde(rename = "SamlEncryptionType")]
     pub saml_encryption_type: crate::metadata::integration::SamlEncryptionType,
-    #[serde(rename = "SamlIdpSLOBinding", default)]
+    #[serde(rename = "SamlIdpSLOBinding")]
     pub saml_idp_slo_binding: crate::metadata::integration::SamlIdpSLOBinding,
-    #[serde(rename = "SamlNameIdFormatType", default)]
+    #[serde(rename = "SamlNameIdFormatType")]
     pub saml_name_id_format_type: crate::metadata::integration::SamlNameIdFormatType,
-    #[serde(rename = "SamlSigningAlgoType", default)]
+    #[serde(rename = "SamlSigningAlgoType")]
     pub saml_signing_algo_type: crate::metadata::integration::SamlSigningAlgoType,
-    #[serde(rename = "SamlSubjectType", default)]
+    #[serde(rename = "SamlSubjectType")]
     pub saml_subject_type: crate::metadata::integration::SamlSubjectType,
-    #[serde(rename = "ConsentTemplateFilterOperator", default)]
+    #[serde(rename = "ConsentTemplateFilterOperator")]
     pub consent_template_filter_operator: crate::metadata::dataprivacy::ConsentTemplateFilterOperator,
-    #[serde(rename = "ContactPointEntityType", default)]
+    #[serde(rename = "ContactPointEntityType")]
     pub contact_point_entity_type: crate::metadata::dataprivacy::ContactPointEntityType,
-    #[serde(rename = "ConsentTemplateType", default)]
+    #[serde(rename = "ConsentTemplateType")]
     pub consent_template_type: crate::metadata::dataprivacy::ConsentTemplateType,
-    #[serde(rename = "ConstraintOptIOType", default)]
+    #[serde(rename = "ConstraintOptIOType")]
     pub constraint_opt_io_type: crate::metadata::ai::ConstraintOptIOType,
-    #[serde(rename = "ConstraintOptSolverType", default)]
+    #[serde(rename = "ConstraintOptSolverType")]
     pub constraint_opt_solver_type: crate::metadata::ai::ConstraintOptSolverType,
-    #[serde(rename = "WsPermType", default)]
+    #[serde(rename = "WsPermType")]
     pub ws_perm_type: crate::metadata::documents::WsPermType,
-    #[serde(rename = "ConvIntelligenceActionType", default)]
+    #[serde(rename = "ConvIntelligenceActionType")]
     pub conv_intelligence_action_type: crate::metadata::messaging::ConvIntelligenceActionType,
-    #[serde(rename = "ConvParticipantRole", default)]
+    #[serde(rename = "ConvParticipantRole")]
     pub conv_participant_role: crate::metadata::messaging::ConvParticipantRole,
-    #[serde(rename = "ConvIntelligenceService", default)]
+    #[serde(rename = "ConvIntelligenceService")]
     pub conv_intelligence_service: crate::metadata::messaging::ConvIntelligenceService,
-    #[serde(rename = "ConvIntelligenceOperator", default)]
+    #[serde(rename = "ConvIntelligenceOperator")]
     pub conv_intelligence_operator: crate::metadata::messaging::ConvIntelligenceOperator,
-    #[serde(rename = "ConvIntelligenceType", default)]
+    #[serde(rename = "ConvIntelligenceType")]
     pub conv_intelligence_type: crate::metadata::messaging::ConvIntelligenceType,
-    #[serde(rename = "CustomChannelConnectedAppType", default)]
+    #[serde(rename = "CustomChannelConnectedAppType")]
     pub custom_channel_connected_app_type: crate::metadata::agentforceforpartnersonwhatsapp::CustomChannelConnectedAppType,
-    #[serde(rename = "ConsentOwner", default)]
+    #[serde(rename = "ConsentOwner")]
     pub consent_owner: crate::metadata::agentforceforpartnersonwhatsapp::ConsentOwner,
-    #[serde(rename = "RoutingOwner", default)]
+    #[serde(rename = "RoutingOwner")]
     pub routing_owner: crate::metadata::agentforceforpartnersonwhatsapp::RoutingOwner,
-    #[serde(rename = "ConversationMessageConstantType", default)]
+    #[serde(rename = "ConversationMessageConstantType")]
     pub conversation_message_constant_type: crate::metadata::messaging::ConversationMessageConstantType,
-    #[serde(rename = "ConversationMessageConstantValueType", default)]
+    #[serde(rename = "ConversationMessageConstantValueType")]
     pub conversation_message_constant_value_type: crate::metadata::messaging::ConversationMessageConstantValueType,
-    #[serde(rename = "ConversationMessageValueType", default)]
+    #[serde(rename = "ConversationMessageValueType")]
     pub conversation_message_value_type: crate::metadata::messaging::ConversationMessageValueType,
-    #[serde(rename = "ConversationMessageContentCategory", default)]
+    #[serde(rename = "ConversationMessageContentCategory")]
     pub conversation_message_content_category: crate::metadata::messaging::ConversationMessageContentCategory,
-    #[serde(rename = "ConversationMessageHandlerType", default)]
+    #[serde(rename = "ConversationMessageHandlerType")]
     pub conversation_message_handler_type: crate::metadata::messaging::ConversationMessageHandlerType,
-    #[serde(rename = "ConvMsgExternalErrorCode", default)]
+    #[serde(rename = "ConvMsgExternalErrorCode")]
     pub conv_msg_external_error_code: crate::metadata::messaging::ConvMsgExternalErrorCode,
-    #[serde(rename = "ConvMsgExternalRejectionReason", default)]
+    #[serde(rename = "ConvMsgExternalRejectionReason")]
     pub conv_msg_external_rejection_reason: crate::metadata::messaging::ConvMsgExternalRejectionReason,
-    #[serde(rename = "ConvMsgExternalTemplateVersionStatus", default)]
+    #[serde(rename = "ConvMsgExternalTemplateVersionStatus")]
     pub conv_msg_external_template_version_status: crate::metadata::messaging::ConvMsgExternalTemplateVersionStatus,
-    #[serde(rename = "ConvMsgExternalTemplateVersionType", default)]
+    #[serde(rename = "ConvMsgExternalTemplateVersionType")]
     pub conv_msg_external_template_version_type: crate::metadata::messaging::ConvMsgExternalTemplateVersionType,
-    #[serde(rename = "ConversationMessageFormatType", default)]
+    #[serde(rename = "ConversationMessageFormatType")]
     pub conversation_message_format_type: crate::metadata::messaging::ConversationMessageFormatType,
-    #[serde(rename = "ConversationMessageCollectionType", default)]
+    #[serde(rename = "ConversationMessageCollectionType")]
     pub conversation_message_collection_type: crate::metadata::messaging::ConversationMessageCollectionType,
-    #[serde(rename = "ConversationMessageMergeFieldType", default)]
+    #[serde(rename = "ConversationMessageMergeFieldType")]
     pub conversation_message_merge_field_type: crate::metadata::messaging::ConversationMessageMergeFieldType,
-    #[serde(rename = "ConversationMessageLayoutValueType", default)]
+    #[serde(rename = "ConversationMessageLayoutValueType")]
     pub conversation_message_layout_value_type: crate::metadata::messaging::ConversationMessageLayoutValueType,
-    #[serde(rename = "ConversationMessageLayoutVariant", default)]
+    #[serde(rename = "ConversationMessageLayoutVariant")]
     pub conversation_message_layout_variant: crate::metadata::messaging::ConversationMessageLayoutVariant,
-    #[serde(rename = "ConversationMessageType", default)]
+    #[serde(rename = "ConversationMessageType")]
     pub conversation_message_type: crate::metadata::messaging::ConversationMessageType,
-    #[serde(rename = "ConversationMessageOptionsParameterType", default)]
+    #[serde(rename = "ConversationMessageOptionsParameterType")]
     pub conversation_message_options_parameter_type: crate::metadata::messaging::ConversationMessageOptionsParameterType,
-    #[serde(rename = "ConversationMessageParameterType", default)]
+    #[serde(rename = "ConversationMessageParameterType")]
     pub conversation_message_parameter_type: crate::metadata::messaging::ConversationMessageParameterType,
-    #[serde(rename = "ConversationMessageDefinitionType", default)]
+    #[serde(rename = "ConversationMessageDefinitionType")]
     pub conversation_message_definition_type: crate::metadata::messaging::ConversationMessageDefinitionType,
-    #[serde(rename = "ClientAuthMode", default)]
+    #[serde(rename = "ClientAuthMode")]
     pub client_auth_mode: crate::metadata::agentforceforpartnersonwhatsapp::ClientAuthMode,
-    #[serde(rename = "ServerAuthMode", default)]
+    #[serde(rename = "ServerAuthMode")]
     pub server_auth_mode: crate::metadata::agentforceforpartnersonwhatsapp::ServerAuthMode,
-    #[serde(rename = "ConversationVendorType", default)]
+    #[serde(rename = "ConversationVendorType")]
     pub conversation_vendor_type: crate::metadata::agentforceforpartnersonwhatsapp::ConversationVendorType,
-    #[serde(rename = "CourseWaitlistConfigSortOrder", default)]
+    #[serde(rename = "CourseWaitlistConfigSortOrder")]
     pub course_waitlist_config_sort_order: crate::metadata::educationcloud::CourseWaitlistConfigSortOrder,
-    #[serde(rename = "CourseWaitlistConfigType", default)]
+    #[serde(rename = "CourseWaitlistConfigType")]
     pub course_waitlist_config_type: crate::metadata::educationcloud::CourseWaitlistConfigType,
-    #[serde(rename = "CspTrustedSiteContext", default)]
+    #[serde(rename = "CspTrustedSiteContext")]
     pub csp_trusted_site_context: crate::metadata::integration::CspTrustedSiteContext,
-    #[serde(rename = "FormFactor", default)]
+    #[serde(rename = "FormFactor")]
     pub form_factor: crate::common::FormFactor,
-    #[serde(rename = "ActionOverrideType", default)]
+    #[serde(rename = "ActionOverrideType")]
     pub action_override_type: crate::common::ActionOverrideType,
-    #[serde(rename = "NavType", default)]
+    #[serde(rename = "NavType")]
     pub nav_type: crate::metadata::applications::NavType,
-    #[serde(rename = "UiType", default)]
+    #[serde(rename = "UiType")]
     pub ui_type: crate::metadata::applications::UiType,
-    #[serde(rename = "FeedItemVisibility", default)]
+    #[serde(rename = "FeedItemVisibility")]
     pub feed_item_visibility: crate::metadata::feed::FeedItemVisibility,
-    #[serde(rename = "DeleteConstraint", default)]
+    #[serde(rename = "DeleteConstraint")]
     pub delete_constraint: crate::metadata::objects::DeleteConstraint,
-    #[serde(rename = "ElementType", default)]
+    #[serde(rename = "ElementType")]
     pub element_type: crate::metadata::objects::ElementType,
-    #[serde(rename = "EncryptionScheme", default)]
+    #[serde(rename = "EncryptionScheme")]
     pub encryption_scheme: crate::metadata::objects::EncryptionScheme,
-    #[serde(rename = "FieldManageability", default)]
+    #[serde(rename = "FieldManageability")]
     pub field_manageability: crate::metadata::objects::FieldManageability,
-    #[serde(rename = "TreatBlanksAs", default)]
+    #[serde(rename = "TreatBlanksAs")]
     pub treat_blanks_as: crate::metadata::objects::TreatBlanksAs,
-    #[serde(rename = "EncryptedFieldMaskChar", default)]
+    #[serde(rename = "EncryptedFieldMaskChar")]
     pub encrypted_field_mask_char: crate::metadata::objects::EncryptedFieldMaskChar,
-    #[serde(rename = "EncryptedFieldMaskType", default)]
+    #[serde(rename = "EncryptedFieldMaskType")]
     pub encrypted_field_mask_type: crate::metadata::objects::EncryptedFieldMaskType,
-    #[serde(rename = "DefinitionCreationType", default)]
+    #[serde(rename = "DefinitionCreationType")]
     pub definition_creation_type: crate::common::DefinitionCreationType,
-    #[serde(rename = "UsageTag", default)]
+    #[serde(rename = "UsageTag")]
     pub usage_tag: crate::common::UsageTag,
-    #[serde(rename = "InvalidMergeActionType", default)]
+    #[serde(rename = "InvalidMergeActionType")]
     pub invalid_merge_action_type: crate::metadata::objects::InvalidMergeActionType,
-    #[serde(rename = "MappingAlertType", default)]
+    #[serde(rename = "MappingAlertType")]
     pub mapping_alert_type: crate::metadata::objects::MappingAlertType,
-    #[serde(rename = "MktDataModelFieldUsageTag", default)]
+    #[serde(rename = "MktDataModelFieldUsageTag")]
     pub mkt_data_model_field_usage_tag: crate::metadata::objects::MktDataModelFieldUsageTag,
-    #[serde(rename = "SummaryOperations", default)]
+    #[serde(rename = "SummaryOperations")]
     pub summary_operations: crate::metadata::objects::SummaryOperations,
-    #[serde(rename = "FieldType", default)]
+    #[serde(rename = "FieldType")]
     pub field_type: crate::metadata::objects::FieldType,
-    #[serde(rename = "NotificationActionType", default)]
+    #[serde(rename = "NotificationActionType")]
     pub notification_action_type: crate::metadata::custommetadata::NotificationActionType,
-    #[serde(rename = "Channel", default)]
+    #[serde(rename = "Channel")]
     pub channel: crate::metadata::objects::Channel,
-    #[serde(rename = "Template", default)]
+    #[serde(rename = "Template")]
     pub template: crate::metadata::objects::Template,
-    #[serde(rename = "CustomSettingsType", default)]
+    #[serde(rename = "CustomSettingsType")]
     pub custom_settings_type: crate::metadata::objects::CustomSettingsType,
-    #[serde(rename = "DeploymentStatus", default)]
+    #[serde(rename = "DeploymentStatus")]
     pub deployment_status: crate::metadata::objects::DeploymentStatus,
-    #[serde(rename = "PlatformEventType", default)]
+    #[serde(rename = "PlatformEventType")]
     pub platform_event_type: crate::metadata::objects::PlatformEventType,
-    #[serde(rename = "SharingModel", default)]
+    #[serde(rename = "SharingModel")]
     pub sharing_model: crate::metadata::objects::SharingModel,
-    #[serde(rename = "Gender", default)]
+    #[serde(rename = "Gender")]
     pub gender: crate::metadata::objects::Gender,
-    #[serde(rename = "PlatformEventPublishBehavior", default)]
+    #[serde(rename = "PlatformEventPublishBehavior")]
     pub platform_event_publish_behavior: crate::metadata::objects::PlatformEventPublishBehavior,
-    #[serde(rename = "StartsWith", default)]
+    #[serde(rename = "StartsWith")]
     pub starts_with: crate::metadata::objects::StartsWith,
-    #[serde(rename = "SetupObjectVisibility", default)]
+    #[serde(rename = "SetupObjectVisibility")]
     pub setup_object_visibility: crate::metadata::objects::SetupObjectVisibility,
-    #[serde(rename = "WebLinkAvailability", default)]
+    #[serde(rename = "WebLinkAvailability")]
     pub web_link_availability: crate::common::WebLinkAvailability,
-    #[serde(rename = "WebLinkDisplayType", default)]
+    #[serde(rename = "WebLinkDisplayType")]
     pub web_link_display_type: crate::common::WebLinkDisplayType,
-    #[serde(rename = "Encoding", default)]
+    #[serde(rename = "Encoding")]
     pub encoding: crate::common::Encoding,
-    #[serde(rename = "WebLinkType", default)]
+    #[serde(rename = "WebLinkType")]
     pub web_link_type: crate::common::WebLinkType,
-    #[serde(rename = "WebLinkWindowType", default)]
+    #[serde(rename = "WebLinkWindowType")]
     pub web_link_window_type: crate::common::WebLinkWindowType,
-    #[serde(rename = "WebLinkPosition", default)]
+    #[serde(rename = "WebLinkPosition")]
     pub web_link_position: crate::common::WebLinkPosition,
-    #[serde(rename = "Article", default)]
+    #[serde(rename = "Article")]
     pub article: crate::metadata::objects::Article,
-    #[serde(rename = "CaseType", default)]
+    #[serde(rename = "CaseType")]
     pub case_type: crate::metadata::objects::CaseType,
-    #[serde(rename = "Possessive", default)]
+    #[serde(rename = "Possessive")]
     pub possessive: crate::metadata::objects::Possessive,
-    #[serde(rename = "SiteClickjackProtectionLevel", default)]
+    #[serde(rename = "SiteClickjackProtectionLevel")]
     pub site_clickjack_protection_level: crate::metadata::experience::SiteClickjackProtectionLevel,
-    #[serde(rename = "SiteRedirect", default)]
+    #[serde(rename = "SiteRedirect")]
     pub site_redirect: crate::metadata::experience::SiteRedirect,
-    #[serde(rename = "SiteType", default)]
+    #[serde(rename = "SiteType")]
     pub site_type: crate::common::SiteType,
-    #[serde(rename = "ChartBackgroundDirection", default)]
+    #[serde(rename = "ChartBackgroundDirection")]
     pub chart_background_direction: crate::metadata::reports::ChartBackgroundDirection,
-    #[serde(rename = "ChartTheme", default)]
+    #[serde(rename = "ChartTheme")]
     pub chart_theme: crate::metadata::reports::ChartTheme,
-    #[serde(rename = "ChartColorPalettes", default)]
+    #[serde(rename = "ChartColorPalettes")]
     pub chart_color_palettes: crate::metadata::reports::ChartColorPalettes,
-    #[serde(rename = "DashboardFilterOperation", default)]
+    #[serde(rename = "DashboardFilterOperation")]
     pub dashboard_filter_operation: crate::metadata::reports::DashboardFilterOperation,
-    #[serde(rename = "ChartRangeType", default)]
+    #[serde(rename = "ChartRangeType")]
     pub chart_range_type: crate::metadata::reports::ChartRangeType,
-    #[serde(rename = "ChartAxis", default)]
+    #[serde(rename = "ChartAxis")]
     pub chart_axis: crate::metadata::reports::ChartAxis,
-    #[serde(rename = "DashboardComponentType", default)]
+    #[serde(rename = "DashboardComponentType")]
     pub dashboard_component_type: crate::metadata::reports::DashboardComponentType,
     #[serde(rename = "Fit", default)]
     pub fit: String,
@@ -580,175 +580,175 @@ pub struct ApiSchemaTypes {
     pub horizontal_alignment: String,
     #[serde(rename = "VerticalAlignment", default)]
     pub vertical_alignment: String,
-    #[serde(rename = "DashboardComponentFilter", default)]
+    #[serde(rename = "DashboardComponentFilter")]
     pub dashboard_component_filter: crate::metadata::reports::DashboardComponentFilter,
-    #[serde(rename = "ChartUnits", default)]
+    #[serde(rename = "ChartUnits")]
     pub chart_units: crate::metadata::reports::ChartUnits,
     #[serde(rename = "DashboardComponentColumnType", default)]
     pub dashboard_component_column_type: String,
-    #[serde(rename = "ChartLegendPosition", default)]
+    #[serde(rename = "ChartLegendPosition")]
     pub chart_legend_position: crate::metadata::reports::ChartLegendPosition,
-    #[serde(rename = "DashboardType", default)]
+    #[serde(rename = "DashboardType")]
     pub dashboard_type: crate::metadata::reports::DashboardType,
-    #[serde(rename = "DashboardComponentSize", default)]
+    #[serde(rename = "DashboardComponentSize")]
     pub dashboard_component_size: crate::metadata::reports::DashboardComponentSize,
-    #[serde(rename = "CalculatedInsightCreationType", default)]
+    #[serde(rename = "CalculatedInsightCreationType")]
     pub calculated_insight_creation_type: crate::common::CalculatedInsightCreationType,
-    #[serde(rename = "CalculatedInsightDefinitionType", default)]
+    #[serde(rename = "CalculatedInsightDefinitionType")]
     pub calculated_insight_definition_type: crate::metadata::datacloud::CalculatedInsightDefinitionType,
-    #[serde(rename = "DataConnectorCapability", default)]
+    #[serde(rename = "DataConnectorCapability")]
     pub data_connector_capability: crate::metadata::datacloud::DataConnectorCapability,
-    #[serde(rename = "DataConnectorDataType", default)]
+    #[serde(rename = "DataConnectorDataType")]
     pub data_connector_data_type: crate::metadata::datacloud::DataConnectorDataType,
-    #[serde(rename = "TranslationAspect", default)]
+    #[serde(rename = "TranslationAspect")]
     pub translation_aspect: crate::metadata::datacloud::TranslationAspect,
-    #[serde(rename = "DataConnectorFeature", default)]
+    #[serde(rename = "DataConnectorFeature")]
     pub data_connector_feature: crate::metadata::datacloud::DataConnectorFeature,
-    #[serde(rename = "DataConnectorReleaseLevel", default)]
+    #[serde(rename = "DataConnectorReleaseLevel")]
     pub data_connector_release_level: crate::metadata::datacloud::DataConnectorReleaseLevel,
     #[serde(rename = "CleanResponseCacheType", default)]
     pub clean_response_cache_type: String,
-    #[serde(rename = "DMItemFilterDataType", default)]
+    #[serde(rename = "DMItemFilterDataType")]
     pub dm_item_filter_data_type: crate::metadata::interactionplatformpilot::DMItemFilterDataType,
-    #[serde(rename = "DMItemFilterOperator", default)]
+    #[serde(rename = "DMItemFilterOperator")]
     pub dm_item_filter_operator: crate::metadata::interactionplatformpilot::DMItemFilterOperator,
-    #[serde(rename = "DataMapperInputType", default)]
+    #[serde(rename = "DataMapperInputType")]
     pub data_mapper_input_type: crate::metadata::interactionplatformpilot::DataMapperInputType,
-    #[serde(rename = "DataMapperOutputType", default)]
+    #[serde(rename = "DataMapperOutputType")]
     pub data_mapper_output_type: crate::metadata::interactionplatformpilot::DataMapperOutputType,
-    #[serde(rename = "DataMapperType", default)]
+    #[serde(rename = "DataMapperType")]
     pub data_mapper_type: crate::metadata::interactionplatformpilot::DataMapperType,
-    #[serde(rename = "DataMaskLocale", default)]
+    #[serde(rename = "DataMaskLocale")]
     pub data_mask_locale: crate::metadata::datamaskuser::DataMaskLocale,
-    #[serde(rename = "DataMaskPolicyType", default)]
+    #[serde(rename = "DataMaskPolicyType")]
     pub data_mask_policy_type: crate::metadata::datamaskuser::DataMaskPolicyType,
-    #[serde(rename = "DataMaskRunFrequency", default)]
+    #[serde(rename = "DataMaskRunFrequency")]
     pub data_mask_run_frequency: crate::metadata::datamaskuser::DataMaskRunFrequency,
-    #[serde(rename = "AccelerationEnabled", default)]
+    #[serde(rename = "AccelerationEnabled")]
     pub acceleration_enabled: crate::metadata::datacloud::AccelerationEnabled,
-    #[serde(rename = "DataObjectType", default)]
+    #[serde(rename = "DataObjectType")]
     pub data_object_type: crate::metadata::datacloud::DataObjectType,
-    #[serde(rename = "StorageType", default)]
+    #[serde(rename = "StorageType")]
     pub storage_type: crate::metadata::datacloud::StorageType,
-    #[serde(rename = "DataImportDataExtractMethods", default)]
+    #[serde(rename = "DataImportDataExtractMethods")]
     pub data_import_data_extract_methods: crate::metadata::datacloud::DataImportDataExtractMethods,
-    #[serde(rename = "FullRefreshIntervalDays", default)]
+    #[serde(rename = "FullRefreshIntervalDays")]
     pub full_refresh_interval_days: crate::metadata::datacloud::FullRefreshIntervalDays,
-    #[serde(rename = "DataImportRefreshFrequency", default)]
+    #[serde(rename = "DataImportRefreshFrequency")]
     pub data_import_refresh_frequency: crate::metadata::datacloud::DataImportRefreshFrequency,
-    #[serde(rename = "DataImportRefreshMode", default)]
+    #[serde(rename = "DataImportRefreshMode")]
     pub data_import_refresh_mode: crate::metadata::datacloud::DataImportRefreshMode,
-    #[serde(rename = "StreamType", default)]
+    #[serde(rename = "StreamType")]
     pub stream_type: crate::metadata::datacloud::StreamType,
-    #[serde(rename = "StreamingAppDataConnectorType", default)]
+    #[serde(rename = "StreamingAppDataConnectorType")]
     pub streaming_app_data_connector_type: crate::metadata::datacloud::StreamingAppDataConnectorType,
-    #[serde(rename = "ApexLogLevel", default)]
+    #[serde(rename = "ApexLogLevel")]
     pub apex_log_level: crate::metadata::apex::ApexLogLevel,
-    #[serde(rename = "PipelineInspectionMetric", default)]
+    #[serde(rename = "PipelineInspectionMetric")]
     pub pipeline_inspection_metric: crate::metadata::mediaanalytics::PipelineInspectionMetric,
-    #[serde(rename = "VirtualVisitComprehendServiceType", default)]
+    #[serde(rename = "VirtualVisitComprehendServiceType")]
     pub virtual_visit_comprehend_service_type: crate::metadata::einsteindocreader::VirtualVisitComprehendServiceType,
-    #[serde(rename = "VirtualVisitUsageType", default)]
+    #[serde(rename = "VirtualVisitUsageType")]
     pub virtual_visit_usage_type: crate::metadata::einsteindocreader::VirtualVisitUsageType,
-    #[serde(rename = "VirtualVisitVisitRegion", default)]
+    #[serde(rename = "VirtualVisitVisitRegion")]
     pub virtual_visit_visit_region: crate::metadata::einsteindocreader::VirtualVisitVisitRegion,
-    #[serde(rename = "MobileSecurityMobilePlatform", default)]
+    #[serde(rename = "MobileSecurityMobilePlatform")]
     pub mobile_security_mobile_platform: crate::metadata::mobilesecurity::MobileSecurityMobilePlatform,
-    #[serde(rename = "MobileSecurityPolicyRuleValueType", default)]
+    #[serde(rename = "MobileSecurityPolicyRuleValueType")]
     pub mobile_security_policy_rule_value_type: crate::metadata::mobilesecurity::MobileSecurityPolicyRuleValueType,
-    #[serde(rename = "MobileSecurityPolicySeverityLevel", default)]
+    #[serde(rename = "MobileSecurityPolicySeverityLevel")]
     pub mobile_security_policy_severity_level: crate::metadata::mobilesecurity::MobileSecurityPolicySeverityLevel,
-    #[serde(rename = "MobileSecurityPolicyType", default)]
+    #[serde(rename = "MobileSecurityPolicyType")]
     pub mobile_security_policy_type: crate::metadata::mobilesecurity::MobileSecurityPolicyType,
-    #[serde(rename = "LearningAchievementType", default)]
+    #[serde(rename = "LearningAchievementType")]
     pub learning_achievement_type: crate::metadata::educationcloud::LearningAchievementType,
-    #[serde(rename = "RecordAlertDataSourceType", default)]
+    #[serde(rename = "RecordAlertDataSourceType")]
     pub record_alert_data_source_type: crate::metadata::associationengine::RecordAlertDataSourceType,
     #[serde(rename = "ServicePlanSourceType", default)]
     pub service_plan_source_type: String,
-    #[serde(rename = "ExtensionPointName", default)]
+    #[serde(rename = "ExtensionPointName")]
     pub extension_point_name: crate::metadata::highscaleorders::ExtensionPointName,
-    #[serde(rename = "RegistryProviderType", default)]
+    #[serde(rename = "RegistryProviderType")]
     pub registry_provider_type: crate::metadata::highscaleorders::RegistryProviderType,
-    #[serde(rename = "CustomFieldDisplayType", default)]
+    #[serde(rename = "CustomFieldDisplayType")]
     pub custom_field_display_type: crate::metadata::b2ccommercegmv::CustomFieldDisplayType,
-    #[serde(rename = "SupportedChannel", default)]
+    #[serde(rename = "SupportedChannel")]
     pub supported_channel: crate::metadata::commercebuyermessaging::SupportedChannel,
-    #[serde(rename = "MappingBehaviorType", default)]
+    #[serde(rename = "MappingBehaviorType")]
     pub mapping_behavior_type: crate::metadata::accountingsubledgergrowthedition::MappingBehaviorType,
-    #[serde(rename = "RRADJctObjFilterLogic", default)]
+    #[serde(rename = "RRADJctObjFilterLogic")]
     pub rrad_jct_obj_filter_logic: crate::metadata::accesspropagation::RRADJctObjFilterLogic,
-    #[serde(rename = "RelatedRecordAccessDefShareTo", default)]
+    #[serde(rename = "RelatedRecordAccessDefShareTo")]
     pub related_record_access_def_share_to: crate::metadata::accesspropagation::RelatedRecordAccessDefShareTo,
-    #[serde(rename = "RRADSourceObjFilterLogic", default)]
+    #[serde(rename = "RRADSourceObjFilterLogic")]
     pub rrad_source_obj_filter_logic: crate::metadata::accesspropagation::RRADSourceObjFilterLogic,
-    #[serde(rename = "RelatedRecordAccessDefStatus", default)]
+    #[serde(rename = "RelatedRecordAccessDefStatus")]
     pub related_record_access_def_status: crate::metadata::accesspropagation::RelatedRecordAccessDefStatus,
-    #[serde(rename = "RRADTargetObjFilterLogic", default)]
+    #[serde(rename = "RRADTargetObjFilterLogic")]
     pub rrad_target_obj_filter_logic: crate::metadata::accesspropagation::RRADTargetObjFilterLogic,
-    #[serde(rename = "RRAFObjectType", default)]
+    #[serde(rename = "RRAFObjectType")]
     pub rraf_object_type: crate::metadata::accesspropagation::RRAFObjectType,
-    #[serde(rename = "RRAFOperator", default)]
+    #[serde(rename = "RRAFOperator")]
     pub rraf_operator: crate::metadata::accesspropagation::RRAFOperator,
-    #[serde(rename = "ObjectAccessLevel", default)]
+    #[serde(rename = "ObjectAccessLevel")]
     pub object_access_level: crate::metadata::accesspropagation::ObjectAccessLevel,
-    #[serde(rename = "MobileSecurityCertPinType", default)]
+    #[serde(rename = "MobileSecurityCertPinType")]
     pub mobile_security_cert_pin_type: crate::metadata::mobilesecurity::MobileSecurityCertPinType,
-    #[serde(rename = "ActionableListSourceType", default)]
+    #[serde(rename = "ActionableListSourceType")]
     pub actionable_list_source_type: crate::metadata::consentbannersettings::ActionableListSourceType,
-    #[serde(rename = "ActionableListType", default)]
+    #[serde(rename = "ActionableListType")]
     pub actionable_list_type: crate::metadata::consentbannersettings::ActionableListType,
-    #[serde(rename = "DatasetColumnDataType", default)]
+    #[serde(rename = "DatasetColumnDataType")]
     pub dataset_column_data_type: crate::metadata::consentbannersettings::DatasetColumnDataType,
-    #[serde(rename = "DatatableDataType", default)]
+    #[serde(rename = "DatatableDataType")]
     pub datatable_data_type: crate::metadata::consentbannersettings::DatatableDataType,
-    #[serde(rename = "ProviderSearchObjectMapping", default)]
+    #[serde(rename = "ProviderSearchObjectMapping")]
     pub provider_search_object_mapping: crate::metadata::genaiassessmentquestions::ProviderSearchObjectMapping,
-    #[serde(rename = "SourceSystemFieldRole", default)]
+    #[serde(rename = "SourceSystemFieldRole")]
     pub source_system_field_role: crate::metadata::genaiassessmentquestions::SourceSystemFieldRole,
-    #[serde(rename = "CareLimitTypeMetricType", default)]
+    #[serde(rename = "CareLimitTypeMetricType")]
     pub care_limit_type_metric_type: crate::metadata::genaiassessmentquestions::CareLimitTypeMetricType,
-    #[serde(rename = "AssessmentConfigurationOption", default)]
+    #[serde(rename = "AssessmentConfigurationOption")]
     pub assessment_configuration_option: crate::metadata::assessments::AssessmentConfigurationOption,
-    #[serde(rename = "AssessmentType", default)]
+    #[serde(rename = "AssessmentType")]
     pub assessment_type: crate::metadata::assessments::AssessmentType,
-    #[serde(rename = "CareProviderAfflType", default)]
+    #[serde(rename = "CareProviderAfflType")]
     pub care_provider_affl_type: crate::metadata::genaiassessmentquestions::CareProviderAfflType,
-    #[serde(rename = "AssociationType", default)]
+    #[serde(rename = "AssociationType")]
     pub association_type: crate::metadata::actionableeventorchestration::AssociationType,
-    #[serde(rename = "AssociationEventType", default)]
+    #[serde(rename = "AssociationEventType")]
     pub association_event_type: crate::metadata::actionableeventorchestration::AssociationEventType,
-    #[serde(rename = "AssociationStatusType", default)]
+    #[serde(rename = "AssociationStatusType")]
     pub association_status_type: crate::metadata::actionableeventorchestration::AssociationStatusType,
     #[serde(rename = "DelegateAccessDataSetUsageType", default)]
     pub delegate_access_data_set_usage_type: String,
-    #[serde(rename = "DelegateAccessDefStatus", default)]
+    #[serde(rename = "DelegateAccessDefStatus")]
     pub delegate_access_def_status: crate::metadata::educationcloud::DelegateAccessDefStatus,
-    #[serde(rename = "DelegateAccsDataSetObjAccessLevel", default)]
+    #[serde(rename = "DelegateAccsDataSetObjAccessLevel")]
     pub delegate_accs_data_set_obj_access_level: crate::metadata::educationcloud::DelegateAccsDataSetObjAccessLevel,
-    #[serde(rename = "DelegateAccsDataSetObjFieldType", default)]
+    #[serde(rename = "DelegateAccsDataSetObjFieldType")]
     pub delegate_accs_data_set_obj_field_type: crate::metadata::educationcloud::DelegateAccsDataSetObjFieldType,
-    #[serde(rename = "DgtAssetMgmtPrvdLghtCpntType", default)]
+    #[serde(rename = "DgtAssetMgmtPrvdLghtCpntType")]
     pub dgt_asset_mgmt_prvd_lght_cpnt_type: crate::metadata::digitalassetmanagement::DgtAssetMgmtPrvdLghtCpntType,
-    #[serde(rename = "ManagedContentSpaceModuleStatusEnum", default)]
+    #[serde(rename = "ManagedContentSpaceModuleStatusEnum")]
     pub managed_content_space_module_status_enum: crate::metadata::digitalexperience::ManagedContentSpaceModuleStatusEnum,
-    #[serde(rename = "ApexCodeUnitStatus", default)]
+    #[serde(rename = "ApexCodeUnitStatus")]
     pub apex_code_unit_status: crate::metadata::apex::ApexCodeUnitStatus,
-    #[serde(rename = "ContentAssetFormat", default)]
+    #[serde(rename = "ContentAssetFormat")]
     pub content_asset_format: crate::metadata::documents::ContentAssetFormat,
-    #[serde(rename = "ContentAssetAccess", default)]
+    #[serde(rename = "ContentAssetAccess")]
     pub content_asset_access: crate::metadata::documents::ContentAssetAccess,
-    #[serde(rename = "DiscoveryAlgorithmType", default)]
+    #[serde(rename = "DiscoveryAlgorithmType")]
     pub discovery_algorithm_type: crate::metadata::cganalytics::DiscoveryAlgorithmType,
-    #[serde(rename = "DiscoveryModelFieldType", default)]
+    #[serde(rename = "DiscoveryModelFieldType")]
     pub discovery_model_field_type: crate::metadata::cganalytics::DiscoveryModelFieldType,
-    #[serde(rename = "DiscoveryModelRuntimeType", default)]
+    #[serde(rename = "DiscoveryModelRuntimeType")]
     pub discovery_model_runtime_type: crate::metadata::cganalytics::DiscoveryModelRuntimeType,
-    #[serde(rename = "DiscoveryPredictionType", default)]
+    #[serde(rename = "DiscoveryPredictionType")]
     pub discovery_prediction_type: crate::metadata::cganalytics::DiscoveryPredictionType,
-    #[serde(rename = "DiscoveryModelSourceType", default)]
+    #[serde(rename = "DiscoveryModelSourceType")]
     pub discovery_model_source_type: crate::metadata::cganalytics::DiscoveryModelSourceType,
-    #[serde(rename = "DiscoveryAIModelStatus", default)]
+    #[serde(rename = "DiscoveryAIModelStatus")]
     pub discovery_ai_model_status: crate::metadata::cganalytics::DiscoveryAIModelStatus,
     #[serde(rename = "DiscoveryAIModelTransformationType", default)]
     pub discovery_ai_model_transformation_type: String,
@@ -760,909 +760,909 @@ pub struct ApiSchemaTypes {
     pub discovery_story_outcome_type: String,
     #[serde(rename = "DiscoveryStorySourceType", default)]
     pub discovery_story_source_type: String,
-    #[serde(rename = "EmailTemplateStyle", default)]
+    #[serde(rename = "EmailTemplateStyle")]
     pub email_template_style: crate::metadata::email::EmailTemplateStyle,
-    #[serde(rename = "EmailTemplateType", default)]
+    #[serde(rename = "EmailTemplateType")]
     pub email_template_type: crate::metadata::email::EmailTemplateType,
-    #[serde(rename = "EmailTemplateUiType", default)]
+    #[serde(rename = "EmailTemplateUiType")]
     pub email_template_ui_type: crate::metadata::email::EmailTemplateUiType,
-    #[serde(rename = "SControlContentSource", default)]
+    #[serde(rename = "SControlContentSource")]
     pub s_control_content_source: crate::metadata::apex::SControlContentSource,
-    #[serde(rename = "StaticResourceCacheControl", default)]
+    #[serde(rename = "StaticResourceCacheControl")]
     pub static_resource_cache_control: crate::metadata::apex::StaticResourceCacheControl,
-    #[serde(rename = "DiscoveryFieldMapSourceType", default)]
+    #[serde(rename = "DiscoveryFieldMapSourceType")]
     pub discovery_field_map_source_type: crate::metadata::cganalytics::DiscoveryFieldMapSourceType,
-    #[serde(rename = "DiscoveryFilterOperator", default)]
+    #[serde(rename = "DiscoveryFilterOperator")]
     pub discovery_filter_operator: crate::metadata::cganalytics::DiscoveryFilterOperator,
-    #[serde(rename = "DiscoveryFilterFieldType", default)]
+    #[serde(rename = "DiscoveryFilterFieldType")]
     pub discovery_filter_field_type: crate::metadata::cganalytics::DiscoveryFilterFieldType,
-    #[serde(rename = "DiscoveryFilterValueType", default)]
+    #[serde(rename = "DiscoveryFilterValueType")]
     pub discovery_filter_value_type: crate::metadata::cganalytics::DiscoveryFilterValueType,
-    #[serde(rename = "DiscoveryOutcomeGoal", default)]
+    #[serde(rename = "DiscoveryOutcomeGoal")]
     pub discovery_outcome_goal: crate::metadata::cganalytics::DiscoveryOutcomeGoal,
-    #[serde(rename = "DiscoveryPushbackType", default)]
+    #[serde(rename = "DiscoveryPushbackType")]
     pub discovery_pushback_type: crate::metadata::cganalytics::DiscoveryPushbackType,
-    #[serde(rename = "DocProcDefinitionVerStatus", default)]
+    #[serde(rename = "DocProcDefinitionVerStatus")]
     pub doc_proc_definition_ver_status: crate::metadata::documents::DocProcDefinitionVerStatus,
-    #[serde(rename = "DocProcDefinitionType", default)]
+    #[serde(rename = "DocProcDefinitionType")]
     pub doc_proc_definition_type: crate::metadata::documents::DocProcDefinitionType,
-    #[serde(rename = "DocExtractReqStepType", default)]
+    #[serde(rename = "DocExtractReqStepType")]
     pub doc_extract_req_step_type: crate::metadata::agentforceforhealthcloudaddon::DocExtractReqStepType,
-    #[serde(rename = "DocExtractDefFldrType", default)]
+    #[serde(rename = "DocExtractDefFldrType")]
     pub doc_extract_def_fldr_type: crate::metadata::agentforceforhealthcloudaddon::DocExtractDefFldrType,
-    #[serde(rename = "DocumentExtractionDefStatus", default)]
+    #[serde(rename = "DocumentExtractionDefStatus")]
     pub document_extraction_def_status: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefStatus,
-    #[serde(rename = "DocumentExtractionDefType", default)]
+    #[serde(rename = "DocumentExtractionDefType")]
     pub document_extraction_def_type: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefType,
-    #[serde(rename = "DupeActionType", default)]
+    #[serde(rename = "DupeActionType")]
     pub dupe_action_type: crate::metadata::automation::DupeActionType,
-    #[serde(rename = "DupeSecurityOptionType", default)]
+    #[serde(rename = "DupeSecurityOptionType")]
     pub dupe_security_option_type: crate::metadata::automation::DupeSecurityOptionType,
-    #[serde(rename = "DynamicUiCardDatasourceType", default)]
+    #[serde(rename = "DynamicUiCardDatasourceType")]
     pub dynamic_ui_card_datasource_type: crate::metadata::uiconfig::DynamicUiCardDatasourceType,
-    #[serde(rename = "DynamicUiCardBaseElementType", default)]
+    #[serde(rename = "DynamicUiCardBaseElementType")]
     pub dynamic_ui_card_base_element_type: crate::metadata::uiconfig::DynamicUiCardBaseElementType,
-    #[serde(rename = "DynamicUiCardActionType", default)]
+    #[serde(rename = "DynamicUiCardActionType")]
     pub dynamic_ui_card_action_type: crate::metadata::uiconfig::DynamicUiCardActionType,
-    #[serde(rename = "DynamicUiCardActionOpenIn", default)]
+    #[serde(rename = "DynamicUiCardActionOpenIn")]
     pub dynamic_ui_card_action_open_in: crate::metadata::uiconfig::DynamicUiCardActionOpenIn,
-    #[serde(rename = "DynamicUiCardEventType", default)]
+    #[serde(rename = "DynamicUiCardEventType")]
     pub dynamic_ui_card_event_type: crate::metadata::uiconfig::DynamicUiCardEventType,
-    #[serde(rename = "DynamicUiCardTargetType", default)]
+    #[serde(rename = "DynamicUiCardTargetType")]
     pub dynamic_ui_card_target_type: crate::metadata::uiconfig::DynamicUiCardTargetType,
-    #[serde(rename = "DynamicUiCardSelectableMode", default)]
+    #[serde(rename = "DynamicUiCardSelectableMode")]
     pub dynamic_ui_card_selectable_mode: crate::metadata::uiconfig::DynamicUiCardSelectableMode,
-    #[serde(rename = "DynamicUiCardType", default)]
+    #[serde(rename = "DynamicUiCardType")]
     pub dynamic_ui_card_type: crate::metadata::uiconfig::DynamicUiCardType,
-    #[serde(rename = "EmailServicesAttOptions", default)]
+    #[serde(rename = "EmailServicesAttOptions")]
     pub email_services_att_options: crate::metadata::email::EmailServicesAttOptions,
-    #[serde(rename = "EmailServicesErrorAction", default)]
+    #[serde(rename = "EmailServicesErrorAction")]
     pub email_services_error_action: crate::metadata::email::EmailServicesErrorAction,
-    #[serde(rename = "EmbeddedServiceAuthMethod", default)]
+    #[serde(rename = "EmbeddedServiceAuthMethod")]
     pub embedded_service_auth_method: crate::metadata::servicecloud::EmbeddedServiceAuthMethod,
-    #[serde(rename = "EmbeddedServiceClientVersion", default)]
+    #[serde(rename = "EmbeddedServiceClientVersion")]
     pub embedded_service_client_version: crate::metadata::servicecloud::EmbeddedServiceClientVersion,
-    #[serde(rename = "EmbeddedServiceDeploymentFeature", default)]
+    #[serde(rename = "EmbeddedServiceDeploymentFeature")]
     pub embedded_service_deployment_feature: crate::metadata::servicecloud::EmbeddedServiceDeploymentFeature,
-    #[serde(rename = "EmbeddedServiceDeploymentType", default)]
+    #[serde(rename = "EmbeddedServiceDeploymentType")]
     pub embedded_service_deployment_type: crate::metadata::servicecloud::EmbeddedServiceDeploymentType,
-    #[serde(rename = "EmbeddedServiceComponentBundleType", default)]
+    #[serde(rename = "EmbeddedServiceComponentBundleType")]
     pub embedded_service_component_bundle_type: crate::metadata::servicecloud::EmbeddedServiceComponentBundleType,
-    #[serde(rename = "EmbeddedServiceCustomComponentType", default)]
+    #[serde(rename = "EmbeddedServiceCustomComponentType")]
     pub embedded_service_custom_component_type: crate::metadata::servicecloud::EmbeddedServiceCustomComponentType,
-    #[serde(rename = "EmbeddedServiceResourceType", default)]
+    #[serde(rename = "EmbeddedServiceResourceType")]
     pub embedded_service_resource_type: crate::common::EmbeddedServiceResourceType,
-    #[serde(rename = "EmbeddedServiceFlowType", default)]
+    #[serde(rename = "EmbeddedServiceFlowType")]
     pub embedded_service_flow_type: crate::metadata::servicecloud::EmbeddedServiceFlowType,
-    #[serde(rename = "EmbeddedServiceFormDisplayContext", default)]
+    #[serde(rename = "EmbeddedServiceFormDisplayContext")]
     pub embedded_service_form_display_context: crate::metadata::servicecloud::EmbeddedServiceFormDisplayContext,
-    #[serde(rename = "EmbeddedServiceFormFieldType", default)]
+    #[serde(rename = "EmbeddedServiceFormFieldType")]
     pub embedded_service_form_field_type: crate::metadata::servicecloud::EmbeddedServiceFormFieldType,
-    #[serde(rename = "MessagingChannelParameterType", default)]
+    #[serde(rename = "MessagingChannelParameterType")]
     pub messaging_channel_parameter_type: crate::metadata::servicecloud::MessagingChannelParameterType,
-    #[serde(rename = "EmbeddedServiceFormType", default)]
+    #[serde(rename = "EmbeddedServiceFormType")]
     pub embedded_service_form_type: crate::metadata::servicecloud::EmbeddedServiceFormType,
-    #[serde(rename = "EmbeddedServiceLayoutType", default)]
+    #[serde(rename = "EmbeddedServiceLayoutType")]
     pub embedded_service_layout_type: crate::metadata::servicecloud::EmbeddedServiceLayoutType,
-    #[serde(rename = "EswInvitationConditionResource", default)]
+    #[serde(rename = "EswInvitationConditionResource")]
     pub esw_invitation_condition_resource: crate::metadata::servicecloud::EswInvitationConditionResource,
-    #[serde(rename = "EswInvitationConditionOperator", default)]
+    #[serde(rename = "EswInvitationConditionOperator")]
     pub esw_invitation_condition_operator: crate::metadata::servicecloud::EswInvitationConditionOperator,
-    #[serde(rename = "EmbeddedServiceQuickActionType", default)]
+    #[serde(rename = "EmbeddedServiceQuickActionType")]
     pub embedded_service_quick_action_type: crate::metadata::liveagent::EmbeddedServiceQuickActionType,
-    #[serde(rename = "EmbeddedServiceFontSize", default)]
+    #[serde(rename = "EmbeddedServiceFontSize")]
     pub embedded_service_font_size: crate::metadata::liveagent::EmbeddedServiceFontSize,
-    #[serde(rename = "EmbeddedServiceScenario", default)]
+    #[serde(rename = "EmbeddedServiceScenario")]
     pub embedded_service_scenario: crate::metadata::liveagent::EmbeddedServiceScenario,
-    #[serde(rename = "EmbeddedServiceChannelType", default)]
+    #[serde(rename = "EmbeddedServiceChannelType")]
     pub embedded_service_channel_type: crate::settings::org_settings::EmbeddedServiceChannelType,
-    #[serde(rename = "EmployeeUseCaseMethod", default)]
+    #[serde(rename = "EmployeeUseCaseMethod")]
     pub employee_use_case_method: crate::metadata::invocable::EmployeeUseCaseMethod,
-    #[serde(rename = "EmployeeUseCaseStatus", default)]
+    #[serde(rename = "EmployeeUseCaseStatus")]
     pub employee_use_case_status: crate::metadata::invocable::EmployeeUseCaseStatus,
-    #[serde(rename = "MilestoneTimeUnits", default)]
+    #[serde(rename = "MilestoneTimeUnits")]
     pub milestone_time_units: crate::metadata::servicecloud::MilestoneTimeUnits,
-    #[serde(rename = "EventRelayAdminState", default)]
+    #[serde(rename = "EventRelayAdminState")]
     pub event_relay_admin_state: crate::metadata::integration::EventRelayAdminState,
-    #[serde(rename = "EventRelayUsageType", default)]
+    #[serde(rename = "EventRelayUsageType")]
     pub event_relay_usage_type: crate::metadata::integration::EventRelayUsageType,
-    #[serde(rename = "ExperienceContainerType", default)]
+    #[serde(rename = "ExperienceContainerType")]
     pub experience_container_type: crate::metadata::experience::ExperienceContainerType,
-    #[serde(rename = "BotProvider", default)]
+    #[serde(rename = "BotProvider")]
     pub bot_provider: crate::metadata::messaging::BotProvider,
-    #[serde(rename = "ChannelMode", default)]
+    #[serde(rename = "ChannelMode")]
     pub channel_mode: crate::metadata::messaging::ChannelMode,
-    #[serde(rename = "ExternalBotType", default)]
+    #[serde(rename = "ExternalBotType")]
     pub external_bot_type: crate::metadata::messaging::ExternalBotType,
-    #[serde(rename = "ExtConvParticipantIntegDefStatus", default)]
+    #[serde(rename = "ExtConvParticipantIntegDefStatus")]
     pub ext_conv_participant_integ_def_status: crate::metadata::messaging::ExtConvParticipantIntegDefStatus,
-    #[serde(rename = "IdentityProviderAuthFlow", default)]
+    #[serde(rename = "IdentityProviderAuthFlow")]
     pub identity_provider_auth_flow: crate::metadata::externalapps::IdentityProviderAuthFlow,
-    #[serde(rename = "IdentityProviderAuthProtocol", default)]
+    #[serde(rename = "IdentityProviderAuthProtocol")]
     pub identity_provider_auth_protocol: crate::metadata::externalapps::IdentityProviderAuthProtocol,
-    #[serde(rename = "ExtlIdentityProviderParmType", default)]
+    #[serde(rename = "ExtlIdentityProviderParmType")]
     pub extl_identity_provider_parm_type: crate::metadata::externalapps::ExtlIdentityProviderParmType,
-    #[serde(rename = "ExtlClntAppDistState", default)]
+    #[serde(rename = "ExtlClntAppDistState")]
     pub extl_clnt_app_dist_state: crate::metadata::externalapps::ExtlClntAppDistState,
-    #[serde(rename = "ExtlClntAppManagedType", default)]
+    #[serde(rename = "ExtlClntAppManagedType")]
     pub extl_clnt_app_managed_type: crate::metadata::externalapps::ExtlClntAppManagedType,
-    #[serde(rename = "AuthenticationProtocol", default)]
+    #[serde(rename = "AuthenticationProtocol")]
     pub authentication_protocol: crate::metadata::integration::AuthenticationProtocol,
-    #[serde(rename = "ExternalCredentialParamType", default)]
+    #[serde(rename = "ExternalCredentialParamType")]
     pub external_credential_param_type: crate::metadata::integration::ExternalCredentialParamType,
-    #[serde(rename = "DataConnectionStatus", default)]
+    #[serde(rename = "DataConnectionStatus")]
     pub data_connection_status: crate::common::DataConnectionStatus,
-    #[serde(rename = "DataConnectorType", default)]
+    #[serde(rename = "DataConnectorType")]
     pub data_connector_type: crate::common::DataConnectorType,
-    #[serde(rename = "AvailabilityStatus", default)]
+    #[serde(rename = "AvailabilityStatus")]
     pub availability_status: crate::metadata::externalapps::AvailabilityStatus,
-    #[serde(rename = "ExternalDataSrcDescSubtype", default)]
+    #[serde(rename = "ExternalDataSrcDescSubtype")]
     pub external_data_src_desc_subtype: crate::metadata::externalapps::ExternalDataSrcDescSubtype,
-    #[serde(rename = "ExternalDataSrcDescType", default)]
+    #[serde(rename = "ExternalDataSrcDescType")]
     pub external_data_src_desc_type: crate::metadata::externalapps::ExternalDataSrcDescType,
-    #[serde(rename = "ExternalPrincipalType", default)]
+    #[serde(rename = "ExternalPrincipalType")]
     pub external_principal_type: crate::metadata::integration::ExternalPrincipalType,
-    #[serde(rename = "ExternalDataSourceType", default)]
+    #[serde(rename = "ExternalDataSourceType")]
     pub external_data_source_type: crate::metadata::integration::ExternalDataSourceType,
-    #[serde(rename = "ExtlClntAppStartPage", default)]
+    #[serde(rename = "ExtlClntAppStartPage")]
     pub extl_clnt_app_start_page: crate::metadata::externalapps::ExtlClntAppStartPage,
-    #[serde(rename = "ScreenLockTimeout", default)]
+    #[serde(rename = "ScreenLockTimeout")]
     pub screen_lock_timeout: crate::metadata::externalapps::ScreenLockTimeout,
-    #[serde(rename = "JWTSessionTimeoutType", default)]
+    #[serde(rename = "JWTSessionTimeoutType")]
     pub jwt_session_timeout_type: crate::metadata::externalapps::JWTSessionTimeoutType,
-    #[serde(rename = "PermittedUsersPolicyType", default)]
+    #[serde(rename = "PermittedUsersPolicyType")]
     pub permitted_users_policy_type: crate::metadata::externalapps::PermittedUsersPolicyType,
-    #[serde(rename = "PolicyAction", default)]
+    #[serde(rename = "PolicyAction")]
     pub policy_action: crate::metadata::externalapps::PolicyAction,
-    #[serde(rename = "RefreshTokenPolicyType", default)]
+    #[serde(rename = "RefreshTokenPolicyType")]
     pub refresh_token_policy_type: crate::metadata::externalapps::RefreshTokenPolicyType,
-    #[serde(rename = "SessionSecurityLevel", default)]
+    #[serde(rename = "SessionSecurityLevel")]
     pub session_security_level: crate::common::SessionSecurityLevel,
-    #[serde(rename = "TlsClientAuthCertParamType", default)]
+    #[serde(rename = "TlsClientAuthCertParamType")]
     pub tls_client_auth_cert_param_type: crate::settings::org_settings::TlsClientAuthCertParamType,
-    #[serde(rename = "ApplePushEnvironmentType", default)]
+    #[serde(rename = "ApplePushEnvironmentType")]
     pub apple_push_environment_type: crate::settings::org_settings::ApplePushEnvironmentType,
-    #[serde(rename = "PushServiceType", default)]
+    #[serde(rename = "PushServiceType")]
     pub push_service_type: crate::settings::org_settings::PushServiceType,
-    #[serde(rename = "ExtlClntAppSamlEncryptType", default)]
+    #[serde(rename = "ExtlClntAppSamlEncryptType")]
     pub extl_clnt_app_saml_encrypt_type: crate::metadata::externalapps::ExtlClntAppSamlEncryptType,
-    #[serde(rename = "ExtlClntAppNameIdFormatType", default)]
+    #[serde(rename = "ExtlClntAppNameIdFormatType")]
     pub extl_clnt_app_name_id_format_type: crate::metadata::externalapps::ExtlClntAppNameIdFormatType,
-    #[serde(rename = "ExtlClntAppSamlSignAlgoType", default)]
+    #[serde(rename = "ExtlClntAppSamlSignAlgoType")]
     pub extl_clnt_app_saml_sign_algo_type: crate::metadata::externalapps::ExtlClntAppSamlSignAlgoType,
-    #[serde(rename = "ExtlClntAppSamlBindingType", default)]
+    #[serde(rename = "ExtlClntAppSamlBindingType")]
     pub extl_clnt_app_saml_binding_type: crate::metadata::externalapps::ExtlClntAppSamlBindingType,
-    #[serde(rename = "ExtlClntAppSamlSubjectType", default)]
+    #[serde(rename = "ExtlClntAppSamlSubjectType")]
     pub extl_clnt_app_saml_subject_type: crate::metadata::externalapps::ExtlClntAppSamlSubjectType,
-    #[serde(rename = "ClassificationType", default)]
+    #[serde(rename = "ClassificationType")]
     pub classification_type: crate::metadata::fieldmappings::ClassificationType,
-    #[serde(rename = "EnforcementType", default)]
+    #[serde(rename = "EnforcementType")]
     pub enforcement_type: crate::common::EnforcementType,
-    #[serde(rename = "AscAutomaticMode", default)]
+    #[serde(rename = "AscAutomaticMode")]
     pub asc_automatic_mode: crate::metadata::scheduling::AscAutomaticMode,
-    #[serde(rename = "BgGeoLocationAccuracy", default)]
+    #[serde(rename = "BgGeoLocationAccuracy")]
     pub bg_geo_location_accuracy: crate::metadata::scheduling::BgGeoLocationAccuracy,
-    #[serde(rename = "DestinationTypeForMetadata", default)]
+    #[serde(rename = "DestinationTypeForMetadata")]
     pub destination_type_for_metadata: crate::metadata::scheduling::DestinationTypeForMetadata,
-    #[serde(rename = "GeoLocationAccuracy", default)]
+    #[serde(rename = "GeoLocationAccuracy")]
     pub geo_location_accuracy: crate::metadata::scheduling::GeoLocationAccuracy,
-    #[serde(rename = "TimeIntervalSetupForMetadata", default)]
+    #[serde(rename = "TimeIntervalSetupForMetadata")]
     pub time_interval_setup_for_metadata: crate::metadata::scheduling::TimeIntervalSetupForMetadata,
-    #[serde(rename = "ApptAssistantRadiusUnit", default)]
+    #[serde(rename = "ApptAssistantRadiusUnit")]
     pub appt_assistant_radius_unit: crate::settings::org_settings::ApptAssistantRadiusUnit,
     #[serde(rename = "MappingType", default)]
     pub mapping_type: String,
-    #[serde(rename = "WorkOrderDurationSource", default)]
+    #[serde(rename = "WorkOrderDurationSource")]
     pub work_order_duration_source: crate::settings::org_settings::WorkOrderDurationSource,
-    #[serde(rename = "FieldSrcTrgtRelationshipOwner", default)]
+    #[serde(rename = "FieldSrcTrgtRelationshipOwner")]
     pub field_src_trgt_relationship_owner: crate::metadata::fieldmappings::FieldSrcTrgtRelationshipOwner,
-    #[serde(rename = "RelationshipCardinality", default)]
+    #[serde(rename = "RelationshipCardinality")]
     pub relationship_cardinality: crate::metadata::fieldmappings::RelationshipCardinality,
-    #[serde(rename = "FileDownloadBehavior", default)]
+    #[serde(rename = "FileDownloadBehavior")]
     pub file_download_behavior: crate::settings::org_settings::FileDownloadBehavior,
-    #[serde(rename = "FileType", default)]
+    #[serde(rename = "FileType")]
     pub file_type: crate::settings::org_settings::FileType,
-    #[serde(rename = "FinancialAppDomain", default)]
+    #[serde(rename = "FinancialAppDomain")]
     pub financial_app_domain: crate::metadata::financialservices::FinancialAppDomain,
-    #[serde(rename = "FinancialAppPlatformType", default)]
+    #[serde(rename = "FinancialAppPlatformType")]
     pub financial_app_platform_type: crate::metadata::financialservices::FinancialAppPlatformType,
-    #[serde(rename = "FinancialAppComponentType", default)]
+    #[serde(rename = "FinancialAppComponentType")]
     pub financial_app_component_type: crate::metadata::financialservices::FinancialAppComponentType,
-    #[serde(rename = "FinancialAppTabLevel", default)]
+    #[serde(rename = "FinancialAppTabLevel")]
     pub financial_app_tab_level: crate::metadata::financialservices::FinancialAppTabLevel,
-    #[serde(rename = "FinancialAppTabType", default)]
+    #[serde(rename = "FinancialAppTabType")]
     pub financial_app_tab_type: crate::metadata::financialservices::FinancialAppTabType,
-    #[serde(rename = "FlexcardType", default)]
+    #[serde(rename = "FlexcardType")]
     pub flexcard_type: crate::metadata::interactionplatformpilot::FlexcardType,
-    #[serde(rename = "FlexipageEventSourceTypeEnum", default)]
+    #[serde(rename = "FlexipageEventSourceTypeEnum")]
     pub flexipage_event_source_type_enum: crate::metadata::omnistudio::FlexipageEventSourceTypeEnum,
-    #[serde(rename = "FlexipageEventTargetTypeEnum", default)]
+    #[serde(rename = "FlexipageEventTargetTypeEnum")]
     pub flexipage_event_target_type_enum: crate::metadata::omnistudio::FlexipageEventTargetTypeEnum,
-    #[serde(rename = "RegionFlagStatus", default)]
+    #[serde(rename = "RegionFlagStatus")]
     pub region_flag_status: crate::metadata::omnistudio::RegionFlagStatus,
-    #[serde(rename = "ComponentInstancePropertyTypeEnum", default)]
+    #[serde(rename = "ComponentInstancePropertyTypeEnum")]
     pub component_instance_property_type_enum: crate::metadata::omnistudio::ComponentInstancePropertyTypeEnum,
-    #[serde(rename = "FlexiPageRegionMode", default)]
+    #[serde(rename = "FlexiPageRegionMode")]
     pub flexi_page_region_mode: crate::metadata::omnistudio::FlexiPageRegionMode,
-    #[serde(rename = "FlexiPageRegionType", default)]
+    #[serde(rename = "FlexiPageRegionType")]
     pub flexi_page_region_type: crate::metadata::omnistudio::FlexiPageRegionType,
-    #[serde(rename = "PlatformActionListContext", default)]
+    #[serde(rename = "PlatformActionListContext")]
     pub platform_action_list_context: crate::common::PlatformActionListContext,
-    #[serde(rename = "PlatformActionType", default)]
+    #[serde(rename = "PlatformActionType")]
     pub platform_action_type: crate::common::PlatformActionType,
-    #[serde(rename = "FlexiPageType", default)]
+    #[serde(rename = "FlexiPageType")]
     pub flexi_page_type: crate::metadata::omnistudio::FlexiPageType,
-    #[serde(rename = "FlowAccessType", default)]
+    #[serde(rename = "FlowAccessType")]
     pub flow_access_type: crate::metadata::flows::FlowAccessType,
-    #[serde(rename = "FlowComplexValueType", default)]
+    #[serde(rename = "FlowComplexValueType")]
     pub flow_complex_value_type: crate::metadata::flows::FlowComplexValueType,
-    #[serde(rename = "FlowDataType", default)]
+    #[serde(rename = "FlowDataType")]
     pub flow_data_type: crate::common::FlowDataType,
-    #[serde(rename = "FlowInputConfiguratorMode", default)]
+    #[serde(rename = "FlowInputConfiguratorMode")]
     pub flow_input_configurator_mode: crate::metadata::flows::FlowInputConfiguratorMode,
-    #[serde(rename = "InvocableActionType", default)]
+    #[serde(rename = "InvocableActionType")]
     pub invocable_action_type: crate::common::InvocableActionType,
-    #[serde(rename = "FlowTransformValueActionType", default)]
+    #[serde(rename = "FlowTransformValueActionType")]
     pub flow_transform_value_action_type: crate::metadata::flows::FlowTransformValueActionType,
-    #[serde(rename = "FlowAssignmentOperator", default)]
+    #[serde(rename = "FlowAssignmentOperator")]
     pub flow_assignment_operator: crate::metadata::flows::FlowAssignmentOperator,
-    #[serde(rename = "FlowAttributeType", default)]
+    #[serde(rename = "FlowAttributeType")]
     pub flow_attribute_type: crate::metadata::flows::FlowAttributeType,
-    #[serde(rename = "FlowComparisonOperator", default)]
+    #[serde(rename = "FlowComparisonOperator")]
     pub flow_comparison_operator: crate::metadata::flows::FlowComparisonOperator,
-    #[serde(rename = "FlowValueMappingType", default)]
+    #[serde(rename = "FlowValueMappingType")]
     pub flow_value_mapping_type: crate::metadata::flows::FlowValueMappingType,
-    #[serde(rename = "FlowRecordFilterOperator", default)]
+    #[serde(rename = "FlowRecordFilterOperator")]
     pub flow_record_filter_operator: crate::metadata::flows::FlowRecordFilterOperator,
-    #[serde(rename = "FlowStageStepAssigneeType", default)]
+    #[serde(rename = "FlowStageStepAssigneeType")]
     pub flow_stage_step_assignee_type: crate::metadata::flows::FlowStageStepAssigneeType,
-    #[serde(rename = "FlowScheduledPathOffsetUnit", default)]
+    #[serde(rename = "FlowScheduledPathOffsetUnit")]
     pub flow_scheduled_path_offset_unit: crate::metadata::flows::FlowScheduledPathOffsetUnit,
-    #[serde(rename = "FlowScheduledPathType", default)]
+    #[serde(rename = "FlowScheduledPathType")]
     pub flow_scheduled_path_type: crate::metadata::flows::FlowScheduledPathType,
-    #[serde(rename = "FlowScheduledPathTimeSource", default)]
+    #[serde(rename = "FlowScheduledPathTimeSource")]
     pub flow_scheduled_path_time_source: crate::metadata::flows::FlowScheduledPathTimeSource,
-    #[serde(rename = "FlowScreenFieldType", default)]
+    #[serde(rename = "FlowScreenFieldType")]
     pub flow_screen_field_type: crate::metadata::flows::FlowScreenFieldType,
-    #[serde(rename = "FlowScreenFieldInputsRevisited", default)]
+    #[serde(rename = "FlowScreenFieldInputsRevisited")]
     pub flow_screen_field_inputs_revisited: crate::metadata::flows::FlowScreenFieldInputsRevisited,
-    #[serde(rename = "FlowRegionContainerType", default)]
+    #[serde(rename = "FlowRegionContainerType")]
     pub flow_region_container_type: crate::metadata::flows::FlowRegionContainerType,
-    #[serde(rename = "FlowElementSubtype", default)]
+    #[serde(rename = "FlowElementSubtype")]
     pub flow_element_subtype: crate::metadata::flows::FlowElementSubtype,
-    #[serde(rename = "FlowWaitInteractionType", default)]
+    #[serde(rename = "FlowWaitInteractionType")]
     pub flow_wait_interaction_type: crate::metadata::flows::FlowWaitInteractionType,
-    #[serde(rename = "RecordTriggerType", default)]
+    #[serde(rename = "RecordTriggerType")]
     pub record_trigger_type: crate::metadata::flows::RecordTriggerType,
-    #[serde(rename = "FlowCollectionProcessorType", default)]
+    #[serde(rename = "FlowCollectionProcessorType")]
     pub flow_collection_processor_type: crate::metadata::flows::FlowCollectionProcessorType,
-    #[serde(rename = "FlowExperimentFallbackMode", default)]
+    #[serde(rename = "FlowExperimentFallbackMode")]
     pub flow_experiment_fallback_mode: crate::metadata::flows::FlowExperimentFallbackMode,
     #[serde(rename = "FlowExperimentType", default)]
     pub flow_experiment_type: String,
-    #[serde(rename = "IterationOrder", default)]
+    #[serde(rename = "IterationOrder")]
     pub iteration_order: crate::metadata::flows::IterationOrder,
-    #[serde(rename = "FlowNodeGroupType", default)]
+    #[serde(rename = "FlowNodeGroupType")]
     pub flow_node_group_type: crate::metadata::flows::FlowNodeGroupType,
-    #[serde(rename = "FlowEntryType", default)]
+    #[serde(rename = "FlowEntryType")]
     pub flow_entry_type: crate::metadata::flows::FlowEntryType,
-    #[serde(rename = "FlowRunAsUser", default)]
+    #[serde(rename = "FlowRunAsUser")]
     pub flow_run_as_user: crate::metadata::flows::FlowRunAsUser,
-    #[serde(rename = "FlowReentryMode", default)]
+    #[serde(rename = "FlowReentryMode")]
     pub flow_reentry_mode: crate::metadata::flows::FlowReentryMode,
-    #[serde(rename = "FlowStartFrequency", default)]
+    #[serde(rename = "FlowStartFrequency")]
     pub flow_start_frequency: crate::metadata::flows::FlowStartFrequency,
-    #[serde(rename = "FlowTriggerType", default)]
+    #[serde(rename = "FlowTriggerType")]
     pub flow_trigger_type: crate::metadata::flows::FlowTriggerType,
-    #[serde(rename = "FlowTransactionModel", default)]
+    #[serde(rename = "FlowTransactionModel")]
     pub flow_transaction_model: crate::metadata::flows::FlowTransactionModel,
-    #[serde(rename = "FlowActionCallTimeoutPath", default)]
+    #[serde(rename = "FlowActionCallTimeoutPath")]
     pub flow_action_call_timeout_path: crate::metadata::flows::FlowActionCallTimeoutPath,
-    #[serde(rename = "FlowEnvironment", default)]
+    #[serde(rename = "FlowEnvironment")]
     pub flow_environment: crate::metadata::flows::FlowEnvironment,
-    #[serde(rename = "FlowRunInMode", default)]
+    #[serde(rename = "FlowRunInMode")]
     pub flow_run_in_mode: crate::metadata::flows::FlowRunInMode,
-    #[serde(rename = "FlowVersionStatus", default)]
+    #[serde(rename = "FlowVersionStatus")]
     pub flow_version_status: crate::metadata::flows::FlowVersionStatus,
-    #[serde(rename = "FlowTestDataSourceType", default)]
+    #[serde(rename = "FlowTestDataSourceType")]
     pub flow_test_data_source_type: crate::metadata::flows::FlowTestDataSourceType,
-    #[serde(rename = "FlowTestParameterType", default)]
+    #[serde(rename = "FlowTestParameterType")]
     pub flow_test_parameter_type: crate::metadata::flows::FlowTestParameterType,
-    #[serde(rename = "FlowTestType", default)]
+    #[serde(rename = "FlowTestType")]
     pub flow_test_type: crate::metadata::flows::FlowTestType,
-    #[serde(rename = "FlowValueMapDefaultStrategy", default)]
+    #[serde(rename = "FlowValueMapDefaultStrategy")]
     pub flow_value_map_default_strategy: crate::metadata::flows::FlowValueMapDefaultStrategy,
-    #[serde(rename = "FlowValueMapDataType", default)]
+    #[serde(rename = "FlowValueMapDataType")]
     pub flow_value_map_data_type: crate::metadata::flows::FlowValueMapDataType,
-    #[serde(rename = "FolderAccessTypes", default)]
+    #[serde(rename = "FolderAccessTypes")]
     pub folder_access_types: crate::common::FolderAccessTypes,
-    #[serde(rename = "FolderShareAccessLevel", default)]
+    #[serde(rename = "FolderShareAccessLevel")]
     pub folder_share_access_level: crate::common::FolderShareAccessLevel,
-    #[serde(rename = "FolderSharedToType", default)]
+    #[serde(rename = "FolderSharedToType")]
     pub folder_shared_to_type: crate::common::FolderSharedToType,
-    #[serde(rename = "PublicFolderAccess", default)]
+    #[serde(rename = "PublicFolderAccess")]
     pub public_folder_access: crate::common::PublicFolderAccess,
-    #[serde(rename = "ForecastingDateType", default)]
+    #[serde(rename = "ForecastingDateType")]
     pub forecasting_date_type: crate::settings::org_settings::ForecastingDateType,
-    #[serde(rename = "PeriodTypes", default)]
+    #[serde(rename = "PeriodTypes")]
     pub period_types: crate::common::PeriodTypes,
-    #[serde(rename = "PlannerFunctionInvocableTargetType", default)]
+    #[serde(rename = "PlannerFunctionInvocableTargetType")]
     pub planner_function_invocable_target_type: crate::metadata::ai::PlannerFunctionInvocableTargetType,
-    #[serde(rename = "PlannerAttrMappingType", default)]
+    #[serde(rename = "PlannerAttrMappingType")]
     pub planner_attr_mapping_type: crate::metadata::ai::PlannerAttrMappingType,
-    #[serde(rename = "GenOpFeature", default)]
+    #[serde(rename = "GenOpFeature")]
     pub gen_op_feature: crate::metadata::serviceplanner::GenOpFeature,
-    #[serde(rename = "HealthInsExecutionType", default)]
+    #[serde(rename = "HealthInsExecutionType")]
     pub health_ins_execution_type: crate::metadata::industries::HealthInsExecutionType,
-    #[serde(rename = "HealthInsDataSyncDefnStatus", default)]
+    #[serde(rename = "HealthInsDataSyncDefnStatus")]
     pub health_ins_data_sync_defn_status: crate::metadata::industries::HealthInsDataSyncDefnStatus,
-    #[serde(rename = "HealthInsSyncMode", default)]
+    #[serde(rename = "HealthInsSyncMode")]
     pub health_ins_sync_mode: crate::metadata::industries::HealthInsSyncMode,
-    #[serde(rename = "PageComponentType", default)]
+    #[serde(rename = "PageComponentType")]
     pub page_component_type: crate::metadata::homepage::PageComponentType,
-    #[serde(rename = "PageComponentWidth", default)]
+    #[serde(rename = "PageComponentWidth")]
     pub page_component_width: crate::metadata::homepage::PageComponentWidth,
-    #[serde(rename = "IPAddressFeature", default)]
+    #[serde(rename = "IPAddressFeature")]
     pub ip_address_feature: crate::metadata::networksecurity::IPAddressFeature,
-    #[serde(rename = "IPAddressUsageScope", default)]
+    #[serde(rename = "IPAddressUsageScope")]
     pub ip_address_usage_scope: crate::metadata::networksecurity::IPAddressUsageScope,
-    #[serde(rename = "IntegrationDataObjectType", default)]
+    #[serde(rename = "IntegrationDataObjectType")]
     pub integration_data_object_type: crate::metadata::einsteinforfinancialservices::IntegrationDataObjectType,
-    #[serde(rename = "IntegrationDataProcessorType", default)]
+    #[serde(rename = "IntegrationDataProcessorType")]
     pub integration_data_processor_type: crate::metadata::einsteinforfinancialservices::IntegrationDataProcessorType,
-    #[serde(rename = "IntegrationDataStatus", default)]
+    #[serde(rename = "IntegrationDataStatus")]
     pub integration_data_status: crate::metadata::einsteinforfinancialservices::IntegrationDataStatus,
-    #[serde(rename = "IdentityVerificationDataSourceType", default)]
+    #[serde(rename = "IdentityVerificationDataSourceType")]
     pub identity_verification_data_source_type: crate::metadata::identity::IdentityVerificationDataSourceType,
-    #[serde(rename = "IdentityVerificationProcFldDataSourceType", default)]
+    #[serde(rename = "IdentityVerificationProcFldDataSourceType")]
     pub identity_verification_proc_fld_data_source_type: crate::metadata::identity::IdentityVerificationProcFldDataSourceType,
-    #[serde(rename = "IdentityVerificationProcFldFieldDataType", default)]
+    #[serde(rename = "IdentityVerificationProcFldFieldDataType")]
     pub identity_verification_proc_fld_field_data_type: crate::metadata::identity::IdentityVerificationProcFldFieldDataType,
-    #[serde(rename = "IdentityVerificationProcFldFieldType", default)]
+    #[serde(rename = "IdentityVerificationProcFldFieldType")]
     pub identity_verification_proc_fld_field_type: crate::metadata::identity::IdentityVerificationProcFldFieldType,
-    #[serde(rename = "IdentityVerificationSearchType", default)]
+    #[serde(rename = "IdentityVerificationSearchType")]
     pub identity_verification_search_type: crate::metadata::identity::IdentityVerificationSearchType,
-    #[serde(rename = "IdentityVerificationSearchLayoutType", default)]
+    #[serde(rename = "IdentityVerificationSearchLayoutType")]
     pub identity_verification_search_layout_type: crate::metadata::b2cloyaltymanagementplus::IdentityVerificationSearchLayoutType,
-    #[serde(rename = "IdpConfigurationStatus", default)]
+    #[serde(rename = "IdpConfigurationStatus")]
     pub idp_configuration_status: crate::metadata::datacloud::IdpConfigurationStatus,
-    #[serde(rename = "CDPEntityOffCoreSyncStatus", default)]
+    #[serde(rename = "CDPEntityOffCoreSyncStatus")]
     pub cdp_entity_off_core_sync_status: crate::metadata::datacloud::CDPEntityOffCoreSyncStatus,
-    #[serde(rename = "RuntimeStatus", default)]
+    #[serde(rename = "RuntimeStatus")]
     pub runtime_status: crate::metadata::datacloud::RuntimeStatus,
-    #[serde(rename = "IFrameWhitelistContext", default)]
+    #[serde(rename = "IFrameWhitelistContext")]
     pub i_frame_whitelist_context: crate::settings::org_settings::IFrameWhitelistContext,
-    #[serde(rename = "ExternalConnectionType", default)]
+    #[serde(rename = "ExternalConnectionType")]
     pub external_connection_type: crate::metadata::networksecurity::ExternalConnectionType,
-    #[serde(rename = "InboundConnPropertyName", default)]
+    #[serde(rename = "InboundConnPropertyName")]
     pub inbound_conn_property_name: crate::metadata::networksecurity::InboundConnPropertyName,
-    #[serde(rename = "ExternalConnectionStatus", default)]
+    #[serde(rename = "ExternalConnectionStatus")]
     pub external_connection_status: crate::metadata::networksecurity::ExternalConnectionStatus,
-    #[serde(rename = "RecordSourceType", default)]
+    #[serde(rename = "RecordSourceType")]
     pub record_source_type: crate::metadata::associationengine::RecordSourceType,
-    #[serde(rename = "InsPolicyLifecycleProcess", default)]
+    #[serde(rename = "InsPolicyLifecycleProcess")]
     pub ins_policy_lifecycle_process: crate::metadata::contextservice::InsPolicyLifecycleProcess,
-    #[serde(rename = "InsRatePlanCmsnConfigCalcType", default)]
+    #[serde(rename = "InsRatePlanCmsnConfigCalcType")]
     pub ins_rate_plan_cmsn_config_calc_type: crate::metadata::insurancebrokerage::InsRatePlanCmsnConfigCalcType,
     #[serde(rename = "IntegProcdElementType", default)]
     pub integ_procd_element_type: String,
     #[serde(rename = "IntegrationProcedureType", default)]
     pub integration_procedure_type: String,
-    #[serde(rename = "InvocableActionExtAttributeDataType", default)]
+    #[serde(rename = "InvocableActionExtAttributeDataType")]
     pub invocable_action_ext_attribute_data_type: crate::metadata::invocable::InvocableActionExtAttributeDataType,
-    #[serde(rename = "InvocableActionExtTargetType", default)]
+    #[serde(rename = "InvocableActionExtTargetType")]
     pub invocable_action_ext_target_type: crate::metadata::invocable::InvocableActionExtTargetType,
-    #[serde(rename = "KnowledgeCaseEditor", default)]
+    #[serde(rename = "KnowledgeCaseEditor")]
     pub knowledge_case_editor: crate::settings::org_settings::KnowledgeCaseEditor,
-    #[serde(rename = "KnowledgeLanguageLookupValueType", default)]
+    #[serde(rename = "KnowledgeLanguageLookupValueType")]
     pub knowledge_language_lookup_value_type: crate::settings::org_settings::KnowledgeLanguageLookupValueType,
-    #[serde(rename = "FeedLayoutFilterPosition", default)]
+    #[serde(rename = "FeedLayoutFilterPosition")]
     pub feed_layout_filter_position: crate::metadata::layouts::FeedLayoutFilterPosition,
-    #[serde(rename = "FeedLayoutFilterType", default)]
+    #[serde(rename = "FeedLayoutFilterType")]
     pub feed_layout_filter_type: crate::metadata::layouts::FeedLayoutFilterType,
-    #[serde(rename = "FeedLayoutComponentType", default)]
+    #[serde(rename = "FeedLayoutComponentType")]
     pub feed_layout_component_type: crate::metadata::layouts::FeedLayoutComponentType,
-    #[serde(rename = "LayoutHeader", default)]
+    #[serde(rename = "LayoutHeader")]
     pub layout_header: crate::metadata::layouts::LayoutHeader,
-    #[serde(rename = "UiBehavior", default)]
+    #[serde(rename = "UiBehavior")]
     pub ui_behavior: crate::common::UiBehavior,
-    #[serde(rename = "ReportChartComponentSize", default)]
+    #[serde(rename = "ReportChartComponentSize")]
     pub report_chart_component_size: crate::metadata::layouts::ReportChartComponentSize,
-    #[serde(rename = "LayoutSectionStyle", default)]
+    #[serde(rename = "LayoutSectionStyle")]
     pub layout_section_style: crate::common::LayoutSectionStyle,
-    #[serde(rename = "SummaryLayoutStyle", default)]
+    #[serde(rename = "SummaryLayoutStyle")]
     pub summary_layout_style: crate::metadata::layouts::SummaryLayoutStyle,
-    #[serde(rename = "VisibleOrRequired", default)]
+    #[serde(rename = "VisibleOrRequired")]
     pub visible_or_required: crate::settings::org_settings::VisibleOrRequired,
-    #[serde(rename = "LetterheadHorizontalAlignment", default)]
+    #[serde(rename = "LetterheadHorizontalAlignment")]
     pub letterhead_horizontal_alignment: crate::metadata::email::LetterheadHorizontalAlignment,
-    #[serde(rename = "LetterheadVerticalAlignment", default)]
+    #[serde(rename = "LetterheadVerticalAlignment")]
     pub letterhead_vertical_alignment: crate::metadata::email::LetterheadVerticalAlignment,
-    #[serde(rename = "LightningBoltCategory", default)]
+    #[serde(rename = "LightningBoltCategory")]
     pub lightning_bolt_category: crate::metadata::lightning::LightningBoltCategory,
     #[serde(rename = "LightningDesignSystemVersion", default)]
     pub lightning_design_system_version: String,
-    #[serde(rename = "LightningOutAppRuntimeType", default)]
+    #[serde(rename = "LightningOutAppRuntimeType")]
     pub lightning_out_app_runtime_type: crate::metadata::lightning::LightningOutAppRuntimeType,
-    #[serde(rename = "SupervisorAgentStatusFilter", default)]
+    #[serde(rename = "SupervisorAgentStatusFilter")]
     pub supervisor_agent_status_filter: crate::metadata::liveagent::SupervisorAgentStatusFilter,
-    #[serde(rename = "LiveChatButtonPresentation", default)]
+    #[serde(rename = "LiveChatButtonPresentation")]
     pub live_chat_button_presentation: crate::metadata::liveagent::LiveChatButtonPresentation,
-    #[serde(rename = "LiveChatButtonInviteEndPosition", default)]
+    #[serde(rename = "LiveChatButtonInviteEndPosition")]
     pub live_chat_button_invite_end_position: crate::metadata::liveagent::LiveChatButtonInviteEndPosition,
-    #[serde(rename = "LiveChatButtonInviteStartPosition", default)]
+    #[serde(rename = "LiveChatButtonInviteStartPosition")]
     pub live_chat_button_invite_start_position: crate::metadata::liveagent::LiveChatButtonInviteStartPosition,
-    #[serde(rename = "LiveChatButtonRoutingType", default)]
+    #[serde(rename = "LiveChatButtonRoutingType")]
     pub live_chat_button_routing_type: crate::metadata::liveagent::LiveChatButtonRoutingType,
-    #[serde(rename = "LiveChatButtonType", default)]
+    #[serde(rename = "LiveChatButtonType")]
     pub live_chat_button_type: crate::metadata::liveagent::LiveChatButtonType,
-    #[serde(rename = "SensitiveDataActionType", default)]
+    #[serde(rename = "SensitiveDataActionType")]
     pub sensitive_data_action_type: crate::metadata::servicecloud::SensitiveDataActionType,
-    #[serde(rename = "SensitiveDataRuleProcessing", default)]
+    #[serde(rename = "SensitiveDataRuleProcessing")]
     pub sensitive_data_rule_processing: crate::metadata::servicecloud::SensitiveDataRuleProcessing,
-    #[serde(rename = "SensitiveDataRuleVersion", default)]
+    #[serde(rename = "SensitiveDataRuleVersion")]
     pub sensitive_data_rule_version: crate::metadata::servicecloud::SensitiveDataRuleVersion,
-    #[serde(rename = "MLRelationType", default)]
+    #[serde(rename = "MLRelationType")]
     pub ml_relation_type: crate::metadata::ai::MLRelationType,
-    #[serde(rename = "MLFieldType", default)]
+    #[serde(rename = "MLFieldType")]
     pub ml_field_type: crate::metadata::ai::MLFieldType,
-    #[serde(rename = "AIValueType", default)]
+    #[serde(rename = "AIValueType")]
     pub ai_value_type: crate::metadata::ai::AIValueType,
-    #[serde(rename = "AIFilterUnit", default)]
+    #[serde(rename = "AIFilterUnit")]
     pub ai_filter_unit: crate::metadata::ai::AIFilterUnit,
-    #[serde(rename = "AIFilterOperation", default)]
+    #[serde(rename = "AIFilterOperation")]
     pub ai_filter_operation: crate::metadata::ai::AIFilterOperation,
-    #[serde(rename = "MLDataDefinitionType", default)]
+    #[serde(rename = "MLDataDefinitionType")]
     pub ml_data_definition_type: crate::metadata::ai::MLDataDefinitionType,
-    #[serde(rename = "MLPredictionDefinitionStatus", default)]
+    #[serde(rename = "MLPredictionDefinitionStatus")]
     pub ml_prediction_definition_status: crate::metadata::ai::MLPredictionDefinitionStatus,
-    #[serde(rename = "AIPredictionType", default)]
+    #[serde(rename = "AIPredictionType")]
     pub ai_prediction_type: crate::metadata::ai::AIPredictionType,
-    #[serde(rename = "MLRecommendationDefinitionStatus", default)]
+    #[serde(rename = "MLRecommendationDefinitionStatus")]
     pub ml_recommendation_definition_status: crate::metadata::ai::MLRecommendationDefinitionStatus,
-    #[serde(rename = "MCNodeType", default)]
+    #[serde(rename = "MCNodeType")]
     pub mc_node_type: crate::metadata::managedcontent::MCNodeType,
-    #[serde(rename = "EventSubscriptionReplayPreset", default)]
+    #[serde(rename = "EventSubscriptionReplayPreset")]
     pub event_subscription_replay_preset: crate::metadata::managedcontent::EventSubscriptionReplayPreset,
-    #[serde(rename = "EventSubscriptionAdminState", default)]
+    #[serde(rename = "EventSubscriptionAdminState")]
     pub event_subscription_admin_state: crate::metadata::managedcontent::EventSubscriptionAdminState,
-    #[serde(rename = "MarketSegmentType", default)]
+    #[serde(rename = "MarketSegmentType")]
     pub market_segment_type: crate::metadata::marketing::MarketSegmentType,
-    #[serde(rename = "MktHierarchyGroupUsageType", default)]
+    #[serde(rename = "MktHierarchyGroupUsageType")]
     pub mkt_hierarchy_group_usage_type: crate::metadata::marketing::MktHierarchyGroupUsageType,
-    #[serde(rename = "BlankValueBehavior", default)]
+    #[serde(rename = "BlankValueBehavior")]
     pub blank_value_behavior: crate::metadata::automation::BlankValueBehavior,
-    #[serde(rename = "MatchingMethod", default)]
+    #[serde(rename = "MatchingMethod")]
     pub matching_method: crate::metadata::automation::MatchingMethod,
-    #[serde(rename = "MatchingRuleStatus", default)]
+    #[serde(rename = "MatchingRuleStatus")]
     pub matching_rule_status: crate::metadata::automation::MatchingRuleStatus,
-    #[serde(rename = "ApiSource", default)]
+    #[serde(rename = "ApiSource")]
     pub api_source: crate::metadata::ai::ApiSource,
-    #[serde(rename = "MeetingPlaybookStageTextType", default)]
+    #[serde(rename = "MeetingPlaybookStageTextType")]
     pub meeting_playbook_stage_text_type: crate::metadata::einsteinforfinancialservices::MeetingPlaybookStageTextType,
-    #[serde(rename = "MeetingPlaybookStageType", default)]
+    #[serde(rename = "MeetingPlaybookStageType")]
     pub meeting_playbook_stage_type: crate::metadata::einsteinforfinancialservices::MeetingPlaybookStageType,
-    #[serde(rename = "AutoResponseContentType", default)]
+    #[serde(rename = "AutoResponseContentType")]
     pub auto_response_content_type: crate::metadata::messaging::AutoResponseContentType,
-    #[serde(rename = "MessagingAutoResponseType", default)]
+    #[serde(rename = "MessagingAutoResponseType")]
     pub messaging_auto_response_type: crate::metadata::messaging::MessagingAutoResponseType,
-    #[serde(rename = "MessagingChannelConsentType", default)]
+    #[serde(rename = "MessagingChannelConsentType")]
     pub messaging_channel_consent_type: crate::metadata::messaging::MessagingChannelConsentType,
-    #[serde(rename = "MessagingChannelUsageDeploymentType", default)]
+    #[serde(rename = "MessagingChannelUsageDeploymentType")]
     pub messaging_channel_usage_deployment_type: crate::metadata::messaging::MessagingChannelUsageDeploymentType,
     #[serde(rename = "EmbeddedServiceAuthModeType", default)]
     pub embedded_service_auth_mode_type: String,
-    #[serde(rename = "MessagingAuthorizationType", default)]
+    #[serde(rename = "MessagingAuthorizationType")]
     pub messaging_authorization_type: crate::metadata::messaging::MessagingAuthorizationType,
     #[serde(rename = "EmbeddedMsgQueueLimitType", default)]
     pub embedded_msg_queue_limit_type: String,
-    #[serde(rename = "EndUserIdleAction", default)]
+    #[serde(rename = "EndUserIdleAction")]
     pub end_user_idle_action: crate::metadata::messaging::EndUserIdleAction,
-    #[serde(rename = "MessagingChannelType", default)]
+    #[serde(rename = "MessagingChannelType")]
     pub messaging_channel_type: crate::metadata::messaging::MessagingChannelType,
-    #[serde(rename = "MessagingKeywordType", default)]
+    #[serde(rename = "MessagingKeywordType")]
     pub messaging_keyword_type: crate::metadata::messaging::MessagingKeywordType,
-    #[serde(rename = "MessagingSessionHandlerType", default)]
+    #[serde(rename = "MessagingSessionHandlerType")]
     pub messaging_session_handler_type: crate::metadata::messaging::MessagingSessionHandlerType,
-    #[serde(rename = "MessagingChannelStandardParameterType", default)]
+    #[serde(rename = "MessagingChannelStandardParameterType")]
     pub messaging_channel_standard_parameter_type: crate::metadata::messaging::MessagingChannelStandardParameterType,
-    #[serde(rename = "MilestoneTypeRecurrenceType", default)]
+    #[serde(rename = "MilestoneTypeRecurrenceType")]
     pub milestone_type_recurrence_type: crate::metadata::servicecloud::MilestoneTypeRecurrenceType,
-    #[serde(rename = "MktDataConnectionAccessType", default)]
+    #[serde(rename = "MktDataConnectionAccessType")]
     pub mkt_data_connection_access_type: crate::metadata::marketing::MktDataConnectionAccessType,
-    #[serde(rename = "MktDataConnectionMethod", default)]
+    #[serde(rename = "MktDataConnectionMethod")]
     pub mkt_data_connection_method: crate::metadata::marketing::MktDataConnectionMethod,
-    #[serde(rename = "MktDataConnectionStatus", default)]
+    #[serde(rename = "MktDataConnectionStatus")]
     pub mkt_data_connection_status: crate::metadata::marketing::MktDataConnectionStatus,
-    #[serde(rename = "MlModelDeployStatus", default)]
+    #[serde(rename = "MlModelDeployStatus")]
     pub ml_model_deploy_status: crate::metadata::ai::MlModelDeployStatus,
-    #[serde(rename = "MlModelEndpointType", default)]
+    #[serde(rename = "MlModelEndpointType")]
     pub ml_model_endpoint_type: crate::metadata::ai::MlModelEndpointType,
-    #[serde(rename = "MlModelConnectorType", default)]
+    #[serde(rename = "MlModelConnectorType")]
     pub ml_model_connector_type: crate::metadata::ai::MlModelConnectorType,
-    #[serde(rename = "MlInferenceFormat", default)]
+    #[serde(rename = "MlInferenceFormat")]
     pub ml_inference_format: crate::metadata::ai::MlInferenceFormat,
-    #[serde(rename = "ModerationRuleAction", default)]
+    #[serde(rename = "ModerationRuleAction")]
     pub moderation_rule_action: crate::metadata::communities::ModerationRuleAction,
-    #[serde(rename = "RateLimitTimePeriod", default)]
+    #[serde(rename = "RateLimitTimePeriod")]
     pub rate_limit_time_period: crate::metadata::communities::RateLimitTimePeriod,
-    #[serde(rename = "ModerationRuleType", default)]
+    #[serde(rename = "ModerationRuleType")]
     pub moderation_rule_type: crate::metadata::communities::ModerationRuleType,
-    #[serde(rename = "OrgDomainShard", default)]
+    #[serde(rename = "OrgDomainShard")]
     pub org_domain_shard: crate::settings::org_settings::OrgDomainShard,
-    #[serde(rename = "EdgeRoutingOption", default)]
+    #[serde(rename = "EdgeRoutingOption")]
     pub edge_routing_option: crate::settings::org_settings::EdgeRoutingOption,
-    #[serde(rename = "OrgDomainRedirectOption", default)]
+    #[serde(rename = "OrgDomainRedirectOption")]
     pub org_domain_redirect_option: crate::settings::org_settings::OrgDomainRedirectOption,
-    #[serde(rename = "OrgDomainProdSuffix", default)]
+    #[serde(rename = "OrgDomainProdSuffix")]
     pub org_domain_prod_suffix: crate::settings::org_settings::OrgDomainProdSuffix,
-    #[serde(rename = "CalloutStatus", default)]
+    #[serde(rename = "CalloutStatus")]
     pub callout_status: crate::metadata::integration::CalloutStatus,
-    #[serde(rename = "NamedCredentialParamType", default)]
+    #[serde(rename = "NamedCredentialParamType")]
     pub named_credential_param_type: crate::metadata::integration::NamedCredentialParamType,
-    #[serde(rename = "NamedCredentialType", default)]
+    #[serde(rename = "NamedCredentialType")]
     pub named_credential_type: crate::metadata::integration::NamedCredentialType,
-    #[serde(rename = "NetworkPageOverrideSetting", default)]
+    #[serde(rename = "NetworkPageOverrideSetting")]
     pub network_page_override_setting: crate::metadata::communities::NetworkPageOverrideSetting,
-    #[serde(rename = "AudienceCriteriaType", default)]
+    #[serde(rename = "AudienceCriteriaType")]
     pub audience_criteria_type: crate::metadata::communities::AudienceCriteriaType,
-    #[serde(rename = "RecommendationChannel", default)]
+    #[serde(rename = "RecommendationChannel")]
     pub recommendation_channel: crate::metadata::communities::RecommendationChannel,
-    #[serde(rename = "SitesArchiveStatus", default)]
+    #[serde(rename = "SitesArchiveStatus")]
     pub sites_archive_status: crate::metadata::communities::SitesArchiveStatus,
-    #[serde(rename = "NetworkStatus", default)]
+    #[serde(rename = "NetworkStatus")]
     pub network_status: crate::metadata::communities::NetworkStatus,
-    #[serde(rename = "ConnectedAppType", default)]
+    #[serde(rename = "ConnectedAppType")]
     pub connected_app_type: crate::metadata::platformevents::ConnectedAppType,
-    #[serde(rename = "OmniAutoLoginOption", default)]
+    #[serde(rename = "OmniAutoLoginOption")]
     pub omni_auto_login_option: crate::settings::org_settings::OmniAutoLoginOption,
-    #[serde(rename = "OmniDataTransformInputType", default)]
+    #[serde(rename = "OmniDataTransformInputType")]
     pub omni_data_transform_input_type: crate::metadata::omnistudioorgperm::OmniDataTransformInputType,
-    #[serde(rename = "ODTItemFilterDataType", default)]
+    #[serde(rename = "ODTItemFilterDataType")]
     pub odt_item_filter_data_type: crate::metadata::omnistudioorgperm::ODTItemFilterDataType,
-    #[serde(rename = "OmniAnalyticsComponentType", default)]
+    #[serde(rename = "OmniAnalyticsComponentType")]
     pub omni_analytics_component_type: crate::metadata::omnistudio::OmniAnalyticsComponentType,
-    #[serde(rename = "ExternalTrackingVendor", default)]
+    #[serde(rename = "ExternalTrackingVendor")]
     pub external_tracking_vendor: crate::metadata::admissionsconnectuser::ExternalTrackingVendor,
-    #[serde(rename = "OmniProcessType", default)]
+    #[serde(rename = "OmniProcessType")]
     pub omni_process_type: crate::metadata::omnistudioorgperm::OmniProcessType,
-    #[serde(rename = "OmniSupervisorActionName", default)]
+    #[serde(rename = "OmniSupervisorActionName")]
     pub omni_supervisor_action_name: crate::metadata::eanduagentforce::OmniSupervisorActionName,
-    #[serde(rename = "OmniSupervisorActionTab", default)]
+    #[serde(rename = "OmniSupervisorActionTab")]
     pub omni_supervisor_action_tab: crate::metadata::eanduagentforce::OmniSupervisorActionTab,
-    #[serde(rename = "OmniSupervisorTabType", default)]
+    #[serde(rename = "OmniSupervisorTabType")]
     pub omni_supervisor_tab_type: crate::metadata::eanduagentforce::OmniSupervisorTabType,
-    #[serde(rename = "OmniSuperSkillVisibilityType", default)]
+    #[serde(rename = "OmniSuperSkillVisibilityType")]
     pub omni_super_skill_visibility_type: crate::metadata::eanduagentforce::OmniSuperSkillVisibilityType,
-    #[serde(rename = "OmniTrackingGroupType", default)]
+    #[serde(rename = "OmniTrackingGroupType")]
     pub omni_tracking_group_type: crate::metadata::admissionsconnectuser::OmniTrackingGroupType,
-    #[serde(rename = "OmniUiCardType", default)]
+    #[serde(rename = "OmniUiCardType")]
     pub omni_ui_card_type: crate::metadata::omnistudioorgperm::OmniUiCardType,
-    #[serde(rename = "OmniscriptElementType", default)]
+    #[serde(rename = "OmniscriptElementType")]
     pub omniscript_element_type: crate::metadata::financialservicesuser::OmniscriptElementType,
-    #[serde(rename = "OmniscriptUsageType", default)]
+    #[serde(rename = "OmniscriptUsageType")]
     pub omniscript_usage_type: crate::metadata::financialservicesuser::OmniscriptUsageType,
-    #[serde(rename = "PlanUsageType", default)]
+    #[serde(rename = "PlanUsageType")]
     pub plan_usage_type: crate::metadata::billingadvanced::PlanUsageType,
-    #[serde(rename = "OutboundConnPropertyName", default)]
+    #[serde(rename = "OutboundConnPropertyName")]
     pub outbound_conn_property_name: crate::metadata::networksecurity::OutboundConnPropertyName,
-    #[serde(rename = "APIAccessLevel", default)]
+    #[serde(rename = "APIAccessLevel")]
     pub api_access_level: crate::packaging::packages::APIAccessLevel,
-    #[serde(rename = "ParticipantRoleAccessLevel", default)]
+    #[serde(rename = "ParticipantRoleAccessLevel")]
     pub participant_role_access_level: crate::metadata::actionableeventorchestration::ParticipantRoleAccessLevel,
-    #[serde(rename = "GatewayType", default)]
+    #[serde(rename = "GatewayType")]
     pub gateway_type: crate::metadata::commerce::GatewayType,
-    #[serde(rename = "IdempotencySupportStatus", default)]
+    #[serde(rename = "IdempotencySupportStatus")]
     pub idempotency_support_status: crate::metadata::commerce::IdempotencySupportStatus,
-    #[serde(rename = "PermissionSetTabVisibility", default)]
+    #[serde(rename = "PermissionSetTabVisibility")]
     pub permission_set_tab_visibility: crate::metadata::permissions::PermissionSetTabVisibility,
-    #[serde(rename = "PsldComponentAccess", default)]
+    #[serde(rename = "PsldComponentAccess")]
     pub psld_component_access: crate::metadata::permissions::PsldComponentAccess,
-    #[serde(rename = "PlatformCacheType", default)]
+    #[serde(rename = "PlatformCacheType")]
     pub platform_cache_type: crate::metadata::platformevents::PlatformCacheType,
-    #[serde(rename = "PlatformEventChannelType", default)]
+    #[serde(rename = "PlatformEventChannelType")]
     pub platform_event_channel_type: crate::metadata::integration::PlatformEventChannelType,
-    #[serde(rename = "PlatformEventChannelEventType", default)]
+    #[serde(rename = "PlatformEventChannelEventType")]
     pub platform_event_channel_event_type: crate::metadata::integration::PlatformEventChannelEventType,
-    #[serde(rename = "PlatformEventsMigrationStatus", default)]
+    #[serde(rename = "PlatformEventsMigrationStatus")]
     pub platform_events_migration_status: crate::metadata::platformevents::PlatformEventsMigrationStatus,
-    #[serde(rename = "Category", default)]
+    #[serde(rename = "Category")]
     pub category: crate::metadata::enforceomatic::Category,
-    #[serde(rename = "Effect", default)]
+    #[serde(rename = "Effect")]
     pub effect: crate::metadata::enforceomatic::Effect,
-    #[serde(rename = "PrincipalAuthenticationLevel", default)]
+    #[serde(rename = "PrincipalAuthenticationLevel")]
     pub principal_authentication_level: crate::metadata::enforceomatic::PrincipalAuthenticationLevel,
-    #[serde(rename = "RulePrincipalScopeType", default)]
+    #[serde(rename = "RulePrincipalScopeType")]
     pub rule_principal_scope_type: crate::metadata::enforceomatic::RulePrincipalScopeType,
-    #[serde(rename = "RuleResourceScopeType", default)]
+    #[serde(rename = "RuleResourceScopeType")]
     pub rule_resource_scope_type: crate::metadata::enforceomatic::RuleResourceScopeType,
-    #[serde(rename = "ResourceTransform", default)]
+    #[serde(rename = "ResourceTransform")]
     pub resource_transform: crate::metadata::enforceomatic::ResourceTransform,
-    #[serde(rename = "RuleConsumer", default)]
+    #[serde(rename = "RuleConsumer")]
     pub rule_consumer: crate::metadata::enforceomatic::RuleConsumer,
-    #[serde(rename = "PortalRoles", default)]
+    #[serde(rename = "PortalRoles")]
     pub portal_roles: crate::metadata::portals::PortalRoles,
-    #[serde(rename = "PortalType", default)]
+    #[serde(rename = "PortalType")]
     pub portal_type: crate::metadata::portals::PortalType,
-    #[serde(rename = "ConditionLogic", default)]
+    #[serde(rename = "ConditionLogic")]
     pub condition_logic: crate::metadata::cpq::ConditionLogic,
-    #[serde(rename = "InputValueType", default)]
+    #[serde(rename = "InputValueType")]
     pub input_value_type: crate::metadata::cpq::InputValueType,
-    #[serde(rename = "TypeOfAction", default)]
+    #[serde(rename = "TypeOfAction")]
     pub type_of_action: crate::metadata::cpq::TypeOfAction,
-    #[serde(rename = "AccumulateResultCondInputType", default)]
+    #[serde(rename = "AccumulateResultCondInputType")]
     pub accumulate_result_cond_input_type: crate::metadata::cpq::AccumulateResultCondInputType,
-    #[serde(rename = "AccumulateResultOperator", default)]
+    #[serde(rename = "AccumulateResultOperator")]
     pub accumulate_result_operator: crate::metadata::cpq::AccumulateResultOperator,
-    #[serde(rename = "ConditionAggregationFunction", default)]
+    #[serde(rename = "ConditionAggregationFunction")]
     pub condition_aggregation_function: crate::metadata::cpq::ConditionAggregationFunction,
-    #[serde(rename = "TargetEntityMatchType", default)]
+    #[serde(rename = "TargetEntityMatchType")]
     pub target_entity_match_type: crate::metadata::cpq::TargetEntityMatchType,
-    #[serde(rename = "ConditionFilterInputValueType", default)]
+    #[serde(rename = "ConditionFilterInputValueType")]
     pub condition_filter_input_value_type: crate::metadata::cpq::ConditionFilterInputValueType,
-    #[serde(rename = "ConditionFilterOperator", default)]
+    #[serde(rename = "ConditionFilterOperator")]
     pub condition_filter_operator: crate::metadata::cpq::ConditionFilterOperator,
-    #[serde(rename = "ConditionType", default)]
+    #[serde(rename = "ConditionType")]
     pub condition_type: crate::metadata::cpq::ConditionType,
     #[serde(rename = "ExecutionStageOfPriceRule", default)]
     pub execution_stage_of_price_rule: String,
-    #[serde(rename = "RuleStatus", default)]
+    #[serde(rename = "RuleStatus")]
     pub rule_status: crate::metadata::cpq::RuleStatus,
-    #[serde(rename = "PrivacyOrgConfigType", default)]
+    #[serde(rename = "PrivacyOrgConfigType")]
     pub privacy_org_config_type: crate::metadata::dataprivacy::PrivacyOrgConfigType,
-    #[serde(rename = "CategoryGroupVisibility", default)]
+    #[serde(rename = "CategoryGroupVisibility")]
     pub category_group_visibility: crate::metadata::permissions::CategoryGroupVisibility,
-    #[serde(rename = "LoginFlowType", default)]
+    #[serde(rename = "LoginFlowType")]
     pub login_flow_type: crate::metadata::permissions::LoginFlowType,
-    #[serde(rename = "UiLoginFlowType", default)]
+    #[serde(rename = "UiLoginFlowType")]
     pub ui_login_flow_type: crate::metadata::permissions::UiLoginFlowType,
-    #[serde(rename = "TabVisibility", default)]
+    #[serde(rename = "TabVisibility")]
     pub tab_visibility: crate::metadata::permissions::TabVisibility,
-    #[serde(rename = "PromptDisplayPosition", default)]
+    #[serde(rename = "PromptDisplayPosition")]
     pub prompt_display_position: crate::metadata::ai::PromptDisplayPosition,
-    #[serde(rename = "PromptDisplayType", default)]
+    #[serde(rename = "PromptDisplayType")]
     pub prompt_display_type: crate::metadata::ai::PromptDisplayType,
-    #[serde(rename = "PromptElementRelativePosition", default)]
+    #[serde(rename = "PromptElementRelativePosition")]
     pub prompt_element_relative_position: crate::metadata::ai::PromptElementRelativePosition,
-    #[serde(rename = "PromptExperience", default)]
+    #[serde(rename = "PromptExperience")]
     pub prompt_experience: crate::metadata::ai::PromptExperience,
-    #[serde(rename = "PromptImageLocation", default)]
+    #[serde(rename = "PromptImageLocation")]
     pub prompt_image_location: crate::metadata::ai::PromptImageLocation,
-    #[serde(rename = "PromptThemeColor", default)]
+    #[serde(rename = "PromptThemeColor")]
     pub prompt_theme_color: crate::metadata::ai::PromptThemeColor,
-    #[serde(rename = "PromptThemeSaturation", default)]
+    #[serde(rename = "PromptThemeSaturation")]
     pub prompt_theme_saturation: crate::metadata::ai::PromptThemeSaturation,
-    #[serde(rename = "PromptUserAccess", default)]
+    #[serde(rename = "PromptUserAccess")]
     pub prompt_user_access: crate::metadata::ai::PromptUserAccess,
-    #[serde(rename = "PromptUserProfileAccess", default)]
+    #[serde(rename = "PromptUserProfileAccess")]
     pub prompt_user_profile_access: crate::metadata::ai::PromptUserProfileAccess,
-    #[serde(rename = "SampleLimitDiscAlertType", default)]
+    #[serde(rename = "SampleLimitDiscAlertType")]
     pub sample_limit_disc_alert_type: crate::metadata::industriesunifiedinventory::SampleLimitDiscAlertType,
-    #[serde(rename = "PublicKeyCertificateSetType", default)]
+    #[serde(rename = "PublicKeyCertificateSetType")]
     pub public_key_certificate_set_type: crate::metadata::folders::PublicKeyCertificateSetType,
-    #[serde(rename = "CapacityType", default)]
+    #[serde(rename = "CapacityType")]
     pub capacity_type: crate::metadata::batch::CapacityType,
-    #[serde(rename = "RoutingModel", default)]
+    #[serde(rename = "RoutingModel")]
     pub routing_model: crate::metadata::batch::RoutingModel,
-    #[serde(rename = "ActionSubtype", default)]
+    #[serde(rename = "ActionSubtype")]
     pub action_subtype: crate::metadata::quickactions::ActionSubtype,
-    #[serde(rename = "QuickActionModalSize", default)]
+    #[serde(rename = "QuickActionModalSize")]
     pub quick_action_modal_size: crate::metadata::quickactions::QuickActionModalSize,
-    #[serde(rename = "QuickActionLabel", default)]
+    #[serde(rename = "QuickActionLabel")]
     pub quick_action_label: crate::metadata::quickactions::QuickActionLabel,
-    #[serde(rename = "QuickActionType", default)]
+    #[serde(rename = "QuickActionType")]
     pub quick_action_type: crate::metadata::quickactions::QuickActionType,
-    #[serde(rename = "StrategyReactionType", default)]
+    #[serde(rename = "StrategyReactionType")]
     pub strategy_reaction_type: crate::metadata::nba::StrategyReactionType,
-    #[serde(rename = "RecommendationConditionOperator", default)]
+    #[serde(rename = "RecommendationConditionOperator")]
     pub recommendation_condition_operator: crate::metadata::nba::RecommendationConditionOperator,
-    #[serde(rename = "RecommendationConditionValueType", default)]
+    #[serde(rename = "RecommendationConditionValueType")]
     pub recommendation_condition_value_type: crate::metadata::nba::RecommendationConditionValueType,
-    #[serde(rename = "ChannelSource", default)]
+    #[serde(rename = "ChannelSource")]
     pub channel_source: crate::metadata::recordactions::ChannelSource,
-    #[serde(rename = "PinnedAction", default)]
+    #[serde(rename = "PinnedAction")]
     pub pinned_action: crate::metadata::recordactions::PinnedAction,
-    #[serde(rename = "RecordActionType", default)]
+    #[serde(rename = "RecordActionType")]
     pub record_action_type: crate::metadata::recordactions::RecordActionType,
-    #[serde(rename = "ComponentName", default)]
+    #[serde(rename = "ComponentName")]
     pub component_name: crate::metadata::recordactions::ComponentName,
-    #[serde(rename = "ReportAggregateDatatype", default)]
+    #[serde(rename = "ReportAggregateDatatype")]
     pub report_aggregate_datatype: crate::metadata::reports::ReportAggregateDatatype,
-    #[serde(rename = "ReportBucketFieldType", default)]
+    #[serde(rename = "ReportBucketFieldType")]
     pub report_bucket_field_type: crate::metadata::reports::ReportBucketFieldType,
-    #[serde(rename = "ReportFormulaNullTreatment", default)]
+    #[serde(rename = "ReportFormulaNullTreatment")]
     pub report_formula_null_treatment: crate::metadata::reports::ReportFormulaNullTreatment,
-    #[serde(rename = "ChartType", default)]
+    #[serde(rename = "ChartType")]
     pub chart_type: crate::metadata::reports::ChartType,
-    #[serde(rename = "ChartPosition", default)]
+    #[serde(rename = "ChartPosition")]
     pub chart_position: crate::metadata::reports::ChartPosition,
-    #[serde(rename = "ReportChartSize", default)]
+    #[serde(rename = "ReportChartSize")]
     pub report_chart_size: crate::metadata::reports::ReportChartSize,
-    #[serde(rename = "ObjectFilterOperator", default)]
+    #[serde(rename = "ObjectFilterOperator")]
     pub object_filter_operator: crate::metadata::reports::ObjectFilterOperator,
-    #[serde(rename = "CurrencyIsoCode", default)]
+    #[serde(rename = "CurrencyIsoCode")]
     pub currency_iso_code: crate::common::CurrencyIsoCode,
-    #[serde(rename = "DataCategoryFilterOperation", default)]
+    #[serde(rename = "DataCategoryFilterOperation")]
     pub data_category_filter_operation: crate::metadata::reports::DataCategoryFilterOperation,
-    #[serde(rename = "ReportFormat", default)]
+    #[serde(rename = "ReportFormat")]
     pub report_format: crate::metadata::reports::ReportFormat,
-    #[serde(rename = "ReportAggrType", default)]
+    #[serde(rename = "ReportAggrType")]
     pub report_aggr_type: crate::metadata::reports::ReportAggrType,
-    #[serde(rename = "UserDateGranularity", default)]
+    #[serde(rename = "UserDateGranularity")]
     pub user_date_granularity: crate::metadata::reports::UserDateGranularity,
-    #[serde(rename = "ReportSortType", default)]
+    #[serde(rename = "ReportSortType")]
     pub report_sort_type: crate::metadata::reports::ReportSortType,
-    #[serde(rename = "ReportHierarchyScopeType", default)]
+    #[serde(rename = "ReportHierarchyScopeType")]
     pub report_hierarchy_scope_type: crate::metadata::reports::ReportHierarchyScopeType,
-    #[serde(rename = "UserDateInterval", default)]
+    #[serde(rename = "UserDateInterval")]
     pub user_date_interval: crate::metadata::reports::UserDateInterval,
-    #[serde(rename = "ReportTypeCategory", default)]
+    #[serde(rename = "ReportTypeCategory")]
     pub report_type_category: crate::metadata::reports::ReportTypeCategory,
-    #[serde(rename = "ContextRuleStatus", default)]
+    #[serde(rename = "ContextRuleStatus")]
     pub context_rule_status: crate::metadata::businessrules::ContextRuleStatus,
-    #[serde(rename = "ExecutionType", default)]
+    #[serde(rename = "ExecutionType")]
     pub execution_type: crate::metadata::businessrules::ExecutionType,
-    #[serde(rename = "ContextRuleUsageType", default)]
+    #[serde(rename = "ContextRuleUsageType")]
     pub context_rule_usage_type: crate::metadata::businessrules::ContextRuleUsageType,
-    #[serde(rename = "SamlIdentityLocationType", default)]
+    #[serde(rename = "SamlIdentityLocationType")]
     pub saml_identity_location_type: crate::metadata::identity::SamlIdentityLocationType,
-    #[serde(rename = "SamlIdentityType", default)]
+    #[serde(rename = "SamlIdentityType")]
     pub saml_identity_type: crate::metadata::identity::SamlIdentityType,
-    #[serde(rename = "SamlType", default)]
+    #[serde(rename = "SamlType")]
     pub saml_type: crate::metadata::identity::SamlType,
-    #[serde(rename = "SamlSpSLOBinding", default)]
+    #[serde(rename = "SamlSpSLOBinding")]
     pub saml_sp_slo_binding: crate::metadata::identity::SamlSpSLOBinding,
-    #[serde(rename = "SchedulingCategory", default)]
+    #[serde(rename = "SchedulingCategory")]
     pub scheduling_category: crate::metadata::scheduling::SchedulingCategory,
-    #[serde(rename = "ObjectiveParameterKey", default)]
+    #[serde(rename = "ObjectiveParameterKey")]
     pub objective_parameter_key: crate::metadata::scheduling::ObjectiveParameterKey,
-    #[serde(rename = "SchedulingObjectiveType", default)]
+    #[serde(rename = "SchedulingObjectiveType")]
     pub scheduling_objective_type: crate::metadata::scheduling::SchedulingObjectiveType,
-    #[serde(rename = "SchedulingParameterKey", default)]
+    #[serde(rename = "SchedulingParameterKey")]
     pub scheduling_parameter_key: crate::metadata::scheduling::SchedulingParameterKey,
-    #[serde(rename = "SchedulingRuleType", default)]
+    #[serde(rename = "SchedulingRuleType")]
     pub scheduling_rule_type: crate::metadata::scheduling::SchedulingRuleType,
-    #[serde(rename = "SearchCriteriaConfigurationConfigurationType", default)]
+    #[serde(rename = "SearchCriteriaConfigurationConfigurationType")]
     pub search_criteria_configuration_configuration_type: crate::metadata::search::SearchCriteriaConfigurationConfigurationType,
-    #[serde(rename = "SearchCriteriaConfigurationFilterType", default)]
+    #[serde(rename = "SearchCriteriaConfigurationFilterType")]
     pub search_criteria_configuration_filter_type: crate::metadata::search::SearchCriteriaConfigurationFilterType,
-    #[serde(rename = "SearchCriteriaConfigurationResultDisplayFormat", default)]
+    #[serde(rename = "SearchCriteriaConfigurationResultDisplayFormat")]
     pub search_criteria_configuration_result_display_format: crate::metadata::search::SearchCriteriaConfigurationResultDisplayFormat,
-    #[serde(rename = "Complexity", default)]
+    #[serde(rename = "Complexity")]
     pub complexity: crate::settings::org_settings::Complexity,
-    #[serde(rename = "Expiration", default)]
+    #[serde(rename = "Expiration")]
     pub expiration: crate::settings::org_settings::Expiration,
-    #[serde(rename = "LockoutInterval", default)]
+    #[serde(rename = "LockoutInterval")]
     pub lockout_interval: crate::settings::org_settings::LockoutInterval,
-    #[serde(rename = "MaxLoginAttempts", default)]
+    #[serde(rename = "MaxLoginAttempts")]
     pub max_login_attempts: crate::settings::org_settings::MaxLoginAttempts,
-    #[serde(rename = "QuestionRestriction", default)]
+    #[serde(rename = "QuestionRestriction")]
     pub question_restriction: crate::settings::org_settings::QuestionRestriction,
-    #[serde(rename = "SessionTimeout", default)]
+    #[serde(rename = "SessionTimeout")]
     pub session_timeout: crate::settings::org_settings::SessionTimeout,
-    #[serde(rename = "UntrustedRedirectEnum", default)]
+    #[serde(rename = "UntrustedRedirectEnum")]
     pub untrusted_redirect_enum: crate::settings::org_settings::UntrustedRedirectEnum,
-    #[serde(rename = "VfInlineScriptInjection", default)]
+    #[serde(rename = "VfInlineScriptInjection")]
     pub vf_inline_script_injection: crate::settings::org_settings::VfInlineScriptInjection,
-    #[serde(rename = "SecuritySignalStatus", default)]
+    #[serde(rename = "SecuritySignalStatus")]
     pub security_signal_status: crate::metadata::securitycenter::SecuritySignalStatus,
-    #[serde(rename = "ApplicationSourceType", default)]
+    #[serde(rename = "ApplicationSourceType")]
     pub application_source_type: crate::common::ApplicationSourceType,
-    #[serde(rename = "ServiceAISetupDefStatus", default)]
+    #[serde(rename = "ServiceAISetupDefStatus")]
     pub service_ai_setup_def_status: crate::metadata::servicecatalog::ServiceAISetupDefStatus,
-    #[serde(rename = "ServiceAISetupFieldType", default)]
+    #[serde(rename = "ServiceAISetupFieldType")]
     pub service_ai_setup_field_type: crate::metadata::servicecatalog::ServiceAISetupFieldType,
-    #[serde(rename = "CapacityModel", default)]
+    #[serde(rename = "CapacityModel")]
     pub capacity_model: crate::metadata::servicecatalog::CapacityModel,
-    #[serde(rename = "StatusFieldMappingType", default)]
+    #[serde(rename = "StatusFieldMappingType")]
     pub status_field_mapping_type: crate::metadata::servicecatalog::StatusFieldMappingType,
-    #[serde(rename = "CaseSubjectOption", default)]
+    #[serde(rename = "CaseSubjectOption")]
     pub case_subject_option: crate::settings::org_settings::CaseSubjectOption,
-    #[serde(rename = "CriterionOperator", default)]
+    #[serde(rename = "CriterionOperator")]
     pub criterion_operator: crate::metadata::customerservicecatalog::CriterionOperator,
-    #[serde(rename = "CriteriaRelationshipType", default)]
+    #[serde(rename = "CriteriaRelationshipType")]
     pub criteria_relationship_type: crate::metadata::customerservicecatalog::CriteriaRelationshipType,
-    #[serde(rename = "PropertyDisplayType", default)]
+    #[serde(rename = "PropertyDisplayType")]
     pub property_display_type: crate::metadata::customerservicecatalog::PropertyDisplayType,
-    #[serde(rename = "TelemetryActnDefStepOpType", default)]
+    #[serde(rename = "TelemetryActnDefStepOpType")]
     pub telemetry_actn_def_step_op_type: crate::metadata::assetconnectedservices::TelemetryActnDefStepOpType,
-    #[serde(rename = "TelActnDefStepAttrDataType", default)]
+    #[serde(rename = "TelActnDefStepAttrDataType")]
     pub tel_actn_def_step_attr_data_type: crate::metadata::assetconnectedservices::TelActnDefStepAttrDataType,
-    #[serde(rename = "TelemetryActnDefStepAttrType", default)]
+    #[serde(rename = "TelemetryActnDefStepAttrType")]
     pub telemetry_actn_def_step_attr_type: crate::metadata::assetconnectedservices::TelemetryActnDefStepAttrType,
     #[serde(rename = "TelemetryDefinitionUsageType", default)]
     pub telemetry_definition_usage_type: String,
-    #[serde(rename = "ByocCountryCode", default)]
+    #[serde(rename = "ByocCountryCode")]
     pub byoc_country_code: crate::metadata::callcenter::ByocCountryCode,
-    #[serde(rename = "TrunkType", default)]
+    #[serde(rename = "TrunkType")]
     pub trunk_type: crate::metadata::callcenter::TrunkType,
-    #[serde(rename = "PlaybookDefVersionStatus", default)]
+    #[serde(rename = "PlaybookDefVersionStatus")]
     pub playbook_def_version_status: crate::metadata::tenantsecurity::PlaybookDefVersionStatus,
-    #[serde(rename = "StepDefType", default)]
+    #[serde(rename = "StepDefType")]
     pub step_def_type: crate::metadata::tenantsecurity::StepDefType,
-    #[serde(rename = "StepDefActionType", default)]
+    #[serde(rename = "StepDefActionType")]
     pub step_def_action_type: crate::metadata::tenantsecurity::StepDefActionType,
-    #[serde(rename = "StepStandardActionType", default)]
+    #[serde(rename = "StepStandardActionType")]
     pub step_standard_action_type: crate::metadata::tenantsecurity::StepStandardActionType,
-    #[serde(rename = "TimeSheetFrequency", default)]
+    #[serde(rename = "TimeSheetFrequency")]
     pub time_sheet_frequency: crate::metadata::scheduling::TimeSheetFrequency,
-    #[serde(rename = "DaysOfWeek", default)]
+    #[serde(rename = "DaysOfWeek")]
     pub days_of_week: crate::metadata::scheduling::DaysOfWeek,
-    #[serde(rename = "TransactionSecurityEventName", default)]
+    #[serde(rename = "TransactionSecurityEventName")]
     pub transaction_security_event_name: crate::metadata::transactionsecurity::TransactionSecurityEventName,
-    #[serde(rename = "MonitoredEvents", default)]
+    #[serde(rename = "MonitoredEvents")]
     pub monitored_events: crate::metadata::transactionsecurity::MonitoredEvents,
-    #[serde(rename = "TxnSecurityPolicyType", default)]
+    #[serde(rename = "TxnSecurityPolicyType")]
     pub txn_security_policy_type: crate::metadata::transactionsecurity::TxnSecurityPolicyType,
-    #[serde(rename = "ByocTrustedAggregator", default)]
+    #[serde(rename = "ByocTrustedAggregator")]
     pub byoc_trusted_aggregator: crate::metadata::callcenter::ByocTrustedAggregator,
-    #[serde(rename = "ObjectRelationshipType", default)]
+    #[serde(rename = "ObjectRelationshipType")]
     pub object_relationship_type: crate::metadata::genaiassessmentquestions::ObjectRelationshipType,
-    #[serde(rename = "FormatType", default)]
+    #[serde(rename = "FormatType")]
     pub format_type: crate::metadata::uiconfig::FormatType,
-    #[serde(rename = "NetworkUserType", default)]
+    #[serde(rename = "NetworkUserType")]
     pub network_user_type: crate::metadata::communities::NetworkUserType,
-    #[serde(rename = "UploadStatus", default)]
+    #[serde(rename = "UploadStatus")]
     pub upload_status: crate::metadata::voice::UploadStatus,
-    #[serde(rename = "AssignmentType", default)]
+    #[serde(rename = "AssignmentType")]
     pub assignment_type: crate::metadata::voice::AssignmentType,
-    #[serde(rename = "CountryIsoCode", default)]
+    #[serde(rename = "CountryIsoCode")]
     pub country_iso_code: crate::common::CountryIsoCode,
-    #[serde(rename = "TaxLocaleType", default)]
+    #[serde(rename = "TaxLocaleType")]
     pub tax_locale_type: crate::common::TaxLocaleType,
-    #[serde(rename = "OrderLifeCycleType", default)]
+    #[serde(rename = "OrderLifeCycleType")]
     pub order_life_cycle_type: crate::common::OrderLifeCycleType,
-    #[serde(rename = "PricingStrategy", default)]
+    #[serde(rename = "PricingStrategy")]
     pub pricing_strategy: crate::common::PricingStrategy,
-    #[serde(rename = "ProductGrouping", default)]
+    #[serde(rename = "ProductGrouping")]
     pub product_grouping: crate::common::ProductGrouping,
-    #[serde(rename = "WebStoreType", default)]
+    #[serde(rename = "WebStoreType")]
     pub web_store_type: crate::common::WebStoreType,
-    #[serde(rename = "WinProbabilityScoringStatus", default)]
+    #[serde(rename = "WinProbabilityScoringStatus")]
     pub win_probability_scoring_status: crate::metadata::forecasting::WinProbabilityScoringStatus,
-    #[serde(rename = "LookupValueType", default)]
+    #[serde(rename = "LookupValueType")]
     pub lookup_value_type: crate::metadata::automation::LookupValueType,
-    #[serde(rename = "FieldUpdateOperation", default)]
+    #[serde(rename = "FieldUpdateOperation")]
     pub field_update_operation: crate::metadata::automation::FieldUpdateOperation,
-    #[serde(rename = "KnowledgeWorkflowAction", default)]
+    #[serde(rename = "KnowledgeWorkflowAction")]
     pub knowledge_workflow_action: crate::metadata::automation::KnowledgeWorkflowAction,
-    #[serde(rename = "NotificationDefinitionType", default)]
+    #[serde(rename = "NotificationDefinitionType")]
     pub notification_definition_type: crate::metadata::automation::NotificationDefinitionType,
-    #[serde(rename = "NotificationTriggerObject", default)]
+    #[serde(rename = "NotificationTriggerObject")]
     pub notification_trigger_object: crate::metadata::automation::NotificationTriggerObject,
-    #[serde(rename = "NotificationStatus", default)]
+    #[serde(rename = "NotificationStatus")]
     pub notification_status: crate::metadata::automation::NotificationStatus,
-    #[serde(rename = "NotificationTriggerType", default)]
+    #[serde(rename = "NotificationTriggerType")]
     pub notification_trigger_type: crate::metadata::automation::NotificationTriggerType,
-    #[serde(rename = "NotificationUsageType", default)]
+    #[serde(rename = "NotificationUsageType")]
     pub notification_usage_type: crate::metadata::automation::NotificationUsageType,
-    #[serde(rename = "SendAction", default)]
+    #[serde(rename = "SendAction")]
     pub send_action: crate::metadata::automation::SendAction,
-    #[serde(rename = "ActionTaskAssignedToTypes", default)]
+    #[serde(rename = "ActionTaskAssignedToTypes")]
     pub action_task_assigned_to_types: crate::metadata::automation::ActionTaskAssignedToTypes,
-    #[serde(rename = "ActionEmailRecipientTypes", default)]
+    #[serde(rename = "ActionEmailRecipientTypes")]
     pub action_email_recipient_types: crate::metadata::automation::ActionEmailRecipientTypes,
-    #[serde(rename = "ActionEmailSenderType", default)]
+    #[serde(rename = "ActionEmailSenderType")]
     pub action_email_sender_type: crate::metadata::automation::ActionEmailSenderType,
-    #[serde(rename = "WorkflowTriggerTypes", default)]
+    #[serde(rename = "WorkflowTriggerTypes")]
     pub workflow_trigger_types: crate::metadata::automation::WorkflowTriggerTypes,
-    #[serde(rename = "WorkflowTimeUnits", default)]
+    #[serde(rename = "WorkflowTimeUnits")]
     pub workflow_time_units: crate::metadata::automation::WorkflowTimeUnits,
-    #[serde(rename = "ExtendedErrorCode", default)]
+    #[serde(rename = "ExtendedErrorCode")]
     pub extended_error_code: crate::metadata::metadata_api::ExtendedErrorCode,
-    #[serde(rename = "TestLevel", default)]
+    #[serde(rename = "TestLevel")]
     pub test_level: crate::metadata::deploy::TestLevel,
-    #[serde(rename = "AsyncRequestState", default)]
+    #[serde(rename = "AsyncRequestState")]
     pub async_request_state: crate::metadata::metadata_api::AsyncRequestState,
-    #[serde(rename = "LogCategory", default)]
+    #[serde(rename = "LogCategory")]
     pub log_category: crate::metadata::metadata_api::LogCategory,
-    #[serde(rename = "LogCategoryLevel", default)]
+    #[serde(rename = "LogCategoryLevel")]
     pub log_category_level: crate::metadata::metadata_api::LogCategoryLevel,
-    #[serde(rename = "LogType", default)]
+    #[serde(rename = "LogType")]
     pub log_type: crate::metadata::apex::LogType,
     #[serde(rename = "ID", default)]
     pub id: String,
-    #[serde(rename = "StatusCode", default)]
+    #[serde(rename = "StatusCode")]
     pub status_code: crate::metadata::metadata_api::StatusCode,
     #[serde(rename = "AllOrNoneHeader", default)]
     pub all_or_none_header: String,

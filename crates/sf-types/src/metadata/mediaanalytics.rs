@@ -76,7 +76,7 @@ pub struct PipelineInspMetricConfig {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "metric", default)]
+    #[serde(rename = "metric")]
     pub metric: PipelineInspectionMetric,
 }
 /// The descriptor of [`PipelineInspMetricConfig`].

@@ -1970,7 +1970,7 @@ impl crate::descriptor::Described for FlowAssignmentOperator {
 pub struct FlowAttribute {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: FlowAttributeType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -2402,7 +2402,7 @@ pub struct FlowChoice {
     pub choice_icon: Option<FlowIcon>,
     #[serde(rename = "choiceText", default)]
     pub choice_text: String,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::FlowDataType,
     #[serde(rename = "userInput", default, skip_serializing_if = "Option::is_none")]
     pub user_input: Option<FlowChoiceUserInput>,
@@ -2960,7 +2960,7 @@ pub struct FlowCollectionMapItem {
     pub process_metadata_values: Vec<FlowMetadataValue>,
     #[serde(rename = "assignToFieldReference", default)]
     pub assign_to_field_reference: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: FlowAssignmentOperator,
     #[serde(rename = "value", default)]
     pub value: FlowElementReferenceOrValue,
@@ -3053,7 +3053,7 @@ pub struct FlowCollectionProcessor {
         skip_serializing_if = "Option::is_none"
     )]
     pub assign_next_value_to_reference: Option<String>,
-    #[serde(rename = "collectionProcessorType", default)]
+    #[serde(rename = "collectionProcessorType")]
     pub collection_processor_type: FlowCollectionProcessorType,
     #[serde(rename = "collectionReference", default)]
     pub collection_reference: String,
@@ -3352,7 +3352,7 @@ pub struct FlowCollectionSortOption {
     pub does_put_empty_string_and_null_first: bool,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(rename = "sortOrder", default)]
+    #[serde(rename = "sortOrder")]
     pub sort_order: crate::common::SortOrder,
 }
 /// The descriptor of [`FlowCollectionSortOption`].
@@ -3760,7 +3760,7 @@ pub struct FlowCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub left_value_reference: Option<String>,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: FlowComparisonOperator,
     #[serde(
         rename = "rightValue",
@@ -3939,7 +3939,7 @@ pub struct FlowConstant {
     pub description: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::FlowDataType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
@@ -4768,7 +4768,7 @@ pub struct FlowDynamicChoiceSet {
         skip_serializing_if = "Option::is_none"
     )]
     pub collection_reference: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::FlowDataType,
     #[serde(rename = "displayField", default)]
     pub display_field: String,
@@ -7262,7 +7262,7 @@ pub struct FlowNodeGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub fault_connector: Option<FlowConnector>,
-    #[serde(rename = "groupType", default)]
+    #[serde(rename = "groupType")]
     pub group_type: FlowNodeGroupType,
     #[serde(
         rename = "sourceBranchApiName",
@@ -10872,7 +10872,7 @@ pub struct FlowScreenField {
     pub extension_name: Option<String>,
     #[serde(rename = "fieldText", default, skip_serializing_if = "Option::is_none")]
     pub field_text: Option<String>,
-    #[serde(rename = "fieldType", default)]
+    #[serde(rename = "fieldType")]
     pub field_type: FlowScreenFieldType,
     #[serde(rename = "fields", default)]
     pub fields: Vec<FlowScreenField>,
@@ -12721,7 +12721,7 @@ pub struct FlowStageStepAssignee {
     pub process_metadata_values: Vec<FlowMetadataValue>,
     #[serde(rename = "assignee", default, skip_serializing_if = "Option::is_none")]
     pub assignee: Option<FlowElementReferenceOrValue>,
-    #[serde(rename = "assigneeType", default)]
+    #[serde(rename = "assigneeType")]
     pub assignee_type: FlowStageStepAssigneeType,
 }
 /// The descriptor of [`FlowStageStepAssignee`].
@@ -14879,7 +14879,7 @@ impl crate::descriptor::Described for FlowTestAssertion {
 pub struct FlowTestCondition {
     #[serde(rename = "leftValueReference", default)]
     pub left_value_reference: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: FlowComparisonOperator,
     #[serde(
         rename = "rightValue",
@@ -14935,7 +14935,7 @@ impl crate::descriptor::Described for FlowTestCondition {
 pub struct FlowTestDataSource {
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
-    #[serde(rename = "dataSourceType", default)]
+    #[serde(rename = "dataSourceType")]
     pub data_source_type: FlowTestDataSourceType,
     #[serde(
         rename = "testDataJson",
@@ -15154,7 +15154,7 @@ impl crate::descriptor::Described for FlowTestIsolObjExtlKey {
 pub struct FlowTestParameter {
     #[serde(rename = "leftValueReference", default)]
     pub left_value_reference: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: FlowTestParameterType,
     #[serde(rename = "value", default)]
     pub value: FlowTestReferenceOrValue,
@@ -16107,7 +16107,7 @@ pub struct FlowTransformValueAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub output_field_api_name: Option<String>,
-    #[serde(rename = "transformType", default)]
+    #[serde(rename = "transformType")]
     pub transform_type: FlowTransformValueActionType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
@@ -16531,7 +16531,7 @@ pub struct FlowValueMap {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_value: Option<String>,
-    #[serde(rename = "defaultValueStrategy", default)]
+    #[serde(rename = "defaultValueStrategy")]
     pub default_value_strategy: FlowValueMapDefaultStrategy,
     #[serde(
         rename = "description",
@@ -16541,9 +16541,9 @@ pub struct FlowValueMap {
     pub description: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "sourceType", default)]
+    #[serde(rename = "sourceType")]
     pub source_type: FlowValueMapDataType,
-    #[serde(rename = "targetType", default)]
+    #[serde(rename = "targetType")]
     pub target_type: FlowValueMapDataType,
     #[serde(rename = "valueMapEntries", default)]
     pub value_map_entries: Vec<FlowValueMapEntry>,
@@ -16906,7 +16906,7 @@ pub struct FlowVariable {
     pub name: Option<String>,
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: crate::common::FlowDataType,
     #[serde(
         rename = "isCollection",

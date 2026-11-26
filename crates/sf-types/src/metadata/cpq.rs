@@ -596,7 +596,7 @@ impl crate::descriptor::Described for InputValueType {
 pub struct PriceRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "conditionLogic", default)]
+    #[serde(rename = "conditionLogic")]
     pub condition_logic: ConditionLogic,
     #[serde(
         rename = "description",
@@ -626,7 +626,7 @@ pub struct PriceRule {
     pub price_rule_execution_stages: Vec<PriceRuleExecutionStage>,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: RuleStatus,
 }
 /// The descriptor of [`PriceRule`].
@@ -768,7 +768,7 @@ pub struct PriceRuleAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: TypeOfAction,
 }
 /// The descriptor of [`PriceRuleAction`].
@@ -836,7 +836,7 @@ pub struct PriceRuleActionItem {
     pub field: String,
     #[serde(rename = "fieldValue", default)]
     pub field_value: String,
-    #[serde(rename = "fieldValueType", default)]
+    #[serde(rename = "fieldValueType")]
     pub field_value_type: InputValueType,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
@@ -933,11 +933,11 @@ pub struct PriceRuleCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub condition_variable: Option<String>,
-    #[serde(rename = "matchType", default)]
+    #[serde(rename = "matchType")]
     pub match_type: TargetEntityMatchType,
     #[serde(rename = "priceRuleConditionFilters", default)]
     pub price_rule_condition_filters: Vec<PriceRuleConditionFilter>,
-    #[serde(rename = "scope", default)]
+    #[serde(rename = "scope")]
     pub scope: ConditionType,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
@@ -1074,7 +1074,7 @@ pub struct PriceRuleConditionFilter {
         skip_serializing_if = "Option::is_none"
     )]
     pub field_value_type: Option<ConditionFilterInputValueType>,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: ConditionFilterOperator,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,

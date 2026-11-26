@@ -98,13 +98,21 @@ fn an_undeclared_enum_value_is_kept_and_an_empty_one_is_an_xml_error() {
         .expect("an ApexClass");
     assert_eq!(
         class.status,
-        ApexCodeUnitStatus::Other("Sleeping".to_owned())
+        Some(ApexCodeUnitStatus::Other("Sleeping".to_owned()))
     );
-    let xml = apex_class("").replace("<status>Active</status>", "<status></status>");
+    // The status of an `ApexTrigger` is required, so its empty element is not an absent one.
+    let xml = format!(
+        r#"<ApexTrigger xmlns="{NAMESPACE}">
+    <apiVersion>66.0</apiVersion>
+    <status></status>
+</ApexTrigger>"#
+    );
     assert!(matches!(
-        error(parse_component("ApexClass", &xml)),
+        error(parse_component("ApexTrigger", &xml)),
         ParseComponentError::Xml(_)
     ));
+    let valid = xml.replace("<status></status>", "<status>Active</status>");
+    parse_component("ApexTrigger", &valid).expect("the trigger with a status parses");
 }
 
 #[test]

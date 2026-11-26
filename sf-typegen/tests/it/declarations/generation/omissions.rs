@@ -1193,6 +1193,54 @@ fn a_correction_that_is_optional_and_not_a_list_gives_an_optional_field() {
     );
 }
 
+/// A correction that keeps the declared type `string` of `on.name` and makes it optional.
+fn made_optional(on: &str, name: &str) -> String {
+    format!(
+        "[[correction]]\non = \"{on}\"\nname = \"{name}\"\ndeclared = \"string\"\ntype = \"string\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n"
+    )
+}
+
+#[test]
+fn a_correction_that_keeps_the_type_makes_a_required_element_optional() {
+    let generated = generate_from(declared());
+    assert_eq!(generated.shape("ZzNumbers", "listed"), primitive("String"));
+    let text = made_optional("ZzNumbers", "listed");
+    assert!(omissions(&text).corrections[0].only_makes_optional());
+    let generated = generate_from(declared().with_omissions(omissions(&text)));
+    assert_eq!(
+        generated.shape("ZzNumbers", "listed"),
+        opt(primitive("String"))
+    );
+}
+
+#[test]
+fn a_correction_that_only_makes_optional_is_refused_when_the_source_declares_it_optional() {
+    let error = refused(&made_optional("ZzWidget", "declaredOptional"));
+    assert_eq!(
+        error,
+        OmissionsError::AlreadyOptional {
+            entry: "correction `ZzWidget.declaredOptional`".to_owned()
+        }
+    );
+    assert!(error.to_string().contains("no longer needed"), "{error}");
+}
+
+#[test]
+fn a_correction_that_changes_the_type_or_the_list_shape_does_not_only_make_optional() {
+    for text in [
+        correction("string", "string"),
+        correction("string", "string").replace("optional = false", "optional = true"),
+        correction("string", "int")
+            .replace("optional = false", "optional = true")
+            .replace("list = true", "list = false"),
+    ] {
+        assert!(
+            !omissions(&text).corrections[0].only_makes_optional(),
+            "{text}"
+        );
+    }
+}
+
 #[test]
 fn a_correction_is_refused_when_the_source_declares_another_type() {
     let error = refused(&correction("number", "boolean"));

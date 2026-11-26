@@ -747,7 +747,7 @@ impl crate::descriptor::Described for ActionableListType {
 pub struct ActnblListKeyPrfmIndDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "aggregateOperationName", default)]
+    #[serde(rename = "aggregateOperationName")]
     pub aggregate_operation_name: ActionableListKPIAggType,
     #[serde(
         rename = "description",
@@ -767,7 +767,7 @@ pub struct ActnblListKeyPrfmIndDef {
     pub master_label: String,
     #[serde(rename = "objectName", default)]
     pub object_name: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ActionableListKPIStType,
 }
 /// The descriptor of [`ActnblListKeyPrfmIndDef`].

@@ -134,7 +134,7 @@ pub struct Portal {
         skip_serializing_if = "Option::is_none"
     )]
     pub stylesheet_document: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: PortalType,
 }
 /// The descriptor of [`Portal`].

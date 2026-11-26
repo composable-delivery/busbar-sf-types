@@ -112,6 +112,10 @@ name = "omitted_types"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "required_enums"
+required-features = ["apex"]
+
+[[test]]
 name = "hostile_readers"
 required-features = ["apex", "dyn-component"]
 

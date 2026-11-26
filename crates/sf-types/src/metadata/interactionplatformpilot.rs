@@ -565,7 +565,7 @@ pub struct DataMapperDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_output_file_name: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DataMapperType,
     #[serde(
         rename = "xmlOutputTagsOrder",
@@ -1712,7 +1712,7 @@ pub struct FlexcardDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub flexcard_key: Option<String>,
-    #[serde(rename = "flexcardType", default)]
+    #[serde(rename = "flexcardType")]
     pub flexcard_type: FlexcardType,
     #[serde(
         rename = "isActive",

@@ -384,11 +384,11 @@ pub struct EmailServicesFunction {
     pub full_name: Option<String>,
     #[serde(rename = "apexClass", default)]
     pub apex_class: String,
-    #[serde(rename = "attachmentOption", default)]
+    #[serde(rename = "attachmentOption")]
     pub attachment_option: EmailServicesAttOptions,
-    #[serde(rename = "authenticationFailureAction", default)]
+    #[serde(rename = "authenticationFailureAction")]
     pub authentication_failure_action: EmailServicesErrorAction,
-    #[serde(rename = "authorizationFailureAction", default)]
+    #[serde(rename = "authorizationFailureAction")]
     pub authorization_failure_action: EmailServicesErrorAction,
     #[serde(
         rename = "authorizedSenders",
@@ -404,7 +404,7 @@ pub struct EmailServicesFunction {
         skip_serializing_if = "Option::is_none"
     )]
     pub error_routing_address: Option<String>,
-    #[serde(rename = "functionInactiveAction", default)]
+    #[serde(rename = "functionInactiveAction")]
     pub function_inactive_action: EmailServicesErrorAction,
     #[serde(rename = "functionName", default)]
     pub function_name: String,
@@ -443,7 +443,7 @@ pub struct EmailServicesFunction {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tls_required: Option<bool>,
-    #[serde(rename = "overLimitAction", default)]
+    #[serde(rename = "overLimitAction")]
     pub over_limit_action: EmailServicesErrorAction,
 }
 /// The descriptor of [`EmailServicesFunction`].
@@ -647,7 +647,7 @@ pub struct EmailTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "encodingKey", default)]
+    #[serde(rename = "encodingKey")]
     pub encoding_key: crate::common::Encoding,
     #[serde(
         rename = "letterhead",
@@ -671,13 +671,13 @@ pub struct EmailTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_entity_type: Option<String>,
-    #[serde(rename = "style", default)]
+    #[serde(rename = "style")]
     pub style: EmailTemplateStyle,
     #[serde(rename = "subject", default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<String>,
     #[serde(rename = "textOnly", default, skip_serializing_if = "Option::is_none")]
     pub text_only: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: EmailTemplateType,
     #[serde(
         rename = "uiType",

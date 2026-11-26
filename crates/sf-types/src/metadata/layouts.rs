@@ -455,7 +455,7 @@ impl crate::descriptor::Described for FeedLayout {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeedLayoutComponent {
-    #[serde(rename = "componentType", default)]
+    #[serde(rename = "componentType")]
     pub component_type: FeedLayoutComponentType,
     #[serde(
         rename = "height",
@@ -614,7 +614,7 @@ pub struct FeedLayoutFilter {
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_filter_name: Option<String>,
-    #[serde(rename = "feedFilterType", default)]
+    #[serde(rename = "feedFilterType")]
     pub feed_filter_type: FeedLayoutFilterType,
     #[serde(
         rename = "feedItemType",
@@ -1516,7 +1516,7 @@ pub struct LayoutSection {
     pub label: Option<String>,
     #[serde(rename = "layoutColumns", default)]
     pub layout_columns: Vec<LayoutColumn>,
-    #[serde(rename = "style", default)]
+    #[serde(rename = "style")]
     pub style: crate::common::LayoutSectionStyle,
 }
 /// The descriptor of [`LayoutSection`].
@@ -2272,7 +2272,7 @@ pub struct SummaryLayout {
     pub size_z: Option<i32>,
     #[serde(rename = "summaryLayoutItems", default)]
     pub summary_layout_items: Vec<SummaryLayoutItem>,
-    #[serde(rename = "summaryLayoutStyle", default)]
+    #[serde(rename = "summaryLayoutStyle")]
     pub summary_layout_style: SummaryLayoutStyle,
 }
 /// The descriptor of [`SummaryLayout`].

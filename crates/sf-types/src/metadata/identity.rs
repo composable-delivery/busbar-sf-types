@@ -163,7 +163,7 @@ pub struct AuthProvider {
     pub plugin: Option<String>,
     #[serde(rename = "portal", default, skip_serializing_if = "Option::is_none")]
     pub portal: Option<String>,
-    #[serde(rename = "providerType", default)]
+    #[serde(rename = "providerType")]
     pub provider_type: AuthProviderType,
     #[serde(
         rename = "registrationHandler",
@@ -927,7 +927,7 @@ pub struct IdentityVerificationProcDtl {
     pub full_name: Option<String>,
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
-    #[serde(rename = "dataSourceType", default)]
+    #[serde(rename = "dataSourceType")]
     pub data_source_type: IdentityVerificationDataSourceType,
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
@@ -1001,7 +1001,7 @@ pub struct IdentityVerificationProcDtl {
     pub search_result_sort_by: Option<String>,
     #[serde(rename = "searchSequenceNumber", default)]
     pub search_sequence_number: i32,
-    #[serde(rename = "searchType", default)]
+    #[serde(rename = "searchType")]
     pub search_type: IdentityVerificationSearchType,
 }
 /// The descriptor of [`IdentityVerificationProcDtl`].
@@ -1195,7 +1195,7 @@ pub struct IdentityVerificationProcFld {
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_field_label: Option<String>,
-    #[serde(rename = "dataSourceType", default)]
+    #[serde(rename = "dataSourceType")]
     pub data_source_type: IdentityVerificationProcFldDataSourceType,
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
@@ -1208,7 +1208,7 @@ pub struct IdentityVerificationProcFld {
     pub field_data_type: Option<IdentityVerificationProcFldFieldDataType>,
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
-    #[serde(rename = "fieldType", default)]
+    #[serde(rename = "fieldType")]
     pub field_type: IdentityVerificationProcFldFieldType,
     #[serde(
         rename = "fieldValueFormula",
@@ -2497,9 +2497,9 @@ pub struct SamlSsoConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub execution_user_id: Option<String>,
-    #[serde(rename = "identityLocation", default)]
+    #[serde(rename = "identityLocation")]
     pub identity_location: SamlIdentityLocationType,
-    #[serde(rename = "identityMapping", default)]
+    #[serde(rename = "identityMapping")]
     pub identity_mapping: SamlIdentityType,
     #[serde(rename = "issuer", default)]
     pub issuer: String,
@@ -2548,7 +2548,7 @@ pub struct SamlSsoConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_jit_handler_id: Option<String>,
-    #[serde(rename = "samlVersion", default)]
+    #[serde(rename = "samlVersion")]
     pub saml_version: SamlType,
     #[serde(
         rename = "singleLogoutBinding",

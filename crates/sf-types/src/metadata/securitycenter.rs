@@ -87,7 +87,7 @@ pub struct SecuritySignalSourceDef {
     pub domino_app: String,
     #[serde(rename = "mktDataConnection", default)]
     pub mkt_data_connection: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: SecuritySignalStatus,
     #[serde(rename = "type", default)]
     pub r#type: String,

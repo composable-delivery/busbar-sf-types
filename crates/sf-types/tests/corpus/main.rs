@@ -52,7 +52,7 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [3709, 5710, 229, 0, 0]),
+    ("npsp-source", [3729, 5710, 209, 0, 0]),
     ("npsp-mdapi", [657, 129, 5, 0, 0]),
     ("sdr", [490, 48, 61, 0, 0]),
 ];
@@ -65,7 +65,7 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("npsp-mdapi", "CustomObject", 1),
     ("npsp-mdapi", "PermissionSet", 1),
     ("npsp-mdapi", "StandardValueSet", 1),
-    ("npsp-source", "ApexClass", 79),
+    ("npsp-source", "ApexClass", 59),
     ("npsp-source", "ApexComponent", 1),
     ("npsp-source", "ApexPage", 2),
     ("npsp-source", "ApexTrigger", 1),

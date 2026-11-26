@@ -399,11 +399,11 @@ impl crate::descriptor::Described for LicensedCustomPermissions {
 pub struct LoginFlow {
     #[serde(rename = "flow", default, skip_serializing_if = "Option::is_none")]
     pub flow: Option<String>,
-    #[serde(rename = "flowType", default)]
+    #[serde(rename = "flowType")]
     pub flow_type: LoginFlowType,
     #[serde(rename = "friendlyName", default)]
     pub friendly_name: String,
-    #[serde(rename = "uiLoginFlowType", default)]
+    #[serde(rename = "uiLoginFlowType")]
     pub ui_login_flow_type: UiLoginFlowType,
     #[serde(
         rename = "useLightningRuntime",
@@ -1844,7 +1844,7 @@ impl crate::component::MetadataType for PermissionSetGroup {
 pub struct PermissionSetLicenseDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "componentAccess", default)]
+    #[serde(rename = "componentAccess")]
     pub component_access: PsldComponentAccess,
     #[serde(rename = "customObjects", default)]
     pub custom_objects: Vec<PermissionSetLicenseDefinitionCustomObject>,
@@ -2261,7 +2261,7 @@ impl crate::descriptor::Described for PermissionSetServicePresenceStatusAccess {
 pub struct PermissionSetTabSetting {
     #[serde(rename = "tab", default)]
     pub tab: String,
-    #[serde(rename = "visibility", default)]
+    #[serde(rename = "visibility")]
     pub visibility: PermissionSetTabVisibility,
 }
 /// The descriptor of [`PermissionSetTabSetting`].
@@ -2963,7 +2963,7 @@ pub struct ProfileCategoryGroupVisibility {
     pub data_categories: Vec<String>,
     #[serde(rename = "dataCategoryGroup", default)]
     pub data_category_group: String,
-    #[serde(rename = "visibility", default)]
+    #[serde(rename = "visibility")]
     pub visibility: CategoryGroupVisibility,
 }
 /// The descriptor of [`ProfileCategoryGroupVisibility`].
@@ -4050,7 +4050,7 @@ impl crate::component::MetadataType for ProfileSessionSetting {
 pub struct ProfileTabVisibility {
     #[serde(rename = "tab", default)]
     pub tab: String,
-    #[serde(rename = "visibility", default)]
+    #[serde(rename = "visibility")]
     pub visibility: TabVisibility,
 }
 /// The descriptor of [`ProfileTabVisibility`].
@@ -4214,7 +4214,7 @@ pub struct RestrictionRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "enforcementType", default)]
+    #[serde(rename = "enforcementType")]
     pub enforcement_type: crate::common::EnforcementType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,

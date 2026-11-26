@@ -1267,7 +1267,7 @@ pub struct Package2 {
     pub description: String,
     #[serde(rename = "NamespacePrefix", default)]
     pub namespace_prefix: String,
-    #[serde(rename = "ContainerOptions", default)]
+    #[serde(rename = "ContainerOptions")]
     pub container_options: PackageType,
     #[serde(rename = "IsDeprecated", default)]
     pub is_deprecated: bool,
@@ -2585,7 +2585,7 @@ pub struct PackageCreateOptions {
     pub no_namespace: bool,
     #[serde(rename = "orgDependent", default)]
     pub org_dependent: bool,
-    #[serde(rename = "packageType", default)]
+    #[serde(rename = "packageType")]
     pub package_type: PackageType,
     #[serde(rename = "errorNotificationUsername", default)]
     pub error_notification_username: String,
@@ -8959,7 +8959,7 @@ pub struct SubscriberPackageVersionUninstallRequest {
     pub system_modstamp: f64,
     #[serde(rename = "SubscriberPackageVersionId", default)]
     pub subscriber_package_version_id: String,
-    #[serde(rename = "Status", default)]
+    #[serde(rename = "Status")]
     pub status: SubscriberPackageVersionUninstallRequestStatus,
 }
 /// The descriptor of [`SubscriberPackageVersionUninstallRequest`].

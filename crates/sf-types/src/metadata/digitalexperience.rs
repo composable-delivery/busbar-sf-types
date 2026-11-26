@@ -272,7 +272,7 @@ pub struct DigitalExperienceModule {
         skip_serializing_if = "Option::is_none"
     )]
     pub module_config: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: ManagedContentSpaceModuleStatusEnum,
 }
 /// The descriptor of [`DigitalExperienceModule`].

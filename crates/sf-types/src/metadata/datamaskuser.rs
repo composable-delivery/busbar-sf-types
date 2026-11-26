@@ -238,7 +238,7 @@ pub struct DataMaskPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub policy_snapshot: Option<String>,
-    #[serde(rename = "policyType", default)]
+    #[serde(rename = "policyType")]
     pub policy_type: DataMaskPolicyType,
     #[serde(
         rename = "runFrequency",

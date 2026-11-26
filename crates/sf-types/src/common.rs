@@ -489,7 +489,7 @@ pub struct AdvAcctForecastMeasureDef {
     pub forecast_data_measure_name: String,
     #[serde(rename = "forecastMeasureName", default)]
     pub forecast_measure_name: String,
-    #[serde(rename = "forecastMeasureType", default)]
+    #[serde(rename = "forecastMeasureType")]
     pub forecast_measure_type: AdvAcctFcstMeasureType,
     #[serde(
         rename = "isAdjustmentTracked",
@@ -1123,7 +1123,7 @@ pub struct BotInvocationMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_name: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: BotInvocationMappingType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -1330,7 +1330,7 @@ impl crate::descriptor::Described for BotMessage {
 pub struct BotNavigation {
     #[serde(rename = "botNavigationLinks", default)]
     pub bot_navigation_links: Vec<BotNavigationLink>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: BotNavigationType,
 }
 /// The descriptor of [`BotNavigation`].
@@ -1687,7 +1687,7 @@ pub struct BotStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub step_identifier: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: BotStepType,
 }
 /// The descriptor of [`BotStep`].
@@ -1836,9 +1836,9 @@ impl crate::descriptor::Described for BotStep {
 pub struct BotStepCondition {
     #[serde(rename = "leftOperandName", default)]
     pub left_operand_name: String,
-    #[serde(rename = "leftOperandType", default)]
+    #[serde(rename = "leftOperandType")]
     pub left_operand_type: ConversationVariableType,
-    #[serde(rename = "operatorType", default)]
+    #[serde(rename = "operatorType")]
     pub operator_type: BotStepConditionOperatorType,
     #[serde(
         rename = "rightOperandValue",
@@ -2198,7 +2198,7 @@ pub struct BotVariableOperand {
     pub source_value: Option<String>,
     #[serde(rename = "targetName", default)]
     pub target_name: String,
-    #[serde(rename = "targetType", default)]
+    #[serde(rename = "targetType")]
     pub target_type: ConversationVariableType,
 }
 /// The descriptor of [`BotVariableOperand`].
@@ -2362,7 +2362,7 @@ pub struct BotVariableOperation {
     pub source_variable_type: Option<ConversationVariableType>,
     #[serde(rename = "successMessages", default)]
     pub success_messages: Vec<BotMessage>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: BotVariableOperationType,
     #[serde(
         rename = "variableOperationIdentifier",
@@ -2958,7 +2958,7 @@ pub struct ConversationContextVariable {
     pub s_object_type: Option<String>,
     #[serde(rename = "contextVariableMappings", default)]
     pub context_variable_mappings: Vec<ConversationContextVariableMapping>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: ConversationDataType,
     #[serde(
         rename = "description",
@@ -3064,7 +3064,7 @@ pub struct ConversationContextVariableMapping {
     pub s_object_type: String,
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
-    #[serde(rename = "messageType", default)]
+    #[serde(rename = "messageType")]
     pub message_type: MessageType,
 }
 /// The descriptor of [`ConversationContextVariableMapping`].
@@ -3849,7 +3849,7 @@ impl crate::descriptor::Described for ConversationRecordLookupField {
 pub struct ConversationSystemMessage {
     #[serde(rename = "systemMessageMappings", default)]
     pub system_message_mappings: Vec<ConversationSystemMessageMapping>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ConversationSystemMessageType,
 }
 /// The descriptor of [`ConversationSystemMessage`].
@@ -3889,9 +3889,9 @@ impl crate::descriptor::Described for ConversationSystemMessage {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationSystemMessageMapping {
-    #[serde(rename = "mappingType", default)]
+    #[serde(rename = "mappingType")]
     pub mapping_type: ConversationMappingType,
-    #[serde(rename = "parameterType", default)]
+    #[serde(rename = "parameterType")]
     pub parameter_type: ConversationSystemMessageParamType,
     #[serde(rename = "variableName", default)]
     pub variable_name: String,
@@ -4082,7 +4082,7 @@ pub struct ConversationVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub collection_type: Option<ConversationVariableCollectionType>,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: ConversationDataType,
     #[serde(
         rename = "description",
@@ -9599,7 +9599,7 @@ impl crate::descriptor::Described for EmbeddedServiceLabelKey {
 pub struct EmbeddedServiceResource {
     #[serde(rename = "resource", default)]
     pub resource: String,
-    #[serde(rename = "resourceType", default)]
+    #[serde(rename = "resourceType")]
     pub resource_type: EmbeddedServiceResourceType,
 }
 /// The descriptor of [`EmbeddedServiceResource`].
@@ -10465,7 +10465,7 @@ impl crate::descriptor::Described for FeedItemType {
 pub struct FilterItem {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: FilterOperation,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -11181,11 +11181,11 @@ impl crate::descriptor::Described for FolderAccessTypes {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FolderShare {
-    #[serde(rename = "accessLevel", default)]
+    #[serde(rename = "accessLevel")]
     pub access_level: FolderShareAccessLevel,
     #[serde(rename = "sharedTo", default)]
     pub shared_to: String,
-    #[serde(rename = "sharedToType", default)]
+    #[serde(rename = "sharedToType")]
     pub shared_to_type: FolderSharedToType,
 }
 /// The descriptor of [`FolderShare`].
@@ -21803,7 +21803,7 @@ impl crate::descriptor::Described for PeriodTypes {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformActionList {
-    #[serde(rename = "actionListContext", default)]
+    #[serde(rename = "actionListContext")]
     pub action_list_context: PlatformActionListContext,
     #[serde(rename = "platformActionListItems", default)]
     pub platform_action_list_items: Vec<PlatformActionListItem>,
@@ -21998,7 +21998,7 @@ impl crate::descriptor::Described for PlatformActionListContext {
 pub struct PlatformActionListItem {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: PlatformActionType,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
@@ -22279,7 +22279,7 @@ pub struct ProfileActionOverride {
     pub action_name: String,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[serde(rename = "formFactor", default)]
+    #[serde(rename = "formFactor")]
     pub form_factor: FormFactor,
     #[serde(rename = "pageOrSobjectType", default)]
     pub page_or_sobject_type: String,
@@ -22289,7 +22289,7 @@ pub struct ProfileActionOverride {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_type: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ActionOverrideType,
 }
 /// The descriptor of [`ProfileActionOverride`].
@@ -24197,7 +24197,7 @@ impl crate::descriptor::Described for WorkflowAction {
 pub struct WorkflowActionReference {
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: WorkflowActionType,
 }
 /// The descriptor of [`WorkflowActionReference`].

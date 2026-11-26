@@ -140,7 +140,7 @@ pub struct AnalyticSnapshotMapping {
     pub aggregate_type: Option<crate::common::ReportSummaryType>,
     #[serde(rename = "sourceField", default)]
     pub source_field: String,
-    #[serde(rename = "sourceType", default)]
+    #[serde(rename = "sourceType")]
     pub source_type: ReportJobSourceTypes,
     #[serde(rename = "targetField", default)]
     pub target_field: String,
@@ -595,7 +595,7 @@ impl crate::descriptor::Described for AnalyticsAgentDefinitionType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AnalyticsAssetAction {
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: AnalyticsActionType,
     #[serde(
         rename = "analyticsAssetVersion",
@@ -603,7 +603,7 @@ pub struct AnalyticsAssetAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub analytics_asset_version: Option<String>,
-    #[serde(rename = "eventType", default)]
+    #[serde(rename = "eventType")]
     pub event_type: AnalyticsActionEventType,
     #[serde(
         rename = "parameters",
@@ -1420,7 +1420,7 @@ pub struct AnalyticsDashboardWidget {
     pub parameter_widget_defs: Vec<AnalyticsParamWidgetDef>,
     #[serde(rename = "textWidgetDefs", default)]
     pub text_widget_defs: Vec<AnalyticsTextWidgetDef>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: AnalyticsWidgetType,
     #[serde(rename = "vizWidgetDefs", default)]
     pub viz_widget_defs: Vec<AnalyticsVizWidgetDef>,
@@ -2916,9 +2916,9 @@ impl crate::component::MetadataType for AnalyticsWorkspace {
 pub struct AnalyticsWorkspaceAsset {
     #[serde(rename = "asset", default)]
     pub asset: String,
-    #[serde(rename = "assetType", default)]
+    #[serde(rename = "assetType")]
     pub asset_type: AnalyticsWorkspaceAssetType,
-    #[serde(rename = "assetUsageType", default)]
+    #[serde(rename = "assetUsageType")]
     pub asset_usage_type: AnalyticsWorkspaceAssetUsageType,
     #[serde(
         rename = "metadataSourceType",

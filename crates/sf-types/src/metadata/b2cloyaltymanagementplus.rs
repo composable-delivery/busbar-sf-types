@@ -135,7 +135,7 @@ impl crate::descriptor::Described for AppDomainUsageType {
 pub struct ApplicationSubtypeDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "applicationUsageType", default)]
+    #[serde(rename = "applicationUsageType")]
     pub application_usage_type: AppDomainUsageType,
     #[serde(
         rename = "description",
@@ -299,7 +299,7 @@ impl crate::descriptor::Described for AttrDataType {
 pub struct BusinessProcessTypeDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "applicationUsageType", default)]
+    #[serde(rename = "applicationUsageType")]
     pub application_usage_type: AppDomainUsageType,
     #[serde(
         rename = "description",
@@ -615,11 +615,11 @@ impl crate::descriptor::Described for EvaluationResult {
 pub struct ExplainabilityActionDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "actionLogSchemaType", default)]
+    #[serde(rename = "actionLogSchemaType")]
     pub action_log_schema_type: ActionLogSchemaType,
     #[serde(rename = "applicationSubtype", default)]
     pub application_subtype: String,
-    #[serde(rename = "applicationType", default)]
+    #[serde(rename = "applicationType")]
     pub application_type: EASAppType,
     #[serde(
         rename = "description",
@@ -857,11 +857,11 @@ impl crate::component::MetadataType for ExplainabilityActionVersion {
 pub struct ExplainabilityMsgTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "evaluationResult", default)]
+    #[serde(rename = "evaluationResult")]
     pub evaluation_result: EvaluationResult,
-    #[serde(rename = "expressionSetStepType", default)]
+    #[serde(rename = "expressionSetStepType")]
     pub expression_set_step_type: ExpressionSetStepType,
-    #[serde(rename = "expsSetProcessType", default)]
+    #[serde(rename = "expsSetProcessType")]
     pub exps_set_process_type: crate::common::ExpsSetProcessType,
     #[serde(
         rename = "isDefault",
@@ -1153,7 +1153,7 @@ pub struct IdentityVerificationProcDef {
         Vec<crate::metadata::identity::IdentityVerificationProcDtl>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "searchLayoutType", default)]
+    #[serde(rename = "searchLayoutType")]
     pub search_layout_type: IdentityVerificationSearchLayoutType,
 }
 /// The descriptor of [`IdentityVerificationProcDef`].
@@ -1285,7 +1285,7 @@ impl crate::descriptor::Described for IdentityVerificationSearchLayoutType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IntegrationProviderAttr {
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: AttrDataType,
     #[serde(
         rename = "dateTimeValue",
@@ -1568,7 +1568,7 @@ pub struct IntegrationProviderDef {
     pub output_data_processor: Option<String>,
     #[serde(rename = "providerLabel", default)]
     pub provider_label: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DefinitionType,
 }
 /// The descriptor of [`IntegrationProviderDef`].
@@ -1801,7 +1801,7 @@ pub struct ServiceProcess {
         skip_serializing_if = "Option::is_none"
     )]
     pub should_hide_empty_attributes: Option<bool>,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: SvcCatalogItemUsageType,
 }
 /// The descriptor of [`ServiceProcess`].
@@ -2141,7 +2141,7 @@ pub struct ServiceProcessDependency {
         skip_serializing_if = "Option::is_none"
     )]
     pub process_step_name: Option<SvcCtlgItemDpndProcType>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: SvcCatalogItemDependencyType,
 }
 /// The descriptor of [`ServiceProcessDependency`].

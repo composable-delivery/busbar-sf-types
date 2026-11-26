@@ -6,7 +6,7 @@
 pub struct BldgEnrgyIntensityCnfg {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "buildingEnergyIntensityType", default)]
+    #[serde(rename = "buildingEnergyIntensityType")]
     pub building_energy_intensity_type: BuildingEnergyIntensityType,
     #[serde(rename = "recordType", default)]
     pub record_type: String,
@@ -421,7 +421,7 @@ pub struct StnryAssetEnvSrcCnfg {
     pub full_name: Option<String>,
     #[serde(rename = "recordType", default)]
     pub record_type: String,
-    #[serde(rename = "stationaryAssetType", default)]
+    #[serde(rename = "stationaryAssetType")]
     pub stationary_asset_type: StationaryAssetType,
 }
 /// The descriptor of [`StnryAssetEnvSrcCnfg`].
@@ -523,7 +523,7 @@ pub struct SustainabilityUom {
     pub is_waste_uom: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "unitType", default)]
+    #[serde(rename = "unitType")]
     pub unit_type: UnitType,
 }
 /// The descriptor of [`SustainabilityUom`].
@@ -839,7 +839,7 @@ pub struct VehicleAssetEmssnSrcCnfg {
     pub full_name: Option<String>,
     #[serde(rename = "recordType", default)]
     pub record_type: String,
-    #[serde(rename = "vehicleAssetType", default)]
+    #[serde(rename = "vehicleAssetType")]
     pub vehicle_asset_type: VehicleAssetType,
 }
 /// The descriptor of [`VehicleAssetEmssnSrcCnfg`].

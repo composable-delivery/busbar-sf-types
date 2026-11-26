@@ -405,7 +405,7 @@ pub struct DocumentExtractionDefStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub step_number: Option<i32>,
-    #[serde(rename = "stepType", default)]
+    #[serde(rename = "stepType")]
     pub step_type: DocExtractReqStepType,
 }
 /// The descriptor of [`DocumentExtractionDefStep`].
@@ -642,7 +642,7 @@ pub struct DocumentExtrctDefProcFldr {
     pub content_hub_repository: Option<String>,
     #[serde(rename = "folderPath", default)]
     pub folder_path: String,
-    #[serde(rename = "folderType", default)]
+    #[serde(rename = "folderType")]
     pub folder_type: DocExtractDefFldrType,
     #[serde(
         rename = "lastProcessedTime",

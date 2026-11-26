@@ -443,7 +443,7 @@ pub struct Icon {
     pub image: String,
     #[serde(rename = "key", default)]
     pub key: String,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: IconUsageType,
 }
 /// The descriptor of [`Icon`].
@@ -830,7 +830,7 @@ impl crate::traits::SettingsType for InterestTaggingSettings {
 pub struct ParticipantRole {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "defaultAccessLevel", default)]
+    #[serde(rename = "defaultAccessLevel")]
     pub default_access_level: ParticipantRoleAccessLevel,
     #[serde(
         rename = "isActive",
@@ -992,7 +992,7 @@ pub struct RelatedRecordAssocCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub association_handler_apex_class: Option<String>,
-    #[serde(rename = "associationType", default)]
+    #[serde(rename = "associationType")]
     pub association_type: AssociationType,
     #[serde(
         rename = "description",
@@ -1000,7 +1000,7 @@ pub struct RelatedRecordAssocCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "eventType", default)]
+    #[serde(rename = "eventType")]
     pub event_type: AssociationEventType,
     #[serde(
         rename = "isProtected",
@@ -1021,7 +1021,7 @@ pub struct RelatedRecordAssocCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub selected_owner_field: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: AssociationStatusType,
 }
 /// The descriptor of [`RelatedRecordAssocCriteria`].

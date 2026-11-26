@@ -15974,7 +15974,7 @@ pub struct ExtlClntAppApplePushConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub certificate: Option<String>,
-    #[serde(rename = "environment", default)]
+    #[serde(rename = "environment")]
     pub environment: ApplePushEnvironmentType,
     #[serde(
         rename = "keyIdentifier",
@@ -17308,7 +17308,7 @@ pub struct ExtlClntAppPushSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub push_config_link: Option<String>,
-    #[serde(rename = "pushServiceType", default)]
+    #[serde(rename = "pushServiceType")]
     pub push_service_type: PushServiceType,
 }
 /// The descriptor of [`ExtlClntAppPushSettings`].
@@ -17485,7 +17485,7 @@ pub struct FeedItemSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub display_format: Option<FeedItemDisplayFormat>,
-    #[serde(rename = "feedItemType", default)]
+    #[serde(rename = "feedItemType")]
     pub feed_item_type: crate::common::FeedItemType,
 }
 /// The descriptor of [`FeedItemSettings`].
@@ -18969,9 +18969,9 @@ impl crate::descriptor::Described for FileType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FileTypeDispositionAssignmentBean {
-    #[serde(rename = "behavior", default)]
+    #[serde(rename = "behavior")]
     pub behavior: FileDownloadBehavior,
-    #[serde(rename = "fileType", default)]
+    #[serde(rename = "fileType")]
     pub file_type: FileType,
     #[serde(rename = "securityRiskFileType", default)]
     pub security_risk_file_type: bool,
@@ -19768,7 +19768,7 @@ pub struct ForecastRangeSettings {
     pub beginning: i32,
     #[serde(rename = "displaying", default)]
     pub displaying: i32,
-    #[serde(rename = "periodType", default)]
+    #[serde(rename = "periodType")]
     pub period_type: crate::common::PeriodTypes,
 }
 /// The descriptor of [`ForecastRangeSettings`].
@@ -20371,7 +20371,7 @@ pub struct ForecastingTypeSettings {
     pub displayed_category_api_names: Vec<String>,
     #[serde(rename = "forecastedCategoryApiNames", default)]
     pub forecasted_category_api_names: Vec<String>,
-    #[serde(rename = "forecastingDateType", default)]
+    #[serde(rename = "forecastingDateType")]
     pub forecasting_date_type: ForecastingDateType,
     #[serde(rename = "hasProductFamily", default)]
     pub has_product_family: bool,
@@ -21712,7 +21712,7 @@ impl crate::traits::SettingsType for IdentityProviderSettings {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IframeWhiteListUrl {
-    #[serde(rename = "context", default)]
+    #[serde(rename = "context")]
     pub context: IFrameWhitelistContext,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -48492,7 +48492,7 @@ impl crate::traits::SettingsType for SiteSettings {
 pub struct SocialCustomerServiceSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "caseSubjectOption", default)]
+    #[serde(rename = "caseSubjectOption")]
     pub case_subject_option: CaseSubjectOption,
     #[serde(
         rename = "enableAllFBResponseAccounts",

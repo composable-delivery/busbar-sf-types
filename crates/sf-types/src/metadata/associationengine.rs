@@ -398,7 +398,7 @@ pub struct OnboardingDataObjGrpVer {
         skip_serializing_if = "Option::is_none"
     )]
     pub onbrd_data_obj_grp_doc_catg_map: Option<Vec<OnbrdDataObjGrpDocCatgMap>>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: OnboardingDataObjVerGrpStatus,
 }
 /// The descriptor of [`OnboardingDataObjGrpVer`].
@@ -531,7 +531,7 @@ impl crate::descriptor::Described for OnboardingDataObjVerGrpStatus {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OnboardingDataObject {
-    #[serde(rename = "businessContext", default)]
+    #[serde(rename = "businessContext")]
     pub business_context: OnboardingDataObjBusContext,
     #[serde(
         rename = "fieldDetail",
@@ -701,7 +701,7 @@ pub struct OnboardingDataObjectGroup {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: OnboardingDataObjGrpUsageType,
     #[serde(
         rename = "versionDetail",
@@ -948,7 +948,7 @@ pub struct RecordAggregationDefinition {
     pub aggregate_from_object: String,
     #[serde(rename = "aggregateToObject", default)]
     pub aggregate_to_object: String,
-    #[serde(rename = "aggregationType", default)]
+    #[serde(rename = "aggregationType")]
     pub aggregation_type: RecordAggregationDefinitionAggregationType,
     #[serde(
         rename = "batchProcessingDefinition",
@@ -976,7 +976,7 @@ pub struct RecordAggregationDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_aggregation_object: Option<Vec<RecordAggregationObject>>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: RecordAggregationDefinitionStatus,
 }
 /// The descriptor of [`RecordAggregationDefinition`].
@@ -1240,7 +1240,7 @@ pub struct RecordAggregationJoinCondition {
     pub related_join_field: String,
     #[serde(rename = "relatedRecordAggregationObject", default)]
     pub related_record_aggregation_object: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: RecordAggregationJoinConditionType,
 }
 /// The descriptor of [`RecordAggregationJoinCondition`].
@@ -1570,7 +1570,7 @@ pub struct RecordAlertDataSource {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: RecordAlertDataSourceType,
 }
 /// The descriptor of [`RecordAlertDataSource`].

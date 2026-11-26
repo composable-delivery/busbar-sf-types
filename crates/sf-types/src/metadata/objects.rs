@@ -101,11 +101,11 @@ impl crate::descriptor::Described for ArticleTypeChannelDisplay {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ArticleTypeTemplate {
-    #[serde(rename = "channel", default)]
+    #[serde(rename = "channel")]
     pub channel: Channel,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
-    #[serde(rename = "template", default)]
+    #[serde(rename = "template")]
     pub template: Template,
 }
 /// The descriptor of [`ArticleTypeTemplate`].
@@ -4550,7 +4550,7 @@ pub struct ListView {
     pub columns: Vec<String>,
     #[serde(rename = "division", default, skip_serializing_if = "Option::is_none")]
     pub division: Option<String>,
-    #[serde(rename = "filterScope", default)]
+    #[serde(rename = "filterScope")]
     pub filter_scope: crate::common::FilterScope,
     #[serde(rename = "filters", default)]
     pub filters: Vec<ListViewFilter>,
@@ -4686,7 +4686,7 @@ impl crate::component::MetadataType for ListView {
 pub struct ListViewFilter {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -7968,7 +7968,7 @@ impl crate::descriptor::Described for ValueTranslation {
 pub struct WebLink {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "availability", default)]
+    #[serde(rename = "availability")]
     pub availability: crate::common::WebLinkAvailability,
     #[serde(
         rename = "description",
@@ -7976,7 +7976,7 @@ pub struct WebLink {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "displayType", default)]
+    #[serde(rename = "displayType")]
     pub display_type: crate::common::WebLinkDisplayType,
     #[serde(
         rename = "encodingKey",
@@ -8020,7 +8020,7 @@ pub struct WebLink {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_resizable: Option<bool>,
-    #[serde(rename = "linkType", default)]
+    #[serde(rename = "linkType")]
     pub link_type: crate::common::WebLinkType,
     #[serde(
         rename = "masterLabel",
@@ -8028,7 +8028,7 @@ pub struct WebLink {
         skip_serializing_if = "Option::is_none"
     )]
     pub master_label: Option<String>,
-    #[serde(rename = "openType", default)]
+    #[serde(rename = "openType")]
     pub open_type: crate::common::WebLinkWindowType,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,

@@ -148,6 +148,13 @@ pub enum OmissionsError {
         /// The type the source declares.
         found: String,
     },
+    /// A correction only makes its element optional, and the source declares the element
+    /// optional.
+    #[error("{entry} only makes the element optional, and the source declares it optional, so the correction is no longer needed")]
+    AlreadyOptional {
+        /// The entry.
+        entry: String,
+    },
 }
 
 /// Checks `omissions` against `program` and returns `program` with them merged. An error drops
@@ -403,7 +410,9 @@ fn check_declared_attribute<'e>(
 /// Checks a correction against the declarations. Only the text of the declared type is compared
 /// with the entry's `declared`: the entry's `optional` and `list` describe the corrected
 /// element, which replaces the declared type, optionality and list shape together, so the
-/// source's own are not compared.
+/// source's own are not compared. The one exception is an entry that
+/// [only makes the element optional](OmittedCorrection::only_makes_optional), which is refused
+/// when the source declares the element optional.
 fn check_correction<'e>(
     program: &Program,
     entry: &'e OmittedCorrection,
@@ -441,6 +450,9 @@ fn check_correction<'e>(
                 stated: entry.declared.clone(),
                 found: member.ty.text.clone(),
             });
+        }
+        if entry.only_makes_optional() && member.optional {
+            return Err(OmissionsError::AlreadyOptional { entry: label });
         }
     }
     check_type_name(&label, &entry.name, &entry.type_name)?;

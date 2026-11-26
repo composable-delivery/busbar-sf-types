@@ -104,7 +104,7 @@ fn an_unchanged_part_keeps_its_order_comments_attributes_and_empty_elements() {
          \t<fullName/>\n\t<unknown a=\"1\"><b/></unknown>\n\t<content></content>\n</ApexClass>\n<!-- after -->\n"
     );
     let written = updated!(ApexClass, &xml, |class| {
-        class.status = ApexCodeUnitStatus::Deleted;
+        class.status = Some(ApexCodeUnitStatus::Deleted);
     });
     assert_eq!(written, xml.replace("<status>Active", "<status>Deleted"));
 }
@@ -614,7 +614,7 @@ fn an_empty_root_receives_its_first_children() {
     let xml = format!("<ApexClass xmlns=\"{NAMESPACE}\"/>");
     let mut document = Document::parse(&xml).expect("parses");
     let mut value: ApexClass = document.read().expect("reads");
-    value.status = ApexCodeUnitStatus::Active;
+    value.status = Some(ApexCodeUnitStatus::Active);
     apply(&mut document, &value);
     assert_eq!(
         document.to_xml(),

@@ -198,7 +198,7 @@ impl crate::descriptor::Described for RecommendationConditionOperator {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecommendationConditionValue {
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: RecommendationConditionValueType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -321,7 +321,7 @@ impl crate::descriptor::Described for RecommendationConditionValueType {
 pub struct RecommendationLoadCondition {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: RecommendationConditionOperator,
     #[serde(rename = "value", default)]
     pub value: RecommendationConditionValue,
@@ -607,7 +607,7 @@ pub struct StrategyAction {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::InvocableActionType,
 }
 /// The descriptor of [`StrategyAction`].
@@ -1341,7 +1341,7 @@ pub struct StrategyNodeInvocableAction {
     pub argument: Vec<StrategyNodeInvocableActionArg>,
     #[serde(rename = "isGenerator", default)]
     pub is_generator: bool,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::InvocableActionType,
 }
 /// The descriptor of [`StrategyNodeInvocableAction`].

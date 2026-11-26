@@ -252,12 +252,13 @@ mod tests {
             .collect()
     }
 
-    /// An `MLDataDefinition` of `depth` open elements, the root included, each an element the
-    /// type reads, that declares `per_element` namespaces on each element and `extra` more on
-    /// the root.
+    /// An `MLDataDefinition` that is `depth` elements deep, the root included, each an element
+    /// the type reads, that declares `per_element` namespaces on each element and `extra` more
+    /// on the root. The deepest element is the required `type` of the innermost field, and the
+    /// definition and every field above it have their `type` too.
     fn declaring_definition(depth: usize, per_element: usize, extra: usize) -> String {
         let mut names = vec!["MLDataDefinition", "joinFields"];
-        names.resize(depth, "relatedField");
+        names.resize(depth - 1, "relatedField");
         let declared = declarations(per_element);
         let mut xml = String::new();
         for (index, name) in names.iter().enumerate() {
@@ -268,7 +269,9 @@ mod tests {
             } else {
                 String::new()
             };
-            xml.push_str(&format!("<{name}{declared}{more}>"));
+            xml.push_str(&format!(
+                "<{name}{declared}{more}><type{declared}>Prediction</type>"
+            ));
         }
         for name in names.iter().rev() {
             xml.push_str(&format!("</{name}>"));

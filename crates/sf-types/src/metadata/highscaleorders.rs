@@ -368,7 +368,7 @@ pub struct RegisteredExternalService {
     pub extension_point_name: Option<ExtensionPointName>,
     #[serde(rename = "externalServiceProvider", default)]
     pub external_service_provider: String,
-    #[serde(rename = "externalServiceProviderType", default)]
+    #[serde(rename = "externalServiceProviderType")]
     pub external_service_provider_type: RegistryProviderType,
     #[serde(rename = "iconUri", default, skip_serializing_if = "Option::is_none")]
     pub icon_uri: Option<String>,

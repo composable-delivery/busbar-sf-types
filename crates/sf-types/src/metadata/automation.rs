@@ -528,7 +528,7 @@ pub struct ApprovalProcess {
         skip_serializing_if = "Option::is_none"
     )]
     pub recall_actions: Option<ApprovalAction>,
-    #[serde(rename = "recordEditability", default)]
+    #[serde(rename = "recordEditability")]
     pub record_editability: RecordEditabilityType,
     #[serde(
         rename = "showApprovalHistory",
@@ -966,7 +966,7 @@ impl crate::descriptor::Described for ApprovalStepApprover {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApprovalStepRejectBehavior {
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: StepRejectBehaviorType,
 }
 /// The descriptor of [`ApprovalStepRejectBehavior`].
@@ -997,7 +997,7 @@ impl crate::descriptor::Described for ApprovalStepRejectBehavior {
 pub struct ApprovalSubmitter {
     #[serde(rename = "submitter", default, skip_serializing_if = "Option::is_none")]
     pub submitter: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ProcessSubmitterType,
 }
 /// The descriptor of [`ApprovalSubmitter`].
@@ -1038,7 +1038,7 @@ impl crate::descriptor::Described for ApprovalSubmitter {
 pub struct Approver {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: NextOwnerType,
 }
 /// The descriptor of [`Approver`].
@@ -1410,11 +1410,11 @@ pub struct AutomationPipeline {
     pub master_label: Option<String>,
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: AutomationPipelineStatus,
     #[serde(rename = "summary", default, skip_serializing_if = "Option::is_none")]
     pub summary: Option<String>,
-    #[serde(rename = "triggerType", default)]
+    #[serde(rename = "triggerType")]
     pub trigger_type: AutomationPipelineTrigType,
     #[serde(rename = "spec", default)]
     pub spec: String,
@@ -1934,7 +1934,7 @@ pub struct CleanRule {
     pub match_rule: String,
     #[serde(rename = "sourceSobjectType", default)]
     pub source_sobject_type: String,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: CleanRuleStatus,
     #[serde(rename = "targetSobjectType", default)]
     pub target_sobject_type: String,
@@ -2254,9 +2254,9 @@ impl crate::descriptor::Described for DupeSecurityOptionType {
 pub struct DuplicateRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "actionOnInsert", default)]
+    #[serde(rename = "actionOnInsert")]
     pub action_on_insert: DupeActionType,
-    #[serde(rename = "actionOnUpdate", default)]
+    #[serde(rename = "actionOnUpdate")]
     pub action_on_update: DupeActionType,
     #[serde(rename = "alertText", default, skip_serializing_if = "Option::is_none")]
     pub alert_text: Option<String>,
@@ -2286,7 +2286,7 @@ pub struct DuplicateRule {
     pub operations_on_insert: Vec<String>,
     #[serde(rename = "operationsOnUpdate", default)]
     pub operations_on_update: Vec<String>,
-    #[serde(rename = "securityOption", default)]
+    #[serde(rename = "securityOption")]
     pub security_option: DupeSecurityOptionType,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
@@ -2480,7 +2480,7 @@ impl crate::descriptor::Described for DuplicateRuleFilter {
 pub struct DuplicateRuleFilterItem {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -3056,7 +3056,7 @@ pub struct FieldMappingRow {
     pub field_mapping_fields: Vec<FieldMappingField>,
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
-    #[serde(rename = "mappingOperation", default)]
+    #[serde(rename = "mappingOperation")]
     pub mapping_operation: MappingOperation,
 }
 /// The descriptor of [`FieldMappingRow`].
@@ -3511,7 +3511,7 @@ pub struct MatchingRule {
     pub label: String,
     #[serde(rename = "matchingRuleItems", default)]
     pub matching_rule_items: Vec<MatchingRuleItem>,
-    #[serde(rename = "ruleStatus", default)]
+    #[serde(rename = "ruleStatus")]
     pub rule_status: MatchingRuleStatus,
 }
 /// The descriptor of [`MatchingRule`].
@@ -3603,7 +3603,7 @@ pub struct MatchingRuleItem {
     pub blank_value_behavior: Option<BlankValueBehavior>,
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
-    #[serde(rename = "matchingMethod", default)]
+    #[serde(rename = "matchingMethod")]
     pub matching_method: MatchingMethod,
 }
 /// The descriptor of [`MatchingRuleItem`].
@@ -5372,7 +5372,7 @@ pub struct WorkflowEmailRecipient {
     pub field: Option<String>,
     #[serde(rename = "recipient", default, skip_serializing_if = "Option::is_none")]
     pub recipient: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: ActionEmailRecipientTypes,
 }
 /// The descriptor of [`WorkflowEmailRecipient`].
@@ -5456,7 +5456,7 @@ pub struct WorkflowFieldUpdate {
     pub name: String,
     #[serde(rename = "notifyAssignee", default)]
     pub notify_assignee: bool,
-    #[serde(rename = "operation", default)]
+    #[serde(rename = "operation")]
     pub operation: FieldUpdateOperation,
     #[serde(rename = "protected", default)]
     pub protected: bool,
@@ -5795,7 +5795,7 @@ impl crate::component::MetadataType for WorkflowFlowAutomation {
 pub struct WorkflowKnowledgePublish {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "action", default)]
+    #[serde(rename = "action")]
     pub action: KnowledgeWorkflowAction,
     #[serde(
         rename = "description",
@@ -5928,11 +5928,11 @@ pub struct WorkflowNotification {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_object_api_ref: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: NotificationStatus,
-    #[serde(rename = "triggerEventType", default)]
+    #[serde(rename = "triggerEventType")]
     pub trigger_event_type: NotificationTriggerType,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: NotificationUsageType,
 }
 /// The descriptor of [`WorkflowNotification`].
@@ -6234,7 +6234,7 @@ pub struct WorkflowRule {
     pub failed_migration_tool_version: Option<String>,
     #[serde(rename = "formula", default, skip_serializing_if = "Option::is_none")]
     pub formula: Option<String>,
-    #[serde(rename = "triggerType", default)]
+    #[serde(rename = "triggerType")]
     pub trigger_type: WorkflowTriggerTypes,
     #[serde(rename = "workflowTimeTriggers", default)]
     pub workflow_time_triggers: Vec<WorkflowTimeTrigger>,
@@ -6357,7 +6357,7 @@ impl crate::component::MetadataType for WorkflowRule {
 pub struct WorkflowSend {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "action", default)]
+    #[serde(rename = "action")]
     pub action: SendAction,
     #[serde(
         rename = "description",
@@ -6460,7 +6460,7 @@ pub struct WorkflowTask {
         skip_serializing_if = "Option::is_none"
     )]
     pub assigned_to: Option<String>,
-    #[serde(rename = "assignedToType", default)]
+    #[serde(rename = "assignedToType")]
     pub assigned_to_type: ActionTaskAssignedToTypes,
     #[serde(
         rename = "description",
@@ -6624,7 +6624,7 @@ pub struct WorkflowTimeTrigger {
         skip_serializing_if = "Option::is_none"
     )]
     pub time_length: Option<String>,
-    #[serde(rename = "workflowTimeTriggerUnit", default)]
+    #[serde(rename = "workflowTimeTriggerUnit")]
     pub workflow_time_trigger_unit: WorkflowTimeUnits,
 }
 /// The descriptor of [`WorkflowTimeTrigger`].

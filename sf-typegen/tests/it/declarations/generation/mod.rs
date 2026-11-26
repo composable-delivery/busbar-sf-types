@@ -20,6 +20,7 @@ mod placement;
 mod re_exports;
 mod references;
 mod registry_documents;
+mod required_enums;
 mod requirement_categories;
 mod stability;
 mod uncategorized;

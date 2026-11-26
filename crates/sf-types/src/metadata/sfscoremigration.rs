@@ -154,7 +154,7 @@ pub struct ServiceScheduleConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_aerial_travel_speed: Option<i32>,
-    #[serde(rename = "distanceMeasurementUnit", default)]
+    #[serde(rename = "distanceMeasurementUnit")]
     pub distance_measurement_unit: DistanceMeasurementUnit,
     #[serde(
         rename = "isCmplxWrkSldngByTerrEnabled",

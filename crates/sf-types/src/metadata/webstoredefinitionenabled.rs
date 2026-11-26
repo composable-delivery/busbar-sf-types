@@ -53,7 +53,7 @@ pub struct WebStoreBundle {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_language: Option<String>,
-    #[serde(rename = "defaultTaxLocaleType", default)]
+    #[serde(rename = "defaultTaxLocaleType")]
     pub default_tax_locale_type: crate::common::TaxLocaleType,
     #[serde(
         rename = "description",
@@ -84,7 +84,7 @@ pub struct WebStoreBundle {
         skip_serializing_if = "Option::is_none"
     )]
     pub order_life_cycle_type: Option<crate::common::OrderLifeCycleType>,
-    #[serde(rename = "pricingStrategy", default)]
+    #[serde(rename = "pricingStrategy")]
     pub pricing_strategy: crate::common::PricingStrategy,
     #[serde(
         rename = "productGrouping",
@@ -127,7 +127,7 @@ pub struct WebStoreBundle {
         skip_serializing_if = "Option::is_none"
     )]
     pub supported_ship_to_countries: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: crate::common::WebStoreType,
 }
 /// The descriptor of [`WebStoreBundle`].

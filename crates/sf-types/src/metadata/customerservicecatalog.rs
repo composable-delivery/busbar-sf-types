@@ -379,7 +379,7 @@ impl crate::component::MetadataType for SvcCatalogCategory {
 pub struct SvcCatalogFilterCondition {
     #[serde(rename = "index", default)]
     pub index: i32,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: CriterionOperator,
     #[serde(rename = "source", default)]
     pub source: String,
@@ -443,7 +443,7 @@ pub struct SvcCatalogFilterCriteria {
     pub full_name: Option<String>,
     #[serde(rename = "conditions", default)]
     pub conditions: Vec<SvcCatalogFilterCondition>,
-    #[serde(rename = "criteriaRelation", default)]
+    #[serde(rename = "criteriaRelation")]
     pub criteria_relation: CriteriaRelationshipType,
     #[serde(
         rename = "description",

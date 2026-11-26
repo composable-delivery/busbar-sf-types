@@ -200,7 +200,7 @@ pub struct EnablementMeasureDefinition {
     pub master_label: String,
     #[serde(rename = "sourceMeasureObject", default)]
     pub source_measure_object: EnablementMeasureSourceObjectDefinition,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: EnblProgramMeasureStatus,
 }
 /// The descriptor of [`EnablementMeasureDefinition`].
@@ -288,7 +288,7 @@ pub struct EnablementMeasureFilterDefinition {
     pub field_api_name: String,
     #[serde(rename = "fieldValue", default)]
     pub field_value: String,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: EnablementFilterOperator,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
@@ -410,7 +410,7 @@ pub struct EnablementMeasureSourceObjectDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_field_api_name: Option<String>,
-    #[serde(rename = "aggregateFunction", default)]
+    #[serde(rename = "aggregateFunction")]
     pub aggregate_function: EnablementAggregationType,
     #[serde(rename = "dateFieldApiName", default)]
     pub date_field_api_name: String,
@@ -748,7 +748,7 @@ pub struct EnablementProgramTask {
     pub name: String,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
-    #[serde(rename = "taskCategory", default)]
+    #[serde(rename = "taskCategory")]
     pub task_category: ProgramTaskDefCategory,
     #[serde(rename = "taskSubCategory", default)]
     pub task_sub_category: String,
@@ -1009,7 +1009,7 @@ impl crate::descriptor::Described for EnablementProgramTaskExercise {
 pub struct EnablementProgramTaskExternalContent {
     #[serde(rename = "externalId", default)]
     pub external_id: String,
-    #[serde(rename = "providerType", default)]
+    #[serde(rename = "providerType")]
     pub provider_type: ProgramExtContentDefProvider,
 }
 /// The descriptor of [`EnablementProgramTaskExternalContent`].

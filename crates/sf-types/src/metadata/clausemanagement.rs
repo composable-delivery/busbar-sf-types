@@ -21,7 +21,7 @@ pub struct ClauseCatgConfiguration {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "usageType", default)]
+    #[serde(rename = "usageType")]
     pub usage_type: ClmCategoryUsageType,
 }
 /// The descriptor of [`ClauseCatgConfiguration`].

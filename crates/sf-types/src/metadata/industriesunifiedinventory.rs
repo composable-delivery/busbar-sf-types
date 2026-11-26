@@ -138,7 +138,7 @@ impl crate::descriptor::Described for LifeSciCategoryType {
 pub struct LifeSciConfigAssignment {
     #[serde(rename = "assignedTo", default)]
     pub assigned_to: String,
-    #[serde(rename = "assignmentLevel", default)]
+    #[serde(rename = "assignmentLevel")]
     pub assignment_level: LifeSciAssignmentLevel,
 }
 /// The descriptor of [`LifeSciConfigAssignment`].
@@ -180,7 +180,7 @@ impl crate::descriptor::Described for LifeSciConfigAssignment {
 pub struct LifeSciConfigCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "category", default)]
+    #[serde(rename = "category")]
     pub category: LifeSciConfigCategoryType,
     #[serde(
         rename = "categoryLabel",
@@ -764,7 +764,7 @@ impl crate::descriptor::Described for LifeSciConfigFieldDataType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LifeSciConfigFieldValue {
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: LifeSciConfigFieldDataType,
     #[serde(
         rename = "dateTimeValue",
@@ -1149,7 +1149,7 @@ impl crate::component::MetadataType for LifeSciConfigRecord {
 pub struct ProviderSampleLimitTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "discrepancyAlertType", default)]
+    #[serde(rename = "discrepancyAlertType")]
     pub discrepancy_alert_type: SampleLimitDiscAlertType,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,

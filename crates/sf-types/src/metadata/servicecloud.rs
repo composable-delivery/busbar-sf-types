@@ -10,7 +10,7 @@ pub struct CaseSubjectParticle {
     pub index: i32,
     #[serde(rename = "textField", default, skip_serializing_if = "Option::is_none")]
     pub text_field: Option<String>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: CaseSubjectParticleType,
 }
 /// The descriptor of [`CaseSubjectParticle`].
@@ -315,7 +315,7 @@ impl crate::descriptor::Described for ChoiceListValue {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbdMsgChannelInvitationCondition {
-    #[serde(rename = "conditionType", default)]
+    #[serde(rename = "conditionType")]
     pub condition_type: EswInvitationConditionResource,
     #[serde(
         rename = "customVariableName",
@@ -323,7 +323,7 @@ pub struct EmbdMsgChannelInvitationCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_variable_name: Option<String>,
-    #[serde(rename = "operand", default)]
+    #[serde(rename = "operand")]
     pub operand: EswInvitationConditionOperator,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
@@ -973,9 +973,9 @@ pub struct EmbeddedServiceConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub client_version: Option<EmbeddedServiceClientVersion>,
-    #[serde(rename = "deploymentFeature", default)]
+    #[serde(rename = "deploymentFeature")]
     pub deployment_feature: EmbeddedServiceDeploymentFeature,
-    #[serde(rename = "deploymentType", default)]
+    #[serde(rename = "deploymentType")]
     pub deployment_type: EmbeddedServiceDeploymentType,
     #[serde(
         rename = "embeddedServiceAppointmentSettings",
@@ -1576,7 +1576,7 @@ impl crate::descriptor::Described for EmbeddedServiceDeploymentType {
 pub struct EmbeddedServiceFlow {
     #[serde(rename = "flow", default)]
     pub flow: String,
-    #[serde(rename = "flowType", default)]
+    #[serde(rename = "flowType")]
     pub flow_type: EmbeddedServiceFlowType,
     #[serde(rename = "isAuthenticationRequired", default)]
     pub is_authentication_required: bool,
@@ -1918,7 +1918,7 @@ pub struct EmbeddedServiceFormField {
     pub embedded_service_custom_labels: Vec<crate::common::EmbeddedServiceCustomLabel>,
     #[serde(rename = "formField", default)]
     pub form_field: String,
-    #[serde(rename = "formFieldType", default)]
+    #[serde(rename = "formFieldType")]
     pub form_field_type: EmbeddedServiceFormFieldType,
     #[serde(
         rename = "isHidden",
@@ -1934,7 +1934,7 @@ pub struct EmbeddedServiceFormField {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
-    #[serde(rename = "messagingChannelParameterType", default)]
+    #[serde(rename = "messagingChannelParameterType")]
     pub messaging_channel_parameter_type: MessagingChannelParameterType,
 }
 /// The descriptor of [`EmbeddedServiceFormField`].
@@ -3098,7 +3098,7 @@ pub struct EntitlementProcessMilestoneTimeTrigger {
         skip_serializing_if = "Option::is_none"
     )]
     pub time_length: Option<i32>,
-    #[serde(rename = "workflowTimeTriggerUnit", default)]
+    #[serde(rename = "workflowTimeTriggerUnit")]
     pub workflow_time_trigger_unit: MilestoneTimeUnits,
 }
 /// The descriptor of [`EntitlementProcessMilestoneTimeTrigger`].
@@ -3522,7 +3522,7 @@ impl crate::descriptor::Described for EswInvitationConditionResource {
 pub struct LiveChatSensitiveDataRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "actionType", default)]
+    #[serde(rename = "actionType")]
     pub action_type: SensitiveDataActionType,
     #[serde(
         rename = "description",
@@ -3538,7 +3538,7 @@ pub struct LiveChatSensitiveDataRule {
     pub pattern: String,
     #[serde(rename = "priority", default)]
     pub priority: i32,
-    #[serde(rename = "processingType", default)]
+    #[serde(rename = "processingType")]
     pub processing_type: SensitiveDataRuleProcessing,
     #[serde(
         rename = "replacement",
@@ -3546,7 +3546,7 @@ pub struct LiveChatSensitiveDataRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub replacement: Option<String>,
-    #[serde(rename = "version", default)]
+    #[serde(rename = "version")]
     pub version: SensitiveDataRuleVersion,
 }
 /// The descriptor of [`LiveChatSensitiveDataRule`].

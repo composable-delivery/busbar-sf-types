@@ -20,7 +20,7 @@ pub struct GenOpAgentConfig {
     pub default_agent: Option<String>,
     #[serde(rename = "flow", default, skip_serializing_if = "Option::is_none")]
     pub flow: Option<String>,
-    #[serde(rename = "genOpFeature", default)]
+    #[serde(rename = "genOpFeature")]
     pub gen_op_feature: GenOpFeature,
     #[serde(rename = "label", default)]
     pub label: String,

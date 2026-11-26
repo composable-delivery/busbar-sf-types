@@ -83,7 +83,7 @@ impl crate::descriptor::Described for ActualsCalculationMode {
 pub struct SalesAgreementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "actualsCalculationMode", default)]
+    #[serde(rename = "actualsCalculationMode")]
     pub actuals_calculation_mode: ActualsCalculationMode,
     #[serde(
         rename = "arePredfndStatusValOveride",

@@ -75,7 +75,7 @@ impl crate::descriptor::Described for AgenticContextDecoratorType {
 pub struct AgenticCtxtDecorDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "agenticContextDecoratorType", default)]
+    #[serde(rename = "agenticContextDecoratorType")]
     pub agentic_context_decorator_type: AgenticContextDecoratorType,
     #[serde(
         rename = "description",
@@ -99,7 +99,7 @@ pub struct AgenticCtxtDecorDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub recommendation_persnl_parm: Option<String>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: AgenticCtxtDecorDefinitionStatus,
 }
 /// The descriptor of [`AgenticCtxtDecorDefinition`].
@@ -336,9 +336,9 @@ impl crate::descriptor::Described for ApplicationObjectName {
 pub struct ApplicationRecordTypeConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "applicationObjectName", default)]
+    #[serde(rename = "applicationObjectName")]
     pub application_object_name: ApplicationObjectName,
-    #[serde(rename = "applicationUsageType", default)]
+    #[serde(rename = "applicationUsageType")]
     pub application_usage_type: ApplicationUsageType,
     #[serde(rename = "recordTypeName", default)]
     pub record_type_name: String,
@@ -1265,9 +1265,9 @@ pub struct DocumentTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub token_mapping_method_type: Option<TokenMappingMethodType>,
-    #[serde(rename = "tokenMappingType", default)]
+    #[serde(rename = "tokenMappingType")]
     pub token_mapping_type: TokenMappingType,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: DocumentTemplateType,
     #[serde(
         rename = "uniqueName",
@@ -1881,7 +1881,7 @@ pub struct ESignatureConfig {
     pub group_type: Option<ConfigGroup>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "vendor", default)]
+    #[serde(rename = "vendor")]
     pub vendor: Vendor,
 }
 /// The descriptor of [`ESignatureConfig`].
@@ -2028,7 +2028,7 @@ pub struct ESignatureEnvelopeConfig {
     pub reminder_interval_period: Option<i32>,
     #[serde(rename = "targetObjectName", default)]
     pub target_object_name: String,
-    #[serde(rename = "vendor", default)]
+    #[serde(rename = "vendor")]
     pub vendor: Vendor,
     #[serde(
         rename = "vendorAccountIdentifier",

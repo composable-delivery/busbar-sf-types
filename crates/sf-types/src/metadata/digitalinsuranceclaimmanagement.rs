@@ -79,7 +79,7 @@ pub struct ClaimCoverageProdtProcDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub calc_adjustment_def: Option<String>,
-    #[serde(rename = "claimPaymentType", default)]
+    #[serde(rename = "claimPaymentType")]
     pub claim_payment_type: CCRDType,
     #[serde(
         rename = "displayFieldSet",
@@ -199,7 +199,7 @@ impl crate::component::MetadataType for ClaimCoverageProdtProcDef {
 pub struct InsPlcyLimitConsumptionRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "consumptionMode", default)]
+    #[serde(rename = "consumptionMode")]
     pub consumption_mode: PolicyLimitConsumptionMode,
     #[serde(rename = "isEnabled", default)]
     pub is_enabled: bool,

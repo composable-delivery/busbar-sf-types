@@ -19,7 +19,7 @@ pub struct HomePageComponent {
     pub links: Vec<String>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
-    #[serde(rename = "pageComponentType", default)]
+    #[serde(rename = "pageComponentType")]
     pub page_component_type: PageComponentType,
     #[serde(
         rename = "showLabel",

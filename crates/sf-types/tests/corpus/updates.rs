@@ -55,7 +55,7 @@ use crate::documents::texts;
 /// undeclared element. The injected-element pass is what exercises that property.
 const EXPECTED_TESTED: &[(&str, [usize; 8])] = &[
     ("npsp-mdapi", [791, 779, 761, 11, 0, 336, 519, 519]),
-    ("npsp-source", [9648, 9636, 8686, 1226, 0, 6059, 8734, 8734]),
+    ("npsp-source", [9648, 9636, 8686, 1226, 0, 6049, 8734, 8734]),
     ("sdr", [599, 597, 487, 213, 0, 275, 488, 488]),
 ];
 

@@ -36,7 +36,7 @@ pub struct AccountingFieldMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
-    #[serde(rename = "mappingBehavior", default)]
+    #[serde(rename = "mappingBehavior")]
     pub mapping_behavior: MappingBehaviorType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -168,7 +168,7 @@ impl crate::component::MetadataType for AccountingFieldMapping {
 pub struct AccountingModelConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "accountingType", default)]
+    #[serde(rename = "accountingType")]
     pub accounting_type: AccountingType,
     #[serde(
         rename = "defaultAccrualAccountCode",
@@ -633,7 +633,7 @@ impl crate::descriptor::Described for BatchCalcJobAbstractMetadataValue {
 pub struct BatchCalcJobActivity {
     #[serde(rename = "activityName", default)]
     pub activity_name: String,
-    #[serde(rename = "activityType", default)]
+    #[serde(rename = "activityType")]
     pub activity_type: BatchCalcJobActivityType,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -878,7 +878,7 @@ impl crate::descriptor::Described for BatchCalcJobAggregate {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobAggregateField {
-    #[serde(rename = "aggregateFunction", default)]
+    #[serde(rename = "aggregateFunction")]
     pub aggregate_function: BatchCalcJobAggregateFunction,
     #[serde(rename = "alias", default)]
     pub alias: String,
@@ -1559,7 +1559,7 @@ pub struct BatchCalcJobDatasource {
         skip_serializing_if = "Option::is_none"
     )]
     pub subtype: Option<BatchCalcJobSubtype>,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: BatchCalcJobDatasourceType,
 }
 /// The descriptor of [`BatchCalcJobDatasource`].
@@ -2118,7 +2118,7 @@ pub struct BatchCalcJobDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub process_type: Option<BatchCalcProcessType>,
-    #[serde(rename = "status", default)]
+    #[serde(rename = "status")]
     pub status: BatchJobDefinitionStatus,
     #[serde(rename = "steps", default, skip_serializing_if = "Option::is_none")]
     pub steps: Option<Vec<BatchCalcJobStep>>,
@@ -2629,7 +2629,7 @@ pub struct BatchCalcJobFilterCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_variable: Option<String>,
-    #[serde(rename = "operator", default)]
+    #[serde(rename = "operator")]
     pub operator: BatchCalcJobFilterOperator,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
@@ -2852,7 +2852,7 @@ pub struct BatchCalcJobForecast {
         skip_serializing_if = "Option::is_none"
     )]
     pub forecast_period_count: Option<i32>,
-    #[serde(rename = "forecastPeriodType", default)]
+    #[serde(rename = "forecastPeriodType")]
     pub forecast_period_type: BatchCalcJobFrcstPeriodType,
     #[serde(
         rename = "groupFields",
@@ -3703,7 +3703,7 @@ pub struct BatchCalcJobHierarchyPathAggregateField {
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_field_alias_name: Option<String>,
-    #[serde(rename = "aggregateFunction", default)]
+    #[serde(rename = "aggregateFunction")]
     pub aggregate_function: BatchCalcJobHierPathAggrFunc,
     #[serde(rename = "aggregationFieldName", default)]
     pub aggregation_field_name: String,
@@ -3861,7 +3861,7 @@ impl crate::descriptor::Described for BatchCalcJobJoinResultField {
 pub struct BatchCalcJobOrderByField {
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "orderType", default)]
+    #[serde(rename = "orderType")]
     pub order_type: BatchCalcJobOrderType,
 }
 /// The descriptor of [`BatchCalcJobOrderByField`].
@@ -3967,7 +3967,7 @@ impl crate::descriptor::Described for BatchCalcJobOrderType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobParameter {
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: BatchCalcJobParameterDataType,
     #[serde(
         rename = "defaultValue",
@@ -4181,7 +4181,7 @@ pub struct BatchCalcJobSourceJoin {
     pub primary_source_name: String,
     #[serde(rename = "secondarySourceName", default)]
     pub secondary_source_name: String,
-    #[serde(rename = "type", default)]
+    #[serde(rename = "type")]
     pub r#type: BatchCalcJobSourceJoinType,
 }
 /// The descriptor of [`BatchCalcJobSourceJoin`].
@@ -4571,7 +4571,7 @@ pub struct BatchCalcJobTransform {
     pub partition_by: Option<Vec<String>>,
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
-    #[serde(rename = "transformationType", default)]
+    #[serde(rename = "transformationType")]
     pub transformation_type: BatchCalcJobTransformType,
 }
 /// The descriptor of [`BatchCalcJobTransform`].
@@ -4678,7 +4678,7 @@ impl crate::descriptor::Described for BatchCalcJobTransform {
 pub struct BatchCalcJobTransformAddedField {
     #[serde(rename = "alias", default)]
     pub alias: String,
-    #[serde(rename = "dataType", default)]
+    #[serde(rename = "dataType")]
     pub data_type: BatchCalcJobDataType,
     #[serde(
         rename = "decimalPlaces",
@@ -6175,7 +6175,7 @@ impl crate::descriptor::Described for BatchJobDefinitionStatus {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BtchCalcJobFrcstAggrFld {
-    #[serde(rename = "aggregateFunction", default)]
+    #[serde(rename = "aggregateFunction")]
     pub aggregate_function: BatchCalcJobAggregateFunction,
     #[serde(rename = "aggregationResultLabel", default)]
     pub aggregation_result_label: String,
