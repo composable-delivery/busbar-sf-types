@@ -27,6 +27,9 @@ fn declared_type(type_name: &str) -> &str {
 /// The file is TOML, read by [`from_toml`](Self::from_toml). Each entry is a table of an array
 /// named for what it declares, and each has an `evidence` string that says where the thing was
 /// observed: a path relative to the repository, or a Salesforce API version and document type.
+/// The reader does not open the path; the crate's `committed_omissions` test does, for the
+/// committed file. An evidence that is not a path is a source note this repository does not
+/// check.
 ///
 /// ```toml
 /// [[type]]                      # a type no source declares

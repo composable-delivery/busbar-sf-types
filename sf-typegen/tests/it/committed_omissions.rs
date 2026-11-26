@@ -1,6 +1,8 @@
-//! The committed `sf-typegen/schema/omissions.toml`: it loads, and each entry's evidence that
-//! is a path names a file of the repository.
+//! The committed `sf-typegen/schema/omissions.toml`: it loads, each entry's evidence that is a
+//! path names a file of the repository, and that file holds what the entry omits.
 
+use quick_xml::events::{BytesStart, Event};
+use quick_xml::Reader;
 use sf_typegen::schema_additions::Omissions;
 use std::path::{Path, PathBuf};
 
@@ -70,4 +72,272 @@ fn every_evidence_that_is_a_path_names_a_file_of_the_repository() {
             );
         }
     }
+}
+
+/// One element of a parsed document: its local name, the local names of its attributes and of
+/// its child elements, and its own text.
+struct Node {
+    name: String,
+    attributes: Vec<String>,
+    children: Vec<String>,
+    text: String,
+}
+
+impl Node {
+    fn has_member(&self, member: &str) -> bool {
+        self.children.iter().any(|child| child == member)
+            || self.attributes.iter().any(|attribute| attribute == member)
+    }
+}
+
+fn local_name(start: &BytesStart<'_>) -> String {
+    let local = start.local_name();
+    let name: &str = local.as_ref();
+    name.to_owned()
+}
+
+fn attribute_names(start: &BytesStart<'_>) -> Vec<String> {
+    start
+        .attributes()
+        .flatten()
+        .map(|attribute| {
+            let local = attribute.key.local_name();
+            let name: &str = local.as_ref();
+            name.to_owned()
+        })
+        .collect()
+}
+
+/// Parses `text` into its elements in document order; the first is the root.
+fn parse_nodes(text: &str) -> Result<Vec<Node>, String> {
+    let mut reader = Reader::from_str(text);
+    let mut nodes: Vec<Node> = Vec::new();
+    let mut open: Vec<usize> = Vec::new();
+    loop {
+        let event = reader.read_event().map_err(|error| error.to_string())?;
+        let is_empty = matches!(event, Event::Empty(_));
+        match event {
+            Event::Start(start) | Event::Empty(start) => {
+                let name = local_name(&start);
+                if let Some(&parent) = open.last() {
+                    nodes[parent].children.push(name.clone());
+                }
+                nodes.push(Node {
+                    name,
+                    attributes: attribute_names(&start),
+                    children: Vec::new(),
+                    text: String::new(),
+                });
+                if !is_empty {
+                    open.push(nodes.len() - 1);
+                }
+            }
+            Event::Text(content) => {
+                if let Some(&current) = open.last() {
+                    nodes[current].text.push_str(content.trim());
+                }
+            }
+            Event::End(_) => {
+                open.pop();
+            }
+            Event::Eof => break,
+            _ => {}
+        }
+    }
+    Ok(nodes)
+}
+
+fn lower_first(name: &str) -> String {
+    let mut chars = name.chars();
+    chars
+        .next()
+        .map(|first| first.to_lowercase().chain(chars).collect())
+        .unwrap_or_default()
+}
+
+/// What a cited document must hold for one entry.
+enum Claim<'a> {
+    /// A type: some element has each of its required members, and at least one member.
+    Type {
+        required: Vec<&'a str>,
+        members: Vec<&'a str>,
+    },
+    /// An element of the type `on`.
+    Element { on: &'a str, name: &'a str },
+    /// An XML attribute of the root element.
+    RootAttribute { name: &'a str },
+    /// An element whose text is one of these values.
+    Text { values: Vec<&'a str> },
+}
+
+impl Claim<'_> {
+    /// Returns why `nodes` do not hold the claim, or `None` when they do.
+    fn refuted_by(&self, nodes: &[Node]) -> Option<String> {
+        match self {
+            Claim::Type { required, members } => {
+                let holds = nodes.iter().any(|node| {
+                    members.iter().any(|member| node.has_member(member))
+                        && required.iter().all(|member| node.has_member(member))
+                });
+                (!holds).then(|| {
+                    format!(
+                        "no element has the required members {required:?} of its members {members:?}"
+                    )
+                })
+            }
+            Claim::Element { on, name } => {
+                let named = |node: &&Node| node.name == *on || node.name == lower_first(on);
+                let parents: Vec<&Node> = if nodes.iter().any(|node| named(&node)) {
+                    nodes.iter().filter(named).collect()
+                } else {
+                    nodes.iter().collect()
+                };
+                (!parents
+                    .iter()
+                    .any(|node| node.children.iter().any(|c| c == name)))
+                .then(|| format!("no element has a child element `{name}`"))
+            }
+            Claim::RootAttribute { name } => {
+                let holds = nodes
+                    .first()
+                    .is_some_and(|root| root.attributes.iter().any(|a| a == name));
+                (!holds).then(|| format!("the root element has no attribute `{name}`"))
+            }
+            Claim::Text { values } => {
+                let holds = nodes
+                    .iter()
+                    .any(|node| values.iter().any(|value| node.text == *value));
+                (!holds).then(|| format!("no element's text is one of {values:?}"))
+            }
+        }
+    }
+}
+
+/// Every entry with the claim its evidence is cited for.
+fn claims(omissions: &Omissions) -> Vec<(String, &str, Claim<'_>)> {
+    let mut claims = Vec::new();
+    for entry in &omissions.types {
+        let mut required: Vec<&str> = Vec::new();
+        let mut members: Vec<&str> = Vec::new();
+        for element in &entry.elements {
+            members.push(&element.name);
+            if !element.optional {
+                required.push(&element.name);
+            }
+        }
+        for attribute in &entry.attributes {
+            members.push(&attribute.name);
+            if !attribute.optional {
+                required.push(&attribute.name);
+            }
+        }
+        claims.push((
+            entry.entry(),
+            entry.evidence.as_str(),
+            Claim::Type { required, members },
+        ));
+    }
+    for entry in &omissions.elements {
+        let claim = Claim::Element {
+            on: &entry.on,
+            name: &entry.name,
+        };
+        claims.push((entry.entry(), entry.evidence.as_str(), claim));
+    }
+    for entry in &omissions.corrections {
+        let claim = Claim::Element {
+            on: &entry.on,
+            name: &entry.name,
+        };
+        claims.push((entry.entry(), entry.evidence.as_str(), claim));
+    }
+    for entry in &omissions.attributes {
+        let claim = Claim::RootAttribute { name: &entry.name };
+        claims.push((entry.entry(), entry.evidence.as_str(), claim));
+    }
+    for entry in &omissions.enums {
+        let values = entry.values.iter().map(String::as_str).collect();
+        claims.push((
+            entry.entry(),
+            entry.evidence.as_str(),
+            Claim::Text { values },
+        ));
+    }
+    for entry in &omissions.enum_values {
+        let values = vec![entry.value.as_str()];
+        claims.push((
+            entry.entry(),
+            entry.evidence.as_str(),
+            Claim::Text { values },
+        ));
+    }
+    claims
+}
+
+#[test]
+fn every_evidence_that_is_a_path_holds_what_the_entry_omits() {
+    let omissions = committed();
+    let mut offending: Vec<String> = Vec::new();
+    let mut checked = 0;
+    for (entry, evidence, claim) in claims(&omissions) {
+        if !evidence.contains('/') {
+            continue;
+        }
+        checked += 1;
+        let path = repository().join(evidence);
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(error) => {
+                offending.push(format!("{entry}: {evidence} is not readable: {error}"));
+                continue;
+            }
+        };
+        match parse_nodes(&text) {
+            Ok(nodes) => {
+                if let Some(reason) = claim.refuted_by(&nodes) {
+                    offending.push(format!("{entry}: {evidence}: {reason}"));
+                }
+            }
+            Err(error) => offending.push(format!("{entry}: {evidence} is not XML: {error}")),
+        }
+    }
+    assert!(checked > 0, "no entry cites a path");
+    assert!(
+        offending.is_empty(),
+        "entries whose cited document does not hold what they omit:\n{}",
+        offending.join("\n")
+    );
+}
+
+#[test]
+fn a_claim_is_refuted_by_a_document_that_lacks_the_element() {
+    let nodes =
+        parse_nodes("<Root xmlns=\"urn:x\" a=\"1\"><item>one</item><other>two</other></Root>")
+            .expect("the document is XML");
+    let present = Claim::Element {
+        on: "Root",
+        name: "item",
+    };
+    let absent = Claim::Element {
+        on: "Root",
+        name: "missing",
+    };
+    assert!(present.refuted_by(&nodes).is_none());
+    assert!(absent.refuted_by(&nodes).is_some());
+    assert!(Claim::RootAttribute { name: "a" }
+        .refuted_by(&nodes)
+        .is_none());
+    assert!(Claim::RootAttribute { name: "b" }
+        .refuted_by(&nodes)
+        .is_some());
+    assert!(Claim::Text {
+        values: vec!["two"]
+    }
+    .refuted_by(&nodes)
+    .is_none());
+    assert!(Claim::Text {
+        values: vec!["three"]
+    }
+    .refuted_by(&nodes)
+    .is_some());
 }
