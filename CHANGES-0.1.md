@@ -311,6 +311,10 @@ New, as generated data:
 
 `SettingsType::MEMBER_NAME` has no default, so an implementation outside the crate must state it.
 
+## Corrected: a legacy suffix is recognised, never written
+
+The documentation of `RegisteredType::legacy_suffix` said the legacy suffix is written in place of `suffix` when converting to the metadata format. It is the reverse: a legacy suffix is an older, mistaken suffix by which existing source files of the type are still recognised, and the type is written with `suffix`. Two types have one, `CustomPageWebLink` (`custompageweblink`, written `weblink`) and the child type `Index` (`indexe`, written `index`). `registry::type_with_suffix` finds a type by either suffix, which its documentation now states. No behaviour changed.
+
 ## Types whose module path changed
 
 | Type | Previous module | Module |

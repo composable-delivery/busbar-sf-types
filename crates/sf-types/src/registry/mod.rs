@@ -11,7 +11,7 @@
 //! |---|---|---|
 //! | by name | [`type_named`] | `types`, and each parent's `children.types` |
 //! | by id | [`type_with_id`] | the keys of `types`, and of each parent's `children.types` |
-//! | by file suffix | [`type_with_suffix`] | `suffixes`, then each parent's `children.suffixes` |
+//! | by file suffix or legacy suffix | [`type_with_suffix`] | `suffixes`, then each parent's `children.suffixes` |
 //! | by directory | [`types_in`] | the `directoryName` of each type |
 //! | by required directory | [`strict_directory`] | `strictDirectoryNames` |
 //! | child to parent | [`parent_of`] | `childTypes` |
@@ -157,6 +157,11 @@ fn by_id() -> &'static [&'static RegisteredType] {
 /// When the top-level index has no entry for the suffix, the child types' indexes are tried,
 /// so `field` is the child type `CustomField`. Several types may share a suffix; the index
 /// names one of them.
+///
+/// The indexes hold the [legacy suffix](RegisteredType::legacy_suffix) of a type beside its
+/// suffix, so a legacy suffix gives its type too: `custompageweblink` is `CustomPageWebLink`,
+/// as `weblink` is, and `indexe` is the child type `Index`, as `index` is. The type is written
+/// with [`suffix`](RegisteredType::suffix), whichever suffix found it.
 #[must_use]
 pub fn type_with_suffix(suffix: &str) -> Option<&'static RegisteredType> {
     let name =

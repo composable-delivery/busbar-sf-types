@@ -56,7 +56,10 @@ pub struct RegistryType {
     pub ignore_parent_name: bool,
     /// The XML element name of the type in its parent's file.
     pub xml_element_name: Option<String>,
-    /// The suffix written when converting to the metadata format, for an incorrect old suffix.
+    /// An older, mistaken suffix by which existing source files of the type are still
+    /// recognised. It is never written: the type is written with `suffix`. The committed
+    /// file has a key for it in the `suffixes` index, or in `children.suffixes` for a child
+    /// type, beside the key for `suffix`.
     pub legacy_suffix: Option<String>,
     /// The XML element that identifies a component when parsing.
     pub unique_id_element: Option<String>,

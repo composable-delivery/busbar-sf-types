@@ -111,6 +111,42 @@ fn a_suffix_gives_the_type_of_the_registry_index() {
 }
 
 #[test]
+fn a_legacy_suffix_gives_its_type_as_the_suffix_does_and_only_two_types_have_one() {
+    let mut with_legacy: Vec<(&str, Option<&str>, Option<&str>)> = every_type()
+        .filter(|entry| entry.legacy_suffix().is_some())
+        .map(|entry| (entry.name(), entry.suffix(), entry.legacy_suffix()))
+        .collect();
+    with_legacy.sort_unstable();
+    assert_eq!(
+        with_legacy,
+        [
+            (
+                "CustomPageWebLink",
+                Some("weblink"),
+                Some("custompageweblink")
+            ),
+            ("Index", Some("index"), Some("indexe")),
+        ]
+    );
+    // A file of either suffix is recognised as the type; the type is written with `suffix`.
+    for (name, suffix, legacy_suffix) in with_legacy {
+        for recognised in [suffix, legacy_suffix].into_iter().flatten() {
+            assert_eq!(
+                type_with_suffix(recognised).map(RegisteredType::name),
+                Some(name),
+                "{recognised}"
+            );
+        }
+        assert_ne!(suffix, legacy_suffix, "{name}");
+    }
+    assert_eq!(
+        parent_of(registered("Index")).map(RegisteredType::name),
+        Some("CustomObject"),
+        "the legacy suffix of a child type is in the child index"
+    );
+}
+
+#[test]
 fn a_strict_directory_names_its_type() {
     assert_eq!(
         strict_directory("objects").map(RegisteredType::name),

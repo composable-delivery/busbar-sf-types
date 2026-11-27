@@ -103,10 +103,11 @@ pub struct MetadataRegistry {
     pub source: Source,
     /// The file.
     pub file: RegistryFile,
-    /// The `suffixes` index as suffix and type name, sorted by suffix.
+    /// The `suffixes` index as suffix and type name, sorted by suffix. The suffix of an entry
+    /// is the type's `suffix` or its `legacySuffix`.
     pub suffixes: Vec<(String, String)>,
     /// The `children.suffixes` indexes of all parents, as suffix and type name, sorted by
-    /// suffix.
+    /// suffix. The suffix of an entry is the child type's `suffix` or its `legacySuffix`.
     pub child_suffixes: Vec<(String, String)>,
 }
 
@@ -126,8 +127,8 @@ impl MetadataRegistry {
     /// - `strictDirectoryNames` and the types with `strictDirectoryName` are the same set, and
     ///   each key is the type's `directoryName`;
     /// - `childTypes` and the parents' `children.types` are the same pairs;
-    /// - every `children.suffixes` entry names a child of its own parent with that suffix, and
-    ///   no suffix names two children.
+    /// - every `children.suffixes` entry names a child of its own parent whose `suffix` or
+    ///   `legacySuffix` is the key, and no suffix names two children.
     ///
     /// # Errors
     ///

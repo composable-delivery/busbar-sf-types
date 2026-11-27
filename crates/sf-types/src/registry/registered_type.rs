@@ -217,8 +217,14 @@ impl RegisteredType {
         self.meta_file_suffix
     }
 
-    /// Returns the old suffix that is written in place of [`suffix`](Self::suffix) when
-    /// converting to the metadata format, for an incorrect suffix in existing sources.
+    /// Returns an older, mistaken suffix that existing source files of the type may still
+    /// have, such as `custompageweblink` for `CustomPageWebLink`.
+    ///
+    /// A file with this suffix is recognised as a component of the type. It is never written:
+    /// a component is written with [`suffix`](Self::suffix), in the source format and in the
+    /// metadata format, and source-deploy-retrieve replaces this suffix by that one when it
+    /// converts such a file. [`type_with_suffix`](super::type_with_suffix) finds the type by
+    /// either suffix.
     #[must_use]
     pub const fn legacy_suffix(&self) -> Option<&'static str> {
         self.legacy_suffix
