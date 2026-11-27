@@ -45,6 +45,8 @@ pub(crate) static INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("InventoryAllocation"),
     };
 impl crate::descriptor::Described for InventoryAllocationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,4 +61,5 @@ impl crate::component::MetadataType for InventoryAllocationSettings {
 impl crate::traits::JsonSerializable for InventoryAllocationSettings {}
 impl crate::traits::SettingsType for InventoryAllocationSettings {
     const SCRATCH_DEF_KEY: &'static str = "inventoryAllocationSettings";
+    const MEMBER_NAME: &'static str = "InventoryAllocation";
 }

@@ -114,6 +114,8 @@ pub(crate) static ACCOUNT_RELATIONSHIP_SHARE_RULE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("AccountRelationshipShareRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountRelationshipShareRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -197,6 +199,8 @@ pub(crate) static PERSON_ACCOUNT_OWNER_POWER_USER_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("PersonAccountOwnerPowerUser"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PersonAccountOwnerPowerUser {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -285,6 +289,8 @@ pub(crate) static PORTAL_DELEGABLE_PERMISSION_SET_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("PortalDelegablePermissionSet"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PortalDelegablePermissionSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

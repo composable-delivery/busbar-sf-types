@@ -146,6 +146,8 @@ pub(crate) static TERRITORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Territory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_DESCRIPTOR;

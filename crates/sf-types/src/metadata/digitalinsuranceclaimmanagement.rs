@@ -62,6 +62,8 @@ pub(crate) static CCRD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "digitalinsuranceclaimmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CCRDType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CCRD_TYPE_DESCRIPTOR;
@@ -183,6 +185,8 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ClaimCoverageProdtProcDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -288,6 +292,8 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsPlcyLimitConsumptionRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -357,6 +363,8 @@ pub(crate) static POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR: crate::descriptor::T
         feature: "digitalinsuranceclaimmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PolicyLimitConsumptionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

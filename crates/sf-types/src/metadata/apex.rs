@@ -85,6 +85,8 @@ pub(crate) static APEX_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ApexClass"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexClass {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APEX_CLASS_DESCRIPTOR;
@@ -164,6 +166,8 @@ pub(crate) static APEX_CODE_UNIT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "apex",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexCodeUnitStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -268,6 +272,8 @@ pub(crate) static APEX_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ApexComponent"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APEX_COMPONENT_DESCRIPTOR;
@@ -320,6 +326,8 @@ pub(crate) static APEX_EMAIL_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexEmailNotification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -364,6 +372,8 @@ pub(crate) static APEX_EMAIL_NOTIFICATIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("ApexEmailNotifications"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexEmailNotifications {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -459,6 +469,8 @@ pub(crate) static APEX_LOG_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "apex",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexLogLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APEX_LOG_LEVEL_DESCRIPTOR;
@@ -589,6 +601,8 @@ pub(crate) static APEX_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ApexPage"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexPage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APEX_PAGE_DESCRIPTOR;
@@ -643,6 +657,8 @@ pub(crate) static APEX_TEST_SUITE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("ApexTestSuite"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexTestSuite {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APEX_TEST_SUITE_DESCRIPTOR;
@@ -732,6 +748,8 @@ pub(crate) static APEX_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ApexTrigger"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApexTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APEX_TRIGGER_DESCRIPTOR;
@@ -912,6 +930,8 @@ pub(crate) static DEBUG_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("DebugLevel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DebugLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEBUG_LEVEL_DESCRIPTOR;
@@ -996,6 +1016,8 @@ pub(crate) static LOG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "apex",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LogType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOG_TYPE_DESCRIPTOR;
@@ -1064,6 +1086,8 @@ pub(crate) static S_CONTROL_CONTENT_SOURCE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "apex",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SControlContentSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1193,6 +1217,8 @@ pub(crate) static SCONTROL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Scontrol"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Scontrol {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCONTROL_DESCRIPTOR;
@@ -1284,6 +1310,8 @@ pub(crate) static STATIC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("StaticResource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for StaticResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STATIC_RESOURCE_DESCRIPTOR;
@@ -1360,6 +1388,8 @@ pub(crate) static STATIC_RESOURCE_CACHE_CONTROL_DESCRIPTOR: crate::descriptor::T
         feature: "apex",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StaticResourceCacheControl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

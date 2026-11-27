@@ -41,6 +41,8 @@ pub(crate) static REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("RebateAndAccrualMgmtAdvncd"),
 };
 impl crate::descriptor::Described for RebateAndAccrualMgmtAdvncdSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -55,4 +57,5 @@ impl crate::component::MetadataType for RebateAndAccrualMgmtAdvncdSettings {
 impl crate::traits::JsonSerializable for RebateAndAccrualMgmtAdvncdSettings {}
 impl crate::traits::SettingsType for RebateAndAccrualMgmtAdvncdSettings {
     const SCRATCH_DEF_KEY: &'static str = "rebateAndAccrualMgmtAdvncdSettings";
+    const MEMBER_NAME: &'static str = "RebateAndAccrualMgmtAdvncd";
 }

@@ -256,6 +256,10 @@ fn describe(
             feature,
             bases: t.bases.iter().filter_map(|b| path_of(*b)).collect(),
             fields,
+            registry_type_name: model
+                .registry_type_name(id, &documents.types)
+                .map(str::to_owned),
+            settings_member: model.settings_member(id).map(str::to_owned),
         });
     }
     unresolved.sort_by(|a, b| (&a.owner, &a.field).cmp(&(&b.owner, &b.field)));
@@ -786,7 +790,7 @@ impl DeclarationSources {
         let mut categorizer = self.categorizer()?;
         let mut excluded: BTreeMap<String, CycleExclusion> = BTreeMap::new();
         loop {
-            let model = Model::build(program, categorizer.clone())?;
+            let model = Model::build(program, categorizer.clone(), self.registry())?;
             let culprits = cycle_culprits(&model);
             let names: BTreeSet<String> = culprits
                 .into_iter()

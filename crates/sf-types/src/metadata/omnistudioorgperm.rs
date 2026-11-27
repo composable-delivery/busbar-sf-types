@@ -117,6 +117,8 @@ pub(crate) static ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssessmentDefinitionMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -278,6 +280,8 @@ pub(crate) static ODT_ITEM_FILTER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ODTItemFilterDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -331,6 +335,8 @@ pub(crate) static OMNI_ASSESSMENT_TASK_METADATA_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniAssessmentTaskMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1044,6 +1050,8 @@ pub(crate) static OMNI_DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("OmniDataTransform"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniDataTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_DATA_TRANSFORM_DESCRIPTOR;
@@ -1121,6 +1129,8 @@ pub(crate) static OMNI_DATA_TRANSFORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniDataTransformInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1732,6 +1742,8 @@ pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniDataTransformItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2239,6 +2251,8 @@ pub(crate) static OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("OmniIntegrationProcedure"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniIntegrationProcedure {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2519,6 +2533,8 @@ pub(crate) static OMNI_PROCESS_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniProcessElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_PROCESS_ELEMENT_DESCRIPTOR;
@@ -2581,6 +2597,8 @@ pub(crate) static OMNI_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniProcessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_PROCESS_TYPE_DESCRIPTOR;
@@ -3078,6 +3096,8 @@ pub(crate) static OMNI_SCRIPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("OmniScript"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniScript {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_SCRIPT_DESCRIPTOR;
@@ -3314,6 +3334,8 @@ pub(crate) static OMNI_UI_CARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("OmniUiCard"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniUiCard {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_UI_CARD_DESCRIPTOR;
@@ -3385,6 +3407,8 @@ pub(crate) static OMNI_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniUiCardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_UI_CARD_TYPE_DESCRIPTOR;

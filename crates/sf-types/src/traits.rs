@@ -100,9 +100,20 @@ pub trait ToolingType: Serialize + DeserializeOwned + Send + Sync + Clone + 'sta
 }
 
 /// Trait specifically for org Settings types.
+///
+/// The generated types that implement it are those of
+/// [`TypeKind::Settings`](crate::descriptor::TypeKind::Settings).
 pub trait SettingsType: JsonSerializable {
     /// The settings key name in scratch org definitions (e.g., "securitySettings").
     const SCRATCH_DEF_KEY: &'static str;
+
+    /// The name of the type's one component, such as `Security` for `SecuritySettings`: the
+    /// member a `package.xml` lists under the type `Settings`, and the name of the file
+    /// `settings/Security.settings`.
+    ///
+    /// [`TypeDescriptor::settings_member`](crate::descriptor::TypeDescriptor::settings_member)
+    /// is the same name.
+    const MEMBER_NAME: &'static str;
 }
 
 /// Trait for types that support XML serialization (Metadata API format).

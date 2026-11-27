@@ -45,6 +45,8 @@ pub(crate) static WEB_3_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("Web3"),
     };
 impl crate::descriptor::Described for Web3Settings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_3_SETTINGS_DESCRIPTOR;
@@ -58,4 +60,5 @@ impl crate::component::MetadataType for Web3Settings {
 impl crate::traits::JsonSerializable for Web3Settings {}
 impl crate::traits::SettingsType for Web3Settings {
     const SCRATCH_DEF_KEY: &'static str = "web3Settings";
+    const MEMBER_NAME: &'static str = "Web3";
 }

@@ -69,6 +69,8 @@ pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntActnDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_ACTN_DEF_DESCRIPTOR;
@@ -166,6 +168,8 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntActnTgtDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -249,6 +253,8 @@ pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntPolicyDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -330,6 +336,8 @@ pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntProcDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_PROC_DEF_DESCRIPTOR;
@@ -414,6 +422,8 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntProcStsDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -541,6 +551,8 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntRoleDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_ROLE_DEF_DESCRIPTOR;
@@ -609,6 +621,8 @@ pub(crate) static REGLT_CNTNT_ROLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "regulatorycontent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntRoleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -668,6 +682,8 @@ pub(crate) static REGLT_CNTNT_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntStsDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGLT_CNTNT_STS_DEF_DESCRIPTOR;
@@ -739,6 +755,8 @@ pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegltCntntTypeRoleDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

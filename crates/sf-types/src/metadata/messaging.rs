@@ -62,6 +62,8 @@ pub(crate) static AUTO_RESPONSE_CONTENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AutoResponseContentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -128,6 +130,8 @@ pub(crate) static BOT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_PROVIDER_DESCRIPTOR;
@@ -193,6 +197,8 @@ pub(crate) static CHANNEL_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChannelMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_MODE_DESCRIPTOR;
@@ -344,6 +350,8 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: Some("ChatterExtension"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChatterExtension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHATTER_EXTENSION_DESCRIPTOR;
@@ -412,6 +420,8 @@ pub(crate) static CHATTER_EXTENSION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChatterExtensionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -489,6 +499,8 @@ pub(crate) static CONV_INTELLIGENCE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvIntelligenceActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -565,6 +577,8 @@ pub(crate) static CONV_INTELLIGENCE_OPERATOR_DESCRIPTOR: crate::descriptor::Type
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvIntelligenceOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -650,6 +664,8 @@ pub(crate) static CONV_INTELLIGENCE_SERVICE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvIntelligenceService {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -813,6 +829,8 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("ConvIntelligenceSignalRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvIntelligenceSignalRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -881,6 +899,8 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvIntelligenceSignalSubRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -962,6 +982,8 @@ pub(crate) static CONV_INTELLIGENCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvIntelligenceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1063,6 +1085,8 @@ pub(crate) static CONV_MSG_EXTERNAL_ERROR_CODE_DESCRIPTOR: crate::descriptor::Ty
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvMsgExternalErrorCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1144,6 +1168,8 @@ pub(crate) static CONV_MSG_EXTERNAL_REJECTION_REASON_DESCRIPTOR: crate::descript
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvMsgExternalRejectionReason {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1338,6 +1364,8 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvMsgExternalTemplateVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1443,6 +1471,8 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_STATUS_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConvMsgExternalTemplateVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1512,6 +1542,8 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConvMsgExternalTemplateVersionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1581,6 +1613,8 @@ pub(crate) static CONV_PARTICIPANT_ROLE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvParticipantRole {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1650,6 +1684,8 @@ pub(crate) static CONVERSATION_MESSAGE_COLLECTION_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageCollectionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1741,6 +1777,8 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageConstant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1781,6 +1819,8 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_COMPOSITE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageConstantCompositeValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1843,6 +1883,8 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageConstantPrimitiveValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1922,6 +1964,8 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_TYPE_DESCRIPTOR: crate::descript
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageConstantType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1998,6 +2042,8 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_VALUE_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageConstantValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2079,6 +2125,8 @@ pub(crate) static CONVERSATION_MESSAGE_CONTENT_CATEGORY_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageContentCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2235,6 +2283,8 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        registry_type_name: Some("ConversationMessageDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2354,6 +2404,8 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageDefinitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2487,6 +2539,8 @@ pub(crate) static CONVERSATION_MESSAGE_FORMAT_TYPE_DESCRIPTOR: crate::descriptor
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageFormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2538,6 +2592,8 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageHandler {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2627,6 +2683,8 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_TYPE_DESCRIPTOR: crate::descripto
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageHandlerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2707,6 +2765,8 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2760,6 +2820,8 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_COMPOSITE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageLayoutCompositeValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2824,6 +2886,8 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2953,6 +3017,8 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageLayoutPrimitiveValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3046,6 +3112,8 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_VALUE_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageLayoutValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3139,6 +3207,8 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_VARIANT_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageLayoutVariant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3203,6 +3273,8 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageMergeField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3266,6 +3338,8 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageMergeFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3327,6 +3401,8 @@ pub(crate) static CONVERSATION_MESSAGE_OPTIONS_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageOptionsParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3404,6 +3480,8 @@ pub(crate) static CONVERSATION_MESSAGE_OPTIONS_PARAMETER_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageOptionsParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3465,6 +3543,8 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3567,6 +3647,8 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageParameterCompositeDetails {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3676,6 +3758,8 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageParameterPrimitiveDetails {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3745,6 +3829,8 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3830,6 +3916,8 @@ pub(crate) static CONVERSATION_MESSAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3926,6 +4014,8 @@ pub(crate) static CONVERSATION_MESSAGE_VALUE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMessageValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4066,6 +4156,8 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvertPackageOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4366,6 +4458,8 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedMessagingChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4435,6 +4529,8 @@ pub(crate) static END_USER_IDLE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EndUserIdleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &END_USER_IDLE_ACTION_DESCRIPTOR;
@@ -4660,6 +4756,8 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtConvParticipantIntegDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4735,6 +4833,8 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_STATUS_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtConvParticipantIntegDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4798,6 +4898,8 @@ pub(crate) static EXTERNAL_BOT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalBotType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_BOT_TYPE_DESCRIPTOR;
@@ -4886,6 +4988,8 @@ pub(crate) static EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalConversationBotDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4974,6 +5078,8 @@ pub(crate) static MESSAGING_AUTHORIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingAuthorization {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5040,6 +5146,8 @@ pub(crate) static MESSAGING_AUTHORIZATION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingAuthorizationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5133,6 +5241,8 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingAutoResponse {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5246,6 +5356,8 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingAutoResponseType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5689,6 +5801,8 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: Some("MessagingChannel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MESSAGING_CHANNEL_DESCRIPTOR;
@@ -5721,6 +5835,8 @@ pub(crate) static MESSAGING_CHANNEL_ACTION_PARAMETER_MAPPING_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MessagingChannelActionParameterMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5790,6 +5906,8 @@ pub(crate) static MESSAGING_CHANNEL_CONSENT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingChannelConsentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5879,6 +5997,8 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingChannelCustomParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5921,6 +6041,8 @@ pub(crate) static MESSAGING_CHANNEL_STANDARD_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MessagingChannelStandardParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5993,6 +6115,8 @@ pub(crate) static MESSAGING_CHANNEL_STANDARD_PARAMETER_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MessagingChannelStandardParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6118,6 +6242,8 @@ pub(crate) static MESSAGING_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6165,6 +6291,8 @@ pub(crate) static MESSAGING_CHANNEL_USAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingChannelUsage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6242,6 +6370,8 @@ pub(crate) static MESSAGING_CHANNEL_USAGE_DEPLOYMENT_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MessagingChannelUsageDeploymentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6295,6 +6425,8 @@ pub(crate) static MESSAGING_KEYWORD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingKeyword {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MESSAGING_KEYWORD_DESCRIPTOR;
@@ -6369,6 +6501,8 @@ pub(crate) static MESSAGING_KEYWORD_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingKeywordType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6535,6 +6669,8 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingMobileAppChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6612,6 +6748,8 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MessagingMobileAppChannelButton {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6702,6 +6840,8 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MessagingMobileAppChannelButtonSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6780,6 +6920,8 @@ pub(crate) static MESSAGING_SESSION_HANDLER_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "messaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessagingSessionHandlerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

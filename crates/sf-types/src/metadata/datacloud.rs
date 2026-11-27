@@ -62,6 +62,8 @@ pub(crate) static ACCELERATION_ENABLED_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccelerationEnabled {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCELERATION_ENABLED_DESCRIPTOR;
@@ -133,6 +135,8 @@ pub(crate) static CDP_ENTITY_OFF_CORE_SYNC_STATUS_DESCRIPTOR: crate::descriptor:
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CDPEntityOffCoreSyncStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -162,6 +166,8 @@ pub(crate) static CALCULATED_INSIGHT_DESCRIPTOR: crate::descriptor::TypeDescript
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CalculatedInsight {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALCULATED_INSIGHT_DESCRIPTOR;
@@ -252,6 +258,8 @@ pub(crate) static CALCULATED_INSIGHT_DEFINITION_TYPE_DESCRIPTOR: crate::descript
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CalculatedInsightDefinitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -281,6 +289,8 @@ pub(crate) static D_360_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for D360 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &D_360_DESCRIPTOR;
@@ -315,6 +325,8 @@ pub(crate) static DATA_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_ACTION_DESCRIPTOR;
@@ -349,6 +361,8 @@ pub(crate) static DATA_ACTION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescript
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataActionTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_ACTION_TARGET_DESCRIPTOR;
@@ -646,6 +660,8 @@ pub(crate) static DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("DataCalcInsightTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataCalcInsightTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -705,6 +721,8 @@ pub(crate) static DATA_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_CATEGORY_DESCRIPTOR;
@@ -800,6 +818,8 @@ pub(crate) static DATA_CATEGORY_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("DataCategoryGroup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataCategoryGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_CATEGORY_GROUP_DESCRIPTOR;
@@ -975,6 +995,8 @@ pub(crate) static DATA_CLEAN_ROOM_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataCleanRoomProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1036,6 +1058,8 @@ pub(crate) static DATA_CONNECTION_PARAM_TMPL_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectionParamTmpl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1279,6 +1303,8 @@ pub(crate) static DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("DataConnector"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_CONNECTOR_DESCRIPTOR;
@@ -1575,6 +1601,8 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1686,6 +1714,8 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorAttributeOpt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1797,6 +1827,8 @@ pub(crate) static DATA_CONNECTOR_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeD
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorCapability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1926,6 +1958,8 @@ pub(crate) static DATA_CONNECTOR_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1992,6 +2026,8 @@ pub(crate) static DATA_CONNECTOR_ERROR_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_CONNECTOR_ERROR_DESCRIPTOR;
@@ -2114,6 +2150,8 @@ pub(crate) static DATA_CONNECTOR_FEATURE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2196,6 +2234,8 @@ pub(crate) static DATA_CONNECTOR_INGEST_API_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("DataConnectorIngestApi"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorIngestApi {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2274,6 +2314,8 @@ pub(crate) static DATA_CONNECTOR_RELEASE_LEVEL_DESCRIPTOR: crate::descriptor::Ty
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorReleaseLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2411,6 +2453,8 @@ pub(crate) static DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("DataConnectorS3"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorS3 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_CONNECTOR_S_3_DESCRIPTOR;
@@ -2445,6 +2489,8 @@ pub(crate) static DATA_GRAPH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataGraph {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_GRAPH_DESCRIPTOR;
@@ -2523,6 +2569,8 @@ pub(crate) static DATA_IMPORT_DATA_EXTRACT_METHODS_DESCRIPTOR: crate::descriptor
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataImportDataExtractMethods {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2636,6 +2684,8 @@ pub(crate) static DATA_IMPORT_REFRESH_FREQUENCY_DESCRIPTOR: crate::descriptor::T
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataImportRefreshFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2725,6 +2775,8 @@ pub(crate) static DATA_IMPORT_REFRESH_MODE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataImportRefreshMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2824,6 +2876,8 @@ pub(crate) static DATA_KIT_OBJECT_DEPENDENCY_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("DataKitObjectDependency"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataKitObjectDependency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2966,6 +3020,8 @@ pub(crate) static DATA_KIT_OBJECT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("DataKitObjectTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataKitObjectTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3001,6 +3057,8 @@ pub(crate) static DATA_LAKE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataLakeObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_LAKE_OBJECT_DESCRIPTOR;
@@ -3035,6 +3093,8 @@ pub(crate) static DATA_MODEL_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescripto
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataModelObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MODEL_OBJECT_DESCRIPTOR;
@@ -3153,6 +3213,8 @@ pub(crate) static DATA_OBJECT_BUILD_ORG_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("DataObjectBuildOrgTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataObjectBuildOrgTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3269,6 +3331,8 @@ pub(crate) static DATA_OBJECT_SEARCH_INDEX_CONF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("DataObjectSearchIndexConf"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataObjectSearchIndexConf {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3344,6 +3408,8 @@ pub(crate) static DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_OBJECT_TYPE_DESCRIPTOR;
@@ -3544,6 +3610,8 @@ pub(crate) static DATA_PACKAGE_KIT_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("DataPackageKitDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataPackageKitDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3627,6 +3695,8 @@ pub(crate) static DATA_PACKAGE_KIT_OBJECT_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("DataPackageKitObject"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataPackageKitObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3688,6 +3758,8 @@ pub(crate) static DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("DataSource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_SOURCE_DESCRIPTOR;
@@ -3804,6 +3876,8 @@ pub(crate) static DATA_SOURCE_BUNDLE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("DataSourceBundleDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataSourceBundleDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4146,6 +4220,8 @@ pub(crate) static DATA_SOURCE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataSourceField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_SOURCE_FIELD_DESCRIPTOR;
@@ -4440,6 +4516,8 @@ pub(crate) static DATA_SOURCE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("DataSourceObject"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataSourceObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_SOURCE_OBJECT_DESCRIPTOR;
@@ -4500,6 +4578,8 @@ pub(crate) static DATA_SOURCE_TENANT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("DataSourceTenant"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataSourceTenant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_SOURCE_TENANT_DESCRIPTOR;
@@ -4649,6 +4729,8 @@ pub(crate) static DATA_SRC_DATA_MODEL_FIELD_MAP_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("DataSrcDataModelFieldMap"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataSrcDataModelFieldMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4684,6 +4766,8 @@ pub(crate) static DATA_STREAM_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescript
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataStreamBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_STREAM_BUNDLE_DESCRIPTOR;
@@ -5003,6 +5087,8 @@ pub(crate) static DATA_STREAM_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: Some("DataStreamDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataStreamDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5279,6 +5365,8 @@ pub(crate) static DATA_STREAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("DataStreamTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataStreamTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_STREAM_TEMPLATE_DESCRIPTOR;
@@ -5313,6 +5401,8 @@ pub(crate) static DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_TRANSFORM_DESCRIPTOR;
@@ -5412,6 +5502,8 @@ pub(crate) static DATA_WEAVE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("DataWeaveResource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataWeaveResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_WEAVE_RESOURCE_DESCRIPTOR;
@@ -5538,6 +5630,8 @@ pub(crate) static EXT_DATA_TRAN_FIELD_TEMPLATE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtDataTranFieldTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5669,6 +5763,8 @@ pub(crate) static EXT_DATA_TRAN_OBJECT_TEMPLATE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("ExtDataTranObjectTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtDataTranObjectTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5747,6 +5843,8 @@ pub(crate) static FULL_REFRESH_INTERVAL_DAYS_DESCRIPTOR: crate::descriptor::Type
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FullRefreshIntervalDays {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6017,6 +6115,8 @@ pub(crate) static IDP_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("IdpConfiguration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for IdpConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &IDP_CONFIGURATION_DESCRIPTOR;
@@ -6091,6 +6191,8 @@ pub(crate) static IDP_CONFIGURATION_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IdpConfigurationStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6223,6 +6325,8 @@ pub(crate) static INTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("InternalDataConnector"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for InternalDataConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6303,6 +6407,8 @@ pub(crate) static LOCALIZED_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LocalizedValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOCALIZED_VALUE_DESCRIPTOR;
@@ -6329,6 +6435,8 @@ pub(crate) static OBJECT_USAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectUsage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_USAGE_DESCRIPTOR;
@@ -6433,6 +6541,8 @@ pub(crate) static RUNTIME_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RuntimeStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RUNTIME_STATUS_DESCRIPTOR;
@@ -6498,6 +6608,8 @@ pub(crate) static STORAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StorageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STORAGE_TYPE_DESCRIPTOR;
@@ -6567,6 +6679,8 @@ pub(crate) static STREAM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StreamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STREAM_TYPE_DESCRIPTOR;
@@ -6679,6 +6793,8 @@ pub(crate) static STREAMING_APP_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: Some("StreamingAppDataConnector"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for StreamingAppDataConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6754,6 +6870,8 @@ pub(crate) static STREAMING_APP_DATA_CONNECTOR_TYPE_DESCRIPTOR: crate::descripto
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StreamingAppDataConnectorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7019,6 +7137,8 @@ pub(crate) static TRANSLATION_ASPECT_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TranslationAspect {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TRANSLATION_ASPECT_DESCRIPTOR;

@@ -121,6 +121,8 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("ActionLauncherItemDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionLauncherItemDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -196,6 +198,8 @@ pub(crate) static ACTION_LINK_EXECUTIONS_ALLOWED_DESCRIPTOR: crate::descriptor::
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionLinkExecutionsAllowed {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -298,6 +302,8 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("ActionLinkGroupTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionLinkGroupTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -389,6 +395,8 @@ pub(crate) static ACTION_LINK_HTTP_METHOD_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionLinkHttpMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -543,6 +551,8 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionLinkTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_LINK_TEMPLATE_DESCRIPTOR;
@@ -614,6 +624,8 @@ pub(crate) static ACTION_LINK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionLinkType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_LINK_TYPE_DESCRIPTOR;
@@ -698,6 +710,8 @@ pub(crate) static ACTION_LINK_USER_VISIBILITY_DESCRIPTOR: crate::descriptor::Typ
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionLinkUserVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -770,6 +784,8 @@ pub(crate) static ACTION_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_SUBTYPE_DESCRIPTOR;
@@ -826,6 +842,8 @@ pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_OVERRIDE_DESCRIPTOR;
@@ -894,6 +912,8 @@ pub(crate) static ITEM_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ItemActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_ACTION_TYPE_DESCRIPTOR;
@@ -959,6 +979,8 @@ pub(crate) static ITEM_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ItemCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_CATEGORY_DESCRIPTOR;
@@ -1024,6 +1046,8 @@ pub(crate) static PLATFORM_ACTION_GROUP_CATEGORY_DESCRIPTOR: crate::descriptor::
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformActionGroupCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1387,6 +1411,8 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("QuickAction"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUICK_ACTION_DESCRIPTOR;
@@ -1633,6 +1659,8 @@ pub(crate) static QUICK_ACTION_LABEL_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionLabel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUICK_ACTION_LABEL_DESCRIPTOR;
@@ -1674,6 +1702,8 @@ pub(crate) static QUICK_ACTION_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUICK_ACTION_LAYOUT_DESCRIPTOR;
@@ -1702,6 +1732,8 @@ pub(crate) static QUICK_ACTION_LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 &QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionLayoutColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1765,6 +1797,8 @@ pub(crate) static QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1834,6 +1868,8 @@ pub(crate) static QUICK_ACTION_MODAL_SIZE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionModalSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1880,6 +1916,8 @@ pub(crate) static QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionSendEmailOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2001,6 +2039,8 @@ pub(crate) static QUICK_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUICK_ACTION_TYPE_DESCRIPTOR;

@@ -73,6 +73,8 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("DigitalExperience"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DigitalExperience {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DIGITAL_EXPERIENCE_DESCRIPTOR;
@@ -179,6 +181,8 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: Some("DigitalExperienceBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DigitalExperienceBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -227,6 +231,8 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DigitalExperienceFolderShare {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -256,6 +262,8 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR: crate::descriptor
                 &DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DigitalExperienceFolderShares {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -313,6 +321,8 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DigitalExperienceModule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -342,6 +352,8 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR:
             &DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR,
         )),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DigitalExperienceModuleCollection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -408,6 +420,8 @@ pub(crate) static MANAGED_CONTENT_SPACE_MODULE_STATUS_ENUM_DESCRIPTOR:
     feature: "digitalexperience",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ManagedContentSpaceModuleStatusEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -435,6 +449,8 @@ pub(crate) static SHARED_WITH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SharedWith {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARED_WITH_DESCRIPTOR;

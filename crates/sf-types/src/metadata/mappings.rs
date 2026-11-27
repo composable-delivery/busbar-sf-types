@@ -132,6 +132,8 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StaticDynamicValMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

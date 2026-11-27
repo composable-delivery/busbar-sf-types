@@ -25,6 +25,8 @@ pub(crate) static ALLOWED_DOMAINS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 &DOMAIN_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AllowedDomains {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ALLOWED_DOMAINS_DESCRIPTOR;
@@ -51,6 +53,8 @@ pub(crate) static COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Component {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENT_DESCRIPTOR;
@@ -79,6 +83,8 @@ pub(crate) static COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &COMPONENT_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Components {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENTS_DESCRIPTOR;
@@ -105,6 +111,8 @@ pub(crate) static DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Domain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOMAIN_DESCRIPTOR;
@@ -214,6 +222,8 @@ pub(crate) static LIGHTNING_BOLT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("LightningBolt"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningBolt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIGHTNING_BOLT_DESCRIPTOR;
@@ -336,6 +346,8 @@ pub(crate) static LIGHTNING_BOLT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "lightning",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningBoltCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -391,6 +403,8 @@ pub(crate) static LIGHTNING_BOLT_FEATURES_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningBoltFeatures {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -431,6 +445,8 @@ pub(crate) static LIGHTNING_BOLT_IMAGES_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningBoltImages {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -473,6 +489,8 @@ pub(crate) static LIGHTNING_BOLT_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningBoltItems {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIGHTNING_BOLT_ITEMS_DESCRIPTOR;
@@ -589,6 +607,8 @@ pub(crate) static LIGHTNING_OUT_APP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: Some("LightningOutApp"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningOutApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIGHTNING_OUT_APP_DESCRIPTOR;
@@ -660,6 +680,8 @@ pub(crate) static LIGHTNING_OUT_APP_RUNTIME_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "lightning",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningOutAppRuntimeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -730,6 +752,8 @@ pub(crate) static LIGHTNING_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("LightningTypeBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningTypeBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -800,6 +824,8 @@ pub(crate) static LIGHTNING_TYPE_BUNDLE_RESOURCE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningTypeBundleResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

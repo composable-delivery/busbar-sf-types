@@ -61,6 +61,8 @@ pub(crate) static COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("CommsServiceConsole"),
     };
 impl crate::descriptor::Described for CommsServiceConsoleSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -75,6 +77,7 @@ impl crate::component::MetadataType for CommsServiceConsoleSettings {
 impl crate::traits::JsonSerializable for CommsServiceConsoleSettings {}
 impl crate::traits::SettingsType for CommsServiceConsoleSettings {
     const SCRATCH_DEF_KEY: &'static str = "commsServiceConsoleSettings";
+    const MEMBER_NAME: &'static str = "CommsServiceConsole";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -192,6 +195,8 @@ pub(crate) static OBJ_INTEG_PROVIDER_DEF_MAPPING_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("ObjIntegProviderDefMapping"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjIntegProviderDefMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -62,6 +62,8 @@ pub(crate) static ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR: crate::descriptor::Type
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionForNoRecordFound {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -128,6 +130,8 @@ pub(crate) static ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR: crate::descriptor::
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionForSingleRecordFound {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -264,6 +268,8 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("ChannelObjectLinkingRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChannelObjectLinkingRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -346,6 +352,8 @@ pub(crate) static CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_TYPE_DESCRIPTOR;
@@ -408,6 +416,8 @@ pub(crate) static OBJECT_TO_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectToLink {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_TO_LINK_DESCRIPTOR;

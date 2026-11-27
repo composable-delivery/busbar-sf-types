@@ -62,6 +62,8 @@ pub(crate) static LIFE_SCI_ASSIGNMENT_LEVEL_DESCRIPTOR: crate::descriptor::TypeD
         feature: "industriesunifiedinventory",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciAssignmentLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -128,6 +130,8 @@ pub(crate) static LIFE_SCI_CATEGORY_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "industriesunifiedinventory",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciCategoryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -170,6 +174,8 @@ pub(crate) static LIFE_SCI_CONFIG_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciConfigAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -272,6 +278,8 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("LifeSciConfigCategory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciConfigCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -639,6 +647,8 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "industriesunifiedinventory",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciConfigCategoryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -756,6 +766,8 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_DATA_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "industriesunifiedinventory",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciConfigFieldDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -974,6 +986,8 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciConfigFieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1133,6 +1147,8 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("LifeSciConfigRecord"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciConfigRecord {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1289,6 +1305,8 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProviderSampleLimitTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1361,6 +1379,8 @@ pub(crate) static SAMPLE_LIMIT_DISC_ALERT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "industriesunifiedinventory",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SampleLimitDiscAlertType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

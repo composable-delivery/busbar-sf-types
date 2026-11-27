@@ -162,6 +162,8 @@ pub(crate) static BYOC_COUNTRY_CODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "callcenter",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ByocCountryCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BYOC_COUNTRY_CODE_DESCRIPTOR;
@@ -224,6 +226,8 @@ pub(crate) static BYOC_TRUSTED_AGGREGATOR_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "callcenter",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ByocTrustedAggregator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -364,6 +368,8 @@ pub(crate) static CALL_CENTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("CallCenter"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CallCenter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALL_CENTER_DESCRIPTOR;
@@ -422,6 +428,8 @@ pub(crate) static CALL_CENTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CallCenterItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALL_CENTER_ITEM_DESCRIPTOR;
@@ -474,6 +482,8 @@ pub(crate) static CALL_CENTER_SECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CallCenterSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALL_CENTER_SECTION_DESCRIPTOR;
@@ -539,6 +549,8 @@ pub(crate) static CALL_COACHING_MEDIA_PROVIDER_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("CallCoachingMediaProvider"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CallCoachingMediaProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -622,6 +634,8 @@ pub(crate) static CALL_CTR_AGENT_FAV_TRFR_DEST_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("CallCtrAgentFavTrfrDest"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CallCtrAgentFavTrfrDest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -730,6 +744,8 @@ pub(crate) static CONTACT_CENTER_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContactCenterChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -846,6 +862,8 @@ pub(crate) static SCND_TELEPH_PRVD_OTBD_DTL_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScndTelephPrvdOtbdDtl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -953,6 +971,8 @@ pub(crate) static SECONDARY_TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SecondaryTelephonyProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1062,6 +1082,8 @@ pub(crate) static TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelephonyProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TELEPHONY_PROVIDER_DESCRIPTOR;
@@ -1133,6 +1155,8 @@ pub(crate) static TRUNK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "callcenter",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TrunkType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TRUNK_TYPE_DESCRIPTOR;
@@ -1213,6 +1237,8 @@ pub(crate) static TRUSTED_TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TrustedTelephonyProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1261,6 +1287,8 @@ pub(crate) static VENDOR_CALL_CENTER_STATUS_MAP_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VendorCallCenterStatusMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

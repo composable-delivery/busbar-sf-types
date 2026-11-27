@@ -72,6 +72,8 @@ pub(crate) static AURA_BUNDLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "lwc",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AuraBundleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AURA_BUNDLE_TYPE_DESCRIPTOR;
@@ -113,6 +115,8 @@ pub(crate) static AURA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AuraDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AURA_DEFINITION_DESCRIPTOR;
@@ -371,6 +375,8 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: Some("AuraDefinitionBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AuraDefinitionBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -406,6 +412,8 @@ pub(crate) static AURA_DEFINITIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 &AURA_DEFINITION_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AuraDefinitions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AURA_DEFINITIONS_DESCRIPTOR;
@@ -432,6 +440,8 @@ pub(crate) static CAPABILITIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Capabilities {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPABILITIES_DESCRIPTOR;
@@ -631,6 +641,8 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: Some("LightningComponentBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningComponentBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -754,6 +766,8 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("LightningExperienceTheme"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningExperienceTheme {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -846,6 +860,8 @@ pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("LightningMessageChannel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningMessageChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -898,6 +914,8 @@ pub(crate) static LIGHTNING_MESSAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningMessageField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1022,6 +1040,8 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("LightningOnboardingConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LightningOnboardingConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1070,6 +1090,8 @@ pub(crate) static LWC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LwcResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LWC_RESOURCE_DESCRIPTOR;
@@ -1098,6 +1120,8 @@ pub(crate) static LWC_RESOURCES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &LWC_RESOURCE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LwcResources {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LWC_RESOURCES_DESCRIPTOR;
@@ -1166,6 +1190,8 @@ pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TargetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_CONFIG_DESCRIPTOR;
@@ -1192,6 +1218,8 @@ pub(crate) static TARGET_CONFIG_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescr
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TargetConfigObjects {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1298,6 +1326,8 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TargetConfigProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1327,6 +1357,8 @@ pub(crate) static TARGET_CONFIGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &TARGET_CONFIG_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TargetConfigs {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_CONFIGS_DESCRIPTOR;
@@ -1353,6 +1385,8 @@ pub(crate) static TARGETS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Targets {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGETS_DESCRIPTOR;

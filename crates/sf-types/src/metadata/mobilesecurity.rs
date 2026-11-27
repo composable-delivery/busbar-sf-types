@@ -153,6 +153,8 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: Some("MobSecurityCertPinConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobSecurityCertPinConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -266,6 +268,8 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobileAppNewsflashTopic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -477,6 +481,8 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("MobileApplicationDetail"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobileApplicationDetail {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -569,6 +575,8 @@ pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("MobileSecurityAssignment"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobileSecurityAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -641,6 +649,8 @@ pub(crate) static MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobileSecurityCertPinType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -707,6 +717,8 @@ pub(crate) static MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR: crate::descriptor:
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobileSecurityMobilePlatform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -868,6 +880,8 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: Some("MobileSecurityPolicy"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobileSecurityPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -943,6 +957,8 @@ pub(crate) static MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR:
     feature: "mobilesecurity",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MobileSecurityPolicyRuleValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1015,6 +1031,8 @@ pub(crate) static MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR:
     feature: "mobilesecurity",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MobileSecurityPolicySeverityLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1216,6 +1234,8 @@ pub(crate) static MOBILE_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MobileSecurityPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

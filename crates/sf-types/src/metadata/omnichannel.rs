@@ -38,6 +38,8 @@ pub(crate) static PRESENCE_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PresenceConfigAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -65,6 +67,8 @@ pub(crate) static PRESENCE_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PresenceConfigProfileAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -92,6 +96,8 @@ pub(crate) static PRESENCE_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PresenceConfigUserAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -136,6 +142,8 @@ pub(crate) static PRESENCE_DECLINE_REASON_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("PresenceDeclineReason"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PresenceDeclineReason {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -435,6 +443,8 @@ pub(crate) static PRESENCE_USER_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("PresenceUserConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PresenceUserConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRESENCE_USER_CONFIG_DESCRIPTOR;
@@ -525,6 +535,8 @@ pub(crate) static SKILL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Skill"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Skill {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SKILL_DESCRIPTOR;
@@ -572,6 +584,8 @@ pub(crate) static SKILL_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SkillAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SKILL_ASSIGNMENTS_DESCRIPTOR;
@@ -598,6 +612,8 @@ pub(crate) static SKILL_PROFILE_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SkillProfileAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -642,6 +658,8 @@ pub(crate) static SKILL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("SkillType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SkillType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SKILL_TYPE_DESCRIPTOR;
@@ -674,6 +692,8 @@ pub(crate) static SKILL_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SkillUserAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

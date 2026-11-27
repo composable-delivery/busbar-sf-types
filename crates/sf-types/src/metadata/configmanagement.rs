@@ -75,6 +75,8 @@ pub(crate) static CI_ATTRIBUTE_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CIAttributeDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -168,6 +170,8 @@ pub(crate) static CNFG_COMPLIANCE_COND_OPERATOR_DESCRIPTOR: crate::descriptor::T
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgComplianceCondOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -237,6 +241,8 @@ pub(crate) static CNFG_COMPLIANCE_COND_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgComplianceCondType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -306,6 +312,8 @@ pub(crate) static CNFG_COMPLIANCE_RULE_LOGIC_DESCRIPTOR: crate::descriptor::Type
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgComplianceRuleLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -372,6 +380,8 @@ pub(crate) static CNFG_COMPLIANCE_RULE_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgComplianceRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -590,6 +600,8 @@ pub(crate) static CNFG_ITEM_ATTR_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("CnfgItemAttrDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemAttrDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CNFG_ITEM_ATTR_DEF_DESCRIPTOR;
@@ -661,6 +673,8 @@ pub(crate) static CNFG_ITEM_ATTR_DEF_MATCHING_TYPE_DESCRIPTOR: crate::descriptor
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemAttrDefMatchingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -727,6 +741,8 @@ pub(crate) static CNFG_ITEM_ATTR_PCKLST_VAL_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemAttrPcklstValDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemAttrPcklstValDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -788,6 +804,8 @@ pub(crate) static CNFG_ITEM_ATTR_PICKLIST_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemAttrPicklistDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemAttrPicklistDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -860,6 +878,8 @@ pub(crate) static CNFG_ITEM_ATTR_SET_ATTR_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemAttrSetAttr"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemAttrSetAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -932,6 +952,8 @@ pub(crate) static CNFG_ITEM_ATTR_SET_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemAttrSetDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemAttrSetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1053,6 +1075,8 @@ pub(crate) static CNFG_ITEM_SOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemSourceDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemSourceDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1232,6 +1256,8 @@ pub(crate) static CNFG_ITEM_TYPE_ATTR_REL_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemTypeAttrRelDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemTypeAttrRelDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1383,6 +1409,8 @@ pub(crate) static CNFG_ITEM_TYPE_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("CnfgItemTypeDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemTypeDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CNFG_ITEM_TYPE_DEF_DESCRIPTOR;
@@ -1474,6 +1502,8 @@ pub(crate) static CNFG_ITEM_TYPE_IDENT_FIELD_MAP_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemTypeIdentFieldMap"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemTypeIdentFieldMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1560,6 +1590,8 @@ pub(crate) static CNFG_ITEM_TYPE_IDENT_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("CnfgItemTypeIdentRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemTypeIdentRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1647,6 +1679,8 @@ pub(crate) static CNFG_ITEM_TYPE_RELATION_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("CnfgItemTypeRelationDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItemTypeRelationDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1723,6 +1757,8 @@ pub(crate) static CNFG_ITM_AST_SYNC_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmAstSyncRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1795,6 +1831,8 @@ pub(crate) static CNFG_ITM_OBJ_SOURCE_OF_TRUTH_TYPE_DESCRIPTOR: crate::descripto
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmObjSourceOfTruthType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1858,6 +1896,8 @@ pub(crate) static CNFG_ITM_SYNC_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmSyncObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1947,6 +1987,8 @@ pub(crate) static CNFG_ITM_TYP_ATTR_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmTypAttrSrcRcnRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2130,6 +2172,8 @@ pub(crate) static CNFG_ITM_TYP_CMPL_COND_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmTypCmplCond {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2299,6 +2343,8 @@ pub(crate) static CNFG_ITM_TYP_CMPL_CRIT_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmTypCmplCrit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2375,6 +2421,8 @@ pub(crate) static CNFG_ITM_TYP_DEF_CMPL_CRIT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmTypDefCmplCrit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2485,6 +2533,8 @@ pub(crate) static CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgItmTypSrcRcnRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2568,6 +2618,8 @@ pub(crate) static CNFG_MGMT_ASSET_STS_QUAL_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtAssetStsQual {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2670,6 +2722,8 @@ pub(crate) static CNFG_MGMT_DATA_BNDL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtDataBndl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CNFG_MGMT_DATA_BNDL_DESCRIPTOR;
@@ -2768,6 +2822,8 @@ pub(crate) static CNFG_MGMT_DATA_BNDL_NON_BASE_TYPE_DESCRIPTOR: crate::descripto
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtDataBndlNonBaseType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2834,6 +2890,8 @@ pub(crate) static CNFG_MGMT_DATA_BNDL_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtDataBndlType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2931,6 +2989,8 @@ pub(crate) static CNFG_MGMT_ITEM_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtItemFieldMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3023,6 +3083,8 @@ pub(crate) static CNFG_MGMT_ITEM_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtItemValueMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3169,6 +3231,8 @@ pub(crate) static CNFG_MGMT_RCN_RULE_SUGG_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtRcnRuleSugg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3283,6 +3347,8 @@ pub(crate) static CNFG_MGMT_RELATION_TYPE_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("CnfgMgmtRelationTypeDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtRelationTypeDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3412,6 +3478,8 @@ pub(crate) static CNFG_MGMT_SVC_MAP_LYOT_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgMgmtSvcMapLyot {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3484,6 +3552,8 @@ pub(crate) static CNFG_USAGE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CnfgUsageStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CNFG_USAGE_STATUS_DESCRIPTOR;
@@ -3549,6 +3619,8 @@ pub(crate) static IDENTIFICATION_RULE_ATTRIBUTE_PURPOSE_DESCRIPTOR:
     feature: "configmanagement",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for IdentificationRuleAttributePurpose {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3618,6 +3690,8 @@ pub(crate) static QUALIFIER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QualifierType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUALIFIER_TYPE_DESCRIPTOR;
@@ -3765,6 +3839,8 @@ pub(crate) static QUALIFIER_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QualifierValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUALIFIER_VALUE_DESCRIPTOR;

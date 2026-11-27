@@ -62,6 +62,8 @@ pub(crate) static VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR:
     feature: "einsteindocreader",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for VirtualVisitComprehendServiceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -305,6 +307,8 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: Some("VirtualVisitConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for VirtualVisitConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VIRTUAL_VISIT_CONFIG_DESCRIPTOR;
@@ -391,6 +395,8 @@ pub(crate) static VIRTUAL_VISIT_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "einsteindocreader",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VirtualVisitUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -536,6 +542,8 @@ pub(crate) static VIRTUAL_VISIT_VISIT_REGION_DESCRIPTOR: crate::descriptor::Type
         feature: "einsteindocreader",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VirtualVisitVisitRegion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

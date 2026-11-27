@@ -38,6 +38,8 @@ pub(crate) static EVENT_LOG_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EventLogObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EVENT_LOG_OBJECT_DESCRIPTOR;
@@ -81,6 +83,8 @@ pub(crate) static EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("EventLogObject"),
     };
 impl crate::descriptor::Described for EventLogObjectSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -95,4 +99,5 @@ impl crate::component::MetadataType for EventLogObjectSettings {
 impl crate::traits::JsonSerializable for EventLogObjectSettings {}
 impl crate::traits::SettingsType for EventLogObjectSettings {
     const SCRATCH_DEF_KEY: &'static str = "eventLogObjectSettings";
+    const MEMBER_NAME: &'static str = "EventLogObject";
 }

@@ -160,6 +160,8 @@ pub(crate) static CUSTOM_APPLICATION_COMPONENT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("CustomApplicationComponent"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomApplicationComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -217,6 +219,8 @@ pub(crate) static CUSTOM_HELP_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomHelpMenuItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -272,6 +276,8 @@ pub(crate) static CUSTOM_HELP_MENU_SECTION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("CustomHelpMenuSection"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomHelpMenuSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -370,6 +376,8 @@ pub(crate) static CUSTOM_LABEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("CustomLabel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomLabel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_LABEL_DESCRIPTOR;
@@ -419,6 +427,8 @@ pub(crate) static CUSTOM_LABELS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("CustomLabels"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomLabels {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_LABELS_DESCRIPTOR;
@@ -510,6 +520,8 @@ pub(crate) static CUSTOM_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: Some("CustomMetadata"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_METADATA_DESCRIPTOR;
@@ -563,6 +575,8 @@ pub(crate) static CUSTOM_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -625,6 +639,8 @@ pub(crate) static CUSTOM_NOTIFICATION_ACTION_DEFINITION_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for CustomNotificationActionDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -667,6 +683,8 @@ pub(crate) static CUSTOM_NOTIFICATION_ACTION_GROUP_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomNotificationActionGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -786,6 +804,8 @@ pub(crate) static CUSTOM_NOTIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("CustomNotificationType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomNotificationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1115,6 +1135,8 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("CustomPageWebLink"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomPageWebLink {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_PAGE_WEB_LINK_DESCRIPTOR;
@@ -1231,6 +1253,8 @@ pub(crate) static CUSTOM_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: Some("CustomPermission"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomPermission {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_PERMISSION_DESCRIPTOR;
@@ -1274,6 +1298,8 @@ pub(crate) static CUSTOM_PERMISSION_DEPENDENCY_REQUIRED_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for CustomPermissionDependencyRequired {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1517,6 +1543,8 @@ pub(crate) static CUSTOM_TAB_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("CustomTab"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomTab {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_TAB_DESCRIPTOR;
@@ -1588,6 +1616,8 @@ pub(crate) static NOTIFICATION_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "custommetadata",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NotificationActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

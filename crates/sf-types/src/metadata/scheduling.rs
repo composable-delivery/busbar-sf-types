@@ -68,6 +68,8 @@ pub(crate) static ASC_AUTOMATIC_MODE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AscAutomaticMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASC_AUTOMATIC_MODE_DESCRIPTOR;
@@ -136,6 +138,8 @@ pub(crate) static BG_GEO_LOCATION_ACCURACY_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BgGeoLocationAccuracy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -225,6 +229,8 @@ pub(crate) static DAYS_OF_WEEK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DaysOfWeek {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DAYS_OF_WEEK_DESCRIPTOR;
@@ -290,6 +296,8 @@ pub(crate) static DESTINATION_TYPE_FOR_METADATA_DESCRIPTOR: crate::descriptor::T
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DestinationTypeForMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1035,6 +1043,8 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("FieldServiceMobileConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldServiceMobileConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1081,6 +1091,8 @@ pub(crate) static FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_VALUE_DESCRIPTOR;
@@ -1149,6 +1161,8 @@ pub(crate) static GEO_LOCATION_ACCURACY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GeoLocationAccuracy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1238,6 +1252,8 @@ pub(crate) static OBJECTIVE_PARAMETER_KEY_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectiveParameterKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1307,6 +1323,8 @@ pub(crate) static SCHEDULING_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_CATEGORY_DESCRIPTOR;
@@ -1414,6 +1432,8 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: Some("SchedulingObjective"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingObjective {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_OBJECTIVE_DESCRIPTOR;
@@ -1461,6 +1481,8 @@ pub(crate) static SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingObjectiveParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1538,6 +1560,8 @@ pub(crate) static SCHEDULING_OBJECTIVE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingObjectiveType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1731,6 +1755,8 @@ pub(crate) static SCHEDULING_PARAMETER_KEY_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingParameterKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1863,6 +1889,8 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_POLICY_DESCRIPTOR;
@@ -1923,6 +1951,8 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingPolicyObjective {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1985,6 +2015,8 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingPolicyRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2093,6 +2125,8 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: Some("SchedulingRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_RULE_DESCRIPTOR;
@@ -2140,6 +2174,8 @@ pub(crate) static SCHEDULING_RULE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingRuleParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2241,6 +2277,8 @@ pub(crate) static SCHEDULING_RULE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_RULE_TYPE_DESCRIPTOR;
@@ -2418,6 +2456,8 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Territory2"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory2 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_DESCRIPTOR;
@@ -2465,6 +2505,8 @@ pub(crate) static TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory2AccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2565,6 +2607,8 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("Territory2Model"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory2Model {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_MODEL_DESCRIPTOR;
@@ -2662,6 +2706,8 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: Some("Territory2Rule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory2Rule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_RULE_DESCRIPTOR;
@@ -2709,6 +2755,8 @@ pub(crate) static TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory2RuleAssociation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2762,6 +2810,8 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory2RuleItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2830,6 +2880,8 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("Territory2Type"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Territory2Type {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_TYPE_DESCRIPTOR;
@@ -2914,6 +2966,8 @@ pub(crate) static TIME_INTERVAL_SETUP_FOR_METADATA_DESCRIPTOR: crate::descriptor
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TimeIntervalSetupForMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2990,6 +3044,8 @@ pub(crate) static TIME_SHEET_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TimeSheetFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TIME_SHEET_FREQUENCY_DESCRIPTOR;
@@ -3130,6 +3186,8 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("TimeSheetTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TimeSheetTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TIME_SHEET_TEMPLATE_DESCRIPTOR;
@@ -3166,6 +3224,8 @@ pub(crate) static TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TimeSheetTemplateAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

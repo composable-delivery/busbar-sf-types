@@ -129,6 +129,8 @@ pub(crate) static PRICING_ACTION_PARAMETERS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("PricingActionParameters"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PricingActionParameters {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -248,6 +250,8 @@ pub(crate) static PRICING_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "salesforcepricing",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PricingElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICING_ELEMENT_TYPE_DESCRIPTOR;
@@ -355,6 +359,8 @@ pub(crate) static PRICING_PROCEDURE_OUTPUT_MAP_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PricingProcedureOutputMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -522,6 +528,8 @@ pub(crate) static PRICING_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("PricingRecipe"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PricingRecipe {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICING_RECIPE_DESCRIPTOR;
@@ -649,6 +657,8 @@ pub(crate) static PRICING_RECIPE_TABLE_MAPPING_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PricingRecipeTableMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -753,6 +763,8 @@ pub(crate) static PROCEDURE_OUTPUT_RESOLUTION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProcedureOutputResolution {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

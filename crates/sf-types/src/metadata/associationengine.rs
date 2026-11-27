@@ -73,6 +73,8 @@ pub(crate) static CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("ClaimFinancial"),
     };
 impl crate::descriptor::Described for ClaimFinancialSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -87,6 +89,7 @@ impl crate::component::MetadataType for ClaimFinancialSettings {
 impl crate::traits::JsonSerializable for ClaimFinancialSettings {}
 impl crate::traits::SettingsType for ClaimFinancialSettings {
     const SCRATCH_DEF_KEY: &'static str = "claimFinancialSettings";
+    const MEMBER_NAME: &'static str = "ClaimFinancial";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -158,6 +161,8 @@ pub(crate) static INS_BILLING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsBillingConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INS_BILLING_CONFIG_DESCRIPTOR;
@@ -229,6 +234,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR: crate::descriptor:
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObjBusContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -295,6 +302,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR: crate::descripto
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObjGrpCompType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -365,6 +374,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR: crate::descript
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObjGrpUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -457,6 +468,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObjGrpVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -523,6 +536,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR: crate::descript
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObjVerGrpStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -656,6 +671,8 @@ pub(crate) static ONBOARDING_DATA_OBJECT_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -683,6 +700,8 @@ pub(crate) static ONBOARDING_DATA_OBJECT_FIELD_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObjectField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -768,6 +787,8 @@ pub(crate) static ONBOARDING_DATA_OBJECT_GROUP_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: Some("OnboardingDataObjectGroup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnboardingDataObjectGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -824,6 +845,8 @@ pub(crate) static ONBRD_DATA_OBJ_GRP_DOC_CATG_MAP_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OnbrdDataObjGrpDocCatgMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -928,6 +951,8 @@ pub(crate) static REC_ALRT_DATA_SRC_EXP_SET_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("RecAlrtDataSrcExpSetDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecAlrtDataSrcExpSetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1082,6 +1107,8 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("RecordAggregationDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAggregationDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1155,6 +1182,8 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for RecordAggregationDefinitionAggregationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1224,6 +1253,8 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_STATUS_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for RecordAggregationDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1297,6 +1328,8 @@ pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAggregationJoinCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1366,6 +1399,8 @@ pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for RecordAggregationJoinConditionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1466,6 +1501,8 @@ pub(crate) static RECORD_AGGREGATION_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAggregationObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1536,6 +1573,8 @@ pub(crate) static RECORD_ALERT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("RecordAlertCategory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAlertCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1640,6 +1679,8 @@ pub(crate) static RECORD_ALERT_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("RecordAlertDataSource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAlertDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1712,6 +1753,8 @@ pub(crate) static RECORD_ALERT_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAlertDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1813,6 +1856,8 @@ pub(crate) static RECORD_ALERT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("RecordAlertTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAlertTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1885,6 +1930,8 @@ pub(crate) static RECORD_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RECORD_SOURCE_TYPE_DESCRIPTOR;
@@ -1950,6 +1997,8 @@ pub(crate) static RELATED_ONBOARDING_DATA_OBJ_ROLE_DESCRIPTOR: crate::descriptor
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedOnboardingDataObjRole {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1990,6 +2039,8 @@ pub(crate) static RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RetrievalSummaryDefField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2045,6 +2096,8 @@ pub(crate) static RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RetrievalSummaryDefObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2130,6 +2183,8 @@ pub(crate) static RETRIEVAL_SUMMARY_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("RetrievalSummaryDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RetrievalSummaryDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

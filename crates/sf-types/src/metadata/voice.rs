@@ -62,6 +62,8 @@ pub(crate) static ASSIGNMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "voice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssignmentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASSIGNMENT_TYPE_DESCRIPTOR;
@@ -127,6 +129,8 @@ pub(crate) static REFERENCE_WORKFLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "voice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReferenceWorkflowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -193,6 +197,8 @@ pub(crate) static UPLOAD_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "voice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UploadStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UPLOAD_STATUS_DESCRIPTOR;
@@ -314,6 +320,8 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VoceEngmtMediaLblObjAsgnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -459,6 +467,8 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VoiceEngagementMediaFile {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -535,6 +545,8 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VoiceEngagementMediaUsage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -678,6 +690,8 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VoiceEngmtMediaFileAsgnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -743,6 +757,8 @@ pub(crate) static VOICE_WORKFLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VoiceWorkflowDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -872,6 +888,8 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VoiceWorkflowVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

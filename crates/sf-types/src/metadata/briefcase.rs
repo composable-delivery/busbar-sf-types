@@ -77,6 +77,8 @@ pub(crate) static BRIEFCASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("BriefcaseDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BriefcaseDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BRIEFCASE_DEFINITION_DESCRIPTOR;
@@ -166,6 +168,8 @@ pub(crate) static BRIEFCASE_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "briefcase",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BriefcaseFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -322,6 +326,8 @@ pub(crate) static BRIEFCASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BriefcaseRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BRIEFCASE_RULE_DESCRIPTOR;
@@ -387,6 +393,8 @@ pub(crate) static BRIEFCASE_RULE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BriefcaseRuleFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -453,6 +461,8 @@ pub(crate) static BRIEFCASE_RULE_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor
         feature: "briefcase",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BriefcaseRuleRelationshipType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

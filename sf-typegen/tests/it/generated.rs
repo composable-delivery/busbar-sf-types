@@ -15,6 +15,7 @@ use sf_typegen::declarations::{
     PackageName, TypeDescriptor, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
     REQUIREMENT_CATEGORIES_FILE,
 };
+use sf_typegen::registry::read_registry;
 use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -165,8 +166,13 @@ fn workspace_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
 }
 
+/// The directory of the committed copy of the source-deploy-retrieve registry.
+pub fn committed_registry_dir() -> PathBuf {
+    workspace_root().join("sf-typegen/registry/source-deploy-retrieve")
+}
+
 /// The sources `generate_from_typescript` reads by default: the declarations, the schema
-/// additions and omissions, and the requirements, ignored features and baseline.
+/// additions and omissions, the requirements, ignored features and baseline, and the registry.
 pub fn committed_sources() -> DeclarationSources {
     let root = workspace_root();
     let types_root = root.join("node_modules/@salesforce/types/lib");
@@ -191,7 +197,10 @@ pub fn committed_sources() -> DeclarationSources {
         .expect("the committed additions");
     let omissions = Omissions::from_toml(&text("sf-typegen/schema/omissions.toml"))
         .expect("the committed omissions");
+    let registry = read_registry(&committed_registry_dir())
+        .unwrap_or_else(|e| panic!("the committed registry is read: {e}"));
     sources([listed, packaging, own])
+        .with_registry(registry.file)
         .with_additions(additions)
         .with_omissions(omissions)
         .with_requirement_files(

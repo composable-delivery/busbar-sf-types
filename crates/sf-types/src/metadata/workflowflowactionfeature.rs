@@ -99,6 +99,8 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("WorkflowFlowAction"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WorkflowFlowAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WORKFLOW_FLOW_ACTION_DESCRIPTOR;
@@ -146,6 +148,8 @@ pub(crate) static WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WorkflowFlowActionParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

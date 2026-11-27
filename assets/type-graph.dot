@@ -4042,12 +4042,10 @@ digraph TypeDependencies {
 
   "PackagePushRequestReportResultPackageVersion" -> "PackagePushRequestReportResultPackageVersionMetadataPackage" [label="contains"];
   "ScratchOrgSettings" -> "AIReplyRecommendationsSettings" [label="contains"];
-  "ScratchOrgSettings" -> "AccountForecastSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountIntelligenceSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountPlanSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountSettings" [label="contains"];
   "ScratchOrgSettings" -> "AccountingSettings" [label="contains"];
-  "ScratchOrgSettings" -> "AcctMgrTargetSettings" [label="contains"];
   "ScratchOrgSettings" -> "ActionsSettings" [label="contains"];
   "ScratchOrgSettings" -> "ActivitiesSettings" [label="contains"];
   "ScratchOrgSettings" -> "AddressSettings" [label="contains"];
@@ -4077,7 +4075,6 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "BusinessHoursSettings" [label="contains"];
   "ScratchOrgSettings" -> "BusinessValueMetricsSettings" [label="contains"];
   "ScratchOrgSettings" -> "CampaignSettings" [label="contains"];
-  "ScratchOrgSettings" -> "CareBenefitVerifySettings" [label="contains"];
   "ScratchOrgSettings" -> "CaseSettings" [label="contains"];
   "ScratchOrgSettings" -> "ChannelRevMgmtSettings" [label="contains"];
   "ScratchOrgSettings" -> "ChatterAnswersSettings" [label="contains"];
@@ -4134,7 +4131,6 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "EmailAuthorizationSettings" [label="contains"];
   "ScratchOrgSettings" -> "EmailIntegrationSettings" [label="contains"];
   "ScratchOrgSettings" -> "EmailTemplateSettings" [label="contains"];
-  "ScratchOrgSettings" -> "EmbeddedServiceMenuSettings" [label="contains"];
   "ScratchOrgSettings" -> "EmergencySettings" [label="contains"];
   "ScratchOrgSettings" -> "EmployeeFieldAccessSettings" [label="contains"];
   "ScratchOrgSettings" -> "EmployeeUserSettings" [label="contains"];
@@ -4150,13 +4146,6 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "EvidenceMgmtSettings" [label="contains"];
   "ScratchOrgSettings" -> "ExperienceBundleSettings" [label="contains"];
   "ScratchOrgSettings" -> "ExternalClientAppSettings" [label="contains"];
-  "ScratchOrgSettings" -> "ExtlClntAppCanvasSettings" [label="contains"];
-  "ScratchOrgSettings" -> "ExtlClntAppGlobalOauthSettings" [label="contains"];
-  "ScratchOrgSettings" -> "ExtlClntAppMobileSettings" [label="contains"];
-  "ScratchOrgSettings" -> "ExtlClntAppNotificationSettings" [label="contains"];
-  "ScratchOrgSettings" -> "ExtlClntAppOauthSecuritySettings" [label="contains"];
-  "ScratchOrgSettings" -> "ExtlClntAppOauthSettings" [label="contains"];
-  "ScratchOrgSettings" -> "ExtlClntAppPushSettings" [label="contains"];
   "ScratchOrgSettings" -> "FieldServiceSettings" [label="contains"];
   "ScratchOrgSettings" -> "FileUploadAndDownloadSecuritySettings" [label="contains"];
   "ScratchOrgSettings" -> "FilesConnectSettings" [label="contains"];
@@ -4174,7 +4163,6 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "HighVelocitySalesSettings" [label="contains"];
   "ScratchOrgSettings" -> "IdeasSettings" [label="contains"];
   "ScratchOrgSettings" -> "IdentityProviderSettings" [label="contains"];
-  "ScratchOrgSettings" -> "IframeWhiteListUrlSettings" [label="contains"];
   "ScratchOrgSettings" -> "IncidentMgmtSettings" [label="contains"];
   "ScratchOrgSettings" -> "IncludeEstTaxInQuoteCPQSettings" [label="contains"];
   "ScratchOrgSettings" -> "IncludeEstTaxInQuoteSettings" [label="contains"];
@@ -4193,7 +4181,6 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "IndustriesLoyaltySettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesLsCommercialSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesMaczPricingSettings" [label="contains"];
-  "ScratchOrgSettings" -> "IndustriesManufacturingSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesMfgAdvnOrderSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesMfgSampleManagementSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesPricingSettings" [label="contains"];
@@ -4220,7 +4207,6 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "LanguageSettings" [label="contains"];
   "ScratchOrgSettings" -> "LargeQuotesandOrdersForRlmSettings" [label="contains"];
   "ScratchOrgSettings" -> "LeadConfigSettings" [label="contains"];
-  "ScratchOrgSettings" -> "LeadConvertSettings" [label="contains"];
   "ScratchOrgSettings" -> "LeadScoreSettings" [label="contains"];
   "ScratchOrgSettings" -> "LicensingSettings" [label="contains"];
   "ScratchOrgSettings" -> "LightningExperienceSettings" [label="contains"];
@@ -4294,7 +4280,6 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "RetailExecutionSettings" [label="contains"];
   "ScratchOrgSettings" -> "RevenueManagementSettings" [label="contains"];
   "ScratchOrgSettings" -> "RiskMgmtSettings" [label="contains"];
-  "ScratchOrgSettings" -> "SalesAgreementSettings" [label="contains"];
   "ScratchOrgSettings" -> "SalesBotsSettings" [label="contains"];
   "ScratchOrgSettings" -> "SalesCloudSurfacesSettings" [label="contains"];
   "ScratchOrgSettings" -> "SalesDealAgentSettings" [label="contains"];

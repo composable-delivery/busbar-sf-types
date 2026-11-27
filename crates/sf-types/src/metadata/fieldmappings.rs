@@ -62,6 +62,8 @@ pub(crate) static CLASSIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "fieldmappings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ClassificationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CLASSIFICATION_TYPE_DESCRIPTOR;
@@ -211,6 +213,8 @@ pub(crate) static FIELD_RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("FieldRestrictionRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldRestrictionRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -357,6 +361,8 @@ pub(crate) static FIELD_SRC_TRGT_RELATIONSHIP_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("FieldSrcTrgtRelationship"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldSrcTrgtRelationship {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -432,6 +438,8 @@ pub(crate) static FIELD_SRC_TRGT_RELATIONSHIP_OWNER_DESCRIPTOR: crate::descripto
         feature: "fieldmappings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldSrcTrgtRelationshipOwner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -498,6 +506,8 @@ pub(crate) static RELATIONSHIP_CARDINALITY_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "fieldmappings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelationshipCardinality {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

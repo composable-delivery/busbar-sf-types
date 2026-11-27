@@ -348,6 +348,8 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: Some("WebStoreBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebStoreBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_STORE_BUNDLE_DESCRIPTOR;

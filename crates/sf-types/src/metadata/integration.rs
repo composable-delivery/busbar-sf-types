@@ -85,6 +85,8 @@ pub(crate) static API_INSTANCE_ACCESS_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for APIInstanceAccessStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -154,6 +156,8 @@ pub(crate) static API_INSTANCE_APPROVAL_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for APIInstanceApprovalType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -220,6 +224,8 @@ pub(crate) static API_INSTANCE_ENDPOINT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for APIInstanceEndpointType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -289,6 +295,8 @@ pub(crate) static API_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for APIType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_TYPE_DESCRIPTOR;
@@ -399,6 +407,8 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("ApiNamedQuery"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApiNamedQuery {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_NAMED_QUERY_DESCRIPTOR;
@@ -457,6 +467,8 @@ pub(crate) static API_NAMED_QUERY_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApiNamedQueryParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -550,6 +562,8 @@ pub(crate) static AUTHENTICATION_PROTOCOL_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AuthenticationProtocol {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -616,6 +630,8 @@ pub(crate) static CALLOUT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CalloutStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALLOUT_STATUS_DESCRIPTOR;
@@ -737,6 +753,8 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("CatalogedApi"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CatalogedApi {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CATALOGED_API_DESCRIPTOR;
@@ -818,6 +836,8 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: Some("CatalogedApiArtifactVersionInfo"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for CatalogedApiArtifactVersionInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -940,6 +960,8 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CatalogedApiInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1036,6 +1058,8 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("CatalogedApiVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CatalogedApiVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1342,6 +1366,8 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("ConnectedApp"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONNECTED_APP_DESCRIPTOR;
@@ -1389,6 +1415,8 @@ pub(crate) static CONNECTED_APP_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1492,6 +1520,8 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppCanvasConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1549,6 +1579,8 @@ pub(crate) static CONNECTED_APP_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppIpRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1742,6 +1774,8 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppMobileDetailConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1959,6 +1993,8 @@ pub(crate) static CONNECTED_APP_OAUTH_ACCESS_SCOPE_DESCRIPTOR: crate::descriptor
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppOauthAccessScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2032,6 +2068,8 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppOauthAssetToken {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2455,6 +2493,8 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppOauthConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2552,6 +2592,8 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppOauthIdToken {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2625,6 +2667,8 @@ pub(crate) static CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppOauthPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2813,6 +2857,8 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppSamlConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2877,6 +2923,8 @@ pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppSessionPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3106,6 +3154,8 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("CspTrustedSite"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CspTrustedSite {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CSP_TRUSTED_SITE_DESCRIPTOR;
@@ -3196,6 +3246,8 @@ pub(crate) static CSP_TRUSTED_SITE_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CspTrustedSiteContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3269,6 +3321,8 @@ pub(crate) static CUSTOM_HTTP_HEADER_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomHttpHeader {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_HTTP_HEADER_DESCRIPTOR;
@@ -3337,6 +3391,8 @@ pub(crate) static DEVICE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeviceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEVICE_TYPE_DESCRIPTOR;
@@ -3363,6 +3419,8 @@ pub(crate) static ENRICHED_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnrichedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENRICHED_FIELD_DESCRIPTOR;
@@ -3434,6 +3492,8 @@ pub(crate) static EVENT_RELAY_ADMIN_STATE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EventRelayAdminState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3547,6 +3607,8 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("EventRelayConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EventRelayConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EVENT_RELAY_CONFIG_DESCRIPTOR;
@@ -3633,6 +3695,8 @@ pub(crate) static EVENT_RELAY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EventRelayUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3714,6 +3778,8 @@ pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("ExternalCredential"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalCredential {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_CREDENTIAL_DESCRIPTOR;
@@ -3868,6 +3934,8 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAM_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalCredentialParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4014,6 +4082,8 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalCredentialParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4294,6 +4364,8 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("ExternalDataSource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_DATA_SOURCE_DESCRIPTOR;
@@ -4568,6 +4640,8 @@ pub(crate) static EXTERNAL_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4641,6 +4715,8 @@ pub(crate) static EXTERNAL_PRINCIPAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalPrincipalType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4683,6 +4759,8 @@ pub(crate) static EXTERNAL_SERVICE_OPERATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalServiceOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4996,6 +5074,8 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("ExternalServiceRegistration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalServiceRegistration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5143,6 +5223,8 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR:
     feature: "integration",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExternalServiceRegistrationProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5604,6 +5686,8 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("NamedCredential"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for NamedCredential {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NAMED_CREDENTIAL_DESCRIPTOR;
@@ -5730,6 +5814,8 @@ pub(crate) static NAMED_CREDENTIAL_PARAM_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NamedCredentialParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5925,6 +6011,8 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NamedCredentialParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5998,6 +6086,8 @@ pub(crate) static NAMED_CREDENTIAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NamedCredentialType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6069,6 +6159,8 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("PlatformEventChannel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformEventChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6147,6 +6239,8 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_EVENT_TYPE_DESCRIPTOR: crate::descripto
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformEventChannelEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6228,6 +6322,8 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("PlatformEventChannelMember"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformEventChannelMember {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6300,6 +6396,8 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformEventChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6381,6 +6479,8 @@ pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("RemoteSiteSetting"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RemoteSiteSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REMOTE_SITE_SETTING_DESCRIPTOR;
@@ -6455,6 +6555,8 @@ pub(crate) static SAML_ENCRYPTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SamlEncryptionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_ENCRYPTION_TYPE_DESCRIPTOR;
@@ -6520,6 +6622,8 @@ pub(crate) static SAML_IDP_SLO_BINDING_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SamlIdpSLOBinding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_IDP_SLO_BINDING_DESCRIPTOR;
@@ -6592,6 +6696,8 @@ pub(crate) static SAML_NAME_ID_FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SamlNameIdFormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6658,6 +6764,8 @@ pub(crate) static SAML_SIGNING_ALGO_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SamlSigningAlgoType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6743,6 +6851,8 @@ pub(crate) static SAML_SUBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "integration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SamlSubjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_SUBJECT_TYPE_DESCRIPTOR;

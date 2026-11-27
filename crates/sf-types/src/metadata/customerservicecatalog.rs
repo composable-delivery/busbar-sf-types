@@ -62,6 +62,8 @@ pub(crate) static CRITERIA_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "customerservicecatalog",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CriteriaRelationshipType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -163,6 +165,8 @@ pub(crate) static CRITERION_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "customerservicecatalog",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CriterionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CRITERION_OPERATOR_DESCRIPTOR;
@@ -248,6 +252,8 @@ pub(crate) static PROPERTY_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "customerservicecatalog",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PropertyDisplayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -364,6 +370,8 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("SvcCatalogCategory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SvcCatalogCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SVC_CATALOG_CATEGORY_DESCRIPTOR;
@@ -431,6 +439,8 @@ pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SvcCatalogFilterCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -528,6 +538,8 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("SvcCatalogFilterCriteria"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SvcCatalogFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -684,6 +696,8 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SvcCatalogFulfillFlowItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -788,6 +802,8 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("SvcCatalogFulfillmentFlow"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SvcCatalogFulfillmentFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

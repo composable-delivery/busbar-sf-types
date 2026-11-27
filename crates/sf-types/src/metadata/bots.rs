@@ -62,6 +62,8 @@ pub(crate) static ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnlytAgntFlbkSmntcModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -167,6 +169,8 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotEmailDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_EMAIL_DEFINITION_DESCRIPTOR;

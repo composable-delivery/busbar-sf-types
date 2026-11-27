@@ -157,6 +157,8 @@ pub(crate) static DM_ITEM_FILTER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DMItemFilterDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -290,6 +292,8 @@ pub(crate) static DM_ITEM_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DMItemFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -974,6 +978,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("DataMapperDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMapperDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1457,6 +1463,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMapperDefinitionItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1529,6 +1537,8 @@ pub(crate) static DATA_MAPPER_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMapperInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1608,6 +1618,8 @@ pub(crate) static DATA_MAPPER_OUTPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMapperOutputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1677,6 +1689,8 @@ pub(crate) static DATA_MAPPER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMapperType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MAPPER_TYPE_DESCRIPTOR;
@@ -1940,6 +1954,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("FlexcardDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexcardDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXCARD_DEFINITION_DESCRIPTOR;
@@ -2132,6 +2148,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexcardPropertySetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2348,6 +2366,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexcardStatePropertySetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2414,6 +2434,8 @@ pub(crate) static FLEXCARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexcardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXCARD_TYPE_DESCRIPTOR;
@@ -2592,6 +2614,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IntegrationProcdDefElmnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2905,6 +2929,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("IntegrationProcdDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for IntegrationProcdDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3813,6 +3839,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for IntegrationProcedureElementPropertySetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4292,6 +4320,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for IntegrationProcedurePropertySetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

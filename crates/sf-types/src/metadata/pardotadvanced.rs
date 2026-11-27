@@ -113,6 +113,8 @@ pub(crate) static MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketingAppExtActivity {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

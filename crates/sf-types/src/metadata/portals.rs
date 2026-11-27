@@ -384,6 +384,8 @@ pub(crate) static PORTAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Portal"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Portal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PORTAL_DESCRIPTOR;
@@ -461,6 +463,8 @@ pub(crate) static PORTAL_ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "portals",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PortalRoles {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PORTAL_ROLES_DESCRIPTOR;
@@ -529,6 +533,8 @@ pub(crate) static PORTAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "portals",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PortalType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PORTAL_TYPE_DESCRIPTOR;

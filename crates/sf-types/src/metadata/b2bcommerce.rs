@@ -61,6 +61,8 @@ pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("Inventory"),
     };
 impl crate::descriptor::Described for InventorySettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INVENTORY_SETTINGS_DESCRIPTOR;
@@ -74,4 +76,5 @@ impl crate::component::MetadataType for InventorySettings {
 impl crate::traits::JsonSerializable for InventorySettings {}
 impl crate::traits::SettingsType for InventorySettings {
     const SCRATCH_DEF_KEY: &'static str = "inventorySettings";
+    const MEMBER_NAME: &'static str = "Inventory";
 }

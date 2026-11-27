@@ -65,6 +65,8 @@ pub(crate) static CAPACITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "batch",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CapacityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPACITY_TYPE_DESCRIPTOR;
@@ -91,6 +93,8 @@ pub(crate) static PUBLIC_GROUPS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PublicGroups {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PUBLIC_GROUPS_DESCRIPTOR;
@@ -233,6 +237,8 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Queue"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Queue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_DESCRIPTOR;
@@ -325,6 +331,8 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QueueMembers {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_MEMBERS_DESCRIPTOR;
@@ -581,6 +589,8 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("QueueRoutingConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for QueueRoutingConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_ROUTING_CONFIG_DESCRIPTOR;
@@ -613,6 +623,8 @@ pub(crate) static QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QueueRoutingConfigSkill {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -640,6 +652,8 @@ pub(crate) static QUEUE_SOBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QueueSobject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_SOBJECT_DESCRIPTOR;
@@ -666,6 +680,8 @@ pub(crate) static ROLE_AND_SUBORDINATES_DESCRIPTOR: crate::descriptor::TypeDescr
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RoleAndSubordinates {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -693,6 +709,8 @@ pub(crate) static ROLE_AND_SUBORDINATES_INTERNAL_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RoleAndSubordinatesInternal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -720,6 +738,8 @@ pub(crate) static ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Roles {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ROLES_DESCRIPTOR;
@@ -789,6 +809,8 @@ pub(crate) static ROUTING_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "batch",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RoutingModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ROUTING_MODEL_DESCRIPTOR;
@@ -815,6 +837,8 @@ pub(crate) static USERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Users {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &USERS_DESCRIPTOR;

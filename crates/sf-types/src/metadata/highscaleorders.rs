@@ -193,6 +193,8 @@ pub(crate) static EXTENSION_POINT_NAME_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "highscaleorders",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtensionPointName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENSION_POINT_NAME_DESCRIPTOR;
@@ -273,6 +275,8 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("ProductAttributeSet"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductAttributeSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -335,6 +339,8 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductAttributeSetItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -501,6 +507,8 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("RegisteredExternalService"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegisteredExternalService {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -592,6 +600,8 @@ pub(crate) static REGISTRY_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "highscaleorders",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegistryProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

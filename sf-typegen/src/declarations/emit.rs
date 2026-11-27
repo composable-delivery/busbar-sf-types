@@ -835,6 +835,12 @@ impl<'m> Emitter<'m> {
                 }
             }
         });
+        let optional = |name: Option<&str>| match name {
+            Some(name) => quote! { Some(#name) },
+            None => quote! { None },
+        };
+        let registry_type_name = optional(self.model.registry_type_name(id, self.documents));
+        let settings_member = optional(self.model.settings_member(id));
         let doc = format!(
             " The descriptor of [`{}`].",
             t.rust_name.trim_start_matches("r#")
@@ -849,6 +855,8 @@ impl<'m> Emitter<'m> {
                 feature: #feature,
                 bases: &[#(#bases),*],
                 fields: &[#(#fields),*],
+                registry_type_name: #registry_type_name,
+                settings_member: #settings_member,
             };
             impl crate::descriptor::Described for #name {
                 const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &#static_name;
@@ -922,19 +930,20 @@ impl<'m> Emitter<'m> {
                 }
             });
         }
-        match t.kind {
-            TypeKind::Settings => {
+        match (t.kind, self.model.settings_member(id)) {
+            (TypeKind::Settings, Some(member)) => {
                 let key = scratch_def_key(&t.rust_name);
                 tokens.extend(quote! {
                     impl crate::traits::JsonSerializable for #name {}
                     impl crate::traits::SettingsType for #name {
                         const SCRATCH_DEF_KEY: &'static str = #key;
+                        const MEMBER_NAME: &'static str = #member;
                     }
                 });
             }
             // `ToolingType` and `JsonSerializable` need `Serialize`, which a struct that holds a
             // secret is not.
-            TypeKind::ToolingRecord if !self.holds_secret(id) => tokens.extend(quote! {
+            (TypeKind::ToolingRecord, _) if !self.holds_secret(id) => tokens.extend(quote! {
                 impl crate::traits::ToolingType for #name {
                     const TOOLING_TYPE_NAME: &'static str = #salesforce_name;
                 }
@@ -953,7 +962,7 @@ impl<'m> Emitter<'m> {
         let pushes = fields.iter().filter_map(|f| {
             let Target::Type(target) = f.target else { return None };
             let field = ident(&f.rust_name);
-            let member = self.model.types[target].rust_name.trim_end_matches("Settings").to_owned();
+            let member = self.model.settings_member(target)?;
             Some(quote! {
                 if let Some(value) = &self.#field {
                     files.push((#member.to_owned(), crate::traits::XmlSerializable::to_metadata_xml(value)?));
@@ -974,9 +983,9 @@ impl<'m> Emitter<'m> {
         };
         quote! {
             impl ScratchOrgSettings {
-                /// Returns `(member, xml)` for each present setting: `member` is the type name
-                /// without its `Settings` suffix (the `<member>.settings` file stem), `xml` its
-                /// Metadata API XML.
+                /// Returns `(member, xml)` for each present setting: `member` is the type's
+                /// [`MEMBER_NAME`](crate::traits::SettingsType::MEMBER_NAME) (the
+                /// `<member>.settings` file stem), `xml` its Metadata API XML.
                 ///
                 /// # Errors
                 ///

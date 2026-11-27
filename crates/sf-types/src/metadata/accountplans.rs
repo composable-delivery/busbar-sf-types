@@ -49,6 +49,8 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountPlanObjMeasCalcCond {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -178,6 +180,8 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("AccountPlanObjMeasCalcDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountPlanObjMeasCalcDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -233,6 +237,8 @@ pub(crate) static ACCOUNT_PLAN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("AccountPlan"),
     };
 impl crate::descriptor::Described for AccountPlanSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -247,4 +253,5 @@ impl crate::component::MetadataType for AccountPlanSettings {
 impl crate::traits::JsonSerializable for AccountPlanSettings {}
 impl crate::traits::SettingsType for AccountPlanSettings {
     const SCRATCH_DEF_KEY: &'static str = "accountPlanSettings";
+    const MEMBER_NAME: &'static str = "AccountPlan";
 }

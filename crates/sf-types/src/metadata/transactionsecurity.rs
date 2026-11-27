@@ -77,6 +77,8 @@ pub(crate) static MONITORED_EVENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "transactionsecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MonitoredEvents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MONITORED_EVENTS_DESCRIPTOR;
@@ -167,6 +169,8 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TransactionSecurityAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -292,6 +296,8 @@ pub(crate) static TRANSACTION_SECURITY_EVENT_NAME_DESCRIPTOR: crate::descriptor:
         feature: "transactionsecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TransactionSecurityEventName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -345,6 +351,8 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TransactionSecurityNotification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -575,6 +583,8 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("TransactionSecurityPolicy"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TransactionSecurityPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -647,6 +657,8 @@ pub(crate) static TXN_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "transactionsecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TxnSecurityPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -65,6 +65,8 @@ pub(crate) static CHANNEL_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChannelSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_SOURCE_DESCRIPTOR;
@@ -137,6 +139,8 @@ pub(crate) static COMPONENT_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ComponentName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENT_NAME_DESCRIPTOR;
@@ -205,6 +209,8 @@ pub(crate) static PINNED_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PinnedAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PINNED_ACTION_DESCRIPTOR;
@@ -298,6 +304,8 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordActionDefaultItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -470,6 +478,8 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("RecordActionDeployment"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordActionDeployment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -534,6 +544,8 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordActionDeploymentChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -580,6 +592,8 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordActionDeploymentContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -679,6 +693,8 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordActionRecommendation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -751,6 +767,8 @@ pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordActionSelectableItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -836,6 +854,8 @@ pub(crate) static RECORD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RECORD_ACTION_TYPE_DESCRIPTOR;

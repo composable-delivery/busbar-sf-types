@@ -68,6 +68,8 @@ pub(crate) static CHART_AXIS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartAxis {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_AXIS_DESCRIPTOR;
@@ -136,6 +138,8 @@ pub(crate) static CHART_BACKGROUND_DIRECTION_DESCRIPTOR: crate::descriptor::Type
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartBackgroundDirection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -269,6 +273,8 @@ pub(crate) static CHART_COLOR_PALETTES_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartColorPalettes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_COLOR_PALETTES_DESCRIPTOR;
@@ -337,6 +343,8 @@ pub(crate) static CHART_LEGEND_POSITION_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartLegendPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -403,6 +411,8 @@ pub(crate) static CHART_POSITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_POSITION_DESCRIPTOR;
@@ -468,6 +478,8 @@ pub(crate) static CHART_RANGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartRangeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_RANGE_TYPE_DESCRIPTOR;
@@ -530,6 +542,8 @@ pub(crate) static CHART_SUMMARY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartSummary {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_SUMMARY_DESCRIPTOR;
@@ -595,6 +609,8 @@ pub(crate) static CHART_THEME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartTheme {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_THEME_DESCRIPTOR;
@@ -751,6 +767,8 @@ pub(crate) static CHART_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_TYPE_DESCRIPTOR;
@@ -839,6 +857,8 @@ pub(crate) static CHART_UNITS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChartUnits {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_UNITS_DESCRIPTOR;
@@ -1213,6 +1233,8 @@ pub(crate) static DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("Dashboard"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Dashboard {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DASHBOARD_DESCRIPTOR;
@@ -1968,6 +1990,8 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DASHBOARD_COMPONENT_DESCRIPTOR;
@@ -2143,6 +2167,8 @@ pub(crate) static DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2282,6 +2308,8 @@ pub(crate) static DASHBOARD_COMPONENT_CONTENT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2359,6 +2387,8 @@ pub(crate) static DASHBOARD_COMPONENT_FILTER_DESCRIPTOR: crate::descriptor::Type
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2431,6 +2461,8 @@ pub(crate) static DASHBOARD_COMPONENT_GROUPING_SORT_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentGroupingSort {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2460,6 +2492,8 @@ pub(crate) static DASHBOARD_COMPONENT_GROUPING_SORT_PROPERTIES_DESCRIPTOR:
             &DASHBOARD_COMPONENT_GROUPING_SORT_DESCRIPTOR,
         )),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DashboardComponentGroupingSortProperties {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2502,6 +2536,8 @@ pub(crate) static DASHBOARD_COMPONENT_SECTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2571,6 +2607,8 @@ pub(crate) static DASHBOARD_COMPONENT_SIZE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2617,6 +2655,8 @@ pub(crate) static DASHBOARD_COMPONENT_SORT_INFO_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentSortInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2802,6 +2842,8 @@ pub(crate) static DASHBOARD_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2864,6 +2906,8 @@ pub(crate) static DASHBOARD_DYNAMIC_VALUE_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardDynamicValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2906,6 +2950,8 @@ pub(crate) static DASHBOARD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DASHBOARD_FILTER_DESCRIPTOR;
@@ -2932,6 +2978,8 @@ pub(crate) static DASHBOARD_FILTER_COLUMN_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardFilterColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3041,6 +3089,8 @@ pub(crate) static DASHBOARD_FILTER_OPERATION_DESCRIPTOR: crate::descriptor::Type
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardFilterOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3083,6 +3133,8 @@ pub(crate) static DASHBOARD_FILTER_OPTION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardFilterOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3171,6 +3223,8 @@ pub(crate) static DASHBOARD_FLEX_TABLE_COMPONENT_PROPERTIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DashboardFlexTableComponentProperties {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3269,6 +3323,8 @@ pub(crate) static DASHBOARD_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: Some("DashboardFolder"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardFolder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DASHBOARD_FOLDER_DESCRIPTOR;
@@ -3341,6 +3397,8 @@ pub(crate) static DASHBOARD_GRID_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardGridComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3390,6 +3448,8 @@ pub(crate) static DASHBOARD_GRID_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardGridLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3515,6 +3575,8 @@ pub(crate) static DASHBOARD_TABLE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardTableColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3584,6 +3646,8 @@ pub(crate) static DASHBOARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DASHBOARD_TYPE_DESCRIPTOR;
@@ -3655,6 +3719,8 @@ pub(crate) static DATA_CATEGORY_FILTER_OPERATION_DESCRIPTOR: crate::descriptor::
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataCategoryFilterOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3721,6 +3787,8 @@ pub(crate) static OBJECT_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3774,6 +3842,8 @@ pub(crate) static OBJECT_RELATIONSHIP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectRelationship {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_RELATIONSHIP_DESCRIPTOR;
@@ -4339,6 +4409,8 @@ pub(crate) static REPORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Report"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Report {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_DESCRIPTOR;
@@ -4432,6 +4504,8 @@ pub(crate) static REPORT_AGGR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportAggrType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_AGGR_TYPE_DESCRIPTOR;
@@ -4596,6 +4670,8 @@ pub(crate) static REPORT_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportAggregate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_AGGREGATE_DESCRIPTOR;
@@ -4664,6 +4740,8 @@ pub(crate) static REPORT_AGGREGATE_DATATYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportAggregateDatatype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4717,6 +4795,8 @@ pub(crate) static REPORT_AGGREGATE_FILTER_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportAggregateFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4744,6 +4824,8 @@ pub(crate) static REPORT_AGGREGATE_REFERENCE_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportAggregateReference {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4797,6 +4879,8 @@ pub(crate) static REPORT_BLOCK_INFO_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportBlockInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_BLOCK_INFO_DESCRIPTOR;
@@ -4918,6 +5002,8 @@ pub(crate) static REPORT_BUCKET_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportBucketField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_BUCKET_FIELD_DESCRIPTOR;
@@ -4974,6 +5060,8 @@ pub(crate) static REPORT_BUCKET_FIELD_SOURCE_VALUE_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportBucketFieldSourceValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5043,6 +5131,8 @@ pub(crate) static REPORT_BUCKET_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportBucketFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5085,6 +5175,8 @@ pub(crate) static REPORT_BUCKET_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportBucketFieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5474,6 +5566,8 @@ pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportChart {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_CHART_DESCRIPTOR;
@@ -5548,6 +5642,8 @@ pub(crate) static REPORT_CHART_SIZE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportChartSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_CHART_SIZE_DESCRIPTOR;
@@ -5673,6 +5769,8 @@ pub(crate) static REPORT_COLOR_RANGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportColorRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_COLOR_RANGE_DESCRIPTOR;
@@ -5766,6 +5864,8 @@ pub(crate) static REPORT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_COLUMN_DESCRIPTOR;
@@ -5840,6 +5940,8 @@ pub(crate) static REPORT_CROSS_FILTER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportCrossFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_CROSS_FILTER_DESCRIPTOR;
@@ -5927,6 +6029,8 @@ pub(crate) static REPORT_CUSTOM_DETAIL_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportCustomDetailFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5980,6 +6084,8 @@ pub(crate) static REPORT_DATA_CATEGORY_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportDataCategoryFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6042,6 +6148,8 @@ pub(crate) static REPORT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_FILTER_DESCRIPTOR;
@@ -6137,6 +6245,8 @@ pub(crate) static REPORT_FILTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportFilterItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_FILTER_ITEM_DESCRIPTOR;
@@ -6234,6 +6344,8 @@ pub(crate) static REPORT_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ReportFolder"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportFolder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_FOLDER_DESCRIPTOR;
@@ -6311,6 +6423,8 @@ pub(crate) static REPORT_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_FORMAT_DESCRIPTOR;
@@ -6368,6 +6482,8 @@ pub(crate) static REPORT_FORMATTING_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportFormattingRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6426,6 +6542,8 @@ pub(crate) static REPORT_FORMATTING_RULE_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportFormattingRuleValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6492,6 +6610,8 @@ pub(crate) static REPORT_FORMULA_NULL_TREATMENT_DESCRIPTOR: crate::descriptor::T
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportFormulaNullTreatment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6612,6 +6732,8 @@ pub(crate) static REPORT_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_GROUPING_DESCRIPTOR;
@@ -6668,6 +6790,8 @@ pub(crate) static REPORT_HIERARCHY_SCOPE_BINDING_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportHierarchyScopeBinding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6737,6 +6861,8 @@ pub(crate) static REPORT_HIERARCHY_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportHierarchyScopeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6764,6 +6890,8 @@ pub(crate) static REPORT_HISTORICAL_SELECTOR_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportHistoricalSelector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6806,6 +6934,8 @@ pub(crate) static REPORT_LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportLayoutSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6848,6 +6978,8 @@ pub(crate) static REPORT_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_PARAM_DESCRIPTOR;
@@ -6916,6 +7048,8 @@ pub(crate) static REPORT_SORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportSortType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_SORT_TYPE_DESCRIPTOR;
@@ -6979,6 +7113,8 @@ pub(crate) static REPORT_TIME_FRAME_FILTER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportTimeFrameFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7114,6 +7250,8 @@ pub(crate) static REPORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ReportType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_TYPE_DESCRIPTOR;
@@ -7276,6 +7414,8 @@ pub(crate) static REPORT_TYPE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportTypeCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_TYPE_CATEGORY_DESCRIPTOR;
@@ -7343,6 +7483,8 @@ pub(crate) static REPORT_TYPE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportTypeColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_TYPE_COLUMN_DESCRIPTOR;
@@ -7451,6 +7593,8 @@ pub(crate) static USER_DATE_GRANULARITY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UserDateGranularity {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7774,6 +7918,8 @@ pub(crate) static USER_DATE_INTERVAL_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "reports",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UserDateInterval {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &USER_DATE_INTERVAL_DESCRIPTOR;

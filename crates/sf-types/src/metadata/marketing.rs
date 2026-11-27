@@ -108,6 +108,8 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("CampaignInfluenceModel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CampaignInfluenceModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -143,6 +145,8 @@ pub(crate) static MARKET_SEGMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketSegment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MARKET_SEGMENT_DESCRIPTOR;
@@ -177,6 +181,8 @@ pub(crate) static MARKET_SEGMENT_ACTIVATION_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketSegmentActivation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -294,6 +300,8 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: Some("MarketSegmentDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketSegmentDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -389,6 +397,8 @@ pub(crate) static MARKET_SEGMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "marketing",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketSegmentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MARKET_SEGMENT_TYPE_DESCRIPTOR;
@@ -474,6 +484,8 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketingHierarchyGroupDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -572,6 +584,8 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketingHierarchyGroupNodeDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -672,6 +686,8 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketingHierarchyNodeDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -778,6 +794,8 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("MktCalcInsightObjectDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktCalcInsightObjectDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -967,6 +985,8 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("MktDataConnection"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataConnection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MKT_DATA_CONNECTION_DESCRIPTOR;
@@ -1041,6 +1061,8 @@ pub(crate) static MKT_DATA_CONNECTION_ACCESS_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "marketing",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataConnectionAccessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1096,6 +1118,8 @@ pub(crate) static MKT_DATA_CONNECTION_CRED_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataConnectionCred {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1168,6 +1192,8 @@ pub(crate) static MKT_DATA_CONNECTION_METHOD_DESCRIPTOR: crate::descriptor::Type
         feature: "marketing",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataConnectionMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1223,6 +1249,8 @@ pub(crate) static MKT_DATA_CONNECTION_PARAM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataConnectionParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1284,6 +1312,8 @@ pub(crate) static MKT_DATA_CONNECTION_SRC_PARAM_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("MktDataConnectionSrcParam"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataConnectionSrcParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1387,6 +1417,8 @@ pub(crate) static MKT_DATA_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "marketing",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1560,6 +1592,8 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("MktDataTranField"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataTranField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MKT_DATA_TRAN_FIELD_DESCRIPTOR;
@@ -1675,6 +1709,8 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("MktDataTranObject"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDataTranObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MKT_DATA_TRAN_OBJECT_DESCRIPTOR;
@@ -1739,6 +1775,8 @@ pub(crate) static MKT_DATALAKE_SRC_KEY_QUALIFIER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("MktDatalakeSrcKeyQualifier"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktDatalakeSrcKeyQualifier {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1822,6 +1860,8 @@ pub(crate) static MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktHierGrpNodeRuleDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1885,6 +1925,8 @@ pub(crate) static MKT_HIERARCHY_GROUP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "marketing",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MktHierarchyGroupUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -111,6 +111,8 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("IndustriesUnifiedPromotions"),
 };
 impl crate::descriptor::Described for IndustriesUnifiedPromotionsSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -125,4 +127,5 @@ impl crate::component::MetadataType for IndustriesUnifiedPromotionsSettings {
 impl crate::traits::JsonSerializable for IndustriesUnifiedPromotionsSettings {}
 impl crate::traits::SettingsType for IndustriesUnifiedPromotionsSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesUnifiedPromotionsSettings";
+    const MEMBER_NAME: &'static str = "IndustriesUnifiedPromotions";
 }

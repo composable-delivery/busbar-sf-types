@@ -173,6 +173,8 @@ pub(crate) static EINSTEIN_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("EinsteinAgent"),
     };
 impl crate::descriptor::Described for EinsteinAgentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -187,4 +189,5 @@ impl crate::component::MetadataType for EinsteinAgentSettings {
 impl crate::traits::JsonSerializable for EinsteinAgentSettings {}
 impl crate::traits::SettingsType for EinsteinAgentSettings {
     const SCRATCH_DEF_KEY: &'static str = "einsteinAgentSettings";
+    const MEMBER_NAME: &'static str = "EinsteinAgent";
 }

@@ -45,6 +45,8 @@ pub(crate) static COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("CollectionsDashboard"),
     };
 impl crate::descriptor::Described for CollectionsDashboardSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,6 +61,7 @@ impl crate::component::MetadataType for CollectionsDashboardSettings {
 impl crate::traits::JsonSerializable for CollectionsDashboardSettings {}
 impl crate::traits::SettingsType for CollectionsDashboardSettings {
     const SCRATCH_DEF_KEY: &'static str = "collectionsDashboardSettings";
+    const MEMBER_NAME: &'static str = "CollectionsDashboard";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -104,6 +107,8 @@ pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IncludeEstTaxInQuote"),
     };
 impl crate::descriptor::Described for IncludeEstTaxInQuoteSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -118,6 +123,7 @@ impl crate::component::MetadataType for IncludeEstTaxInQuoteSettings {
 impl crate::traits::JsonSerializable for IncludeEstTaxInQuoteSettings {}
 impl crate::traits::SettingsType for IncludeEstTaxInQuoteSettings {
     const SCRATCH_DEF_KEY: &'static str = "includeEstTaxInQuoteSettings";
+    const MEMBER_NAME: &'static str = "IncludeEstTaxInQuote";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -163,6 +169,8 @@ pub(crate) static INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("InvLatePymntRiskCalc"),
     };
 impl crate::descriptor::Described for InvLatePymntRiskCalcSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -177,4 +185,5 @@ impl crate::component::MetadataType for InvLatePymntRiskCalcSettings {
 impl crate::traits::JsonSerializable for InvLatePymntRiskCalcSettings {}
 impl crate::traits::SettingsType for InvLatePymntRiskCalcSettings {
     const SCRATCH_DEF_KEY: &'static str = "invLatePymntRiskCalcSettings";
+    const MEMBER_NAME: &'static str = "InvLatePymntRiskCalc";
 }

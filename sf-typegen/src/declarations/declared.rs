@@ -187,6 +187,7 @@ mod tests {
         DeclaredSchema::from_model(&Model {
             types,
             categorizer: Categorizer::default(),
+            registered: std::collections::BTreeSet::new(),
         })
     }
 

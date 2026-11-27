@@ -105,6 +105,8 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("CareRequestConfiguration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareRequestConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -138,6 +140,8 @@ pub(crate) static CARE_REQUEST_RECORDS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareRequestRecords {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CARE_REQUEST_RECORDS_DESCRIPTOR;

@@ -65,6 +65,8 @@ pub(crate) static OBJECT_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_ACCESS_LEVEL_DESCRIPTOR;
@@ -133,6 +135,8 @@ pub(crate) static RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::TypeD
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RRADJctObjFilterLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -202,6 +206,8 @@ pub(crate) static RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::Ty
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RRADSourceObjFilterLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -271,6 +277,8 @@ pub(crate) static RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::Ty
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RRADTargetObjFilterLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -340,6 +348,8 @@ pub(crate) static RRAF_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RRAFObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RRAF_OBJECT_TYPE_DESCRIPTOR;
@@ -448,6 +458,8 @@ pub(crate) static RRAF_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RRAFOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RRAF_OPERATOR_DESCRIPTOR;
@@ -701,6 +713,8 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedRecordAccessDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -776,6 +790,8 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR: crate::descript
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedRecordAccessDefShareTo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -845,6 +861,8 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR: crate::descriptor
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedRecordAccessDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -918,6 +936,8 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedRecordAccessFltr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -990,6 +1010,8 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedRecordAccessMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

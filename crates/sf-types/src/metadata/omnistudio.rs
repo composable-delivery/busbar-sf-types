@@ -68,6 +68,8 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ComponentInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENT_INSTANCE_DESCRIPTOR;
@@ -136,6 +138,8 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ComponentInstanceProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -165,6 +169,8 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR: crate::descriptor
                 &COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ComponentInstancePropertyList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -209,6 +215,8 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ComponentInstancePropertyListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -272,6 +280,8 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR:
     feature: "omnistudio",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ComponentInstancePropertyTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -344,6 +354,8 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_INSTANCE_DESCRIPTOR;
@@ -385,6 +397,8 @@ pub(crate) static FIELD_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldInstanceProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -548,6 +562,8 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("FlexiPage"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_DESCRIPTOR;
@@ -617,6 +633,8 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageEvent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_EVENT_DESCRIPTOR;
@@ -658,6 +676,8 @@ pub(crate) static FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageEventPropertyMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -700,6 +720,8 @@ pub(crate) static FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageEventSourceProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -775,6 +797,8 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageEventTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -817,6 +841,8 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageEventTargetProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -949,6 +975,8 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageRegion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_REGION_DESCRIPTOR;
@@ -1017,6 +1045,8 @@ pub(crate) static FLEXI_PAGE_REGION_MODE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageRegionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1086,6 +1116,8 @@ pub(crate) static FLEXI_PAGE_REGION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageRegionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1128,6 +1160,8 @@ pub(crate) static FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageTemplateInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1369,6 +1403,8 @@ pub(crate) static FLEXI_PAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_TYPE_DESCRIPTOR;
@@ -1431,6 +1467,8 @@ pub(crate) static FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR: crate::descriptor
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexipageEventSourceTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1516,6 +1554,8 @@ pub(crate) static FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR: crate::descriptor
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlexipageEventTargetTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1566,6 +1606,8 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ItemInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_INSTANCE_DESCRIPTOR;
@@ -1631,6 +1673,8 @@ pub(crate) static OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniAnalyticsComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1764,6 +1808,8 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniExtTrackingEventDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1884,6 +1930,8 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniTrackingComponentDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1956,6 +2004,8 @@ pub(crate) static REGION_FLAG_STATUS_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegionFlagStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGION_FLAG_STATUS_DESCRIPTOR;

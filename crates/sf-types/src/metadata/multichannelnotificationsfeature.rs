@@ -97,6 +97,8 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("ServiceCloudNotificationOrchestrator"),
 };
 impl crate::descriptor::Described for ServiceCloudNotificationOrchestratorSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -111,4 +113,5 @@ impl crate::component::MetadataType for ServiceCloudNotificationOrchestratorSett
 impl crate::traits::JsonSerializable for ServiceCloudNotificationOrchestratorSettings {}
 impl crate::traits::SettingsType for ServiceCloudNotificationOrchestratorSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceCloudNotificationOrchestratorSettings";
+    const MEMBER_NAME: &'static str = "ServiceCloudNotificationOrchestrator";
 }

@@ -292,6 +292,8 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BusinessHoursEntry {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BUSINESS_HOURS_ENTRY_DESCRIPTOR;
@@ -390,6 +392,8 @@ pub(crate) static CONTEXT_RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "businessrules",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_RULE_STATUS_DESCRIPTOR;
@@ -486,6 +490,8 @@ pub(crate) static CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "businessrules",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextRuleUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -552,6 +558,8 @@ pub(crate) static EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "businessrules",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXECUTION_TYPE_DESCRIPTOR;
@@ -692,6 +700,8 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RuleDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULE_DEFINITION_DESCRIPTOR;
@@ -794,6 +804,8 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: Some("RuleLibraryDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RuleLibraryDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -908,6 +920,8 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RulesetDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULESET_DEFINITION_DESCRIPTOR;

@@ -77,6 +77,8 @@ pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("AIApplication"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIApplication {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_APPLICATION_DESCRIPTOR;
@@ -213,6 +215,8 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("AIApplicationConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIApplicationConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -291,6 +295,8 @@ pub(crate) static AI_APPLICATION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIApplicationStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -357,6 +363,8 @@ pub(crate) static AI_APPLICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIApplicationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_APPLICATION_TYPE_DESCRIPTOR;
@@ -492,6 +500,8 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIFeatureExtractor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FEATURE_EXTRACTOR_DESCRIPTOR;
@@ -640,6 +650,8 @@ pub(crate) static AI_FILTER_OPERATION_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIFilterOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FILTER_OPERATION_DESCRIPTOR;
@@ -732,6 +744,8 @@ pub(crate) static AI_FILTER_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIFilterUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FILTER_UNIT_DESCRIPTOR;
@@ -760,6 +774,8 @@ pub(crate) static AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AIGeneratedDescriptionEnrichment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -871,6 +887,8 @@ pub(crate) static AI_PREDICTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIPredictionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_PREDICTION_TYPE_DESCRIPTOR;
@@ -939,6 +957,8 @@ pub(crate) static AI_SCORING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIScoringMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SCORING_MODE_DESCRIPTOR;
@@ -1042,6 +1062,8 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: Some("AIScoringModelDefVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIScoringModelDefVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1117,6 +1139,8 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_MODE_DESCRIPTOR: crate::descripto
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIScoringModelDefVersionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1198,6 +1222,8 @@ pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("AIScoringModelDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIScoringModelDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1297,6 +1323,8 @@ pub(crate) static AI_SCORING_MODEL_VERSION_STATUS_DESCRIPTOR: crate::descriptor:
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIScoringModelVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1343,6 +1371,8 @@ pub(crate) static AI_SCORING_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIScoringStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SCORING_STEP_DESCRIPTOR;
@@ -1643,6 +1673,8 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("AIUsecaseDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIUsecaseDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1794,6 +1826,8 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIUsecaseFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1899,6 +1933,8 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIUsecaseModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_USECASE_MODEL_DESCRIPTOR;
@@ -1995,6 +2031,8 @@ pub(crate) static AI_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_VALUE_TYPE_DESCRIPTOR;
@@ -2107,6 +2145,8 @@ pub(crate) static AI_WORKSHEET_COLUMN_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIWorksheetColumnType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2270,6 +2310,8 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Long),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIWorksheetTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2348,6 +2390,8 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_CATEGORY_DESCRIPTOR: crate::descriptor::
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIWorksheetTemplateCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2406,6 +2450,8 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIWorksheetTemplateColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2472,6 +2518,8 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_SOURCE_DESCRIPTOR: crate::descriptor::Ty
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AIWorksheetTemplateSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2538,6 +2586,8 @@ pub(crate) static AGENT_BILLING_MODE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgentBillingMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_BILLING_MODE_DESCRIPTOR;
@@ -2619,6 +2669,8 @@ pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiAgentBundleAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2770,6 +2822,8 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("AiAgentDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiAgentDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_AGENT_DEFINITION_DESCRIPTOR;
@@ -2824,6 +2878,8 @@ pub(crate) static AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AiAgentDefinitionFieldLevelRecordAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2990,6 +3046,8 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiAgentDefinitionPlanner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3466,6 +3524,8 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("AiAgentDefinitionVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiAgentDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3535,6 +3595,8 @@ pub(crate) static AI_AGENT_RECORD_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::Ty
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiAgentRecordAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3620,6 +3682,8 @@ pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("AiAuthoringBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiAuthoringBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_AUTHORING_BUNDLE_DESCRIPTOR;
@@ -3684,6 +3748,8 @@ pub(crate) static AI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_BUNDLE_DESCRIPTOR;
@@ -3737,6 +3803,8 @@ pub(crate) static AI_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiBundleVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_BUNDLE_VERSION_DESCRIPTOR;
@@ -3788,6 +3856,8 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AiEvalCopilotTestCaseCntxtVar {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3855,6 +3925,8 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiEvalCopilotTestCaseConv {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3914,6 +3986,8 @@ pub(crate) static AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AiEvaluationAgentTestCaseInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4029,6 +4103,8 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("AiEvaluationDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiEvaluationDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4103,6 +4179,8 @@ pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiEvaluationExpectation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4163,6 +4241,8 @@ pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiEvaluationTestCase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4216,6 +4296,8 @@ pub(crate) static AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiEvaluationTestCaseCritParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4273,6 +4355,8 @@ pub(crate) static AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiPlannerSurfOtbdRouteDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4358,6 +4442,8 @@ pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiPlannerSurfaceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4455,6 +4541,8 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiPlannerVoiceAvatarDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4808,6 +4896,8 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiPlannerVoiceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_PLANNER_VOICE_DEF_DESCRIPTOR;
@@ -4877,6 +4967,8 @@ pub(crate) static AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiPluginUtteranceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4996,6 +5088,8 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("AiResponseFormat"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiResponseFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_RESPONSE_FORMAT_DESCRIPTOR;
@@ -5054,6 +5148,8 @@ pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiResponseFormatIstr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5132,6 +5228,8 @@ pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiScorer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SCORER_DESCRIPTOR;
@@ -5241,6 +5339,8 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("AiSurface"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiSurface {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SURFACE_DESCRIPTOR;
@@ -5316,6 +5416,8 @@ pub(crate) static AI_SURFACE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiSurfaceInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SURFACE_INPUT_DESCRIPTOR;
@@ -5374,6 +5476,8 @@ pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiSurfaceInstruction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5422,6 +5526,8 @@ pub(crate) static AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiSurfaceResponseFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5478,6 +5584,8 @@ pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiTestCase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_TEST_CASE_DESCRIPTOR;
@@ -5527,6 +5635,8 @@ pub(crate) static AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiTestCaseContextVar {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5594,6 +5704,8 @@ pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiTestCaseConvHistory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5670,6 +5782,8 @@ pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiTestCaseInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_TEST_CASE_INPUT_DESCRIPTOR;
@@ -5715,6 +5829,8 @@ pub(crate) static AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiTestCasePromptInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5830,6 +5946,8 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("AiTestingDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AiTestingDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5908,6 +6026,8 @@ pub(crate) static API_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApiSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_SOURCE_DESCRIPTOR;
@@ -5980,6 +6100,8 @@ pub(crate) static ATTRIBUTE_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AttributeMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6053,6 +6175,8 @@ pub(crate) static ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AttributeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ATTRIBUTE_TYPE_DESCRIPTOR;
@@ -6121,6 +6245,8 @@ pub(crate) static AVATAR_REPLICA_KEY_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AvatarReplicaKeyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6187,6 +6313,8 @@ pub(crate) static BATCH_INPUT_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchInputSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6253,6 +6381,8 @@ pub(crate) static BOT_STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotStatusCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STATUS_CODE_DESCRIPTOR;
@@ -6340,6 +6470,8 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConstraintOptDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONSTRAINT_OPT_DEF_DESCRIPTOR;
@@ -6372,6 +6504,8 @@ pub(crate) static CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConstraintOptDefAiModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6414,6 +6548,8 @@ pub(crate) static CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConstraintOptDefDataObj {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6480,6 +6616,8 @@ pub(crate) static CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConstraintOptIOType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6543,6 +6681,8 @@ pub(crate) static CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConstraintOptSolverType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6609,6 +6749,8 @@ pub(crate) static CREATOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CreatorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CREATOR_TYPE_DESCRIPTOR;
@@ -6674,6 +6816,8 @@ pub(crate) static EXPRESSION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPRESSION_TYPE_DESCRIPTOR;
@@ -6742,6 +6886,8 @@ pub(crate) static EXTRACTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtractorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTRACTOR_TYPE_DESCRIPTOR;
@@ -6818,6 +6964,8 @@ pub(crate) static FEATURE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeatureInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEATURE_INPUT_TYPE_DESCRIPTOR;
@@ -6886,6 +7034,8 @@ pub(crate) static GEN_AI_AGENT_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiAgentVariableType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7081,6 +7231,8 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("GenAiFunction"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_FUNCTION_DESCRIPTOR;
@@ -7236,6 +7388,8 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiLocalPlugin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_LOCAL_PLUGIN_DESCRIPTOR;
@@ -7314,6 +7468,8 @@ pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlannerAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_PLANNER_ATTR_DESCRIPTOR;
@@ -7396,6 +7552,8 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlannerAttrMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7706,6 +7864,8 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("GenAiPlannerBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlannerBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7777,6 +7937,8 @@ pub(crate) static GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlannerFunctionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7830,6 +7992,8 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlannerRuleExprAsgn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7898,6 +8062,8 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlannerRuleExprCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7982,6 +8148,8 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlannerRuleExprDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8186,6 +8354,8 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("GenAiPlugin"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPlugin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_PLUGIN_DESCRIPTOR;
@@ -8218,6 +8388,8 @@ pub(crate) static GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPluginFunctionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8291,6 +8463,8 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiPluginInstructionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8446,6 +8620,8 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("MLDataDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLDataDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_DATA_DEFINITION_DESCRIPTOR;
@@ -8532,6 +8708,8 @@ pub(crate) static ML_DATA_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLDataDefinitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8616,6 +8794,8 @@ pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_FIELD_DESCRIPTOR;
@@ -8732,6 +8912,8 @@ pub(crate) static ML_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_FIELD_TYPE_DESCRIPTOR;
@@ -8925,6 +9107,8 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_FILTER_DESCRIPTOR;
@@ -9105,6 +9289,8 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("MLPredictionDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLPredictionDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9180,6 +9366,8 @@ pub(crate) static ML_PREDICTION_DEFINITION_STATUS_DESCRIPTOR: crate::descriptor:
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLPredictionDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9332,6 +9520,8 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: Some("MLRecommendationDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLRecommendationDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9407,6 +9597,8 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_STATUS_DESCRIPTOR:
     feature: "ai",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MLRecommendationDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9479,6 +9671,8 @@ pub(crate) static ML_RELATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MLRelationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_RELATION_TYPE_DESCRIPTOR;
@@ -9571,6 +9765,8 @@ pub(crate) static MAPPED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MappedFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAPPED_FIELD_TYPE_DESCRIPTOR;
@@ -9658,6 +9854,8 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("McpServerDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for McpServerDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9736,6 +9934,8 @@ pub(crate) static MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for McpServerPromptDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9808,6 +10008,8 @@ pub(crate) static MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for McpServerResourceDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9861,6 +10063,8 @@ pub(crate) static MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for McpServerToolApiDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10028,6 +10232,8 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for McpServerToolDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10117,6 +10323,8 @@ pub(crate) static ML_INFERENCE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlInferenceFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INFERENCE_FORMAT_DESCRIPTOR;
@@ -10254,6 +10462,8 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelConnection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_CONNECTION_DESCRIPTOR;
@@ -10360,6 +10570,8 @@ pub(crate) static ML_MODEL_CONNECTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelConnectorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10436,6 +10648,8 @@ pub(crate) static ML_MODEL_DEPLOY_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelDeployStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10546,6 +10760,8 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelEndpoint {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_ENDPOINT_DESCRIPTOR;
@@ -10611,6 +10827,8 @@ pub(crate) static ML_MODEL_ENDPOINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelEndpointType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10664,6 +10882,8 @@ pub(crate) static ML_MODEL_OUTPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelOutput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_OUTPUT_DESCRIPTOR;
@@ -10736,6 +10956,8 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelOutputEndpoint {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10853,6 +11075,8 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlModelSchema {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_SCHEMA_DESCRIPTOR;
@@ -10921,6 +11145,8 @@ pub(crate) static OUTBOUND_ROUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OutboundRouteType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OUTBOUND_ROUTE_TYPE_DESCRIPTOR;
@@ -10986,6 +11212,8 @@ pub(crate) static PLANNER_ATTR_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlannerAttrMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11139,6 +11367,8 @@ pub(crate) static PLANNER_FUNCTION_INVOCABLE_TARGET_TYPE_DESCRIPTOR:
     feature: "ai",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PlannerFunctionInvocableTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11236,6 +11466,8 @@ pub(crate) static PLANNER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlannerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLANNER_TYPE_DESCRIPTOR;
@@ -11301,6 +11533,8 @@ pub(crate) static PLUGIN_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PluginType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLUGIN_TYPE_DESCRIPTOR;
@@ -11377,6 +11611,8 @@ pub(crate) static PREDICTION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PredictionPlatform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PREDICTION_PLATFORM_DESCRIPTOR;
@@ -11431,6 +11667,8 @@ pub(crate) static PROMPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Prompt"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Prompt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_DESCRIPTOR;
@@ -11533,6 +11771,8 @@ pub(crate) static PROMPT_DISPLAY_POSITION_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptDisplayPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11602,6 +11842,8 @@ pub(crate) static PROMPT_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptDisplayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_DISPLAY_TYPE_DESCRIPTOR;
@@ -11710,6 +11952,8 @@ pub(crate) static PROMPT_ELEMENT_RELATIVE_POSITION_DESCRIPTOR: crate::descriptor
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptElementRelativePosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11776,6 +12020,8 @@ pub(crate) static PROMPT_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptExperience {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_EXPERIENCE_DESCRIPTOR;
@@ -11847,6 +12093,8 @@ pub(crate) static PROMPT_IMAGE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptImageLocation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11919,6 +12167,8 @@ pub(crate) static PROMPT_THEME_COLOR_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptThemeColor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_THEME_COLOR_DESCRIPTOR;
@@ -11984,6 +12234,8 @@ pub(crate) static PROMPT_THEME_SATURATION_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptThemeSaturation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12050,6 +12302,8 @@ pub(crate) static PROMPT_USER_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptUserAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_USER_ACCESS_DESCRIPTOR;
@@ -12115,6 +12369,8 @@ pub(crate) static PROMPT_USER_PROFILE_ACCESS_DESCRIPTOR: crate::descriptor::Type
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptUserProfileAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12798,6 +13054,8 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_VERSION_DESCRIPTOR;
@@ -12863,6 +13121,8 @@ pub(crate) static RCMD_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RcmdSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RCMD_SOURCE_TYPE_DESCRIPTOR;
@@ -12939,6 +13199,8 @@ pub(crate) static RESPONSE_FORMAT_INVOCABLE_ACTION_TYPE_DESCRIPTOR:
     feature: "ai",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ResponseFormatInvocableActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13052,6 +13314,8 @@ pub(crate) static SURFACE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SurfaceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SURFACE_TYPE_DESCRIPTOR;
@@ -13117,6 +13381,8 @@ pub(crate) static UPDATE_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UpdateMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UPDATE_MODE_DESCRIPTOR;

@@ -93,6 +93,8 @@ pub(crate) static AGGREGATOR_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AggregatorName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGGREGATOR_NAME_DESCRIPTOR;
@@ -205,6 +207,8 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("ChannelLayout"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChannelLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_LAYOUT_DESCRIPTOR;
@@ -237,6 +241,8 @@ pub(crate) static CHANNEL_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChannelLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_LAYOUT_ITEM_DESCRIPTOR;
@@ -305,6 +311,8 @@ pub(crate) static CLI_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CliStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CLI_STATUS_DESCRIPTOR;
@@ -376,6 +384,8 @@ pub(crate) static CODE_ACQUISITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeAcquisitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -442,6 +452,8 @@ pub(crate) static CODE_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_FEATURE_DESCRIPTOR;
@@ -510,6 +522,8 @@ pub(crate) static CODE_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_PROVIDER_DESCRIPTOR;
@@ -610,6 +624,8 @@ pub(crate) static CODE_PROVISIONING_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeProvisioningStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -723,6 +739,8 @@ pub(crate) static CODE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_STATUS_DESCRIPTOR;
@@ -811,6 +829,8 @@ pub(crate) static CODE_SUB_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeSubType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_SUB_TYPE_DESCRIPTOR;
@@ -965,6 +985,8 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommBlockOutTime {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMM_BLOCK_OUT_TIME_DESCRIPTOR;
@@ -1586,6 +1608,8 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunicationChannelLine {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1661,6 +1685,8 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunicationChannelLineType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1738,6 +1764,8 @@ pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EngmtChannelTypeConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1833,6 +1861,8 @@ pub(crate) static REGULATORY_STATUS_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RegulatoryStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGULATORY_STATUS_DESCRIPTOR;
@@ -2473,6 +2503,8 @@ pub(crate) static SOURCE_COUNTRY_CODE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "channels",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SourceCountryCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SOURCE_COUNTRY_CODE_DESCRIPTOR;

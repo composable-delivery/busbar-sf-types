@@ -41,6 +41,8 @@ pub(crate) static UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("UnifiedSalesIntelligence"),
 };
 impl crate::descriptor::Described for UnifiedSalesIntelligenceSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -55,4 +57,5 @@ impl crate::component::MetadataType for UnifiedSalesIntelligenceSettings {
 impl crate::traits::JsonSerializable for UnifiedSalesIntelligenceSettings {}
 impl crate::traits::SettingsType for UnifiedSalesIntelligenceSettings {
     const SCRATCH_DEF_KEY: &'static str = "unifiedSalesIntelligenceSettings";
+    const MEMBER_NAME: &'static str = "UnifiedSalesIntelligence";
 }

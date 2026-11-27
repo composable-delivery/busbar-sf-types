@@ -99,6 +99,8 @@ pub(crate) static UI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("UiPlugin"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UiPlugin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_PLUGIN_DESCRIPTOR;

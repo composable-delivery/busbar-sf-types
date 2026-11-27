@@ -41,6 +41,8 @@ pub(crate) static INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("IndustriesChannelPartnerInventory"),
 };
 impl crate::descriptor::Described for IndustriesChannelPartnerInventorySettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -55,4 +57,5 @@ impl crate::component::MetadataType for IndustriesChannelPartnerInventorySetting
 impl crate::traits::JsonSerializable for IndustriesChannelPartnerInventorySettings {}
 impl crate::traits::SettingsType for IndustriesChannelPartnerInventorySettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesChannelPartnerInventorySettings";
+    const MEMBER_NAME: &'static str = "IndustriesChannelPartnerInventory";
 }

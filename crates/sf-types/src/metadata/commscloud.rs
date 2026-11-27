@@ -45,6 +45,8 @@ pub(crate) static TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("TmfOutboundNotification"),
     };
 impl crate::descriptor::Described for TmfOutboundNotificationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,4 +61,5 @@ impl crate::component::MetadataType for TmfOutboundNotificationSettings {
 impl crate::traits::JsonSerializable for TmfOutboundNotificationSettings {}
 impl crate::traits::SettingsType for TmfOutboundNotificationSettings {
     const SCRATCH_DEF_KEY: &'static str = "tmfOutboundNotificationSettings";
+    const MEMBER_NAME: &'static str = "TmfOutboundNotification";
 }

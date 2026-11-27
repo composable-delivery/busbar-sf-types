@@ -38,6 +38,8 @@ pub(crate) static IF_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IfExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &IF_EXPRESSION_DESCRIPTOR;
@@ -90,6 +92,8 @@ pub(crate) static MAP_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MapExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAP_EXPRESSION_DESCRIPTOR;
@@ -190,6 +194,8 @@ pub(crate) static RECOMMENDATION_CONDITION_OPERATOR_DESCRIPTOR: crate::descripto
         feature: "nba",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationConditionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -232,6 +238,8 @@ pub(crate) static RECOMMENDATION_CONDITION_VALUE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationConditionValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -311,6 +319,8 @@ pub(crate) static RECOMMENDATION_CONDITION_VALUE_TYPE_DESCRIPTOR:
     feature: "nba",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for RecommendationConditionValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -364,6 +374,8 @@ pub(crate) static RECOMMENDATION_LOAD_CONDITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationLoadCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -579,6 +591,8 @@ pub(crate) static RECOMMENDATION_STRATEGY_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: Some("RecommendationStrategy"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationStrategy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -675,6 +689,8 @@ pub(crate) static STRATEGY_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_ACTION_DESCRIPTOR;
@@ -716,6 +732,8 @@ pub(crate) static STRATEGY_ACTION_ARG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyActionArg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_ACTION_ARG_DESCRIPTOR;
@@ -869,6 +887,8 @@ pub(crate) static STRATEGY_NODE_AI_LOAD_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeAiLoad {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -953,6 +973,8 @@ pub(crate) static STRATEGY_NODE_AI_SORT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeAiSort {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1021,6 +1043,8 @@ pub(crate) static STRATEGY_NODE_BASE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeBase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_BASE_DESCRIPTOR;
@@ -1104,6 +1128,8 @@ pub(crate) static STRATEGY_NODE_EXCLUSIVE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeExclusive {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1199,6 +1225,8 @@ pub(crate) static STRATEGY_NODE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_FILTER_DESCRIPTOR;
@@ -1309,6 +1337,8 @@ pub(crate) static STRATEGY_NODE_IF_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeIf {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_IF_DESCRIPTOR;
@@ -1436,6 +1466,8 @@ pub(crate) static STRATEGY_NODE_INVOCABLE_ACTION_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeInvocableAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1478,6 +1510,8 @@ pub(crate) static STRATEGY_NODE_INVOCABLE_ACTION_ARG_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeInvocableActionArg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1573,6 +1607,8 @@ pub(crate) static STRATEGY_NODE_MAP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_MAP_DESCRIPTOR;
@@ -1699,6 +1735,8 @@ pub(crate) static STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeRecommendationLimit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1831,6 +1869,8 @@ pub(crate) static STRATEGY_NODE_RECOMMENDATION_LOAD_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeRecommendationLoad {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1926,6 +1966,8 @@ pub(crate) static STRATEGY_NODE_SORT_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeSort {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_SORT_DESCRIPTOR;
@@ -1988,6 +2030,8 @@ pub(crate) static STRATEGY_NODE_SORT_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeSortField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2072,6 +2116,8 @@ pub(crate) static STRATEGY_NODE_UNION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeUnion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_UNION_DESCRIPTOR;
@@ -2155,6 +2201,8 @@ pub(crate) static STRATEGY_NODE_UNION_BASE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyNodeUnionBase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2221,6 +2269,8 @@ pub(crate) static STRATEGY_REACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "nba",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StrategyReactionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

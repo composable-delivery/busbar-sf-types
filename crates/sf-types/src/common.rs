@@ -62,6 +62,8 @@ pub(crate) static ACCESS_METHOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccessMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCESS_METHOD_DESCRIPTOR;
@@ -166,6 +168,8 @@ pub(crate) static ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_OVERRIDE_DESCRIPTOR;
@@ -254,6 +258,8 @@ pub(crate) static ACTION_OVERRIDE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionOverrideType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_OVERRIDE_TYPE_DESCRIPTOR;
@@ -325,6 +331,8 @@ pub(crate) static ADV_ACCT_FCST_AGGREGATION_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFcstAggregationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -395,6 +403,8 @@ pub(crate) static ADV_ACCT_FCST_COMPUTATION_METHOD_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFcstComputationMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -461,6 +471,8 @@ pub(crate) static ADV_ACCT_FCST_MEASURE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFcstMeasureType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -573,6 +585,8 @@ pub(crate) static ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctForecastMeasureDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -666,6 +680,8 @@ pub(crate) static ADV_ACCT_FRCST_DISPLAY_GROUP_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFrcstDisplayGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -729,6 +745,8 @@ pub(crate) static ADV_ACCT_FRCST_DISPLAY_GROUP_TYPE_DESCRIPTOR: crate::descripto
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFrcstDisplayGroupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -784,6 +802,8 @@ pub(crate) static ADV_ACCT_FRCST_DPLY_GROUP_ITEM_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFrcstDplyGroupItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -905,6 +925,8 @@ pub(crate) static APPLICATION_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApplicationSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1047,6 +1069,8 @@ pub(crate) static BOT_DIALOG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotDialog {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_DIALOG_DESCRIPTOR;
@@ -1108,6 +1132,8 @@ pub(crate) static BOT_INVOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotInvocation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_INVOCATION_DESCRIPTOR;
@@ -1206,6 +1232,8 @@ pub(crate) static BOT_INVOCATION_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotInvocationMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1275,6 +1303,8 @@ pub(crate) static BOT_INVOCATION_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotInvocationMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1321,6 +1351,8 @@ pub(crate) static BOT_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_MESSAGE_DESCRIPTOR;
@@ -1362,6 +1394,8 @@ pub(crate) static BOT_NAVIGATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotNavigation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_NAVIGATION_DESCRIPTOR;
@@ -1438,6 +1472,8 @@ pub(crate) static BOT_NAVIGATION_LINK_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotNavigationLink {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_NAVIGATION_LINK_DESCRIPTOR;
@@ -1506,6 +1542,8 @@ pub(crate) static BOT_NAVIGATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotNavigationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_NAVIGATION_TYPE_DESCRIPTOR;
@@ -1551,6 +1589,8 @@ pub(crate) static BOT_QUICK_REPLY_OPTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotQuickReplyOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1617,6 +1657,8 @@ pub(crate) static BOT_QUICK_REPLY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotQuickReplyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_QUICK_REPLY_TYPE_DESCRIPTOR;
@@ -1827,6 +1869,8 @@ pub(crate) static BOT_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STEP_DESCRIPTOR;
@@ -1894,6 +1938,8 @@ pub(crate) static BOT_STEP_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotStepCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STEP_CONDITION_DESCRIPTOR;
@@ -1986,6 +2032,8 @@ pub(crate) static BOT_STEP_CONDITION_OPERATOR_TYPE_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotStepConditionOperatorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2087,6 +2135,8 @@ pub(crate) static BOT_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STEP_TYPE_DESCRIPTOR;
@@ -2163,6 +2213,8 @@ pub(crate) static BOT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_TYPE_DESCRIPTOR;
@@ -2266,6 +2318,8 @@ pub(crate) static BOT_VARIABLE_OPERAND_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotVariableOperand {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_VARIABLE_OPERAND_DESCRIPTOR;
@@ -2553,6 +2607,8 @@ pub(crate) static BOT_VARIABLE_OPERATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotVariableOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2634,6 +2690,8 @@ pub(crate) static BOT_VARIABLE_OPERATION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotVariableOperationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2700,6 +2758,8 @@ pub(crate) static BOT_WIDGET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotWidgetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_WIDGET_TYPE_DESCRIPTOR;
@@ -2765,6 +2825,8 @@ pub(crate) static CALCULATED_INSIGHT_CREATION_TYPE_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CalculatedInsightCreationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2874,6 +2936,8 @@ pub(crate) static CANVAS_LOCATION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CanvasLocationOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2943,6 +3007,8 @@ pub(crate) static CANVAS_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CanvasOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CANVAS_OPTIONS_DESCRIPTOR;
@@ -3052,6 +3118,8 @@ pub(crate) static CONVERSATION_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationContextVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3101,6 +3169,8 @@ pub(crate) static CONVERSATION_CONTEXT_VARIABLE_MAPPING_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationContextVariableMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3187,6 +3257,8 @@ pub(crate) static CONVERSATION_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3257,6 +3329,8 @@ pub(crate) static CONVERSATION_DEFINITION_LOGICAL_OPERATOR_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationDefinitionLogicalOperatorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3313,6 +3387,8 @@ pub(crate) static CONVERSATION_DEFINITION_RICH_MESSAGE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationDefinitionRichMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3340,6 +3416,8 @@ pub(crate) static CONVERSATION_DEFINITION_STEP_GOAL_MAPPING_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationDefinitionStepGoalMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3441,6 +3519,8 @@ pub(crate) static CONVERSATION_INVOCABLE_TARGET_TYPE_DESCRIPTOR: crate::descript
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationInvocableTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3507,6 +3587,8 @@ pub(crate) static CONVERSATION_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3573,6 +3655,8 @@ pub(crate) static CONVERSATION_MESSAGE_EXECUTION_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3723,6 +3807,8 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationRecordLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3812,6 +3898,8 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_CONDITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationRecordLookupCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3839,6 +3927,8 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_FIELD_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationRecordLookupField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3881,6 +3971,8 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationSystemMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3932,6 +4024,8 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationSystemMessageMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3995,6 +4089,8 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_PARAM_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationSystemMessageParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4061,6 +4157,8 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_TYPE_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationSystemMessageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4192,6 +4290,8 @@ pub(crate) static CONVERSATION_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4255,6 +4355,8 @@ pub(crate) static CONVERSATION_VARIABLE_COLLECTION_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationVariableCollectionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4352,6 +4454,8 @@ pub(crate) static CONVERSATION_VARIABLE_OPERAND_SOURCE_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationVariableOperandSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4425,6 +4529,8 @@ pub(crate) static CONVERSATION_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationVariableType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4491,6 +4597,8 @@ pub(crate) static CONVERSATION_VARIABLE_VISIBILITY_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationVariableVisibilityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5273,6 +5381,8 @@ pub(crate) static COUNTRY_ISO_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CountryIsoCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COUNTRY_ISO_CODE_DESCRIPTOR;
@@ -6013,6 +6123,8 @@ pub(crate) static CURRENCY_ISO_CODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CurrencyIsoCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CURRENCY_ISO_CODE_DESCRIPTOR;
@@ -6089,6 +6201,8 @@ pub(crate) static DATA_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6214,6 +6328,8 @@ pub(crate) static DATA_CONNECTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_CONNECTOR_TYPE_DESCRIPTOR;
@@ -6366,6 +6482,8 @@ pub(crate) static DEFINITION_CREATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DefinitionCreationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6432,6 +6550,8 @@ pub(crate) static DEVICE_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DevicePlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEVICE_PLATFORM_TYPE_DESCRIPTOR;
@@ -6498,6 +6618,8 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_LABEL_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceCustomLabel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6555,6 +6677,8 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceCustomization {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6644,6 +6768,8 @@ pub(crate) static EMBEDDED_SERVICE_FEATURE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9589,6 +9715,8 @@ pub(crate) static EMBEDDED_SERVICE_LABEL_KEY_DESCRIPTOR: crate::descriptor::Type
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceLabelKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9631,6 +9759,8 @@ pub(crate) static EMBEDDED_SERVICE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9697,6 +9827,8 @@ pub(crate) static EMBEDDED_SERVICE_RESOURCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceResourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9798,6 +9930,8 @@ pub(crate) static ENCODING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Encoding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENCODING_DESCRIPTOR;
@@ -9870,6 +10004,8 @@ pub(crate) static ENFORCEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnforcementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENFORCEMENT_TYPE_DESCRIPTOR;
@@ -9998,6 +10134,8 @@ pub(crate) static EXPS_SET_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_DATA_TYPE_DESCRIPTOR;
@@ -10126,6 +10264,8 @@ pub(crate) static EXPS_SET_INTERFACE_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetInterfaceSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10279,6 +10419,8 @@ pub(crate) static EXPS_SET_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetProcessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10456,6 +10598,8 @@ pub(crate) static FEED_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedItemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_ITEM_TYPE_DESCRIPTOR;
@@ -10523,6 +10667,8 @@ pub(crate) static FILTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FilterItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FILTER_ITEM_DESCRIPTOR;
@@ -10631,6 +10777,8 @@ pub(crate) static FILTER_OPERATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FilterOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FILTER_OPERATION_DESCRIPTOR;
@@ -10735,6 +10883,8 @@ pub(crate) static FILTER_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FilterScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FILTER_SCOPE_DESCRIPTOR;
@@ -10839,6 +10989,8 @@ pub(crate) static FLOW_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DATA_TYPE_DESCRIPTOR;
@@ -11103,6 +11255,8 @@ pub(crate) static FLOW_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowProcessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_PROCESS_TYPE_DESCRIPTOR;
@@ -11174,6 +11328,8 @@ pub(crate) static FOLDER_ACCESS_TYPES_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FolderAccessTypes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FOLDER_ACCESS_TYPES_DESCRIPTOR;
@@ -11226,6 +11382,8 @@ pub(crate) static FOLDER_SHARE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FolderShare {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FOLDER_SHARE_DESCRIPTOR;
@@ -11294,6 +11452,8 @@ pub(crate) static FOLDER_SHARE_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeD
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FolderShareAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11423,6 +11583,8 @@ pub(crate) static FOLDER_SHARED_TO_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FolderSharedToType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11508,6 +11670,8 @@ pub(crate) static FORECAST_CATEGORIES_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastCategories {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORECAST_CATEGORIES_DESCRIPTOR;
@@ -11576,6 +11740,8 @@ pub(crate) static FORM_FACTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FormFactor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORM_FACTOR_DESCRIPTOR;
@@ -11644,6 +11810,8 @@ pub(crate) static GEN_AI_BOT_TONE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenAiBotToneType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_BOT_TONE_TYPE_DESCRIPTOR;
@@ -19714,6 +19882,8 @@ pub(crate) static INVOCABLE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InvocableActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -20468,6 +20638,8 @@ pub(crate) static LANGUAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Language {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LANGUAGE_DESCRIPTOR;
@@ -20544,6 +20716,8 @@ pub(crate) static LAYOUT_SECTION_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LayoutSectionStyle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_SECTION_STYLE_DESCRIPTOR;
@@ -20704,6 +20878,8 @@ pub(crate) static MESSAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MessageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MESSAGE_TYPE_DESCRIPTOR;
@@ -20730,6 +20906,8 @@ pub(crate) static METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Metadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &METADATA_DESCRIPTOR;
@@ -20756,6 +20934,8 @@ pub(crate) static METADATA_AI_DESCRIPTOR_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MetadataAiDescriptor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -20789,6 +20969,8 @@ pub(crate) static METADATA_ENRICHMENTS_DESCRIPTOR: crate::descriptor::TypeDescri
                 &METADATA_AI_DESCRIPTOR_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MetadataEnrichments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &METADATA_ENRICHMENTS_DESCRIPTOR;
@@ -20830,6 +21012,8 @@ pub(crate) static METADATA_WITH_CONTENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MetadataWithContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -20883,6 +21067,8 @@ pub(crate) static OBJECT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_MAPPING_DESCRIPTOR;
@@ -20924,6 +21110,8 @@ pub(crate) static OBJECT_MAPPING_FIELD_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectMappingField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_MAPPING_FIELD_DESCRIPTOR;
@@ -21658,6 +21846,8 @@ pub(crate) static OMNI_SCRIPT_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniScriptPropertySetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -21724,6 +21914,8 @@ pub(crate) static ORDER_LIFE_CYCLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OrderLifeCycleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -21796,6 +21988,8 @@ pub(crate) static PERIOD_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PeriodTypes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PERIOD_TYPES_DESCRIPTOR;
@@ -21852,6 +22046,8 @@ pub(crate) static PLATFORM_ACTION_LIST_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformActionList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLATFORM_ACTION_LIST_DESCRIPTOR;
@@ -21988,6 +22184,8 @@ pub(crate) static PLATFORM_ACTION_LIST_CONTEXT_DESCRIPTOR: crate::descriptor::Ty
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformActionListContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -22050,6 +22248,8 @@ pub(crate) static PLATFORM_ACTION_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformActionListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -22135,6 +22335,8 @@ pub(crate) static PLATFORM_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLATFORM_ACTION_TYPE_DESCRIPTOR;
@@ -22200,6 +22402,8 @@ pub(crate) static PRICING_STRATEGY_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PricingStrategy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICING_STRATEGY_DESCRIPTOR;
@@ -22268,6 +22472,8 @@ pub(crate) static PRODUCT_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRODUCT_GROUPING_DESCRIPTOR;
@@ -22357,6 +22563,8 @@ pub(crate) static PROFILE_ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProfileActionOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -22500,6 +22708,8 @@ pub(crate) static PROFILE_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProfileObjectPermissions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -22566,6 +22776,8 @@ pub(crate) static PUBLIC_FOLDER_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PublicFolderAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PUBLIC_FOLDER_ACCESS_DESCRIPTOR;
@@ -22594,6 +22806,8 @@ pub(crate) static QUICK_ACTION_LIST_DESCRIPTOR: crate::descriptor::TypeDescripto
                 &QUICK_ACTION_LIST_ITEM_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUICK_ACTION_LIST_DESCRIPTOR;
@@ -22620,6 +22834,8 @@ pub(crate) static QUICK_ACTION_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for QuickActionListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -22706,6 +22922,8 @@ pub(crate) static REPORT_SUMMARY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportSummaryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_SUMMARY_TYPE_DESCRIPTOR;
@@ -22823,6 +23041,8 @@ pub(crate) static ROLE_OR_TERRITORY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RoleOrTerritory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ROLE_OR_TERRITORY_DESCRIPTOR;
@@ -22891,6 +23111,8 @@ pub(crate) static SAML_INITIATION_METHOD_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SamlInitiationMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -22960,6 +23182,8 @@ pub(crate) static SESSION_SECURITY_LEVEL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SessionSecurityLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -23249,6 +23473,8 @@ pub(crate) static SHARED_TO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SharedTo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARED_TO_DESCRIPTOR;
@@ -23325,6 +23551,8 @@ pub(crate) static SITE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SiteType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SITE_TYPE_DESCRIPTOR;
@@ -23390,6 +23618,8 @@ pub(crate) static SORT_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SortOrder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SORT_ORDER_DESCRIPTOR;
@@ -23435,6 +23665,8 @@ pub(crate) static SYNONYM_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SynonymGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SYNONYM_GROUP_DESCRIPTOR;
@@ -23503,6 +23735,8 @@ pub(crate) static TAX_LOCALE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TaxLocaleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TAX_LOCALE_TYPE_DESCRIPTOR;
@@ -23571,6 +23805,8 @@ pub(crate) static UI_BEHAVIOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UiBehavior {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_BEHAVIOR_DESCRIPTOR;
@@ -23627,6 +23863,8 @@ pub(crate) static UI_FORMULA_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UiFormulaCriterion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_FORMULA_CRITERION_DESCRIPTOR;
@@ -23672,6 +23910,8 @@ pub(crate) static UI_FORMULA_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UiFormulaRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_FORMULA_RULE_DESCRIPTOR;
@@ -23737,6 +23977,8 @@ pub(crate) static USAGE_TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UsageTag {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &USAGE_TAG_DESCRIPTOR;
@@ -23802,6 +24044,8 @@ pub(crate) static WEB_LINK_AVAILABILITY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebLinkAvailability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -23871,6 +24115,8 @@ pub(crate) static WEB_LINK_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebLinkDisplayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -23940,6 +24186,8 @@ pub(crate) static WEB_LINK_POSITION_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebLinkPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_LINK_POSITION_DESCRIPTOR;
@@ -24014,6 +24262,8 @@ pub(crate) static WEB_LINK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebLinkType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_LINK_TYPE_DESCRIPTOR;
@@ -24094,6 +24344,8 @@ pub(crate) static WEB_LINK_WINDOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebLinkWindowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_LINK_WINDOW_TYPE_DESCRIPTOR;
@@ -24162,6 +24414,8 @@ pub(crate) static WEB_STORE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebStoreType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_STORE_TYPE_DESCRIPTOR;
@@ -24188,6 +24442,8 @@ pub(crate) static WORKFLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WorkflowAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WORKFLOW_ACTION_DESCRIPTOR;
@@ -24229,6 +24485,8 @@ pub(crate) static WORKFLOW_ACTION_REFERENCE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WorkflowActionReference {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -24326,6 +24584,8 @@ pub(crate) static WORKFLOW_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WorkflowActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WORKFLOW_ACTION_TYPE_DESCRIPTOR;

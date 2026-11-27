@@ -86,6 +86,8 @@ pub(crate) static ANCESTOR_RECORD_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AncestorRecord {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ANCESTOR_RECORD_DESCRIPTOR;
@@ -208,6 +210,8 @@ pub(crate) static ANCESTOR_RECORD_PACKAGE_BUNDLE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AncestorRecordPackageBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -250,6 +254,8 @@ pub(crate) static ANCESTRY_REPRESENTATION_PRODUCER_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AncestryRepresentationProducer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -315,6 +321,8 @@ pub(crate) static ANCESTRY_REPRESENTATION_PRODUCER_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Untyped,
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AncestryRepresentationProducerOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -368,6 +376,8 @@ pub(crate) static DEPENDENCY_GRAPH_DATA_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DependencyGraphData {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -410,6 +420,8 @@ pub(crate) static DEPENDENCY_GRAPH_EDGE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DependencyGraphEdge {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -461,6 +473,8 @@ pub(crate) static DEPENDENCY_GRAPH_NODE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DependencyGraphNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -479,6 +493,8 @@ pub(crate) static I_PACKAGE_VERSION_1_GP_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "packageversions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IPackageVersion1GP {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -497,6 +513,8 @@ pub(crate) static I_PACKAGE_VERSION_2_GP_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "packageversions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IPackageVersion2GP {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -621,6 +639,8 @@ pub(crate) static MD_FOLDER_FOR_ARTIFACT_OPTIONS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MDFolderForArtifactOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -685,6 +705,8 @@ pub(crate) static METADATA_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MetadataPackage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &METADATA_PACKAGE_DESCRIPTOR;
@@ -756,6 +778,8 @@ pub(crate) static METADATA_PACKAGE_PACKAGE_CATEGORY_DESCRIPTOR: crate::descripto
         feature: "packageversions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MetadataPackagePackageCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -875,6 +899,8 @@ pub(crate) static METADATA_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MetadataPackageVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -941,6 +967,8 @@ pub(crate) static METADATA_PACKAGE_VERSION_RELEASE_STATE_DESCRIPTOR:
     feature: "packageversions",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for MetadataPackageVersionReleaseState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -189,6 +189,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesAutomotive"),
     };
 impl crate::descriptor::Described for IndustriesAutomotiveSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -203,4 +205,5 @@ impl crate::component::MetadataType for IndustriesAutomotiveSettings {
 impl crate::traits::JsonSerializable for IndustriesAutomotiveSettings {}
 impl crate::traits::SettingsType for IndustriesAutomotiveSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesAutomotiveSettings";
+    const MEMBER_NAME: &'static str = "IndustriesAutomotive";
 }

@@ -84,6 +84,8 @@ pub(crate) static CMSN_STMT_LINE_ITEM_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CmsnStmtLineItemConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -175,6 +177,8 @@ pub(crate) static CMSN_STMT_LINE_ITEM_TYP_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CmsnStmtLineItemTypConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -314,6 +318,8 @@ pub(crate) static COMMISSION_STATEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommissionStatementConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -385,6 +391,8 @@ pub(crate) static INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesUsage"),
     };
 impl crate::descriptor::Described for IndustriesUsageSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -399,6 +407,7 @@ impl crate::component::MetadataType for IndustriesUsageSettings {
 impl crate::traits::JsonSerializable for IndustriesUsageSettings {}
 impl crate::traits::SettingsType for IndustriesUsageSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesUsageSettings";
+    const MEMBER_NAME: &'static str = "IndustriesUsage";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -461,6 +470,8 @@ pub(crate) static INS_PLCY_LINE_OF_BUS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsPlcyLineOfBusConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -571,6 +582,8 @@ pub(crate) static INS_POLICY_MANAGEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsPolicyManagementConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -643,6 +656,8 @@ pub(crate) static INS_RATE_PLAN_CMSN_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsRatePlanCmsnConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -712,6 +727,8 @@ pub(crate) static INS_RATE_PLAN_CMSN_CONFIG_CALC_TYPE_DESCRIPTOR:
     feature: "insurancebrokerage",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for InsRatePlanCmsnConfigCalcType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -789,6 +806,8 @@ pub(crate) static INS_RATE_PLAN_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsRatePlanTypeConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

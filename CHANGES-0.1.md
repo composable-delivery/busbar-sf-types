@@ -293,6 +293,24 @@ A required field whose type is one generated enum no longer has `#[serde(default
 
 `ApexClass.status` is now `Option<ApexCodeUnitStatus>`: real class documents omit the element, so the declaration's "required" is corrected in `sf-typegen/schema/omissions.toml`. An absent `<status>` reads as `None` and is written back without the element.
 
+## Breaking: a settings type is one the registry lists only under `Settings`
+
+`TypeKind::Settings` was every metadata component whose name ends in `Settings`. It is now such a component whose name the source-deploy-retrieve registry does not list as a type of its own: 305 types. The committed evidence agrees with the rule: all 186 components that a scratch org lists under the type `Settings` (`sf-typegen/schema/baseline-types.json`) are settings types, and no type that the committed `describeMetadata` result lists by its own name is one.
+
+15 types that the registry lists by name, each with a directory and a file suffix of its own, are now `TypeKind::MetadataComponent`: `AccountForecastSettings`, `AcctMgrTargetSettings`, `CareBenefitVerifySettings`, `EmbeddedServiceMenuSettings`, `ExtlClntAppCanvasSettings`, `ExtlClntAppGlobalOauthSettings`, `ExtlClntAppMobileSettings`, `ExtlClntAppNotificationSettings`, `ExtlClntAppOauthSecuritySettings`, `ExtlClntAppOauthSettings`, `ExtlClntAppPushSettings`, `IframeWhiteListUrlSettings`, `IndustriesManufacturingSettings`, `LeadConvertSettings`, `SalesAgreementSettings`. They no longer implement `SettingsType` or `JsonSerializable`, and `ScratchOrgSettings` no longer has a field for any of them, so the feature `scratch-org-settings` no longer enables `consumergoods`, `embeddedaiformfg` or `fleetmanagement`. Their modules and their `MetadataType` implementations are unchanged.
+
+New, as generated data:
+
+| Item | Is |
+|---|---|
+| `TypeDescriptor::registry_type_name()` | the name of the registry type that components of the type are deployed under: `Settings` for a settings type, the type's own name for a component the registry lists, the child type's name for a document type, `None` otherwise |
+| `TypeDescriptor::settings_member()` | the name of the one component of a settings type, `Security` for `SecuritySettings`: the `package.xml` member and the stem of `settings/Security.settings` |
+| `SettingsType::MEMBER_NAME` | the same name, as a constant of the type |
+| `registry::type_of(&TypeDescriptor)` | the `RegisteredType` of that name, behind the feature `registry` |
+| `TypeDescriptor::with_registry_type_name`, `with_settings_member` | the same facts for a descriptor built outside the crate |
+
+`SettingsType::MEMBER_NAME` has no default, so an implementation outside the crate must state it.
+
 ## Types whose module path changed
 
 | Type | Previous module | Module |

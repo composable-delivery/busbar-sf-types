@@ -61,6 +61,8 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesFieldService"),
     };
 impl crate::descriptor::Described for IndustriesFieldServiceSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -75,4 +77,5 @@ impl crate::component::MetadataType for IndustriesFieldServiceSettings {
 impl crate::traits::JsonSerializable for IndustriesFieldServiceSettings {}
 impl crate::traits::SettingsType for IndustriesFieldServiceSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesFieldServiceSettings";
+    const MEMBER_NAME: &'static str = "IndustriesFieldService";
 }

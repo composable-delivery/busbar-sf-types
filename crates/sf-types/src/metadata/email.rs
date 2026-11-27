@@ -38,6 +38,8 @@ pub(crate) static ATTACHMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Attachment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ATTACHMENT_DESCRIPTOR;
@@ -135,6 +137,8 @@ pub(crate) static EMAIL_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("EmailFolder"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailFolder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EMAIL_FOLDER_DESCRIPTOR;
@@ -224,6 +228,8 @@ pub(crate) static EMAIL_SERVICES_ADDRESS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailServicesAddress {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -300,6 +306,8 @@ pub(crate) static EMAIL_SERVICES_ATT_OPTIONS_DESCRIPTOR: crate::descriptor::Type
         feature: "email",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailServicesAttOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -372,6 +380,8 @@ pub(crate) static EMAIL_SERVICES_ERROR_ACTION_DESCRIPTOR: crate::descriptor::Typ
         feature: "email",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailServicesErrorAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -603,6 +613,8 @@ pub(crate) static EMAIL_SERVICES_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: Some("EmailServicesFunction"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailServicesFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -862,6 +874,8 @@ pub(crate) static EMAIL_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("EmailTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EMAIL_TEMPLATE_DESCRIPTOR;
@@ -970,6 +984,8 @@ pub(crate) static EMAIL_TEMPLATE_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("EmailTemplateFolder"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailTemplateFolder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1065,6 +1081,8 @@ pub(crate) static EMAIL_TEMPLATE_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "email",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailTemplateStyle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EMAIL_TEMPLATE_STYLE_DESCRIPTOR;
@@ -1136,6 +1154,8 @@ pub(crate) static EMAIL_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "email",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailTemplateType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EMAIL_TEMPLATE_TYPE_DESCRIPTOR;
@@ -1204,6 +1224,8 @@ pub(crate) static EMAIL_TEMPLATE_UI_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "email",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmailTemplateUiType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1351,6 +1373,8 @@ pub(crate) static LETTERHEAD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Letterhead"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Letterhead {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LETTERHEAD_DESCRIPTOR;
@@ -1439,6 +1463,8 @@ pub(crate) static LETTERHEAD_HEADER_FOOTER_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LetterheadHeaderFooter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1511,6 +1537,8 @@ pub(crate) static LETTERHEAD_HORIZONTAL_ALIGNMENT_DESCRIPTOR: crate::descriptor:
         feature: "email",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LetterheadHorizontalAlignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1551,6 +1579,8 @@ pub(crate) static LETTERHEAD_LINE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LetterheadLine {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LETTERHEAD_LINE_DESCRIPTOR;
@@ -1622,6 +1652,8 @@ pub(crate) static LETTERHEAD_VERTICAL_ALIGNMENT_DESCRIPTOR: crate::descriptor::T
         feature: "email",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LetterheadVerticalAlignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1677,6 +1709,8 @@ pub(crate) static MAIL_APP_OWA_WHITELIST_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MailAppOwaWhitelist {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1827,6 +1861,8 @@ pub(crate) static REPLY_EMAIL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReplyEmailConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPLY_EMAIL_CONFIG_DESCRIPTOR;

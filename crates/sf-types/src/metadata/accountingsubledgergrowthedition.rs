@@ -152,6 +152,8 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("AccountingFieldMapping"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountingFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -394,6 +396,8 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("AccountingModelConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountingModelConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -529,6 +533,8 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("Accounting"),
     };
 impl crate::descriptor::Described for AccountingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCOUNTING_SETTINGS_DESCRIPTOR;
@@ -542,6 +548,7 @@ impl crate::component::MetadataType for AccountingSettings {
 impl crate::traits::JsonSerializable for AccountingSettings {}
 impl crate::traits::SettingsType for AccountingSettings {
     const SCRATCH_DEF_KEY: &'static str = "accountingSettings";
+    const MEMBER_NAME: &'static str = "Accounting";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -604,6 +611,8 @@ pub(crate) static ACCOUNTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCOUNTING_TYPE_DESCRIPTOR;
@@ -623,6 +632,8 @@ pub(crate) static BATCH_CALC_JOB_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
         &DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR,
     )],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for BatchCalcJobAbstractMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -689,6 +700,8 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobActivity {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -778,6 +791,8 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobActivityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -870,6 +885,8 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobAggregate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -923,6 +940,8 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobAggregateField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1015,6 +1034,8 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR: crate::descripto
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobAggregateFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1103,6 +1124,8 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobAtomicWriteback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1193,6 +1216,8 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for BatchCalcJobAtomicWritebackRelationship {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1272,6 +1297,8 @@ pub(crate) static BATCH_CALC_JOB_CSV_DELIMITER_DESCRIPTOR: crate::descriptor::Ty
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobCSVDelimiter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1379,6 +1406,8 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobCustomNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1417,6 +1446,8 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for BatchCalcJobCustomNodeParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1502,6 +1533,8 @@ pub(crate) static BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1683,6 +1716,8 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobDatasource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1757,6 +1792,8 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobDatasourceField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1850,6 +1887,8 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobDatasourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1916,6 +1955,8 @@ pub(crate) static BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR: crate::descriptor::Typ
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobDefRunMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1982,6 +2023,8 @@ pub(crate) static BATCH_CALC_JOB_DEF_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobDefType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2416,6 +2459,8 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: Some("BatchCalcJobDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2488,6 +2533,8 @@ pub(crate) static BATCH_CALC_JOB_FILE_SOURCE_DESCRIPTOR: crate::descriptor::Type
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFileSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2615,6 +2662,8 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2692,6 +2741,8 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2809,6 +2860,8 @@ pub(crate) static BATCH_CALC_JOB_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3020,6 +3073,8 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobForecast {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3089,6 +3144,8 @@ pub(crate) static BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR: crate::descriptor::T
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstAccuracy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3131,6 +3188,8 @@ pub(crate) static BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstGrpFld {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3200,6 +3259,8 @@ pub(crate) static BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR: crate::descriptor::Type
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3297,6 +3358,8 @@ pub(crate) static BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR: crate::descriptor
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstPeriodType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3458,6 +3521,8 @@ pub(crate) static BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR: crate::descriptor
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstSeasonality {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3524,6 +3589,8 @@ pub(crate) static BATCH_CALC_JOB_HIER_PATH_AGGR_FUNC_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobHierPathAggrFunc {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3689,6 +3756,8 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobHierarchyPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3756,6 +3825,8 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for BatchCalcJobHierarchyPathAggregateField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3798,6 +3869,8 @@ pub(crate) static BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobJoinKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3851,6 +3924,8 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobJoinResultField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3893,6 +3968,8 @@ pub(crate) static BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobOrderByField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3959,6 +4036,8 @@ pub(crate) static BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobOrderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4055,6 +4134,8 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4148,6 +4229,8 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DATA_TYPE_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobParameterDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4278,6 +4361,8 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobSourceJoin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4354,6 +4439,8 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobSourceJoinType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4424,6 +4511,8 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BATCH_CALC_JOB_STEP_DESCRIPTOR;
@@ -4468,6 +4557,8 @@ pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobStepProcNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4531,6 +4622,8 @@ pub(crate) static BATCH_CALC_JOB_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4668,6 +4761,8 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4759,6 +4854,8 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for BatchCalcJobTransformAddedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4786,6 +4883,8 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for BatchCalcJobTransformDroppedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4855,6 +4954,8 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobTransformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4941,6 +5042,8 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobUnion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BATCH_CALC_JOB_UNION_DESCRIPTOR;
@@ -5009,6 +5112,8 @@ pub(crate) static BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobWbJsonStructType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5078,6 +5183,8 @@ pub(crate) static BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobWbTargetObjCateg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5159,6 +5266,8 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR: crate::descripto
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackKeyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5283,6 +5392,8 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5633,6 +5744,8 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5709,6 +5822,8 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR: crate::descriptor::Ty
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackOpn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5794,6 +5909,8 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6101,6 +6218,8 @@ pub(crate) static BATCH_CALC_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchCalcProcessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6167,6 +6286,8 @@ pub(crate) static BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchJobDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6220,6 +6341,8 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BtchCalcJobFrcstAggrFld {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6289,6 +6412,8 @@ pub(crate) static CURRENCY_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CurrencyConversion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CURRENCY_CONVERSION_DESCRIPTOR;
@@ -6306,6 +6431,8 @@ pub(crate) static DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
     feature: "accountingsubledgergrowthedition",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DpeToRecipeTranslateAbstractMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6383,6 +6510,8 @@ pub(crate) static EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExecutionPlatformObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6452,6 +6581,8 @@ pub(crate) static EXECUTION_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExecutionPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6518,6 +6649,8 @@ pub(crate) static EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::Typ
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpectedCashFlowGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6584,6 +6717,8 @@ pub(crate) static MAPPING_BEHAVIOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MappingBehaviorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6650,6 +6785,8 @@ pub(crate) static PAID_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PaidCashFlowGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

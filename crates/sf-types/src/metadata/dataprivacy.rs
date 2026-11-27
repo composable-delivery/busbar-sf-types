@@ -340,6 +340,8 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPrefCstmzFormDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -393,6 +395,8 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPrefCstmzFormItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -478,6 +482,8 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR: crate::descripto
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPrefCstmzFormItemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -505,6 +511,8 @@ pub(crate) static CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPrefFormAllowedDmn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -547,6 +555,8 @@ pub(crate) static CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPrefFormCmpntAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -664,6 +674,8 @@ pub(crate) static CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPrefFormCmpntType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -776,6 +788,8 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPreferenceFormCmpnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -955,6 +969,8 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPreferenceFormDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1031,6 +1047,8 @@ pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPreferenceFormSect {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1100,6 +1118,8 @@ pub(crate) static CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPreferenceFormType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1246,6 +1266,8 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentPreferenceFormVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1349,6 +1371,8 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONSENT_TEMPLATE_DESCRIPTOR;
@@ -1407,6 +1431,8 @@ pub(crate) static CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentTemplateBasicFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1436,6 +1462,8 @@ pub(crate) static CONSENT_TEMPLATE_CONTACT_POINT_FILTER_DESCRIPTOR:
             &CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR,
         )),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConsentTemplateContactPointFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1478,6 +1506,8 @@ pub(crate) static CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentTemplateFilterGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1541,6 +1571,8 @@ pub(crate) static CONSENT_TEMPLATE_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentTemplateFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1579,6 +1611,8 @@ pub(crate) static CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConsentTemplateObjectFieldFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1660,6 +1694,8 @@ pub(crate) static CONSENT_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentTemplateType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1729,6 +1765,8 @@ pub(crate) static CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContactPointEntityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1818,6 +1856,8 @@ pub(crate) static CONTACT_POINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContactPointType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTACT_POINT_TYPE_DESCRIPTOR;
@@ -1887,6 +1927,8 @@ pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DsarPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DSAR_POLICY_DESCRIPTOR;
@@ -1964,6 +2006,8 @@ pub(crate) static FORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FormInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORM_INPUT_TYPE_DESCRIPTOR;
@@ -2029,6 +2073,8 @@ pub(crate) static PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PrefCenterFormEffectiveType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2101,6 +2147,8 @@ pub(crate) static PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR: crate::descriptor:
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PrefCenterFormEffectiveUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2178,6 +2226,8 @@ pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PrivacyOrgConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRIVACY_ORG_CONFIG_DESCRIPTOR;
@@ -2249,6 +2299,8 @@ pub(crate) static PRIVACY_ORG_CONFIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PrivacyOrgConfigType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2337,6 +2389,8 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SensitiveDataRuleElmnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2435,6 +2489,8 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SensitiveDataRuleElmntGrp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2507,6 +2563,8 @@ pub(crate) static UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UnsubscribeActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2576,6 +2634,8 @@ pub(crate) static UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UnsubscribeInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

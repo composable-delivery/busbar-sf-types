@@ -62,6 +62,8 @@ pub(crate) static ECLAIR_GEO_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("EclairGeoData"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EclairGeoData {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ECLAIR_GEO_DATA_DESCRIPTOR;
@@ -217,6 +219,8 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EclairMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ECLAIR_MAP_DESCRIPTOR;

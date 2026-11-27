@@ -65,6 +65,8 @@ pub(crate) static ENABLEMENT_AGGREGATION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "enablement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementAggregationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -178,6 +180,8 @@ pub(crate) static ENABLEMENT_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::Type
         feature: "enablement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -270,6 +274,8 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("EnablementMeasureDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementMeasureDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -334,6 +340,8 @@ pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementMeasureFilterDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -396,6 +404,8 @@ pub(crate) static ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementMeasureRelatedObjectDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -515,6 +525,8 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementMeasureSourceObjectDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -652,6 +664,8 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("EnablementProgramDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementProgramDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -720,6 +734,8 @@ pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementProgramSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -850,6 +866,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementProgramTask {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -892,6 +910,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_CMS_CONTENT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementProgramTaskCmsContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -919,6 +939,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_CUSTOM_CONTENT_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementProgramTaskCustomContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -999,6 +1021,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementProgramTaskExercise {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1039,6 +1063,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXTERNAL_CONTENT_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementProgramTaskExternalContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1108,6 +1134,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementProgramTaskFeedbackContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1221,6 +1249,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementProgramTaskMilestone {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1264,6 +1294,8 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for EnablementProgramTaskMilestoneMeasure {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1333,6 +1365,8 @@ pub(crate) static ENBL_COMPOSITE_MILESTONE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "enablement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnblCompositeMilestoneType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1399,6 +1433,8 @@ pub(crate) static ENBL_PROGRAM_MEASURE_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "enablement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnblProgramMeasureStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1476,6 +1512,8 @@ pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("EnblProgramTaskSubCategory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnblProgramTaskSubCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1611,6 +1649,8 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("LearningItemType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LearningItemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LEARNING_ITEM_TYPE_DESCRIPTOR;
@@ -1679,6 +1719,8 @@ pub(crate) static PROGRAM_EXT_CONTENT_DEF_PROVIDER_DESCRIPTOR: crate::descriptor
         feature: "enablement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProgramExtContentDefProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1745,6 +1787,8 @@ pub(crate) static PROGRAM_TASK_DEF_CATEGORY_DESCRIPTOR: crate::descriptor::TypeD
         feature: "enablement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProgramTaskDefCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

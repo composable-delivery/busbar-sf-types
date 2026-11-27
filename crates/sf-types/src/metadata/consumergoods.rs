@@ -73,6 +73,8 @@ pub(crate) static ACTUALS_CALCULATION_MODE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "consumergoods",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActualsCalculationMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -160,7 +162,7 @@ pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
     crate::descriptor::TypeDescriptor {
         rust_name: "SalesAgreementSettings",
         salesforce_name: Some("SalesAgreementSettings"),
-        kind: crate::descriptor::TypeKind::Settings,
+        kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::consumergoods",
         feature: "consumergoods",
         bases: &[crate::descriptor::TypeRef::new(
@@ -286,6 +288,8 @@ pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("SalesAgreementSettings"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SalesAgreementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -296,8 +300,4 @@ impl crate::component::MetadataType for SalesAgreementSettings {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
-}
-impl crate::traits::JsonSerializable for SalesAgreementSettings {}
-impl crate::traits::SettingsType for SalesAgreementSettings {
-    const SCRATCH_DEF_KEY: &'static str = "salesAgreementSettings";
 }

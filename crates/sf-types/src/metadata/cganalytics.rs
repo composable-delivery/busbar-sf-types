@@ -73,6 +73,8 @@ pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDatasetDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -275,6 +277,8 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("DiscoveryAIModel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryAIModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_AI_MODEL_DESCRIPTOR;
@@ -351,6 +355,8 @@ pub(crate) static DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryAIModelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -426,6 +432,8 @@ pub(crate) static DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryAlgorithmType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -466,6 +474,8 @@ pub(crate) static DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DiscoveryCustomPrescribableFieldDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -586,6 +596,8 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryDeployedModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -680,6 +692,8 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryFieldMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_FIELD_MAP_DESCRIPTOR;
@@ -745,6 +759,8 @@ pub(crate) static DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryFieldMapSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -814,6 +830,8 @@ pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_FILTER_DESCRIPTOR;
@@ -888,6 +906,8 @@ pub(crate) static DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryFilterFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1009,6 +1029,8 @@ pub(crate) static DISCOVERY_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1051,6 +1073,8 @@ pub(crate) static DISCOVERY_FILTER_VALUE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryFilterValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1117,6 +1141,8 @@ pub(crate) static DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryFilterValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1273,6 +1299,8 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("DiscoveryGoal"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryGoal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_GOAL_DESCRIPTOR;
@@ -1346,6 +1374,8 @@ pub(crate) static DISCOVERY_GOAL_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryGoalOutcome {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1418,6 +1448,8 @@ pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryModelCard {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_MODEL_CARD_DESCRIPTOR;
@@ -1513,6 +1545,8 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryModelField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1582,6 +1616,8 @@ pub(crate) static DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryModelFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1648,6 +1684,8 @@ pub(crate) static DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryModelRuntimeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1714,6 +1752,8 @@ pub(crate) static DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryModelSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1778,6 +1818,8 @@ pub(crate) static DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryModelTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1847,6 +1889,8 @@ pub(crate) static DISCOVERY_OUTCOME_GOAL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryOutcomeGoal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1924,6 +1968,8 @@ pub(crate) static DISCOVERY_PREDICTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryPredictionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1966,6 +2012,8 @@ pub(crate) static DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryPrescribableField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2032,6 +2080,8 @@ pub(crate) static DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryPushbackType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2180,6 +2230,8 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("DiscoveryStory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryStory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_STORY_DESCRIPTOR;
@@ -2284,6 +2336,8 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DiscoveryStoryOutcome {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

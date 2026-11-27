@@ -45,6 +45,8 @@ pub(crate) static ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("AssociationEngine"),
     };
 impl crate::descriptor::Described for AssociationEngineSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,6 +61,7 @@ impl crate::component::MetadataType for AssociationEngineSettings {
 impl crate::traits::JsonSerializable for AssociationEngineSettings {}
 impl crate::traits::SettingsType for AssociationEngineSettings {
     const SCRATCH_DEF_KEY: &'static str = "associationEngineSettings";
+    const MEMBER_NAME: &'static str = "AssociationEngine";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -121,6 +124,8 @@ pub(crate) static ASSOCIATION_EVENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssociationEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -190,6 +195,8 @@ pub(crate) static ASSOCIATION_STATUS_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssociationStatusType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -253,6 +260,8 @@ pub(crate) static ASSOCIATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssociationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASSOCIATION_TYPE_DESCRIPTOR;
@@ -301,6 +310,8 @@ pub(crate) static BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("BranchManagement"),
     };
 impl crate::descriptor::Described for BranchManagementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -315,6 +326,7 @@ impl crate::component::MetadataType for BranchManagementSettings {
 impl crate::traits::JsonSerializable for BranchManagementSettings {}
 impl crate::traits::SettingsType for BranchManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "branchManagementSettings";
+    const MEMBER_NAME: &'static str = "BranchManagement";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -424,6 +436,8 @@ pub(crate) static DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("DocumentType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOCUMENT_TYPE_DESCRIPTOR;
@@ -495,6 +509,8 @@ pub(crate) static ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Icon"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Icon {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ICON_DESCRIPTOR;
@@ -589,6 +605,8 @@ pub(crate) static ICON_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IconUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ICON_USAGE_TYPE_DESCRIPTOR;
@@ -637,6 +655,8 @@ pub(crate) static INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesContext"),
     };
 impl crate::descriptor::Described for IndustriesContextSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -651,6 +671,7 @@ impl crate::component::MetadataType for IndustriesContextSettings {
 impl crate::traits::JsonSerializable for IndustriesContextSettings {}
 impl crate::traits::SettingsType for IndustriesContextSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesContextSettings";
+    const MEMBER_NAME: &'static str = "IndustriesContext";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -696,6 +717,8 @@ pub(crate) static INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesEventOrch"),
     };
 impl crate::descriptor::Described for IndustriesEventOrchSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -710,6 +733,7 @@ impl crate::component::MetadataType for IndustriesEventOrchSettings {
 impl crate::traits::JsonSerializable for IndustriesEventOrchSettings {}
 impl crate::traits::SettingsType for IndustriesEventOrchSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesEventOrchSettings";
+    const MEMBER_NAME: &'static str = "IndustriesEventOrch";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -751,6 +775,8 @@ pub(crate) static INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("IndustriesMfgSampleManagement"),
 };
 impl crate::descriptor::Described for IndustriesMfgSampleManagementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -765,6 +791,7 @@ impl crate::component::MetadataType for IndustriesMfgSampleManagementSettings {
 impl crate::traits::JsonSerializable for IndustriesMfgSampleManagementSettings {}
 impl crate::traits::SettingsType for IndustriesMfgSampleManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesMfgSampleManagementSettings";
+    const MEMBER_NAME: &'static str = "IndustriesMfgSampleManagement";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -810,6 +837,8 @@ pub(crate) static INTEREST_TAGGING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("InterestTagging"),
     };
 impl crate::descriptor::Described for InterestTaggingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -824,6 +853,7 @@ impl crate::component::MetadataType for InterestTaggingSettings {
 impl crate::traits::JsonSerializable for InterestTaggingSettings {}
 impl crate::traits::SettingsType for InterestTaggingSettings {
     const SCRATCH_DEF_KEY: &'static str = "interestTaggingSettings";
+    const MEMBER_NAME: &'static str = "InterestTagging";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -902,6 +932,8 @@ pub(crate) static PARTICIPANT_ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("ParticipantRole"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ParticipantRole {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PARTICIPANT_ROLE_DESCRIPTOR;
@@ -976,6 +1008,8 @@ pub(crate) static PARTICIPANT_ROLE_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::T
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ParticipantRoleAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1136,6 +1170,8 @@ pub(crate) static RELATED_RECORD_ASSOC_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("RelatedRecordAssocCriteria"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedRecordAssocCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1184,6 +1220,8 @@ pub(crate) static RELATIONSHIP_GRAPH_DEF_VERSION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelationshipGraphDefVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1261,6 +1299,8 @@ pub(crate) static RELATIONSHIP_GRAPH_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("RelationshipGraphDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelationshipGraphDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1349,6 +1389,8 @@ pub(crate) static TIMELINE_OBJECT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("TimelineObjectDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TimelineObjectDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

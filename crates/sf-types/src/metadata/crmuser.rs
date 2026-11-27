@@ -381,6 +381,8 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("HighVelocitySales"),
     };
 impl crate::descriptor::Described for HighVelocitySalesSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -395,6 +397,7 @@ impl crate::component::MetadataType for HighVelocitySalesSettings {
 impl crate::traits::JsonSerializable for HighVelocitySalesSettings {}
 impl crate::traits::SettingsType for HighVelocitySalesSettings {
     const SCRATCH_DEF_KEY: &'static str = "highVelocitySalesSettings";
+    const MEMBER_NAME: &'static str = "HighVelocitySales";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -457,6 +460,8 @@ pub(crate) static SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("SalesWorkQueue"),
     };
 impl crate::descriptor::Described for SalesWorkQueueSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -471,4 +476,5 @@ impl crate::component::MetadataType for SalesWorkQueueSettings {
 impl crate::traits::JsonSerializable for SalesWorkQueueSettings {}
 impl crate::traits::SettingsType for SalesWorkQueueSettings {
     const SCRATCH_DEF_KEY: &'static str = "salesWorkQueueSettings";
+    const MEMBER_NAME: &'static str = "SalesWorkQueue";
 }

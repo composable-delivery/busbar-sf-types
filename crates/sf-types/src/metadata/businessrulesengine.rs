@@ -73,6 +73,8 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("ExpressionSetObjectAlias"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetObjectAlias {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -151,6 +153,8 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetObjectAliasField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -217,6 +221,8 @@ pub(crate) static EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "businessrulesengine",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetObjectDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

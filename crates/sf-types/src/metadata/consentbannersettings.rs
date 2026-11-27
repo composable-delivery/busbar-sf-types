@@ -171,6 +171,8 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionableListDatasetColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -398,6 +400,8 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: Some("ActionableListDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionableListDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -479,6 +483,8 @@ pub(crate) static ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionableListKPIAggType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -545,6 +551,8 @@ pub(crate) static ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionableListKPIStType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -587,6 +595,8 @@ pub(crate) static ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionableListMemberStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -668,6 +678,8 @@ pub(crate) static ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionableListSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -738,6 +750,8 @@ pub(crate) static ACTIONABLE_LIST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionableListType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIONABLE_LIST_TYPE_DESCRIPTOR;
@@ -855,6 +869,8 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: Some("ActnblListKeyPrfmIndDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActnblListKeyPrfmIndDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -930,6 +946,8 @@ pub(crate) static DATASET_COLUMN_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DatasetColumnDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1026,6 +1044,8 @@ pub(crate) static DATATABLE_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DatatableDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATATABLE_DATA_TYPE_DESCRIPTOR;

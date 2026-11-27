@@ -62,6 +62,8 @@ pub(crate) static COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "servicemanagementcollaboration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CollabAppObjCollabAppType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -128,6 +130,8 @@ pub(crate) static COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR: crate::descripto
         feature: "servicemanagementcollaboration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CollabAppObjTargetApplication {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -214,6 +218,8 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SrvcMgmtCollabAppFldDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -319,6 +325,8 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SrvcMgmtCollabAppObjDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

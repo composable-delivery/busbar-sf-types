@@ -285,6 +285,8 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesPricing"),
     };
 impl crate::descriptor::Described for IndustriesPricingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -299,6 +301,7 @@ impl crate::component::MetadataType for IndustriesPricingSettings {
 impl crate::traits::JsonSerializable for IndustriesPricingSettings {}
 impl crate::traits::SettingsType for IndustriesPricingSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesPricingSettings";
+    const MEMBER_NAME: &'static str = "IndustriesPricing";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -361,6 +364,8 @@ pub(crate) static INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsPlcyCoverageSpecConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

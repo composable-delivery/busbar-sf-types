@@ -126,6 +126,8 @@ pub(crate) static DEPLOY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_OPTIONS_DESCRIPTOR;
@@ -206,6 +208,8 @@ pub(crate) static TEST_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "deploy",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TestLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TEST_LEVEL_DESCRIPTOR;

@@ -55,6 +55,8 @@ pub(crate) static COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ComputeApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPUTE_APP_DESCRIPTOR;
@@ -119,6 +121,8 @@ pub(crate) static PLATFORM_COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformComputeApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLATFORM_COMPUTE_APP_DESCRIPTOR;

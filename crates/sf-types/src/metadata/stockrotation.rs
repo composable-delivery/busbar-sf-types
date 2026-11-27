@@ -45,6 +45,8 @@ pub(crate) static STOCK_ROTATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("StockRotation"),
     };
 impl crate::descriptor::Described for StockRotationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,4 +61,5 @@ impl crate::component::MetadataType for StockRotationSettings {
 impl crate::traits::JsonSerializable for StockRotationSettings {}
 impl crate::traits::SettingsType for StockRotationSettings {
     const SCRATCH_DEF_KEY: &'static str = "stockRotationSettings";
+    const MEMBER_NAME: &'static str = "StockRotation";
 }

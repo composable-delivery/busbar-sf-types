@@ -23,6 +23,8 @@ pub(crate) static OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSpvsrConfigAIAgent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -89,6 +91,8 @@ pub(crate) static OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR: crate::descriptor
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSuperSkillVisibilityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -178,6 +182,8 @@ pub(crate) static OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR: crate::descriptor::Typ
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorActionName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -271,6 +277,8 @@ pub(crate) static OMNI_SUPERVISOR_ACTION_TAB_DESCRIPTOR: crate::descriptor::Type
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorActionTab {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -430,6 +438,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: Some("OmniSupervisorConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -502,6 +512,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfigAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -529,6 +541,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfigGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -556,6 +570,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfigProfile {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -583,6 +599,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfigQueue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -610,6 +628,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfigSkill {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -661,6 +681,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfigTab {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -688,6 +710,8 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorConfigUser {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -789,6 +813,8 @@ pub(crate) static OMNI_SUPERVISOR_TAB_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniSupervisorTabType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -838,6 +864,8 @@ pub(crate) static TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("TmshtLaborCostOptimAi"),
     };
 impl crate::descriptor::Described for TmshtLaborCostOptimAiSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -852,4 +880,5 @@ impl crate::component::MetadataType for TmshtLaborCostOptimAiSettings {
 impl crate::traits::JsonSerializable for TmshtLaborCostOptimAiSettings {}
 impl crate::traits::SettingsType for TmshtLaborCostOptimAiSettings {
     const SCRATCH_DEF_KEY: &'static str = "tmshtLaborCostOptimAiSettings";
+    const MEMBER_NAME: &'static str = "TmshtLaborCostOptimAi";
 }

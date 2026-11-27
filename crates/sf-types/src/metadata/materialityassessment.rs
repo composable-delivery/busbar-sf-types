@@ -51,6 +51,8 @@ pub(crate) static BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("BldgEnrgyIntensityCnfg"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BldgEnrgyIntensityCnfg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -124,6 +126,8 @@ pub(crate) static BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BuildingEnergyIntensityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -247,6 +251,8 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("FuelType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FuelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FUEL_TYPE_DESCRIPTOR;
@@ -338,6 +344,8 @@ pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("FuelTypeSustnUom"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FuelTypeSustnUom {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FUEL_TYPE_SUSTN_UOM_DESCRIPTOR;
@@ -409,6 +417,8 @@ pub(crate) static STATIONARY_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StationaryAssetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -464,6 +474,8 @@ pub(crate) static STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("StnryAssetEnvSrcCnfg"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for StnryAssetEnvSrcCnfg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -620,6 +632,8 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("SustainabilityUom"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SustainabilityUom {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUSTAINABILITY_UOM_DESCRIPTOR;
@@ -751,6 +765,8 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("SustnUomConversion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SustnUomConversion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUSTN_UOM_CONVERSION_DESCRIPTOR;
@@ -828,6 +844,8 @@ pub(crate) static UNIT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UnitType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UNIT_TYPE_DESCRIPTOR;
@@ -882,6 +900,8 @@ pub(crate) static VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: Some("VehicleAssetEmssnSrcCnfg"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for VehicleAssetEmssnSrcCnfg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -954,6 +974,8 @@ pub(crate) static VEHICLE_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VehicleAssetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VEHICLE_ASSET_TYPE_DESCRIPTOR;

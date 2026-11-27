@@ -77,6 +77,8 @@ pub(crate) static BRANDING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("BrandingSet"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BrandingSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BRANDING_SET_DESCRIPTOR;
@@ -128,6 +130,8 @@ pub(crate) static BRANDING_SET_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BrandingSetProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -168,6 +172,8 @@ pub(crate) static CHATTER_ANSWERS_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ChatterAnswersReputationLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -422,6 +428,8 @@ pub(crate) static COMMUNITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Community"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Community {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMMUNITY_DESCRIPTOR;
@@ -1114,6 +1122,8 @@ pub(crate) static CUSTOM_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("CustomSite"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomSite {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_SITE_DESCRIPTOR;
@@ -1185,6 +1195,8 @@ pub(crate) static EXPERIENCE_CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: Some("ExperienceContainer"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExperienceContainer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPERIENCE_CONTAINER_DESCRIPTOR;
@@ -1283,6 +1295,8 @@ pub(crate) static EXPERIENCE_CONTAINER_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "experience",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExperienceContainerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1353,6 +1367,8 @@ pub(crate) static EXPERIENCE_PROPERTY_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        registry_type_name: Some("ExperiencePropertyTypeBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExperiencePropertyTypeBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1406,6 +1422,8 @@ pub(crate) static EXPERIENCE_PROPERTY_TYPE_BUNDLE_RESOURCE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExperiencePropertyTypeBundleResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1446,6 +1464,8 @@ pub(crate) static IDEA_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IdeaReputationLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1746,6 +1766,8 @@ pub(crate) static NETWORK_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("NetworkBranding"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkBranding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NETWORK_BRANDING_DESCRIPTOR;
@@ -1798,6 +1820,8 @@ pub(crate) static REPUTATION_LEVELS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReputationLevels {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPUTATION_LEVELS_DESCRIPTOR;
@@ -1870,6 +1894,8 @@ pub(crate) static SITE_CLICKJACK_PROTECTION_LEVEL_DESCRIPTOR: crate::descriptor:
         feature: "experience",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SiteClickjackProtectionLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1936,6 +1962,8 @@ pub(crate) static SITE_DOT_COM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("SiteDotCom"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SiteDotCom {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SITE_DOT_COM_DESCRIPTOR;
@@ -1973,6 +2001,8 @@ pub(crate) static SITE_IFRAME_WHITE_LIST_URL_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SiteIframeWhiteListUrl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2039,6 +2069,8 @@ pub(crate) static SITE_REDIRECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "experience",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SiteRedirect {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SITE_REDIRECT_DESCRIPTOR;
@@ -2123,6 +2155,8 @@ pub(crate) static SITE_REDIRECT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SiteRedirectMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2180,6 +2214,8 @@ pub(crate) static SITE_WEB_ADDRESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SiteWebAddress {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SITE_WEB_ADDRESS_DESCRIPTOR;

@@ -82,6 +82,8 @@ pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("CustomFeedFilter"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomFeedFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_FEED_FILTER_DESCRIPTOR;
@@ -149,6 +151,8 @@ pub(crate) static FEED_FILTER_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedFilterCriterion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -215,6 +219,8 @@ pub(crate) static FEED_ITEM_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "feed",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedItemVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_ITEM_VISIBILITY_DESCRIPTOR;
@@ -300,6 +306,8 @@ pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("PostTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PostTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &POST_TEMPLATE_DESCRIPTOR;

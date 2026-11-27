@@ -78,6 +78,8 @@ pub(crate) static CUSTOM_FIELD_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomFieldDisplay {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_FIELD_DISPLAY_DESCRIPTOR;
@@ -152,6 +154,8 @@ pub(crate) static CUSTOM_FIELD_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "b2ccommercegmv",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomFieldDisplayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -649,6 +653,8 @@ pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("WebStoreTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WebStoreTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_STORE_TEMPLATE_DESCRIPTOR;

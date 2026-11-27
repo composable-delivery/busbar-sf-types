@@ -131,6 +131,8 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AnalyticsCloudComponentLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -234,6 +236,8 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Container {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTAINER_DESCRIPTOR;
@@ -283,6 +287,8 @@ pub(crate) static CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomConsoleComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -448,6 +454,8 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_LAYOUT_DESCRIPTOR;
@@ -503,6 +511,8 @@ pub(crate) static FEED_LAYOUT_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedLayoutComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -600,6 +610,8 @@ pub(crate) static FEED_LAYOUT_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "layouts",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedLayoutComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -662,6 +674,8 @@ pub(crate) static FEED_LAYOUT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedLayoutFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_LAYOUT_FILTER_DESCRIPTOR;
@@ -730,6 +744,8 @@ pub(crate) static FEED_LAYOUT_FILTER_POSITION_DESCRIPTOR: crate::descriptor::Typ
         feature: "layouts",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedLayoutFilterPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -799,6 +815,8 @@ pub(crate) static FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "layouts",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeedLayoutFilterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1164,6 +1182,8 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Layout"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Layout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_DESCRIPTOR;
@@ -1211,6 +1231,8 @@ pub(crate) static LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LayoutColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_COLUMN_DESCRIPTOR;
@@ -1276,6 +1298,8 @@ pub(crate) static LAYOUT_HEADER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "layouts",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LayoutHeader {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_HEADER_DESCRIPTOR;
@@ -1484,6 +1508,8 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_ITEM_DESCRIPTOR;
@@ -1584,6 +1610,8 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LayoutSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_SECTION_DESCRIPTOR;
@@ -1625,6 +1653,8 @@ pub(crate) static MINI_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MiniLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MINI_LAYOUT_DESCRIPTOR;
@@ -1653,6 +1683,8 @@ pub(crate) static PRIMARY_TAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDesc
                 &CONTAINER_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PrimaryTabComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1682,6 +1714,8 @@ pub(crate) static RELATED_CONTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 &RELATED_CONTENT_ITEM_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_CONTENT_DESCRIPTOR;
@@ -1710,6 +1744,8 @@ pub(crate) static RELATED_CONTENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 &LAYOUT_ITEM_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedContentItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_CONTENT_ITEM_DESCRIPTOR;
@@ -1751,6 +1787,8 @@ pub(crate) static RELATED_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_LIST_DESCRIPTOR;
@@ -1852,6 +1890,8 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RelatedListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_LIST_ITEM_DESCRIPTOR;
@@ -1988,6 +2028,8 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportChartComponentLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2057,6 +2099,8 @@ pub(crate) static REPORT_CHART_COMPONENT_SIZE_DESCRIPTOR: crate::descriptor::Typ
         feature: "layouts",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportChartComponentSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2217,6 +2261,8 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SidebarComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SIDEBAR_COMPONENT_DESCRIPTOR;
@@ -2245,6 +2291,8 @@ pub(crate) static SUBTAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 &CONTAINER_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubtabComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUBTAB_COMPONENTS_DESCRIPTOR;
@@ -2334,6 +2382,8 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SummaryLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUMMARY_LAYOUT_DESCRIPTOR;
@@ -2416,6 +2466,8 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SummaryLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUMMARY_LAYOUT_ITEM_DESCRIPTOR;
@@ -2516,6 +2568,8 @@ pub(crate) static SUMMARY_LAYOUT_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "layouts",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SummaryLayoutStyle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUMMARY_LAYOUT_STYLE_DESCRIPTOR;

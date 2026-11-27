@@ -120,6 +120,8 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("FieldServiceMobileExtension"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldServiceMobileExtension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -119,6 +119,8 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Bundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BUNDLE_DESCRIPTOR;
@@ -160,6 +162,8 @@ pub(crate) static BUNDLE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BundleCreateOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -231,6 +235,8 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BundleInstallOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -269,6 +275,8 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BundleInstallOptionsPolling {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -329,6 +337,8 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BundleUninstallOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -367,6 +377,8 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BundleUninstallOptionsPolling {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -506,6 +518,8 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BundleVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BUNDLE_VERSION_DESCRIPTOR;
@@ -622,6 +636,8 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BundleVersionCreateOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -660,6 +676,8 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_POLLING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Untyped,
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for BundleVersionCreateOptionsPolling {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -721,6 +739,8 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PkgBundleVerUninstallReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -823,6 +843,8 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PkgBundleVerUninstallReqResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -865,6 +887,8 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PkgBundleVersionInstallReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -959,6 +983,8 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PkgBundleVersionInstallReqResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

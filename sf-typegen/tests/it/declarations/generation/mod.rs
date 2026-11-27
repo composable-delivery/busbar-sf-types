@@ -22,6 +22,7 @@ mod references;
 mod registry_documents;
 mod required_enums;
 mod requirement_categories;
+mod settings_types;
 mod stability;
 mod uncategorized;
 mod writes;

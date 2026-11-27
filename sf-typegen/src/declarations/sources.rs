@@ -309,7 +309,18 @@ impl DeclarationSources {
     }
 
     /// The same set, with the metadata registry of Salesforce's source-deploy-retrieve library,
-    /// whose child types make document types of the generated crate.
+    /// which decides which components are settings types, gives each descriptor its registry
+    /// type, and whose child types make document types of the generated crate.
+    ///
+    /// The registry lists every type of org settings under its one type `Settings`. A metadata
+    /// component whose name ends in `Settings` is a [`TypeKind::Settings`](super::TypeKind::Settings)
+    /// type unless the registry lists a type of that name, top-level or child: such a type,
+    /// like `IndustriesManufacturingSettings`, has a directory and a suffix of its own and is a
+    /// [`TypeKind::MetadataComponent`](super::TypeKind::MetadataComponent). Each
+    /// [`TypeDescriptor::registry_type_name`](super::TypeDescriptor::registry_type_name) is
+    /// the registry type the components of the type are deployed under, when the registry
+    /// lists it. Without a registry every component whose name ends in `Settings` is a settings
+    /// type and no descriptor has a registry type.
     ///
     /// In the source format a child type of a registry type is a file of its own: each
     /// `CustomFieldTranslation` of a `CustomObjectTranslation` is a `*.fieldTranslation-meta.xml`

@@ -77,6 +77,8 @@ pub(crate) static EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("EinsteinAssistant"),
     };
 impl crate::descriptor::Described for EinsteinAssistantSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -91,4 +93,5 @@ impl crate::component::MetadataType for EinsteinAssistantSettings {
 impl crate::traits::JsonSerializable for EinsteinAssistantSettings {}
 impl crate::traits::SettingsType for EinsteinAssistantSettings {
     const SCRATCH_DEF_KEY: &'static str = "einsteinAssistantSettings";
+    const MEMBER_NAME: &'static str = "EinsteinAssistant";
 }

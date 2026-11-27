@@ -24,12 +24,16 @@ pub struct TypeDescriptor {
     pub(crate) feature: &'static str,
     pub(crate) bases: &'static [TypeRef],
     pub(crate) fields: &'static [FieldDescriptor],
+    pub(crate) registry_type_name: Option<&'static str>,
+    pub(crate) settings_member: Option<&'static str>,
 }
 
 /// Builds a descriptor in a `const` or `static`.
 ///
 /// [`new`](Self::new) takes the facts every type has; [`bases`](Self::bases) and
-/// [`fields`](Self::fields) start empty and have a `with_` each.
+/// [`fields`](Self::fields) start empty,
+/// [`registry_type_name`](Self::registry_type_name) and
+/// [`settings_member`](Self::settings_member) start as `None`, and each has a `with_`.
 ///
 /// # Examples
 ///
@@ -86,6 +90,8 @@ impl TypeDescriptor {
             feature,
             bases: &[],
             fields: &[],
+            registry_type_name: None,
+            settings_member: None,
         }
     }
 
@@ -99,6 +105,24 @@ impl TypeDescriptor {
     #[must_use]
     pub const fn with_fields(self, fields: &'static [FieldDescriptor]) -> Self {
         Self { fields, ..self }
+    }
+
+    /// Sets [`registry_type_name`](Self::registry_type_name) to `name`.
+    #[must_use]
+    pub const fn with_registry_type_name(self, name: &'static str) -> Self {
+        Self {
+            registry_type_name: Some(name),
+            ..self
+        }
+    }
+
+    /// Sets [`settings_member`](Self::settings_member) to `member`.
+    #[must_use]
+    pub const fn with_settings_member(self, member: &'static str) -> Self {
+        Self {
+            settings_member: Some(member),
+            ..self
+        }
     }
 }
 
@@ -164,6 +188,50 @@ impl TypeDescriptor {
         self.fields
     }
 
+    /// Returns the name of the type of the source-deploy-retrieve registry that components of
+    /// this type are deployed under, which is the type a `package.xml` names for them.
+    ///
+    /// | Type | Name |
+    /// |---|---|
+    /// | a [`TypeKind::Settings`] type, such as `SecuritySettings` | `Settings` |
+    /// | a [`TypeKind::MetadataComponent`] the registry lists, such as `ApexClass` or `IndustriesManufacturingSettings` | the type's own [`salesforce_name`](Self::salesforce_name) |
+    /// | a type that reads the document of a child type, such as the type of `CustomFieldTranslation` | the child type's name |
+    /// | any other type | `None` |
+    ///
+    /// The name is data the generator wrote from the registry, so it is the same whether or
+    /// not the Cargo feature `registry` is enabled. With that feature, the function
+    /// `registry::type_of` returns the registry's entry of this name, which has the directory
+    /// and the file suffix.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # #[cfg(feature = "settings")] {
+    /// use busbar_sf_types::descriptor::Described;
+    /// use busbar_sf_types::settings::org_settings::SecuritySettings;
+    ///
+    /// let security = SecuritySettings::DESCRIPTOR;
+    /// assert_eq!(security.registry_type_name(), Some("Settings"));
+    /// assert_eq!(security.settings_member(), Some("Security"));
+    /// # }
+    /// ```
+    #[must_use]
+    pub const fn registry_type_name(&self) -> Option<&'static str> {
+        self.registry_type_name
+    }
+
+    /// Returns the name of the one component of a [`TypeKind::Settings`] type, such as
+    /// `Security` for `SecuritySettings`; `None` for a type of another kind.
+    ///
+    /// It is the member a `package.xml` lists under the type `Settings` and the name of the
+    /// component's file, `settings/Security.settings`. The root element of that file is this
+    /// name followed by `Settings`, which is the type's
+    /// [`salesforce_name`](Self::salesforce_name).
+    #[must_use]
+    pub const fn settings_member(&self) -> Option<&'static str> {
+        self.settings_member
+    }
+
     /// Returns the field whose name on the wire (in JSON and in Metadata API XML) is
     /// `wire_name`, such as `fullName`.
     #[must_use]
@@ -198,9 +266,11 @@ impl TypeDescriptor {
 
 /// What kind of Salesforce type a generated type is.
 ///
-/// The generator decides the kind from the TypeScript declarations: a struct is a metadata
-/// component when its chain of bases reaches the declaration named `Metadata`, unless the
-/// generator's list of abstract metadata bases names it.
+/// The generator decides the kind from the TypeScript declarations and the source-deploy-retrieve
+/// registry: a struct is a metadata component when its chain of bases reaches the declaration
+/// named `Metadata`, unless the generator's list of abstract metadata bases names it, and a
+/// metadata component is a [`Settings`](Self::Settings) type when its name ends in `Settings`
+/// and the registry lists no type of that name.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
@@ -219,8 +289,14 @@ pub enum TypeKind {
     /// [`extends`](TypeDescriptor::extends) is true for it.
     MetadataComponent,
     /// A Metadata API component that holds one area of org settings, such as
-    /// `SecuritySettings`: a metadata component whose name ends in `Settings`, extended or
-    /// not.
+    /// `SecuritySettings`: a metadata component whose name ends in `Settings` and that the
+    /// registry lists only under its type `Settings`, extended or not. An org has one
+    /// component of the type, named by
+    /// [`settings_member`](TypeDescriptor::settings_member).
+    ///
+    /// A type whose name ends in `Settings` and that the registry lists by that name, such as
+    /// `IndustriesManufacturingSettings` or `LeadConvertSettings`, has a directory and a file
+    /// suffix of its own and is a [`MetadataComponent`](Self::MetadataComponent).
     Settings,
     /// An abstract base: a type Salesforce declares only so that other metadata types can
     /// extend it, such as `Metadata`, `MetadataWithContent`, `RoleOrTerritory` or

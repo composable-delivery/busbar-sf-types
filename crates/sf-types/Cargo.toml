@@ -84,6 +84,10 @@ name = "registry_full"
 required-features = ["full", "registry"]
 
 [[test]]
+name = "settings_types"
+required-features = ["full", "dyn-component", "registry"]
+
+[[test]]
 name = "undeclared_elements"
 required-features = ["full"]
 
@@ -388,7 +392,7 @@ revsubscriptionmanagement = ["common"]
 salesaccountmanagement = ["common"]
 salesforcepricing = ["advanceddecisiontable", "common"]
 scheduling = ["common"]
-scratch-org-settings = ["accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "assetconnectedservices", "associationengine", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2cloyaltymanagementplus", "billingadvanced", "brandkit", "brokerage", "caseclassification", "channelpartnerinventory", "chatbot", "chatteranswers", "claimmgmtfoundation", "commercerlmsubscription", "common", "commsb2cserviceconsole", "commscloud", "consumergoods", "crmuser", "dealintelligence", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "einsteinassistant", "embeddedaiformfg", "emergencymanagement", "eventlogfile", "fleetmanagement", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalpromotionsmgmtbasic", "industriesfieldservice", "industriesmanufacturing", "insurancebrokerage", "inventoryallocation", "inventoryreplenishment", "licensingsettings", "mediaanalytics", "mediacloud", "mfgserviceconsole", "multichannelnotificationsfeature", "nftcloudentities", "rebateandaccrualmgmtadvncd", "referralmarketing", "revsubscriptionmanagement", "salesaccountmanagement", "serviceworkforcemanagement", "settings", "stockrotation"]
+scratch-org-settings = ["accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "assetconnectedservices", "associationengine", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2cloyaltymanagementplus", "billingadvanced", "brandkit", "brokerage", "caseclassification", "channelpartnerinventory", "chatbot", "chatteranswers", "claimmgmtfoundation", "commercerlmsubscription", "common", "commsb2cserviceconsole", "commscloud", "crmuser", "dealintelligence", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "einsteinassistant", "emergencymanagement", "eventlogfile", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalpromotionsmgmtbasic", "industriesfieldservice", "industriesmanufacturing", "insurancebrokerage", "inventoryallocation", "inventoryreplenishment", "licensingsettings", "mediaanalytics", "mediacloud", "mfgserviceconsole", "multichannelnotificationsfeature", "nftcloudentities", "rebateandaccrualmgmtadvncd", "referralmarketing", "revsubscriptionmanagement", "salesaccountmanagement", "serviceworkforcemanagement", "settings", "stockrotation"]
 search = ["common", "objects"]
 securitycenter = ["common"]
 servicecatalog = ["common"]

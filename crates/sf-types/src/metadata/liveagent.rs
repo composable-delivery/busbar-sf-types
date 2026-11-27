@@ -38,6 +38,8 @@ pub(crate) static AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgentConfigAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -65,6 +67,8 @@ pub(crate) static AGENT_CONFIG_BUTTONS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgentConfigButtons {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_CONFIG_BUTTONS_DESCRIPTOR;
@@ -91,6 +95,8 @@ pub(crate) static AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgentConfigProfileAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -118,6 +124,8 @@ pub(crate) static AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgentConfigSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_CONFIG_SKILLS_DESCRIPTOR;
@@ -144,6 +152,8 @@ pub(crate) static AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgentConfigUserAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -213,6 +223,8 @@ pub(crate) static EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR: crate::descriptor::Type
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceFontSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -493,6 +505,8 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("EmbeddedServiceLiveAgent"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceLiveAgent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -566,6 +580,8 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceQuickAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -632,6 +648,8 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR: crate::descript
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceQuickActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -701,6 +719,8 @@ pub(crate) static EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR: crate::descriptor::TypeD
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmbeddedServiceScenario {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1181,6 +1201,8 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: Some("LiveChatAgentConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatAgentConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1737,6 +1759,8 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: Some("LiveChatButton"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatButton {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIVE_CHAT_BUTTON_DESCRIPTOR;
@@ -1769,6 +1793,8 @@ pub(crate) static LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatButtonDeployments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1866,6 +1892,8 @@ pub(crate) static LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR:
     feature: "liveagent",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for LiveChatButtonInviteEndPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1991,6 +2019,8 @@ pub(crate) static LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR:
     feature: "liveagent",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for LiveChatButtonInviteStartPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2063,6 +2093,8 @@ pub(crate) static LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR: crate::descriptor::T
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatButtonPresentation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2132,6 +2164,8 @@ pub(crate) static LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatButtonRoutingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2159,6 +2193,8 @@ pub(crate) static LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatButtonSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2225,6 +2261,8 @@ pub(crate) static LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatButtonType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2412,6 +2450,8 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("LiveChatDeployment"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LiveChatDeployment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIVE_CHAT_DEPLOYMENT_DESCRIPTOR;
@@ -2444,6 +2484,8 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for LiveChatDeploymentDomainWhitelist {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2471,6 +2513,8 @@ pub(crate) static SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SupervisorAgentConfigSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2540,6 +2584,8 @@ pub(crate) static SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR: crate::descriptor::
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SupervisorAgentStatusFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

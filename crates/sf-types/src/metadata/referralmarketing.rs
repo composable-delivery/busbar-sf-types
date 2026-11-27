@@ -51,6 +51,8 @@ pub(crate) static COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunicationChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -112,6 +114,8 @@ pub(crate) static REFERRAL_MARKETING_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReferralMarketingConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -167,6 +171,8 @@ pub(crate) static REFERRAL_MARKETING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("ReferralMarketing"),
     };
 impl crate::descriptor::Described for ReferralMarketingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -181,4 +187,5 @@ impl crate::component::MetadataType for ReferralMarketingSettings {
 impl crate::traits::JsonSerializable for ReferralMarketingSettings {}
 impl crate::traits::SettingsType for ReferralMarketingSettings {
     const SCRATCH_DEF_KEY: &'static str = "referralMarketingSettings";
+    const MEMBER_NAME: &'static str = "ReferralMarketing";
 }

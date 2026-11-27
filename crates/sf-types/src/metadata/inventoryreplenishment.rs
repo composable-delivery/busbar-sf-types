@@ -45,6 +45,8 @@ pub(crate) static INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("InventoryReplenishment"),
     };
 impl crate::descriptor::Described for InventoryReplenishmentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,4 +61,5 @@ impl crate::component::MetadataType for InventoryReplenishmentSettings {
 impl crate::traits::JsonSerializable for InventoryReplenishmentSettings {}
 impl crate::traits::SettingsType for InventoryReplenishmentSettings {
     const SCRATCH_DEF_KEY: &'static str = "inventoryReplenishmentSettings";
+    const MEMBER_NAME: &'static str = "InventoryReplenishment";
 }

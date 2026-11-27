@@ -61,6 +61,8 @@ pub(crate) static CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("ChannelRevMgmt"),
     };
 impl crate::descriptor::Described for ChannelRevMgmtSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -75,4 +77,5 @@ impl crate::component::MetadataType for ChannelRevMgmtSettings {
 impl crate::traits::JsonSerializable for ChannelRevMgmtSettings {}
 impl crate::traits::SettingsType for ChannelRevMgmtSettings {
     const SCRATCH_DEF_KEY: &'static str = "channelRevMgmtSettings";
+    const MEMBER_NAME: &'static str = "ChannelRevMgmt";
 }

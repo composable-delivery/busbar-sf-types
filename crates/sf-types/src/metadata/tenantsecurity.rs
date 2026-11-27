@@ -65,6 +65,8 @@ pub(crate) static PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlaybookDefVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -134,6 +136,8 @@ pub(crate) static STEP_DEF_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StepDefActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STEP_DEF_ACTION_TYPE_DESCRIPTOR;
@@ -196,6 +200,8 @@ pub(crate) static STEP_DEF_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StepDefType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STEP_DEF_TYPE_DESCRIPTOR;
@@ -265,6 +271,8 @@ pub(crate) static STEP_STANDARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StepStandardActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -320,6 +328,8 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TenantSecurityPlaybookDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -410,6 +420,8 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TenantSecurityPlaybookDefStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -500,6 +512,8 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TenantSecurityPlaybookDefVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -561,6 +575,8 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TenantSecurityStepDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -738,6 +754,8 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TenantSecurityStepDefVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

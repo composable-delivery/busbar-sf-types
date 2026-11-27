@@ -118,6 +118,8 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenOpAgentConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_OP_AGENT_CONFIG_DESCRIPTOR;
@@ -186,6 +188,8 @@ pub(crate) static GEN_OP_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "serviceplanner",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenOpFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_OP_FEATURE_DESCRIPTOR;
@@ -304,6 +308,8 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("GenOpPlanEligibilityConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenOpPlanEligibilityConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

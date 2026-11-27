@@ -86,6 +86,8 @@ pub(crate) static EMPLOYEE_DATA_SYNC_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmployeeDataSyncField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -183,6 +185,8 @@ pub(crate) static EMPLOYEE_DATA_SYNC_PROFILE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("EmployeeDataSyncProfile"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmployeeDataSyncProfile {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

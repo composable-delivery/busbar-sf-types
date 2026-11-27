@@ -60,6 +60,8 @@ pub(crate) static AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AiCoachAgentScnrDefTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -102,6 +104,8 @@ pub(crate) static BOT_BLOCK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotBlockTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -144,6 +148,8 @@ pub(crate) static BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotBlockVersionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -197,6 +203,8 @@ pub(crate) static BOT_DIALOG_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotDialogTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -239,6 +247,8 @@ pub(crate) static BOT_MESSAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotMessageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -285,6 +295,8 @@ pub(crate) static BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotQuickReplyOptionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -364,6 +376,8 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotStepTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STEP_TRANSLATION_DESCRIPTOR;
@@ -405,6 +419,8 @@ pub(crate) static BOT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -447,6 +463,8 @@ pub(crate) static BOT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_TRANSLATION_DESCRIPTOR;
@@ -547,6 +565,8 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotVariableOperationTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -589,6 +609,8 @@ pub(crate) static BOT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotVersionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -646,6 +668,8 @@ pub(crate) static CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -684,6 +708,8 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageConstantValueTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -733,6 +759,8 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationMessageDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -790,6 +818,8 @@ pub(crate) static CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomApplicationTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -832,6 +862,8 @@ pub(crate) static CUSTOM_LABEL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomLabelTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -874,6 +906,8 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_TRANSLATION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomPageWebLinkTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -916,6 +950,8 @@ pub(crate) static CUSTOM_TAB_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomTabTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -984,6 +1020,8 @@ pub(crate) static DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardComponentTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1041,6 +1079,8 @@ pub(crate) static DASHBOARD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DashboardTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1079,6 +1119,8 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DataConnectorAttributeOptTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1167,6 +1209,8 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DataConnectorAttributeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1209,6 +1253,8 @@ pub(crate) static DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorErrorTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1310,6 +1356,8 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataConnectorTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1374,6 +1422,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExplainabilityMsgTemplateFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1431,6 +1481,8 @@ pub(crate) static FLOW_CHOICE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowChoiceTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1481,6 +1533,8 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_TRANSLATION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowChoiceUserInputTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1527,6 +1581,8 @@ pub(crate) static FLOW_COMPLEX_LITERAL_TRANSLATION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowComplexLiteralTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1578,6 +1634,8 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowCustomErrorMessageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1631,6 +1689,8 @@ pub(crate) static FLOW_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1677,6 +1737,8 @@ pub(crate) static FLOW_FEROV_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowFerovTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1719,6 +1781,8 @@ pub(crate) static FLOW_INPUT_PARAMETER_TRANSLATION_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowInputParameterTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1750,6 +1814,8 @@ pub(crate) static FLOW_INPUT_VALIDATION_RULE_TRANSLATION_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowInputValidationRuleTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1792,6 +1858,8 @@ pub(crate) static FLOW_ORCHESTRATION_STAGE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowOrchestrationStageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1830,6 +1898,8 @@ pub(crate) static FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowOrchestrationStepTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1909,6 +1979,8 @@ pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2022,6 +2094,8 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2064,6 +2138,8 @@ pub(crate) static FLOW_STAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2106,6 +2182,8 @@ pub(crate) static FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTextTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2225,6 +2303,8 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSLATION_DESCRIPTOR;
@@ -2277,6 +2357,8 @@ pub(crate) static GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GlobalQuickActionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2341,6 +2423,8 @@ pub(crate) static IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for IdentityVerificationFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2379,6 +2463,8 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for LifeSciConfigCategoryTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2421,6 +2507,8 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LifeSciConfigRecordTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2459,6 +2547,8 @@ pub(crate) static PIPELINE_INSP_METRIC_CONFIG_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PipelineInspMetricConfigTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2510,6 +2600,8 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ProductSpecificationTypeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2578,6 +2670,8 @@ pub(crate) static PROMPT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_TRANSLATION_DESCRIPTOR;
@@ -2763,6 +2857,8 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PromptVersionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2820,6 +2916,8 @@ pub(crate) static RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAlertCategoryTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2888,6 +2986,8 @@ pub(crate) static RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordAlertTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2941,6 +3041,8 @@ pub(crate) static REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportAggregateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2994,6 +3096,8 @@ pub(crate) static REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportBucketFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3036,6 +3140,8 @@ pub(crate) static REPORT_CHART_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportChartTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3093,6 +3199,8 @@ pub(crate) static REPORT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_TRANSLATION_DESCRIPTOR;
@@ -3134,6 +3242,8 @@ pub(crate) static REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportTypeColumnTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3187,6 +3297,8 @@ pub(crate) static REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportTypeSectionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3255,6 +3367,8 @@ pub(crate) static REPORT_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportTypeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3297,6 +3411,8 @@ pub(crate) static SCONTROL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScontrolTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCONTROL_TRANSLATION_DESCRIPTOR;
@@ -3343,6 +3459,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ServiceProcessAttributeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3390,6 +3508,8 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ServiceProcessItemGroupTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3428,6 +3548,8 @@ pub(crate) static TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for TimelineObjectDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3824,6 +3946,8 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Translations"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Translations {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TRANSLATIONS_DESCRIPTOR;

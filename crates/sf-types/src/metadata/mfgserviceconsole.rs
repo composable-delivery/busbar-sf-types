@@ -45,6 +45,8 @@ pub(crate) static MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("MfgServiceConsole"),
     };
 impl crate::descriptor::Described for MfgServiceConsoleSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,4 +61,5 @@ impl crate::component::MetadataType for MfgServiceConsoleSettings {
 impl crate::traits::JsonSerializable for MfgServiceConsoleSettings {}
 impl crate::traits::SettingsType for MfgServiceConsoleSettings {
     const SCRATCH_DEF_KEY: &'static str = "mfgServiceConsoleSettings";
+    const MEMBER_NAME: &'static str = "MfgServiceConsole";
 }

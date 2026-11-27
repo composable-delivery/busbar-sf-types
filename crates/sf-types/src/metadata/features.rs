@@ -76,6 +76,8 @@ pub(crate) static FEATURE_PARAMETER_BOOLEAN_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("FeatureParameterBoolean"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeatureParameterBoolean {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -148,6 +150,8 @@ pub(crate) static FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR:
     feature: "features",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FeatureParameterDataflowDirection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -223,6 +227,8 @@ pub(crate) static FEATURE_PARAMETER_DATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("FeatureParameterDate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeatureParameterDate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -307,6 +313,8 @@ pub(crate) static FEATURE_PARAMETER_INTEGER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("FeatureParameterInteger"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FeatureParameterInteger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

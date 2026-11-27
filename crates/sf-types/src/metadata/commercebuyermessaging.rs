@@ -71,6 +71,8 @@ pub(crate) static SUPPORTED_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "commercebuyermessaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SupportedChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUPPORTED_CHANNEL_DESCRIPTOR;
@@ -174,6 +176,8 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("UiPreviewMessageTabDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UiPreviewMessageTabDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

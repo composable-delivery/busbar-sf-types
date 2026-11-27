@@ -99,6 +99,8 @@ pub(crate) static REC_LIFECYCL_COMPAN_CPBL_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecLifecyclCompanCpblDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -208,6 +210,8 @@ pub(crate) static REC_LIFECYCL_COMPAN_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecLifecyclCompanDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

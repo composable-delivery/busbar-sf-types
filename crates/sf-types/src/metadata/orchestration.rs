@@ -62,6 +62,8 @@ pub(crate) static ORCHESTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Orchestration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Orchestration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ORCHESTRATION_DESCRIPTOR;
@@ -214,6 +216,8 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("OrchestrationContext"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OrchestrationContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -262,6 +266,8 @@ pub(crate) static ORCHESTRATION_CONTEXT_DATASET_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OrchestrationContextDataset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -326,6 +332,8 @@ pub(crate) static ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OrchestrationContextEvent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

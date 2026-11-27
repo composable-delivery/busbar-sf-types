@@ -125,6 +125,8 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("WorkforceEngagement"),
     };
 impl crate::descriptor::Described for WorkforceEngagementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -139,4 +141,5 @@ impl crate::component::MetadataType for WorkforceEngagementSettings {
 impl crate::traits::JsonSerializable for WorkforceEngagementSettings {}
 impl crate::traits::SettingsType for WorkforceEngagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "workforceEngagementSettings";
+    const MEMBER_NAME: &'static str = "WorkforceEngagement";
 }

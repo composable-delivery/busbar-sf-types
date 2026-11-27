@@ -68,6 +68,8 @@ pub(crate) static CONTEXT_ATTR_HYDRATION_DETAIL_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextAttrHydrationDetail {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -272,6 +274,8 @@ pub(crate) static CONTEXT_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_ATTRIBUTE_DESCRIPTOR;
@@ -376,6 +380,8 @@ pub(crate) static CONTEXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextAttributeDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -448,6 +454,8 @@ pub(crate) static CONTEXT_ATTRIBUTE_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextAttributeFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -539,6 +547,8 @@ pub(crate) static CONTEXT_ATTRIBUTE_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextAttributeMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -792,6 +802,8 @@ pub(crate) static CONTEXT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("ContextDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_DEFINITION_DESCRIPTOR;
@@ -884,6 +896,8 @@ pub(crate) static CONTEXT_DEFINITION_FILTER_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextDefinitionFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -930,6 +944,8 @@ pub(crate) static CONTEXT_DEFINITION_REFERENCE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextDefinitionReference {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -987,6 +1003,8 @@ pub(crate) static CONTEXT_DEFINITION_TFRM_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextDefinitionTfrm {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1144,6 +1162,8 @@ pub(crate) static CONTEXT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1251,6 +1271,8 @@ pub(crate) static CONTEXT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_MAPPING_DESCRIPTOR;
@@ -1351,6 +1373,8 @@ pub(crate) static CONTEXT_MAPPING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextMappingConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1434,6 +1458,8 @@ pub(crate) static CONTEXT_MAPPING_CONFIG_USAGE_TYPE_DESCRIPTOR: crate::descripto
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextMappingConfigUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1463,6 +1489,8 @@ pub(crate) static CONTEXT_MAPPING_INTENT_DESCRIPTOR: crate::descriptor::TypeDesc
                 &CONTEXT_MAPPING_INTENT_TYPE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextMappingIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1536,6 +1564,8 @@ pub(crate) static CONTEXT_MAPPING_INTENT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextMappingIntentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1689,6 +1719,8 @@ pub(crate) static CONTEXT_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_NODE_DESCRIPTOR;
@@ -1730,6 +1762,8 @@ pub(crate) static CONTEXT_NODE_ATTR_DICTIONARY_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextNodeAttrDictionary {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1851,6 +1885,8 @@ pub(crate) static CONTEXT_NODE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextNodeMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_NODE_MAPPING_DESCRIPTOR;
@@ -1896,6 +1932,8 @@ pub(crate) static CONTEXT_TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextTag {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_TAG_DESCRIPTOR;
@@ -1958,6 +1996,8 @@ pub(crate) static CONTEXT_TFRM_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContextTfrmSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2004,6 +2044,8 @@ pub(crate) static CTX_ATTR_HYDRATION_CTX_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CtxAttrHydrationCtx {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2119,6 +2161,8 @@ pub(crate) static INS_POLICY_LIFECYCLE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsPolicyLifecycleConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2218,6 +2262,8 @@ pub(crate) static INS_POLICY_LIFECYCLE_PROCESS_DESCRIPTOR: crate::descriptor::Ty
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InsPolicyLifecycleProcess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

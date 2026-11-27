@@ -281,6 +281,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("SearchCriteriaConfiguration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchCriteriaConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -354,6 +356,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_CONFIGURATION_TYPE_DESCRIPTOR:
     feature: "search",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SearchCriteriaConfigurationConfigurationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -420,6 +424,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_FILTER_TYPE_DESCRIPTOR:
     feature: "search",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SearchCriteriaConfigurationFilterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -490,6 +496,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_RESULT_DISPLAY_FORMAT_DESCRIPTOR
     feature: "search",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SearchCriteriaConfigurationResultDisplayFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -589,6 +597,8 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("SearchCustomization"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchCustomization {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SEARCH_CUSTOMIZATION_DESCRIPTOR;
@@ -632,6 +642,8 @@ pub(crate) static SEARCH_CUSTOMIZATION_EXPLICIT_FILTER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SearchCustomizationExplicitFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -670,6 +682,8 @@ pub(crate) static SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SearchCustomizationFieldOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -746,6 +760,8 @@ pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SearchCustomizationObjectOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -799,6 +815,8 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchCustomizationRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -845,6 +863,8 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_VALUE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchCustomizationRuleValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -908,6 +928,8 @@ pub(crate) static SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchOrgWideFieldConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -974,6 +996,8 @@ pub(crate) static SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("SearchOrgWideObjectConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchOrgWideObjectConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1119,6 +1143,8 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchResultActionConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1191,6 +1217,8 @@ pub(crate) static SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR: crate::descriptor::Type
         feature: "search",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchResultActionScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1261,6 +1289,8 @@ pub(crate) static SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "search",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchResultActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1334,6 +1364,8 @@ pub(crate) static SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR: crate::descriptor:
         feature: "search",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchResultActionVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1540,6 +1572,8 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("SearchableObjDataSyncInfo"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SearchableObjDataSyncInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1617,6 +1651,8 @@ pub(crate) static SYNONYM_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("SynonymDictionary"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for SynonymDictionary {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SYNONYM_DICTIONARY_DESCRIPTOR;

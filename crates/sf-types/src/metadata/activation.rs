@@ -68,6 +68,8 @@ pub(crate) static ACTIVATION_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "activation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationFlowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIVATION_FLOW_TYPE_DESCRIPTOR;
@@ -336,6 +338,8 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("ActivationPlatform"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationPlatform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIVATION_PLATFORM_DESCRIPTOR;
@@ -526,6 +530,8 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationPlatformActvAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -598,6 +604,8 @@ pub(crate) static ACTIVATION_PLATFORM_CONNECTOR_TYPE_DESCRIPTOR: crate::descript
         feature: "activation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationPlatformConnectorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -664,6 +672,8 @@ pub(crate) static ACTIVATION_PLATFORM_CREATION_TYPE_DESCRIPTOR: crate::descripto
         feature: "activation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationPlatformCreationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -768,6 +778,8 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationPlatformField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -840,6 +852,8 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DATA_TYPE_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformFieldDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -909,6 +923,8 @@ pub(crate) static ACTIVATION_PLATFORM_FILE_OUTPUT_FORMAT_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformFileOutputFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -978,6 +994,8 @@ pub(crate) static ACTIVATION_PLATFORM_FILE_OUTPUT_GROUPING_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformFileOutputGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1050,6 +1068,8 @@ pub(crate) static ACTIVATION_PLATFORM_IDENTIFIER_HASH_METHOD_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformIdentifierHashMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1122,6 +1142,8 @@ pub(crate) static ACTIVATION_PLATFORM_IDENTIFIER_TYPE_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformIdentifierType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1188,6 +1210,8 @@ pub(crate) static ACTIVATION_PLATFORM_PERIODIC_FULL_REFRESH_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformPeriodicFullRefresh {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1254,6 +1278,8 @@ pub(crate) static ACTIVATION_PLATFORM_PROCESSING_TYPE_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformProcessingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1323,6 +1349,8 @@ pub(crate) static ACTIVATION_PLATFORM_REFRESH_FREQUENCY_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActivationPlatformRefreshFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1389,6 +1417,8 @@ pub(crate) static ACTIVATION_PLATFORM_REFRESH_MODE_DESCRIPTOR: crate::descriptor
         feature: "activation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationPlatformRefreshMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1470,6 +1500,8 @@ pub(crate) static ACTIVATION_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "activation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1499,6 +1531,8 @@ pub(crate) static ACTIVATION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescripto
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActivationTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIVATION_TARGET_DESCRIPTOR;
@@ -1570,6 +1604,8 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActvPfrmDataConnectorS3 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1658,6 +1694,8 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActvPlatformAdncIdentifier {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1741,6 +1779,8 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActvPlatformFieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1813,6 +1853,8 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActvPlatformOAuthConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1941,6 +1983,8 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EnablementCompetencyDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2013,6 +2057,8 @@ pub(crate) static EVALUATION_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "activation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EvaluationScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EVALUATION_SCOPE_DESCRIPTOR;
@@ -2225,6 +2271,8 @@ pub(crate) static O_AUTH_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "activation",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OAuthProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &O_AUTH_PROVIDER_TYPE_DESCRIPTOR;

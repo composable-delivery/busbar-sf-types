@@ -121,6 +121,8 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketingAppExtAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -243,6 +245,8 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("MarketingAppExtension"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MarketingAppExtension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

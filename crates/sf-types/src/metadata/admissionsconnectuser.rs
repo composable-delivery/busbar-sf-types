@@ -207,6 +207,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("ActionPlanTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionPlanTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_PLAN_TEMPLATE_DESCRIPTOR;
@@ -306,6 +308,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionPlanTemplateItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -366,6 +370,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ActionPlanTemplateItemDependency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -438,6 +444,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionPlanTemplateItemValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -507,6 +515,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "admissionsconnectuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ActionPlanTemplateType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -573,6 +583,8 @@ pub(crate) static EXTERNAL_TRACKING_VENDOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "admissionsconnectuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalTrackingVendor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -702,6 +714,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("OmniExtTrackingDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniExtTrackingDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -892,6 +906,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("OmniInteractionAccessConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniInteractionAccessConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -953,6 +969,8 @@ pub(crate) static OMNI_INTERACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("OmniInteractionConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniInteractionConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1128,6 +1146,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("OmniTrackingGroup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniTrackingGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_TRACKING_GROUP_DESCRIPTOR;
@@ -1199,6 +1219,8 @@ pub(crate) static OMNI_TRACKING_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "admissionsconnectuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniTrackingGroupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

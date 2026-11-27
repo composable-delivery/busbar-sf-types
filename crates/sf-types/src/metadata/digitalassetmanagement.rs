@@ -62,6 +62,8 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("DgtAssetMgmtProvider"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DgtAssetMgmtProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -149,6 +151,8 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("DgtAssetMgmtPrvdLghtCpnt"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DgtAssetMgmtPrvdLghtCpnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -221,6 +225,8 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR: crate::descript
         feature: "digitalassetmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DgtAssetMgmtPrvdLghtCpntType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

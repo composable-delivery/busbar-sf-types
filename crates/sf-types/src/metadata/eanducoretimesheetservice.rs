@@ -41,6 +41,8 @@ pub(crate) static LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("LaborCostOptimCrewMgmt"),
 };
 impl crate::descriptor::Described for LaborCostOptimCrewMgmtSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -55,6 +57,7 @@ impl crate::component::MetadataType for LaborCostOptimCrewMgmtSettings {
 impl crate::traits::JsonSerializable for LaborCostOptimCrewMgmtSettings {}
 impl crate::traits::SettingsType for LaborCostOptimCrewMgmtSettings {
     const SCRATCH_DEF_KEY: &'static str = "laborCostOptimCrewMgmtSettings";
+    const MEMBER_NAME: &'static str = "LaborCostOptimCrewMgmt";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -206,6 +209,8 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("LaborCostOptimization"),
     };
 impl crate::descriptor::Described for LaborCostOptimizationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -220,4 +225,5 @@ impl crate::component::MetadataType for LaborCostOptimizationSettings {
 impl crate::traits::JsonSerializable for LaborCostOptimizationSettings {}
 impl crate::traits::SettingsType for LaborCostOptimizationSettings {
     const SCRATCH_DEF_KEY: &'static str = "laborCostOptimizationSettings";
+    const MEMBER_NAME: &'static str = "LaborCostOptimization";
 }

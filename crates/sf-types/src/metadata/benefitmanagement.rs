@@ -65,6 +65,8 @@ pub(crate) static AGENTIC_CONTEXT_DECORATOR_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgenticContextDecoratorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -187,6 +189,8 @@ pub(crate) static AGENTIC_CTXT_DECOR_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AgenticCtxtDecorDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -259,6 +263,8 @@ pub(crate) static AGENTIC_CTXT_DECOR_DEFINITION_STATUS_DESCRIPTOR:
     feature: "benefitmanagement",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AgenticCtxtDecorDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -326,6 +332,8 @@ pub(crate) static APPLICATION_OBJECT_NAME_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApplicationObjectName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -392,6 +400,8 @@ pub(crate) static APPLICATION_RECORD_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("ApplicationRecordTypeConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApplicationRecordTypeConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -480,6 +490,8 @@ pub(crate) static APPLICATION_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ApplicationUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -565,6 +577,8 @@ pub(crate) static CONFIG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConfigGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONFIG_GROUP_DESCRIPTOR;
@@ -661,6 +675,8 @@ pub(crate) static CONFIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConfigType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONFIG_TYPE_DESCRIPTOR;
@@ -735,6 +751,8 @@ pub(crate) static DOCUMENT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("DocumentCategory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOCUMENT_CATEGORY_DESCRIPTOR;
@@ -822,6 +840,8 @@ pub(crate) static DOCUMENT_CATEGORY_DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("DocumentCategoryDocumentType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentCategoryDocumentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -894,6 +914,8 @@ pub(crate) static DOCUMENT_GENERATION_MECHANISM_DESCRIPTOR: crate::descriptor::T
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentGenerationMechanism {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1081,6 +1103,8 @@ pub(crate) static DOCUMENT_GENERATION_SETTING_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("DocumentGenerationSetting"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentGenerationSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1632,6 +1656,8 @@ pub(crate) static DOCUMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("DocumentTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOCUMENT_TEMPLATE_DESCRIPTOR;
@@ -1711,6 +1737,8 @@ pub(crate) static DOCUMENT_TEMPLATE_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentTemplateStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1780,6 +1808,8 @@ pub(crate) static DOCUMENT_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentTemplateType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1843,6 +1873,8 @@ pub(crate) static DOCUMENT_TEMPLATE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentTemplateUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1960,6 +1992,8 @@ pub(crate) static E_SIGNATURE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: Some("ESignatureConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ESignatureConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &E_SIGNATURE_CONFIG_DESCRIPTOR;
@@ -2150,6 +2184,8 @@ pub(crate) static E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("ESignatureEnvelopeConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ESignatureEnvelopeConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2222,6 +2258,8 @@ pub(crate) static GENERATION_MECHANISM_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenerationMechanism {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GENERATION_MECHANISM_DESCRIPTOR;
@@ -2287,6 +2325,8 @@ pub(crate) static PREVIEW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PreviewType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PREVIEW_TYPE_DESCRIPTOR;
@@ -2420,6 +2460,8 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SelfSvcPortalTopic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2496,6 +2538,8 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_ITEM_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SelfSvcPortalTopicItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2523,6 +2567,8 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_PROFILE_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SelfSvcPortalTopicProfile {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2596,6 +2642,8 @@ pub(crate) static TARGET_TOKEN_ITEM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TargetTokenItemObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2668,6 +2716,8 @@ pub(crate) static TARGET_TOKEN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TargetTokenObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_TOKEN_OBJECT_DESCRIPTOR;
@@ -2737,6 +2787,8 @@ pub(crate) static TOKEN_MAPPING_METHOD_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TokenMappingMethodType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2803,6 +2855,8 @@ pub(crate) static TOKEN_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TokenMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TOKEN_MAPPING_TYPE_DESCRIPTOR;
@@ -2865,6 +2919,8 @@ pub(crate) static VENDOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Vendor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VENDOR_DESCRIPTOR;

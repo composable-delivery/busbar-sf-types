@@ -135,6 +135,8 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("HomePageComponent"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for HomePageComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &HOME_PAGE_COMPONENT_DESCRIPTOR;
@@ -195,6 +197,8 @@ pub(crate) static HOME_PAGE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("HomePageLayout"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for HomePageLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &HOME_PAGE_LAYOUT_DESCRIPTOR;
@@ -273,6 +277,8 @@ pub(crate) static PAGE_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "homepage",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PageComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PAGE_COMPONENT_TYPE_DESCRIPTOR;
@@ -338,6 +344,8 @@ pub(crate) static PAGE_COMPONENT_WIDTH_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "homepage",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PageComponentWidth {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PAGE_COMPONENT_WIDTH_DESCRIPTOR;

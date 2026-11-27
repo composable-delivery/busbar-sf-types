@@ -118,6 +118,8 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("AnalyticSnapshot"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticSnapshot {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ANALYTIC_SNAPSHOT_DESCRIPTOR;
@@ -192,6 +194,8 @@ pub(crate) static ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticSnapshotMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -258,6 +262,8 @@ pub(crate) static ANALYTICS_ACTION_EVENT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsActionEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -334,6 +340,8 @@ pub(crate) static ANALYTICS_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -452,6 +460,8 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsAgentDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -524,6 +534,8 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_MODE_DESCRIPTOR: crate::descriptor:
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsAgentDefinitionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -587,6 +599,8 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsAgentDefinitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -682,6 +696,8 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsAssetAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -713,6 +729,8 @@ pub(crate) static ANALYTICS_BUTTON_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsButtonWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -763,6 +781,8 @@ pub(crate) static ANALYTICS_CONTAINER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsContainerWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -838,6 +858,8 @@ pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDashPageWidget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1081,6 +1103,8 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("AnalyticsDashboard"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDashboard {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ANALYTICS_DASHBOARD_DESCRIPTOR;
@@ -1251,6 +1275,8 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDashboardLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1318,6 +1344,8 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDashboardPage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1384,6 +1412,8 @@ pub(crate) static ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDashboardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1588,6 +1618,8 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDashboardWidget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1660,6 +1692,8 @@ pub(crate) static ANALYTICS_DYNAMIC_TOKEN_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsDynamicTokenType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1721,6 +1755,8 @@ pub(crate) static ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsFilterWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1767,6 +1803,8 @@ pub(crate) static ANALYTICS_IMAGE_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsImageWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1826,6 +1864,8 @@ pub(crate) static ANALYTICS_LLM_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsLlmOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1931,6 +1971,8 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsMetricWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1962,6 +2004,8 @@ pub(crate) static ANALYTICS_NAV_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsNavWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2023,6 +2067,8 @@ pub(crate) static ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsParamWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2054,6 +2100,8 @@ pub(crate) static ANALYTICS_TEXT_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsTextWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2288,6 +2336,8 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: Some("AnalyticsVisualization"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsVisualization {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2556,6 +2606,8 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsVizField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ANALYTICS_VIZ_FIELD_DESCRIPTOR;
@@ -2661,6 +2713,8 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsVizViewDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2726,6 +2780,8 @@ pub(crate) static ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsVizWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2831,6 +2887,8 @@ pub(crate) static ANALYTICS_WIDGET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsWidgetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2901,6 +2959,8 @@ pub(crate) static ANALYTICS_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("AnalyticsWorkspace"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsWorkspace {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ANALYTICS_WORKSPACE_DESCRIPTOR;
@@ -2986,6 +3046,8 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsWorkspaceAsset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3059,6 +3121,8 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_METADATA_SOURCE_TYPE_DESCRIPTOR:
     feature: "analytics",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AnalyticsWorkspaceAssetMetadataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3152,6 +3216,8 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnalyticsWorkspaceAssetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3218,6 +3284,8 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_USAGE_TYPE_DESCRIPTOR:
     feature: "analytics",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for AnalyticsWorkspaceAssetUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3313,6 +3381,8 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnlytDshbrdWdgtDynamicTkn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3420,6 +3490,8 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("ReferencedDashboard"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReferencedDashboard {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REFERENCED_DASHBOARD_DESCRIPTOR;
@@ -3494,6 +3566,8 @@ pub(crate) static REPORT_JOB_SOURCE_TYPES_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReportJobSourceTypes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3560,6 +3634,8 @@ pub(crate) static VISUALIZATION_FIELD_DISPLAY_CATEGORY_TYPE_DESCRIPTOR:
     feature: "analytics",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for VisualizationFieldDisplayCategoryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3781,6 +3857,8 @@ pub(crate) static VISUALIZATION_FIELD_FUNCTION_TYPE_DESCRIPTOR: crate::descripto
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VisualizationFieldFunctionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3847,6 +3925,8 @@ pub(crate) static VISUALIZATION_FIELD_ROLE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VisualizationFieldRoleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3920,6 +4000,8 @@ pub(crate) static VISUALIZATION_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "analytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for VisualizationFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4045,6 +4127,8 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: Some("WaveAnalyticAssetCollection"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveAnalyticAssetCollection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4103,6 +4187,8 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for WaveAnalyticAssetCollectionItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4225,6 +4311,8 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("WaveApplication"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveApplication {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_APPLICATION_DESCRIPTOR;
@@ -4338,6 +4426,8 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("WaveComponent"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_COMPONENT_DESCRIPTOR;
@@ -4458,6 +4548,8 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("WaveDashboard"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveDashboard {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_DASHBOARD_DESCRIPTOR;
@@ -4568,6 +4660,8 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("WaveDataflow"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveDataflow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_DATAFLOW_DESCRIPTOR;
@@ -4674,6 +4768,8 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("WaveDataset"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveDataset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_DATASET_DESCRIPTOR;
@@ -4811,6 +4907,8 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("WaveLens"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveLens {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_LENS_DESCRIPTOR;
@@ -4958,6 +5056,8 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("WaveRecipe"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveRecipe {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_RECIPE_DESCRIPTOR;
@@ -5072,6 +5172,8 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("WaveTemplateBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveTemplateBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_TEMPLATE_BUNDLE_DESCRIPTOR;
@@ -5247,6 +5349,8 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("WaveXmd"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmd {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_XMD_DESCRIPTOR;
@@ -5620,6 +5724,8 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdDate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_XMD_DATE_DESCRIPTOR;
@@ -5976,6 +6082,8 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdDimension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_XMD_DIMENSION_DESCRIPTOR;
@@ -6081,6 +6189,8 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdDimensionCustomAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6143,6 +6253,8 @@ pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdDimensionMember {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6190,6 +6302,8 @@ pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for WaveXmdDimensionSalesforceAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6252,6 +6366,8 @@ pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdFormattingBin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6314,6 +6430,8 @@ pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdFormattingPredicate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6398,6 +6516,8 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdFormattingProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6742,6 +6862,8 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdMeasure {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WAVE_XMD_MEASURE_DESCRIPTOR;
@@ -6803,6 +6925,8 @@ pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdOrganization {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6843,6 +6967,8 @@ pub(crate) static WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WaveXmdRecordDisplayLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

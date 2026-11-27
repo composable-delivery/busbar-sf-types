@@ -143,6 +143,8 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmpSvcInvocableActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -224,6 +226,8 @@ pub(crate) static EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "invocable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmployeeUseCaseMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -293,6 +297,8 @@ pub(crate) static EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "invocable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EmployeeUseCaseStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -372,6 +378,8 @@ pub(crate) static INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR:
     feature: "invocable",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for InvocableActionExtAttributeDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -449,6 +457,8 @@ pub(crate) static INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR: crate::descriptor
         feature: "invocable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InvocableActionExtTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -493,6 +503,8 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: Some("InvocableActionExtension"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for InvocableActionExtension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -552,6 +564,8 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InvocableActionExtensionTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -601,6 +615,8 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for InvocableActionExtensionTargetAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

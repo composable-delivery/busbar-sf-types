@@ -175,6 +175,8 @@ pub(crate) static DATA_MASK_LOCALE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "datamaskuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMaskLocale {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MASK_LOCALE_DESCRIPTOR;
@@ -398,6 +400,8 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMaskPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MASK_POLICY_DESCRIPTOR;
@@ -469,6 +473,8 @@ pub(crate) static DATA_MASK_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "datamaskuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMaskPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -541,6 +547,8 @@ pub(crate) static DATA_MASK_RUN_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "datamaskuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataMaskRunFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

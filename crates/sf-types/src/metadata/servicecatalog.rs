@@ -62,6 +62,8 @@ pub(crate) static CAPACITY_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CapacityModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPACITY_MODEL_DESCRIPTOR;
@@ -158,6 +160,8 @@ pub(crate) static SERVICE_AI_SETUP_DEF_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceAISetupDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -239,6 +243,8 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("ServiceAISetupDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceAISetupDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -342,6 +348,8 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("ServiceAISetupField"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceAISetupField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -437,6 +445,8 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceAISetupFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -730,6 +740,8 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("ServiceChannel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SERVICE_CHANNEL_DESCRIPTOR;
@@ -775,6 +787,8 @@ pub(crate) static SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceChannelFieldPriority {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -802,6 +816,8 @@ pub(crate) static SERVICE_CHANNEL_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceChannelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -842,6 +858,8 @@ pub(crate) static SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ServiceChannelStatusFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -897,6 +915,8 @@ pub(crate) static SERVICE_PRESENCE_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("ServicePresenceStatus"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServicePresenceStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -972,6 +992,8 @@ pub(crate) static STATUS_FIELD_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StatusFieldMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

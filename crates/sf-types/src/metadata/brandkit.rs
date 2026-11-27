@@ -61,6 +61,8 @@ pub(crate) static BRAND_KIT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("BrandKit"),
     };
 impl crate::descriptor::Described for BrandKitSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BRAND_KIT_SETTINGS_DESCRIPTOR;
@@ -74,4 +76,5 @@ impl crate::component::MetadataType for BrandKitSettings {
 impl crate::traits::JsonSerializable for BrandKitSettings {}
 impl crate::traits::SettingsType for BrandKitSettings {
     const SCRATCH_DEF_KEY: &'static str = "brandKitSettings";
+    const MEMBER_NAME: &'static str = "BrandKit";
 }

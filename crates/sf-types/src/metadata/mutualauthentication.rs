@@ -84,6 +84,8 @@ pub(crate) static INBOUND_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: Some("InboundCertificate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for InboundCertificate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INBOUND_CERTIFICATE_DESCRIPTOR;

@@ -2924,6 +2924,8 @@ pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for OmniScriptElementPropertySetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3185,6 +3187,8 @@ pub(crate) static OMNISCRIPT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("OmniscriptDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniscriptDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3417,6 +3421,8 @@ pub(crate) static OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniscriptDefinitionElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3598,6 +3604,8 @@ pub(crate) static OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "financialservicesuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniscriptElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3664,6 +3672,8 @@ pub(crate) static OMNISCRIPT_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "financialservicesuser",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OmniscriptUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

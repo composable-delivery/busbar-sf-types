@@ -692,6 +692,8 @@ pub(crate) static BILLING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("Billing"),
     };
 impl crate::descriptor::Described for BillingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BILLING_SETTINGS_DESCRIPTOR;
@@ -705,6 +707,7 @@ impl crate::component::MetadataType for BillingSettings {
 impl crate::traits::JsonSerializable for BillingSettings {}
 impl crate::traits::SettingsType for BillingSettings {
     const SCRATCH_DEF_KEY: &'static str = "billingSettings";
+    const MEMBER_NAME: &'static str = "Billing";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -815,6 +818,8 @@ pub(crate) static ORCHESTRATION_PLAN_CTX_MAPPING_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OrchestrationPlanCtxMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -870,6 +875,8 @@ pub(crate) static PAYMENTS_SHARING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("PaymentsSharing"),
     };
 impl crate::descriptor::Described for PaymentsSharingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -884,6 +891,7 @@ impl crate::component::MetadataType for PaymentsSharingSettings {
 impl crate::traits::JsonSerializable for PaymentsSharingSettings {}
 impl crate::traits::SettingsType for PaymentsSharingSettings {
     const SCRATCH_DEF_KEY: &'static str = "paymentsSharingSettings";
+    const MEMBER_NAME: &'static str = "PaymentsSharing";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -950,6 +958,8 @@ pub(crate) static PLAN_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "billingadvanced",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlanUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLAN_USAGE_TYPE_DESCRIPTOR;
@@ -998,6 +1008,8 @@ pub(crate) static SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("SequenceService"),
     };
 impl crate::descriptor::Described for SequenceServiceSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1012,4 +1024,5 @@ impl crate::component::MetadataType for SequenceServiceSettings {
 impl crate::traits::JsonSerializable for SequenceServiceSettings {}
 impl crate::traits::SettingsType for SequenceServiceSettings {
     const SCRATCH_DEF_KEY: &'static str = "sequenceServiceSettings";
+    const MEMBER_NAME: &'static str = "SequenceService";
 }

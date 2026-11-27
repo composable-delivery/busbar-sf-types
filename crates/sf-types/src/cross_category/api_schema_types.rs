@@ -34501,6 +34501,8 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             ),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ApiSchemaTypes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_SCHEMA_TYPES_DESCRIPTOR;

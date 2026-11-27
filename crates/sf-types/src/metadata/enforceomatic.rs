@@ -81,6 +81,8 @@ pub(crate) static CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Category {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CATEGORY_DESCRIPTOR;
@@ -149,6 +151,8 @@ pub(crate) static EFFECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Effect {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EFFECT_DESCRIPTOR;
@@ -405,6 +409,8 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: Some("PolicyRuleDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PolicyRuleDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -518,6 +524,8 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("PolicyRuleDefinitionSet"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PolicyRuleDefinitionSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -597,6 +605,8 @@ pub(crate) static PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR: crate::descriptor::
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PrincipalAuthenticationLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -706,6 +716,8 @@ pub(crate) static RESOURCE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ResourceTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RESOURCE_TRANSFORM_DESCRIPTOR;
@@ -780,6 +792,8 @@ pub(crate) static RULE_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RuleConsumer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULE_CONSUMER_DESCRIPTOR;
@@ -845,6 +859,8 @@ pub(crate) static RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RulePrincipalScopeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -914,6 +930,8 @@ pub(crate) static RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RuleResourceScopeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

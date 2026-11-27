@@ -139,6 +139,8 @@ pub(crate) static DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("DynamicFulfillmentOrchestrator"),
 };
 impl crate::descriptor::Described for DynamicFulfillmentOrchestratorSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -153,6 +155,7 @@ impl crate::component::MetadataType for DynamicFulfillmentOrchestratorSettings {
 impl crate::traits::JsonSerializable for DynamicFulfillmentOrchestratorSettings {}
 impl crate::traits::SettingsType for DynamicFulfillmentOrchestratorSettings {
     const SCRATCH_DEF_KEY: &'static str = "dynamicFulfillmentOrchestratorSettings";
+    const MEMBER_NAME: &'static str = "DynamicFulfillmentOrchestrator";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -194,6 +197,8 @@ pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("IncludeEstTaxInQuoteCPQ"),
 };
 impl crate::descriptor::Described for IncludeEstTaxInQuoteCPQSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -208,6 +213,7 @@ impl crate::component::MetadataType for IncludeEstTaxInQuoteCPQSettings {
 impl crate::traits::JsonSerializable for IncludeEstTaxInQuoteCPQSettings {}
 impl crate::traits::SettingsType for IncludeEstTaxInQuoteCPQSettings {
     const SCRATCH_DEF_KEY: &'static str = "includeEstTaxInQuoteCpqSettings";
+    const MEMBER_NAME: &'static str = "IncludeEstTaxInQuoteCPQ";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -285,6 +291,8 @@ pub(crate) static INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesConstraints"),
     };
 impl crate::descriptor::Described for IndustriesConstraintsSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -299,6 +307,7 @@ impl crate::component::MetadataType for IndustriesConstraintsSettings {
 impl crate::traits::JsonSerializable for IndustriesConstraintsSettings {}
 impl crate::traits::SettingsType for IndustriesConstraintsSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesConstraintsSettings";
+    const MEMBER_NAME: &'static str = "IndustriesConstraints";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -376,6 +385,8 @@ pub(crate) static INDUSTRIES_RATING_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesRating"),
     };
 impl crate::descriptor::Described for IndustriesRatingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -390,6 +401,7 @@ impl crate::component::MetadataType for IndustriesRatingSettings {
 impl crate::traits::JsonSerializable for IndustriesRatingSettings {}
 impl crate::traits::SettingsType for IndustriesRatingSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesRatingSettings";
+    const MEMBER_NAME: &'static str = "IndustriesRating";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -431,6 +443,8 @@ pub(crate) static LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("LargeQuotesandOrdersForRlm"),
 };
 impl crate::descriptor::Described for LargeQuotesandOrdersForRlmSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -445,6 +459,7 @@ impl crate::component::MetadataType for LargeQuotesandOrdersForRlmSettings {
 impl crate::traits::JsonSerializable for LargeQuotesandOrdersForRlmSettings {}
 impl crate::traits::SettingsType for LargeQuotesandOrdersForRlmSettings {
     const SCRATCH_DEF_KEY: &'static str = "largeQuotesandOrdersForRlmSettings";
+    const MEMBER_NAME: &'static str = "LargeQuotesandOrdersForRlm";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -490,6 +505,8 @@ pub(crate) static PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("ProductConfigurator"),
     };
 impl crate::descriptor::Described for ProductConfiguratorSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -504,6 +521,7 @@ impl crate::component::MetadataType for ProductConfiguratorSettings {
 impl crate::traits::JsonSerializable for ProductConfiguratorSettings {}
 impl crate::traits::SettingsType for ProductConfiguratorSettings {
     const SCRATCH_DEF_KEY: &'static str = "productConfiguratorSettings";
+    const MEMBER_NAME: &'static str = "ProductConfigurator";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1013,6 +1031,8 @@ pub(crate) static REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("RevenueManagement"),
     };
 impl crate::descriptor::Described for RevenueManagementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1027,4 +1047,5 @@ impl crate::component::MetadataType for RevenueManagementSettings {
 impl crate::traits::JsonSerializable for RevenueManagementSettings {}
 impl crate::traits::SettingsType for RevenueManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "revenueManagementSettings";
+    const MEMBER_NAME: &'static str = "RevenueManagement";
 }

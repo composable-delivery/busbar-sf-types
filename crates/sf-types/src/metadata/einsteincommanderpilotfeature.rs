@@ -110,6 +110,8 @@ pub(crate) static COMMAND_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("CommandAction"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommandAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMMAND_ACTION_DESCRIPTOR;
@@ -157,6 +159,8 @@ pub(crate) static COMMAND_ACTION_INTENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommandActionIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -245,6 +249,8 @@ pub(crate) static COMMAND_ACTION_PARAM_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommandActionParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMMAND_ACTION_PARAM_DESCRIPTOR;
@@ -271,6 +277,8 @@ pub(crate) static COMMAND_ACTION_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommandActionResponse {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

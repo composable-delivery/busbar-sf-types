@@ -45,6 +45,8 @@ pub(crate) static MEDIA_AD_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("MediaAdSales"),
     };
 impl crate::descriptor::Described for MediaAdSalesSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,6 +61,7 @@ impl crate::component::MetadataType for MediaAdSalesSettings {
 impl crate::traits::JsonSerializable for MediaAdSalesSettings {}
 impl crate::traits::SettingsType for MediaAdSalesSettings {
     const SCRATCH_DEF_KEY: &'static str = "mediaAdSalesSettings";
+    const MEMBER_NAME: &'static str = "MediaAdSales";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -120,6 +123,8 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("MediaAgent"),
     };
 impl crate::descriptor::Described for MediaAgentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MEDIA_AGENT_SETTINGS_DESCRIPTOR;
@@ -133,4 +138,5 @@ impl crate::component::MetadataType for MediaAgentSettings {
 impl crate::traits::JsonSerializable for MediaAgentSettings {}
 impl crate::traits::SettingsType for MediaAgentSettings {
     const SCRATCH_DEF_KEY: &'static str = "mediaAgentSettings";
+    const MEMBER_NAME: &'static str = "MediaAgent";
 }

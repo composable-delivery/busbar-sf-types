@@ -55,6 +55,8 @@ pub(crate) static INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("IndustriesConnectedService"),
 };
 impl crate::descriptor::Described for IndustriesConnectedServiceSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -69,6 +71,7 @@ impl crate::component::MetadataType for IndustriesConnectedServiceSettings {
 impl crate::traits::JsonSerializable for IndustriesConnectedServiceSettings {}
 impl crate::traits::SettingsType for IndustriesConnectedServiceSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesConnectedServiceSettings";
+    const MEMBER_NAME: &'static str = "IndustriesConnectedService";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -164,6 +167,8 @@ pub(crate) static TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelActnDefStepAttrDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -321,6 +326,8 @@ pub(crate) static TELEMETRY_ACTION_DEF_STEP_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("TelemetryActionDefStep"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelemetryActionDefStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -439,6 +446,8 @@ pub(crate) static TELEMETRY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("TelemetryActionDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelemetryActionDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -640,6 +649,8 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_ATTR_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("TelemetryActnDefStepAttr"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelemetryActnDefStepAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -712,6 +723,8 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR: crate::descripto
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelemetryActnDefStepAttrType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -778,6 +791,8 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_OP_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelemetryActnDefStepOpType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -875,6 +890,8 @@ pub(crate) static TELEMETRY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("TelemetryDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelemetryDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TELEMETRY_DEFINITION_DESCRIPTOR;
@@ -1006,6 +1023,8 @@ pub(crate) static TELEMETRY_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("TelemetryDefinitionVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TelemetryDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -710,6 +710,8 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Flow"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Flow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DESCRIPTOR;
@@ -781,6 +783,8 @@ pub(crate) static FLOW_ACCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowAccessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ACCESS_TYPE_DESCRIPTOR;
@@ -1133,6 +1137,8 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowActionCall {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ACTION_CALL_DESCRIPTOR;
@@ -1187,6 +1193,8 @@ pub(crate) static FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowActionCallInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1242,6 +1250,8 @@ pub(crate) static FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowActionCallOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1297,6 +1307,8 @@ pub(crate) static FLOW_ACTION_CALL_PATH_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowActionCallPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1363,6 +1375,8 @@ pub(crate) static FLOW_ACTION_CALL_TIMEOUT_PATH_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowActionCallTimeoutPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1535,6 +1549,8 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowApexPluginCall {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1588,6 +1604,8 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowApexPluginCallInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1639,6 +1657,8 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowApexPluginCallOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1774,6 +1794,8 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ASSIGNMENT_DESCRIPTOR;
@@ -1848,6 +1870,8 @@ pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowAssignmentItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ASSIGNMENT_ITEM_DESCRIPTOR;
@@ -1960,6 +1984,8 @@ pub(crate) static FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowAssignmentOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2015,6 +2041,8 @@ pub(crate) static FLOW_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ATTRIBUTE_DESCRIPTOR;
@@ -2080,6 +2108,8 @@ pub(crate) static FLOW_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowAttributeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ATTRIBUTE_TYPE_DESCRIPTOR;
@@ -2108,6 +2138,8 @@ pub(crate) static FLOW_BASE_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowBaseElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_BASE_ELEMENT_DESCRIPTOR;
@@ -2186,6 +2218,8 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCapability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CAPABILITY_DESCRIPTOR;
@@ -2275,6 +2309,8 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCapabilityInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2345,6 +2381,8 @@ pub(crate) static FLOW_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("FlowCategory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CATEGORY_DESCRIPTOR;
@@ -2377,6 +2415,8 @@ pub(crate) static FLOW_CATEGORY_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCategoryItems {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CATEGORY_ITEMS_DESCRIPTOR;
@@ -2492,6 +2532,8 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowChoice {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CHOICE_DESCRIPTOR;
@@ -2570,6 +2612,8 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowChoiceUserInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2679,6 +2723,8 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCollectionFilterCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2857,6 +2903,8 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCollectionFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2948,6 +2996,8 @@ pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCollectionFilterSortOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3014,6 +3064,8 @@ pub(crate) static FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCollectionMapItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3263,6 +3315,8 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCollectionProcessor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3338,6 +3392,8 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCollectionProcessorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3404,6 +3460,8 @@ pub(crate) static FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCollectionSortOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3633,6 +3691,8 @@ pub(crate) static FLOW_COMPARISON_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowComparisonOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3718,6 +3778,8 @@ pub(crate) static FLOW_COMPLEX_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowComplexValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3863,6 +3925,8 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONDITION_DESCRIPTOR;
@@ -3922,6 +3986,8 @@ pub(crate) static FLOW_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONNECTOR_DESCRIPTOR;
@@ -4000,6 +4066,8 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowConstant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONSTANT_DESCRIPTOR;
@@ -4134,6 +4202,8 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCustomError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CUSTOM_ERROR_DESCRIPTOR;
@@ -4203,6 +4273,8 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCustomErrorMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4245,6 +4317,8 @@ pub(crate) static FLOW_CUSTOM_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCustomProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CUSTOM_PROPERTY_DESCRIPTOR;
@@ -4361,6 +4435,8 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowDataLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DATA_LOOKUP_DESCRIPTOR;
@@ -4483,6 +4559,8 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowDataTypeMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4648,6 +4726,8 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowDecision {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DECISION_DESCRIPTOR;
@@ -4739,6 +4819,8 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("FlowDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DEFINITION_DESCRIPTOR;
@@ -4972,6 +5054,8 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowDynamicChoiceSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5031,6 +5115,8 @@ pub(crate) static FLOW_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ELEMENT_DESCRIPTOR;
@@ -5358,6 +5444,8 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowElementReferenceOrValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5529,6 +5617,8 @@ pub(crate) static FLOW_ELEMENT_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowElementSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR;
@@ -5641,6 +5731,8 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowEnd {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_END_DESCRIPTOR;
@@ -5709,6 +5801,8 @@ pub(crate) static FLOW_ENTRY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowEntryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ENTRY_TYPE_DESCRIPTOR;
@@ -5777,6 +5871,8 @@ pub(crate) static FLOW_ENVIRONMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowEnvironment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ENVIRONMENT_DESCRIPTOR;
@@ -5831,6 +5927,8 @@ pub(crate) static FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowExitEventInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5886,6 +5984,8 @@ pub(crate) static FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowExitEventOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6042,6 +6142,8 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowExitRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXIT_RULE_DESCRIPTOR;
@@ -6085,6 +6187,8 @@ pub(crate) static FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowExpEngmtSignal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6321,6 +6425,8 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowExperiment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXPERIMENT_DESCRIPTOR;
@@ -6386,6 +6492,8 @@ pub(crate) static FLOW_EXPERIMENT_FALLBACK_MODE_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowExperimentFallbackMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6474,6 +6582,8 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowExperimentPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXPERIMENT_PATH_DESCRIPTOR;
@@ -6571,6 +6681,8 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_FORMULA_DESCRIPTOR;
@@ -6597,6 +6709,8 @@ pub(crate) static FLOW_ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowIcon {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ICON_DESCRIPTOR;
@@ -6709,6 +6823,8 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowInlineTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6785,6 +6901,8 @@ pub(crate) static FLOW_INPUT_CONFIGURATOR_MODE_DESCRIPTOR: crate::descriptor::Ty
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowInputConfiguratorMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6840,6 +6958,8 @@ pub(crate) static FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowInputFieldAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6882,6 +7002,8 @@ pub(crate) static FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowInputValidationRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7071,6 +7193,8 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowLoop {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_LOOP_DESCRIPTOR;
@@ -7112,6 +7236,8 @@ pub(crate) static FLOW_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_METADATA_VALUE_DESCRIPTOR;
@@ -7224,6 +7350,8 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_DESCRIPTOR;
@@ -7392,6 +7520,8 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowNodeGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_GROUP_DESCRIPTOR;
@@ -7454,6 +7584,8 @@ pub(crate) static FLOW_NODE_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowNodeGroupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_GROUP_TYPE_DESCRIPTOR;
@@ -7534,6 +7666,8 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowObjectTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_OBJECT_TRIGGER_DESCRIPTOR;
@@ -7762,6 +7896,8 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowOrchestratedStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7817,6 +7953,8 @@ pub(crate) static FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowOutputFieldAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8157,6 +8295,8 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRecordCreate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_CREATE_DESCRIPTOR;
@@ -8347,6 +8487,8 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRecordDelete {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_DELETE_DESCRIPTOR;
@@ -8417,6 +8559,8 @@ pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRecordFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_FILTER_DESCRIPTOR;
@@ -8529,6 +8673,8 @@ pub(crate) static FLOW_RECORD_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRecordFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8843,6 +8989,8 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRecordLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_LOOKUP_DESCRIPTOR;
@@ -8966,6 +9114,8 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRecordRollback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_ROLLBACK_DESCRIPTOR;
@@ -9167,6 +9317,8 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRecordUpdate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_UPDATE_DESCRIPTOR;
@@ -9232,6 +9384,8 @@ pub(crate) static FLOW_REENTRY_MODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowReentryMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_REENTRY_MODE_DESCRIPTOR;
@@ -9297,6 +9451,8 @@ pub(crate) static FLOW_REGION_CONTAINER_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRegionContainerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9470,6 +9626,8 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRelatedRecordLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9614,6 +9772,8 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RULE_DESCRIPTOR;
@@ -9679,6 +9839,8 @@ pub(crate) static FLOW_RUN_AS_USER_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRunAsUser {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RUN_AS_USER_DESCRIPTOR;
@@ -9755,6 +9917,8 @@ pub(crate) static FLOW_RUN_IN_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowRunInMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RUN_IN_MODE_DESCRIPTOR;
@@ -9877,6 +10041,8 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowSchedule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCHEDULE_DESCRIPTOR;
@@ -10046,6 +10212,8 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScheduledPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCHEDULED_PATH_DESCRIPTOR;
@@ -10120,6 +10288,8 @@ pub(crate) static FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScheduledPathOffsetUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10186,6 +10356,8 @@ pub(crate) static FLOW_SCHEDULED_PATH_TIME_SOURCE_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScheduledPathTimeSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10252,6 +10424,8 @@ pub(crate) static FLOW_SCHEDULED_PATH_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScheduledPathType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10628,6 +10802,8 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreen {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_DESCRIPTOR;
@@ -10767,6 +10943,8 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_ACTION_DESCRIPTOR;
@@ -10821,6 +10999,8 @@ pub(crate) static FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11252,6 +11432,8 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_FIELD_DESCRIPTOR;
@@ -11306,6 +11488,8 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenFieldInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11372,6 +11556,8 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUTS_REVISITED_DESCRIPTOR: crate::descript
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenFieldInputsRevisited {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11427,6 +11613,8 @@ pub(crate) static FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenFieldOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11484,6 +11672,8 @@ pub(crate) static FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenFieldStyleProperties {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11617,6 +11807,8 @@ pub(crate) static FLOW_SCREEN_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11698,6 +11890,8 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_RULE_DESCRIPTOR;
@@ -11763,6 +11957,8 @@ pub(crate) static FLOW_SCREEN_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenRuleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11829,6 +12025,8 @@ pub(crate) static FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenStyleSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11895,6 +12093,8 @@ pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_TRIGGER_DESCRIPTOR;
@@ -11979,6 +12179,8 @@ pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowScreenTriggerHandler {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12152,6 +12354,8 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowSendToFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SEND_TO_FLOW_DESCRIPTOR;
@@ -12239,6 +12443,8 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STAGE_DESCRIPTOR;
@@ -12710,6 +12916,8 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStageStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STAGE_STEP_DESCRIPTOR;
@@ -12764,6 +12972,8 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStageStepAssignee {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12839,6 +13049,8 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStageStepAssigneeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12892,6 +13104,8 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTO
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowStageStepAutoApprovalActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12943,6 +13157,8 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPT
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowStageStepAutoApprovalActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12996,6 +13212,8 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowStageStepEntryActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13047,6 +13265,8 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowStageStepEntryActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13100,6 +13320,8 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowStageStepExitActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13151,6 +13373,8 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowStageStepExitActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13206,6 +13430,8 @@ pub(crate) static FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStageStepInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13259,6 +13485,8 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowStageStepOutputConfigParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13314,6 +13542,8 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStageStepOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14055,6 +14285,8 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStart {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_START_DESCRIPTOR;
@@ -14147,6 +14379,8 @@ pub(crate) static FLOW_START_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStartFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_START_FREQUENCY_DESCRIPTOR;
@@ -14201,6 +14435,8 @@ pub(crate) static FLOW_START_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStartInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14325,6 +14561,8 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STEP_DESCRIPTOR;
@@ -14497,6 +14735,8 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowSubflow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SUBFLOW_DESCRIPTOR;
@@ -14551,6 +14791,8 @@ pub(crate) static FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowSubflowInputAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14610,6 +14852,8 @@ pub(crate) static FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowSubflowOutputAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14819,6 +15063,8 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("FlowTest"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_DESCRIPTOR;
@@ -14870,6 +15116,8 @@ pub(crate) static FLOW_TEST_ASSERTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestAssertion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_ASSERTION_DESCRIPTOR;
@@ -14926,6 +15174,8 @@ pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_CONDITION_DESCRIPTOR;
@@ -14982,6 +15232,8 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15048,6 +15300,8 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15075,6 +15329,8 @@ pub(crate) static FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestExtKeyField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15102,6 +15358,8 @@ pub(crate) static FLOW_TEST_FLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestFlowVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15144,6 +15402,8 @@ pub(crate) static FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestIsolObjExtlKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15197,6 +15457,8 @@ pub(crate) static FLOW_TEST_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_PARAMETER_DESCRIPTOR;
@@ -15277,6 +15539,8 @@ pub(crate) static FLOW_TEST_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15361,6 +15625,8 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestPoint {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_POINT_DESCRIPTOR;
@@ -15523,6 +15789,8 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestReferenceOrValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15589,6 +15857,8 @@ pub(crate) static FLOW_TEST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTestType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_TYPE_DESCRIPTOR;
@@ -15672,6 +15942,8 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTextTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEXT_TEMPLATE_DESCRIPTOR;
@@ -15741,6 +16013,8 @@ pub(crate) static FLOW_TRANSACTION_MODEL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTransactionModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15975,6 +16249,8 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSFORM_DESCRIPTOR;
@@ -16063,6 +16339,8 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTransformValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSFORM_VALUE_DESCRIPTOR;
@@ -16215,6 +16493,8 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTransformValueAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16268,6 +16548,8 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for FlowTransformValueActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16353,6 +16635,8 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_TYPE_DESCRIPTOR: crate::descriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTransformValueActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16516,6 +16800,8 @@ pub(crate) static FLOW_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowTriggerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRIGGER_TYPE_DESCRIPTOR;
@@ -16633,6 +16919,8 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("FlowValueMap"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowValueMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VALUE_MAP_DESCRIPTOR;
@@ -16713,6 +17001,8 @@ pub(crate) static FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowValueMapDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16782,6 +17072,8 @@ pub(crate) static FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowValueMapDefaultStrategy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16824,6 +17116,8 @@ pub(crate) static FLOW_VALUE_MAP_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowValueMapEntry {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VALUE_MAP_ENTRY_DESCRIPTOR;
@@ -16886,6 +17180,8 @@ pub(crate) static FLOW_VALUE_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowValueMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -17053,6 +17349,8 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VARIABLE_DESCRIPTOR;
@@ -17128,6 +17426,8 @@ pub(crate) static FLOW_VERSION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VERSION_STATUS_DESCRIPTOR;
@@ -17186,6 +17486,8 @@ pub(crate) static FLOW_VISIBILITY_RULE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowVisibilityRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VISIBILITY_RULE_DESCRIPTOR;
@@ -17365,6 +17667,8 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowWait {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_WAIT_DESCRIPTOR;
@@ -17706,6 +18010,8 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowWaitEvent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_WAIT_EVENT_DESCRIPTOR;
@@ -17760,6 +18066,8 @@ pub(crate) static FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowWaitEventInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -17815,6 +18123,8 @@ pub(crate) static FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowWaitEventOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -17892,6 +18202,8 @@ pub(crate) static FLOW_WAIT_INTERACTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowWaitInteractionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -17958,6 +18270,8 @@ pub(crate) static ITERATION_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IterationOrder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITERATION_ORDER_DESCRIPTOR;
@@ -18075,6 +18389,8 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("ProcessFlowMigration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProcessFlowMigration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -18157,6 +18473,8 @@ pub(crate) static RECORD_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordTriggerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RECORD_TRIGGER_TYPE_DESCRIPTOR;

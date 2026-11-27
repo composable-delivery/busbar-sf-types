@@ -66,6 +66,8 @@ pub(crate) static SCOPED_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScopedAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCOPED_ACCESS_DESCRIPTOR;
@@ -150,6 +152,8 @@ pub(crate) static SCOPED_ACCESS_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScopedAccessRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCOPED_ACCESS_RULE_DESCRIPTOR;
@@ -252,6 +256,8 @@ pub(crate) static USER_AUTH_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("UserAuthCertificate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UserAuthCertificate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -446,6 +452,8 @@ pub(crate) static USER_PROVISIONING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("UserProvisioningConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UserProvisioningConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

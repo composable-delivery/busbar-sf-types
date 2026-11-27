@@ -205,6 +205,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("AIReplyRecommendations"),
     };
 impl crate::descriptor::Described for AIReplyRecommendationsSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -219,4 +221,5 @@ impl crate::component::MetadataType for AIReplyRecommendationsSettings {
 impl crate::traits::JsonSerializable for AIReplyRecommendationsSettings {}
 impl crate::traits::SettingsType for AIReplyRecommendationsSettings {
     const SCRATCH_DEF_KEY: &'static str = "aiReplyRecommendationsSettings";
+    const MEMBER_NAME: &'static str = "AIReplyRecommendations";
 }

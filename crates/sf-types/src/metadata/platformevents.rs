@@ -59,6 +59,8 @@ pub(crate) static APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AppSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APP_SETTINGS_DESCRIPTOR;
@@ -124,6 +126,8 @@ pub(crate) static CONNECTED_APP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "platformevents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConnectedAppType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONNECTED_APP_TYPE_DESCRIPTOR;
@@ -191,6 +195,8 @@ pub(crate) static NOTIFICATION_CHANNELS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NotificationChannels {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -235,6 +241,8 @@ pub(crate) static NOTIFICATION_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("NotificationTypeConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for NotificationTypeConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -298,6 +306,8 @@ pub(crate) static NOTIFICATION_TYPE_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NotificationTypeSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -370,6 +380,8 @@ pub(crate) static NTFCN_CHANNEL_ACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NtfcnChannelActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -450,6 +462,8 @@ pub(crate) static NTFCN_CHANNEL_CONT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NtfcnChannelCont {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CHANNEL_CONT_DESCRIPTOR;
@@ -541,6 +555,8 @@ pub(crate) static NTFCN_CHANNEL_DEF_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NtfcnChannelDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CHANNEL_DEF_DESCRIPTOR;
@@ -628,6 +644,8 @@ pub(crate) static NTFCN_CHANNEL_REC_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NtfcnChannelRec {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CHANNEL_REC_DESCRIPTOR;
@@ -689,6 +707,8 @@ pub(crate) static NTFCN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NtfcnCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CONDITION_DESCRIPTOR;
@@ -760,6 +780,8 @@ pub(crate) static NTFCN_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NtfcnCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CRITERIA_DESCRIPTOR;
@@ -933,6 +955,8 @@ pub(crate) static NTFCN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("NtfcnDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for NtfcnDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_DEFINITION_DESCRIPTOR;
@@ -1019,6 +1043,8 @@ pub(crate) static PLATFORM_CACHE_PARTITION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("PlatformCachePartition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformCachePartition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1092,6 +1118,8 @@ pub(crate) static PLATFORM_CACHE_PARTITION_TYPE_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformCachePartitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1158,6 +1186,8 @@ pub(crate) static PLATFORM_CACHE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "platformevents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformCacheType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLATFORM_CACHE_TYPE_DESCRIPTOR;
@@ -1264,6 +1294,8 @@ pub(crate) static PLATFORM_EVENT_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformEventMigration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1395,6 +1427,8 @@ pub(crate) static PLATFORM_EVENT_SUBSCRIBER_CONFIG_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: Some("PlatformEventSubscriberConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformEventSubscriberConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1467,6 +1501,8 @@ pub(crate) static PLATFORM_EVENTS_MIGRATION_STATUS_DESCRIPTOR: crate::descriptor
         feature: "platformevents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PlatformEventsMigrationStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

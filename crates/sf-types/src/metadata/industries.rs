@@ -157,6 +157,8 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for HealthInsDataSyncDefn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -232,6 +234,8 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR: crate::descriptor
         feature: "industries",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for HealthInsDataSyncDefnStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -301,6 +305,8 @@ pub(crate) static HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "industries",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for HealthInsExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -367,6 +373,8 @@ pub(crate) static HEALTH_INS_SYNC_MODE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "industries",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for HealthInsSyncMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &HEALTH_INS_SYNC_MODE_DESCRIPTOR;

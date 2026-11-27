@@ -65,6 +65,8 @@ pub(crate) static EVENT_SUBSCRIPTION_ADMIN_STATE_DESCRIPTOR: crate::descriptor::
         feature: "managedcontent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EventSubscriptionAdminState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -131,6 +133,8 @@ pub(crate) static EVENT_SUBSCRIPTION_REPLAY_PRESET_DESCRIPTOR: crate::descriptor
         feature: "managedcontent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for EventSubscriptionReplayPreset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -224,6 +228,8 @@ pub(crate) static MC_NODE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "managedcontent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MCNodeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MC_NODE_TYPE_DESCRIPTOR;
@@ -334,6 +340,8 @@ pub(crate) static MANAGED_CONTENT_NODE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ManagedContentNodeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -431,6 +439,8 @@ pub(crate) static MANAGED_CONTENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("ManagedContentType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ManagedContentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MANAGED_CONTENT_TYPE_DESCRIPTOR;
@@ -550,6 +560,8 @@ pub(crate) static MANAGED_EVENT_SUBSCRIPTION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("ManagedEventSubscription"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ManagedEventSubscription {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -642,6 +654,8 @@ pub(crate) static MANAGED_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("ManagedTopic"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ManagedTopic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MANAGED_TOPIC_DESCRIPTOR;
@@ -702,6 +716,8 @@ pub(crate) static TOPICS_FOR_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("TopicsForObjects"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for TopicsForObjects {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TOPICS_FOR_OBJECTS_DESCRIPTOR;

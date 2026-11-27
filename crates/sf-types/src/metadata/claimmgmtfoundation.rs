@@ -41,6 +41,8 @@ pub(crate) static CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("ClaimMgmtFoundationEnabled"),
 };
 impl crate::descriptor::Described for ClaimMgmtFoundationEnabledSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -55,6 +57,7 @@ impl crate::component::MetadataType for ClaimMgmtFoundationEnabledSettings {
 impl crate::traits::JsonSerializable for ClaimMgmtFoundationEnabledSettings {}
 impl crate::traits::SettingsType for ClaimMgmtFoundationEnabledSettings {
     const SCRATCH_DEF_KEY: &'static str = "claimMgmtFoundationEnabledSettings";
+    const MEMBER_NAME: &'static str = "ClaimMgmtFoundationEnabled";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -100,6 +103,8 @@ pub(crate) static WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("WarrantyLifecycleMgmt"),
     };
 impl crate::descriptor::Described for WarrantyLifecycleMgmtSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -114,4 +119,5 @@ impl crate::component::MetadataType for WarrantyLifecycleMgmtSettings {
 impl crate::traits::JsonSerializable for WarrantyLifecycleMgmtSettings {}
 impl crate::traits::SettingsType for WarrantyLifecycleMgmtSettings {
     const SCRATCH_DEF_KEY: &'static str = "warrantyLifecycleMgmtSettings";
+    const MEMBER_NAME: &'static str = "WarrantyLifecycleMgmt";
 }

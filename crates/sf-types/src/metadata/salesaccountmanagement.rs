@@ -41,6 +41,8 @@ pub(crate) static AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("AgentforceAccountManagement"),
 };
 impl crate::descriptor::Described for AgentforceAccountManagementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -55,6 +57,7 @@ impl crate::component::MetadataType for AgentforceAccountManagementSettings {
 impl crate::traits::JsonSerializable for AgentforceAccountManagementSettings {}
 impl crate::traits::SettingsType for AgentforceAccountManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "agentforceAccountManagementSettings";
+    const MEMBER_NAME: &'static str = "AgentforceAccountManagement";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -164,6 +167,8 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("SalesDealAgent"),
     };
 impl crate::descriptor::Described for SalesDealAgentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -178,4 +183,5 @@ impl crate::component::MetadataType for SalesDealAgentSettings {
 impl crate::traits::JsonSerializable for SalesDealAgentSettings {}
 impl crate::traits::SettingsType for SalesDealAgentSettings {
     const SCRATCH_DEF_KEY: &'static str = "salesDealAgentSettings";
+    const MEMBER_NAME: &'static str = "SalesDealAgent";
 }

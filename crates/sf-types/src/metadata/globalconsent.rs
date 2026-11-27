@@ -69,6 +69,8 @@ pub(crate) static EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "globalconsent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtendedAttributeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -145,6 +147,8 @@ pub(crate) static EXTENDED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "globalconsent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtendedFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENDED_FIELD_TYPE_DESCRIPTOR;
@@ -210,6 +214,8 @@ pub(crate) static GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "globalconsent",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GlblConsentMgmtConsentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -300,6 +306,8 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GlobalConsentDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -397,6 +405,8 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GlobalConsentExtendedAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -484,6 +494,8 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GlobalConsentManagementLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -566,6 +578,8 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GlobalConsentPurpose {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -632,6 +646,8 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GlobalConsentStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -62,6 +62,8 @@ pub(crate) static API_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "packaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for APIAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_ACCESS_LEVEL_DESCRIPTOR;
@@ -103,6 +105,8 @@ pub(crate) static ATTRIBUTES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Attributes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ATTRIBUTES_DESCRIPTOR;
@@ -239,6 +243,8 @@ pub(crate) static INSTALL_VALIDATION_STATUS_DESCRIPTOR: crate::descriptor::TypeD
         feature: "packaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InstallValidationStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -320,6 +326,8 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("InstalledPackage"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for InstalledPackage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INSTALLED_PACKAGE_DESCRIPTOR;
@@ -466,6 +474,8 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InstalledPackageBundleVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -526,6 +536,8 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for InstalledPackageBundleVersionComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -624,6 +636,8 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InstalledPackages {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INSTALLED_PACKAGES_DESCRIPTOR;
@@ -691,6 +705,8 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InstalledSubscriberPackage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -967,6 +983,8 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for InstalledSubscriberPackageVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1143,6 +1161,8 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Package {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_DESCRIPTOR;
@@ -1234,6 +1254,8 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Package1Display {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_1_DISPLAY_DESCRIPTOR;
@@ -1464,6 +1486,8 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Package2 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_2_DESCRIPTOR;
@@ -1921,6 +1945,8 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Package2Version {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_2_VERSION_DESCRIPTOR;
@@ -1951,6 +1977,8 @@ pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_DESCRIPTOR: crate::descriptor:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Package2VersionCodeCoverage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1978,6 +2006,8 @@ pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_PERCENTAGES_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Untyped,
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for Package2VersionCodeCoveragePercentages {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2216,6 +2246,8 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Package2VersionCreateRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2321,6 +2353,8 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for Package2VersionCreateRequestError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2365,6 +2399,8 @@ pub(crate) static PACKAGE_ANCESTRY_NODE_DATA_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageAncestryNodeData {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2418,6 +2454,8 @@ pub(crate) static PACKAGE_ANCESTRY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageAncestryOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2565,6 +2603,8 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageBundleVersionCreateRequestResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2666,6 +2706,8 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageCreateOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2747,6 +2789,8 @@ pub(crate) static PACKAGE_ID_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "packaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageIdType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_ID_TYPE_DESCRIPTOR;
@@ -2899,6 +2943,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageInstallCreateRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2973,6 +3019,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_APEX_COMPILE_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageInstallCreateRequestApexCompileType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3043,6 +3091,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_NAME_CONFLICT_RESOLUTION_DESCRI
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageInstallCreateRequestNameConflictResolution {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3112,6 +3162,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_SECURITY_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageInstallCreateRequestSecurityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3181,6 +3233,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_UPGRADE_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageInstallCreateRequestUpgradeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3253,6 +3307,8 @@ pub(crate) static PACKAGE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageInstallOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3846,6 +3902,8 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageInstallRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3916,6 +3974,8 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_NAME_CONFLICT_RESOLUTION_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageInstallRequestNameConflictResolution {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3985,6 +4045,8 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_SECURITY_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageInstallRequestSecurityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4057,6 +4119,8 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "packaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageInstallRequestStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4106,6 +4170,8 @@ pub(crate) static PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_OPTIONS_DESCRIPTOR;
@@ -4136,6 +4202,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_ABORT_QUERY_OPTIONS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestAbortQueryOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4167,6 +4235,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_JOB_COUNT_BY_STATUS_RESULT_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestJobCountByStatusResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4244,6 +4314,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestListQueryOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4333,6 +4405,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_STATUS_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestListQueryOptionsStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4463,6 +4537,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackagePushRequestListResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4514,6 +4590,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestListResultPackageVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4588,6 +4666,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestReportJobFailuresResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4619,6 +4699,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_QUERY_OPTIONS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestReportQueryOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4740,6 +4822,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackagePushRequestReportResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4811,6 +4895,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestReportResultPackageVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4849,6 +4935,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_METADATA_PA
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushRequestReportResultPackageVersionMetadataPackage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4900,6 +4988,8 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackagePushScheduleQueryOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4961,6 +5051,8 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_RESULT_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackagePushScheduleResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5031,6 +5123,8 @@ pub(crate) static PACKAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "packaging",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_TYPE_DESCRIPTOR;
@@ -5072,6 +5166,8 @@ pub(crate) static PACKAGE_TYPE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageTypeMembers {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_TYPE_MEMBERS_DESCRIPTOR;
@@ -5178,6 +5274,8 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageUpdateOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5409,6 +5507,8 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageUploadRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5473,6 +5573,8 @@ pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_VERSION_DESCRIPTOR;
@@ -5558,6 +5660,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersionCreateEventData {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5796,6 +5900,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Untyped,
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionCreateReportProgress {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5982,6 +6088,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersionCreateRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6013,6 +6121,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionCreateRequestError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6105,6 +6215,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionCreateRequestOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6182,6 +6294,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionCreateRequestQueryOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6262,6 +6376,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_STATUS_DESCRIPTOR
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionCreateRequestQueryOptionsStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6485,6 +6601,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionCreateRequestResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6570,6 +6688,8 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersionDependencyOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6644,6 +6764,8 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_EDGE_DIRECTION_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionDependencyOptionsEdgeDirection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6793,6 +6915,8 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersionListOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7162,6 +7286,8 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersionListResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7193,6 +7319,8 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_CODE_COVERAGE_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionListResultCodeCoverage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7245,6 +7373,8 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_PACKAGE_2_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionListResultPackage2 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7287,6 +7417,8 @@ pub(crate) static PACKAGE_VERSION_METADATA_DOWNLOAD_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionMetadataDownloadOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7340,6 +7472,8 @@ pub(crate) static PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersionOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7445,6 +7579,8 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for PackageVersionUninstallRequestError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7536,6 +7672,8 @@ pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PackageVersionUpdateOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7626,6 +7764,8 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PkgBundleVersionCreateReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7701,6 +7841,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUBSCRIBER_PACKAGE_DESCRIPTOR;
@@ -7731,6 +7873,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITE_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageCspTrustedSite {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7764,6 +7908,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITES_DESCRIPTOR:
             &SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITE_DESCRIPTOR,
         )),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageCspTrustedSites {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7797,6 +7943,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_DESCRIPTOR: crate::descriptor:
                 &SUBSCRIBER_PACKAGE_DEPENDENCIES_IDS_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageDependencies {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7828,6 +7976,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_IDS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageDependenciesIds {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7902,6 +8052,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageDestinationProfile {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7933,6 +8085,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERROR_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageInstallError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7966,6 +8120,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERRORS_DESCRIPTOR: crate::descripto
                 &SUBSCRIBER_PACKAGE_INSTALL_ERROR_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageInstallErrors {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8012,6 +8168,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageProfileMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8045,6 +8203,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPINGS_DESCRIPTOR:
             &SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR,
         )),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageProfileMappings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8091,6 +8251,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILES_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageProfiles {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8133,6 +8295,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageRemoteSiteSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8166,6 +8330,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTINGS_DESCRIPTOR:
             &SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR,
         )),
     }],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageRemoteSiteSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8208,6 +8374,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_SOURCE_PROFILE_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageSourceProfile {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8878,6 +9046,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8931,6 +9101,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SubscriberPackageVersionOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9038,6 +9210,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageVersionUninstallRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9118,6 +9292,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_STATUS_DESCRIPTOR
     feature: "packaging",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for SubscriberPackageVersionUninstallRequestStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

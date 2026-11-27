@@ -110,6 +110,8 @@ pub(crate) static GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GenComputingSummaryDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

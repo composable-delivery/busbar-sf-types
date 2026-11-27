@@ -97,6 +97,8 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: Some("GatewayProviderPaymentMethodType"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for GatewayProviderPaymentMethodType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -179,6 +181,8 @@ pub(crate) static GATEWAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "commerce",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for GatewayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GATEWAY_TYPE_DESCRIPTOR;
@@ -244,6 +248,8 @@ pub(crate) static IDEMPOTENCY_SUPPORT_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "commerce",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IdempotencySupportStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -341,6 +347,8 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("PaymentGatewayProvider"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PaymentGatewayProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -391,6 +399,8 @@ pub(crate) static PRODUCT_FAMILY_USAGE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductFamilyUsage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRODUCT_FAMILY_USAGE_DESCRIPTOR;
@@ -459,6 +469,8 @@ pub(crate) static PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "commerce",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductFamilyUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

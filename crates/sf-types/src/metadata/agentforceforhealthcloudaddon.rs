@@ -65,6 +65,8 @@ pub(crate) static DOC_EXTRACT_DEF_FLDR_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocExtractDefFldrType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -150,6 +152,8 @@ pub(crate) static DOC_EXTRACT_REQ_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocExtractReqStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -316,6 +320,8 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentExtractionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -388,6 +394,8 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentExtractionDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -444,6 +452,8 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_STEP_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentExtractionDefStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -510,6 +520,8 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentExtractionDefType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -626,6 +638,8 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentExtractionDefVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -698,6 +712,8 @@ pub(crate) static DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentExtrctDefProcFldr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -811,6 +827,8 @@ pub(crate) static EINSTEIN_AI_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("EinsteinAI"),
     };
 impl crate::descriptor::Described for EinsteinAISettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EINSTEIN_AI_SETTINGS_DESCRIPTOR;
@@ -824,6 +842,7 @@ impl crate::component::MetadataType for EinsteinAISettings {
 impl crate::traits::JsonSerializable for EinsteinAISettings {}
 impl crate::traits::SettingsType for EinsteinAISettings {
     const SCRATCH_DEF_KEY: &'static str = "einsteinAiSettings";
+    const MEMBER_NAME: &'static str = "EinsteinAI";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1093,6 +1112,8 @@ pub(crate) static EINSTEIN_GPT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("EinsteinGpt"),
     };
 impl crate::descriptor::Described for EinsteinGptSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1107,4 +1128,5 @@ impl crate::component::MetadataType for EinsteinGptSettings {
 impl crate::traits::JsonSerializable for EinsteinGptSettings {}
 impl crate::traits::SettingsType for EinsteinGptSettings {
     const SCRATCH_DEF_KEY: &'static str = "einsteinGptSettings";
+    const MEMBER_NAME: &'static str = "EinsteinGpt";
 }

@@ -67,6 +67,8 @@ pub(crate) static SECURITY_CUSTOM_BASELINE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SecurityCustomBaseline {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -148,6 +150,8 @@ pub(crate) static SECURITY_SIGNAL_SOURCE_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SecuritySignalSourceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -224,6 +228,8 @@ pub(crate) static SECURITY_SIGNAL_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "securitycenter",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SecuritySignalStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -290,6 +296,8 @@ pub(crate) static SECURITY_SIGNAL_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SecuritySignalWorkspace {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

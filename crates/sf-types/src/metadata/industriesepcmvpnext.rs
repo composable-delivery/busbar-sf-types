@@ -73,6 +73,8 @@ pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("ProductAttrDisplayConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductAttrDisplayConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

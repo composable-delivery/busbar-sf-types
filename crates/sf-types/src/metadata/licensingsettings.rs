@@ -61,6 +61,8 @@ pub(crate) static LICENSING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("Licensing"),
     };
 impl crate::descriptor::Described for LicensingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LICENSING_SETTINGS_DESCRIPTOR;
@@ -74,4 +76,5 @@ impl crate::component::MetadataType for LicensingSettings {
 impl crate::traits::JsonSerializable for LicensingSettings {}
 impl crate::traits::SettingsType for LicensingSettings {
     const SCRATCH_DEF_KEY: &'static str = "licensingSettings";
+    const MEMBER_NAME: &'static str = "Licensing";
 }

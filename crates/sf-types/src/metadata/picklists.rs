@@ -250,6 +250,8 @@ pub(crate) static PICKLIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PicklistValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PICKLIST_VALUE_DESCRIPTOR;
@@ -297,6 +299,8 @@ pub(crate) static RECORD_TYPE_PICKLIST_VALUE_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecordTypePicklistValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

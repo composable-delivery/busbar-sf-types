@@ -146,6 +146,8 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynUiCardElmntActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -203,6 +205,8 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynUiCardElmntActnDtasrc {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -353,6 +357,8 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynUiCardEventActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -410,6 +416,8 @@ pub(crate) static DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynUiCardEvntActionDtasrc {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -476,6 +484,8 @@ pub(crate) static DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR: crate::descriptor::
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardActionOpenIn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -545,6 +555,8 @@ pub(crate) static DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -722,6 +734,8 @@ pub(crate) static DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR: crate::descripto
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardBaseElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -794,6 +808,8 @@ pub(crate) static DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -866,6 +882,8 @@ pub(crate) static DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardDatasourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -951,6 +969,8 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("DynamicUiCardDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1099,6 +1119,8 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardElementDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1212,6 +1234,8 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardEventDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1284,6 +1308,8 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1353,6 +1379,8 @@ pub(crate) static DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR: crate::descriptor:
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardSelectableMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1382,6 +1410,8 @@ pub(crate) static DYNAMIC_UI_CARD_TARGET_DESCRIPTOR: crate::descriptor::TypeDesc
                 &DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1467,6 +1497,8 @@ pub(crate) static DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1530,6 +1562,8 @@ pub(crate) static DYNAMIC_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DYNAMIC_UI_CARD_TYPE_DESCRIPTOR;
@@ -1741,6 +1775,8 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2035,6 +2071,8 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DynamicUiCardVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2098,6 +2136,8 @@ pub(crate) static FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORMAT_TYPE_DESCRIPTOR;
@@ -2205,6 +2245,8 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("UIBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UIBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_BUNDLE_DESCRIPTOR;
@@ -2276,6 +2318,8 @@ pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UiFormatSpecification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2364,6 +2408,8 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("UiFormatSpecificationSet"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UiFormatSpecificationSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

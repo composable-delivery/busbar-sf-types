@@ -114,6 +114,8 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProcedurePlanCriterion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -225,6 +227,8 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("ProcedurePlanDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProcedurePlanDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -390,6 +394,8 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProcedurePlanDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -640,6 +646,8 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProcedurePlanOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -765,6 +773,8 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProcedurePlanSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

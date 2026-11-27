@@ -3221,11 +3221,6 @@
     {
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
-      "target": "AccountForecastSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
       "target": "AccountIntelligenceSettings"
     },
     {
@@ -3242,11 +3237,6 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "AccountingSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "AcctMgrTargetSettings"
     },
     {
       "relationship": "Contains",
@@ -3392,11 +3382,6 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "CampaignSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "CareBenefitVerifySettings"
     },
     {
       "relationship": "Contains",
@@ -3681,11 +3666,6 @@
     {
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
-      "target": "EmbeddedServiceMenuSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
       "target": "EmergencySettings"
     },
     {
@@ -3757,41 +3737,6 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "ExternalClientAppSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "ExtlClntAppCanvasSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "ExtlClntAppGlobalOauthSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "ExtlClntAppMobileSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "ExtlClntAppNotificationSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "ExtlClntAppOauthSecuritySettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "ExtlClntAppOauthSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "ExtlClntAppPushSettings"
     },
     {
       "relationship": "Contains",
@@ -3877,11 +3822,6 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "IdentityProviderSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "IframeWhiteListUrlSettings"
     },
     {
       "relationship": "Contains",
@@ -3972,11 +3912,6 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "IndustriesMaczPricingSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "IndustriesManufacturingSettings"
     },
     {
       "relationship": "Contains",
@@ -4107,11 +4042,6 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "LeadConfigSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "LeadConvertSettings"
     },
     {
       "relationship": "Contains",
@@ -4477,11 +4407,6 @@
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
       "target": "RiskMgmtSettings"
-    },
-    {
-      "relationship": "Contains",
-      "source": "ScratchOrgSettings",
-      "target": "SalesAgreementSettings"
     },
     {
       "relationship": "Contains",

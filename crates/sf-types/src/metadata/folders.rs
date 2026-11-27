@@ -94,6 +94,8 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Folder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FOLDER_DESCRIPTOR;
@@ -189,6 +191,8 @@ pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Group"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Group {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GROUP_DESCRIPTOR;
@@ -284,6 +288,8 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("PublicKeyCertificate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PublicKeyCertificate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -397,6 +403,8 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: Some("PublicKeyCertificateSet"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PublicKeyCertificateSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -430,6 +438,8 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_KEY_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PublicKeyCertificateSetKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -496,6 +506,8 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "folders",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PublicKeyCertificateSetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

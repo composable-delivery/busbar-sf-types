@@ -1,12 +1,14 @@
 //! The generated types, built from the parsed declarations: each struct with its merged
 //! fields, each enum with its variants, and where each one goes.
 
+use super::documents::Document;
 use super::naming::{field_ident_name, pascal_case, snake_case, type_ident_name};
 use super::resolution::{Binding, DeclarationId, Program, ResolveError};
 use super::typescript::{Definition, Member, TsKind, TsType};
 use super::{GenerationError, Multiplicity, Presence, ScalarKind, TypeKind, UnresolvedReason};
 use crate::categories::{ABSTRACT_METADATA_BASES, INDEX_TYPES};
 use crate::categorizer::{Categorizer, Category};
+use crate::registry::raw::{RegistryFile, RegistryType};
 use crate::schema_additions::NumericKind;
 use petgraph::algo::{has_path_connecting, tarjan_scc};
 use petgraph::graph::{DiGraph, NodeIndex};
@@ -21,6 +23,11 @@ const METADATA: &str = "Metadata";
 const METADATA_WITH_CONTENT: &str = "MetadataWithContent";
 /// The category name whose structs are Tooling records.
 const PACKAGING_CATEGORY: &str = "packaging";
+/// The end of the name of every org settings type; the rest of the name is the name of the
+/// type's one component.
+const SETTINGS_SUFFIX: &str = "Settings";
+/// The name of the registry type that every org settings type is deployed under.
+const SETTINGS_REGISTRY_TYPE: &str = "Settings";
 /// The module that holds the scratch-org settings container.
 pub(super) const SCRATCH_DEF_MODULE: &str = "settings::scratch_def";
 /// The scratch-org settings container's name.
@@ -51,6 +58,8 @@ pub(super) struct Model {
     pub types: Vec<GenType>,
     /// The categories the types were placed by.
     pub categorizer: Categorizer,
+    /// The name of every type of the registry, top-level or child; empty without a registry.
+    pub registered: BTreeSet<String>,
 }
 
 /// One generated struct or enum.
@@ -131,9 +140,46 @@ pub(super) enum Target {
 
 impl Model {
     /// Builds every type from the program's declarations, each placed in the category that
-    /// `categorizer` gives it.
-    pub fn build(program: &Program, categorizer: Categorizer) -> Result<Self, GenerationError> {
-        Builder::new(program, categorizer)?.finish()
+    /// `categorizer` gives it. A type that `registry` lists by name is never a
+    /// [`TypeKind::Settings`] type.
+    pub fn build(
+        program: &Program,
+        categorizer: Categorizer,
+        registry: Option<&RegistryFile>,
+    ) -> Result<Self, GenerationError> {
+        let mut registered = BTreeSet::new();
+        if let Some(registry) = registry {
+            registered_names(&registry.types, &mut registered);
+        }
+        Builder::new(program, categorizer, registered)?.finish()
+    }
+
+    /// The name of the one component of the settings type `id`: the type's Salesforce name
+    /// without [`SETTINGS_SUFFIX`]. `None` for a type of another kind.
+    pub fn settings_member(&self, id: TypeId) -> Option<&str> {
+        let t = self.types.get(id)?;
+        if t.kind != TypeKind::Settings {
+            return None;
+        }
+        settings_member(t.salesforce_name.as_deref().unwrap_or(&t.rust_name))
+    }
+
+    /// The name of the registry type that components of `id` are deployed under, when the
+    /// registry lists it: [`SETTINGS_REGISTRY_TYPE`] for a settings type, the type's own name
+    /// for another component, and the child type's name for one of the document types
+    /// `documents`.
+    pub fn registry_type_name<'m>(
+        &'m self,
+        id: TypeId,
+        documents: &'m BTreeMap<TypeId, Document>,
+    ) -> Option<&'m str> {
+        let t = self.types.get(id)?;
+        let name = match t.kind {
+            TypeKind::Settings => SETTINGS_REGISTRY_TYPE,
+            TypeKind::MetadataComponent => t.salesforce_name.as_deref()?,
+            _ => documents.get(&id)?.name.as_str(),
+        };
+        self.registered.contains(name).then_some(name)
     }
 
     /// The struct fields of `id`, empty for an enum.
@@ -183,6 +229,7 @@ struct Owner {
 struct Builder<'p> {
     program: &'p Program,
     categorizer: Categorizer,
+    registered: BTreeSet<String>,
     shapes: BTreeMap<DeclarationId, Shape<'p>>,
     ids: BTreeMap<DeclarationId, TypeId>,
     decls: Vec<DeclarationId>,
@@ -194,7 +241,11 @@ struct Builder<'p> {
 }
 
 impl<'p> Builder<'p> {
-    fn new(program: &'p Program, categorizer: Categorizer) -> Result<Self, GenerationError> {
+    fn new(
+        program: &'p Program,
+        categorizer: Categorizer,
+        registered: BTreeSet<String>,
+    ) -> Result<Self, GenerationError> {
         let mut shapes = BTreeMap::new();
         for (id, definition) in program.declarations() {
             shapes.insert(id, shape_of(definition));
@@ -202,6 +253,7 @@ impl<'p> Builder<'p> {
         let mut builder = Self {
             program,
             categorizer,
+            registered,
             shapes,
             ids: BTreeMap::new(),
             decls: Vec::new(),
@@ -400,6 +452,7 @@ impl<'p> Builder<'p> {
         Ok(Model {
             types: self.types,
             categorizer: self.categorizer,
+            registered: self.registered,
         })
     }
 
@@ -842,7 +895,8 @@ impl<'p> Builder<'p> {
         fields
     }
 
-    /// Sets each declared struct's kind from its bases, its name and its category.
+    /// Sets each declared struct's kind from its bases, its name, the registry and its
+    /// category.
     fn assign_kinds(&mut self) {
         let metadata: BTreeSet<TypeId> = self
             .types
@@ -882,11 +936,15 @@ impl<'p> Builder<'p> {
                 .salesforce_name
                 .as_deref()
                 .is_some_and(|name| ABSTRACT_METADATA_BASES.contains(&name));
+            // The registry lists every org settings type under the one type `Settings`. A type
+            // it lists by name has a directory and a suffix of its own, whatever its name.
+            let name = t.salesforce_name.as_deref().unwrap_or(&t.rust_name);
+            let org_settings = settings_member(name).is_some() && !self.registered.contains(name);
             let kind = if index {
                 TypeKind::Index
             } else if metadata.contains(&id) || (reaches_metadata && abstract_base) {
                 TypeKind::MetadataBase
-            } else if reaches_metadata && t.rust_name.ends_with("Settings") {
+            } else if reaches_metadata && org_settings {
                 TypeKind::Settings
             } else if reaches_metadata {
                 TypeKind::MetadataComponent
@@ -1159,6 +1217,24 @@ fn unique_field_name(wire: &str, used: &mut BTreeSet<String>) -> String {
         n += 1;
     }
     name
+}
+
+/// Adds the name of each of `types`, and of their child types at every depth, to `names`.
+fn registered_names(types: &BTreeMap<String, RegistryType>, names: &mut BTreeSet<String>) {
+    for registered in types.values() {
+        names.insert(registered.name.clone());
+        if let Some(children) = &registered.children {
+            registered_names(&children.types, names);
+        }
+    }
+}
+
+/// The name of the one component of an org settings type named `type_name`: the name without
+/// [`SETTINGS_SUFFIX`]. `None` when the name does not end in the suffix or is the suffix alone.
+fn settings_member(type_name: &str) -> Option<&str> {
+    type_name
+        .strip_suffix(SETTINGS_SUFFIX)
+        .filter(|member| !member.is_empty())
 }
 
 /// The key of a settings type in a scratch org definition: its name in camel case.

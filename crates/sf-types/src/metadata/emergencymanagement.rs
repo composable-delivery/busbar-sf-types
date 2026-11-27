@@ -89,6 +89,8 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceMgmtKnwlgArtclConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -124,6 +126,8 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("ServiceMgmtKnwlgArtclConfig"),
 };
 impl crate::descriptor::Described for ServiceMgmtKnwlgArtclConfigSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -138,4 +142,5 @@ impl crate::component::MetadataType for ServiceMgmtKnwlgArtclConfigSettings {
 impl crate::traits::JsonSerializable for ServiceMgmtKnwlgArtclConfigSettings {}
 impl crate::traits::SettingsType for ServiceMgmtKnwlgArtclConfigSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceMgmtKnwlgArtclConfigSettings";
+    const MEMBER_NAME: &'static str = "ServiceMgmtKnwlgArtclConfig";
 }

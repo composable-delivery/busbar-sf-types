@@ -65,7 +65,7 @@ pub(crate) static CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
     crate::descriptor::TypeDescriptor {
         rust_name: "CareBenefitVerifySettings",
         salesforce_name: Some("CareBenefitVerifySettings"),
-        kind: crate::descriptor::TypeKind::Settings,
+        kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::genaiassessmentquestions",
         feature: "genaiassessmentquestions",
         bases: &[crate::descriptor::TypeRef::new(
@@ -172,6 +172,8 @@ pub(crate) static CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("CareBenefitVerifySettings"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareBenefitVerifySettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -182,10 +184,6 @@ impl crate::component::MetadataType for CareBenefitVerifySettings {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
-}
-impl crate::traits::JsonSerializable for CareBenefitVerifySettings {}
-impl crate::traits::SettingsType for CareBenefitVerifySettings {
-    const SCRATCH_DEF_KEY: &'static str = "careBenefitVerifySettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -269,6 +267,8 @@ pub(crate) static CARE_LIMIT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: Some("CareLimitType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareLimitType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CARE_LIMIT_TYPE_DESCRIPTOR;
@@ -346,6 +346,8 @@ pub(crate) static CARE_LIMIT_TYPE_METRIC_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareLimitTypeMetricType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -437,6 +439,8 @@ pub(crate) static CARE_PROVIDER_AFFL_ROLE_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("CareProviderAfflRoleConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareProviderAfflRoleConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -506,6 +510,8 @@ pub(crate) static CARE_PROVIDER_AFFL_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareProviderAfflType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -623,6 +629,8 @@ pub(crate) static CARE_PROVIDER_SEARCH_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("CareProviderSearchConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareProviderSearchConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -761,6 +769,8 @@ pub(crate) static CARE_SYSTEM_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("CareSystemFieldMapping"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CareSystemFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -845,6 +855,8 @@ pub(crate) static EXTERNAL_STORAGE_PRVD_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("ExternalStoragePrvdConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalStoragePrvdConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -900,6 +912,8 @@ pub(crate) static INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesLsCommercial"),
     };
 impl crate::descriptor::Described for IndustriesLsCommercialSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -914,6 +928,7 @@ impl crate::component::MetadataType for IndustriesLsCommercialSettings {
 impl crate::traits::JsonSerializable for IndustriesLsCommercialSettings {}
 impl crate::traits::SettingsType for IndustriesLsCommercialSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesLsCommercialSettings";
+    const MEMBER_NAME: &'static str = "IndustriesLsCommercial";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -982,6 +997,8 @@ pub(crate) static OBJECT_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectRelationshipType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1049,6 +1066,8 @@ pub(crate) static PROVIDER_SEARCH_OBJECT_MAPPING_DESCRIPTOR: crate::descriptor::
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProviderSearchObjectMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1182,6 +1201,8 @@ pub(crate) static SCORE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ScoreCategory"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScoreCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCORE_CATEGORY_DESCRIPTOR;
@@ -1251,6 +1272,8 @@ pub(crate) static SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScoreCategoryCalcInsight {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1329,6 +1352,8 @@ pub(crate) static SCORE_RANGE_CLASSIFICATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScoreRangeClassification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1410,6 +1435,8 @@ pub(crate) static SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SourceSystemFieldRole {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1604,6 +1631,8 @@ pub(crate) static UI_OBJECT_RELATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: Some("UIObjectRelationConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UIObjectRelationConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1661,6 +1690,8 @@ pub(crate) static UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UIObjectRelationFieldConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -97,6 +97,8 @@ pub(crate) static FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -160,6 +162,8 @@ pub(crate) static FINANCIAL_APP_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppDomain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FINANCIAL_APP_DOMAIN_DESCRIPTOR;
@@ -222,6 +226,8 @@ pub(crate) static FINANCIAL_APP_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -288,6 +294,8 @@ pub(crate) static FINANCIAL_APP_TAB_LEVEL_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppTabLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -369,6 +377,8 @@ pub(crate) static FINANCIAL_APP_TAB_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppTabType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -477,6 +487,8 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppUiConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -565,6 +577,8 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppUiTabConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -641,6 +655,8 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialAppUiTabCpntConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -727,6 +743,8 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialClientComponentConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -803,6 +821,8 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialEvaluationDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

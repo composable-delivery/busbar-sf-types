@@ -123,6 +123,8 @@ pub(crate) static FORECASTING_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("ForecastingFilter"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastingFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORECASTING_FILTER_DESCRIPTOR;
@@ -267,6 +269,8 @@ pub(crate) static FORECASTING_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("ForecastingFilterCondition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastingFilterCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -361,6 +365,8 @@ pub(crate) static FORECASTING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("ForecastingGroup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastingGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORECASTING_GROUP_DESCRIPTOR;
@@ -410,6 +416,8 @@ pub(crate) static FORECASTING_GROUP_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastingGroupItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -597,6 +605,8 @@ pub(crate) static FORECASTING_SOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("ForecastingSourceDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastingSourceDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -800,6 +810,8 @@ pub(crate) static FORECASTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("ForecastingType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORECASTING_TYPE_DESCRIPTOR;
@@ -926,6 +938,8 @@ pub(crate) static FORECASTING_TYPE_SOURCE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("ForecastingTypeSource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastingTypeSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1022,6 +1036,8 @@ pub(crate) static WIN_PROBABILITY_SCORING_SETUP_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WinProbabilityScoringSetup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1097,6 +1113,8 @@ pub(crate) static WIN_PROBABILITY_SCORING_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "forecasting",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WinProbabilityScoringStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

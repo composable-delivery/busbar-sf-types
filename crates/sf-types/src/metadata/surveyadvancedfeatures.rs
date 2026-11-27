@@ -73,6 +73,8 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BusinessProcessDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -126,6 +128,8 @@ pub(crate) static BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BusinessProcessFeedback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -207,6 +211,8 @@ pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("BusinessProcessGroup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BusinessProcessGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -279,6 +285,8 @@ pub(crate) static EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "surveyadvancedfeatures",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpFeedbackCollType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -420,6 +428,8 @@ pub(crate) static SURVEY_QUESTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "surveyadvancedfeatures",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SurveyQuestionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SURVEY_QUESTION_TYPE_DESCRIPTOR;

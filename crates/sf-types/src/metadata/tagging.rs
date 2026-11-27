@@ -88,6 +88,8 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Tag {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TAG_DESCRIPTOR;
@@ -135,6 +137,8 @@ pub(crate) static TAG_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TagOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TAG_OPTION_DESCRIPTOR;
@@ -176,6 +180,8 @@ pub(crate) static TAG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TagProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TAG_PROPERTY_DESCRIPTOR;
@@ -278,6 +284,8 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TagSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TAG_SET_DESCRIPTOR;

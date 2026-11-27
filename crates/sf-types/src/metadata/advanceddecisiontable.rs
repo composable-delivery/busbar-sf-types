@@ -121,6 +121,8 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BATCH_DATA_SOURCE_DESCRIPTOR;
@@ -173,6 +175,8 @@ pub(crate) static BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchDataSourceOrderField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -287,6 +291,8 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchDataSrcFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -462,6 +468,8 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("BatchProcessJobDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BatchProcessJobDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -551,6 +559,8 @@ pub(crate) static DT_PARAMETER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DTParameterDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -623,6 +633,8 @@ pub(crate) static DT_ROW_LEVEL_OVERRIDE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DTRowLevelOverrideType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -736,6 +748,8 @@ pub(crate) static DT_SOURCE_CRITERIA_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DTSourceCriteriaOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -812,6 +826,8 @@ pub(crate) static DT_SOURCE_CRITERIA_VALUE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DTSourceCriteriaValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -881,6 +897,8 @@ pub(crate) static DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_SOURCE_TYPE_DESCRIPTOR;
@@ -946,6 +964,8 @@ pub(crate) static DECISION_MATRIX_COLUMN_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionMatrixColumnType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1035,6 +1055,8 @@ pub(crate) static DECISION_MATRIX_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionMatrixDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1111,6 +1133,8 @@ pub(crate) static DECISION_MATRIX_DEF_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionMatrixDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1239,6 +1263,8 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: Some("DecisionMatrixDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionMatrixDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1401,6 +1427,8 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("DecisionMatrixDefinitionVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionMatrixDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1502,6 +1530,8 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for DecisionMatrixDefinitionVersionColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1568,6 +1598,8 @@ pub(crate) static DECISION_MATRIX_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionMatrixType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DECISION_MATRIX_TYPE_DESCRIPTOR;
@@ -2054,6 +2086,8 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("DecisionTable"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DECISION_TABLE_DESCRIPTOR;
@@ -2134,6 +2168,8 @@ pub(crate) static DECISION_TABLE_COLLECT_OPERATOR_DESCRIPTOR: crate::descriptor:
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableCollectOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2203,6 +2239,8 @@ pub(crate) static DECISION_TABLE_CONDITION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableConditionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2280,6 +2318,8 @@ pub(crate) static DECISION_TABLE_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2396,6 +2436,8 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("DecisionTableDatasetLink"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableDatasetLink {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2471,6 +2513,8 @@ pub(crate) static DECISION_TABLE_DOWNLOAD_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableDownloadStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2546,6 +2590,8 @@ pub(crate) static DECISION_TABLE_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2705,6 +2751,8 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableFileImportVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2794,6 +2842,8 @@ pub(crate) static DECISION_TABLE_HIT_POLICY_DESCRIPTOR: crate::descriptor::TypeD
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableHitPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2907,6 +2957,8 @@ pub(crate) static DECISION_TABLE_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3113,6 +3165,8 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3182,6 +3236,8 @@ pub(crate) static DECISION_TABLE_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3263,6 +3319,8 @@ pub(crate) static DECISION_TABLE_REFRESH_STATUS_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableRefreshStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3344,6 +3402,8 @@ pub(crate) static DECISION_TABLE_SORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableSortType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3417,6 +3477,8 @@ pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableSourceCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3490,6 +3552,8 @@ pub(crate) static DECISION_TABLE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3575,6 +3639,8 @@ pub(crate) static DECISION_TABLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DECISION_TABLE_TYPE_DESCRIPTOR;
@@ -3651,6 +3717,8 @@ pub(crate) static DECISION_TABLE_UPLOAD_STATUS_DESCRIPTOR: crate::descriptor::Ty
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTableUploadStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3704,6 +3772,8 @@ pub(crate) static DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DecisionTblDatasetParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3936,6 +4006,8 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
             ),
         },
     ],
+    registry_type_name: Some("ExpressionSetDefinition"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExpressionSetDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4008,6 +4080,8 @@ pub(crate) static EXPS_SET_EXECUTION_MODE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetExecutionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4074,6 +4148,8 @@ pub(crate) static EXPS_SET_EXECUTION_SCALE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetExecutionScale {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4143,6 +4219,8 @@ pub(crate) static EXPS_SET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_TYPE_DESCRIPTOR;
@@ -4283,6 +4361,8 @@ pub(crate) static EXPS_SET_USAGE_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetUsageSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4349,6 +4429,8 @@ pub(crate) static RESOURCE_INITIALIZATION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ResourceInitializationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

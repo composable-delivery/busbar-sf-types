@@ -73,6 +73,8 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: Some("BlacklistedConsumer"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BlacklistedConsumer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BLACKLISTED_CONSUMER_DESCRIPTOR;
@@ -122,6 +124,8 @@ pub(crate) static CORS_WHITELIST_ORIGIN_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("CorsWhitelistOrigin"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CorsWhitelistOrigin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -221,6 +225,8 @@ pub(crate) static EXTERNAL_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -287,6 +293,8 @@ pub(crate) static EXTERNAL_CONNECTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalConnectionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -350,6 +358,8 @@ pub(crate) static IP_ADDRESS_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IPAddressFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &IP_ADDRESS_FEATURE_DESCRIPTOR;
@@ -468,6 +478,8 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: Some("IPAddressRange"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for IPAddressRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &IP_ADDRESS_RANGE_DESCRIPTOR;
@@ -539,6 +551,8 @@ pub(crate) static IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IPAddressUsageScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -608,6 +622,8 @@ pub(crate) static INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Type
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InboundConnPropertyName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -650,6 +666,8 @@ pub(crate) static INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InboundNetworkConnProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -749,6 +767,8 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: Some("InboundNetworkConnection"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for InboundNetworkConnection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -910,6 +930,8 @@ pub(crate) static OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Typ
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OutboundConnPropertyName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -952,6 +974,8 @@ pub(crate) static OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for OutboundNetworkConnProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1055,6 +1079,8 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("OutboundNetworkConnection"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for OutboundNetworkConnection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1105,6 +1131,8 @@ pub(crate) static REDIRECT_WHITELIST_URL_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: Some("RedirectWhitelistUrl"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for RedirectWhitelistUrl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -117,6 +117,8 @@ pub(crate) static DELEGATE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("DelegateGroup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DelegateGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DELEGATE_GROUP_DESCRIPTOR;

@@ -89,6 +89,8 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("AssessmentConfiguration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssessmentConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -158,6 +160,8 @@ pub(crate) static ASSESSMENT_CONFIGURATION_OPTION_DESCRIPTOR: crate::descriptor:
         feature: "assessments",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssessmentConfigurationOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -221,6 +225,8 @@ pub(crate) static ASSESSMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "assessments",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AssessmentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASSESSMENT_TYPE_DESCRIPTOR;

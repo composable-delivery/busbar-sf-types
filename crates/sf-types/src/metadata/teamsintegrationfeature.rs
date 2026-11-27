@@ -59,6 +59,8 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_CHANNEL_TYPE_DESCRIPTOR: crate::descripto
         feature: "teamsintegrationfeature",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SrvcMgmtCollabAppChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -148,6 +150,8 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_REF_OBJ_TYPE_DESCRIPTOR: crate::descripto
         feature: "teamsintegrationfeature",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SrvcMgmtCollabAppRefObjType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -282,6 +286,8 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SrvcMgmtObjCollabAppCnfg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

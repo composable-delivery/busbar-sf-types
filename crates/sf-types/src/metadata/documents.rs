@@ -135,6 +135,8 @@ pub(crate) static CONTENT_ASSET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ContentAsset"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentAsset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_ASSET_DESCRIPTOR;
@@ -214,6 +216,8 @@ pub(crate) static CONTENT_ASSET_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "documents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentAssetAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_ASSET_ACCESS_DESCRIPTOR;
@@ -279,6 +283,8 @@ pub(crate) static CONTENT_ASSET_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "documents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentAssetFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_ASSET_FORMAT_DESCRIPTOR;
@@ -336,6 +342,8 @@ pub(crate) static CONTENT_ASSET_LINK_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentAssetLink {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_ASSET_LINK_DESCRIPTOR;
@@ -414,6 +422,8 @@ pub(crate) static CONTENT_ASSET_RELATIONSHIPS_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentAssetRelationships {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -467,6 +477,8 @@ pub(crate) static CONTENT_ASSET_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentAssetVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -496,6 +508,8 @@ pub(crate) static CONTENT_ASSET_VERSIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 &CONTENT_ASSET_VERSION_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentAssetVersions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -566,6 +580,8 @@ pub(crate) static CONTENT_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("ContentTypeBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentTypeBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_TYPE_BUNDLE_DESCRIPTOR;
@@ -635,6 +651,8 @@ pub(crate) static CONTENT_TYPE_BUNDLE_RESOURCE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentTypeBundleResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -694,6 +712,8 @@ pub(crate) static CONTENT_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentWorkspace {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_WORKSPACE_DESCRIPTOR;
@@ -971,6 +991,8 @@ pub(crate) static CONTENT_WORKSPACE_PERMISSION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ContentWorkspacePermission {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1072,6 +1094,8 @@ pub(crate) static DOC_PROC_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: Some("DocProcDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocProcDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOC_PROC_DEFINITION_DESCRIPTOR;
@@ -1143,6 +1167,8 @@ pub(crate) static DOC_PROC_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "documents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocProcDefinitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1239,6 +1265,8 @@ pub(crate) static DOC_PROC_DEFINITION_VER_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocProcDefinitionVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1308,6 +1336,8 @@ pub(crate) static DOC_PROC_DEFINITION_VER_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "documents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocProcDefinitionVerStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1411,6 +1441,8 @@ pub(crate) static DOCUMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Document"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Document {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOCUMENT_DESCRIPTOR;
@@ -1519,6 +1551,8 @@ pub(crate) static DOCUMENT_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: Some("DocumentFolder"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DocumentFolder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOCUMENT_FOLDER_DESCRIPTOR;
@@ -1596,6 +1630,8 @@ pub(crate) static WS_PERM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "documents",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WsPermType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WS_PERM_TYPE_DESCRIPTOR;

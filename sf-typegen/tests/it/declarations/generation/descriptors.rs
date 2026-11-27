@@ -133,6 +133,8 @@ fn exemplar_component_descriptor_is_the_exemplars() {
                 FieldTarget::Type(path("metadata::apex::ApexCodeUnitStatus")),
             ),
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
     assert_eq!(generated.descriptor("ApexTrigger"), &expected);
 }
@@ -150,6 +152,8 @@ fn exemplar_bases_descriptors_are_the_exemplars() {
             feature: "apex".to_owned(),
             bases: vec![],
             fields: vec![optional_string("full_name", "fullName")],
+            registry_type_name: None,
+            settings_member: None,
         }
     );
     assert_eq!(
@@ -165,6 +169,8 @@ fn exemplar_bases_descriptors_are_the_exemplars() {
                 optional_string("full_name", "fullName"),
                 optional_string("content", "content"),
             ],
+            registry_type_name: None,
+            settings_member: None,
         }
     );
 }

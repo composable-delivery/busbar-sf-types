@@ -215,6 +215,8 @@ pub(crate) static CHATTER_ANSWERS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("ChatterAnswers"),
     };
 impl crate::descriptor::Described for ChatterAnswersSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -229,4 +231,5 @@ impl crate::component::MetadataType for ChatterAnswersSettings {
 impl crate::traits::JsonSerializable for ChatterAnswersSettings {}
 impl crate::traits::SettingsType for ChatterAnswersSettings {
     const SCRATCH_DEF_KEY: &'static str = "chatterAnswersSettings";
+    const MEMBER_NAME: &'static str = "ChatterAnswers";
 }

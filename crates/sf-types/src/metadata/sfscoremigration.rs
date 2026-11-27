@@ -62,6 +62,8 @@ pub(crate) static DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR: crate::descriptor::TypeD
         feature: "sfscoremigration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DistanceMeasurementUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -131,6 +133,8 @@ pub(crate) static SCHEDULING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "sfscoremigration",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_MODE_DESCRIPTOR;
@@ -307,6 +311,8 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServiceScheduleConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

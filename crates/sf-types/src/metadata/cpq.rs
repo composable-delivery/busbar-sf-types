@@ -65,6 +65,8 @@ pub(crate) static ACCUMULATE_RESULT_COND_INPUT_TYPE_DESCRIPTOR: crate::descripto
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccumulateResultCondInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -154,6 +156,8 @@ pub(crate) static ACCUMULATE_RESULT_OPERATOR_DESCRIPTOR: crate::descriptor::Type
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccumulateResultOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -229,6 +233,8 @@ pub(crate) static CONDITION_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConditionAggregationFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -298,6 +304,8 @@ pub(crate) static CONDITION_FILTER_INPUT_VALUE_TYPE_DESCRIPTOR: crate::descripto
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConditionFilterInputValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -391,6 +399,8 @@ pub(crate) static CONDITION_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConditionFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -454,6 +464,8 @@ pub(crate) static CONDITION_LOGIC_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConditionLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONDITION_LOGIC_DESCRIPTOR;
@@ -519,6 +531,8 @@ pub(crate) static CONDITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConditionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONDITION_TYPE_DESCRIPTOR;
@@ -587,6 +601,8 @@ pub(crate) static INPUT_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for InputValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INPUT_VALUE_TYPE_DESCRIPTOR;
@@ -739,6 +755,8 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PriceRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_DESCRIPTOR;
@@ -825,6 +843,8 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PriceRuleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_ACTION_DESCRIPTOR;
@@ -886,6 +906,8 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PriceRuleActionItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1052,6 +1074,8 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PriceRuleCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_CONDITION_DESCRIPTOR;
@@ -1144,6 +1168,8 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PriceRuleConditionFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1171,6 +1197,8 @@ pub(crate) static PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PriceRuleExecutionStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1256,6 +1284,8 @@ pub(crate) static RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULE_STATUS_DESCRIPTOR;
@@ -1318,6 +1348,8 @@ pub(crate) static TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TargetEntityMatchType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1387,6 +1419,8 @@ pub(crate) static TYPE_OF_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "cpq",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TypeOfAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TYPE_OF_ACTION_DESCRIPTOR;

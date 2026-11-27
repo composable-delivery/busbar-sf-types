@@ -56,6 +56,8 @@ pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountForecastFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -165,7 +167,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
     crate::descriptor::TypeDescriptor {
         rust_name: "AccountForecastSettings",
         salesforce_name: Some("AccountForecastSettings"),
-        kind: crate::descriptor::TypeKind::Settings,
+        kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::embeddedaiformfg",
         feature: "embeddedaiformfg",
         bases: &[crate::descriptor::TypeRef::new(
@@ -350,6 +352,8 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("AccountForecastSettings"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AccountForecastSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -360,10 +364,6 @@ impl crate::component::MetadataType for AccountForecastSettings {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
-}
-impl crate::traits::JsonSerializable for AccountForecastSettings {}
-impl crate::traits::SettingsType for AccountForecastSettings {
-    const SCRATCH_DEF_KEY: &'static str = "accountForecastSettings";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -393,7 +393,7 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
     crate::descriptor::TypeDescriptor {
         rust_name: "AcctMgrTargetSettings",
         salesforce_name: Some("AcctMgrTargetSettings"),
-        kind: crate::descriptor::TypeKind::Settings,
+        kind: crate::descriptor::TypeKind::MetadataComponent,
         module: "metadata::embeddedaiformfg",
         feature: "embeddedaiformfg",
         bases: &[crate::descriptor::TypeRef::new(
@@ -444,6 +444,8 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("AcctMgrTargetSettings"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AcctMgrTargetSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -454,10 +456,6 @@ impl crate::component::MetadataType for AcctMgrTargetSettings {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
-}
-impl crate::traits::JsonSerializable for AcctMgrTargetSettings {}
-impl crate::traits::SettingsType for AcctMgrTargetSettings {
-    const SCRATCH_DEF_KEY: &'static str = "acctMgrTargetSettings";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -520,6 +518,8 @@ pub(crate) static ADV_ACC_FORECAST_SET_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAccForecastSetStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -580,6 +580,8 @@ pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAccountForecastFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -629,6 +631,8 @@ pub(crate) static ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAccountForecastPeriod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -978,6 +982,8 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        registry_type_name: Some("AdvAccountForecastSet"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAccountForecastSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1056,6 +1062,8 @@ pub(crate) static ADV_ACCT_FCST_CALC_FREQUENCY_DESCRIPTOR: crate::descriptor::Ty
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFcstCalcFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1122,6 +1130,8 @@ pub(crate) static ADV_ACCT_FCST_FORMULA_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctFcstFormulaType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1186,6 +1196,8 @@ pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctForecastAdjPeriod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1241,6 +1253,8 @@ pub(crate) static ADV_ACCT_FORECAST_DIM_SOURCE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: Some("AdvAcctForecastDimSource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctForecastDimSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1313,6 +1327,8 @@ pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctForecastDimension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1392,6 +1408,8 @@ pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: Some("AdvAcctForecastPeriodGroup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AdvAcctForecastPeriodGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1464,6 +1482,8 @@ pub(crate) static CALCULATION_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CalculationFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1530,6 +1550,8 @@ pub(crate) static FORECAST_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORECAST_FREQUENCY_DESCRIPTOR;
@@ -1595,6 +1617,8 @@ pub(crate) static FORECAST_PERIOD_GROUP_STATUS_DESCRIPTOR: crate::descriptor::Ty
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ForecastPeriodGroupStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1661,6 +1685,8 @@ pub(crate) static FORMULA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FormulaType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORMULA_TYPE_DESCRIPTOR;
@@ -1741,6 +1767,8 @@ pub(crate) static MAPPING_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MappingUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAPPING_USAGE_TYPE_DESCRIPTOR;
@@ -1825,6 +1853,8 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: Some("MfgProgramTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MfgProgramTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MFG_PROGRAM_TEMPLATE_DESCRIPTOR;
@@ -1956,6 +1986,8 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MfgProgramTemplateItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2025,6 +2057,8 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MfgProgramTemplateStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2091,6 +2125,8 @@ pub(crate) static MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MfgProgramTransformationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2164,6 +2200,8 @@ pub(crate) static OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjHierarchyMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2370,6 +2408,8 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: Some("ObjectHierarchyRelationship"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectHierarchyRelationship {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2442,6 +2482,8 @@ pub(crate) static TEAM_MEMBER_HIERARCHY_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for TeamMemberHierarchyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

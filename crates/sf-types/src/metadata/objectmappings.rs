@@ -131,6 +131,8 @@ pub(crate) static FIELD_SOURCE_TARGET_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FieldSourceTargetMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -194,6 +196,8 @@ pub(crate) static OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "objectmappings",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjFldValMapUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -280,6 +284,8 @@ pub(crate) static OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectFieldValueMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -393,6 +399,8 @@ pub(crate) static OBJECT_SOURCE_TARGET_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("ObjectSourceTargetMap"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ObjectSourceTargetMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

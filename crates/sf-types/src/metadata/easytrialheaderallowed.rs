@@ -89,6 +89,8 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("IntegArtifactDef"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for IntegArtifactDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INTEG_ARTIFACT_DEF_DESCRIPTOR;
@@ -139,6 +141,8 @@ pub(crate) static PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("PaynowStarterUpgradeEnabled"),
 };
 impl crate::descriptor::Described for PaynowStarterUpgradeEnabledSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -153,4 +157,5 @@ impl crate::component::MetadataType for PaynowStarterUpgradeEnabledSettings {
 impl crate::traits::JsonSerializable for PaynowStarterUpgradeEnabledSettings {}
 impl crate::traits::SettingsType for PaynowStarterUpgradeEnabledSettings {
     const SCRATCH_DEF_KEY: &'static str = "paynowStarterUpgradeEnabledSettings";
+    const MEMBER_NAME: &'static str = "PaynowStarterUpgradeEnabled";
 }

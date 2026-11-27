@@ -82,6 +82,8 @@ pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        registry_type_name: Some("ClauseCatgConfiguration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ClauseCatgConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -154,6 +156,8 @@ pub(crate) static CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "clausemanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ClmCategoryUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

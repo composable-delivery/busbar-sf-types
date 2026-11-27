@@ -30,6 +30,16 @@ pub struct TypeDescriptor {
     /// Every field of the struct, in declaration order, the bases' fields first; empty for an
     /// enum.
     pub fields: Vec<FieldDescriptor>,
+    /// The name of the registry type that components of this type are deployed under:
+    /// `Settings` for a [`Settings`](TypeKind::Settings) type, the type's own Salesforce name
+    /// for a [`MetadataComponent`](TypeKind::MetadataComponent) the registry lists, and the
+    /// child type's name for a document type. `None` for every other type, and for every type
+    /// when the sources have no registry.
+    pub registry_type_name: Option<String>,
+    /// The name of the one component of a [`Settings`](TypeKind::Settings) type, which is the
+    /// type's Salesforce name without `Settings` (`Security` for `SecuritySettings`); `None`
+    /// for a type of another kind.
+    pub settings_member: Option<String>,
 }
 
 /// What kind of Salesforce type a generated type is.
@@ -38,14 +48,20 @@ pub struct TypeDescriptor {
 pub enum TypeKind {
     /// A struct whose bases reach the declaration named `Metadata`, that is not named in
     /// [`ABSTRACT_METADATA_BASES`](crate::categories::ABSTRACT_METADATA_BASES), and that is
-    /// not a [`Settings`](Self::Settings) type. Other types may extend it (`PermissionSet`,
+    /// not a [`Settings`](Self::Settings) type: its name does not end in `Settings`, or the
+    /// registry lists a type of that name. Other types may extend it (`PermissionSet`,
     /// extended by `MutingPermissionSet`; `Folder`, extended by `DashboardFolder` and the other
     /// folder types declared as `type DashboardFolder = Folder`); being extended changes
     /// nothing.
     MetadataComponent,
-    /// A metadata component whose name ends in `Settings`, by the same rule: extended or not,
-    /// it is a settings type unless it is named in
-    /// [`ABSTRACT_METADATA_BASES`](crate::categories::ABSTRACT_METADATA_BASES).
+    /// A metadata component that is one area of org settings, deployed under the registry type
+    /// `Settings`: a struct whose bases reach `Metadata`, that is not named in
+    /// [`ABSTRACT_METADATA_BASES`](crate::categories::ABSTRACT_METADATA_BASES), whose
+    /// Salesforce name ends in `Settings` after at least one other character, and whose name
+    /// the registry of the sources does not list as a type of its own. A type the registry
+    /// lists, such as `IndustriesManufacturingSettings`, is a
+    /// [`MetadataComponent`](Self::MetadataComponent) of that registry type. Extended or not
+    /// changes nothing.
     Settings,
     /// A struct named in [`ABSTRACT_METADATA_BASES`](crate::categories::ABSTRACT_METADATA_BASES),
     /// such as `Metadata`, `MetadataWithContent` or `RoleOrTerritory`: declared only for other

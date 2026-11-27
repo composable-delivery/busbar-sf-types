@@ -59,6 +59,8 @@ pub(crate) static AUTHORING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "disclosureframework",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AuthoringMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUTHORING_MODE_DESCRIPTOR;
@@ -144,6 +146,8 @@ pub(crate) static DISCLOSURE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("DisclosureDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DisclosureDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -355,6 +359,8 @@ pub(crate) static DISCLOSURE_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("DisclosureDefinitionVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DisclosureDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -477,6 +483,8 @@ pub(crate) static DISCLOSURE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("DisclosureType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DisclosureType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCLOSURE_TYPE_DESCRIPTOR;

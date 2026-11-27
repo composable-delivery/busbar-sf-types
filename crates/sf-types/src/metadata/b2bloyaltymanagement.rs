@@ -165,6 +165,8 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("BenefitAction"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BenefitAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BENEFIT_ACTION_DESCRIPTOR;
@@ -259,6 +261,8 @@ pub(crate) static BENEFIT_ACTION_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BenefitActionDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -357,6 +361,8 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BenefitActionParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -384,6 +390,8 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BenefitActionParameterValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -991,6 +999,8 @@ pub(crate) static BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BusinessKnowledgeModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1029,6 +1039,8 @@ pub(crate) static EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExplainabilityMessageTemplateTokenMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1116,6 +1128,8 @@ pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetAdvancedCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1169,6 +1183,8 @@ pub(crate) static EXPRESSION_SET_AGGREGATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetAggregation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1211,6 +1227,8 @@ pub(crate) static EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1289,6 +1307,8 @@ pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetConditionCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1357,6 +1377,8 @@ pub(crate) static EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExpressionSetConditionExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1390,6 +1412,8 @@ pub(crate) static EXPRESSION_SET_CUSTOM_ELEMENT_DESCRIPTOR: crate::descriptor::T
                 &EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetCustomElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1443,6 +1467,8 @@ pub(crate) static EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetDecisionTable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1673,6 +1699,8 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: Some("ExpressionSetDefinitionVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1770,6 +1798,8 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetElementParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2153,6 +2183,8 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPRESSION_SET_STEP_DESCRIPTOR;
@@ -2194,6 +2226,8 @@ pub(crate) static EXPRESSION_SET_SUB_EXPRESSION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetSubExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2437,6 +2471,8 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2550,6 +2586,8 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpressionSetVariableField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2632,6 +2670,8 @@ pub(crate) static EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::T
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetAggregationFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2733,6 +2773,8 @@ pub(crate) static EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetConditionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2809,6 +2851,8 @@ pub(crate) static EXPS_SET_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STATUS_DESCRIPTOR;
@@ -2909,6 +2953,8 @@ pub(crate) static EXPS_SET_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STEP_TYPE_DESCRIPTOR;
@@ -2984,6 +3030,8 @@ pub(crate) static EXPS_SET_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_VALUE_TYPE_DESCRIPTOR;
@@ -3052,6 +3100,8 @@ pub(crate) static EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetVariableLookupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3145,6 +3195,8 @@ pub(crate) static EXPS_SET_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetVariableType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3194,6 +3246,8 @@ pub(crate) static INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesGamification"),
     };
 impl crate::descriptor::Described for IndustriesGamificationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3208,6 +3262,7 @@ impl crate::component::MetadataType for IndustriesGamificationSettings {
 impl crate::traits::JsonSerializable for IndustriesGamificationSettings {}
 impl crate::traits::SettingsType for IndustriesGamificationSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesGamificationSettings";
+    const MEMBER_NAME: &'static str = "IndustriesGamification";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -3605,6 +3660,8 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesLoyalty"),
     };
 impl crate::descriptor::Described for IndustriesLoyaltySettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3619,6 +3676,7 @@ impl crate::component::MetadataType for IndustriesLoyaltySettings {
 impl crate::traits::JsonSerializable for IndustriesLoyaltySettings {}
 impl crate::traits::SettingsType for IndustriesLoyaltySettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesLoyaltySettings";
+    const MEMBER_NAME: &'static str = "IndustriesLoyalty";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -3678,6 +3736,8 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcActParamOper {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3744,6 +3804,8 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcActParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3909,6 +3971,8 @@ pub(crate) static LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4010,6 +4074,8 @@ pub(crate) static LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR: crate::descriptor::
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcCondOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4082,6 +4148,8 @@ pub(crate) static LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcCondType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4148,6 +4216,8 @@ pub(crate) static LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcCrudActType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4217,6 +4287,8 @@ pub(crate) static LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4296,6 +4368,8 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcParmDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4365,6 +4439,8 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcParmType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4434,6 +4510,8 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR: crate::descriptor::Ty
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4507,6 +4585,8 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4576,6 +4656,8 @@ pub(crate) static LOYALTY_PGM_PROC_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyPgmProcStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4736,6 +4818,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyProgramProcess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4884,6 +4968,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4968,6 +5054,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for LoyaltyProgramProcessActionParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5045,6 +5133,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5114,6 +5204,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for LoyaltyProgramProcessConditionFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5291,6 +5383,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5458,6 +5552,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5509,6 +5605,8 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for LoyaltyProgramProcessRuleStepMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5568,6 +5666,8 @@ pub(crate) static LOYALTY_PROGRAM_SETUP_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: Some("LoyaltyProgramSetup"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for LoyaltyProgramSetup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5631,6 +5731,8 @@ pub(crate) static PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: Some("Settings"),
+    settings_member: Some("ProductCatalogManagement"),
 };
 impl crate::descriptor::Described for ProductCatalogManagementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5645,6 +5747,7 @@ impl crate::component::MetadataType for ProductCatalogManagementSettings {
 impl crate::traits::JsonSerializable for ProductCatalogManagementSettings {}
 impl crate::traits::SettingsType for ProductCatalogManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "productCatalogManagementSettings";
+    const MEMBER_NAME: &'static str = "ProductCatalogManagement";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -5718,6 +5821,8 @@ pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: Some("ProductSpecificationRecType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductSpecificationRecType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5783,6 +5888,8 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("ProductSpecificationType"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ProductSpecificationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

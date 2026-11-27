@@ -45,6 +45,8 @@ pub(crate) static OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("OpportunityScore"),
     };
 impl crate::descriptor::Described for OpportunityScoreSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -59,6 +61,7 @@ impl crate::component::MetadataType for OpportunityScoreSettings {
 impl crate::traits::JsonSerializable for OpportunityScoreSettings {}
 impl crate::traits::SettingsType for OpportunityScoreSettings {
     const SCRATCH_DEF_KEY: &'static str = "opportunityScoreSettings";
+    const MEMBER_NAME: &'static str = "OpportunityScore";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -137,6 +140,8 @@ pub(crate) static PIPELINE_INSP_METRIC_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("PipelineInspMetricConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PipelineInspMetricConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -232,6 +237,8 @@ pub(crate) static PIPELINE_INSPECTION_METRIC_DESCRIPTOR: crate::descriptor::Type
         feature: "mediaanalytics",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PipelineInspectionMetric {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

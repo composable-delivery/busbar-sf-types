@@ -260,6 +260,8 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Bot"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Bot {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_DESCRIPTOR;
@@ -362,6 +364,8 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("BotBlock"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotBlock {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_BLOCK_DESCRIPTOR;
@@ -496,6 +500,8 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotBlockVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_BLOCK_VERSION_DESCRIPTOR;
@@ -558,6 +564,8 @@ pub(crate) static BOT_DIALOG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotDialogGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_DIALOG_GROUP_DESCRIPTOR;
@@ -626,6 +634,8 @@ pub(crate) static BOT_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_SOURCE_TYPE_DESCRIPTOR;
@@ -871,6 +881,8 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("BotTemplate"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_TEMPLATE_DESCRIPTOR;
@@ -1353,6 +1365,8 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("BotVersion"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for BotVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_VERSION_DESCRIPTOR;
@@ -1421,6 +1435,8 @@ pub(crate) static CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR: crate::descriptor::T
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConvDefBlockVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1464,6 +1480,8 @@ pub(crate) static CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationDefinitionChannelProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1506,6 +1524,8 @@ pub(crate) static CONVERSATION_DEFINITION_GOAL_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationDefinitionGoal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1566,6 +1586,8 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationDefinitionNlpProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1632,6 +1654,8 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR:
     feature: "chatbot",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ConversationDefinitionNlpProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1659,6 +1683,8 @@ pub(crate) static CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationDefinitionPlanner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1701,6 +1727,8 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationSystemDialog {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1786,6 +1814,8 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationSystemDialogType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1835,6 +1865,8 @@ pub(crate) static EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("EinsteinDealInsights"),
     };
 impl crate::descriptor::Described for EinsteinDealInsightsSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1849,6 +1881,7 @@ impl crate::component::MetadataType for EinsteinDealInsightsSettings {
 impl crate::traits::JsonSerializable for EinsteinDealInsightsSettings {}
 impl crate::traits::SettingsType for EinsteinDealInsightsSettings {
     const SCRATCH_DEF_KEY: &'static str = "einsteinDealInsightsSettings";
+    const MEMBER_NAME: &'static str = "EinsteinDealInsights";
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -1909,6 +1942,8 @@ pub(crate) static LOCAL_ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LocalMlDomain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOCAL_ML_DOMAIN_DESCRIPTOR;
@@ -1989,6 +2024,8 @@ pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("MlDomain"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlDomain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_DOMAIN_DESCRIPTOR;
@@ -2073,6 +2110,8 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_DESCRIPTOR;
@@ -2119,6 +2158,8 @@ pub(crate) static ML_INTENT_UTTERANCE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlIntentUtterance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_UTTERANCE_DESCRIPTOR;
@@ -2145,6 +2186,8 @@ pub(crate) static ML_RELATED_INTENT_DESCRIPTOR: crate::descriptor::TypeDescripto
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlRelatedIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_RELATED_INTENT_DESCRIPTOR;
@@ -2254,6 +2297,8 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlSlotClass {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_SLOT_CLASS_DESCRIPTOR;
@@ -2332,6 +2377,8 @@ pub(crate) static ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlSlotClassDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2398,6 +2445,8 @@ pub(crate) static ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlSlotClassExtractionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2455,6 +2504,8 @@ pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MlSlotClassValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_SLOT_CLASS_VALUE_DESCRIPTOR;
@@ -2537,6 +2588,8 @@ pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PageContextVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2568,6 +2621,8 @@ pub(crate) static WELCOME_RECOMMENDATION_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for WelcomeRecommendation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

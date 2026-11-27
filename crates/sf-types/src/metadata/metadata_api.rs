@@ -68,6 +68,8 @@ pub(crate) static ASYNC_REQUEST_STATE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AsyncRequestState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASYNC_REQUEST_STATE_DESCRIPTOR;
@@ -147,6 +149,8 @@ pub(crate) static ASYNC_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AsyncResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASYNC_RESULT_DESCRIPTOR;
@@ -188,6 +192,8 @@ pub(crate) static CANCEL_DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CancelDeployResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CANCEL_DEPLOY_RESULT_DESCRIPTOR;
@@ -335,6 +341,8 @@ pub(crate) static CODE_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeCoverageResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_COVERAGE_RESULT_DESCRIPTOR;
@@ -398,6 +406,8 @@ pub(crate) static CODE_COVERAGE_WARNING_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeCoverageWarning {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -463,6 +473,8 @@ pub(crate) static CODE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CodeLocation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_LOCATION_DESCRIPTOR;
@@ -515,6 +527,8 @@ pub(crate) static DELETE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeleteResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DELETE_RESULT_DESCRIPTOR;
@@ -586,6 +600,8 @@ pub(crate) static DEPLOY_DETAILS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployDetails {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_DETAILS_DESCRIPTOR;
@@ -638,6 +654,8 @@ pub(crate) static DEPLOY_EXTENSION_RESULT_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployExtensionResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -710,6 +728,8 @@ pub(crate) static DEPLOY_EXTENSION_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployExtensionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -888,6 +908,8 @@ pub(crate) static DEPLOY_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_MESSAGE_DESCRIPTOR;
@@ -929,6 +951,8 @@ pub(crate) static DEPLOY_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployNotification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_NOTIFICATION_DESCRIPTOR;
@@ -997,6 +1021,8 @@ pub(crate) static DEPLOY_PROBLEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployProblemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_PROBLEM_TYPE_DESCRIPTOR;
@@ -1369,6 +1395,8 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Long),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_RESULT_DESCRIPTOR;
@@ -1465,6 +1493,8 @@ pub(crate) static DEPLOY_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DeployStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_STATUS_DESCRIPTOR;
@@ -1550,6 +1580,8 @@ pub(crate) static DESCRIBE_METADATA_OBJECT_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DescribeMetadataObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1614,6 +1646,8 @@ pub(crate) static DESCRIBE_METADATA_RESULT_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DescribeMetadataResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1704,6 +1738,8 @@ pub(crate) static DESCRIBE_VALUE_TYPE_RESULT_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for DescribeValueTypeResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1768,6 +1804,8 @@ pub(crate) static ERROR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Error {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ERROR_DESCRIPTOR;
@@ -7792,6 +7830,8 @@ pub(crate) static EXTENDED_ERROR_CODE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtendedErrorCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENDED_ERROR_CODE_DESCRIPTOR;
@@ -7820,6 +7860,8 @@ pub(crate) static EXTENDED_ERROR_DETAILS_DESCRIPTOR: crate::descriptor::TypeDesc
                 &EXTENDED_ERROR_CODE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtendedErrorDetails {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7981,6 +8023,8 @@ pub(crate) static FILE_PROPERTIES_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FileProperties {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FILE_PROPERTIES_DESCRIPTOR;
@@ -8077,6 +8121,8 @@ pub(crate) static FLOW_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCoverageResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_COVERAGE_RESULT_DESCRIPTOR;
@@ -8144,6 +8190,8 @@ pub(crate) static FLOW_COVERAGE_WARNING_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FlowCoverageWarning {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8201,6 +8249,8 @@ pub(crate) static LIST_METADATA_QUERY_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ListMetadataQuery {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIST_METADATA_QUERY_DESCRIPTOR;
@@ -8309,6 +8359,8 @@ pub(crate) static LOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LogCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOG_CATEGORY_DESCRIPTOR;
@@ -8394,6 +8446,8 @@ pub(crate) static LOG_CATEGORY_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LogCategoryLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOG_CATEGORY_LEVEL_DESCRIPTOR;
@@ -8435,6 +8489,8 @@ pub(crate) static LOG_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for LogInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOG_INFO_DESCRIPTOR;
@@ -8527,6 +8583,8 @@ pub(crate) static MANAGEABLE_STATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ManageableState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MANAGEABLE_STATE_DESCRIPTOR;
@@ -8601,6 +8659,8 @@ pub(crate) static PICKLIST_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PicklistEntry {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PICKLIST_ENTRY_DESCRIPTOR;
@@ -8629,6 +8689,8 @@ pub(crate) static READ_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &crate::common::METADATA_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReadResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &READ_RESULT_DESCRIPTOR;
@@ -8670,6 +8732,8 @@ pub(crate) static RETRIEVE_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RetrieveMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RETRIEVE_MESSAGE_DESCRIPTOR;
@@ -8766,6 +8830,8 @@ pub(crate) static RETRIEVE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RetrieveRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RETRIEVE_REQUEST_DESCRIPTOR;
@@ -8893,6 +8959,8 @@ pub(crate) static RETRIEVE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RetrieveResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RETRIEVE_RESULT_DESCRIPTOR;
@@ -8964,6 +9032,8 @@ pub(crate) static RETRIEVE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RetrieveStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RETRIEVE_STATUS_DESCRIPTOR;
@@ -9128,6 +9198,8 @@ pub(crate) static RUN_TEST_FAILURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RunTestFailure {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RUN_TEST_FAILURE_DESCRIPTOR;
@@ -9240,6 +9312,8 @@ pub(crate) static RUN_TEST_SUCCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RunTestSuccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RUN_TEST_SUCCESS_DESCRIPTOR;
@@ -9372,6 +9446,8 @@ pub(crate) static RUN_TESTS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RunTestsResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RUN_TESTS_RESULT_DESCRIPTOR;
@@ -9424,6 +9500,8 @@ pub(crate) static SAVE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SaveResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAVE_RESULT_DESCRIPTOR;
@@ -12264,6 +12342,8 @@ pub(crate) static STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for StatusCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STATUS_CODE_DESCRIPTOR;
@@ -12327,6 +12407,8 @@ pub(crate) static UPSERT_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for UpsertResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UPSERT_RESULT_DESCRIPTOR;
@@ -12443,6 +12525,8 @@ pub(crate) static VALUE_TYPE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ValueTypeField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VALUE_TYPE_FIELD_DESCRIPTOR;

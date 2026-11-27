@@ -123,6 +123,8 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("ReferralIntakeConfiguration"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReferralIntakeConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -221,6 +223,8 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReferralReceiverConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -62,6 +62,8 @@ pub(crate) static AVAILABILITY_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AvailabilityStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AVAILABILITY_STATUS_DESCRIPTOR;
@@ -176,6 +178,8 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("CanvasMetadata"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CanvasMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CANVAS_METADATA_DESCRIPTOR;
@@ -296,6 +300,8 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("ExternalAIModel"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalAIModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_AI_MODEL_DESCRIPTOR;
@@ -393,6 +399,8 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("ExternalAuthIdentityProvider"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalAuthIdentityProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -479,6 +487,8 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExternalAuthIdentityProviderParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -664,6 +674,8 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: Some("ExternalClientApplication"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalClientApplication {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -769,6 +781,8 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: Some("ExternalDataConnector"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -841,6 +855,8 @@ pub(crate) static EXTERNAL_DATA_SRC_DESC_SUBTYPE_DESCRIPTOR: crate::descriptor::
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataSrcDescSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -904,6 +920,8 @@ pub(crate) static EXTERNAL_DATA_SRC_DESC_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataSrcDescType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1031,6 +1049,8 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataSrcDescriptor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1270,6 +1290,8 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataTranField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1394,6 +1416,8 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("ExternalDataTranObject"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalDataTranObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1469,6 +1493,8 @@ pub(crate) static EXTERNAL_MODEL_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExternalModelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1650,6 +1676,8 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: Some("ExtlClntAppConfigurablePolicies"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtlClntAppConfigurablePolicies {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1728,6 +1756,8 @@ pub(crate) static EXTL_CLNT_APP_DIST_STATE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppDistState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1794,6 +1824,8 @@ pub(crate) static EXTL_CLNT_APP_MANAGED_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppManagedType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1854,6 +1886,8 @@ pub(crate) static EXTL_CLNT_APP_MOBILE_CONFIGURABLE_POLICIES_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: Some("ExtlClntAppMobileConfigurablePolicies"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtlClntAppMobileConfigurablePolicies {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1933,6 +1967,8 @@ pub(crate) static EXTL_CLNT_APP_NAME_ID_FORMAT_TYPE_DESCRIPTOR: crate::descripto
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppNameIdFormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2313,6 +2349,8 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: Some("ExtlClntAppOauthConfigurablePolicies"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtlClntAppOauthConfigurablePolicies {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2357,6 +2395,8 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_POLICIES_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtlClntAppOauthPoliciesAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2415,6 +2455,8 @@ pub(crate) static EXTL_CLNT_APP_PUSH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: Some("ExtlClntAppPushConfigurablePolicies"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtlClntAppPushConfigurablePolicies {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2487,6 +2529,8 @@ pub(crate) static EXTL_CLNT_APP_SAML_BINDING_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppSamlBindingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2732,6 +2776,8 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             )),
         },
     ],
+    registry_type_name: Some("ExtlClntAppSamlConfigurablePolicies"),
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtlClntAppSamlConfigurablePolicies {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2776,6 +2822,8 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for ExtlClntAppSamlConfigurablePoliciesAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2842,6 +2890,8 @@ pub(crate) static EXTL_CLNT_APP_SAML_ENCRYPT_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppSamlEncryptType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2908,6 +2958,8 @@ pub(crate) static EXTL_CLNT_APP_SAML_SIGN_ALGO_TYPE_DESCRIPTOR: crate::descripto
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppSamlSignAlgoType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2993,6 +3045,8 @@ pub(crate) static EXTL_CLNT_APP_SAML_SUBJECT_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppSamlSubjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3065,6 +3119,8 @@ pub(crate) static EXTL_CLNT_APP_START_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlClntAppStartPage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3194,6 +3250,8 @@ pub(crate) static EXTL_IDENTITY_PROVIDER_PARM_TYPE_DESCRIPTOR: crate::descriptor
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExtlIdentityProviderParmType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3267,6 +3325,8 @@ pub(crate) static IDENTITY_PROVIDER_AUTH_FLOW_DESCRIPTOR: crate::descriptor::Typ
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IdentityProviderAuthFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3333,6 +3393,8 @@ pub(crate) static IDENTITY_PROVIDER_AUTH_PROTOCOL_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IdentityProviderAuthProtocol {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3399,6 +3461,8 @@ pub(crate) static JWT_SESSION_TIMEOUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for JWTSessionTimeoutType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3465,6 +3529,8 @@ pub(crate) static PERMITTED_USERS_POLICY_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PermittedUsersPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3534,6 +3600,8 @@ pub(crate) static POLICY_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PolicyAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &POLICY_ACTION_DESCRIPTOR;
@@ -3606,6 +3674,8 @@ pub(crate) static REFRESH_TOKEN_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RefreshTokenPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3703,6 +3773,8 @@ pub(crate) static SCREEN_LOCK_TIMEOUT_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScreenLockTimeout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCREEN_LOCK_TIMEOUT_DESCRIPTOR;

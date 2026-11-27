@@ -132,6 +132,8 @@ pub(crate) static ANIMATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("AnimationRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for AnimationRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ANIMATION_RULE_DESCRIPTOR;
@@ -214,6 +216,8 @@ pub(crate) static FULFILLMENT_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FulfillmentStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -319,6 +323,8 @@ pub(crate) static PATH_ASSISTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("PathAssistant"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for PathAssistant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PATH_ASSISTANT_DESCRIPTOR;
@@ -377,6 +383,8 @@ pub(crate) static PATH_ASSISTANT_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PathAssistantStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PATH_ASSISTANT_STEP_DESCRIPTOR;

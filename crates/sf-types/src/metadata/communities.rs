@@ -131,6 +131,8 @@ pub(crate) static AUDIENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("Audience"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Audience {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUDIENCE_DESCRIPTOR;
@@ -165,6 +167,8 @@ pub(crate) static AUDIENCE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescripto
                 &AUDIENCE_CRITERION_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AudienceCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUDIENCE_CRITERIA_DESCRIPTOR;
@@ -230,6 +234,8 @@ pub(crate) static AUDIENCE_CRITERIA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AudienceCriteriaType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -410,6 +416,8 @@ pub(crate) static AUDIENCE_CRITERIA_VALUE_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AudienceCriteriaValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -486,6 +494,8 @@ pub(crate) static AUDIENCE_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AudienceCriterion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUDIENCE_CRITERION_DESCRIPTOR;
@@ -586,6 +596,8 @@ pub(crate) static AUDIENCE_CRITERION_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AudienceCriterionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -675,6 +687,8 @@ pub(crate) static AUDIENCE_CRITERION_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for AudienceCriterionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -726,6 +740,8 @@ pub(crate) static CMS_CONNECT_ASSET_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectAsset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CMS_CONNECT_ASSET_DESCRIPTOR;
@@ -767,6 +783,8 @@ pub(crate) static CMS_CONNECT_LANGUAGE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectLanguage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CMS_CONNECT_LANGUAGE_DESCRIPTOR;
@@ -808,6 +826,8 @@ pub(crate) static CMS_CONNECT_PERSONALIZATION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectPersonalization {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -926,6 +946,8 @@ pub(crate) static CMS_CONNECT_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectResourceDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -990,6 +1012,8 @@ pub(crate) static CMS_CONNECT_RESOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectResourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1217,6 +1241,8 @@ pub(crate) static CMS_CONNECT_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        registry_type_name: Some("CMSConnectSource"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CMS_CONNECT_SOURCE_DESCRIPTOR;
@@ -1301,6 +1327,8 @@ pub(crate) static CMS_CONNECTION_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectionSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1367,6 +1395,8 @@ pub(crate) static CMS_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1433,6 +1463,8 @@ pub(crate) static CMS_SOURCE_CONNECTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CMSSourceConnectionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1496,6 +1528,8 @@ pub(crate) static COMMUNITY_BASE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityBaseTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1542,6 +1576,8 @@ pub(crate) static COMMUNITY_CUSTOM_THEME_LAYOUT_TYPE_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityCustomThemeLayoutType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1607,6 +1643,8 @@ pub(crate) static COMMUNITY_ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityRoles {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMMUNITY_ROLES_DESCRIPTOR;
@@ -1683,6 +1721,8 @@ pub(crate) static COMMUNITY_TEMPLATE_BUNDLE_INFO_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityTemplateBundleInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1749,6 +1789,8 @@ pub(crate) static COMMUNITY_TEMPLATE_BUNDLE_INFO_TYPE_DESCRIPTOR:
     feature: "communities",
     bases: &[],
     fields: &[],
+    registry_type_name: None,
+    settings_member: None,
 };
 impl crate::descriptor::Described for CommunityTemplateBundleInfoType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1824,6 +1866,8 @@ pub(crate) static COMMUNITY_TEMPLATE_CATEGORY_DESCRIPTOR: crate::descriptor::Typ
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityTemplateCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1996,6 +2040,8 @@ pub(crate) static COMMUNITY_TEMPLATE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: Some("CommunityTemplateDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityTemplateDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2044,6 +2090,8 @@ pub(crate) static COMMUNITY_TEMPLATE_PAGE_SETTING_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityTemplatePageSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2123,6 +2171,8 @@ pub(crate) static COMMUNITY_THEME_BUNDLE_INFO_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityThemeBundleInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2268,6 +2318,8 @@ pub(crate) static COMMUNITY_THEME_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: Some("CommunityThemeDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityThemeDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2346,6 +2398,8 @@ pub(crate) static COMMUNITY_THEME_LAYOUT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityThemeLayoutType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2419,6 +2473,8 @@ pub(crate) static COMMUNITY_THEME_ROUTE_OVERRIDE_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityThemeRouteOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2481,6 +2537,8 @@ pub(crate) static COMMUNITY_THEME_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CommunityThemeSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2547,6 +2605,8 @@ pub(crate) static DIGITAL_EXPERIENCE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: Some("DigitalExperienceConfig"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for DigitalExperienceConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2638,6 +2698,8 @@ pub(crate) static EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        registry_type_name: Some("ExperienceBundle"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExperienceBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPERIENCE_BUNDLE_DESCRIPTOR;
@@ -2707,6 +2769,8 @@ pub(crate) static EXPERIENCE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExperienceResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPERIENCE_RESOURCE_DESCRIPTOR;
@@ -2735,6 +2799,8 @@ pub(crate) static EXPERIENCE_RESOURCES_DESCRIPTOR: crate::descriptor::TypeDescri
                 &EXPERIENCE_RESOURCE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ExperienceResources {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPERIENCE_RESOURCES_DESCRIPTOR;
@@ -2807,6 +2873,8 @@ pub(crate) static FORMULA_FILTER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FormulaFilterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORMULA_FILTER_TYPE_DESCRIPTOR;
@@ -2833,6 +2901,8 @@ pub(crate) static KEYWORD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Keyword {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &KEYWORD_DESCRIPTOR;
@@ -2902,6 +2972,8 @@ pub(crate) static KEYWORD_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("KeywordList"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for KeywordList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &KEYWORD_LIST_DESCRIPTOR;
@@ -2951,6 +3023,8 @@ pub(crate) static MANAGED_TOPICS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("ManagedTopics"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ManagedTopics {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MANAGED_TOPICS_DESCRIPTOR;
@@ -3013,6 +3087,8 @@ pub(crate) static MODERATED_ENTITY_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ModeratedEntityField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3191,6 +3267,8 @@ pub(crate) static MODERATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: Some("ModerationRule"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ModerationRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MODERATION_RULE_DESCRIPTOR;
@@ -3272,6 +3350,8 @@ pub(crate) static MODERATION_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ModerationRuleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3338,6 +3418,8 @@ pub(crate) static MODERATION_RULE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ModerationRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MODERATION_RULE_TYPE_DESCRIPTOR;
@@ -3366,6 +3448,8 @@ pub(crate) static NAVIGATION_LINK_SET_DESCRIPTOR: crate::descriptor::TypeDescrip
                 &NAVIGATION_MENU_ITEM_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NavigationLinkSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NAVIGATION_LINK_SET_DESCRIPTOR;
@@ -3442,6 +3526,8 @@ pub(crate) static NAVIGATION_MENU_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        registry_type_name: Some("NavigationMenu"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for NavigationMenu {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NAVIGATION_MENU_DESCRIPTOR;
@@ -3581,6 +3667,8 @@ pub(crate) static NAVIGATION_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NavigationMenuItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NAVIGATION_MENU_ITEM_DESCRIPTOR;
@@ -3607,6 +3695,8 @@ pub(crate) static NAVIGATION_MENU_ITEM_BRANDING_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NavigationMenuItemBranding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3636,6 +3726,8 @@ pub(crate) static NAVIGATION_SUB_MENU_DESCRIPTOR: crate::descriptor::TypeDescrip
                 &NAVIGATION_MENU_ITEM_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NavigationSubMenu {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NAVIGATION_SUB_MENU_DESCRIPTOR;
@@ -4744,6 +4836,8 @@ pub(crate) static NETWORK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        registry_type_name: Some("Network"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for Network {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NETWORK_DESCRIPTOR;
@@ -5147,6 +5241,8 @@ pub(crate) static NETWORK_AUTH_API_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkAuthApiSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5174,6 +5270,8 @@ pub(crate) static NETWORK_EMAIL_TMPL_ALLOWLIST_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkEmailTmplAllowlist {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5216,6 +5314,8 @@ pub(crate) static NETWORK_MEMBER_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkMemberGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NETWORK_MEMBER_GROUP_DESCRIPTOR;
@@ -5315,6 +5415,8 @@ pub(crate) static NETWORK_PAGE_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkPageOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5388,6 +5490,8 @@ pub(crate) static NETWORK_PAGE_OVERRIDE_SETTING_DESCRIPTOR: crate::descriptor::T
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkPageOverrideSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5457,6 +5561,8 @@ pub(crate) static NETWORK_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NETWORK_STATUS_DESCRIPTOR;
@@ -5509,6 +5615,8 @@ pub(crate) static NETWORK_TAB_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkTabSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NETWORK_TAB_SET_DESCRIPTOR;
@@ -5577,6 +5685,8 @@ pub(crate) static NETWORK_USER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for NetworkUserType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NETWORK_USER_TYPE_DESCRIPTOR;
@@ -5643,6 +5753,8 @@ pub(crate) static PERSONALIZATION_TARGET_INFO_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PersonalizationTargetInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5672,6 +5784,8 @@ pub(crate) static PERSONALIZATION_TARGET_INFOS_DESCRIPTOR: crate::descriptor::Ty
                 &PERSONALIZATION_TARGET_INFO_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for PersonalizationTargetInfos {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5738,6 +5852,8 @@ pub(crate) static RATE_LIMIT_TIME_PERIOD_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RateLimitTimePeriod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5767,6 +5883,8 @@ pub(crate) static RECOMMENDATION_AUDIENCE_DESCRIPTOR: crate::descriptor::TypeDes
                 &RECOMMENDATION_AUDIENCE_DETAIL_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationAudience {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5829,6 +5947,8 @@ pub(crate) static RECOMMENDATION_AUDIENCE_DETAIL_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationAudienceDetail {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5914,6 +6034,8 @@ pub(crate) static RECOMMENDATION_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5943,6 +6065,8 @@ pub(crate) static RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 &RECOMMENDATION_DEFINITION_DETAIL_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6037,6 +6161,8 @@ pub(crate) static RECOMMENDATION_DEFINITION_DETAIL_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RecommendationDefinitionDetail {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6068,6 +6194,8 @@ pub(crate) static REPUTATION_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReputationBranding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPUTATION_BRANDING_DESCRIPTOR;
@@ -6127,6 +6255,8 @@ pub(crate) static REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReputationLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPUTATION_LEVEL_DESCRIPTOR;
@@ -6155,6 +6285,8 @@ pub(crate) static REPUTATION_LEVEL_DEFINITIONS_DESCRIPTOR: crate::descriptor::Ty
                 &REPUTATION_LEVEL_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReputationLevelDefinitions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6195,6 +6327,8 @@ pub(crate) static REPUTATION_POINTS_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReputationPointsRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6224,6 +6358,8 @@ pub(crate) static REPUTATION_POINTS_RULES_DESCRIPTOR: crate::descriptor::TypeDes
                 &REPUTATION_POINTS_RULE_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ReputationPointsRules {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6253,6 +6389,8 @@ pub(crate) static SCHEDULED_RECOMMENDATION_DESCRIPTOR: crate::descriptor::TypeDe
                 &SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR,
             )),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScheduledRecommendation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6334,6 +6472,8 @@ pub(crate) static SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ScheduledRecommendationDetail {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6365,6 +6505,8 @@ pub(crate) static SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for Site {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SITE_DESCRIPTOR;
@@ -6430,6 +6572,8 @@ pub(crate) static SITES_ARCHIVE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "communities",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for SitesArchiveStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SITES_ARCHIVE_STATUS_DESCRIPTOR;
@@ -6542,6 +6686,8 @@ pub(crate) static USER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        registry_type_name: Some("UserCriteria"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for UserCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &USER_CRITERIA_DESCRIPTOR;

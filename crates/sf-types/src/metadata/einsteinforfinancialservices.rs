@@ -107,6 +107,8 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for FinancialPortfolioUiConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -247,6 +249,8 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IdentityRsolDataSyncDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -319,6 +323,8 @@ pub(crate) static INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IntegrationDataObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -382,6 +388,8 @@ pub(crate) static INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IntegrationDataProcessorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -448,6 +456,8 @@ pub(crate) static INTEGRATION_DATA_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for IntegrationDataStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -490,6 +500,8 @@ pub(crate) static MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MeetingPlaybookDefPermSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -556,6 +568,8 @@ pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MeetingPlaybookDefStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -678,6 +692,8 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        registry_type_name: Some("MeetingPlaybookDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for MeetingPlaybookDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -805,6 +821,8 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR: crate::descriptor
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MeetingPlaybookStageTextType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -874,6 +892,8 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MeetingPlaybookStageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1006,6 +1026,8 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for MtgPlbkDefStgCapability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

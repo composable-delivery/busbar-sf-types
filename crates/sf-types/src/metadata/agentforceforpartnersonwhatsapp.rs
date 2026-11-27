@@ -65,6 +65,8 @@ pub(crate) static CLIENT_AUTH_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ClientAuthMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CLIENT_AUTH_MODE_DESCRIPTOR;
@@ -130,6 +132,8 @@ pub(crate) static CONSENT_OWNER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConsentOwner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONSENT_OWNER_DESCRIPTOR;
@@ -519,6 +523,8 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        registry_type_name: Some("ConversationChannelDefinition"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationChannelDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1072,6 +1078,8 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        registry_type_name: Some("ConversationVendorInfo"),
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationVendorInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1155,6 +1163,8 @@ pub(crate) static CONVERSATION_VENDOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ConversationVendorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1221,6 +1231,8 @@ pub(crate) static CUSTOM_CHANNEL_CONNECTED_APP_TYPE_DESCRIPTOR: crate::descripto
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for CustomChannelConnectedAppType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1286,6 +1298,8 @@ pub(crate) static LIVE_MESSAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        registry_type_name: Some("Settings"),
+        settings_member: Some("LiveMessage"),
     };
 impl crate::descriptor::Described for LiveMessageSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1300,6 +1314,7 @@ impl crate::component::MetadataType for LiveMessageSettings {
 impl crate::traits::JsonSerializable for LiveMessageSettings {}
 impl crate::traits::SettingsType for LiveMessageSettings {
     const SCRATCH_DEF_KEY: &'static str = "liveMessageSettings";
+    const MEMBER_NAME: &'static str = "LiveMessage";
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[non_exhaustive]
@@ -1362,6 +1377,8 @@ pub(crate) static ROUTING_OWNER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for RoutingOwner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ROUTING_OWNER_DESCRIPTOR;
@@ -1427,6 +1444,8 @@ pub(crate) static SERVER_AUTH_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        registry_type_name: None,
+        settings_member: None,
     };
 impl crate::descriptor::Described for ServerAuthMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SERVER_AUTH_MODE_DESCRIPTOR;
