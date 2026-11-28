@@ -57,8 +57,9 @@ pub struct RegistryType {
     /// The XML element name of the type in its parent's file.
     pub xml_element_name: Option<String>,
     /// An older, mistaken suffix by which existing source files of the type are still
-    /// recognised. It is never written: the type is written with `suffix`. The committed
-    /// file has a key for it in the `suffixes` index, or in `children.suffixes` for a child
+    /// recognised. A new file is never given it: the type is written with `suffix`, except
+    /// that a tool that merges into an existing source file keeps that file's name, legacy
+    /// suffix included. The committed file has a key for it in the `suffixes` index, or in `children.suffixes` for a child
     /// type, beside the key for `suffix`.
     pub legacy_suffix: Option<String>,
     /// The XML element that identifies a component when parsing.
