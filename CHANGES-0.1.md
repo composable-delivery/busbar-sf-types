@@ -315,7 +315,7 @@ New, as generated data:
 | `TypeDescriptor::settings_member()` | the name of the one component of a settings type, `Security` for `SecuritySettings`: the `package.xml` member and the stem of `settings/Security.settings` |
 | `SettingsType::MEMBER_NAME` | the same name, as a constant of the type |
 | `registry::type_of(&TypeDescriptor)` | the `RegisteredType` of that name, behind the feature `registry` |
-| `TypeDescriptor::with_registry_type_name`, `with_settings_member` | the same facts for a descriptor built outside the crate |
+| `TypeDescriptor::with_registry_type_name`, `with_settings_member` | the same facts for a descriptor built outside the crate. `with_settings_member` panics when the kind is not `TypeKind::Settings`, which is a compile error in a `const` or a `static` |
 
 `SettingsType::MEMBER_NAME` has no default, so an implementation outside the crate must state it.
 

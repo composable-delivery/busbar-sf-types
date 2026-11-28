@@ -117,8 +117,17 @@ impl TypeDescriptor {
     }
 
     /// Sets [`settings_member`](Self::settings_member) to `member`.
+    ///
+    /// # Panics
+    ///
+    /// Panics when the [`kind`](Self::kind) is not [`TypeKind::Settings`]. For a descriptor
+    /// built in a `const` or a `static`, that is a compile error.
     #[must_use]
     pub const fn with_settings_member(self, member: &'static str) -> Self {
+        assert!(
+            matches!(self.kind, TypeKind::Settings),
+            "only a settings type has a member"
+        );
         Self {
             settings_member: Some(member),
             ..self

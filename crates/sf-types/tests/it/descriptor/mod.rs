@@ -1,10 +1,12 @@
 //! `busbar_sf_types::descriptor`: the catalog of every compiled-in type, and the descriptor
 //! each generated type carries.
 //!
-//! `catalog` reads [`catalog()`]; `described` checks the descriptors of named generated types.
+//! `catalog` reads [`catalog()`]; `described` checks the descriptors of named generated types;
+//! `built` builds a descriptor outside the crate.
 
 use busbar_sf_types::descriptor::{catalog, TypeDescriptor};
 
+mod built;
 mod catalog;
 mod described;
 
