@@ -30,11 +30,13 @@ pub struct TypeDescriptor {
     /// Every field of the struct, in declaration order, the bases' fields first; empty for an
     /// enum.
     pub fields: Vec<FieldDescriptor>,
-    /// The name of the registry type that components of this type are deployed under:
-    /// `Settings` for a [`Settings`](TypeKind::Settings) type, the type's own Salesforce name
-    /// for a [`MetadataComponent`](TypeKind::MetadataComponent) the registry lists, and the
-    /// child type's name for a document type. `None` for every other type, and for every type
-    /// when the sources have no registry.
+    /// The name of the registry type whose entry describes the document of this type, with
+    /// its directory and its file suffix: `Settings` for a [`Settings`](TypeKind::Settings)
+    /// type, the type's own Salesforce name for a
+    /// [`MetadataComponent`](TypeKind::MetadataComponent) the registry lists, and the child
+    /// type's name for a document type. `None` for every other type, and for every type when
+    /// the sources have no registry. A manifest names the parent of a child type that the
+    /// registry marks `unaddressableWithoutParent`, not this type.
     pub registry_type_name: Option<String>,
     /// The name of the one component of a [`Settings`](TypeKind::Settings) type, which is the
     /// type's Salesforce name without `Settings` (`Security` for `SecuritySettings`); `None`

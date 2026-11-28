@@ -164,7 +164,7 @@ impl Model {
         settings_member(t.salesforce_name.as_deref().unwrap_or(&t.rust_name))
     }
 
-    /// The name of the registry type that components of `id` are deployed under, when the
+    /// The name of the registry type whose entry describes the document of `id`, when the
     /// registry lists it: [`SETTINGS_REGISTRY_TYPE`] for a settings type, the type's own name
     /// for another component, and the child type's name for one of the document types
     /// `documents`.

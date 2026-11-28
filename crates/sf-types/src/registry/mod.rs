@@ -95,13 +95,20 @@ pub fn type_named(name: &str) -> Option<&'static RegisteredType> {
         .find(|child| child.name() == name)
 }
 
-/// Returns the type that components of the generated type `descriptor` are deployed under:
-/// the type named by [`TypeDescriptor::registry_type_name`].
+/// Returns the type whose entry describes the document of the generated type `descriptor`,
+/// with its directory and its file suffix: the type named by
+/// [`TypeDescriptor::registry_type_name`].
 ///
 /// It is `Settings` for a type of org settings, whose one component is named by
-/// [`TypeDescriptor::settings_member`], and the type of the same name for another component
-/// the registry lists. It is `None` for a type that is not deployed, and for a component the
-/// registry does not list.
+/// [`TypeDescriptor::settings_member`], the type of the same name for another component the
+/// registry lists, and the child type for a type that reads the document of a child type. It
+/// is `None` for a type that has no document of its own, and for a component the registry
+/// does not list.
+///
+/// The type returned is not always the one a manifest names. A child type that is
+/// [`unaddressable_without_parent`](RegisteredType::unaddressable_without_parent), such as
+/// `CustomFieldTranslation`, is deployed and retrieved only with its parent, which
+/// [`parent_of`] returns and a manifest names.
 ///
 /// # Examples
 ///

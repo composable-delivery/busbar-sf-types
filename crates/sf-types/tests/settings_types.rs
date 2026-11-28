@@ -44,7 +44,7 @@ fn settings_type_of(member: &str) -> &'static TypeDescriptor {
     }
 }
 
-/// The registry type `descriptor` is deployed under.
+/// The registry type whose entry describes the document of `descriptor`.
 fn registered(descriptor: &TypeDescriptor) -> &'static RegisteredType {
     registry::type_of(descriptor)
         .unwrap_or_else(|| panic!("{} has a registry type", descriptor.rust_name()))
@@ -282,11 +282,17 @@ fn every_stated_registry_type_is_in_the_registry_and_names_the_type_or_settings(
 }
 
 #[test]
-fn a_document_type_of_a_child_is_deployed_under_the_child_type() {
+fn the_registry_type_of_a_child_document_type_is_the_child_type_and_a_manifest_names_its_parent() {
     let descriptor = CustomFieldTranslation::DESCRIPTOR;
     assert_eq!(descriptor.kind(), TypeKind::NestedValue);
     let entry = registered(descriptor);
     assert_eq!(entry.name(), "CustomFieldTranslation");
+    assert_eq!(
+        (entry.directory_name(), entry.suffix()),
+        ("fields", Some("fieldTranslation"))
+    );
+    assert!(!entry.is_addressable());
+    assert!(entry.unaddressable_without_parent());
     assert_eq!(
         registry::parent_of(entry).map(RegisteredType::name),
         Some("CustomObjectTranslation")

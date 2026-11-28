@@ -188,8 +188,8 @@ impl TypeDescriptor {
         self.fields
     }
 
-    /// Returns the name of the type of the source-deploy-retrieve registry that components of
-    /// this type are deployed under, which is the type a `package.xml` names for them.
+    /// Returns the name of the type of the source-deploy-retrieve registry whose entry
+    /// describes the document of this type: its directory and its file suffix.
     ///
     /// | Type | Name |
     /// |---|---|
@@ -197,6 +197,11 @@ impl TypeDescriptor {
     /// | a [`TypeKind::MetadataComponent`] the registry lists, such as `ApexClass` or `IndustriesManufacturingSettings` | the type's own [`salesforce_name`](Self::salesforce_name) |
     /// | a type that reads the document of a child type, such as the type of `CustomFieldTranslation` | the child type's name |
     /// | any other type | `None` |
+    ///
+    /// This is not always the type a manifest (`package.xml`) names. A child type whose
+    /// registry entry is `unaddressable_without_parent()`, such as `CustomFieldTranslation`,
+    /// is deployed and retrieved only with its parent, and a manifest names the parent,
+    /// `CustomObjectTranslation`, which the function `registry::parent_of` returns.
     ///
     /// The name is data the generator wrote from the registry, so it is the same whether or
     /// not the Cargo feature `registry` is enabled. With that feature, the function

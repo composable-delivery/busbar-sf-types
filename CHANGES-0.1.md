@@ -311,7 +311,7 @@ New, as generated data:
 
 | Item | Is |
 |---|---|
-| `TypeDescriptor::registry_type_name()` | the name of the registry type that components of the type are deployed under: `Settings` for a settings type, the type's own name for a component the registry lists, the child type's name for a document type, `None` otherwise |
+| `TypeDescriptor::registry_type_name()` | the name of the registry type whose entry describes the type's document, with its directory and file suffix: `Settings` for a settings type, the type's own name for a component the registry lists, the child type's name for a document type, `None` otherwise. It is not always the type a manifest names: a child type whose entry is `unaddressable_without_parent()`, such as `CustomFieldTranslation`, is deployed with its parent, which `registry::parent_of` returns |
 | `TypeDescriptor::settings_member()` | the name of the one component of a settings type, `Security` for `SecuritySettings`: the `package.xml` member and the stem of `settings/Security.settings` |
 | `SettingsType::MEMBER_NAME` | the same name, as a constant of the type |
 | `registry::type_of(&TypeDescriptor)` | the `RegisteredType` of that name, behind the feature `registry` |
