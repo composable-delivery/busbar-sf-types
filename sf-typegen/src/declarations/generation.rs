@@ -834,6 +834,26 @@ impl DeclarationSources {
         }
     }
 
+    /// Returns each `[[correction]]` of the omissions that changes nothing of the element the
+    /// source declares but its optionality, as the name of the type and the name of the
+    /// element, and writes nothing.
+    ///
+    /// Such a correction keeps the type and the list shape the source declares for an element
+    /// it declares required, and makes the element optional. The declared type is compared as
+    /// the generator resolves it, not as text: a `number` that an addition makes an `int` is
+    /// kept by `type = "int"`. The evidence of such a correction is a document that omits the
+    /// element, where the evidence of every other correction is a document that holds it.
+    ///
+    /// # Errors
+    ///
+    /// Returns the error [`generate`](Self::generate) returns for sources it cannot read or
+    /// merge.
+    pub fn corrections_that_only_make_optional(
+        &self,
+    ) -> Result<BTreeSet<(String, String)>, GenerationError> {
+        Ok(Program::read(self)?.made_optional)
+    }
+
     /// Returns the descriptor of every type [`generate`](Self::generate) would write and the
     /// declared type of each object of `describes` that has one, and writes nothing.
     pub(crate) fn declared_facts(

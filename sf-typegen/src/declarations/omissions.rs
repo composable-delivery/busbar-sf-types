@@ -8,7 +8,7 @@
 
 use super::additions::{self, enum_values, is_string_alias, mapped_scalar, struct_members};
 use super::resolution::Program;
-use super::typescript::TsKind;
+use super::typescript::{Member, TsKind, TsType};
 use super::GenerationError;
 use crate::schema_additions::{
     Element, Omissions, OmittedCorrection, OmittedDeclaredAttribute, OmittedElement, XSD_SCALARS,
@@ -149,8 +149,9 @@ pub enum OmissionsError {
         /// The type the source declares.
         found: String,
     },
-    /// A correction only makes its element optional, and the source declares the element
-    /// optional.
+    /// A correction keeps the type and the list shape the source declares and makes the
+    /// element optional, and the source declares the element optional: it is written with `?`,
+    /// or `null` or `undefined` is an alternative of its type.
     #[error("{entry} only makes the element optional, and the source declares it optional, so the correction is no longer needed")]
     AlreadyOptional {
         /// The entry.
@@ -187,6 +188,11 @@ fn merge_checked(program: &mut Program, omissions: &Omissions) -> Result<(), Gen
         .chain(omissions.enums.iter().map(|entry| entry.name.as_str()))
         .collect();
     for entry in &omissions.corrections {
+        if only_makes_optional(program, entry) {
+            program
+                .made_optional
+                .insert((entry.on.clone(), entry.name.clone()));
+        }
         additions::correct_element(program, &entry.on, &entry.element(), &added)?;
     }
     let mut attributes: BTreeMap<&str, Vec<Element>> = BTreeMap::new();
@@ -408,12 +414,94 @@ fn check_declared_attribute<'e>(
     Ok(())
 }
 
-/// Checks a correction against the declarations. Only the text of the declared type is compared
-/// with the entry's `declared`: the entry's `optional` and `list` describe the corrected
-/// element, which replaces the declared type, optionality and list shape together, so the
-/// source's own are not compared. The one exception is an entry that
-/// [only makes the element optional](OmittedCorrection::only_makes_optional), which is refused
-/// when the source declares the element optional.
+/// What the source declares of a member apart from its name.
+struct DeclaredShape<'m> {
+    /// Whether the member may be absent: it is written with `?`, or `null` or `undefined` is
+    /// an alternative of its type.
+    optional: bool,
+    /// Whether the type is an array.
+    list: bool,
+    /// The type of one occurrence, without `null` and `undefined`. `None` when the member is
+    /// a union of several other types.
+    single: Option<&'m TsType>,
+}
+
+impl<'m> DeclaredShape<'m> {
+    fn of(member: &'m Member) -> Self {
+        let absent = |ty: &TsType| matches!(ty.kind, TsKind::Null | TsKind::Undefined);
+        let (nullable, ty) = match &member.ty.kind {
+            TsKind::Union(alternatives) => {
+                let mut present = alternatives.iter().filter(|ty| !absent(ty));
+                let first = present.next();
+                let one = if present.next().is_none() {
+                    first
+                } else {
+                    None
+                };
+                (alternatives.iter().any(absent), one)
+            }
+            _ => (false, Some(&member.ty)),
+        };
+        let (list, single) = match ty.map(|ty| &ty.kind) {
+            Some(TsKind::Array(inner) | TsKind::Repeated(inner)) => (true, Some(&**inner)),
+            _ => (false, ty),
+        };
+        Self {
+            optional: member.optional || nullable,
+            list,
+            single,
+        }
+    }
+
+    /// Whether `entry` gives the member the type and the list shape the source declares, so
+    /// that it changes the optionality or nothing.
+    fn kept_by(&self, entry: &OmittedCorrection) -> bool {
+        self.list == entry.list
+            && self
+                .single
+                .is_some_and(|ty| is_type_named(ty, &entry.type_name))
+    }
+}
+
+/// Whether the declared type `ty` is the type an entry names `type_name`: the scalar that the
+/// name maps to, or a reference to the type of that name without type arguments. The source
+/// text of `ty` is not compared, so `number` that an addition made an `int` is `int`. No
+/// declared type is [`XSI_VALUE_TYPE`].
+fn is_type_named(ty: &TsType, type_name: &str) -> bool {
+    if type_name == XSI_VALUE_TYPE {
+        return false;
+    }
+    match (mapped_scalar(type_name), &ty.kind) {
+        (Some(TsKind::String), TsKind::String)
+        | (Some(TsKind::Boolean), TsKind::Boolean)
+        | (Some(TsKind::Any), TsKind::Any) => true,
+        (Some(TsKind::Numeric(named)), TsKind::Numeric(declared)) => named == *declared,
+        (None, TsKind::Reference { path, args }) => {
+            args.is_empty() && matches!(path.as_slice(), [name] if name == type_name)
+        }
+        _ => false,
+    }
+}
+
+/// Whether `entry` changes nothing of the member the source declares but its optionality:
+/// the source declares the member required, and the entry makes it optional with the declared
+/// type and list shape. `false` when no single struct named `entry.on` declares the member.
+fn only_makes_optional(program: &Program, entry: &OmittedCorrection) -> bool {
+    single(program, &entry.on)
+        .and_then(struct_members)
+        .and_then(|members| members.into_iter().find(|member| member.name == entry.name))
+        .is_some_and(|member| {
+            let declared = DeclaredShape::of(member);
+            entry.optional && !declared.optional && declared.kept_by(entry)
+        })
+}
+
+/// Checks a correction against the declarations. The text of the declared type is compared
+/// with the entry's `declared`, to detect a source that changed. The entry's `type`, `optional`
+/// and `list` describe the corrected element, which replaces the declared type, optionality
+/// and list shape together. An entry that keeps the declared type and list shape and makes
+/// the element optional is refused when the source declares the element optional, with `?` or
+/// with a `null` or `undefined` alternative: it changes nothing.
 fn check_correction<'e>(
     program: &Program,
     entry: &'e OmittedCorrection,
@@ -452,7 +540,8 @@ fn check_correction<'e>(
                 found: member.ty.text.clone(),
             });
         }
-        if entry.only_makes_optional() && member.optional {
+        let declared = DeclaredShape::of(member);
+        if entry.optional && declared.optional && declared.kept_by(entry) {
             return Err(OmissionsError::AlreadyOptional { entry: label });
         }
     }

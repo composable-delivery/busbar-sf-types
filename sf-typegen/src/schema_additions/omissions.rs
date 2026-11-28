@@ -85,11 +85,16 @@ fn declared_type(type_name: &str) -> &str {
 /// type has the corrected member too; a correction states what the element is wherever it is
 /// inherited.
 ///
-/// A `[[correction]]` whose `type` is the text of `declared`, with `optional = true` and
-/// `list = false`, corrects only a source that declares the element required when documents
-/// omit it. Its `evidence` is a document that holds an element named for the `on` type without
-/// the element, and the generator refuses the entry once the source declares the element
-/// optional.
+/// A `[[correction]]` with `optional = true` whose `type` and `list` are the type and the list
+/// shape the source declares only makes the element optional: it corrects a source that
+/// declares the element required when documents omit it. The declared type is compared as the
+/// generator resolves it, not as text, so `declared = "number"` with `type = "int"` keeps the
+/// type of an element that an addition makes an `int`. Its `evidence` is a document that holds
+/// an element named for the `on` type without the element, and the generator refuses the entry
+/// once the source declares the element optional, with `?` or with a `null` or `undefined`
+/// alternative.
+/// [`DeclarationSources::corrections_that_only_make_optional`](crate::declarations::DeclarationSources::corrections_that_only_make_optional)
+/// returns these corrections.
 ///
 /// ```toml
 /// [[correction]]                # an element a source wrongly declares required
@@ -277,7 +282,7 @@ pub struct OmittedCorrection {
     /// Whether the element repeats.
     pub list: bool,
     /// Where the element was observed with this type, or where it was observed to be absent
-    /// when the entry [only makes it optional](Self::only_makes_optional). Empty when the entry
+    /// when the entry only makes it optional. Empty when the entry
     /// states a [`reference`](Self::reference).
     #[serde(default)]
     pub evidence: String,
@@ -374,17 +379,6 @@ impl OmittedCorrection {
             optional: self.optional,
             list: self.list,
         }
-    }
-
-    /// Returns whether the entry changes nothing but the optionality: its `type` is the text
-    /// of `declared`, and the element may be absent and does not repeat.
-    ///
-    /// The evidence of such an entry is a document that holds the `on` element without the
-    /// element, where the evidence of every other correction is a document that holds the
-    /// element.
-    #[must_use]
-    pub fn only_makes_optional(&self) -> bool {
-        self.optional && !self.list && self.type_name == self.declared
     }
 }
 

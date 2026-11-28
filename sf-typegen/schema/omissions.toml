@@ -9,8 +9,9 @@
 # naming the entry, when the file is absent or lacks the element, attribute or value the entry
 # omits. An evidence that is not a path is a source note that this repository does not check.
 #
-# A [[correction]] whose `type` is its `declared`, with `optional = true` and `list = false`,
-# only makes a required element optional. Its evidence is a document that omits the element:
+# A [[correction]] with `optional = true` whose `type` and `list` are the type and the list
+# shape the source declares only makes a required element optional. The generator compares the
+# declared type as it resolves it, not as text. Its evidence is a document that omits the element:
 # the test fails when the file has no element named for the `on` type that lacks it.
 #
 # A [[correction]] of a type that no metadata document holds, such as the argument of an API

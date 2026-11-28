@@ -3,9 +3,11 @@
 //! element that the entry only makes optional. A correction that states a `reference` has no
 //! evidence, only makes its element optional, and names an `https` URL, which no test opens.
 
+use crate::generated::committed_sources;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
 use sf_typegen::schema_additions::{Omissions, OmittedCorrection};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 fn repository() -> PathBuf {
@@ -85,15 +87,34 @@ fn every_evidence_that_is_a_path_names_a_file_of_the_repository() {
     }
 }
 
+/// The type and element names of the corrections that only make an element optional.
+type MadeOptional = BTreeSet<(String, String)>;
+
+/// The committed corrections that change nothing of the declared element but its optionality,
+/// as the generator decides it from the committed declarations.
+fn committed_made_optional() -> MadeOptional {
+    committed_sources()
+        .corrections_that_only_make_optional()
+        .unwrap_or_else(|error| panic!("the committed sources are read: {error}"))
+}
+
+fn is_in(made_optional: &MadeOptional, entry: &OmittedCorrection) -> bool {
+    made_optional.contains(&(entry.on.clone(), entry.name.clone()))
+}
+
 /// Why `entry`, which states a `reference`, is not an entry that may state one, or `None`.
-fn reference_refused(entry: &OmittedCorrection) -> Option<&'static str> {
+/// `made_optional` holds the corrections that only make their element optional.
+fn reference_refused(
+    entry: &OmittedCorrection,
+    made_optional: &MadeOptional,
+) -> Option<&'static str> {
     let reference = entry.reference.as_str();
     let is_https_url = reference
         .strip_prefix("https://")
         .is_some_and(|rest| !rest.is_empty() && !rest.contains(char::is_whitespace));
     if !entry.evidence.trim().is_empty() {
         Some("it states an evidence too")
-    } else if !entry.only_makes_optional() {
+    } else if !is_in(made_optional, entry) {
         Some("it does not only make its element optional")
     } else if !is_https_url {
         Some("its reference is not an https URL")
@@ -105,9 +126,11 @@ fn reference_refused(entry: &OmittedCorrection) -> Option<&'static str> {
 #[test]
 fn every_correction_with_a_reference_only_makes_optional_and_names_an_https_url() {
     let omissions = committed();
+    let made_optional = committed_made_optional();
     let offending: Vec<String> = referenced(&omissions)
         .filter_map(|entry| {
-            reference_refused(entry).map(|reason| format!("{}: {reason}", entry.entry()))
+            reference_refused(entry, &made_optional)
+                .map(|reason| format!("{}: {reason}", entry.entry()))
         })
         .collect();
     assert!(
@@ -119,29 +142,31 @@ fn every_correction_with_a_reference_only_makes_optional_and_names_an_https_url(
 
 #[test]
 fn a_reference_is_refused_beside_an_evidence_on_a_type_change_and_when_not_an_https_url() {
-    let correction = |type_name: &str, evidence: &str, reference: &str| OmittedCorrection {
+    let correction = |name: &str, evidence: &str, reference: &str| OmittedCorrection {
         on: "ExampleOptions".to_owned(),
-        name: "mode".to_owned(),
+        name: name.to_owned(),
         declared: "ExampleMode".to_owned(),
-        type_name: type_name.to_owned(),
+        type_name: "ExampleMode".to_owned(),
         optional: true,
         list: false,
         evidence: evidence.to_owned(),
         reference: reference.to_owned(),
     };
+    let made_optional: MadeOptional = [("ExampleOptions".to_owned(), "mode".to_owned())].into();
+    let refused = |entry: OmittedCorrection| reference_refused(&entry, &made_optional);
     let url = "https://example.com/options.ts#L1";
-    assert_eq!(reference_refused(&correction("ExampleMode", "", url)), None);
+    assert_eq!(refused(correction("mode", "", url)), None);
     assert_eq!(
-        reference_refused(&correction("ExampleMode", "a/file.xml", url)),
+        refused(correction("mode", "a/file.xml", url)),
         Some("it states an evidence too")
     );
     assert_eq!(
-        reference_refused(&correction("string", "", url)),
+        refused(correction("retyped", "", url)),
         Some("it does not only make its element optional")
     );
     for reference in ["the deploy documentation", "http://example.com", "https://"] {
         assert_eq!(
-            reference_refused(&correction("ExampleMode", "", reference)),
+            refused(correction("mode", "", reference)),
             Some("its reference is not an https URL"),
             "{reference}"
         );
@@ -300,8 +325,12 @@ impl Claim<'_> {
     }
 }
 
-/// Every entry with the claim its evidence is cited for.
-fn claims(omissions: &Omissions) -> Vec<(String, &str, Claim<'_>)> {
+/// Every entry with the claim its evidence is cited for. A correction in `made_optional` is
+/// cited for the absence of its element, every other correction for the element.
+fn claims<'o>(
+    omissions: &'o Omissions,
+    made_optional: &MadeOptional,
+) -> Vec<(String, &'o str, Claim<'o>)> {
     let mut claims = Vec::new();
     for entry in &omissions.types {
         let mut required: Vec<&str> = Vec::new();
@@ -332,7 +361,7 @@ fn claims(omissions: &Omissions) -> Vec<(String, &str, Claim<'_>)> {
         claims.push((entry.entry(), entry.evidence.as_str(), claim));
     }
     for entry in &omissions.corrections {
-        let claim = if entry.only_makes_optional() {
+        let claim = if is_in(made_optional, entry) {
             Claim::Absent {
                 on: &entry.on,
                 name: &entry.name,
@@ -373,7 +402,7 @@ fn every_evidence_that_is_a_path_holds_what_the_entry_omits() {
     let omissions = committed();
     let mut offending: Vec<String> = Vec::new();
     let mut checked = 0;
-    for (entry, evidence, claim) in claims(&omissions) {
+    for (entry, evidence, claim) in claims(&omissions, &committed_made_optional()) {
         if !evidence.contains('/') {
             continue;
         }

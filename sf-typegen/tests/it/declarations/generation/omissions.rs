@@ -1,6 +1,7 @@
 //! `DeclarationSources::with_omissions`: what the generator writes for the entries of an
 //! omissions file, and the checks that refuse an entry, on the fixture
-//! `tests/fixtures/additions/` (`metadata.d.ts` and `additions.json`).
+//! `tests/fixtures/additions/` (`metadata.d.ts` and `additions.json`). The corrections that
+//! only make an element optional are also checked on `tests/fixtures/omission_corrections/`.
 
 use crate::error_chains::chain;
 use crate::generated::{
@@ -1205,7 +1206,10 @@ fn a_correction_that_keeps_the_type_makes_a_required_element_optional() {
     let generated = generate_from(declared());
     assert_eq!(generated.shape("ZzNumbers", "listed"), primitive("String"));
     let text = made_optional("ZzNumbers", "listed");
-    assert!(omissions(&text).corrections[0].only_makes_optional());
+    assert_eq!(
+        only_made_optional(declared(), &text),
+        [("ZzNumbers".to_owned(), "listed".to_owned())]
+    );
     let generated = generate_from(declared().with_omissions(omissions(&text)));
     assert_eq!(
         generated.shape("ZzNumbers", "listed"),
@@ -1225,20 +1229,119 @@ fn a_correction_that_only_makes_optional_is_refused_when_the_source_declares_it_
     assert!(error.to_string().contains("no longer needed"), "{error}");
 }
 
+/// The fixture `tests/fixtures/omission_corrections/`, whose `ZzOptions` declares a member in
+/// each form a correction is compared with.
+fn options() -> DeclarationSources {
+    sources([fixture_source("omission_corrections")])
+}
+
+/// A correction of `ZzOptions.name` from `declared` to `type_name`, optional and not a list.
+fn optional_correction(name: &str, declared: &str, type_name: &str) -> String {
+    format!(
+        "[[correction]]\non = \"ZzOptions\"\nname = \"{name}\"\ndeclared = \"{declared}\"\ntype = \"{type_name}\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n"
+    )
+}
+
+/// The corrections of the omissions `toml` that only make an element of `sources` optional.
+fn only_made_optional(sources: DeclarationSources, toml: &str) -> Vec<(String, String)> {
+    sources
+        .with_omissions(omissions(toml))
+        .corrections_that_only_make_optional()
+        .unwrap_or_else(|error| panic!("the sources are read: {error}"))
+        .into_iter()
+        .collect()
+}
+
+fn of_options(name: &str) -> Vec<(String, String)> {
+    vec![("ZzOptions".to_owned(), name.to_owned())]
+}
+
+#[test]
+fn a_correction_that_keeps_the_declared_type_and_list_shape_only_makes_optional() {
+    let enumeration = optional_correction("mode", "ZzMode", "ZzMode");
+    assert_eq!(
+        only_made_optional(options(), &enumeration),
+        of_options("mode")
+    );
+    let scalar = optional_correction("label", "string", "string");
+    assert_eq!(only_made_optional(options(), &scalar), of_options("label"));
+    let list =
+        optional_correction("labels", "string[]", "string").replace("list = false", "list = true");
+    assert_eq!(only_made_optional(options(), &list), of_options("labels"));
+}
+
 #[test]
 fn a_correction_that_changes_the_type_or_the_list_shape_does_not_only_make_optional() {
     for text in [
-        correction("string", "string"),
-        correction("string", "string").replace("optional = false", "optional = true"),
-        correction("string", "int")
-            .replace("optional = false", "optional = true")
-            .replace("list = true", "list = false"),
+        optional_correction("label", "string", "int"),
+        optional_correction("label", "string", "string").replace("list = false", "list = true"),
+        optional_correction("labels", "string[]", "string"),
+        optional_correction("mode", "ZzMode", "string"),
+        optional_correction("label", "string", "XsiValue"),
+        optional_correction("label", "string", "string")
+            .replace("optional = true", "optional = false"),
     ] {
-        assert!(
-            !omissions(&text).corrections[0].only_makes_optional(),
+        assert_eq!(only_made_optional(options(), &text), [], "{text}");
+    }
+}
+
+/// The declared type is compared as the generator resolves it, not as text: an addition
+/// makes `intRequired`, written `number`, an `int`.
+#[test]
+fn a_correction_of_a_number_that_an_addition_types_keeps_the_type_when_it_names_that_type() {
+    let numbers = |name: &str, type_name: &str| {
+        optional_correction(name, "number", type_name).replace("ZzOptions", "ZzNumbers")
+    };
+    let typed = || declared().with_additions(additions());
+    assert_eq!(
+        only_made_optional(typed(), &numbers("intRequired", "int")),
+        [("ZzNumbers".to_owned(), "intRequired".to_owned())]
+    );
+    assert_eq!(
+        only_made_optional(typed(), &numbers("intRequired", "double")),
+        []
+    );
+    // Without the addition the element is a `number`, which `int` retypes.
+    assert_eq!(
+        only_made_optional(declared(), &numbers("intRequired", "int")),
+        []
+    );
+    assert_eq!(
+        refused_after_additions(&numbers("intOptional", "int")),
+        OmissionsError::AlreadyOptional {
+            entry: "correction `ZzNumbers.intOptional`".to_owned()
+        }
+    );
+}
+
+/// A member with a `null` or `undefined` alternative is optional as one written with `?` is.
+#[test]
+fn a_correction_that_only_makes_optional_is_refused_for_a_null_or_undefined_alternative() {
+    for (name, declared, type_name) in [
+        ("undefinedMode", "ZzMode | undefined", "ZzMode"),
+        ("nullLabel", "string | null", "string"),
+        ("optionalMode", "ZzMode", "ZzMode"),
+    ] {
+        let text = optional_correction(name, declared, type_name);
+        assert_eq!(
+            refused_by(options(), &text),
+            OmissionsError::AlreadyOptional {
+                entry: format!("correction `ZzOptions.{name}`")
+            },
             "{text}"
         );
     }
+}
+
+#[test]
+fn a_correction_that_retypes_a_member_with_an_undefined_alternative_is_merged() {
+    let text = optional_correction("undefinedMode", "ZzMode | undefined", "string");
+    assert_eq!(only_made_optional(options(), &text), []);
+    let generated = generate_from(options().with_omissions(omissions(&text)));
+    assert_eq!(
+        generated.shape("ZzOptions", "undefined_mode"),
+        opt(primitive("String"))
+    );
 }
 
 #[test]

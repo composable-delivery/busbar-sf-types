@@ -130,6 +130,10 @@ pub(super) struct Program {
     /// The members the omissions declare as `XsiValue`, each as the name of the type that
     /// holds it and the member's name.
     pub xsi_values: BTreeSet<(String, String)>,
+    /// The members that a correction of the omissions only made optional: the correction kept
+    /// the type and the list shape the source declares for a member it declares required.
+    /// Each is the name of the type that holds the member and the member's name.
+    pub made_optional: BTreeSet<(String, String)>,
     by_path: BTreeMap<PathBuf, FileId>,
     roots: Vec<SourceRoot>,
 }
@@ -177,6 +181,7 @@ impl Program {
             files,
             attributes: BTreeMap::new(),
             xsi_values: BTreeSet::new(),
+            made_optional: BTreeSet::new(),
             by_path,
             roots,
         };
