@@ -1,10 +1,11 @@
 //! The committed `sf-typegen/schema/omissions.toml`: it loads, each entry's evidence that is a
 //! path names a file of the repository, and that file holds what the entry omits, or lacks the
-//! element that the entry only makes optional.
+//! element that the entry only makes optional. A correction that states a `reference` has no
+//! evidence, only makes its element optional, and names an `https` URL, which no test opens.
 
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
-use sf_typegen::schema_additions::Omissions;
+use sf_typegen::schema_additions::{Omissions, OmittedCorrection};
 use std::path::{Path, PathBuf};
 
 fn repository() -> PathBuf {
@@ -19,7 +20,15 @@ fn committed() -> Omissions {
         .unwrap_or_else(|error| panic!("{} is an omissions file: {error}", path.display()))
 }
 
-/// Every entry's name and evidence.
+/// The corrections that state a `reference` in place of an `evidence`.
+fn referenced(omissions: &Omissions) -> impl Iterator<Item = &OmittedCorrection> {
+    omissions
+        .corrections
+        .iter()
+        .filter(|entry| !entry.reference.trim().is_empty())
+}
+
+/// Every entry's name and evidence, except the corrections that state a `reference`.
 fn evidence(omissions: &Omissions) -> Vec<(String, &str)> {
     let types = omissions
         .types
@@ -40,6 +49,7 @@ fn evidence(omissions: &Omissions) -> Vec<(String, &str)> {
     let corrections = omissions
         .corrections
         .iter()
+        .filter(|entry| entry.reference.trim().is_empty())
         .map(|entry| (entry.entry(), entry.evidence.as_str()));
     let attributes = omissions
         .attributes
@@ -72,6 +82,69 @@ fn every_evidence_that_is_a_path_names_a_file_of_the_repository() {
                 "the evidence of {entry} names {evidence}, which is not a file"
             );
         }
+    }
+}
+
+/// Why `entry`, which states a `reference`, is not an entry that may state one, or `None`.
+fn reference_refused(entry: &OmittedCorrection) -> Option<&'static str> {
+    let reference = entry.reference.as_str();
+    let is_https_url = reference
+        .strip_prefix("https://")
+        .is_some_and(|rest| !rest.is_empty() && !rest.contains(char::is_whitespace));
+    if !entry.evidence.trim().is_empty() {
+        Some("it states an evidence too")
+    } else if !entry.only_makes_optional() {
+        Some("it does not only make its element optional")
+    } else if !is_https_url {
+        Some("its reference is not an https URL")
+    } else {
+        None
+    }
+}
+
+#[test]
+fn every_correction_with_a_reference_only_makes_optional_and_names_an_https_url() {
+    let omissions = committed();
+    let offending: Vec<String> = referenced(&omissions)
+        .filter_map(|entry| {
+            reference_refused(entry).map(|reason| format!("{}: {reason}", entry.entry()))
+        })
+        .collect();
+    assert!(
+        offending.is_empty(),
+        "corrections that may not state a reference:\n{}",
+        offending.join("\n")
+    );
+}
+
+#[test]
+fn a_reference_is_refused_beside_an_evidence_on_a_type_change_and_when_not_an_https_url() {
+    let correction = |type_name: &str, evidence: &str, reference: &str| OmittedCorrection {
+        on: "ExampleOptions".to_owned(),
+        name: "mode".to_owned(),
+        declared: "ExampleMode".to_owned(),
+        type_name: type_name.to_owned(),
+        optional: true,
+        list: false,
+        evidence: evidence.to_owned(),
+        reference: reference.to_owned(),
+    };
+    let url = "https://example.com/options.ts#L1";
+    assert_eq!(reference_refused(&correction("ExampleMode", "", url)), None);
+    assert_eq!(
+        reference_refused(&correction("ExampleMode", "a/file.xml", url)),
+        Some("it states an evidence too")
+    );
+    assert_eq!(
+        reference_refused(&correction("string", "", url)),
+        Some("it does not only make its element optional")
+    );
+    for reference in ["the deploy documentation", "http://example.com", "https://"] {
+        assert_eq!(
+            reference_refused(&correction("ExampleMode", "", reference)),
+            Some("its reference is not an https URL"),
+            "{reference}"
+        );
     }
 }
 

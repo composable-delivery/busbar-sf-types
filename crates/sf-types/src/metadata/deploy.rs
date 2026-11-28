@@ -22,8 +22,13 @@ pub struct DeployOptions {
     pub run_tests: Vec<String>,
     #[serde(rename = "singlePackage", default)]
     pub single_package: bool,
-    #[serde(rename = "testLevel")]
-    pub test_level: TestLevel,
+    #[serde(
+        rename = "testLevel",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub test_level: Option<TestLevel>,
 }
 /// The descriptor of [`DeployOptions`].
 pub(crate) static DEPLOY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -119,7 +124,7 @@ pub(crate) static DEPLOY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             crate::descriptor::FieldDescriptor {
                 rust_name: "test_level",
                 wire_name: "testLevel",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TEST_LEVEL_DESCRIPTOR,

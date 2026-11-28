@@ -29,7 +29,8 @@ fn declared_type(type_name: &str) -> &str {
 /// observed: a path relative to the repository, or a Salesforce API version and document type.
 /// The reader does not open the path; the crate's `committed_omissions` test does, for the
 /// committed file. An evidence that is not a path is a source note this repository does not
-/// check.
+/// check. A correction of a type that no document holds states a `reference` in place of an
+/// `evidence`, as described below.
 ///
 /// ```toml
 /// [[type]]                      # a type no source declares
@@ -99,6 +100,25 @@ fn declared_type(type_name: &str) -> &str {
 /// optional = true
 /// list = false
 /// evidence = "crates/sf-types/tests/fixtures/example.cls-meta.xml"
+/// ```
+///
+/// A `[[correction]]` of a type that no metadata document holds, such as the argument of an
+/// API call, has no document to cite. It states a `reference` in place of `evidence`: the URL
+/// of documentation of the service, or of source of a Salesforce client library, that shows the
+/// element as the entry declares it. No test reads the page a `reference` names. The crate's
+/// `committed_omissions` test requires of each committed entry with a `reference` that it has
+/// no `evidence`, that it only makes its element optional, and that the `reference` is an
+/// `https` URL.
+///
+/// ```toml
+/// [[correction]]                # an element of a request that callers omit
+/// on = "ExampleOptions"
+/// name = "mode"
+/// declared = "ExampleMode"
+/// type = "ExampleMode"
+/// optional = true
+/// list = false
+/// reference = "https://example.com/client/src/options.ts#L10-L18"
 /// ```
 ///
 /// A type may also hold members that are XML attributes, as `[[type.attribute]]` tables with
@@ -257,9 +277,15 @@ pub struct OmittedCorrection {
     /// Whether the element repeats.
     pub list: bool,
     /// Where the element was observed with this type, or where it was observed to be absent
-    /// when the entry [only makes it optional](Self::only_makes_optional).
+    /// when the entry [only makes it optional](Self::only_makes_optional). Empty when the entry
+    /// states a [`reference`](Self::reference).
     #[serde(default)]
     pub evidence: String,
+    /// The URL of documentation or of client library source that shows the element as the
+    /// entry declares it, for a type that no metadata document holds. Empty when the entry
+    /// states an [`evidence`](Self::evidence).
+    #[serde(default)]
+    pub reference: String,
 }
 
 /// An element that a declared type lacks, as an entry of the omissions file.
@@ -404,7 +430,8 @@ pub enum OmissionsReadError {
     /// The text is not TOML, or is not omissions: a key is missing, unknown or of another type.
     #[error("not an omissions file")]
     Toml(#[from] toml_edit::de::Error),
-    /// An entry has no `evidence`, or an empty one.
+    /// An entry has no `evidence`, or an empty one, and is not a correction that states a
+    /// `reference`.
     #[error("{entry} has no evidence")]
     NoEvidence {
         /// The entry, as errors name it.
@@ -419,7 +446,8 @@ impl Omissions {
     ///
     /// Returns [`OmissionsReadError::Toml`] for text that is not TOML, has a key that is not a
     /// field of the file, or lacks a required key, and [`OmissionsReadError::NoEvidence`] for
-    /// the first entry whose `evidence` is missing or empty.
+    /// the first entry whose `evidence` is missing or empty, unless it is a correction that
+    /// states a `reference`.
     pub fn from_toml(text: &str) -> Result<Self, OmissionsReadError> {
         let omissions: Self = toml_edit::de::from_str(text)?;
         match omissions.entry_without_evidence() {
@@ -429,7 +457,7 @@ impl Omissions {
     }
 
     /// Returns the name of the first entry whose `evidence` is empty or only white space, if
-    /// there is one.
+    /// there is one. A correction that states a `reference` is not such an entry.
     #[must_use]
     pub fn entry_without_evidence(&self) -> Option<String> {
         let blank = |evidence: &str| evidence.trim().is_empty();
@@ -458,7 +486,7 @@ impl Omissions {
             .or_else(|| {
                 self.corrections
                     .iter()
-                    .find(|entry| blank(&entry.evidence))
+                    .find(|entry| blank(&entry.evidence) && blank(&entry.reference))
                     .map(OmittedCorrection::entry)
             })
             .or_else(|| {

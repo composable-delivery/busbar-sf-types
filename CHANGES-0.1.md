@@ -293,6 +293,8 @@ A required field whose type is one generated enum no longer has `#[serde(default
 
 `ApexClass.status` is now `Option<ApexCodeUnitStatus>`: real class documents omit the element, so the declaration's "required" is corrected in `sf-typegen/schema/omissions.toml`. An absent `<status>` reads as `None` and is written back without the element.
 
+`DeployOptions.test_level`, one of those 1431 fields, is `Option<TestLevel>` instead: `DeployOptions` is the argument of the Metadata API call `deploy()`, which accepts a request without `testLevel` and then runs its default tests. A value without the member reads as `None`, and `None` is written without the element. No metadata document holds a `DeployOptions`, so its correction in `omissions.toml` states a `reference`, the URL of the default deploy options of Salesforce's source-deploy-retrieve library, in place of an `evidence` file. No test opens a `reference`; the `committed_omissions` test accepts one only on a correction that has no `evidence` and only makes its element optional.
+
 ## Breaking: a settings type is one the registry lists only under `Settings`
 
 `TypeKind::Settings` was every metadata component whose name ends in `Settings`. It is now such a component whose name the source-deploy-retrieve registry does not list as a type of its own: 305 types. The committed evidence agrees with the rule: all 186 components that a scratch org lists under the type `Settings` (`sf-typegen/schema/baseline-types.json`) are settings types, and no type that the committed `describeMetadata` result lists by its own name is one.

@@ -22,7 +22,8 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum OmissionsError {
-    /// An entry has no `evidence`, or an empty one.
+    /// An entry has no `evidence`, or an empty one, and is not a correction that states a
+    /// `reference`.
     #[error("{entry} has no evidence")]
     NoEvidence {
         /// The entry.

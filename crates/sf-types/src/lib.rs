@@ -78,6 +78,7 @@ pub mod dyn_component;
     feature = "datamaskuser",
     feature = "dataprivacy",
     feature = "dealintelligence",
+    feature = "deploy",
     feature = "disclosureframework",
     feature = "documents",
     feature = "eanduagentforce",

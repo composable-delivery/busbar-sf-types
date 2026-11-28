@@ -1463,6 +1463,36 @@ fn a_correction_without_evidence_is_refused_when_the_file_is_read_and_when_it_is
 }
 
 #[test]
+fn a_correction_with_a_reference_and_no_evidence_is_read_and_merged() {
+    let text = made_optional("ZzNumbers", "listed").replace(
+        "evidence = \"a fixture\"",
+        "reference = \"https://example.com/options.ts#L1\"",
+    );
+    let omissions = omissions(&text);
+    assert_eq!(omissions.corrections[0].evidence, "");
+    assert_eq!(
+        omissions.corrections[0].reference,
+        "https://example.com/options.ts#L1"
+    );
+    let generated = generate_from(declared().with_omissions(omissions));
+    assert_eq!(
+        generated.shape("ZzNumbers", "listed"),
+        opt(primitive("String"))
+    );
+}
+
+#[test]
+fn a_correction_with_a_blank_reference_and_no_evidence_is_refused() {
+    let text = made_optional("ZzNumbers", "listed")
+        .replace("evidence = \"a fixture\"", "reference = \" \"");
+    let error = Omissions::from_toml(&text).expect_err("no evidence and no reference");
+    assert!(
+        matches!(&error, OmissionsReadError::NoEvidence { entry } if entry == "correction `ZzNumbers.listed`"),
+        "{error:?}"
+    );
+}
+
+#[test]
 fn a_correction_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_is_read() {
     let missing = correction("string", "boolean").replace("declared = \"string\"\n", "");
     let error = Omissions::from_toml(&missing).expect_err("no declared type");

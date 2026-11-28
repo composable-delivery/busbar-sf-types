@@ -1,8 +1,9 @@
 //! A document that omits a required enum element is refused with an error that names the
 //! element, and an enum element that documents omit is optional: absent it reads as `None` and
-//! is written back without the element.
+//! is written back without the element. So is an enum element of a request that callers omit.
 
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus, ApexTrigger};
+use busbar_sf_types::metadata::deploy::{DeployOptions, TestLevel};
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
 use std::error::Error;
 
@@ -84,6 +85,34 @@ fn an_enum_element_that_documents_omit_is_read_and_written_when_present() {
     assert_eq!(class.status, Some(ApexCodeUnitStatus::Active));
     let written = class.to_metadata_xml().expect("a writable class");
     assert!(written.contains("<status>Active</status>"), "{written}");
+}
+
+/// `DeployOptions` is the argument of the Metadata API call `deploy()`, which accepts a request
+/// without `testLevel`.
+#[test]
+fn deploy_options_without_a_test_level_read_as_none_and_are_written_without_the_element() {
+    let options: DeployOptions =
+        serde_json::from_str(r#"{"checkOnly": true}"#).expect("valid deploy options");
+    assert_eq!(options.test_level, None);
+    assert!(options.check_only);
+    assert_eq!(DeployOptions::default().test_level, None);
+    let xml = quick_xml::se::to_string_with_root("deployOptions", &options).expect("serializes");
+    assert!(xml.contains("<checkOnly>true</checkOnly>"), "{xml}");
+    assert!(!xml.contains("testLevel"), "{xml}");
+    let json = serde_json::to_value(&options).expect("serializes");
+    assert_eq!(json.get("testLevel"), None, "{json}");
+}
+
+#[test]
+fn deploy_options_with_a_test_level_read_and_write_it() {
+    let options: DeployOptions =
+        serde_json::from_str(r#"{"testLevel": "RunLocalTests"}"#).expect("valid deploy options");
+    assert_eq!(options.test_level, Some(TestLevel::RunLocalTests));
+    let xml = quick_xml::se::to_string_with_root("deployOptions", &options).expect("serializes");
+    assert!(
+        xml.contains("<testLevel>RunLocalTests</testLevel>"),
+        "{xml}"
+    );
 }
 
 /// The corpus document that the correction of `ApexClass.status` cites.
