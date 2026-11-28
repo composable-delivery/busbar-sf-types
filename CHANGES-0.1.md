@@ -287,9 +287,15 @@ Comparison derives now follow the fields (`RustType::equality`): a type derives 
 
 New: `<object>::references` and `<object>::children`, one zero-sized `Reference` or `Children` type per relationship whose one target (or child) is a generated object, behind that object's feature; `RecordField::Record` and `RecordField::object()` on every field enum.
 
-## Breaking: a document that omits a required enum element is refused
+## Breaking: a document that omits a required enum element of the type it reads is refused
 
 A required field whose type is one generated enum no longer has `#[serde(default)]`: 1431 fields. A document or a JSON value without the element used to read as the enum's first declared value, such as an `ApexTrigger` without `<status>` as `Inactive`; it is now refused with serde's ``missing field `status` ``. The enums and the structs still derive `Default`. Required fields of the other types (strings, booleans, numbers, structs, lists and maps) still read an absent element as their `Default`.
+
+The first declared value is still read where a required struct is absent. A required field whose type is a struct keeps `#[serde(default)]`, and the struct's `Default` holds the first declared value of each required enum in it. A `ForecastingSettings` document without `<globalForecastRangeSettings>` reads `global_forecast_range_settings.period_type` as `Month`, which the document does not state; the same document with the element present and no `<periodType>` in it is refused.
+
+Whether a field is required comes from the TypeScript declarations. That the declarations agree with real documents is verified only for the types the test corpus holds documents of. A field that documents are found to omit is made optional by a `[[correction]]` in `sf-typegen/schema/omissions.toml`, as the two below are.
+
+A known consequence for scratch org definitions: `SocialCustomerServiceSettings` is the one settings type with a required enum field of its own, `case_subject_option`. A `ScratchOrgSettings` JSON value that states some of `socialCustomerServiceSettings` without `caseSubjectOption` is refused with ``missing field `caseSubjectOption` ``, where it used to read as `SocialPostSource`.
 
 `ApexClass.status` is now `Option<ApexCodeUnitStatus>`: real class documents omit the element, so the declaration's "required" is corrected in `sf-typegen/schema/omissions.toml`. An absent `<status>` reads as `None` and is written back without the element.
 

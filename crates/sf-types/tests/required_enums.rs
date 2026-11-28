@@ -1,9 +1,16 @@
-//! A document that omits a required enum element is refused with an error that names the
-//! element, and an enum element that documents omit is optional: absent it reads as `None` and
-//! is written back without the element. So is an enum element of a request that callers omit.
+//! A document that omits a required enum element of the type it reads is refused with an error
+//! that names the element, an absent required struct still reads as its `Default` with the
+//! first declared value of each required enum in it, and an enum element that documents omit
+//! is optional: absent it reads as `None` and is written back without the element. So is an
+//! enum element of a request that callers omit.
 
+use busbar_sf_types::common::PeriodTypes;
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus, ApexTrigger};
 use busbar_sf_types::metadata::deploy::{DeployOptions, TestLevel};
+use busbar_sf_types::settings::org_settings::{
+    CaseSubjectOption, ForecastRangeSettings, ForecastingSettings,
+};
+use busbar_sf_types::settings::scratch_def::ScratchOrgSettings;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
 use std::error::Error;
 
@@ -113,6 +120,60 @@ fn deploy_options_with_a_test_level_read_and_write_it() {
         xml.contains("<testLevel>RunLocalTests</testLevel>"),
         "{xml}"
     );
+}
+
+/// The refusal is for an enum that is a field of the type being read. A required field that is
+/// a struct still reads as its `Default` when absent, and that `Default` holds the first
+/// declared value of each required enum of the struct, which the document does not state.
+#[test]
+fn an_absent_required_struct_reads_as_its_default_with_the_first_value_of_its_required_enum() {
+    let xml = document(
+        "ForecastingSettings",
+        "<enableForecasts>true</enableForecasts>",
+    );
+    let settings = ForecastingSettings::from_metadata_xml(&xml).expect("a valid document");
+    assert_eq!(
+        settings.global_forecast_range_settings,
+        ForecastRangeSettings::default()
+    );
+    assert_eq!(
+        settings.global_forecast_range_settings.period_type,
+        PeriodTypes::Month
+    );
+    assert_eq!(PeriodTypes::default(), PeriodTypes::Month);
+}
+
+/// The same struct, present without its required enum, is refused.
+#[test]
+fn a_present_struct_without_its_required_enum_element_is_refused() {
+    let xml = document(
+        "ForecastingSettings",
+        "<globalForecastRangeSettings><beginning>0</beginning></globalForecastRangeSettings>",
+    );
+    let error = ForecastingSettings::from_metadata_xml(&xml).expect_err("no periodType");
+    assert_eq!(cause(&error), "missing field `periodType`");
+}
+
+/// `SocialCustomerServiceSettings` is the one settings type with a required enum field of its
+/// own. A scratch org definition that states some of its settings and not `caseSubjectOption`
+/// is refused.
+#[test]
+fn a_partial_scratch_definition_of_social_customer_service_settings_is_refused() {
+    let partial = r#"{"socialCustomerServiceSettings": {"enableSocialApprovals": true}}"#;
+    let error = serde_json::from_str::<ScratchOrgSettings>(partial).expect_err("no option");
+    assert!(
+        error
+            .to_string()
+            .starts_with("missing field `caseSubjectOption`"),
+        "{error}"
+    );
+    let stated = r#"{"socialCustomerServiceSettings": {"caseSubjectOption": "BuildCustom", "enableSocialApprovals": true}}"#;
+    let settings: ScratchOrgSettings = serde_json::from_str(stated).expect("a valid definition");
+    let social = settings
+        .social_customer_service_settings
+        .expect("the settings are present");
+    assert_eq!(social.case_subject_option, CaseSubjectOption::BuildCustom);
+    assert_eq!(social.enable_social_approvals, Some(true));
 }
 
 /// The corpus document that the correction of `ApexClass.status` cites.

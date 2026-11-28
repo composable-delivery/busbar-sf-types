@@ -696,6 +696,14 @@ impl<'m> Emitter<'m> {
     /// One generated enum does not: its `Default` is its first declared value, which a document
     /// that omits the element does not state, so the document is refused for the missing field.
     /// A type without a `Default` is refused the same way.
+    ///
+    /// Only the field's own type is examined. A required field whose type is a struct with a
+    /// `Default` reads as that `Default` when absent, even when the struct has a required enum
+    /// field: the absent struct then holds the enum's first declared value. The refusal
+    /// applies to that enum only when the struct's element is present without it.
+    ///
+    /// Whether a field is required comes from the declarations. A field that documents are
+    /// found to omit is made optional by a correction in the omissions file.
     fn absent_reads_as_default(&self, field: &Field) -> bool {
         match (&field.multiplicity, &field.target) {
             (Multiplicity::List | Multiplicity::Map, _) | (_, Target::Untyped(..)) => true,
