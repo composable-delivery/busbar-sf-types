@@ -951,6 +951,10 @@ impl<'m> Emitter<'m> {
             }
             // `ToolingType` and `JsonSerializable` need `Serialize`, which a struct that holds a
             // secret is not.
+            (TypeKind::Settings, None) => unreachable!(
+                "the settings type `{}` has no member: its name is not a name followed by `Settings`",
+                t.rust_name
+            ),
             (TypeKind::ToolingRecord, _) if !self.holds_secret(id) => tokens.extend(quote! {
                 impl crate::traits::ToolingType for #name {
                     const TOOLING_TYPE_NAME: &'static str = #salesforce_name;
@@ -967,15 +971,24 @@ impl<'m> Emitter<'m> {
 
     fn scratch_org_settings_impl(&self, id: TypeId) -> TokenStream {
         let fields = self.model.fields(id);
-        let pushes = fields.iter().filter_map(|f| {
-            let Target::Type(target) = f.target else { return None };
+        // The model gives the container one field for each settings type and no other field.
+        let pushes = fields.iter().map(|f| {
+            let member = match f.target {
+                Target::Type(target) => self.model.settings_member(target),
+                _ => None,
+            };
+            let Some(member) = member else {
+                unreachable!(
+                    "the field `{}` of `{SCRATCH_ORG_SETTINGS}` is not a settings type with a member",
+                    f.rust_name
+                )
+            };
             let field = ident(&f.rust_name);
-            let member = self.model.settings_member(target)?;
-            Some(quote! {
+            quote! {
                 if let Some(value) = &self.#field {
                     files.push((#member.to_owned(), crate::traits::XmlSerializable::to_metadata_xml(value)?));
                 }
-            })
+            }
         });
         let absent: Vec<TokenStream> = fields
             .iter()

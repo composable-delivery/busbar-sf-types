@@ -10,7 +10,8 @@
 
 use crate::generated::{
     committed_categorizer, committed_generation, descriptor_statics_of_kind, has_cycle, is_none,
-    metadata_type_impl_names, metadata_type_impls, parse_modules,
+    metadata_type_impl_names, metadata_type_impls, parse_modules, settings_descriptor_members,
+    settings_type_member_names,
 };
 use sf_typegen::categorizer::IgnoredFeatures;
 use sf_typegen::declarations::{BASELINE_FILE, REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE};
@@ -96,6 +97,43 @@ fn none_api_names_in_the_committed_crate_are_at_most_the_types_with_no_metadata_
 /// implementation, because a child type of the registry is parsed into each (see
 /// `DeclarationSources::with_registry`).
 const DOCUMENT_TYPES: &[&str] = &["CustomFieldTranslation"];
+
+/// `SettingsType::MEMBER_NAME` and `TypeDescriptor::settings_member` are two generated
+/// literals of one fact. Every settings descriptor has a member, every settings type
+/// implements `SettingsType`, and the two names agree.
+#[test]
+fn every_settings_type_has_a_member_name_equal_to_the_settings_member_of_its_descriptor() {
+    let modules = committed_modules();
+    let descriptors = settings_descriptor_members(&modules);
+    let without_member: Vec<&str> = descriptors
+        .iter()
+        .filter(|(_, member)| member.is_none())
+        .map(|(name, _)| name.as_str())
+        .collect();
+    assert!(
+        without_member.is_empty(),
+        "settings descriptors without a settings_member: {without_member:?}"
+    );
+    assert!(!descriptors.is_empty(), "no settings descriptor");
+    let implementations = settings_type_member_names(&modules);
+    let differing: Vec<String> = descriptors
+        .iter()
+        .filter(|entry| !implementations.contains(entry))
+        .chain(
+            implementations
+                .iter()
+                .filter(|entry| !descriptors.contains(entry)),
+        )
+        .map(|(name, member)| format!("{name}: {member:?}"))
+        .collect();
+    assert!(
+        differing.is_empty(),
+        "(type, member) pairs that only the descriptors or only the SettingsType \
+         implementations have:\n{}",
+        differing.join("\n")
+    );
+    assert_eq!(descriptors.len(), implementations.len());
+}
 
 #[test]
 fn metadata_type_impls_in_the_committed_crate_are_one_per_component_and_document_type() {

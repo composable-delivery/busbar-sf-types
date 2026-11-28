@@ -1278,6 +1278,78 @@ pub fn descriptor_statics_of_kind(modules: &BTreeMap<String, File>, kinds: &[&st
     out
 }
 
+/// The text of a string literal, or of `Some` of one.
+fn string_literal(expr: &Expr) -> Option<String> {
+    match expr {
+        Expr::Lit(syn::ExprLit {
+            lit: syn::Lit::Str(text),
+            ..
+        }) => Some(text.value()),
+        Expr::Call(call) => match call.args.first() {
+            Some(argument) if call.args.len() == 1 => string_literal(argument),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// The `rust_name` and the `settings_member` of every `static` of type `TypeDescriptor` whose
+/// `kind` is `TypeKind::Settings`, sorted. The member is `None` when the field is not `Some`
+/// of a string literal.
+pub fn settings_descriptor_members(
+    modules: &BTreeMap<String, File>,
+) -> Vec<(String, Option<String>)> {
+    let mut out = Vec::new();
+    for file in modules.values() {
+        for item in &file.items {
+            let Item::Static(s) = item else { continue };
+            let Expr::Struct(value) = s.expr.as_ref() else {
+                continue;
+            };
+            let field = |name: &str| {
+                value.fields.iter().find_map(|f| match &f.member {
+                    syn::Member::Named(member) if member == name => Some(&f.expr),
+                    _ => None,
+                })
+            };
+            let is_settings = matches!(
+                field("kind"),
+                Some(Expr::Path(p)) if p.path.segments.last().is_some_and(|s| s.ident == "Settings")
+            );
+            if !is_settings {
+                continue;
+            }
+            let rust_name = field("rust_name")
+                .and_then(string_literal)
+                .unwrap_or_else(|| panic!("{} has a rust_name", s.ident));
+            out.push((rust_name, field("settings_member").and_then(string_literal)));
+        }
+    }
+    out.sort();
+    out
+}
+
+/// The type and the `MEMBER_NAME` of every `SettingsType` implementation in `modules`, sorted.
+/// The name is `None` when the constant is absent or not a string literal.
+pub fn settings_type_member_names(
+    modules: &BTreeMap<String, File>,
+) -> Vec<(String, Option<String>)> {
+    let mut out: Vec<(String, Option<String>)> = trait_impls(modules, "SettingsType")
+        .into_iter()
+        .map(|(name, imp)| {
+            let member = imp.items.iter().find_map(|item| match item {
+                syn::ImplItem::Const(constant) if constant.ident == "MEMBER_NAME" => {
+                    string_literal(&constant.expr)
+                }
+                _ => None,
+            });
+            (name, member)
+        })
+        .collect();
+    out.sort();
+    out
+}
+
 /// Every `MetadataType` implementation in `modules` that defines `api_name`: (type, body).
 pub fn metadata_type_impls(modules: &BTreeMap<String, File>) -> Vec<(String, &Block)> {
     let mut out = Vec::new();
