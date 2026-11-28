@@ -193,6 +193,7 @@ mod schema {
 
 /// Text near the read forms: each part is a digit run of a nearby length, a nearby separator
 /// or a nearby offset.
+#[cfg(feature = "schemars")]
 fn near_miss() -> impl Strategy<Value = String> {
     (
         "[0-9]{3,5}-[0-9]{1,3}-[0-9]{1,3}",
