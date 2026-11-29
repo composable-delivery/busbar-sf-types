@@ -110,6 +110,7 @@ pub(crate) static GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

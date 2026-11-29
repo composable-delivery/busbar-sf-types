@@ -41,6 +41,7 @@ pub(crate) static AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("AgentforceAccountManagement"),
 };
@@ -167,6 +168,7 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SalesDealAgent"),
     };

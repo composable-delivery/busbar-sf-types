@@ -88,6 +88,7 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -137,6 +138,7 @@ pub(crate) static TAG_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -180,6 +182,7 @@ pub(crate) static TAG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -284,6 +287,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

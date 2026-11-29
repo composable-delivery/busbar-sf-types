@@ -110,6 +110,7 @@ pub(crate) static COMMAND_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CommandAction"),
         settings_member: None,
     };
@@ -159,6 +160,7 @@ pub(crate) static COMMAND_ACTION_INTENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -249,6 +251,7 @@ pub(crate) static COMMAND_ACTION_PARAM_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -277,6 +280,7 @@ pub(crate) static COMMAND_ACTION_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

@@ -76,6 +76,7 @@ pub(crate) static FEATURE_PARAMETER_BOOLEAN_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FeatureParameterBoolean"),
         settings_member: None,
     };
@@ -150,6 +151,7 @@ pub(crate) static FEATURE_PARAMETER_DATAFLOW_DIRECTION_DESCRIPTOR:
     feature: "features",
     bases: &[],
     fields: &[],
+    declared_values: <FeatureParameterDataflowDirection as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -227,6 +229,7 @@ pub(crate) static FEATURE_PARAMETER_DATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FeatureParameterDate"),
         settings_member: None,
     };
@@ -313,6 +316,7 @@ pub(crate) static FEATURE_PARAMETER_INTEGER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FeatureParameterInteger"),
         settings_member: None,
     };

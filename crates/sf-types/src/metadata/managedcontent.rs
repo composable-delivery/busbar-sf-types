@@ -65,6 +65,7 @@ pub(crate) static EVENT_SUBSCRIPTION_ADMIN_STATE_DESCRIPTOR: crate::descriptor::
         feature: "managedcontent",
         bases: &[],
         fields: &[],
+        declared_values: <EventSubscriptionAdminState as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -133,6 +134,7 @@ pub(crate) static EVENT_SUBSCRIPTION_REPLAY_PRESET_DESCRIPTOR: crate::descriptor
         feature: "managedcontent",
         bases: &[],
         fields: &[],
+        declared_values: <EventSubscriptionReplayPreset as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -228,6 +230,7 @@ pub(crate) static MC_NODE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "managedcontent",
         bases: &[],
         fields: &[],
+        declared_values: <MCNodeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -340,6 +343,7 @@ pub(crate) static MANAGED_CONTENT_NODE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -439,6 +443,7 @@ pub(crate) static MANAGED_CONTENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ManagedContentType"),
         settings_member: None,
     };
@@ -560,6 +565,7 @@ pub(crate) static MANAGED_EVENT_SUBSCRIPTION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ManagedEventSubscription"),
         settings_member: None,
     };
@@ -654,6 +660,7 @@ pub(crate) static MANAGED_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ManagedTopic"),
         settings_member: None,
     };
@@ -716,6 +723,7 @@ pub(crate) static TOPICS_FOR_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TopicsForObjects"),
         settings_member: None,
     };

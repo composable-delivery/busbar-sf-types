@@ -205,6 +205,7 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AIReplyRecommendations"),
     };

@@ -62,6 +62,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DgtAssetMgmtProvider"),
         settings_member: None,
     };
@@ -151,6 +152,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DgtAssetMgmtPrvdLghtCpnt"),
         settings_member: None,
     };
@@ -225,6 +227,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR: crate::descript
         feature: "digitalassetmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <DgtAssetMgmtPrvdLghtCpntType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

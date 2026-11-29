@@ -73,6 +73,7 @@ pub(crate) static ACTUALS_CALCULATION_MODE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "consumergoods",
         bases: &[],
         fields: &[],
+        declared_values: <ActualsCalculationMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -288,6 +289,7 @@ pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SalesAgreementSettings"),
         settings_member: None,
     };

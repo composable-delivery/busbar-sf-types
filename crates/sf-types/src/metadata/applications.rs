@@ -114,6 +114,7 @@ pub(crate) static APP_ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -206,6 +207,7 @@ pub(crate) static APP_BRAND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -249,6 +251,7 @@ pub(crate) static APP_COMPONENT_LIST_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -403,6 +406,7 @@ pub(crate) static APP_FRAMEWORK_APP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -497,6 +501,7 @@ pub(crate) static APP_FRAMEWORK_INSTALLED_ASSET_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -651,6 +656,7 @@ pub(crate) static APP_FRAMEWORK_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AppFrameworkTemplateBundle"),
         settings_member: None,
     };
@@ -703,6 +709,7 @@ pub(crate) static APP_MENU_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AppMenu"),
         settings_member: None,
     };
@@ -752,6 +759,7 @@ pub(crate) static APP_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -872,6 +880,7 @@ pub(crate) static APP_PREFERENCES_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -976,6 +985,7 @@ pub(crate) static APP_PROFILE_ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1007,6 +1017,7 @@ pub(crate) static APP_WORKSPACE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 &WORKSPACE_MAPPING_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1093,6 +1104,7 @@ pub(crate) static APPOINTMENT_ENDPOINT_NAME_DESCRIPTOR: crate::descriptor::TypeD
         feature: "applications",
         bases: &[],
         fields: &[],
+        declared_values: <AppointmentEndpointName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1304,6 +1316,7 @@ pub(crate) static APPT_BOOKING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1403,6 +1416,7 @@ pub(crate) static APPT_BOOKING_URL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1764,6 +1778,7 @@ pub(crate) static CUSTOM_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomApplication"),
         settings_member: None,
     };
@@ -1852,6 +1867,7 @@ pub(crate) static CUSTOM_SHORTCUT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1906,6 +1922,7 @@ pub(crate) static DEFAULT_SHORTCUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1949,6 +1966,7 @@ pub(crate) static KEYBOARD_SHORTCUTS_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2020,6 +2038,7 @@ pub(crate) static LIST_PLACEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2164,6 +2183,7 @@ pub(crate) static LIVE_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2231,6 +2251,7 @@ pub(crate) static NAV_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "applications",
         bases: &[],
         fields: &[],
+        declared_values: <NavType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2274,6 +2295,7 @@ pub(crate) static PUSH_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2451,6 +2473,7 @@ pub(crate) static SERVICE_CLOUD_CONSOLE_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2503,6 +2526,7 @@ pub(crate) static TAB_LIMIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2570,6 +2594,7 @@ pub(crate) static UI_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "applications",
         bases: &[],
         fields: &[],
+        declared_values: <UiType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2613,6 +2638,7 @@ pub(crate) static WORKSPACE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

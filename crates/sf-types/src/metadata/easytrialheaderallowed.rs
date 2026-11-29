@@ -89,6 +89,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IntegArtifactDef"),
         settings_member: None,
     };
@@ -141,6 +142,7 @@ pub(crate) static PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("PaynowStarterUpgradeEnabled"),
 };

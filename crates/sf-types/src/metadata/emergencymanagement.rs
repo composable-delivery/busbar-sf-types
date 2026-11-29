@@ -89,6 +89,7 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -126,6 +127,7 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ServiceMgmtKnwlgArtclConfig"),
 };

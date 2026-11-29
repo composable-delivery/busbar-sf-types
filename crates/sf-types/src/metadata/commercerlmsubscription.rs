@@ -139,6 +139,7 @@ pub(crate) static DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("DynamicFulfillmentOrchestrator"),
 };
@@ -197,6 +198,7 @@ pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IncludeEstTaxInQuoteCPQ"),
 };
@@ -291,6 +293,7 @@ pub(crate) static INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesConstraints"),
     };
@@ -385,6 +388,7 @@ pub(crate) static INDUSTRIES_RATING_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesRating"),
     };
@@ -443,6 +447,7 @@ pub(crate) static LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("LargeQuotesandOrdersForRlm"),
 };
@@ -505,6 +510,7 @@ pub(crate) static PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ProductConfigurator"),
     };
@@ -1031,6 +1037,7 @@ pub(crate) static REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("RevenueManagement"),
     };

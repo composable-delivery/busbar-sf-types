@@ -45,6 +45,7 @@ pub(crate) static MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MfgServiceConsole"),
     };

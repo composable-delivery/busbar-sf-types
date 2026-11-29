@@ -65,6 +65,7 @@ pub(crate) static ACCUMULATE_RESULT_COND_INPUT_TYPE_DESCRIPTOR: crate::descripto
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <AccumulateResultCondInputType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -156,6 +157,7 @@ pub(crate) static ACCUMULATE_RESULT_OPERATOR_DESCRIPTOR: crate::descriptor::Type
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <AccumulateResultOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -233,6 +235,7 @@ pub(crate) static CONDITION_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <ConditionAggregationFunction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -304,6 +307,7 @@ pub(crate) static CONDITION_FILTER_INPUT_VALUE_TYPE_DESCRIPTOR: crate::descripto
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <ConditionFilterInputValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -399,6 +403,7 @@ pub(crate) static CONDITION_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <ConditionFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -464,6 +469,7 @@ pub(crate) static CONDITION_LOGIC_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <ConditionLogic as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -531,6 +537,7 @@ pub(crate) static CONDITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <ConditionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -601,6 +608,7 @@ pub(crate) static INPUT_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <InputValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -755,6 +763,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -843,6 +852,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -906,6 +916,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1074,6 +1085,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1168,6 +1180,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1197,6 +1210,7 @@ pub(crate) static PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1284,6 +1298,7 @@ pub(crate) static RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <RuleStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1348,6 +1363,7 @@ pub(crate) static TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <TargetEntityMatchType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1419,6 +1435,7 @@ pub(crate) static TYPE_OF_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "cpq",
         bases: &[],
         fields: &[],
+        declared_values: <TypeOfAction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

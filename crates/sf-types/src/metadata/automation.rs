@@ -133,6 +133,7 @@ pub(crate) static ACTION_EMAIL_RECIPIENT_TYPES_DESCRIPTOR: crate::descriptor::Ty
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <ActionEmailRecipientTypes as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -205,6 +206,7 @@ pub(crate) static ACTION_EMAIL_SENDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <ActionEmailSenderType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -308,6 +310,7 @@ pub(crate) static ACTION_TASK_ASSIGNED_TO_TYPES_DESCRIPTOR: crate::descriptor::T
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <ActionTaskAssignedToTypes as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -339,6 +342,7 @@ pub(crate) static APPROVAL_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 &crate::common::WORKFLOW_ACTION_REFERENCE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -397,6 +401,7 @@ pub(crate) static APPROVAL_ENTRY_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -426,6 +431,7 @@ pub(crate) static APPROVAL_PAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -759,6 +765,7 @@ pub(crate) static APPROVAL_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApprovalProcess"),
         settings_member: None,
     };
@@ -926,6 +933,7 @@ pub(crate) static APPROVAL_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -974,6 +982,7 @@ pub(crate) static APPROVAL_STEP_APPROVER_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1005,6 +1014,7 @@ pub(crate) static APPROVAL_STEP_REJECT_BEHAVIOR_DESCRIPTOR: crate::descriptor::T
                 &STEP_REJECT_BEHAVIOR_TYPE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1049,6 +1059,7 @@ pub(crate) static APPROVAL_SUBMITTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1092,6 +1103,7 @@ pub(crate) static APPROVER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1159,6 +1171,7 @@ pub(crate) static ASSIGN_TO_LOOKUP_VALUE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <AssignToLookupValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1221,6 +1234,7 @@ pub(crate) static ASSIGNMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AssignmentRule"),
         settings_member: None,
     };
@@ -1272,6 +1286,7 @@ pub(crate) static ASSIGNMENT_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AssignmentRules"),
         settings_member: None,
     };
@@ -1339,6 +1354,7 @@ pub(crate) static AUTO_RESPONSE_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AutoResponseRule"),
         settings_member: None,
     };
@@ -1390,6 +1406,7 @@ pub(crate) static AUTO_RESPONSE_RULES_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AutoResponseRules"),
         settings_member: None,
     };
@@ -1583,6 +1600,7 @@ pub(crate) static AUTOMATION_PIPELINE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1656,6 +1674,7 @@ pub(crate) static AUTOMATION_PIPELINE_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <AutomationPipelineStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1730,6 +1749,7 @@ pub(crate) static AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <AutomationPipelineTrigType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1798,6 +1818,7 @@ pub(crate) static BLANK_VALUE_BEHAVIOR_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <BlankValueBehavior as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1868,6 +1889,7 @@ pub(crate) static BUSINESS_HOURS_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <BusinessHoursSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1947,6 +1969,7 @@ pub(crate) static CLEAN_DATA_SERVICE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CleanDataService"),
         settings_member: None,
     };
@@ -2095,6 +2118,7 @@ pub(crate) static CLEAN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2162,6 +2186,7 @@ pub(crate) static CLEAN_RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <CleanRuleStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2229,6 +2254,7 @@ pub(crate) static DUPE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <DupeActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2296,6 +2322,7 @@ pub(crate) static DUPE_SECURITY_OPTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <DupeSecurityOptionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2473,6 +2500,7 @@ pub(crate) static DUPLICATE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DuplicateRule"),
         settings_member: None,
     };
@@ -2526,6 +2554,7 @@ pub(crate) static DUPLICATE_RULE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2618,6 +2647,7 @@ pub(crate) static DUPLICATE_RULE_FILTER_ITEM_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2677,6 +2707,7 @@ pub(crate) static DUPLICATE_RULE_MATCH_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2812,6 +2843,7 @@ pub(crate) static ESCALATION_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2873,6 +2905,7 @@ pub(crate) static ESCALATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EscalationRule"),
         settings_member: None,
     };
@@ -2924,6 +2957,7 @@ pub(crate) static ESCALATION_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EscalationRules"),
         settings_member: None,
     };
@@ -2997,6 +3031,7 @@ pub(crate) static ESCALATION_START_TIME_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <EscalationStartTimeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3063,6 +3098,7 @@ pub(crate) static FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3115,6 +3151,7 @@ pub(crate) static FIELD_MAPPING_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3180,6 +3217,7 @@ pub(crate) static FIELD_MAPPING_ROW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3266,6 +3304,7 @@ pub(crate) static FIELD_UPDATE_OPERATION_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <FieldUpdateOperation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3334,6 +3373,7 @@ pub(crate) static KNOWLEDGE_WORKFLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeD
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <KnowledgeWorkflowAction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3405,6 +3445,7 @@ pub(crate) static LOOKUP_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <LookupValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3472,6 +3513,7 @@ pub(crate) static MAPPING_OPERATION_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <MappingOperation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3570,6 +3612,7 @@ pub(crate) static MATCHING_METHOD_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <MatchingMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3667,6 +3710,7 @@ pub(crate) static MATCHING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MatchingRule"),
         settings_member: None,
     };
@@ -3732,6 +3776,7 @@ pub(crate) static MATCHING_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3818,6 +3863,7 @@ pub(crate) static MATCHING_RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <MatchingRuleStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3863,6 +3909,7 @@ pub(crate) static MATCHING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MatchingRules"),
         settings_member: None,
     };
@@ -3917,6 +3964,7 @@ pub(crate) static NEXT_AUTOMATED_APPROVER_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4000,6 +4048,7 @@ pub(crate) static NEXT_OWNER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <NextOwnerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4067,6 +4116,7 @@ pub(crate) static NOTIFICATION_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <NotificationDefinitionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4138,6 +4188,7 @@ pub(crate) static NOTIFICATION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <NotificationStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4324,6 +4375,7 @@ pub(crate) static NOTIFICATION_TRIGGER_OBJECT_DESCRIPTOR: crate::descriptor::Typ
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <NotificationTriggerObject as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4407,6 +4459,7 @@ pub(crate) static NOTIFICATION_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <NotificationTriggerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4482,6 +4535,7 @@ pub(crate) static NOTIFICATION_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <NotificationUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4593,6 +4647,7 @@ pub(crate) static PROCESS_SUBMITTER_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <ProcessSubmitterType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4661,6 +4716,7 @@ pub(crate) static RECORD_EDITABILITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <RecordEditabilityType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4729,6 +4785,7 @@ pub(crate) static ROUTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <RoutingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4991,6 +5048,7 @@ pub(crate) static RULE_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5055,6 +5113,7 @@ pub(crate) static SEND_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <SendAction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5125,6 +5184,7 @@ pub(crate) static STEP_CRITERIA_NOT_MET_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <StepCriteriaNotMetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5193,6 +5253,7 @@ pub(crate) static STEP_REJECT_BEHAVIOR_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <StepRejectBehaviorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5338,6 +5399,7 @@ pub(crate) static WORKFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Workflow"),
         settings_member: None,
     };
@@ -5479,6 +5541,7 @@ pub(crate) static WORKFLOW_ALERT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowAlert"),
         settings_member: None,
     };
@@ -5539,6 +5602,7 @@ pub(crate) static WORKFLOW_EMAIL_RECIPIENT_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5732,6 +5796,7 @@ pub(crate) static WORKFLOW_FIELD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowFieldUpdate"),
         settings_member: None,
     };
@@ -5909,6 +5974,7 @@ pub(crate) static WORKFLOW_FLOW_AUTOMATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowFlowAutomation"),
         settings_member: None,
     };
@@ -6009,6 +6075,7 @@ pub(crate) static WORKFLOW_KNOWLEDGE_PUBLISH_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowKnowledgePublish"),
         settings_member: None,
     };
@@ -6172,6 +6239,7 @@ pub(crate) static WORKFLOW_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6328,6 +6396,7 @@ pub(crate) static WORKFLOW_OUTBOUND_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowOutboundMessage"),
         settings_member: None,
     };
@@ -6480,6 +6549,7 @@ pub(crate) static WORKFLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowRule"),
         settings_member: None,
     };
@@ -6579,6 +6649,7 @@ pub(crate) static WORKFLOW_SEND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowSend"),
         settings_member: None,
     };
@@ -6739,6 +6810,7 @@ pub(crate) static WORKFLOW_TASK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowTask"),
         settings_member: None,
     };
@@ -6818,6 +6890,7 @@ pub(crate) static WORKFLOW_TIME_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6886,6 +6959,7 @@ pub(crate) static WORKFLOW_TIME_UNITS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <WorkflowTimeUnits as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6964,6 +7038,7 @@ pub(crate) static WORKFLOW_TRIGGER_TYPES_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "automation",
         bases: &[],
         fields: &[],
+        declared_values: <WorkflowTriggerTypes as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

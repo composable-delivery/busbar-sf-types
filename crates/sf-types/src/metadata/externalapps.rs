@@ -62,6 +62,7 @@ pub(crate) static AVAILABILITY_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <AvailabilityStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -178,6 +179,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CanvasMetadata"),
         settings_member: None,
     };
@@ -300,6 +302,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalAIModel"),
         settings_member: None,
     };
@@ -399,6 +402,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalAuthIdentityProvider"),
         settings_member: None,
     };
@@ -487,6 +491,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -674,6 +679,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalClientApplication"),
         settings_member: None,
     };
@@ -781,6 +787,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalDataConnector"),
         settings_member: None,
     };
@@ -855,6 +862,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESC_SUBTYPE_DESCRIPTOR: crate::descriptor::
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalDataSrcDescSubtype as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -920,6 +928,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESC_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalDataSrcDescType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1049,6 +1058,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1290,6 +1300,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1416,6 +1427,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalDataTranObject"),
         settings_member: None,
     };
@@ -1493,6 +1505,7 @@ pub(crate) static EXTERNAL_MODEL_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalModelStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1676,6 +1689,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppConfigurablePolicies"),
     settings_member: None,
 };
@@ -1756,6 +1770,7 @@ pub(crate) static EXTL_CLNT_APP_DIST_STATE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppDistState as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1824,6 +1839,7 @@ pub(crate) static EXTL_CLNT_APP_MANAGED_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppManagedType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1886,6 +1902,7 @@ pub(crate) static EXTL_CLNT_APP_MOBILE_CONFIGURABLE_POLICIES_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppMobileConfigurablePolicies"),
     settings_member: None,
 };
@@ -1967,6 +1984,7 @@ pub(crate) static EXTL_CLNT_APP_NAME_ID_FORMAT_TYPE_DESCRIPTOR: crate::descripto
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppNameIdFormatType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2349,6 +2367,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppOauthConfigurablePolicies"),
     settings_member: None,
 };
@@ -2395,6 +2414,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_POLICIES_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2455,6 +2475,7 @@ pub(crate) static EXTL_CLNT_APP_PUSH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppPushConfigurablePolicies"),
     settings_member: None,
 };
@@ -2529,6 +2550,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_BINDING_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppSamlBindingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2776,6 +2798,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppSamlConfigurablePolicies"),
     settings_member: None,
 };
@@ -2822,6 +2845,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2890,6 +2914,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_ENCRYPT_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppSamlEncryptType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2958,6 +2983,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_SIGN_ALGO_TYPE_DESCRIPTOR: crate::descripto
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppSamlSignAlgoType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3045,6 +3071,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_SUBJECT_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppSamlSubjectType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3119,6 +3146,7 @@ pub(crate) static EXTL_CLNT_APP_START_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlClntAppStartPage as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3250,6 +3278,7 @@ pub(crate) static EXTL_IDENTITY_PROVIDER_PARM_TYPE_DESCRIPTOR: crate::descriptor
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ExtlIdentityProviderParmType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3325,6 +3354,7 @@ pub(crate) static IDENTITY_PROVIDER_AUTH_FLOW_DESCRIPTOR: crate::descriptor::Typ
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <IdentityProviderAuthFlow as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3393,6 +3423,7 @@ pub(crate) static IDENTITY_PROVIDER_AUTH_PROTOCOL_DESCRIPTOR: crate::descriptor:
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <IdentityProviderAuthProtocol as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3461,6 +3492,7 @@ pub(crate) static JWT_SESSION_TIMEOUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <JWTSessionTimeoutType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3529,6 +3561,7 @@ pub(crate) static PERMITTED_USERS_POLICY_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <PermittedUsersPolicyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3600,6 +3633,7 @@ pub(crate) static POLICY_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <PolicyAction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3674,6 +3708,7 @@ pub(crate) static REFRESH_TOKEN_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <RefreshTokenPolicyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3773,6 +3808,7 @@ pub(crate) static SCREEN_LOCK_TIMEOUT_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "externalapps",
         bases: &[],
         fields: &[],
+        declared_values: <ScreenLockTimeout as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

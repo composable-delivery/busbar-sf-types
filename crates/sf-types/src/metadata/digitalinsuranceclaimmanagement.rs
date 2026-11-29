@@ -62,6 +62,7 @@ pub(crate) static CCRD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "digitalinsuranceclaimmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CCRDType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -185,6 +186,7 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -292,6 +294,7 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -363,6 +366,7 @@ pub(crate) static POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR: crate::descriptor::T
         feature: "digitalinsuranceclaimmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <PolicyLimitConsumptionMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

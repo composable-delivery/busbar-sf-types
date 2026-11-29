@@ -92,6 +92,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -166,6 +167,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR: crate::descripto
         feature: "educationcloud",
         bases: &[],
         fields: &[],
+        declared_values: <CourseWaitlistConfigSortOrder as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -234,6 +236,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "educationcloud",
         bases: &[],
         fields: &[],
+        declared_values: <CourseWaitlistConfigType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -318,6 +321,7 @@ pub(crate) static DELEGATE_ACCESS_DATA_SET_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -443,6 +447,7 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -519,6 +524,7 @@ pub(crate) static DELEGATE_ACCESS_DEF_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "educationcloud",
         bases: &[],
         fields: &[],
+        declared_values: <DelegateAccessDefStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -625,6 +631,7 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -702,6 +709,7 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR:
     feature: "educationcloud",
     bases: &[],
     fields: &[],
+    declared_values: <DelegateAccsDataSetObjAccessLevel as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -773,6 +781,7 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_FIELD_TYPE_DESCRIPTOR:
     feature: "educationcloud",
     bases: &[],
     fields: &[],
+    declared_values: <DelegateAccsDataSetObjFieldType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -883,6 +892,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LearningAchievementConfig"),
         settings_member: None,
     };
@@ -976,6 +986,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "educationcloud",
         bases: &[],
         fields: &[],
+        declared_values: <LearningAchievementType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1076,6 +1087,7 @@ pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LocationUse"),
         settings_member: None,
     };

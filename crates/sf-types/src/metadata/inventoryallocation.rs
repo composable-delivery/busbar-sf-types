@@ -45,6 +45,7 @@ pub(crate) static INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InventoryAllocation"),
     };

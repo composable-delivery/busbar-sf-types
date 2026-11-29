@@ -49,6 +49,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -180,6 +181,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AccountPlanObjMeasCalcDef"),
         settings_member: None,
     };
@@ -237,6 +239,7 @@ pub(crate) static ACCOUNT_PLAN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AccountPlan"),
     };

@@ -45,6 +45,7 @@ pub(crate) static COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CollectionsDashboard"),
     };
@@ -107,6 +108,7 @@ pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IncludeEstTaxInQuote"),
     };
@@ -169,6 +171,7 @@ pub(crate) static INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InvLatePymntRiskCalc"),
     };

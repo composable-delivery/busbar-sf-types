@@ -33,6 +33,9 @@ const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
+///
+/// No row has a reason that begins `undeclared values`: no document of the corpora holds an
+/// enum value that its type does not declare.
 const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
     ("npsp-source", "FeatureParameterBoolean", "not valid", 3),
     ("sdr", "ApplicationVisibility", "no type", 1),

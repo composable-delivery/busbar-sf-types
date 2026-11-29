@@ -61,6 +61,7 @@ pub(crate) static CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ChannelRevMgmt"),
     };

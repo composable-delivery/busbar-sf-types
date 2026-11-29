@@ -67,6 +67,7 @@ pub(crate) static SECURITY_CUSTOM_BASELINE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -150,6 +151,7 @@ pub(crate) static SECURITY_SIGNAL_SOURCE_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -228,6 +230,7 @@ pub(crate) static SECURITY_SIGNAL_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "securitycenter",
         bases: &[],
         fields: &[],
+        declared_values: <SecuritySignalStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -296,6 +299,7 @@ pub(crate) static SECURITY_SIGNAL_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

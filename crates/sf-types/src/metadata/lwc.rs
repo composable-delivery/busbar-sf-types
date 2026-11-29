@@ -72,6 +72,7 @@ pub(crate) static AURA_BUNDLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "lwc",
         bases: &[],
         fields: &[],
+        declared_values: <AuraBundleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -115,6 +116,7 @@ pub(crate) static AURA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -375,6 +377,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AuraDefinitionBundle"),
         settings_member: None,
     };
@@ -412,6 +415,7 @@ pub(crate) static AURA_DEFINITIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 &AURA_DEFINITION_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -440,6 +444,7 @@ pub(crate) static CAPABILITIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -641,6 +646,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LightningComponentBundle"),
         settings_member: None,
     };
@@ -766,6 +772,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LightningExperienceTheme"),
         settings_member: None,
     };
@@ -860,6 +867,7 @@ pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LightningMessageChannel"),
         settings_member: None,
     };
@@ -914,6 +922,7 @@ pub(crate) static LIGHTNING_MESSAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1040,6 +1049,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LightningOnboardingConfig"),
         settings_member: None,
     };
@@ -1090,6 +1100,7 @@ pub(crate) static LWC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1120,6 +1131,7 @@ pub(crate) static LWC_RESOURCES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &LWC_RESOURCE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1190,6 +1202,7 @@ pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1218,6 +1231,7 @@ pub(crate) static TARGET_CONFIG_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescr
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1326,6 +1340,7 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1357,6 +1372,7 @@ pub(crate) static TARGET_CONFIGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &TARGET_CONFIG_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1385,6 +1401,7 @@ pub(crate) static TARGETS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

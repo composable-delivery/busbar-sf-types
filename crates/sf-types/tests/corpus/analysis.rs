@@ -13,7 +13,8 @@ use crate::elements::{causes, elements, Cause};
 
 /// Why strict parsing did not produce a component.
 pub struct Refusal {
-    /// Fixed text, with the element paths for an undeclared refusal.
+    /// Fixed text, with the element paths for an undeclared refusal and the enum names beside
+    /// them for an undeclared-values refusal.
     pub reason: String,
     /// The messages of the error's `source()` chain.
     pub chain: Vec<String>,
@@ -138,6 +139,17 @@ fn analyze(corpus: &'static str, path: String, bytes: &[u8]) -> Analysis {
                     paths.sort_unstable();
                     paths.dedup();
                     (format!("undeclared: {}", paths.join(", ")), true)
+                }
+                ParseComponentError::UndeclaredValues(values) => {
+                    let mut places: Vec<String> = values
+                        .iter()
+                        .map(|value| {
+                            format!("{} ({})", value.path(), value.enum_type().rust_name())
+                        })
+                        .collect();
+                    places.sort_unstable();
+                    places.dedup();
+                    (format!("undeclared values: {}", places.join(", ")), true)
                 }
                 _ => ("other refusal".to_owned(), false),
             };

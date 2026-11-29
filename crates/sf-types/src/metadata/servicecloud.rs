@@ -60,6 +60,7 @@ pub(crate) static CASE_SUBJECT_PARTICLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CaseSubjectParticle"),
         settings_member: None,
     };
@@ -173,6 +174,7 @@ pub(crate) static CASE_SUBJECT_PARTICLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <CaseSubjectParticleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -245,6 +247,7 @@ pub(crate) static CHOICE_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ChoiceList"),
         settings_member: None,
     };
@@ -314,6 +317,7 @@ pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -388,6 +392,7 @@ pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -478,6 +483,7 @@ pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -546,6 +552,7 @@ pub(crate) static EMBEDDED_SERVICE_AUTH_METHOD_DESCRIPTOR: crate::descriptor::Ty
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceAuthMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -747,6 +754,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmbeddedServiceBranding"),
         settings_member: None,
     };
@@ -824,6 +832,7 @@ pub(crate) static EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR: crate::descripto
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceChatFabDisplay as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -892,6 +901,7 @@ pub(crate) static EMBEDDED_SERVICE_CLIENT_VERSION_DESCRIPTOR: crate::descriptor:
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceClientVersion as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -960,6 +970,7 @@ pub(crate) static EMBEDDED_SERVICE_COMPONENT_BUNDLE_TYPE_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
+    declared_values: <EmbeddedServiceComponentBundleType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1273,6 +1284,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmbeddedServiceConfig"),
         settings_member: None,
     };
@@ -1348,6 +1360,7 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1439,6 +1452,7 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_TYPE_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
+    declared_values: <EmbeddedServiceCustomComponentType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1522,6 +1536,7 @@ pub(crate) static EMBEDDED_SERVICE_DEPLOYMENT_FEATURE_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
+    declared_values: <EmbeddedServiceDeploymentFeature as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1596,6 +1611,7 @@ pub(crate) static EMBEDDED_SERVICE_DEPLOYMENT_TYPE_DESCRIPTOR: crate::descriptor
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceDeploymentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1651,6 +1667,7 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1697,6 +1714,7 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmbeddedServiceFlowConfig"),
         settings_member: None,
     };
@@ -1786,6 +1804,7 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceFlowType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1867,6 +1886,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1938,6 +1958,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DISPLAY_CONTEXT_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
+    declared_values: <EmbeddedServiceFormDisplayContext as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2060,6 +2081,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2141,6 +2163,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_TYPE_DESCRIPTOR: crate::descriptor
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceFormFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2209,6 +2232,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceFormType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2269,6 +2293,7 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2298,6 +2323,7 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_RULE_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2363,6 +2389,7 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceLayoutType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2621,6 +2648,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2897,6 +2925,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EntitlementProcess"),
         settings_member: None,
     };
@@ -3139,6 +3168,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3197,6 +3227,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3274,6 +3305,7 @@ pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3393,6 +3425,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EntitlementTemplate"),
         settings_member: None,
     };
@@ -3497,6 +3530,7 @@ pub(crate) static ESW_INVITATION_CONDITION_OPERATOR_DESCRIPTOR: crate::descripto
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EswInvitationConditionOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3580,6 +3614,7 @@ pub(crate) static ESW_INVITATION_CONDITION_RESOURCE_DESCRIPTOR: crate::descripto
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <EswInvitationConditionResource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3718,6 +3753,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LiveChatSensitiveDataRule"),
         settings_member: None,
     };
@@ -3792,6 +3828,7 @@ pub(crate) static MESSAGING_CHANNEL_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <MessagingChannelParameterType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3885,6 +3922,7 @@ pub(crate) static MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3948,6 +3986,7 @@ pub(crate) static MILESTONE_PAUSE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4019,6 +4058,7 @@ pub(crate) static MILESTONE_TIME_UNITS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <MilestoneTimeUnits as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4084,6 +4124,7 @@ pub(crate) static MILESTONE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MilestoneType"),
         settings_member: None,
     };
@@ -4160,6 +4201,7 @@ pub(crate) static MILESTONE_TYPE_RECURRENCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <MilestoneTypeRecurrenceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4228,6 +4270,7 @@ pub(crate) static SENSITIVE_DATA_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <SensitiveDataActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4296,6 +4339,7 @@ pub(crate) static SENSITIVE_DATA_RULE_PROCESSING_DESCRIPTOR: crate::descriptor::
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <SensitiveDataRuleProcessing as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4364,6 +4408,7 @@ pub(crate) static SENSITIVE_DATA_RULE_VERSION_DESCRIPTOR: crate::descriptor::Typ
         feature: "servicecloud",
         bases: &[],
         fields: &[],
+        declared_values: <SensitiveDataRuleVersion as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

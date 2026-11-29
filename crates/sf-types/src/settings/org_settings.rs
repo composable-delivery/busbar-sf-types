@@ -77,6 +77,7 @@ pub(crate) static ACCOUNT_INTELLIGENCE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AccountIntelligence"),
     };
@@ -267,6 +268,7 @@ pub(crate) static ACCOUNT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Account"),
     };
@@ -392,6 +394,7 @@ pub(crate) static ACTIONS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Actions"),
     };
@@ -868,6 +871,7 @@ pub(crate) static ACTIVITIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Activities"),
     };
@@ -924,6 +928,7 @@ pub(crate) static ADDRESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Address"),
     };
@@ -989,6 +994,7 @@ pub(crate) static ADJUSTMENTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1039,6 +1045,7 @@ pub(crate) static ADMIN_SUCCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AdminSuccess"),
     };
@@ -1101,6 +1108,7 @@ pub(crate) static AGENT_PLATFORM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AgentPlatform"),
     };
@@ -1179,6 +1187,7 @@ pub(crate) static AGENTFORCE_FOR_DEVELOPERS_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AgentforceForDevelopers"),
     };
@@ -1237,6 +1246,7 @@ pub(crate) static AGENTFORCE_PLATFORM_TRACING_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("AgentforcePlatformTracing"),
 };
@@ -1299,6 +1309,7 @@ pub(crate) static AGENTFORCE_PROSPECTING_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AgentforceProspecting"),
     };
@@ -1357,6 +1368,7 @@ pub(crate) static AGENTFORCE_SESSION_TRACING_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("AgentforceSessionTracing"),
 };
@@ -1563,6 +1575,7 @@ pub(crate) static AI_4_M_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Ai4m"),
     };
@@ -4054,6 +4067,7 @@ pub(crate) static ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Analytics"),
     };
@@ -4431,6 +4445,7 @@ pub(crate) static APEX_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Apex"),
     };
@@ -4540,6 +4555,7 @@ pub(crate) static APP_ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AppAnalytics"),
     };
@@ -4602,6 +4618,7 @@ pub(crate) static APP_EXPERIENCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AppExperience"),
     };
@@ -4664,6 +4681,7 @@ pub(crate) static APP_STUDIO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AppStudio"),
     };
@@ -4742,6 +4760,7 @@ pub(crate) static APPLE_PUSH_ENVIRONMENT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <ApplePushEnvironmentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4816,6 +4835,7 @@ pub(crate) static APPT_ASSISTANT_RADIUS_UNIT_DESCRIPTOR: crate::descriptor::Type
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <ApptAssistantRadiusUnit as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4915,6 +4935,7 @@ pub(crate) static AUTOMATED_CONTACTS_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AutomatedContacts"),
     };
@@ -4993,6 +5014,7 @@ pub(crate) static BLOCKCHAIN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Blockchain"),
     };
@@ -5054,6 +5076,7 @@ pub(crate) static BOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Bot"),
     };
@@ -5121,6 +5144,7 @@ pub(crate) static BUSINESS_HOURS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("BusinessHours"),
     };
@@ -5183,6 +5207,7 @@ pub(crate) static BUSINESS_VALUE_METRICS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("BusinessValueMetrics"),
     };
@@ -5403,6 +5428,7 @@ pub(crate) static CAMPAIGN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Campaign"),
     };
@@ -6452,6 +6478,7 @@ pub(crate) static CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Case"),
     };
@@ -6534,6 +6561,7 @@ pub(crate) static CASE_SUBJECT_OPTION_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <CaseSubjectOption as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6728,6 +6756,7 @@ pub(crate) static CHATTER_EMAILS_MD_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ChatterEmailsMD"),
     };
@@ -7014,6 +7043,7 @@ pub(crate) static CHATTER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Chatter"),
     };
@@ -7091,6 +7121,7 @@ pub(crate) static CODE_BUILDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CodeBuilder"),
     };
@@ -7505,6 +7536,7 @@ pub(crate) static COMMERCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Commerce"),
     };
@@ -7934,6 +7966,7 @@ pub(crate) static COMMUNITIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Communities"),
     };
@@ -8005,6 +8038,7 @@ pub(crate) static COMPANY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Company"),
     };
@@ -8110,6 +8144,7 @@ pub(crate) static COMPLEXITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <Complexity as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -8192,6 +8227,7 @@ pub(crate) static CONNECTED_APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ConnectedApp"),
     };
@@ -8734,6 +8770,7 @@ pub(crate) static CONTENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Content"),
     };
@@ -8873,6 +8910,7 @@ pub(crate) static CONTRACT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Contract"),
     };
@@ -9042,6 +9080,7 @@ pub(crate) static CONVERSATION_SERVICE_INTEGRATION_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ConversationServiceIntegration"),
 };
@@ -9282,6 +9321,7 @@ pub(crate) static CONVERSATIONAL_INTELLIGENCE_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ConversationalIntelligence"),
 };
@@ -9324,6 +9364,7 @@ pub(crate) static COUNTRIES_AND_STATES_DESCRIPTOR: crate::descriptor::TypeDescri
                 &COUNTRY_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9433,6 +9474,7 @@ pub(crate) static COUNTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9518,6 +9560,7 @@ pub(crate) static CURRENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9658,6 +9701,7 @@ pub(crate) static CURRENCY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Currency"),
     };
@@ -9719,6 +9763,7 @@ pub(crate) static CUSTOM_ADDRESS_FIELD_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CustomAddressField"),
     };
@@ -9781,6 +9826,7 @@ pub(crate) static CUSTOM_PREFERENCE_PAGE_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CustomPreferencePage"),
     };
@@ -9843,6 +9889,7 @@ pub(crate) static CUSTOMER_DATA_PLATFORM_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CustomerDataPlatform"),
     };
@@ -10097,6 +10144,7 @@ pub(crate) static CUSTOMER_INTELLIGENCE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CustomerIntelligence"),
     };
@@ -10155,6 +10203,7 @@ pub(crate) static CUSTOMIZABLE_PROPENSITY_SCORING_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("CustomizablePropensityScoring"),
 };
@@ -10217,6 +10266,7 @@ pub(crate) static DC_OPPORTUNITY_SCORING_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DCOpportunityScoring"),
     };
@@ -10262,6 +10312,7 @@ pub(crate) static DASHBOARD_MOBILE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10457,6 +10508,7 @@ pub(crate) static DATA_DOT_COM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DataDotCom"),
     };
@@ -10535,6 +10587,7 @@ pub(crate) static DATA_IMPORT_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DataImportManagement"),
     };
@@ -10597,6 +10650,7 @@ pub(crate) static DATA_MASK_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DataMask"),
     };
@@ -10658,6 +10712,7 @@ pub(crate) static DEPLOYMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Deployment"),
     };
@@ -10911,6 +10966,7 @@ pub(crate) static DEV_HUB_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DevHub"),
     };
@@ -10972,6 +11028,7 @@ pub(crate) static DIGITAL_WALLET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DigitalWallet"),
     };
@@ -11034,6 +11091,7 @@ pub(crate) static DISCO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Disco"),
     };
@@ -11159,6 +11217,7 @@ pub(crate) static DISCOVERY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Discovery"),
     };
@@ -11300,6 +11359,7 @@ pub(crate) static DOCUMENT_CHECKLIST_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DocumentChecklist"),
     };
@@ -11362,6 +11422,7 @@ pub(crate) static DX_GLOBAL_TERMS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DxGlobalTerms"),
     };
@@ -11424,6 +11485,7 @@ pub(crate) static DYNAMIC_FORMS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("DynamicForms"),
     };
@@ -11854,6 +11916,7 @@ pub(crate) static EAC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EAC"),
     };
@@ -11947,6 +12010,7 @@ pub(crate) static EASY_FREEMIUM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EasyFreemium"),
     };
@@ -12009,6 +12073,7 @@ pub(crate) static EASY_SUITES_INVOICING_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EasySuitesInvoicing"),
     };
@@ -12094,6 +12159,7 @@ pub(crate) static EDGE_ROUTING_OPTION_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <EdgeRoutingOption as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12144,6 +12210,7 @@ pub(crate) static EINSTEIN_COPILOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinCopilot"),
     };
@@ -12206,6 +12273,7 @@ pub(crate) static EINSTEIN_DOCUMENT_CAPTURE_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinDocumentCapture"),
     };
@@ -12268,6 +12336,7 @@ pub(crate) static EINSTEIN_GPT_SALES_EMAILS_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinGPTSalesEmails"),
     };
@@ -12682,6 +12751,7 @@ pub(crate) static EMAIL_ADMINISTRATION_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EmailAdministration"),
     };
@@ -12744,6 +12814,7 @@ pub(crate) static EMAIL_AUTHORIZATION_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EmailAuthorization"),
     };
@@ -13078,6 +13149,7 @@ pub(crate) static EMAIL_INTEGRATION_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EmailIntegration"),
     };
@@ -13140,6 +13212,7 @@ pub(crate) static EMAIL_TEMPLATE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EmailTemplate"),
     };
@@ -13222,6 +13295,7 @@ pub(crate) static EMAIL_TO_CASE_ON_FAILURE_ACTION_TYPE_DESCRIPTOR:
     feature: "settings",
     bases: &[],
     fields: &[],
+    declared_values: <EmailToCaseOnFailureActionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -13515,6 +13589,7 @@ pub(crate) static EMAIL_TO_CASE_ROUTING_ADDRESS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -13589,6 +13664,7 @@ pub(crate) static EMAIL_TO_CASE_ROUTING_ADDRESS_TYPE_DESCRIPTOR: crate::descript
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <EmailToCaseRoutingAddressType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -13990,6 +14066,7 @@ pub(crate) static EMAIL_TO_CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14073,6 +14150,7 @@ pub(crate) static EMBEDDED_SERVICE_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceChannelType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -14302,6 +14380,7 @@ pub(crate) static EMBEDDED_SERVICE_MENU_ITEM_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14423,6 +14502,7 @@ pub(crate) static EMBEDDED_SERVICE_MENU_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmbeddedServiceMenuSettings"),
         settings_member: None,
     };
@@ -14496,6 +14576,7 @@ pub(crate) static EMPLOYEE_FIELD_ACCESS_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EmployeeFieldAccess"),
     };
@@ -14622,6 +14703,7 @@ pub(crate) static EMPLOYEE_USER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EmployeeUser"),
     };
@@ -14796,6 +14878,7 @@ pub(crate) static ENCRYPTION_KEY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EncryptionKey"),
     };
@@ -14874,6 +14957,7 @@ pub(crate) static ENHANCED_NOTES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EnhancedNotes"),
     };
@@ -14936,6 +15020,7 @@ pub(crate) static ENHANCED_SERVICE_WFM_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EnhancedServiceWFM"),
     };
@@ -15014,6 +15099,7 @@ pub(crate) static ENTERPRISE_API_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EnterpriseApi"),
     };
@@ -15354,6 +15440,7 @@ pub(crate) static ENTITLEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Entitlement"),
     };
@@ -15415,6 +15502,7 @@ pub(crate) static ESSENTIALS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Essentials"),
     };
@@ -15650,6 +15738,7 @@ pub(crate) static EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Event"),
     };
@@ -15711,6 +15800,7 @@ pub(crate) static EVF_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Evf"),
     };
@@ -15804,6 +15894,7 @@ pub(crate) static EVIDENCE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EvidenceMgmt"),
     };
@@ -15866,6 +15957,7 @@ pub(crate) static EXPERIENCE_BUNDLE_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ExperienceBundle"),
     };
@@ -15964,6 +16056,7 @@ pub(crate) static EXPIRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <Expiration as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -16062,6 +16155,7 @@ pub(crate) static EXTERNAL_APP_ID_TOKEN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -16161,6 +16255,7 @@ pub(crate) static EXTERNAL_CLIENT_APP_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ExternalClientApp"),
     };
@@ -16216,6 +16311,7 @@ pub(crate) static EXTL_CLNT_APP_ANDROID_PUSH_CONFIG_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -16335,6 +16431,7 @@ pub(crate) static EXTL_CLNT_APP_APPLE_PUSH_CONFIG_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -16480,6 +16577,7 @@ pub(crate) static EXTL_CLNT_APP_CANVAS_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExtlClntAppCanvasSettings"),
         settings_member: None,
     };
@@ -16842,6 +16940,7 @@ pub(crate) static EXTL_CLNT_APP_GLOBAL_OAUTH_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppGlobalOauthSettings"),
     settings_member: None,
 };
@@ -16916,6 +17015,7 @@ pub(crate) static EXTL_CLNT_APP_MOBILE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExtlClntAppMobileSettings"),
         settings_member: None,
     };
@@ -16984,6 +17084,7 @@ pub(crate) static EXTL_CLNT_APP_NOTIFICATION_SETTINGS_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppNotificationSettings"),
     settings_member: None,
 };
@@ -17039,6 +17140,7 @@ pub(crate) static EXTL_CLNT_APP_NOTIFICATION_TYPE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -17098,6 +17200,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_IP_RANGE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -17189,6 +17292,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_SECURITY_SETTINGS_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExtlClntAppOauthSecuritySettings"),
     settings_member: None,
 };
@@ -17248,6 +17352,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_SECURITY_TOKEN_IP_RANGE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -17490,6 +17595,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExtlClntAppOauthSettings"),
         settings_member: None,
     };
@@ -17536,6 +17642,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_SETTINGS_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -17649,6 +17756,7 @@ pub(crate) static EXTL_CLNT_APP_PUSH_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExtlClntAppPushSettings"),
         settings_member: None,
     };
@@ -17723,6 +17831,7 @@ pub(crate) static FEED_ITEM_DISPLAY_FORMAT_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <FeedItemDisplayFormat as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17786,6 +17895,7 @@ pub(crate) static FEED_ITEM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -18546,6 +18656,7 @@ pub(crate) static FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("FieldService"),
     };
@@ -18628,6 +18739,7 @@ pub(crate) static FILE_DOWNLOAD_BEHAVIOR_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <FileDownloadBehavior as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -19231,6 +19343,7 @@ pub(crate) static FILE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <FileType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -19283,6 +19396,7 @@ pub(crate) static FILE_TYPE_DISPOSITION_ASSIGNMENT_BEAN_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -19347,6 +19461,7 @@ pub(crate) static FILE_UPLOAD_AND_DOWNLOAD_SECURITY_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("FileUploadAndDownloadSecurity"),
 };
@@ -19441,6 +19556,7 @@ pub(crate) static FILES_CONNECT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("FilesConnect"),
     };
@@ -19496,6 +19612,7 @@ pub(crate) static FIND_SIMILAR_OPP_FILTER_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -19548,6 +19665,7 @@ pub(crate) static FISCAL_YEAR_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -20030,6 +20148,7 @@ pub(crate) static FLOW_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Flow"),
     };
@@ -20091,6 +20210,7 @@ pub(crate) static FORECAST_RANGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -20135,6 +20255,7 @@ pub(crate) static FORECASTING_CATEGORY_MAPPING_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -20230,6 +20351,7 @@ pub(crate) static FORECASTING_DATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <ForecastingDateType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -20263,6 +20385,7 @@ pub(crate) static FORECASTING_DISPLAYED_FAMILY_SETTINGS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -20303,6 +20426,7 @@ pub(crate) static FORECASTING_OBJECT_LIST_LABEL_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -20332,6 +20456,7 @@ pub(crate) static FORECASTING_OBJECT_LIST_SELECTED_SETTINGS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -20378,6 +20503,7 @@ pub(crate) static FORECASTING_OBJECT_LIST_SETTINGS_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ForecastingObjectList"),
     };
@@ -20418,6 +20544,7 @@ pub(crate) static FORECASTING_OBJECT_LIST_UNSELECTED_SETTINGS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -20562,6 +20689,7 @@ pub(crate) static FORECASTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Forecasting"),
     };
@@ -20601,6 +20729,7 @@ pub(crate) static FORECASTING_SUBMISSION_SETTINGS_DESCRIPTOR: crate::descriptor:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -20665,6 +20794,7 @@ pub(crate) static FORECASTING_TYPE_OBJECT_LIST_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -20882,6 +21012,7 @@ pub(crate) static FORECASTING_TYPE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -20933,6 +21064,7 @@ pub(crate) static FORMULA_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Formula"),
     };
@@ -21074,6 +21206,7 @@ pub(crate) static GRC_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("GRCIntelligenceUdd"),
     };
@@ -21136,6 +21269,7 @@ pub(crate) static GENERATIVE_CAMPAIGNS_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("GenerativeCampaigns"),
     };
@@ -21325,6 +21459,7 @@ pub(crate) static GOOGLE_APPS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("GoogleApps"),
     };
@@ -21385,6 +21520,7 @@ pub(crate) static HELP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Help"),
     };
@@ -21446,6 +21582,7 @@ pub(crate) static HEROKU_APP_LINK_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("HerokuAppLink"),
     };
@@ -21697,6 +21834,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -21779,6 +21917,7 @@ pub(crate) static I_FRAME_WHITELIST_CONTEXT_DESCRIPTOR: crate::descriptor::TypeD
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <IFrameWhitelistContext as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -21964,6 +22103,7 @@ pub(crate) static IDEAS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Ideas"),
     };
@@ -22031,6 +22171,7 @@ pub(crate) static IDENTITY_PROVIDER_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IdentityProvider"),
     };
@@ -22086,6 +22227,7 @@ pub(crate) static IFRAME_WHITE_LIST_URL_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -22132,6 +22274,7 @@ pub(crate) static IFRAME_WHITE_LIST_URL_SETTINGS_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IframeWhiteListUrlSettings"),
         settings_member: None,
     };
@@ -23149,6 +23292,7 @@ pub(crate) static INCIDENT_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IncidentMgmt"),
     };
@@ -23249,6 +23393,7 @@ pub(crate) static INDUSTRIES_COMMUNICATIONS_SALES_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IndustriesCommunicationsSales"),
 };
@@ -23309,6 +23454,7 @@ pub(crate) static INDUSTRIES_EINSTEIN_FEATURE_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Decimal),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IndustriesEinsteinFeature"),
 };
@@ -23366,6 +23512,7 @@ pub(crate) static INDUSTRIES_ENERGY_UTILITIES_MULTI_SITE_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IndustriesEnergyUtilitiesMultiSite"),
 };
@@ -23648,6 +23795,7 @@ pub(crate) static INDUSTRIES_INSURANCE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesInsurance"),
     };
@@ -23710,6 +23858,7 @@ pub(crate) static INDUSTRIES_MACZ_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesMaczPricing"),
     };
@@ -23788,6 +23937,7 @@ pub(crate) static INDUSTRIES_MFG_ADVN_ORDER_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesMfgAdvnOrder"),
     };
@@ -23882,6 +24032,7 @@ pub(crate) static INDUSTRIES_REPOSSESSION_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesRepossession"),
     };
@@ -32778,6 +32929,7 @@ pub(crate) static INDUSTRIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Industries"),
     };
@@ -32863,6 +33015,7 @@ pub(crate) static INDUSTRIES_UNIFIED_INVENTORY_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IndustriesUnifiedInventory"),
 };
@@ -33032,6 +33185,7 @@ pub(crate) static INSURANCE_BROKERAGE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InsuranceBrokerage"),
     };
@@ -33126,6 +33280,7 @@ pub(crate) static INSURANCE_UNDERWRITER_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InsuranceUnderwriter"),
     };
@@ -33188,6 +33343,7 @@ pub(crate) static INV_MGMT_FOR_UNUSABLE_QTY_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InvMgmtForUnusableQty"),
     };
@@ -33250,6 +33406,7 @@ pub(crate) static INVOCABLE_ACTION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InvocableAction"),
     };
@@ -33344,6 +33501,7 @@ pub(crate) static IO_T_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IoT"),
     };
@@ -33413,6 +33571,7 @@ pub(crate) static IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -33476,6 +33635,7 @@ pub(crate) static KNOWLEDGE_ANSWER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -33544,6 +33704,7 @@ pub(crate) static KNOWLEDGE_CASE_EDITOR_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <KnowledgeCaseEditor as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -33573,6 +33734,7 @@ pub(crate) static KNOWLEDGE_CASE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -33603,6 +33765,7 @@ pub(crate) static KNOWLEDGE_CASE_FIELDS_SETTINGS_DESCRIPTOR: crate::descriptor::
                 &KNOWLEDGE_CASE_FIELD_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -33806,6 +33969,7 @@ pub(crate) static KNOWLEDGE_CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -33835,6 +33999,7 @@ pub(crate) static KNOWLEDGE_COMMUNITIES_SETTINGS_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -33918,6 +34083,7 @@ pub(crate) static KNOWLEDGE_GENERATION_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("KnowledgeGeneration"),
     };
@@ -34040,6 +34206,7 @@ pub(crate) static KNOWLEDGE_LANGUAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -34107,6 +34274,7 @@ pub(crate) static KNOWLEDGE_LANGUAGE_LOOKUP_VALUE_TYPE_DESCRIPTOR:
     feature: "settings",
     bases: &[],
     fields: &[],
+    declared_values: <KnowledgeLanguageLookupValueType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -34138,6 +34306,7 @@ pub(crate) static KNOWLEDGE_LANGUAGE_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 &KNOWLEDGE_LANGUAGE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -34556,6 +34725,7 @@ pub(crate) static KNOWLEDGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Knowledge"),
     };
@@ -34595,6 +34765,7 @@ pub(crate) static KNOWLEDGE_SITES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -34676,6 +34847,7 @@ pub(crate) static KNOWLEDGE_SUGGESTED_ARTICLES_SETTINGS_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -34705,6 +34877,7 @@ pub(crate) static KNOWLEDGE_WORK_ORDER_FIELD_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -34736,6 +34909,7 @@ pub(crate) static KNOWLEDGE_WORK_ORDER_FIELDS_SETTINGS_DESCRIPTOR:
             &KNOWLEDGE_WORK_ORDER_FIELD_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -34765,6 +34939,7 @@ pub(crate) static KNOWLEDGE_WORK_ORDER_LINE_ITEM_FIELD_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -34796,6 +34971,7 @@ pub(crate) static KNOWLEDGE_WORK_ORDER_LINE_ITEM_FIELDS_SETTINGS_DESCRIPTOR:
             &KNOWLEDGE_WORK_ORDER_LINE_ITEM_FIELD_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -35022,6 +35198,7 @@ pub(crate) static LANGUAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Language"),
     };
@@ -35227,6 +35404,7 @@ pub(crate) static LEAD_CONFIG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("LeadConfig"),
     };
@@ -35315,6 +35493,7 @@ pub(crate) static LEAD_CONVERT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LeadConvertSettings"),
         settings_member: None,
     };
@@ -35372,6 +35551,7 @@ pub(crate) static LEAD_SCORE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("LeadScore"),
     };
@@ -36200,6 +36380,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("LightningExperience"),
     };
@@ -36294,6 +36475,7 @@ pub(crate) static LIVE_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("LiveAgent"),
     };
@@ -36379,6 +36561,7 @@ pub(crate) static LOCKOUT_INTERVAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <LockoutInterval as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -36477,6 +36660,7 @@ pub(crate) static MCE_TRANSFORMATIONS_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MCETransformations"),
     };
@@ -36571,6 +36755,7 @@ pub(crate) static MACRO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Macro"),
     };
@@ -36648,6 +36833,7 @@ pub(crate) static MAIL_MERGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MailMerge"),
     };
@@ -36725,6 +36911,7 @@ pub(crate) static MAPS_AND_LOCATION_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MapsAndLocation"),
     };
@@ -36811,6 +36998,7 @@ pub(crate) static MAX_LOGIN_ATTEMPTS_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <MaxLoginAttempts as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -36893,6 +37081,7 @@ pub(crate) static MEETINGS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Meetings"),
     };
@@ -36954,6 +37143,7 @@ pub(crate) static MISSIONFORCE_LOGISTICS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MissionforceLogistics"),
     };
@@ -37016,6 +37206,7 @@ pub(crate) static MISSIONFORCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Missionforce"),
     };
@@ -37078,6 +37269,7 @@ pub(crate) static MKT_PLANNING_OPS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MktPlanningOps"),
     };
@@ -37347,6 +37539,7 @@ pub(crate) static MOBILE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Mobile"),
     };
@@ -37408,6 +37601,7 @@ pub(crate) static MS_TEAMS_APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MsTeamsApp"),
     };
@@ -37949,6 +38143,7 @@ pub(crate) static MY_DOMAIN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MyDomain"),
     };
@@ -38042,6 +38237,7 @@ pub(crate) static NAME_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Name"),
     };
@@ -38083,6 +38279,7 @@ pub(crate) static NETWORK_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &IP_RANGE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -38165,6 +38362,7 @@ pub(crate) static NOTIFICATIONS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Notifications"),
     };
@@ -38291,6 +38489,7 @@ pub(crate) static OAUTH_OIDC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("OauthOidc"),
     };
@@ -38352,6 +38551,7 @@ pub(crate) static OBJECT_LINKING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ObjectLinking"),
     };
@@ -38407,6 +38607,7 @@ pub(crate) static OBJECT_MAPPING_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -38470,6 +38671,7 @@ pub(crate) static OBJECT_SEARCH_SETTING_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -38542,6 +38744,7 @@ pub(crate) static OMNI_AUTO_LOGIN_OPTION_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <OmniAutoLoginOption as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -38593,6 +38796,7 @@ pub(crate) static OMNI_CHANNEL_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("OmniChannelPricing"),
     };
@@ -38735,6 +38939,7 @@ pub(crate) static OMNI_CHANNEL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("OmniChannel"),
     };
@@ -38957,6 +39162,7 @@ pub(crate) static OMNI_STUDIO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("OmniStudio"),
     };
@@ -39018,6 +39224,7 @@ pub(crate) static ONLINE_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("OnlineSales"),
     };
@@ -39069,6 +39276,7 @@ pub(crate) static OPPORTUNITY_LIST_FIELDS_LABEL_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -39098,6 +39306,7 @@ pub(crate) static OPPORTUNITY_LIST_FIELDS_SELECTED_SETTINGS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -39127,6 +39336,7 @@ pub(crate) static OPPORTUNITY_LIST_FIELDS_UNSELECTED_SETTINGS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -39545,6 +39755,7 @@ pub(crate) static OPPORTUNITY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Opportunity"),
     };
@@ -39830,6 +40041,7 @@ pub(crate) static ORDER_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("OrderManagement"),
     };
@@ -39999,6 +40211,7 @@ pub(crate) static ORDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Order"),
     };
@@ -40104,6 +40317,7 @@ pub(crate) static ORG_DOMAIN_PROD_SUFFIX_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <OrgDomainProdSuffix as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -40175,6 +40389,7 @@ pub(crate) static ORG_DOMAIN_REDIRECT_OPTION_DESCRIPTOR: crate::descriptor::Type
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <OrgDomainRedirectOption as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -40274,6 +40489,7 @@ pub(crate) static ORG_DOMAIN_SHARD_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <OrgDomainShard as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -40420,6 +40636,7 @@ pub(crate) static ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Org"),
     };
@@ -40497,6 +40714,7 @@ pub(crate) static PARDOT_EINSTEIN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PardotEinstein"),
     };
@@ -40719,6 +40937,7 @@ pub(crate) static PARDOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Pardot"),
     };
@@ -40812,6 +41031,7 @@ pub(crate) static PARTY_DATA_MODEL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PartyDataModel"),
     };
@@ -41032,6 +41252,7 @@ pub(crate) static PASSWORD_POLICIES_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -41098,6 +41319,7 @@ pub(crate) static PATH_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PathAssistant"),
     };
@@ -41156,6 +41378,7 @@ pub(crate) static PAYMENTS_MANAGEMENT_ENABLED_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("PaymentsManagementEnabled"),
 };
@@ -41218,6 +41441,7 @@ pub(crate) static PAYMENTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Payments"),
     };
@@ -41279,6 +41503,7 @@ pub(crate) static PICKLIST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Picklist"),
     };
@@ -41436,6 +41661,7 @@ pub(crate) static PLATFORM_ENCRYPTION_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PlatformEncryption"),
     };
@@ -41514,6 +41740,7 @@ pub(crate) static PLATFORM_EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PlatformEvent"),
     };
@@ -41608,6 +41835,7 @@ pub(crate) static PLATFORM_SLACK_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PlatformSlack"),
     };
@@ -41686,6 +41914,7 @@ pub(crate) static PLATFORM_WEB_IDE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PlatformWebIde"),
     };
@@ -41764,6 +41993,7 @@ pub(crate) static PORTALS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Portals"),
     };
@@ -41841,6 +42071,7 @@ pub(crate) static PREDICTION_BUILDER_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PredictionBuilder"),
     };
@@ -41903,6 +42134,7 @@ pub(crate) static PRIVACY_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PrivacyAgent"),
     };
@@ -42252,6 +42484,7 @@ pub(crate) static PRIVACY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Privacy"),
     };
@@ -42457,6 +42690,7 @@ pub(crate) static PRM_CORE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PrmCore"),
     };
@@ -42669,6 +42903,7 @@ pub(crate) static PRODUCT_DISCOVERY_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ProductDiscovery"),
     };
@@ -42779,6 +43014,7 @@ pub(crate) static PRODUCT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Product"),
     };
@@ -42840,6 +43076,7 @@ pub(crate) static PURCHASE_ORDER_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("PurchaseOrderMgmt"),
     };
@@ -42919,6 +43156,7 @@ pub(crate) static PUSH_SERVICE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <PushServiceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -42969,6 +43207,7 @@ pub(crate) static QUALITY_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("QualityManagement"),
     };
@@ -43048,6 +43287,7 @@ pub(crate) static QUESTION_RESTRICTION_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <QuestionRestriction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -43130,6 +43370,7 @@ pub(crate) static QUICK_TEXT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("QuickText"),
     };
@@ -43169,6 +43410,7 @@ pub(crate) static QUOTAS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -43230,6 +43472,7 @@ pub(crate) static QUOTE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Quote"),
     };
@@ -43284,6 +43527,7 @@ pub(crate) static REAL_TIME_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -43329,6 +43573,7 @@ pub(crate) static REAL_TIME_EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("RealTimeEvent"),
     };
@@ -43407,6 +43652,7 @@ pub(crate) static RECOMMENDATION_BUILDER_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("RecommendationBuilder"),
     };
@@ -43469,6 +43715,7 @@ pub(crate) static RECORD_COMPANION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("RecordCompanion"),
     };
@@ -43547,6 +43794,7 @@ pub(crate) static RECORD_PAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("RecordPage"),
     };
@@ -43640,6 +43888,7 @@ pub(crate) static REFERRAL_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ReferralManagement"),
     };
@@ -43750,6 +43999,7 @@ pub(crate) static RELEASE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ReleaseMgmt"),
     };
@@ -43892,6 +44142,7 @@ pub(crate) static RETAIL_EXECUTION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("RetailExecution"),
     };
@@ -43986,6 +44237,7 @@ pub(crate) static RISK_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("RiskMgmt"),
     };
@@ -44047,6 +44299,7 @@ pub(crate) static SALES_BOTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SalesBots"),
     };
@@ -44140,6 +44393,7 @@ pub(crate) static SALES_CLOUD_SURFACES_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SalesCloudSurfaces"),
     };
@@ -44202,6 +44456,7 @@ pub(crate) static SALES_EMAIL_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SalesEmailAssistant"),
     };
@@ -44280,6 +44535,7 @@ pub(crate) static SANDBOX_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Sandbox"),
     };
@@ -44357,6 +44613,7 @@ pub(crate) static SCE_GLOBAL_MODEL_OPT_OUT_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SceGlobalModelOptOut"),
     };
@@ -44467,6 +44724,7 @@ pub(crate) static SCHEMA_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Schema"),
     };
@@ -44883,6 +45141,7 @@ pub(crate) static SEARCH_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Search"),
     };
@@ -44924,6 +45183,7 @@ pub(crate) static SEARCH_SETTINGS_BY_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 &OBJECT_SEARCH_SETTING_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -44991,6 +45251,7 @@ pub(crate) static SECURITY_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SecurityAgent"),
     };
@@ -45069,6 +45330,7 @@ pub(crate) static SECURITY_HUB_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SecurityHub"),
     };
@@ -45370,6 +45632,7 @@ pub(crate) static SECURITY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Security"),
     };
@@ -45431,6 +45694,7 @@ pub(crate) static SELF_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SelfService"),
     };
@@ -45531,6 +45795,7 @@ pub(crate) static SERVICE_AI_RECOMMENDATIONS_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ServiceAIRecommendations"),
 };
@@ -45625,6 +45890,7 @@ pub(crate) static SERVICE_CATALOG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceCatalog"),
     };
@@ -45927,6 +46193,7 @@ pub(crate) static SERVICE_CLOUD_VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceCloudVoice"),
     };
@@ -46053,6 +46320,7 @@ pub(crate) static SERVICE_HAM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceHam"),
     };
@@ -46114,6 +46382,7 @@ pub(crate) static SERVICE_HELIOS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceHelios"),
     };
@@ -46176,6 +46445,7 @@ pub(crate) static SERVICE_ISSUE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceIssueManagement"),
     };
@@ -46238,6 +46508,7 @@ pub(crate) static SERVICE_ITAM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceItam"),
     };
@@ -46476,6 +46747,7 @@ pub(crate) static SERVICE_ITOM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceItom"),
     };
@@ -46548,6 +46820,7 @@ pub(crate) static SERVICE_ITSM_CHANGE_MANAGEMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ServiceItsmChangeManagement"),
 };
@@ -46970,6 +47243,7 @@ pub(crate) static SERVICE_ITSM_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ServiceItsmIntelligenceUdd"),
 };
@@ -47400,6 +47674,7 @@ pub(crate) static SERVICE_REP_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceRepAssistant"),
     };
@@ -47462,6 +47737,7 @@ pub(crate) static SERVICE_SETUP_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceSetupAssistant"),
     };
@@ -48492,6 +48768,7 @@ pub(crate) static SESSION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -48590,6 +48867,7 @@ pub(crate) static SESSION_TIMEOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <SessionTimeout as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -48640,6 +48918,7 @@ pub(crate) static SETUP_COPILOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SetupCopilot"),
     };
@@ -48974,6 +49253,7 @@ pub(crate) static SHARING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Sharing"),
     };
@@ -49102,6 +49382,7 @@ pub(crate) static SINGLE_SIGN_ON_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -49185,6 +49466,7 @@ pub(crate) static SITE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Site"),
     };
@@ -49369,6 +49651,7 @@ pub(crate) static SOCIAL_CUSTOMER_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SocialCustomerService"),
     };
@@ -49431,6 +49714,7 @@ pub(crate) static SOURCE_TRACKING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SourceTracking"),
     };
@@ -49493,6 +49777,7 @@ pub(crate) static SPIFF_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Spiff"),
     };
@@ -49591,6 +49876,7 @@ pub(crate) static STATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -49641,6 +49927,7 @@ pub(crate) static STATISTICAL_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("StatisticalDealInsights"),
     };
@@ -49767,6 +50054,7 @@ pub(crate) static SUBSCRIPTION_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SubscriptionManagement"),
     };
@@ -49925,6 +50213,7 @@ pub(crate) static SURVEY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Survey"),
     };
@@ -50002,6 +50291,7 @@ pub(crate) static SYSTEM_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SystemNotification"),
     };
@@ -50213,6 +50503,7 @@ pub(crate) static TERRITORY_2_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Territory2"),
     };
@@ -50285,6 +50576,7 @@ pub(crate) static TERRITORY_2_SETTINGS_OPPORTUNITY_FILTER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -50340,6 +50632,7 @@ pub(crate) static TERRITORY_2_SUPPORTED_OBJECT_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -50439,6 +50732,7 @@ pub(crate) static THUNDERBIRD_VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ThunderbirdVoice"),
     };
@@ -50537,6 +50831,7 @@ pub(crate) static TLS_CLIENT_AUTH_CERT_PARAM_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <TlsClientAuthCertParamType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -50620,6 +50915,7 @@ pub(crate) static TRAILHEAD_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Trailhead"),
     };
@@ -50677,6 +50973,7 @@ pub(crate) static TRANSACTABLE_MARKETPLACE_PRIVATE_OFFER_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("TransactableMarketplacePrivateOffer"),
 };
@@ -50739,6 +51036,7 @@ pub(crate) static TRIAL_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("TrialOrg"),
     };
@@ -50800,6 +51098,7 @@ pub(crate) static UI_BUNDLE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("UIBundle"),
     };
@@ -50861,6 +51160,7 @@ pub(crate) static UI_WIDGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("UiWidget"),
     };
@@ -50943,6 +51243,7 @@ pub(crate) static UNTRUSTED_REDIRECT_ENUM_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <UntrustedRedirectEnum as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -51458,6 +51759,7 @@ pub(crate) static USER_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("UserEngagement"),
     };
@@ -52032,6 +52334,7 @@ pub(crate) static USER_INTERFACE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("UserInterface"),
     };
@@ -52446,6 +52749,7 @@ pub(crate) static USER_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("UserManagement"),
     };
@@ -52528,6 +52832,7 @@ pub(crate) static VF_INLINE_SCRIPT_INJECTION_DESCRIPTOR: crate::descriptor::Type
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <VfInlineScriptInjection as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -52599,6 +52904,7 @@ pub(crate) static VISIBLE_OR_REQUIRED_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <VisibleOrRequired as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -52793,6 +53099,7 @@ pub(crate) static VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Voice"),
     };
@@ -52871,6 +53178,7 @@ pub(crate) static WEB_TO_CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -52969,6 +53277,7 @@ pub(crate) static WEB_TO_X_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("WebToX"),
     };
@@ -53030,6 +53339,7 @@ pub(crate) static WEIGHTED_SOURCE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -53289,6 +53599,7 @@ pub(crate) static WORK_DOT_COM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("WorkDotCom"),
     };
@@ -53371,6 +53682,7 @@ pub(crate) static WORK_ORDER_DURATION_SOURCE_DESCRIPTOR: crate::descriptor::Type
         feature: "settings",
         bases: &[],
         fields: &[],
+        declared_values: <WorkOrderDurationSource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -53454,6 +53766,7 @@ pub(crate) static WORKFORCE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("WorkforceManagement"),
     };
@@ -53586,6 +53899,7 @@ pub(crate) static WORKFORCE_SCHEDULING_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("WorkforceScheduling"),
     };

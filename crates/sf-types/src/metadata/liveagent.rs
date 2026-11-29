@@ -38,6 +38,7 @@ pub(crate) static AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -67,6 +68,7 @@ pub(crate) static AGENT_CONFIG_BUTTONS_DESCRIPTOR: crate::descriptor::TypeDescri
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -95,6 +97,7 @@ pub(crate) static AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -124,6 +127,7 @@ pub(crate) static AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -152,6 +156,7 @@ pub(crate) static AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -223,6 +228,7 @@ pub(crate) static EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR: crate::descriptor::Type
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceFontSize as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -505,6 +511,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmbeddedServiceLiveAgent"),
         settings_member: None,
     };
@@ -580,6 +587,7 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -648,6 +656,7 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR: crate::descript
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceQuickActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -719,6 +728,7 @@ pub(crate) static EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR: crate::descriptor::TypeD
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceScenario as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1201,6 +1211,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LiveChatAgentConfig"),
         settings_member: None,
     };
@@ -1759,6 +1770,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LiveChatButton"),
         settings_member: None,
     };
@@ -1793,6 +1805,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1892,6 +1905,7 @@ pub(crate) static LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR:
     feature: "liveagent",
     bases: &[],
     fields: &[],
+    declared_values: <LiveChatButtonInviteEndPosition as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2019,6 +2033,7 @@ pub(crate) static LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR:
     feature: "liveagent",
     bases: &[],
     fields: &[],
+    declared_values: <LiveChatButtonInviteStartPosition as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2093,6 +2108,7 @@ pub(crate) static LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR: crate::descriptor::T
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        declared_values: <LiveChatButtonPresentation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2164,6 +2180,7 @@ pub(crate) static LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        declared_values: <LiveChatButtonRoutingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2193,6 +2210,7 @@ pub(crate) static LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2261,6 +2279,7 @@ pub(crate) static LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        declared_values: <LiveChatButtonType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2450,6 +2469,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LiveChatDeployment"),
         settings_member: None,
     };
@@ -2484,6 +2504,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2513,6 +2534,7 @@ pub(crate) static SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2584,6 +2606,7 @@ pub(crate) static SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR: crate::descriptor::
         feature: "liveagent",
         bases: &[],
         fields: &[],
+        declared_values: <SupervisorAgentStatusFilter as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

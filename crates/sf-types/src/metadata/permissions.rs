@@ -60,6 +60,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -114,6 +115,7 @@ pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -185,6 +187,7 @@ pub(crate) static CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeD
         feature: "permissions",
         bases: &[],
         fields: &[],
+        declared_values: <CategoryGroupVisibility as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -348,6 +351,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LicenseDefinition"),
         settings_member: None,
     };
@@ -397,6 +401,7 @@ pub(crate) static LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -509,6 +514,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -573,6 +579,7 @@ pub(crate) static LOGIN_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "permissions",
         bases: &[],
         fields: &[],
+        declared_values: <LoginFlowType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -871,6 +878,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MutingPermissionSet"),
         settings_member: None,
     };
@@ -1183,6 +1191,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PermissionSet"),
         settings_member: None,
     };
@@ -1232,6 +1241,7 @@ pub(crate) static PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1276,6 +1286,7 @@ pub(crate) static PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1320,6 +1331,7 @@ pub(crate) static PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1360,6 +1372,7 @@ pub(crate) static PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1400,6 +1413,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1444,6 +1458,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1484,6 +1499,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1524,6 +1540,7 @@ pub(crate) static PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1564,6 +1581,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1604,6 +1622,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1664,6 +1683,7 @@ pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1708,6 +1728,7 @@ pub(crate) static PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1748,6 +1769,7 @@ pub(crate) static PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1873,6 +1895,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PermissionSetGroup"),
         settings_member: None,
     };
@@ -1990,6 +2013,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PermissionSetLicenseDefinition"),
         settings_member: None,
     };
@@ -2083,6 +2107,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2112,6 +2137,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2227,6 +2253,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2267,6 +2294,7 @@ pub(crate) static PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2307,6 +2335,7 @@ pub(crate) static PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2351,6 +2380,7 @@ pub(crate) static PERMISSION_SET_TAB_SETTING_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2422,6 +2452,7 @@ pub(crate) static PERMISSION_SET_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::T
         feature: "permissions",
         bases: &[],
         fields: &[],
+        declared_values: <PermissionSetTabVisibility as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2466,6 +2497,7 @@ pub(crate) static PERMISSION_SET_USER_PERMISSION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2793,6 +2825,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Profile"),
         settings_member: None,
     };
@@ -2842,6 +2875,7 @@ pub(crate) static PROFILE_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2885,6 +2919,7 @@ pub(crate) static PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2929,6 +2964,7 @@ pub(crate) static PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2971,6 +3007,7 @@ pub(crate) static PROFILE_API_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3025,6 +3062,7 @@ pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3080,6 +3118,7 @@ pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3120,6 +3159,7 @@ pub(crate) static PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3164,6 +3204,7 @@ pub(crate) static PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3208,6 +3249,7 @@ pub(crate) static PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3248,6 +3290,7 @@ pub(crate) static PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3324,6 +3367,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3368,6 +3412,7 @@ pub(crate) static PROFILE_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3407,6 +3452,7 @@ pub(crate) static PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3455,6 +3501,7 @@ pub(crate) static PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3675,6 +3722,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3733,6 +3781,7 @@ pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3906,6 +3955,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProfilePasswordPolicy"),
         settings_member: None,
     };
@@ -3983,6 +4033,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4023,6 +4074,7 @@ pub(crate) static PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4138,6 +4190,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProfileSessionSetting"),
         settings_member: None,
     };
@@ -4188,6 +4241,7 @@ pub(crate) static PROFILE_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4232,6 +4286,7 @@ pub(crate) static PROFILE_USER_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4300,6 +4355,7 @@ pub(crate) static PSLD_COMPONENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "permissions",
         bases: &[],
         fields: &[],
+        declared_values: <PsldComponentAccess as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4444,6 +4500,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RestrictionRule"),
         settings_member: None,
     };
@@ -4586,6 +4643,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Role"),
         settings_member: None,
     };
@@ -4689,6 +4747,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4823,6 +4882,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SharingCriteriaRule"),
         settings_member: None,
     };
@@ -4964,6 +5024,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SharingGuestRule"),
         settings_member: None,
     };
@@ -5078,6 +5139,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SharingOwnerRule"),
         settings_member: None,
     };
@@ -5162,6 +5224,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SharingRules"),
         settings_member: None,
     };
@@ -5265,6 +5328,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SharingSet"),
         settings_member: None,
     };
@@ -5379,6 +5443,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SharingTerritoryRule"),
         settings_member: None,
     };
@@ -5456,6 +5521,7 @@ pub(crate) static TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "permissions",
         bases: &[],
         fields: &[],
+        declared_values: <TabVisibility as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5523,6 +5589,7 @@ pub(crate) static UI_LOGIN_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "permissions",
         bases: &[],
         fields: &[],
+        declared_values: <UiLoginFlowType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

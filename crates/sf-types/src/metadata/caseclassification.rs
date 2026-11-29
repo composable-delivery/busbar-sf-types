@@ -173,6 +173,7 @@ pub(crate) static EINSTEIN_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinAgent"),
     };

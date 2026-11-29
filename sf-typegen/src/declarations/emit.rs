@@ -849,6 +849,13 @@ impl<'m> Emitter<'m> {
         };
         let registry_type_name = optional(self.model.registry_type_name(id, self.documents));
         let settings_member = optional(self.model.settings_member(id));
+        // An enum's descriptor names the constant its reader matches text against, so the two
+        // cannot disagree about what is declared.
+        let declared_values = if t.kind == TypeKind::Enum {
+            quote! { <#name as crate::open_enum::OpenEnum>::DECLARED }
+        } else {
+            quote! { &[] }
+        };
         let doc = format!(
             " The descriptor of [`{}`].",
             t.rust_name.trim_start_matches("r#")
@@ -863,6 +870,7 @@ impl<'m> Emitter<'m> {
                 feature: #feature,
                 bases: &[#(#bases),*],
                 fields: &[#(#fields),*],
+                declared_values: #declared_values,
                 registry_type_name: #registry_type_name,
                 settings_member: #settings_member,
             };

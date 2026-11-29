@@ -160,6 +160,7 @@ pub(crate) static CUSTOM_APPLICATION_COMPONENT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomApplicationComponent"),
         settings_member: None,
     };
@@ -219,6 +220,7 @@ pub(crate) static CUSTOM_HELP_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -276,6 +278,7 @@ pub(crate) static CUSTOM_HELP_MENU_SECTION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomHelpMenuSection"),
         settings_member: None,
     };
@@ -376,6 +379,7 @@ pub(crate) static CUSTOM_LABEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomLabel"),
         settings_member: None,
     };
@@ -427,6 +431,7 @@ pub(crate) static CUSTOM_LABELS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomLabels"),
         settings_member: None,
     };
@@ -520,6 +525,7 @@ pub(crate) static CUSTOM_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomMetadata"),
         settings_member: None,
     };
@@ -575,6 +581,7 @@ pub(crate) static CUSTOM_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -639,6 +646,7 @@ pub(crate) static CUSTOM_NOTIFICATION_ACTION_DEFINITION_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -683,6 +691,7 @@ pub(crate) static CUSTOM_NOTIFICATION_ACTION_GROUP_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -804,6 +813,7 @@ pub(crate) static CUSTOM_NOTIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomNotificationType"),
         settings_member: None,
     };
@@ -1135,6 +1145,7 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomPageWebLink"),
         settings_member: None,
     };
@@ -1253,6 +1264,7 @@ pub(crate) static CUSTOM_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomPermission"),
         settings_member: None,
     };
@@ -1298,6 +1310,7 @@ pub(crate) static CUSTOM_PERMISSION_DEPENDENCY_REQUIRED_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1543,6 +1556,7 @@ pub(crate) static CUSTOM_TAB_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomTab"),
         settings_member: None,
     };
@@ -1616,6 +1630,7 @@ pub(crate) static NOTIFICATION_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "custommetadata",
         bases: &[],
         fields: &[],
+        declared_values: <NotificationActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -381,6 +381,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("HighVelocitySales"),
     };
@@ -460,6 +461,7 @@ pub(crate) static SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("SalesWorkQueue"),
     };

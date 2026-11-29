@@ -162,6 +162,7 @@ pub(crate) static BYOC_COUNTRY_CODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "callcenter",
         bases: &[],
         fields: &[],
+        declared_values: <ByocCountryCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -226,6 +227,7 @@ pub(crate) static BYOC_TRUSTED_AGGREGATOR_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "callcenter",
         bases: &[],
         fields: &[],
+        declared_values: <ByocTrustedAggregator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -368,6 +370,7 @@ pub(crate) static CALL_CENTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CallCenter"),
         settings_member: None,
     };
@@ -428,6 +431,7 @@ pub(crate) static CALL_CENTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -482,6 +486,7 @@ pub(crate) static CALL_CENTER_SECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -549,6 +554,7 @@ pub(crate) static CALL_COACHING_MEDIA_PROVIDER_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CallCoachingMediaProvider"),
         settings_member: None,
     };
@@ -634,6 +640,7 @@ pub(crate) static CALL_CTR_AGENT_FAV_TRFR_DEST_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CallCtrAgentFavTrfrDest"),
         settings_member: None,
     };
@@ -744,6 +751,7 @@ pub(crate) static CONTACT_CENTER_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -862,6 +870,7 @@ pub(crate) static SCND_TELEPH_PRVD_OTBD_DTL_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -971,6 +980,7 @@ pub(crate) static SECONDARY_TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1082,6 +1092,7 @@ pub(crate) static TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1155,6 +1166,7 @@ pub(crate) static TRUNK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "callcenter",
         bases: &[],
         fields: &[],
+        declared_values: <TrunkType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1237,6 +1249,7 @@ pub(crate) static TRUSTED_TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1287,6 +1300,7 @@ pub(crate) static VENDOR_CALL_CENTER_STATUS_MAP_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

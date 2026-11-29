@@ -73,6 +73,7 @@ pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProductAttrDisplayConfig"),
         settings_member: None,
     };

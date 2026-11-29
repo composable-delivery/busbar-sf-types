@@ -135,6 +135,7 @@ pub(crate) static CONTENT_ASSET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ContentAsset"),
         settings_member: None,
     };
@@ -216,6 +217,7 @@ pub(crate) static CONTENT_ASSET_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "documents",
         bases: &[],
         fields: &[],
+        declared_values: <ContentAssetAccess as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -283,6 +285,7 @@ pub(crate) static CONTENT_ASSET_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "documents",
         bases: &[],
         fields: &[],
+        declared_values: <ContentAssetFormat as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -342,6 +345,7 @@ pub(crate) static CONTENT_ASSET_LINK_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -422,6 +426,7 @@ pub(crate) static CONTENT_ASSET_RELATIONSHIPS_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -477,6 +482,7 @@ pub(crate) static CONTENT_ASSET_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -508,6 +514,7 @@ pub(crate) static CONTENT_ASSET_VERSIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 &CONTENT_ASSET_VERSION_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -580,6 +587,7 @@ pub(crate) static CONTENT_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ContentTypeBundle"),
         settings_member: None,
     };
@@ -651,6 +659,7 @@ pub(crate) static CONTENT_TYPE_BUNDLE_RESOURCE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -712,6 +721,7 @@ pub(crate) static CONTENT_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -991,6 +1001,7 @@ pub(crate) static CONTENT_WORKSPACE_PERMISSION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1094,6 +1105,7 @@ pub(crate) static DOC_PROC_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DocProcDefinition"),
         settings_member: None,
     };
@@ -1167,6 +1179,7 @@ pub(crate) static DOC_PROC_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "documents",
         bases: &[],
         fields: &[],
+        declared_values: <DocProcDefinitionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1265,6 +1278,7 @@ pub(crate) static DOC_PROC_DEFINITION_VER_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1336,6 +1350,7 @@ pub(crate) static DOC_PROC_DEFINITION_VER_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "documents",
         bases: &[],
         fields: &[],
+        declared_values: <DocProcDefinitionVerStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1441,6 +1456,7 @@ pub(crate) static DOCUMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Document"),
         settings_member: None,
     };
@@ -1551,6 +1567,7 @@ pub(crate) static DOCUMENT_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DocumentFolder"),
         settings_member: None,
     };
@@ -1630,6 +1647,7 @@ pub(crate) static WS_PERM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "documents",
         bases: &[],
         fields: &[],
+        declared_values: <WsPermType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

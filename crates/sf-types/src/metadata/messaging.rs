@@ -62,6 +62,7 @@ pub(crate) static AUTO_RESPONSE_CONTENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <AutoResponseContentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -130,6 +131,7 @@ pub(crate) static BOT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <BotProvider as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -197,6 +199,7 @@ pub(crate) static CHANNEL_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ChannelMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -350,6 +353,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ChatterExtension"),
         settings_member: None,
     };
@@ -420,6 +424,7 @@ pub(crate) static CHATTER_EXTENSION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ChatterExtensionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -499,6 +504,7 @@ pub(crate) static CONV_INTELLIGENCE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConvIntelligenceActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -577,6 +583,7 @@ pub(crate) static CONV_INTELLIGENCE_OPERATOR_DESCRIPTOR: crate::descriptor::Type
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConvIntelligenceOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -664,6 +671,7 @@ pub(crate) static CONV_INTELLIGENCE_SERVICE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConvIntelligenceService as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -829,6 +837,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ConvIntelligenceSignalRule"),
         settings_member: None,
     };
@@ -899,6 +908,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -982,6 +992,7 @@ pub(crate) static CONV_INTELLIGENCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConvIntelligenceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1085,6 +1096,7 @@ pub(crate) static CONV_MSG_EXTERNAL_ERROR_CODE_DESCRIPTOR: crate::descriptor::Ty
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConvMsgExternalErrorCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1168,6 +1180,7 @@ pub(crate) static CONV_MSG_EXTERNAL_REJECTION_REASON_DESCRIPTOR: crate::descript
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConvMsgExternalRejectionReason as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1364,6 +1377,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1471,6 +1485,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_STATUS_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConvMsgExternalTemplateVersionStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1542,6 +1557,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConvMsgExternalTemplateVersionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1613,6 +1629,7 @@ pub(crate) static CONV_PARTICIPANT_ROLE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConvParticipantRole as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1684,6 +1701,7 @@ pub(crate) static CONVERSATION_MESSAGE_COLLECTION_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageCollectionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1777,6 +1795,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1819,6 +1838,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_COMPOSITE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1883,6 +1903,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1964,6 +1985,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_TYPE_DESCRIPTOR: crate::descript
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationMessageConstantType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2042,6 +2064,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_VALUE_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageConstantValueType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2125,6 +2148,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONTENT_CATEGORY_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageContentCategory as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2283,6 +2307,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ConversationMessageDefinition"),
         settings_member: None,
     };
@@ -2404,6 +2429,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageDefinitionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2539,6 +2565,7 @@ pub(crate) static CONVERSATION_MESSAGE_FORMAT_TYPE_DESCRIPTOR: crate::descriptor
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationMessageFormatType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2592,6 +2619,7 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2683,6 +2711,7 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_TYPE_DESCRIPTOR: crate::descripto
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationMessageHandlerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2765,6 +2794,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2820,6 +2850,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_COMPOSITE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2886,6 +2917,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3017,6 +3049,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3112,6 +3145,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_VALUE_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageLayoutValueType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3207,6 +3241,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_VARIANT_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageLayoutVariant as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3273,6 +3308,7 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3338,6 +3374,7 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageMergeFieldType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3401,6 +3438,7 @@ pub(crate) static CONVERSATION_MESSAGE_OPTIONS_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3480,6 +3518,8 @@ pub(crate) static CONVERSATION_MESSAGE_OPTIONS_PARAMETER_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <ConversationMessageOptionsParameterType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3543,6 +3583,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3647,6 +3688,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3758,6 +3800,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3829,6 +3872,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageParameterType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3916,6 +3960,7 @@ pub(crate) static CONVERSATION_MESSAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationMessageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4014,6 +4059,7 @@ pub(crate) static CONVERSATION_MESSAGE_VALUE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationMessageValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4156,6 +4202,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4458,6 +4505,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4529,6 +4577,7 @@ pub(crate) static END_USER_IDLE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <EndUserIdleAction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4756,6 +4805,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4833,6 +4883,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_STATUS_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <ExtConvParticipantIntegDefStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -4898,6 +4949,7 @@ pub(crate) static EXTERNAL_BOT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalBotType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4988,6 +5040,7 @@ pub(crate) static EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5078,6 +5131,7 @@ pub(crate) static MESSAGING_AUTHORIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5146,6 +5200,7 @@ pub(crate) static MESSAGING_AUTHORIZATION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <MessagingAuthorizationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5241,6 +5296,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5356,6 +5412,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <MessagingAutoResponseType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5801,6 +5858,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MessagingChannel"),
         settings_member: None,
     };
@@ -5835,6 +5893,7 @@ pub(crate) static MESSAGING_CHANNEL_ACTION_PARAMETER_MAPPING_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -5906,6 +5965,7 @@ pub(crate) static MESSAGING_CHANNEL_CONSENT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <MessagingChannelConsentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5997,6 +6057,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6041,6 +6102,7 @@ pub(crate) static MESSAGING_CHANNEL_STANDARD_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6115,6 +6177,8 @@ pub(crate) static MESSAGING_CHANNEL_STANDARD_PARAMETER_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <MessagingChannelStandardParameterType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -6242,6 +6306,7 @@ pub(crate) static MESSAGING_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <MessagingChannelType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6291,6 +6356,7 @@ pub(crate) static MESSAGING_CHANNEL_USAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6370,6 +6436,7 @@ pub(crate) static MESSAGING_CHANNEL_USAGE_DEPLOYMENT_TYPE_DESCRIPTOR:
     feature: "messaging",
     bases: &[],
     fields: &[],
+    declared_values: <MessagingChannelUsageDeploymentType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -6425,6 +6492,7 @@ pub(crate) static MESSAGING_KEYWORD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6501,6 +6569,7 @@ pub(crate) static MESSAGING_KEYWORD_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <MessagingKeywordType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6669,6 +6738,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6748,6 +6818,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6840,6 +6911,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6920,6 +6992,7 @@ pub(crate) static MESSAGING_SESSION_HANDLER_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "messaging",
         bases: &[],
         fields: &[],
+        declared_values: <MessagingSessionHandlerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -62,6 +62,7 @@ pub(crate) static ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -169,6 +170,7 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

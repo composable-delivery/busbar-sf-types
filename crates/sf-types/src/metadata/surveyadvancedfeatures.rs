@@ -73,6 +73,7 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -128,6 +129,7 @@ pub(crate) static BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -211,6 +213,7 @@ pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BusinessProcessGroup"),
         settings_member: None,
     };
@@ -285,6 +288,7 @@ pub(crate) static EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "surveyadvancedfeatures",
         bases: &[],
         fields: &[],
+        declared_values: <ExpFeedbackCollType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -428,6 +432,7 @@ pub(crate) static SURVEY_QUESTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "surveyadvancedfeatures",
         bases: &[],
         fields: &[],
+        declared_values: <SurveyQuestionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

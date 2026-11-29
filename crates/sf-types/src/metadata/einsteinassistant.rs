@@ -77,6 +77,7 @@ pub(crate) static EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinAssistant"),
     };

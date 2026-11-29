@@ -146,6 +146,7 @@ pub(crate) static TERRITORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Territory"),
         settings_member: None,
     };

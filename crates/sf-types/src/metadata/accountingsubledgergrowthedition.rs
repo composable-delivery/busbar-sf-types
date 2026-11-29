@@ -152,6 +152,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AccountingFieldMapping"),
         settings_member: None,
     };
@@ -396,6 +397,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AccountingModelConfig"),
         settings_member: None,
     };
@@ -533,6 +535,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Accounting"),
     };
@@ -611,6 +614,7 @@ pub(crate) static ACCOUNTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <AccountingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -632,6 +636,7 @@ pub(crate) static BATCH_CALC_JOB_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
         &DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR,
     )],
     fields: &[],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -700,6 +705,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -791,6 +797,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobActivityType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -885,6 +892,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -940,6 +948,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1034,6 +1043,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR: crate::descripto
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobAggregateFunction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1124,6 +1134,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1216,6 +1227,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1297,6 +1309,7 @@ pub(crate) static BATCH_CALC_JOB_CSV_DELIMITER_DESCRIPTOR: crate::descriptor::Ty
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobCSVDelimiter as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1406,6 +1419,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1446,6 +1460,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1533,6 +1548,7 @@ pub(crate) static BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1716,6 +1732,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1792,6 +1809,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1887,6 +1905,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobDatasourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1955,6 +1974,7 @@ pub(crate) static BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR: crate::descriptor::Typ
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobDefRunMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2023,6 +2043,7 @@ pub(crate) static BATCH_CALC_JOB_DEF_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobDefType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2459,6 +2480,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BatchCalcJobDefinition"),
         settings_member: None,
     };
@@ -2533,6 +2555,7 @@ pub(crate) static BATCH_CALC_JOB_FILE_SOURCE_DESCRIPTOR: crate::descriptor::Type
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobFileSource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2662,6 +2685,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2741,6 +2765,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2860,6 +2885,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3073,6 +3099,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3144,6 +3171,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR: crate::descriptor::T
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobFrcstAccuracy as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3188,6 +3216,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3259,6 +3288,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR: crate::descriptor::Type
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobFrcstModel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3358,6 +3388,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR: crate::descriptor
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobFrcstPeriodType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3521,6 +3552,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR: crate::descriptor
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobFrcstSeasonality as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3589,6 +3621,7 @@ pub(crate) static BATCH_CALC_JOB_HIER_PATH_AGGR_FUNC_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobHierPathAggrFunc as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3756,6 +3789,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3825,6 +3859,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3869,6 +3904,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3924,6 +3960,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3968,6 +4005,7 @@ pub(crate) static BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4036,6 +4074,7 @@ pub(crate) static BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobOrderType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4134,6 +4173,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4229,6 +4269,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DATA_TYPE_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobParameterDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4361,6 +4402,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4439,6 +4481,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobSourceJoinType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4511,6 +4554,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4557,6 +4601,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4622,6 +4667,7 @@ pub(crate) static BATCH_CALC_JOB_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobSubtype as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4761,6 +4807,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4854,6 +4901,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4883,6 +4931,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4954,6 +5003,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobTransformType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5042,6 +5092,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5112,6 +5163,7 @@ pub(crate) static BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobWbJsonStructType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5183,6 +5235,7 @@ pub(crate) static BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR: crate::descript
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobWbTargetObjCateg as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5266,6 +5319,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR: crate::descripto
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobWritebackKeyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5392,6 +5446,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5744,6 +5799,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5822,6 +5878,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR: crate::descriptor::Ty
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobWritebackOpn as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5909,6 +5966,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcJobWritebackType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6218,6 +6276,7 @@ pub(crate) static BATCH_CALC_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchCalcProcessType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6286,6 +6345,7 @@ pub(crate) static BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <BatchJobDefinitionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6341,6 +6401,7 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6412,6 +6473,7 @@ pub(crate) static CURRENCY_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <CurrencyConversion as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6431,6 +6493,7 @@ pub(crate) static DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
     feature: "accountingsubledgergrowthedition",
     bases: &[],
     fields: &[],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6510,6 +6573,7 @@ pub(crate) static EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <ExecutionPlatformObjectType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6581,6 +6645,7 @@ pub(crate) static EXECUTION_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <ExecutionPlatformType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6649,6 +6714,7 @@ pub(crate) static EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::Typ
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <ExpectedCashFlowGrouping as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6717,6 +6783,7 @@ pub(crate) static MAPPING_BEHAVIOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <MappingBehaviorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6785,6 +6852,7 @@ pub(crate) static PAID_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "accountingsubledgergrowthedition",
         bases: &[],
         fields: &[],
+        declared_values: <PaidCashFlowGrouping as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

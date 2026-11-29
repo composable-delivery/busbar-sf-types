@@ -45,6 +45,7 @@ pub(crate) static OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("OpportunityScore"),
     };
@@ -140,6 +141,7 @@ pub(crate) static PIPELINE_INSP_METRIC_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PipelineInspMetricConfig"),
         settings_member: None,
     };
@@ -237,6 +239,7 @@ pub(crate) static PIPELINE_INSPECTION_METRIC_DESCRIPTOR: crate::descriptor::Type
         feature: "mediaanalytics",
         bases: &[],
         fields: &[],
+        declared_values: <PipelineInspectionMetric as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

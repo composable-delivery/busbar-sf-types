@@ -118,6 +118,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -188,6 +189,7 @@ pub(crate) static GEN_OP_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "serviceplanner",
         bases: &[],
         fields: &[],
+        declared_values: <GenOpFeature as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -308,6 +310,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("GenOpPlanEligibilityConfig"),
         settings_member: None,
     };

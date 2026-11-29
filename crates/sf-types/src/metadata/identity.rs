@@ -42,6 +42,7 @@ pub(crate) static AUTH_PROV_PARAM_FWD_ALLOWLIST_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -535,6 +536,7 @@ pub(crate) static AUTH_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AuthProvider"),
         settings_member: None,
     };
@@ -683,6 +685,7 @@ pub(crate) static AUTH_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "identity",
         bases: &[],
         fields: &[],
+        declared_values: <AuthProviderType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -811,6 +814,7 @@ pub(crate) static CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Certificate"),
         settings_member: None,
     };
@@ -852,6 +856,7 @@ pub(crate) static IDENTITY_RESOLUTION_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -925,6 +930,7 @@ pub(crate) static IDENTITY_VERIFICATION_DATA_SOURCE_TYPE_DESCRIPTOR:
     feature: "identity",
     bases: &[],
     fields: &[],
+    declared_values: <IdentityVerificationDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1185,6 +1191,7 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DTL_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1368,6 +1375,7 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1446,6 +1454,8 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_DATA_SOURCE_TYPE_DESCRIPTOR:
     feature: "identity",
     bases: &[],
     fields: &[],
+    declared_values:
+        <IdentityVerificationProcFldDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1569,6 +1579,8 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_FIELD_DATA_TYPE_DESCRIPTOR:
     feature: "identity",
     bases: &[],
     fields: &[],
+    declared_values:
+        <IdentityVerificationProcFldFieldDataType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1656,6 +1668,7 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_FLD_FIELD_TYPE_DESCRIPTOR:
     feature: "identity",
     bases: &[],
     fields: &[],
+    declared_values: <IdentityVerificationProcFldFieldType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1724,6 +1737,7 @@ pub(crate) static IDENTITY_VERIFICATION_SEARCH_TYPE_DESCRIPTOR: crate::descripto
         feature: "identity",
         bases: &[],
         fields: &[],
+        declared_values: <IdentityVerificationSearchType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1795,6 +1809,7 @@ pub(crate) static MULE_SOFT_CONTROL_PLANE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "identity",
         bases: &[],
         fields: &[],
+        declared_values: <MuleSoftControlPlane as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1871,6 +1886,7 @@ pub(crate) static MY_DOMAIN_DISCOVERABLE_LOGIN_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MyDomainDiscoverableLogin"),
         settings_member: None,
     };
@@ -1988,6 +2004,7 @@ pub(crate) static OAUTH_CUSTOM_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OauthCustomScope"),
         settings_member: None,
     };
@@ -2022,6 +2039,7 @@ pub(crate) static OAUTH_CUSTOM_SCOPE_APP_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2096,6 +2114,7 @@ pub(crate) static OAUTH_TOKEN_EXCH_HANDLER_APP_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2290,6 +2309,7 @@ pub(crate) static OAUTH_TOKEN_EXCHANGE_HANDLER_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OauthTokenExchangeHandler"),
         settings_member: None,
     };
@@ -2364,6 +2384,7 @@ pub(crate) static SAML_IDENTITY_LOCATION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "identity",
         bases: &[],
         fields: &[],
+        declared_values: <SamlIdentityLocationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2435,6 +2456,7 @@ pub(crate) static SAML_IDENTITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "identity",
         bases: &[],
         fields: &[],
+        declared_values: <SamlIdentityType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2502,6 +2524,7 @@ pub(crate) static SAML_SP_SLO_BINDING_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "identity",
         bases: &[],
         fields: &[],
+        declared_values: <SamlSpSLOBinding as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2876,6 +2899,7 @@ pub(crate) static SAML_SSO_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SamlSsoConfig"),
         settings_member: None,
     };
@@ -2949,6 +2973,7 @@ pub(crate) static SAML_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "identity",
         bases: &[],
         fields: &[],
+        declared_values: <SamlType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

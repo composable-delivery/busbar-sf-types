@@ -131,6 +131,7 @@ pub(crate) static FIELD_SOURCE_TARGET_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -196,6 +197,7 @@ pub(crate) static OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "objectmappings",
         bases: &[],
         fields: &[],
+        declared_values: <ObjFldValMapUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -284,6 +286,7 @@ pub(crate) static OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -399,6 +402,7 @@ pub(crate) static OBJECT_SOURCE_TARGET_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ObjectSourceTargetMap"),
         settings_member: None,
     };

@@ -65,6 +65,7 @@ pub(crate) static ARTICLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <Article as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -95,6 +96,7 @@ pub(crate) static ARTICLE_TYPE_CHANNEL_DISPLAY_DESCRIPTOR: crate::descriptor::Ty
                 &ARTICLE_TYPE_TEMPLATE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -150,6 +152,7 @@ pub(crate) static ARTICLE_TYPE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -227,6 +230,7 @@ pub(crate) static BUSINESS_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BusinessProcess"),
         settings_member: None,
     };
@@ -415,6 +419,7 @@ pub(crate) static CASE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <CaseType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -491,6 +496,7 @@ pub(crate) static CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <Channel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -547,6 +553,7 @@ pub(crate) static COMPACT_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CompactLayout"),
         settings_member: None,
     };
@@ -1510,6 +1517,7 @@ pub(crate) static CUSTOM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomField"),
         settings_member: None,
     };
@@ -1559,6 +1567,7 @@ pub(crate) static CUSTOM_FIELD_BINDING_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1697,6 +1706,7 @@ pub(crate) static CUSTOM_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomFieldTranslation"),
         settings_member: None,
     };
@@ -1770,6 +1780,7 @@ pub(crate) static CUSTOM_INDEX_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomIndex"),
         settings_member: None,
     };
@@ -2634,6 +2645,7 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomObject"),
         settings_member: None,
     };
@@ -2718,6 +2730,7 @@ pub(crate) static CUSTOM_OBJECT_BINDING_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2927,6 +2940,7 @@ pub(crate) static CUSTOM_OBJECT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomObjectTranslation"),
         settings_member: None,
     };
@@ -3003,6 +3017,7 @@ pub(crate) static CUSTOM_SETTINGS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <CustomSettingsType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3101,6 +3116,7 @@ pub(crate) static CUSTOM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3171,6 +3187,7 @@ pub(crate) static DELETE_CONSTRAINT_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <DeleteConstraint as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3238,6 +3255,7 @@ pub(crate) static DEPLOYMENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <DeploymentStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3305,6 +3323,7 @@ pub(crate) static ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <ElementType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3372,6 +3391,7 @@ pub(crate) static ENCRYPTED_FIELD_MASK_CHAR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <EncryptedFieldMaskChar as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3453,6 +3473,7 @@ pub(crate) static ENCRYPTED_FIELD_MASK_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <EncryptedFieldMaskType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3538,6 +3559,7 @@ pub(crate) static ENCRYPTION_SCHEME_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <EncryptionScheme as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3609,6 +3631,7 @@ pub(crate) static FIELD_MANAGEABILITY_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <FieldManageability as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3687,6 +3710,7 @@ pub(crate) static FIELD_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FieldSet"),
         settings_member: None,
     };
@@ -3772,6 +3796,7 @@ pub(crate) static FIELD_SET_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3815,6 +3840,7 @@ pub(crate) static FIELD_SET_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4006,6 +4032,7 @@ pub(crate) static FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <FieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4128,6 +4155,7 @@ pub(crate) static GENDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <Gender as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4210,6 +4238,7 @@ pub(crate) static GLOBAL_VALUE_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("GlobalValueSet"),
         settings_member: None,
     };
@@ -4261,6 +4290,7 @@ pub(crate) static GLOBAL_VALUE_SET_TRANSLATION_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("GlobalValueSetTranslation"),
         settings_member: None,
     };
@@ -4322,6 +4352,7 @@ pub(crate) static HISTORY_RETENTION_POLICY_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4379,6 +4410,7 @@ pub(crate) static INDEX_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Index"),
         settings_member: None,
     };
@@ -4428,6 +4460,7 @@ pub(crate) static INDEX_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4498,6 +4531,7 @@ pub(crate) static INVALID_MERGE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <InvalidMergeActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4542,6 +4576,7 @@ pub(crate) static LAYOUT_SECTION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4601,6 +4636,7 @@ pub(crate) static LAYOUT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4743,6 +4779,7 @@ pub(crate) static LIST_VIEW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ListView"),
         settings_member: None,
     };
@@ -4803,6 +4840,7 @@ pub(crate) static LIST_VIEW_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4917,6 +4955,7 @@ pub(crate) static LOOKUP_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4960,6 +4999,7 @@ pub(crate) static LOOKUP_FILTER_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5031,6 +5071,7 @@ pub(crate) static MAPPING_ALERT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <MappingAlertType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5096,6 +5137,7 @@ pub(crate) static MARKETING_OBJECT_INDEX_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5153,6 +5195,7 @@ pub(crate) static MARKETING_OBJECT_INDEX_FIELD_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5222,6 +5265,7 @@ pub(crate) static MKT_DATA_LAKE_ATTRIBUTES_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5398,6 +5442,7 @@ pub(crate) static MKT_DATA_LAKE_FIELD_ATTRIBUTES_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5650,6 +5695,7 @@ pub(crate) static MKT_DATA_MODEL_ATTRIBUTES_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5826,6 +5872,7 @@ pub(crate) static MKT_DATA_MODEL_FIELD_ATTRIBUTES_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5894,6 +5941,7 @@ pub(crate) static MKT_DATA_MODEL_FIELD_USAGE_TAG_DESCRIPTOR: crate::descriptor::
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <MktDataModelFieldUsageTag as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5991,6 +6039,7 @@ pub(crate) static OBJECT_NAME_CASE_VALUE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6039,6 +6088,7 @@ pub(crate) static PICKLIST_VALUE_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6107,6 +6157,7 @@ pub(crate) static PLATFORM_EVENT_PUBLISH_BEHAVIOR_DESCRIPTOR: crate::descriptor:
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformEventPublishBehavior as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6178,6 +6229,7 @@ pub(crate) static PLATFORM_EVENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformEventType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6248,6 +6300,7 @@ pub(crate) static POSSESSIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <Possessive as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6295,6 +6348,7 @@ pub(crate) static PROFILE_SEARCH_LAYOUTS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6340,6 +6394,7 @@ pub(crate) static QUICK_ACTION_PARAMETERS_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::XsiValue),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6410,6 +6465,7 @@ pub(crate) static QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6523,6 +6579,7 @@ pub(crate) static RECORD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecordType"),
         settings_member: None,
     };
@@ -6587,6 +6644,7 @@ pub(crate) static RECORD_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6719,6 +6777,7 @@ pub(crate) static SEARCH_LAYOUTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6789,6 +6848,7 @@ pub(crate) static SETUP_OBJECT_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <SetupObjectVisibility as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6888,6 +6948,7 @@ pub(crate) static SHARING_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <SharingModel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6933,6 +6994,7 @@ pub(crate) static SHARING_REASON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SharingReason"),
         settings_member: None,
     };
@@ -6982,6 +7044,7 @@ pub(crate) static SHARING_REASON_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7011,6 +7074,7 @@ pub(crate) static SHARING_RECALCULATION_DESCRIPTOR: crate::descriptor::TypeDescr
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7055,6 +7119,7 @@ pub(crate) static STANDARD_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7324,6 +7389,7 @@ pub(crate) static STANDARD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7401,6 +7467,7 @@ pub(crate) static STANDARD_VALUE_SET_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("StandardValueSet"),
         settings_member: None,
     };
@@ -7452,6 +7519,7 @@ pub(crate) static STANDARD_VALUE_SET_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("StandardValueSetTranslation"),
         settings_member: None,
     };
@@ -7529,6 +7597,7 @@ pub(crate) static STARTS_WITH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <StartsWith as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7602,6 +7671,7 @@ pub(crate) static SUMMARY_OPERATIONS_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <SummaryOperations as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7672,6 +7742,7 @@ pub(crate) static TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <Template as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7739,6 +7810,7 @@ pub(crate) static TREAT_BLANKS_AS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "objects",
         bases: &[],
         fields: &[],
+        declared_values: <TreatBlanksAs as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7836,6 +7908,7 @@ pub(crate) static VALIDATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ValidationRule"),
         settings_member: None,
     };
@@ -7885,6 +7958,7 @@ pub(crate) static VALIDATION_RULE_TRANSLATION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7979,6 +8053,7 @@ pub(crate) static VALUE_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8022,6 +8097,7 @@ pub(crate) static VALUE_SET_VALUES_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8066,6 +8142,7 @@ pub(crate) static VALUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8113,6 +8190,7 @@ pub(crate) static VALUE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8437,6 +8515,7 @@ pub(crate) static WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WebLink"),
         settings_member: None,
     };
@@ -8486,6 +8565,7 @@ pub(crate) static WEB_LINK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8544,6 +8624,7 @@ pub(crate) static WORKFLOW_TASK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

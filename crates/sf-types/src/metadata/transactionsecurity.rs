@@ -77,6 +77,7 @@ pub(crate) static MONITORED_EVENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "transactionsecurity",
         bases: &[],
         fields: &[],
+        declared_values: <MonitoredEvents as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -169,6 +170,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -296,6 +298,7 @@ pub(crate) static TRANSACTION_SECURITY_EVENT_NAME_DESCRIPTOR: crate::descriptor:
         feature: "transactionsecurity",
         bases: &[],
         fields: &[],
+        declared_values: <TransactionSecurityEventName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -351,6 +354,7 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -583,6 +587,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TransactionSecurityPolicy"),
         settings_member: None,
     };
@@ -657,6 +662,7 @@ pub(crate) static TXN_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "transactionsecurity",
         bases: &[],
         fields: &[],
+        declared_values: <TxnSecurityPolicyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

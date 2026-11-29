@@ -86,6 +86,7 @@ pub(crate) static ANCESTOR_RECORD_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -210,6 +211,7 @@ pub(crate) static ANCESTOR_RECORD_PACKAGE_BUNDLE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -254,6 +256,7 @@ pub(crate) static ANCESTRY_REPRESENTATION_PRODUCER_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -321,6 +324,7 @@ pub(crate) static ANCESTRY_REPRESENTATION_PRODUCER_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Untyped,
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -376,6 +380,7 @@ pub(crate) static DEPENDENCY_GRAPH_DATA_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -420,6 +425,7 @@ pub(crate) static DEPENDENCY_GRAPH_EDGE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -473,6 +479,7 @@ pub(crate) static DEPENDENCY_GRAPH_NODE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -493,6 +500,7 @@ pub(crate) static I_PACKAGE_VERSION_1_GP_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "packageversions",
         bases: &[],
         fields: &[],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -513,6 +521,7 @@ pub(crate) static I_PACKAGE_VERSION_2_GP_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "packageversions",
         bases: &[],
         fields: &[],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -639,6 +648,7 @@ pub(crate) static MD_FOLDER_FOR_ARTIFACT_OPTIONS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -705,6 +715,7 @@ pub(crate) static METADATA_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -778,6 +789,7 @@ pub(crate) static METADATA_PACKAGE_PACKAGE_CATEGORY_DESCRIPTOR: crate::descripto
         feature: "packageversions",
         bases: &[],
         fields: &[],
+        declared_values: <MetadataPackagePackageCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -899,6 +911,7 @@ pub(crate) static METADATA_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -967,6 +980,7 @@ pub(crate) static METADATA_PACKAGE_VERSION_RELEASE_STATE_DESCRIPTOR:
     feature: "packageversions",
     bases: &[],
     fields: &[],
+    declared_values: <MetadataPackageVersionReleaseState as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };

@@ -62,6 +62,7 @@ pub(crate) static VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR:
     feature: "einsteindocreader",
     bases: &[],
     fields: &[],
+    declared_values: <VirtualVisitComprehendServiceType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -307,6 +308,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("VirtualVisitConfig"),
         settings_member: None,
     };
@@ -395,6 +397,7 @@ pub(crate) static VIRTUAL_VISIT_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "einsteindocreader",
         bases: &[],
         fields: &[],
+        declared_values: <VirtualVisitUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -542,6 +545,7 @@ pub(crate) static VIRTUAL_VISIT_VISIT_REGION_DESCRIPTOR: crate::descriptor::Type
         feature: "einsteindocreader",
         bases: &[],
         fields: &[],
+        declared_values: <VirtualVisitVisitRegion as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

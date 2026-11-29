@@ -55,6 +55,7 @@ pub(crate) static COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -121,6 +122,7 @@ pub(crate) static PLATFORM_COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

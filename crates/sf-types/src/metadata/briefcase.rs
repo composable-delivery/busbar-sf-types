@@ -77,6 +77,7 @@ pub(crate) static BRIEFCASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BriefcaseDefinition"),
         settings_member: None,
     };
@@ -168,6 +169,7 @@ pub(crate) static BRIEFCASE_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "briefcase",
         bases: &[],
         fields: &[],
+        declared_values: <BriefcaseFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -326,6 +328,7 @@ pub(crate) static BRIEFCASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -393,6 +396,7 @@ pub(crate) static BRIEFCASE_RULE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -461,6 +465,7 @@ pub(crate) static BRIEFCASE_RULE_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor
         feature: "briefcase",
         bases: &[],
         fields: &[],
+        declared_values: <BriefcaseRuleRelationshipType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

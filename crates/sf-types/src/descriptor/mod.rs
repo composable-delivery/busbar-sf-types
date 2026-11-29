@@ -32,7 +32,9 @@ pub use field_descriptor::{FieldDescriptor, FieldTarget, Multiplicity, Presence,
 pub use module_descriptor::ModuleDescriptor;
 pub use type_descriptor::{TypeDescriptor, TypeKind};
 pub use type_ref::TypeRef;
+#[cfg(feature = "dyn-component")]
+pub(crate) use undeclared::undeclared;
 pub use undeclared::{
-    undeclared_elements, UndeclaredElement, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
-    UNDECLARED_MAX_REPORTED,
+    undeclared_elements, undeclared_values, UndeclaredElement, UndeclaredValue,
+    UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN, UNDECLARED_MAX_REPORTED,
 };

@@ -132,6 +132,7 @@ pub(crate) static ANIMATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AnimationRule"),
         settings_member: None,
     };
@@ -216,6 +217,7 @@ pub(crate) static FULFILLMENT_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -323,6 +325,7 @@ pub(crate) static PATH_ASSISTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PathAssistant"),
         settings_member: None,
     };
@@ -383,6 +386,7 @@ pub(crate) static PATH_ASSISTANT_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

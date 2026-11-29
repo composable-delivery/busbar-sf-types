@@ -23,6 +23,7 @@ pub(crate) static OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -91,6 +92,7 @@ pub(crate) static OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR: crate::descriptor
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        declared_values: <OmniSuperSkillVisibilityType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -182,6 +184,7 @@ pub(crate) static OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR: crate::descriptor::Typ
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        declared_values: <OmniSupervisorActionName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -277,6 +280,7 @@ pub(crate) static OMNI_SUPERVISOR_ACTION_TAB_DESCRIPTOR: crate::descriptor::Type
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        declared_values: <OmniSupervisorActionTab as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -438,6 +442,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniSupervisorConfig"),
         settings_member: None,
     };
@@ -512,6 +517,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -541,6 +547,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -570,6 +577,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -599,6 +607,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -628,6 +637,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -681,6 +691,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -710,6 +721,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -813,6 +825,7 @@ pub(crate) static OMNI_SUPERVISOR_TAB_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "eanduagentforce",
         bases: &[],
         fields: &[],
+        declared_values: <OmniSupervisorTabType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -864,6 +877,7 @@ pub(crate) static TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("TmshtLaborCostOptimAi"),
     };

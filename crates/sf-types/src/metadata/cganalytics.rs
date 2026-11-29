@@ -73,6 +73,7 @@ pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -277,6 +278,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DiscoveryAIModel"),
         settings_member: None,
     };
@@ -355,6 +357,7 @@ pub(crate) static DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryAIModelStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -432,6 +435,7 @@ pub(crate) static DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryAlgorithmType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -474,6 +478,7 @@ pub(crate) static DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -596,6 +601,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -692,6 +698,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -759,6 +766,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryFieldMapSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -830,6 +838,7 @@ pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -906,6 +915,7 @@ pub(crate) static DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryFilterFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1029,6 +1039,7 @@ pub(crate) static DISCOVERY_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1073,6 +1084,7 @@ pub(crate) static DISCOVERY_FILTER_VALUE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1141,6 +1153,7 @@ pub(crate) static DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryFilterValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1299,6 +1312,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DiscoveryGoal"),
         settings_member: None,
     };
@@ -1374,6 +1388,7 @@ pub(crate) static DISCOVERY_GOAL_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1448,6 +1463,7 @@ pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1545,6 +1561,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1616,6 +1633,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryModelFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1684,6 +1702,7 @@ pub(crate) static DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryModelRuntimeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1752,6 +1771,7 @@ pub(crate) static DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryModelSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1818,6 +1838,7 @@ pub(crate) static DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1889,6 +1910,7 @@ pub(crate) static DISCOVERY_OUTCOME_GOAL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryOutcomeGoal as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1968,6 +1990,7 @@ pub(crate) static DISCOVERY_PREDICTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryPredictionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2012,6 +2035,7 @@ pub(crate) static DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2080,6 +2104,7 @@ pub(crate) static DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "cganalytics",
         bases: &[],
         fields: &[],
+        declared_values: <DiscoveryPushbackType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2230,6 +2255,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DiscoveryStory"),
         settings_member: None,
     };
@@ -2336,6 +2362,7 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

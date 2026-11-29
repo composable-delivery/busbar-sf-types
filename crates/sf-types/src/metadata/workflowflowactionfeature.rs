@@ -99,6 +99,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WorkflowFlowAction"),
         settings_member: None,
     };
@@ -148,6 +149,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

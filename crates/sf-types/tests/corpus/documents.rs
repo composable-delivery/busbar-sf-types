@@ -207,7 +207,10 @@ fn the_typed_read_accepts_and_refuses_what_the_parse_functions_do() {
         };
         let lenient = Outcome::of(parse_component(&root, text));
         let strict = parse_component_strict(&root, text);
-        let strict_undeclared = matches!(strict, Err(ParseComponentError::Undeclared(_)));
+        let strict_undeclared = matches!(
+            strict,
+            Err(ParseComponentError::Undeclared(_) | ParseComponentError::UndeclaredValues(_))
+        );
         let strict = Outcome::of(strict);
         let typed = match Document::parse(text) {
             Ok(document) => Outcome::of(read_component(&root, &document)),
@@ -219,8 +222,9 @@ fn the_typed_read_accepts_and_refuses_what_the_parse_functions_do() {
             Outcome::Refused => counts.1 += 1,
             Outcome::UnknownType => counts.2 += 1,
         }
-        // The typed read ignores an undeclared element as `parse_component` does, so it is
-        // compared with the strict parse only where the strict parse found none.
+        // The typed read ignores an undeclared element and keeps an undeclared enum value as
+        // `parse_component` does, so it is compared with the strict parse only where the
+        // strict parse found neither.
         if typed != lenient {
             disagreements.push(format!(
                 "    {path}: typed read {}, parse_component {}",

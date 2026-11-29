@@ -108,6 +108,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CampaignInfluenceModel"),
         settings_member: None,
     };
@@ -145,6 +146,7 @@ pub(crate) static MARKET_SEGMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -181,6 +183,7 @@ pub(crate) static MARKET_SEGMENT_ACTIVATION_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -300,6 +303,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MarketSegmentDefinition"),
         settings_member: None,
     };
@@ -397,6 +401,7 @@ pub(crate) static MARKET_SEGMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "marketing",
         bases: &[],
         fields: &[],
+        declared_values: <MarketSegmentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -484,6 +489,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -584,6 +590,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -686,6 +693,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -794,6 +802,7 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MktCalcInsightObjectDef"),
         settings_member: None,
     };
@@ -985,6 +994,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MktDataConnection"),
         settings_member: None,
     };
@@ -1061,6 +1071,7 @@ pub(crate) static MKT_DATA_CONNECTION_ACCESS_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "marketing",
         bases: &[],
         fields: &[],
+        declared_values: <MktDataConnectionAccessType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1118,6 +1129,7 @@ pub(crate) static MKT_DATA_CONNECTION_CRED_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1192,6 +1204,7 @@ pub(crate) static MKT_DATA_CONNECTION_METHOD_DESCRIPTOR: crate::descriptor::Type
         feature: "marketing",
         bases: &[],
         fields: &[],
+        declared_values: <MktDataConnectionMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1249,6 +1262,7 @@ pub(crate) static MKT_DATA_CONNECTION_PARAM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1312,6 +1326,7 @@ pub(crate) static MKT_DATA_CONNECTION_SRC_PARAM_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MktDataConnectionSrcParam"),
         settings_member: None,
     };
@@ -1417,6 +1432,7 @@ pub(crate) static MKT_DATA_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "marketing",
         bases: &[],
         fields: &[],
+        declared_values: <MktDataConnectionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1592,6 +1608,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MktDataTranField"),
         settings_member: None,
     };
@@ -1709,6 +1726,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MktDataTranObject"),
         settings_member: None,
     };
@@ -1775,6 +1793,7 @@ pub(crate) static MKT_DATALAKE_SRC_KEY_QUALIFIER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MktDatalakeSrcKeyQualifier"),
         settings_member: None,
     };
@@ -1860,6 +1879,7 @@ pub(crate) static MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1925,6 +1945,7 @@ pub(crate) static MKT_HIERARCHY_GROUP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "marketing",
         bases: &[],
         fields: &[],
+        declared_values: <MktHierarchyGroupUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

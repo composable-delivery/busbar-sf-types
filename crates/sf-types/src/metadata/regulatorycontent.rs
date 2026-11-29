@@ -69,6 +69,7 @@ pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -168,6 +169,7 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -253,6 +255,7 @@ pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -336,6 +339,7 @@ pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -422,6 +426,7 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -551,6 +556,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -621,6 +627,7 @@ pub(crate) static REGLT_CNTNT_ROLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "regulatorycontent",
         bases: &[],
         fields: &[],
+        declared_values: <RegltCntntRoleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -682,6 +689,7 @@ pub(crate) static REGLT_CNTNT_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -755,6 +763,7 @@ pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

@@ -59,6 +59,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_CHANNEL_TYPE_DESCRIPTOR: crate::descripto
         feature: "teamsintegrationfeature",
         bases: &[],
         fields: &[],
+        declared_values: <SrvcMgmtCollabAppChannelType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -150,6 +151,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_REF_OBJ_TYPE_DESCRIPTOR: crate::descripto
         feature: "teamsintegrationfeature",
         bases: &[],
         fields: &[],
+        declared_values: <SrvcMgmtCollabAppRefObjType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -286,6 +288,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

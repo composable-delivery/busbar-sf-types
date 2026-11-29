@@ -175,6 +175,7 @@ pub(crate) static DATA_MASK_LOCALE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "datamaskuser",
         bases: &[],
         fields: &[],
+        declared_values: <DataMaskLocale as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -400,6 +401,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -473,6 +475,7 @@ pub(crate) static DATA_MASK_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "datamaskuser",
         bases: &[],
         fields: &[],
+        declared_values: <DataMaskPolicyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -547,6 +550,7 @@ pub(crate) static DATA_MASK_RUN_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "datamaskuser",
         bases: &[],
         fields: &[],
+        declared_values: <DataMaskRunFrequency as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

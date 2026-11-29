@@ -118,6 +118,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AnalyticSnapshot"),
         settings_member: None,
     };
@@ -194,6 +195,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -262,6 +264,7 @@ pub(crate) static ANALYTICS_ACTION_EVENT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsActionEventType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -340,6 +343,7 @@ pub(crate) static ANALYTICS_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -460,6 +464,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -534,6 +539,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_MODE_DESCRIPTOR: crate::descriptor:
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsAgentDefinitionMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -599,6 +605,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsAgentDefinitionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -696,6 +703,7 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -729,6 +737,7 @@ pub(crate) static ANALYTICS_BUTTON_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -781,6 +790,7 @@ pub(crate) static ANALYTICS_CONTAINER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -858,6 +868,7 @@ pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1103,6 +1114,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AnalyticsDashboard"),
         settings_member: None,
     };
@@ -1275,6 +1287,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1344,6 +1357,7 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1412,6 +1426,7 @@ pub(crate) static ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsDashboardType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1618,6 +1633,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1692,6 +1708,7 @@ pub(crate) static ANALYTICS_DYNAMIC_TOKEN_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsDynamicTokenType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1755,6 +1772,7 @@ pub(crate) static ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1803,6 +1821,7 @@ pub(crate) static ANALYTICS_IMAGE_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1864,6 +1883,7 @@ pub(crate) static ANALYTICS_LLM_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1971,6 +1991,7 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2004,6 +2025,7 @@ pub(crate) static ANALYTICS_NAV_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2067,6 +2089,7 @@ pub(crate) static ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2100,6 +2123,7 @@ pub(crate) static ANALYTICS_TEXT_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2336,6 +2360,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AnalyticsVisualization"),
         settings_member: None,
     };
@@ -2606,6 +2631,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2713,6 +2739,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2780,6 +2807,7 @@ pub(crate) static ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2887,6 +2915,7 @@ pub(crate) static ANALYTICS_WIDGET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsWidgetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2959,6 +2988,7 @@ pub(crate) static ANALYTICS_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AnalyticsWorkspace"),
         settings_member: None,
     };
@@ -3046,6 +3076,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3121,6 +3152,8 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_METADATA_SOURCE_TYPE_DESCRIPTOR:
     feature: "analytics",
     bases: &[],
     fields: &[],
+    declared_values:
+        <AnalyticsWorkspaceAssetMetadataSourceType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3216,6 +3249,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <AnalyticsWorkspaceAssetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3284,6 +3318,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_USAGE_TYPE_DESCRIPTOR:
     feature: "analytics",
     bases: &[],
     fields: &[],
+    declared_values: <AnalyticsWorkspaceAssetUsageType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3381,6 +3416,7 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3490,6 +3526,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ReferencedDashboard"),
         settings_member: None,
     };
@@ -3566,6 +3603,7 @@ pub(crate) static REPORT_JOB_SOURCE_TYPES_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <ReportJobSourceTypes as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3634,6 +3672,8 @@ pub(crate) static VISUALIZATION_FIELD_DISPLAY_CATEGORY_TYPE_DESCRIPTOR:
     feature: "analytics",
     bases: &[],
     fields: &[],
+    declared_values:
+        <VisualizationFieldDisplayCategoryType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3857,6 +3897,7 @@ pub(crate) static VISUALIZATION_FIELD_FUNCTION_TYPE_DESCRIPTOR: crate::descripto
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <VisualizationFieldFunctionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3925,6 +3966,7 @@ pub(crate) static VISUALIZATION_FIELD_ROLE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <VisualizationFieldRoleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4000,6 +4042,7 @@ pub(crate) static VISUALIZATION_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "analytics",
         bases: &[],
         fields: &[],
+        declared_values: <VisualizationFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4127,6 +4170,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveAnalyticAssetCollection"),
         settings_member: None,
     };
@@ -4187,6 +4231,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4311,6 +4356,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveApplication"),
         settings_member: None,
     };
@@ -4426,6 +4472,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveComponent"),
         settings_member: None,
     };
@@ -4548,6 +4595,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveDashboard"),
         settings_member: None,
     };
@@ -4660,6 +4708,7 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveDataflow"),
         settings_member: None,
     };
@@ -4768,6 +4817,7 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveDataset"),
         settings_member: None,
     };
@@ -4907,6 +4957,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveLens"),
         settings_member: None,
     };
@@ -5056,6 +5107,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveRecipe"),
         settings_member: None,
     };
@@ -5172,6 +5224,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveTemplateBundle"),
         settings_member: None,
     };
@@ -5349,6 +5402,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WaveXmd"),
         settings_member: None,
     };
@@ -5724,6 +5778,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6082,6 +6137,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6189,6 +6245,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6253,6 +6310,7 @@ pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6302,6 +6360,7 @@ pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6366,6 +6425,7 @@ pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6430,6 +6490,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6516,6 +6577,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6862,6 +6924,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6925,6 +6988,7 @@ pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6967,6 +7031,7 @@ pub(crate) static WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

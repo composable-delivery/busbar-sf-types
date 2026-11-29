@@ -260,6 +260,7 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Bot"),
         settings_member: None,
     };
@@ -364,6 +365,7 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BotBlock"),
         settings_member: None,
     };
@@ -500,6 +502,7 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -564,6 +567,7 @@ pub(crate) static BOT_DIALOG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -634,6 +638,7 @@ pub(crate) static BOT_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        declared_values: <BotSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -881,6 +886,7 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BotTemplate"),
         settings_member: None,
     };
@@ -1365,6 +1371,7 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BotVersion"),
         settings_member: None,
     };
@@ -1435,6 +1442,7 @@ pub(crate) static CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR: crate::descriptor::T
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        declared_values: <ConvDefBlockVersionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1480,6 +1488,7 @@ pub(crate) static CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1524,6 +1533,7 @@ pub(crate) static CONVERSATION_DEFINITION_GOAL_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1586,6 +1596,7 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1654,6 +1665,8 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR:
     feature: "chatbot",
     bases: &[],
     fields: &[],
+    declared_values:
+        <ConversationDefinitionNlpProviderType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1683,6 +1696,7 @@ pub(crate) static CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1727,6 +1741,7 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1814,6 +1829,7 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationSystemDialogType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1865,6 +1881,7 @@ pub(crate) static EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinDealInsights"),
     };
@@ -1942,6 +1959,7 @@ pub(crate) static LOCAL_ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2024,6 +2042,7 @@ pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MlDomain"),
         settings_member: None,
     };
@@ -2110,6 +2129,7 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2158,6 +2178,7 @@ pub(crate) static ML_INTENT_UTTERANCE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2186,6 +2207,7 @@ pub(crate) static ML_RELATED_INTENT_DESCRIPTOR: crate::descriptor::TypeDescripto
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2297,6 +2319,7 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2377,6 +2400,7 @@ pub(crate) static ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        declared_values: <MlSlotClassDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2445,6 +2469,7 @@ pub(crate) static ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "chatbot",
         bases: &[],
         fields: &[],
+        declared_values: <MlSlotClassExtractionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2504,6 +2529,7 @@ pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2588,6 +2614,7 @@ pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2621,6 +2648,7 @@ pub(crate) static WELCOME_RECOMMENDATION_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

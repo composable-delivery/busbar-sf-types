@@ -62,6 +62,7 @@ pub(crate) static ACCELERATION_ENABLED_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <AccelerationEnabled as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -135,6 +136,7 @@ pub(crate) static CDP_ENTITY_OFF_CORE_SYNC_STATUS_DESCRIPTOR: crate::descriptor:
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <CDPEntityOffCoreSyncStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -166,6 +168,7 @@ pub(crate) static CALCULATED_INSIGHT_DESCRIPTOR: crate::descriptor::TypeDescript
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -258,6 +261,7 @@ pub(crate) static CALCULATED_INSIGHT_DEFINITION_TYPE_DESCRIPTOR: crate::descript
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <CalculatedInsightDefinitionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -289,6 +293,7 @@ pub(crate) static D_360_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -325,6 +330,7 @@ pub(crate) static DATA_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -361,6 +367,7 @@ pub(crate) static DATA_ACTION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescript
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -660,6 +667,7 @@ pub(crate) static DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataCalcInsightTemplate"),
         settings_member: None,
     };
@@ -721,6 +729,7 @@ pub(crate) static DATA_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -818,6 +827,7 @@ pub(crate) static DATA_CATEGORY_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataCategoryGroup"),
         settings_member: None,
     };
@@ -995,6 +1005,7 @@ pub(crate) static DATA_CLEAN_ROOM_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1058,6 +1069,7 @@ pub(crate) static DATA_CONNECTION_PARAM_TMPL_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1303,6 +1315,7 @@ pub(crate) static DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataConnector"),
         settings_member: None,
     };
@@ -1601,6 +1614,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1714,6 +1728,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1827,6 +1842,7 @@ pub(crate) static DATA_CONNECTOR_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeD
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataConnectorCapability as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1958,6 +1974,7 @@ pub(crate) static DATA_CONNECTOR_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataConnectorDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2026,6 +2043,7 @@ pub(crate) static DATA_CONNECTOR_ERROR_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2150,6 +2168,7 @@ pub(crate) static DATA_CONNECTOR_FEATURE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataConnectorFeature as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2234,6 +2253,7 @@ pub(crate) static DATA_CONNECTOR_INGEST_API_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataConnectorIngestApi"),
         settings_member: None,
     };
@@ -2314,6 +2334,7 @@ pub(crate) static DATA_CONNECTOR_RELEASE_LEVEL_DESCRIPTOR: crate::descriptor::Ty
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataConnectorReleaseLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2453,6 +2474,7 @@ pub(crate) static DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataConnectorS3"),
         settings_member: None,
     };
@@ -2489,6 +2511,7 @@ pub(crate) static DATA_GRAPH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2569,6 +2592,7 @@ pub(crate) static DATA_IMPORT_DATA_EXTRACT_METHODS_DESCRIPTOR: crate::descriptor
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataImportDataExtractMethods as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2684,6 +2708,7 @@ pub(crate) static DATA_IMPORT_REFRESH_FREQUENCY_DESCRIPTOR: crate::descriptor::T
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataImportRefreshFrequency as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2775,6 +2800,7 @@ pub(crate) static DATA_IMPORT_REFRESH_MODE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataImportRefreshMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2876,6 +2902,7 @@ pub(crate) static DATA_KIT_OBJECT_DEPENDENCY_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataKitObjectDependency"),
         settings_member: None,
     };
@@ -3020,6 +3047,7 @@ pub(crate) static DATA_KIT_OBJECT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataKitObjectTemplate"),
         settings_member: None,
     };
@@ -3057,6 +3085,7 @@ pub(crate) static DATA_LAKE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3093,6 +3122,7 @@ pub(crate) static DATA_MODEL_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescripto
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3213,6 +3243,7 @@ pub(crate) static DATA_OBJECT_BUILD_ORG_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataObjectBuildOrgTemplate"),
         settings_member: None,
     };
@@ -3331,6 +3362,7 @@ pub(crate) static DATA_OBJECT_SEARCH_INDEX_CONF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataObjectSearchIndexConf"),
         settings_member: None,
     };
@@ -3408,6 +3440,7 @@ pub(crate) static DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <DataObjectType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3610,6 +3643,7 @@ pub(crate) static DATA_PACKAGE_KIT_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataPackageKitDefinition"),
         settings_member: None,
     };
@@ -3695,6 +3729,7 @@ pub(crate) static DATA_PACKAGE_KIT_OBJECT_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataPackageKitObject"),
         settings_member: None,
     };
@@ -3758,6 +3793,7 @@ pub(crate) static DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataSource"),
         settings_member: None,
     };
@@ -3876,6 +3912,7 @@ pub(crate) static DATA_SOURCE_BUNDLE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataSourceBundleDefinition"),
         settings_member: None,
     };
@@ -4220,6 +4257,7 @@ pub(crate) static DATA_SOURCE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4516,6 +4554,7 @@ pub(crate) static DATA_SOURCE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataSourceObject"),
         settings_member: None,
     };
@@ -4578,6 +4617,7 @@ pub(crate) static DATA_SOURCE_TENANT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataSourceTenant"),
         settings_member: None,
     };
@@ -4729,6 +4769,7 @@ pub(crate) static DATA_SRC_DATA_MODEL_FIELD_MAP_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataSrcDataModelFieldMap"),
         settings_member: None,
     };
@@ -4766,6 +4807,7 @@ pub(crate) static DATA_STREAM_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescript
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5087,6 +5129,7 @@ pub(crate) static DATA_STREAM_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataStreamDefinition"),
         settings_member: None,
     };
@@ -5365,6 +5408,7 @@ pub(crate) static DATA_STREAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataStreamTemplate"),
         settings_member: None,
     };
@@ -5401,6 +5445,7 @@ pub(crate) static DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5502,6 +5547,7 @@ pub(crate) static DATA_WEAVE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataWeaveResource"),
         settings_member: None,
     };
@@ -5630,6 +5676,7 @@ pub(crate) static EXT_DATA_TRAN_FIELD_TEMPLATE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5763,6 +5810,7 @@ pub(crate) static EXT_DATA_TRAN_OBJECT_TEMPLATE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExtDataTranObjectTemplate"),
         settings_member: None,
     };
@@ -5843,6 +5891,7 @@ pub(crate) static FULL_REFRESH_INTERVAL_DAYS_DESCRIPTOR: crate::descriptor::Type
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <FullRefreshIntervalDays as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6115,6 +6164,7 @@ pub(crate) static IDP_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IdpConfiguration"),
         settings_member: None,
     };
@@ -6191,6 +6241,7 @@ pub(crate) static IDP_CONFIGURATION_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <IdpConfigurationStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6325,6 +6376,7 @@ pub(crate) static INTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("InternalDataConnector"),
         settings_member: None,
     };
@@ -6407,6 +6459,7 @@ pub(crate) static LOCALIZED_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6435,6 +6488,7 @@ pub(crate) static OBJECT_USAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6541,6 +6595,7 @@ pub(crate) static RUNTIME_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <RuntimeStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6608,6 +6663,7 @@ pub(crate) static STORAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <StorageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6679,6 +6735,7 @@ pub(crate) static STREAM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <StreamType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6793,6 +6850,7 @@ pub(crate) static STREAMING_APP_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("StreamingAppDataConnector"),
         settings_member: None,
     };
@@ -6870,6 +6928,7 @@ pub(crate) static STREAMING_APP_DATA_CONNECTOR_TYPE_DESCRIPTOR: crate::descripto
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <StreamingAppDataConnectorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7137,6 +7196,7 @@ pub(crate) static TRANSLATION_ASPECT_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "datacloud",
         bases: &[],
         fields: &[],
+        declared_values: <TranslationAspect as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

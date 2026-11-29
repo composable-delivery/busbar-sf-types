@@ -146,6 +146,7 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -205,6 +206,7 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -357,6 +359,7 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -416,6 +419,7 @@ pub(crate) static DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -484,6 +488,7 @@ pub(crate) static DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR: crate::descriptor::
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardActionOpenIn as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -555,6 +560,7 @@ pub(crate) static DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -734,6 +740,7 @@ pub(crate) static DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR: crate::descripto
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardBaseElementType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -808,6 +815,7 @@ pub(crate) static DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -882,6 +890,7 @@ pub(crate) static DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardDatasourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -969,6 +978,7 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DynamicUiCardDefinition"),
         settings_member: None,
     };
@@ -1119,6 +1129,7 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1234,6 +1245,7 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1308,6 +1320,7 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardEventType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1379,6 +1392,7 @@ pub(crate) static DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR: crate::descriptor:
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardSelectableMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1410,6 +1424,7 @@ pub(crate) static DYNAMIC_UI_CARD_TARGET_DESCRIPTOR: crate::descriptor::TypeDesc
                 &DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1497,6 +1512,7 @@ pub(crate) static DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardTargetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1562,6 +1578,7 @@ pub(crate) static DYNAMIC_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <DynamicUiCardType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1775,6 +1792,7 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2071,6 +2089,7 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2136,6 +2155,7 @@ pub(crate) static FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "uiconfig",
         bases: &[],
         fields: &[],
+        declared_values: <FormatType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2245,6 +2265,7 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("UIBundle"),
         settings_member: None,
     };
@@ -2318,6 +2339,7 @@ pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2408,6 +2430,7 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("UiFormatSpecificationSet"),
         settings_member: None,
     };

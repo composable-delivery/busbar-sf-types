@@ -41,6 +41,7 @@ pub(crate) static CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ClaimMgmtFoundationEnabled"),
 };
@@ -103,6 +104,7 @@ pub(crate) static WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("WarrantyLifecycleMgmt"),
     };

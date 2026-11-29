@@ -157,6 +157,7 @@ pub(crate) static DM_ITEM_FILTER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        declared_values: <DMItemFilterDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -292,6 +293,7 @@ pub(crate) static DM_ITEM_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        declared_values: <DMItemFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -978,6 +980,7 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DataMapperDefinition"),
         settings_member: None,
     };
@@ -1463,6 +1466,7 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1537,6 +1541,7 @@ pub(crate) static DATA_MAPPER_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        declared_values: <DataMapperInputType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1618,6 +1623,7 @@ pub(crate) static DATA_MAPPER_OUTPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        declared_values: <DataMapperOutputType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1689,6 +1695,7 @@ pub(crate) static DATA_MAPPER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        declared_values: <DataMapperType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1954,6 +1961,7 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FlexcardDefinition"),
         settings_member: None,
     };
@@ -2148,6 +2156,7 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2366,6 +2375,7 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2434,6 +2444,7 @@ pub(crate) static FLEXCARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "interactionplatformpilot",
         bases: &[],
         fields: &[],
+        declared_values: <FlexcardType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2614,6 +2625,7 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2929,6 +2941,7 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IntegrationProcdDefinition"),
         settings_member: None,
     };
@@ -3839,6 +3852,7 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4320,6 +4334,7 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };

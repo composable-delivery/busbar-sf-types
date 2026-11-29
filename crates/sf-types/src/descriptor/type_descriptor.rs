@@ -13,7 +13,8 @@ use serde::Serialize;
 ///
 /// The [`fields`](Self::fields) are every field of the generated struct, in declaration order,
 /// including those merged in from the [`bases`](Self::bases): a type written in TypeScript as
-/// `Metadata & { ... }` has `Metadata`'s `fullName` as its first field. An enum has no fields.
+/// `Metadata & { ... }` has `Metadata`'s `fullName` as its first field. An enum has no fields;
+/// it has [`declared_values`](Self::declared_values), which a struct has none of.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TypeDescriptor {
@@ -24,14 +25,15 @@ pub struct TypeDescriptor {
     pub(crate) feature: &'static str,
     pub(crate) bases: &'static [TypeRef],
     pub(crate) fields: &'static [FieldDescriptor],
+    pub(crate) declared_values: &'static [&'static str],
     pub(crate) registry_type_name: Option<&'static str>,
     pub(crate) settings_member: Option<&'static str>,
 }
 
 /// Builds a descriptor in a `const` or `static`.
 ///
-/// [`new`](Self::new) takes the facts every type has; [`bases`](Self::bases) and
-/// [`fields`](Self::fields) start empty,
+/// [`new`](Self::new) takes the facts every type has; [`bases`](Self::bases),
+/// [`fields`](Self::fields) and [`declared_values`](Self::declared_values) start empty,
 /// [`registry_type_name`](Self::registry_type_name) and
 /// [`settings_member`](Self::settings_member) start as `None`, and each has a `with_`.
 ///
@@ -90,6 +92,7 @@ impl TypeDescriptor {
             feature,
             bases: &[],
             fields: &[],
+            declared_values: &[],
             registry_type_name: None,
             settings_member: None,
         }
@@ -105,6 +108,15 @@ impl TypeDescriptor {
     #[must_use]
     pub const fn with_fields(self, fields: &'static [FieldDescriptor]) -> Self {
         Self { fields, ..self }
+    }
+
+    /// Sets [`declared_values`](Self::declared_values).
+    #[must_use]
+    pub const fn with_declared_values(self, declared_values: &'static [&'static str]) -> Self {
+        Self {
+            declared_values,
+            ..self
+        }
     }
 
     /// Sets [`registry_type_name`](Self::registry_type_name) to `name`.
@@ -195,6 +207,33 @@ impl TypeDescriptor {
     #[must_use]
     pub const fn fields(&self) -> &'static [FieldDescriptor] {
         self.fields
+    }
+
+    /// Returns the wire text of each value a [`TypeKind::Enum`] declares, in declaration
+    /// order; empty for a type of another kind.
+    ///
+    /// For a generated enum this is its
+    /// [`OpenEnum::DECLARED`](crate::open_enum::OpenEnum::DECLARED): the texts a read gives a
+    /// declared variant, compared exactly. A read keeps any other text in the enum's catch-all
+    /// variant, and [`undeclared_values`](super::undeclared_values) reports the elements that
+    /// hold such text.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # #[cfg(feature = "apex")] {
+    /// use busbar_sf_types::descriptor::Described;
+    /// use busbar_sf_types::metadata::apex::ApexCodeUnitStatus;
+    ///
+    /// assert_eq!(
+    ///     ApexCodeUnitStatus::DESCRIPTOR.declared_values(),
+    ///     ["Inactive", "Active", "Deleted"]
+    /// );
+    /// # }
+    /// ```
+    #[must_use]
+    pub const fn declared_values(&self) -> &'static [&'static str] {
+        self.declared_values
     }
 
     /// Returns the name of the type of the source-deploy-retrieve registry whose entry

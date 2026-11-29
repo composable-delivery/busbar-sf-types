@@ -45,6 +45,7 @@ pub(crate) static TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("TmfOutboundNotification"),
     };

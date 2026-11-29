@@ -45,6 +45,7 @@ pub(crate) static WEB_3_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Web3"),
     };

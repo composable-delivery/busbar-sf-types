@@ -71,6 +71,7 @@ pub(crate) static SUPPORTED_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "commercebuyermessaging",
         bases: &[],
         fields: &[],
+        declared_values: <SupportedChannel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -176,6 +177,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("UiPreviewMessageTabDef"),
         settings_member: None,
     };

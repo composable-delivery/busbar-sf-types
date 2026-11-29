@@ -62,6 +62,7 @@ pub(crate) static CLASSIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "fieldmappings",
         bases: &[],
         fields: &[],
+        declared_values: <ClassificationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -213,6 +214,7 @@ pub(crate) static FIELD_RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FieldRestrictionRule"),
         settings_member: None,
     };
@@ -361,6 +363,7 @@ pub(crate) static FIELD_SRC_TRGT_RELATIONSHIP_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FieldSrcTrgtRelationship"),
         settings_member: None,
     };
@@ -438,6 +441,7 @@ pub(crate) static FIELD_SRC_TRGT_RELATIONSHIP_OWNER_DESCRIPTOR: crate::descripto
         feature: "fieldmappings",
         bases: &[],
         fields: &[],
+        declared_values: <FieldSrcTrgtRelationshipOwner as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -506,6 +510,7 @@ pub(crate) static RELATIONSHIP_CARDINALITY_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "fieldmappings",
         bases: &[],
         fields: &[],
+        declared_values: <RelationshipCardinality as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

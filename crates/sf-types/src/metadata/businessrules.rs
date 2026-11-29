@@ -292,6 +292,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -392,6 +393,7 @@ pub(crate) static CONTEXT_RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "businessrules",
         bases: &[],
         fields: &[],
+        declared_values: <ContextRuleStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -490,6 +492,7 @@ pub(crate) static CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "businessrules",
         bases: &[],
         fields: &[],
+        declared_values: <ContextRuleUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -558,6 +561,7 @@ pub(crate) static EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "businessrules",
         bases: &[],
         fields: &[],
+        declared_values: <ExecutionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -700,6 +704,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -804,6 +809,7 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RuleLibraryDefinition"),
         settings_member: None,
     };
@@ -920,6 +926,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

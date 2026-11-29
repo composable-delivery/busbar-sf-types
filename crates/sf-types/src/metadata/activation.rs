@@ -68,6 +68,7 @@ pub(crate) static ACTIVATION_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "activation",
         bases: &[],
         fields: &[],
+        declared_values: <ActivationFlowType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -338,6 +339,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ActivationPlatform"),
         settings_member: None,
     };
@@ -530,6 +532,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -604,6 +607,7 @@ pub(crate) static ACTIVATION_PLATFORM_CONNECTOR_TYPE_DESCRIPTOR: crate::descript
         feature: "activation",
         bases: &[],
         fields: &[],
+        declared_values: <ActivationPlatformConnectorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -672,6 +676,7 @@ pub(crate) static ACTIVATION_PLATFORM_CREATION_TYPE_DESCRIPTOR: crate::descripto
         feature: "activation",
         bases: &[],
         fields: &[],
+        declared_values: <ActivationPlatformCreationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -778,6 +783,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -852,6 +858,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DATA_TYPE_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values: <ActivationPlatformFieldDataType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -923,6 +930,7 @@ pub(crate) static ACTIVATION_PLATFORM_FILE_OUTPUT_FORMAT_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values: <ActivationPlatformFileOutputFormat as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -994,6 +1002,7 @@ pub(crate) static ACTIVATION_PLATFORM_FILE_OUTPUT_GROUPING_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values: <ActivationPlatformFileOutputGrouping as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1068,6 +1077,8 @@ pub(crate) static ACTIVATION_PLATFORM_IDENTIFIER_HASH_METHOD_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values:
+        <ActivationPlatformIdentifierHashMethod as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1142,6 +1153,7 @@ pub(crate) static ACTIVATION_PLATFORM_IDENTIFIER_TYPE_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values: <ActivationPlatformIdentifierType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1210,6 +1222,8 @@ pub(crate) static ACTIVATION_PLATFORM_PERIODIC_FULL_REFRESH_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values:
+        <ActivationPlatformPeriodicFullRefresh as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1278,6 +1292,7 @@ pub(crate) static ACTIVATION_PLATFORM_PROCESSING_TYPE_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values: <ActivationPlatformProcessingType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1349,6 +1364,7 @@ pub(crate) static ACTIVATION_PLATFORM_REFRESH_FREQUENCY_DESCRIPTOR:
     feature: "activation",
     bases: &[],
     fields: &[],
+    declared_values: <ActivationPlatformRefreshFrequency as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1417,6 +1433,7 @@ pub(crate) static ACTIVATION_PLATFORM_REFRESH_MODE_DESCRIPTOR: crate::descriptor
         feature: "activation",
         bases: &[],
         fields: &[],
+        declared_values: <ActivationPlatformRefreshMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1500,6 +1517,7 @@ pub(crate) static ACTIVATION_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "activation",
         bases: &[],
         fields: &[],
+        declared_values: <ActivationPlatformType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1531,6 +1549,7 @@ pub(crate) static ACTIVATION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescripto
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1604,6 +1623,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1694,6 +1714,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1779,6 +1800,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1853,6 +1875,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1983,6 +2006,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2057,6 +2081,7 @@ pub(crate) static EVALUATION_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "activation",
         bases: &[],
         fields: &[],
+        declared_values: <EvaluationScope as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2271,6 +2296,7 @@ pub(crate) static O_AUTH_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "activation",
         bases: &[],
         fields: &[],
+        declared_values: <OAuthProviderType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

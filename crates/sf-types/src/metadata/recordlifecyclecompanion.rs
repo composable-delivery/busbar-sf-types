@@ -99,6 +99,7 @@ pub(crate) static REC_LIFECYCL_COMPAN_CPBL_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -210,6 +211,7 @@ pub(crate) static REC_LIFECYCL_COMPAN_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

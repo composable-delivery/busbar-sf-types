@@ -62,6 +62,7 @@ pub(crate) static COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "servicemanagementcollaboration",
         bases: &[],
         fields: &[],
+        declared_values: <CollabAppObjCollabAppType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -130,6 +131,7 @@ pub(crate) static COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR: crate::descripto
         feature: "servicemanagementcollaboration",
         bases: &[],
         fields: &[],
+        declared_values: <CollabAppObjTargetApplication as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -218,6 +220,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -325,6 +328,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

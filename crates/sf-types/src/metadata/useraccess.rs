@@ -66,6 +66,7 @@ pub(crate) static SCOPED_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -152,6 +153,7 @@ pub(crate) static SCOPED_ACCESS_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -256,6 +258,7 @@ pub(crate) static USER_AUTH_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("UserAuthCertificate"),
         settings_member: None,
     };
@@ -452,6 +455,7 @@ pub(crate) static USER_PROVISIONING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("UserProvisioningConfig"),
         settings_member: None,
     };

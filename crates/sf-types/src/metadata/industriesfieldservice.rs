@@ -61,6 +61,7 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesFieldService"),
     };

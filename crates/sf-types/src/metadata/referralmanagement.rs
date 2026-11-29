@@ -123,6 +123,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ReferralIntakeConfiguration"),
         settings_member: None,
     };
@@ -223,6 +224,7 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

@@ -41,6 +41,7 @@ pub(crate) static REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("RebateAndAccrualMgmtAdvncd"),
 };

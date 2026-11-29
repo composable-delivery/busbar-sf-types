@@ -165,6 +165,7 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BenefitAction"),
         settings_member: None,
     };
@@ -261,6 +262,7 @@ pub(crate) static BENEFIT_ACTION_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <BenefitActionDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -361,6 +363,7 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -390,6 +393,7 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -999,6 +1003,7 @@ pub(crate) static BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <BusinessKnowledgeModel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1039,6 +1044,7 @@ pub(crate) static EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1128,6 +1134,7 @@ pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1183,6 +1190,7 @@ pub(crate) static EXPRESSION_SET_AGGREGATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1227,6 +1235,7 @@ pub(crate) static EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1307,6 +1316,7 @@ pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1377,6 +1387,7 @@ pub(crate) static EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1412,6 +1423,7 @@ pub(crate) static EXPRESSION_SET_CUSTOM_ELEMENT_DESCRIPTOR: crate::descriptor::T
                 &EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1467,6 +1479,7 @@ pub(crate) static EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1699,6 +1712,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExpressionSetDefinitionVersion"),
         settings_member: None,
     };
@@ -1798,6 +1812,7 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2183,6 +2198,7 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2226,6 +2242,7 @@ pub(crate) static EXPRESSION_SET_SUB_EXPRESSION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2471,6 +2488,7 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2586,6 +2604,7 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2670,6 +2689,7 @@ pub(crate) static EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::T
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetAggregationFunction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2773,6 +2793,7 @@ pub(crate) static EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetConditionOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2851,6 +2872,7 @@ pub(crate) static EXPS_SET_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2953,6 +2975,7 @@ pub(crate) static EXPS_SET_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetStepType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3030,6 +3053,7 @@ pub(crate) static EXPS_SET_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3100,6 +3124,7 @@ pub(crate) static EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetVariableLookupType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3195,6 +3220,7 @@ pub(crate) static EXPS_SET_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetVariableType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3246,6 +3272,7 @@ pub(crate) static INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesGamification"),
     };
@@ -3660,6 +3687,7 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesLoyalty"),
     };
@@ -3736,6 +3764,7 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcActParamOper as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3804,6 +3833,7 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcActParamType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3971,6 +4001,7 @@ pub(crate) static LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4074,6 +4105,7 @@ pub(crate) static LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR: crate::descriptor::
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcCondOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4148,6 +4180,7 @@ pub(crate) static LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcCondType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4216,6 +4249,7 @@ pub(crate) static LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcCrudActType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4287,6 +4321,7 @@ pub(crate) static LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcExecutionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4368,6 +4403,7 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcParmDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4439,6 +4475,7 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcParmType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4510,6 +4547,7 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR: crate::descriptor::Ty
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcRuleStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4585,6 +4623,7 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcRuleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4656,6 +4695,7 @@ pub(crate) static LOYALTY_PGM_PROC_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
+        declared_values: <LoyaltyPgmProcStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4818,6 +4858,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4968,6 +5009,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5054,6 +5096,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -5133,6 +5176,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5204,6 +5248,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -5383,6 +5428,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5552,6 +5598,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5605,6 +5652,7 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -5666,6 +5714,7 @@ pub(crate) static LOYALTY_PROGRAM_SETUP_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LoyaltyProgramSetup"),
         settings_member: None,
     };
@@ -5731,6 +5780,7 @@ pub(crate) static PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ProductCatalogManagement"),
 };
@@ -5821,6 +5871,7 @@ pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProductSpecificationRecType"),
         settings_member: None,
     };
@@ -5888,6 +5939,7 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProductSpecificationType"),
         settings_member: None,
     };

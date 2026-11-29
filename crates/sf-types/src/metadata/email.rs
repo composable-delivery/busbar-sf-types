@@ -38,6 +38,7 @@ pub(crate) static ATTACHMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -137,6 +138,7 @@ pub(crate) static EMAIL_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmailFolder"),
         settings_member: None,
     };
@@ -228,6 +230,7 @@ pub(crate) static EMAIL_SERVICES_ADDRESS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -306,6 +309,7 @@ pub(crate) static EMAIL_SERVICES_ATT_OPTIONS_DESCRIPTOR: crate::descriptor::Type
         feature: "email",
         bases: &[],
         fields: &[],
+        declared_values: <EmailServicesAttOptions as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -380,6 +384,7 @@ pub(crate) static EMAIL_SERVICES_ERROR_ACTION_DESCRIPTOR: crate::descriptor::Typ
         feature: "email",
         bases: &[],
         fields: &[],
+        declared_values: <EmailServicesErrorAction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -613,6 +618,7 @@ pub(crate) static EMAIL_SERVICES_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmailServicesFunction"),
         settings_member: None,
     };
@@ -874,6 +880,7 @@ pub(crate) static EMAIL_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmailTemplate"),
         settings_member: None,
     };
@@ -984,6 +991,7 @@ pub(crate) static EMAIL_TEMPLATE_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmailTemplateFolder"),
         settings_member: None,
     };
@@ -1081,6 +1089,7 @@ pub(crate) static EMAIL_TEMPLATE_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "email",
         bases: &[],
         fields: &[],
+        declared_values: <EmailTemplateStyle as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1154,6 +1163,7 @@ pub(crate) static EMAIL_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "email",
         bases: &[],
         fields: &[],
+        declared_values: <EmailTemplateType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1224,6 +1234,7 @@ pub(crate) static EMAIL_TEMPLATE_UI_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "email",
         bases: &[],
         fields: &[],
+        declared_values: <EmailTemplateUiType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1373,6 +1384,7 @@ pub(crate) static LETTERHEAD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Letterhead"),
         settings_member: None,
     };
@@ -1463,6 +1475,7 @@ pub(crate) static LETTERHEAD_HEADER_FOOTER_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1537,6 +1550,7 @@ pub(crate) static LETTERHEAD_HORIZONTAL_ALIGNMENT_DESCRIPTOR: crate::descriptor:
         feature: "email",
         bases: &[],
         fields: &[],
+        declared_values: <LetterheadHorizontalAlignment as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1579,6 +1593,7 @@ pub(crate) static LETTERHEAD_LINE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1652,6 +1667,7 @@ pub(crate) static LETTERHEAD_VERTICAL_ALIGNMENT_DESCRIPTOR: crate::descriptor::T
         feature: "email",
         bases: &[],
         fields: &[],
+        declared_values: <LetterheadVerticalAlignment as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1709,6 +1725,7 @@ pub(crate) static MAIL_APP_OWA_WHITELIST_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1861,6 +1878,7 @@ pub(crate) static REPLY_EMAIL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

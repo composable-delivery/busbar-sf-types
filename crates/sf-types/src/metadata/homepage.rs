@@ -135,6 +135,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("HomePageComponent"),
         settings_member: None,
     };
@@ -197,6 +198,7 @@ pub(crate) static HOME_PAGE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("HomePageLayout"),
         settings_member: None,
     };
@@ -277,6 +279,7 @@ pub(crate) static PAGE_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "homepage",
         bases: &[],
         fields: &[],
+        declared_values: <PageComponentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -344,6 +347,7 @@ pub(crate) static PAGE_COMPONENT_WIDTH_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "homepage",
         bases: &[],
         fields: &[],
+        declared_values: <PageComponentWidth as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

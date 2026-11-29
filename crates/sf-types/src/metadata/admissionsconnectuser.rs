@@ -207,6 +207,7 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ActionPlanTemplate"),
         settings_member: None,
     };
@@ -308,6 +309,7 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -370,6 +372,7 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -444,6 +447,7 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -515,6 +519,7 @@ pub(crate) static ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "admissionsconnectuser",
         bases: &[],
         fields: &[],
+        declared_values: <ActionPlanTemplateType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -583,6 +588,7 @@ pub(crate) static EXTERNAL_TRACKING_VENDOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "admissionsconnectuser",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalTrackingVendor as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -714,6 +720,7 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniExtTrackingDef"),
         settings_member: None,
     };
@@ -906,6 +913,7 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniInteractionAccessConfig"),
         settings_member: None,
     };
@@ -969,6 +977,7 @@ pub(crate) static OMNI_INTERACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniInteractionConfig"),
         settings_member: None,
     };
@@ -1146,6 +1155,7 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniTrackingGroup"),
         settings_member: None,
     };
@@ -1219,6 +1229,7 @@ pub(crate) static OMNI_TRACKING_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "admissionsconnectuser",
         bases: &[],
         fields: &[],
+        declared_values: <OmniTrackingGroupType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

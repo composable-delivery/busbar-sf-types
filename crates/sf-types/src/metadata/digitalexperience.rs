@@ -73,6 +73,7 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DigitalExperience"),
         settings_member: None,
     };
@@ -181,6 +182,7 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DigitalExperienceBundle"),
         settings_member: None,
     };
@@ -231,6 +233,7 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -262,6 +265,7 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR: crate::descriptor
                 &DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -321,6 +325,7 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -352,6 +357,7 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR:
             &DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -420,6 +426,7 @@ pub(crate) static MANAGED_CONTENT_SPACE_MODULE_STATUS_ENUM_DESCRIPTOR:
     feature: "digitalexperience",
     bases: &[],
     fields: &[],
+    declared_values: <ManagedContentSpaceModuleStatusEnum as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -449,6 +456,7 @@ pub(crate) static SHARED_WITH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

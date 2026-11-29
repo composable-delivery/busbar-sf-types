@@ -384,6 +384,7 @@ pub(crate) static PORTAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Portal"),
         settings_member: None,
     };
@@ -463,6 +464,7 @@ pub(crate) static PORTAL_ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "portals",
         bases: &[],
         fields: &[],
+        declared_values: <PortalRoles as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -533,6 +535,7 @@ pub(crate) static PORTAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "portals",
         bases: &[],
         fields: &[],
+        declared_values: <PortalType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

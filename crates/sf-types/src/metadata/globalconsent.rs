@@ -69,6 +69,7 @@ pub(crate) static EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "globalconsent",
         bases: &[],
         fields: &[],
+        declared_values: <ExtendedAttributeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -147,6 +148,7 @@ pub(crate) static EXTENDED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "globalconsent",
         bases: &[],
         fields: &[],
+        declared_values: <ExtendedFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -214,6 +216,7 @@ pub(crate) static GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "globalconsent",
         bases: &[],
         fields: &[],
+        declared_values: <GlblConsentMgmtConsentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -306,6 +309,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -405,6 +409,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -494,6 +499,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -578,6 +584,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -646,6 +653,7 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

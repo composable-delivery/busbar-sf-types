@@ -65,6 +65,7 @@ pub(crate) static OBJECT_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <ObjectAccessLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -135,6 +136,7 @@ pub(crate) static RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::TypeD
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <RRADJctObjFilterLogic as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -206,6 +208,7 @@ pub(crate) static RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::Ty
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <RRADSourceObjFilterLogic as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -277,6 +280,7 @@ pub(crate) static RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::Ty
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <RRADTargetObjFilterLogic as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -348,6 +352,7 @@ pub(crate) static RRAF_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <RRAFObjectType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -458,6 +463,7 @@ pub(crate) static RRAF_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <RRAFOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -713,6 +719,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -790,6 +797,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR: crate::descript
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <RelatedRecordAccessDefShareTo as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -861,6 +869,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR: crate::descriptor
         feature: "accesspropagation",
         bases: &[],
         fields: &[],
+        declared_values: <RelatedRecordAccessDefStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -936,6 +945,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1010,6 +1020,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

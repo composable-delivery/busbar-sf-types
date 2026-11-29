@@ -123,6 +123,7 @@ pub(crate) static FORECASTING_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ForecastingFilter"),
         settings_member: None,
     };
@@ -269,6 +270,7 @@ pub(crate) static FORECASTING_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ForecastingFilterCondition"),
         settings_member: None,
     };
@@ -365,6 +367,7 @@ pub(crate) static FORECASTING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ForecastingGroup"),
         settings_member: None,
     };
@@ -416,6 +419,7 @@ pub(crate) static FORECASTING_GROUP_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -605,6 +609,7 @@ pub(crate) static FORECASTING_SOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ForecastingSourceDefinition"),
         settings_member: None,
     };
@@ -810,6 +815,7 @@ pub(crate) static FORECASTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ForecastingType"),
         settings_member: None,
     };
@@ -938,6 +944,7 @@ pub(crate) static FORECASTING_TYPE_SOURCE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ForecastingTypeSource"),
         settings_member: None,
     };
@@ -1036,6 +1043,7 @@ pub(crate) static WIN_PROBABILITY_SCORING_SETUP_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1113,6 +1121,7 @@ pub(crate) static WIN_PROBABILITY_SCORING_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "forecasting",
         bases: &[],
         fields: &[],
+        declared_values: <WinProbabilityScoringStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

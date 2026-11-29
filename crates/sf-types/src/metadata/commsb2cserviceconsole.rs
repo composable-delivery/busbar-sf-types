@@ -61,6 +61,7 @@ pub(crate) static COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CommsServiceConsole"),
     };
@@ -195,6 +196,7 @@ pub(crate) static OBJ_INTEG_PROVIDER_DEF_MAPPING_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ObjIntegProviderDefMapping"),
         settings_member: None,
     };

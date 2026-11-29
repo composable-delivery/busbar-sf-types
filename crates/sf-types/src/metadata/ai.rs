@@ -77,6 +77,7 @@ pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AIApplication"),
         settings_member: None,
     };
@@ -215,6 +216,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AIApplicationConfig"),
         settings_member: None,
     };
@@ -295,6 +297,7 @@ pub(crate) static AI_APPLICATION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIApplicationStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -363,6 +366,7 @@ pub(crate) static AI_APPLICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIApplicationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -500,6 +504,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -650,6 +655,7 @@ pub(crate) static AI_FILTER_OPERATION_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIFilterOperation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -744,6 +750,7 @@ pub(crate) static AI_FILTER_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIFilterUnit as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -774,6 +781,7 @@ pub(crate) static AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -887,6 +895,7 @@ pub(crate) static AI_PREDICTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIPredictionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -957,6 +966,7 @@ pub(crate) static AI_SCORING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIScoringMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1062,6 +1072,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AIScoringModelDefVersion"),
         settings_member: None,
     };
@@ -1139,6 +1150,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_MODE_DESCRIPTOR: crate::descripto
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIScoringModelDefVersionMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1222,6 +1234,7 @@ pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AIScoringModelDefinition"),
         settings_member: None,
     };
@@ -1323,6 +1336,7 @@ pub(crate) static AI_SCORING_MODEL_VERSION_STATUS_DESCRIPTOR: crate::descriptor:
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIScoringModelVersionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1371,6 +1385,7 @@ pub(crate) static AI_SCORING_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1673,6 +1688,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AIUsecaseDefinition"),
         settings_member: None,
     };
@@ -1826,6 +1842,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1933,6 +1950,7 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2031,6 +2049,7 @@ pub(crate) static AI_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2145,6 +2164,7 @@ pub(crate) static AI_WORKSHEET_COLUMN_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIWorksheetColumnType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2310,6 +2330,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Long),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2390,6 +2411,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_CATEGORY_DESCRIPTOR: crate::descriptor::
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIWorksheetTemplateCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2450,6 +2472,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2518,6 +2541,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_SOURCE_DESCRIPTOR: crate::descriptor::Ty
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AIWorksheetTemplateSource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2586,6 +2610,7 @@ pub(crate) static AGENT_BILLING_MODE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AgentBillingMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2669,6 +2694,7 @@ pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2822,6 +2848,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AiAgentDefinition"),
         settings_member: None,
     };
@@ -2878,6 +2905,7 @@ pub(crate) static AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3046,6 +3074,7 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3524,6 +3553,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AiAgentDefinitionVersion"),
         settings_member: None,
     };
@@ -3595,6 +3625,7 @@ pub(crate) static AI_AGENT_RECORD_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::Ty
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AiAgentRecordAccessLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3682,6 +3713,7 @@ pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AiAuthoringBundle"),
         settings_member: None,
     };
@@ -3748,6 +3780,7 @@ pub(crate) static AI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3803,6 +3836,7 @@ pub(crate) static AI_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3856,6 +3890,7 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3925,6 +3960,7 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3986,6 +4022,7 @@ pub(crate) static AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4103,6 +4140,7 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AiEvaluationDefinition"),
         settings_member: None,
     };
@@ -4179,6 +4217,7 @@ pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4241,6 +4280,7 @@ pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4296,6 +4336,7 @@ pub(crate) static AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4355,6 +4396,7 @@ pub(crate) static AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4442,6 +4484,7 @@ pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4541,6 +4584,7 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4896,6 +4940,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4967,6 +5012,7 @@ pub(crate) static AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5088,6 +5134,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AiResponseFormat"),
         settings_member: None,
     };
@@ -5148,6 +5195,7 @@ pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5228,6 +5276,7 @@ pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5339,6 +5388,7 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AiSurface"),
         settings_member: None,
     };
@@ -5416,6 +5466,7 @@ pub(crate) static AI_SURFACE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5476,6 +5527,7 @@ pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5526,6 +5578,7 @@ pub(crate) static AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5584,6 +5637,7 @@ pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5635,6 +5689,7 @@ pub(crate) static AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5704,6 +5759,7 @@ pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5782,6 +5838,7 @@ pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5829,6 +5886,7 @@ pub(crate) static AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5946,6 +6004,7 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AiTestingDefinition"),
         settings_member: None,
     };
@@ -6026,6 +6085,7 @@ pub(crate) static API_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <ApiSource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6100,6 +6160,7 @@ pub(crate) static ATTRIBUTE_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AttributeMappingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6175,6 +6236,7 @@ pub(crate) static ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AttributeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6245,6 +6307,7 @@ pub(crate) static AVATAR_REPLICA_KEY_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <AvatarReplicaKeyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6313,6 +6376,7 @@ pub(crate) static BATCH_INPUT_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <BatchInputSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6381,6 +6445,7 @@ pub(crate) static BOT_STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <BotStatusCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6470,6 +6535,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6504,6 +6570,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6548,6 +6615,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6616,6 +6684,7 @@ pub(crate) static CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <ConstraintOptIOType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6681,6 +6750,7 @@ pub(crate) static CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <ConstraintOptSolverType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6749,6 +6819,7 @@ pub(crate) static CREATOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <CreatorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6816,6 +6887,7 @@ pub(crate) static EXPRESSION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <ExpressionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6886,6 +6958,7 @@ pub(crate) static EXTRACTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <ExtractorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6964,6 +7037,7 @@ pub(crate) static FEATURE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <FeatureInputType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7034,6 +7108,7 @@ pub(crate) static GEN_AI_AGENT_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <GenAiAgentVariableType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7231,6 +7306,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("GenAiFunction"),
         settings_member: None,
     };
@@ -7388,6 +7464,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7468,6 +7545,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7552,6 +7630,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7864,6 +7943,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("GenAiPlannerBundle"),
         settings_member: None,
     };
@@ -7937,6 +8017,7 @@ pub(crate) static GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7992,6 +8073,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8062,6 +8144,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8148,6 +8231,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8354,6 +8438,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("GenAiPlugin"),
         settings_member: None,
     };
@@ -8388,6 +8473,7 @@ pub(crate) static GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8463,6 +8549,7 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8620,6 +8707,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MLDataDefinition"),
         settings_member: None,
     };
@@ -8708,6 +8796,7 @@ pub(crate) static ML_DATA_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MLDataDefinitionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -8794,6 +8883,7 @@ pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8912,6 +9002,7 @@ pub(crate) static ML_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MLFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9107,6 +9198,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9289,6 +9381,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MLPredictionDefinition"),
         settings_member: None,
     };
@@ -9366,6 +9459,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_STATUS_DESCRIPTOR: crate::descriptor:
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MLPredictionDefinitionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9520,6 +9614,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MLRecommendationDefinition"),
         settings_member: None,
     };
@@ -9597,6 +9692,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_STATUS_DESCRIPTOR:
     feature: "ai",
     bases: &[],
     fields: &[],
+    declared_values: <MLRecommendationDefinitionStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -9671,6 +9767,7 @@ pub(crate) static ML_RELATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MLRelationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9765,6 +9862,7 @@ pub(crate) static MAPPED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MappedFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9854,6 +9952,7 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("McpServerDefinition"),
         settings_member: None,
     };
@@ -9934,6 +10033,7 @@ pub(crate) static MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10008,6 +10108,7 @@ pub(crate) static MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10063,6 +10164,7 @@ pub(crate) static MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10232,6 +10334,7 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10323,6 +10426,7 @@ pub(crate) static ML_INFERENCE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MlInferenceFormat as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10462,6 +10566,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10570,6 +10675,7 @@ pub(crate) static ML_MODEL_CONNECTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MlModelConnectorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10648,6 +10754,7 @@ pub(crate) static ML_MODEL_DEPLOY_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MlModelDeployStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10760,6 +10867,7 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10827,6 +10935,7 @@ pub(crate) static ML_MODEL_ENDPOINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <MlModelEndpointType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10882,6 +10991,7 @@ pub(crate) static ML_MODEL_OUTPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10956,6 +11066,7 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11075,6 +11186,7 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11145,6 +11257,7 @@ pub(crate) static OUTBOUND_ROUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <OutboundRouteType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11212,6 +11325,7 @@ pub(crate) static PLANNER_ATTR_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PlannerAttrMappingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11367,6 +11481,7 @@ pub(crate) static PLANNER_FUNCTION_INVOCABLE_TARGET_TYPE_DESCRIPTOR:
     feature: "ai",
     bases: &[],
     fields: &[],
+    declared_values: <PlannerFunctionInvocableTargetType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -11466,6 +11581,7 @@ pub(crate) static PLANNER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PlannerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11533,6 +11649,7 @@ pub(crate) static PLUGIN_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PluginType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11611,6 +11728,7 @@ pub(crate) static PREDICTION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PredictionPlatform as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11667,6 +11785,7 @@ pub(crate) static PROMPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Prompt"),
         settings_member: None,
     };
@@ -11771,6 +11890,7 @@ pub(crate) static PROMPT_DISPLAY_POSITION_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptDisplayPosition as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11842,6 +11962,7 @@ pub(crate) static PROMPT_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptDisplayType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11952,6 +12073,7 @@ pub(crate) static PROMPT_ELEMENT_RELATIVE_POSITION_DESCRIPTOR: crate::descriptor
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptElementRelativePosition as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12020,6 +12142,7 @@ pub(crate) static PROMPT_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptExperience as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12093,6 +12216,7 @@ pub(crate) static PROMPT_IMAGE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptImageLocation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12167,6 +12291,7 @@ pub(crate) static PROMPT_THEME_COLOR_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptThemeColor as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12234,6 +12359,7 @@ pub(crate) static PROMPT_THEME_SATURATION_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptThemeSaturation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12302,6 +12428,7 @@ pub(crate) static PROMPT_USER_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptUserAccess as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12369,6 +12496,7 @@ pub(crate) static PROMPT_USER_PROFILE_ACCESS_DESCRIPTOR: crate::descriptor::Type
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <PromptUserProfileAccess as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -13054,6 +13182,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -13121,6 +13250,7 @@ pub(crate) static RCMD_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <RcmdSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -13199,6 +13329,7 @@ pub(crate) static RESPONSE_FORMAT_INVOCABLE_ACTION_TYPE_DESCRIPTOR:
     feature: "ai",
     bases: &[],
     fields: &[],
+    declared_values: <ResponseFormatInvocableActionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -13314,6 +13445,7 @@ pub(crate) static SURFACE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <SurfaceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -13381,6 +13513,7 @@ pub(crate) static UPDATE_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "ai",
         bases: &[],
         fields: &[],
+        declared_values: <UpdateMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -85,6 +85,7 @@ pub(crate) static APEX_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApexClass"),
         settings_member: None,
     };
@@ -166,6 +167,7 @@ pub(crate) static APEX_CODE_UNIT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "apex",
         bases: &[],
         fields: &[],
+        declared_values: <ApexCodeUnitStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -272,6 +274,7 @@ pub(crate) static APEX_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApexComponent"),
         settings_member: None,
     };
@@ -326,6 +329,7 @@ pub(crate) static APEX_EMAIL_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -372,6 +376,7 @@ pub(crate) static APEX_EMAIL_NOTIFICATIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApexEmailNotifications"),
         settings_member: None,
     };
@@ -469,6 +474,7 @@ pub(crate) static APEX_LOG_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "apex",
         bases: &[],
         fields: &[],
+        declared_values: <ApexLogLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -601,6 +607,7 @@ pub(crate) static APEX_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApexPage"),
         settings_member: None,
     };
@@ -657,6 +664,7 @@ pub(crate) static APEX_TEST_SUITE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApexTestSuite"),
         settings_member: None,
     };
@@ -748,6 +756,7 @@ pub(crate) static APEX_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApexTrigger"),
         settings_member: None,
     };
@@ -930,6 +939,7 @@ pub(crate) static DEBUG_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DebugLevel"),
         settings_member: None,
     };
@@ -1016,6 +1026,7 @@ pub(crate) static LOG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "apex",
         bases: &[],
         fields: &[],
+        declared_values: <LogType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1086,6 +1097,7 @@ pub(crate) static S_CONTROL_CONTENT_SOURCE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "apex",
         bases: &[],
         fields: &[],
+        declared_values: <SControlContentSource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1217,6 +1229,7 @@ pub(crate) static SCONTROL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Scontrol"),
         settings_member: None,
     };
@@ -1310,6 +1323,7 @@ pub(crate) static STATIC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("StaticResource"),
         settings_member: None,
     };
@@ -1388,6 +1402,7 @@ pub(crate) static STATIC_RESOURCE_CACHE_CONTROL_DESCRIPTOR: crate::descriptor::T
         feature: "apex",
         bases: &[],
         fields: &[],
+        declared_values: <StaticResourceCacheControl as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

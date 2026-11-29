@@ -45,6 +45,7 @@ pub(crate) static INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InventoryReplenishment"),
     };

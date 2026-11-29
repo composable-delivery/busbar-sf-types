@@ -62,6 +62,7 @@ pub(crate) static CAPACITY_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        declared_values: <CapacityModel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -160,6 +161,7 @@ pub(crate) static SERVICE_AI_SETUP_DEF_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        declared_values: <ServiceAISetupDefStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -243,6 +245,7 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ServiceAISetupDefinition"),
         settings_member: None,
     };
@@ -348,6 +351,7 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ServiceAISetupField"),
         settings_member: None,
     };
@@ -445,6 +449,7 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        declared_values: <ServiceAISetupFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -740,6 +745,7 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ServiceChannel"),
         settings_member: None,
     };
@@ -787,6 +793,7 @@ pub(crate) static SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -816,6 +823,7 @@ pub(crate) static SERVICE_CHANNEL_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -858,6 +866,7 @@ pub(crate) static SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -915,6 +924,7 @@ pub(crate) static SERVICE_PRESENCE_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ServicePresenceStatus"),
         settings_member: None,
     };
@@ -992,6 +1002,7 @@ pub(crate) static STATUS_FIELD_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "servicecatalog",
         bases: &[],
         fields: &[],
+        declared_values: <StatusFieldMappingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

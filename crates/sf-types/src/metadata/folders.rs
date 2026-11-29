@@ -94,6 +94,7 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -191,6 +192,7 @@ pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Group"),
         settings_member: None,
     };
@@ -288,6 +290,7 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PublicKeyCertificate"),
         settings_member: None,
     };
@@ -403,6 +406,7 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PublicKeyCertificateSet"),
         settings_member: None,
     };
@@ -438,6 +442,7 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_KEY_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -506,6 +511,7 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "folders",
         bases: &[],
         fields: &[],
+        declared_values: <PublicKeyCertificateSetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -710,6 +710,7 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Flow"),
         settings_member: None,
     };
@@ -783,6 +784,7 @@ pub(crate) static FLOW_ACCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowAccessType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1137,6 +1139,7 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1193,6 +1196,7 @@ pub(crate) static FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1250,6 +1254,7 @@ pub(crate) static FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1307,6 +1312,7 @@ pub(crate) static FLOW_ACTION_CALL_PATH_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1375,6 +1381,7 @@ pub(crate) static FLOW_ACTION_CALL_TIMEOUT_PATH_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowActionCallTimeoutPath as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1549,6 +1556,7 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1604,6 +1612,7 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1657,6 +1666,7 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1794,6 +1804,7 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1870,6 +1881,7 @@ pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1984,6 +1996,7 @@ pub(crate) static FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowAssignmentOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2041,6 +2054,7 @@ pub(crate) static FLOW_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2108,6 +2122,7 @@ pub(crate) static FLOW_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowAttributeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2138,6 +2153,7 @@ pub(crate) static FLOW_BASE_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2218,6 +2234,7 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2309,6 +2326,7 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2381,6 +2399,7 @@ pub(crate) static FLOW_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FlowCategory"),
         settings_member: None,
     };
@@ -2415,6 +2434,7 @@ pub(crate) static FLOW_CATEGORY_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2532,6 +2552,7 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2612,6 +2633,7 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2723,6 +2745,7 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2903,6 +2926,7 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2996,6 +3020,7 @@ pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3064,6 +3089,7 @@ pub(crate) static FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3315,6 +3341,7 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3392,6 +3419,7 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowCollectionProcessorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3460,6 +3488,7 @@ pub(crate) static FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3691,6 +3720,7 @@ pub(crate) static FLOW_COMPARISON_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowComparisonOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3778,6 +3808,7 @@ pub(crate) static FLOW_COMPLEX_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowComplexValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3925,6 +3956,7 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3986,6 +4018,7 @@ pub(crate) static FLOW_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4066,6 +4099,7 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4202,6 +4236,7 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4273,6 +4308,7 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4317,6 +4353,7 @@ pub(crate) static FLOW_CUSTOM_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4435,6 +4472,7 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4559,6 +4597,7 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4726,6 +4765,7 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4819,6 +4859,7 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FlowDefinition"),
         settings_member: None,
     };
@@ -5054,6 +5095,7 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5115,6 +5157,7 @@ pub(crate) static FLOW_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5444,6 +5487,7 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5617,6 +5661,7 @@ pub(crate) static FLOW_ELEMENT_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowElementSubtype as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5731,6 +5776,7 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5801,6 +5847,7 @@ pub(crate) static FLOW_ENTRY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowEntryType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5871,6 +5918,7 @@ pub(crate) static FLOW_ENVIRONMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowEnvironment as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5927,6 +5975,7 @@ pub(crate) static FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5984,6 +6033,7 @@ pub(crate) static FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6142,6 +6192,7 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6187,6 +6238,7 @@ pub(crate) static FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6425,6 +6477,7 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6492,6 +6545,7 @@ pub(crate) static FLOW_EXPERIMENT_FALLBACK_MODE_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowExperimentFallbackMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6582,6 +6636,7 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6681,6 +6736,7 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6709,6 +6765,7 @@ pub(crate) static FLOW_ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6823,6 +6880,7 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6901,6 +6959,7 @@ pub(crate) static FLOW_INPUT_CONFIGURATOR_MODE_DESCRIPTOR: crate::descriptor::Ty
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowInputConfiguratorMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6958,6 +7017,7 @@ pub(crate) static FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7002,6 +7062,7 @@ pub(crate) static FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7193,6 +7254,7 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7236,6 +7298,7 @@ pub(crate) static FLOW_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7350,6 +7413,7 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7520,6 +7584,7 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7584,6 +7649,7 @@ pub(crate) static FLOW_NODE_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowNodeGroupType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7666,6 +7732,7 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7896,6 +7963,7 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7953,6 +8021,7 @@ pub(crate) static FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8295,6 +8364,7 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8487,6 +8557,7 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8559,6 +8630,7 @@ pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8673,6 +8745,7 @@ pub(crate) static FLOW_RECORD_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowRecordFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -8989,6 +9062,7 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9114,6 +9188,7 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9317,6 +9392,7 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9384,6 +9460,7 @@ pub(crate) static FLOW_REENTRY_MODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowReentryMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9451,6 +9528,7 @@ pub(crate) static FLOW_REGION_CONTAINER_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowRegionContainerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9626,6 +9704,7 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9772,6 +9851,7 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9839,6 +9919,7 @@ pub(crate) static FLOW_RUN_AS_USER_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowRunAsUser as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9917,6 +9998,7 @@ pub(crate) static FLOW_RUN_IN_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowRunInMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10041,6 +10123,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10212,6 +10295,7 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10288,6 +10372,7 @@ pub(crate) static FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowScheduledPathOffsetUnit as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10356,6 +10441,7 @@ pub(crate) static FLOW_SCHEDULED_PATH_TIME_SOURCE_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowScheduledPathTimeSource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10424,6 +10510,7 @@ pub(crate) static FLOW_SCHEDULED_PATH_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowScheduledPathType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10802,6 +10889,7 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10943,6 +11031,7 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10999,6 +11088,7 @@ pub(crate) static FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11432,6 +11522,7 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11488,6 +11579,7 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11556,6 +11648,7 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUTS_REVISITED_DESCRIPTOR: crate::descript
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowScreenFieldInputsRevisited as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11613,6 +11706,7 @@ pub(crate) static FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11672,6 +11766,7 @@ pub(crate) static FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11807,6 +11902,7 @@ pub(crate) static FLOW_SCREEN_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowScreenFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11890,6 +11986,7 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11957,6 +12054,7 @@ pub(crate) static FLOW_SCREEN_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12025,6 +12123,7 @@ pub(crate) static FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12093,6 +12192,7 @@ pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12179,6 +12279,7 @@ pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12354,6 +12455,7 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12443,6 +12545,7 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12916,6 +13019,7 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12972,6 +13076,7 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -13049,6 +13154,7 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowStageStepAssigneeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -13104,6 +13210,7 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTO
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -13157,6 +13264,7 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPT
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -13212,6 +13320,7 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -13265,6 +13374,7 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -13320,6 +13430,7 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -13373,6 +13484,7 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -13430,6 +13542,7 @@ pub(crate) static FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -13485,6 +13598,7 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -13542,6 +13656,7 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14285,6 +14400,7 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14379,6 +14495,7 @@ pub(crate) static FLOW_START_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowStartFrequency as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -14435,6 +14552,7 @@ pub(crate) static FLOW_START_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14561,6 +14679,7 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14735,6 +14854,7 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14791,6 +14911,7 @@ pub(crate) static FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -14852,6 +14973,7 @@ pub(crate) static FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15063,6 +15185,7 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FlowTest"),
         settings_member: None,
     };
@@ -15116,6 +15239,7 @@ pub(crate) static FLOW_TEST_ASSERTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15174,6 +15298,7 @@ pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15232,6 +15357,7 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15300,6 +15426,7 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowTestDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -15329,6 +15456,7 @@ pub(crate) static FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15358,6 +15486,7 @@ pub(crate) static FLOW_TEST_FLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15402,6 +15531,7 @@ pub(crate) static FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15457,6 +15587,7 @@ pub(crate) static FLOW_TEST_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15539,6 +15670,7 @@ pub(crate) static FLOW_TEST_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowTestParameterType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -15625,6 +15757,7 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15789,6 +15922,7 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -15857,6 +15991,7 @@ pub(crate) static FLOW_TEST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowTestType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -15942,6 +16077,7 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -16013,6 +16149,7 @@ pub(crate) static FLOW_TRANSACTION_MODEL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowTransactionModel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -16249,6 +16386,7 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -16339,6 +16477,7 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -16493,6 +16632,7 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -16548,6 +16688,7 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -16635,6 +16776,7 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_TYPE_DESCRIPTOR: crate::descriptor
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowTransformValueActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -16800,6 +16942,7 @@ pub(crate) static FLOW_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowTriggerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -16919,6 +17062,7 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FlowValueMap"),
         settings_member: None,
     };
@@ -17001,6 +17145,7 @@ pub(crate) static FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowValueMapDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17072,6 +17217,7 @@ pub(crate) static FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowValueMapDefaultStrategy as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17116,6 +17262,7 @@ pub(crate) static FLOW_VALUE_MAP_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -17180,6 +17327,7 @@ pub(crate) static FLOW_VALUE_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowValueMappingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17349,6 +17497,7 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -17426,6 +17575,7 @@ pub(crate) static FLOW_VERSION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowVersionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17486,6 +17636,7 @@ pub(crate) static FLOW_VISIBILITY_RULE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -17667,6 +17818,7 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -18010,6 +18162,7 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -18066,6 +18219,7 @@ pub(crate) static FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -18123,6 +18277,7 @@ pub(crate) static FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -18202,6 +18357,7 @@ pub(crate) static FLOW_WAIT_INTERACTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <FlowWaitInteractionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -18270,6 +18426,7 @@ pub(crate) static ITERATION_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <IterationOrder as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -18389,6 +18546,7 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProcessFlowMigration"),
         settings_member: None,
     };
@@ -18473,6 +18631,7 @@ pub(crate) static RECORD_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
+        declared_values: <RecordTriggerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

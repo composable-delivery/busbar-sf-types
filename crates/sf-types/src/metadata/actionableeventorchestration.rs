@@ -45,6 +45,7 @@ pub(crate) static ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AssociationEngine"),
     };
@@ -124,6 +125,7 @@ pub(crate) static ASSOCIATION_EVENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        declared_values: <AssociationEventType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -195,6 +197,7 @@ pub(crate) static ASSOCIATION_STATUS_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        declared_values: <AssociationStatusType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -260,6 +263,7 @@ pub(crate) static ASSOCIATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        declared_values: <AssociationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -310,6 +314,7 @@ pub(crate) static BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("BranchManagement"),
     };
@@ -436,6 +441,7 @@ pub(crate) static DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DocumentType"),
         settings_member: None,
     };
@@ -509,6 +515,7 @@ pub(crate) static ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Icon"),
         settings_member: None,
     };
@@ -605,6 +612,7 @@ pub(crate) static ICON_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        declared_values: <IconUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -655,6 +663,7 @@ pub(crate) static INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesContext"),
     };
@@ -717,6 +726,7 @@ pub(crate) static INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesEventOrch"),
     };
@@ -775,6 +785,7 @@ pub(crate) static INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IndustriesMfgSampleManagement"),
 };
@@ -837,6 +848,7 @@ pub(crate) static INTEREST_TAGGING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InterestTagging"),
     };
@@ -932,6 +944,7 @@ pub(crate) static PARTICIPANT_ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ParticipantRole"),
         settings_member: None,
     };
@@ -1008,6 +1021,7 @@ pub(crate) static PARTICIPANT_ROLE_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::T
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
+        declared_values: <ParticipantRoleAccessLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1170,6 +1184,7 @@ pub(crate) static RELATED_RECORD_ASSOC_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RelatedRecordAssocCriteria"),
         settings_member: None,
     };
@@ -1220,6 +1235,7 @@ pub(crate) static RELATIONSHIP_GRAPH_DEF_VERSION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1299,6 +1315,7 @@ pub(crate) static RELATIONSHIP_GRAPH_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RelationshipGraphDefinition"),
         settings_member: None,
     };
@@ -1389,6 +1406,7 @@ pub(crate) static TIMELINE_OBJECT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TimelineObjectDefinition"),
         settings_member: None,
     };

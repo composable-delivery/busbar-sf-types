@@ -59,6 +59,7 @@ pub(crate) static APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -126,6 +127,7 @@ pub(crate) static CONNECTED_APP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "platformevents",
         bases: &[],
         fields: &[],
+        declared_values: <ConnectedAppType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -195,6 +197,7 @@ pub(crate) static NOTIFICATION_CHANNELS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -241,6 +244,7 @@ pub(crate) static NOTIFICATION_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("NotificationTypeConfig"),
         settings_member: None,
     };
@@ -306,6 +310,7 @@ pub(crate) static NOTIFICATION_TYPE_SETTINGS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -380,6 +385,7 @@ pub(crate) static NTFCN_CHANNEL_ACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -462,6 +468,7 @@ pub(crate) static NTFCN_CHANNEL_CONT_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -555,6 +562,7 @@ pub(crate) static NTFCN_CHANNEL_DEF_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -644,6 +652,7 @@ pub(crate) static NTFCN_CHANNEL_REC_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -707,6 +716,7 @@ pub(crate) static NTFCN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -780,6 +790,7 @@ pub(crate) static NTFCN_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -955,6 +966,7 @@ pub(crate) static NTFCN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("NtfcnDefinition"),
         settings_member: None,
     };
@@ -1043,6 +1055,7 @@ pub(crate) static PLATFORM_CACHE_PARTITION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PlatformCachePartition"),
         settings_member: None,
     };
@@ -1118,6 +1131,7 @@ pub(crate) static PLATFORM_CACHE_PARTITION_TYPE_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1186,6 +1200,7 @@ pub(crate) static PLATFORM_CACHE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "platformevents",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformCacheType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1294,6 +1309,7 @@ pub(crate) static PLATFORM_EVENT_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1427,6 +1443,7 @@ pub(crate) static PLATFORM_EVENT_SUBSCRIBER_CONFIG_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PlatformEventSubscriberConfig"),
         settings_member: None,
     };
@@ -1501,6 +1518,7 @@ pub(crate) static PLATFORM_EVENTS_MIGRATION_STATUS_DESCRIPTOR: crate::descriptor
         feature: "platformevents",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformEventsMigrationStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

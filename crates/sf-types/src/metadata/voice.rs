@@ -62,6 +62,7 @@ pub(crate) static ASSIGNMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "voice",
         bases: &[],
         fields: &[],
+        declared_values: <AssignmentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -129,6 +130,7 @@ pub(crate) static REFERENCE_WORKFLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "voice",
         bases: &[],
         fields: &[],
+        declared_values: <ReferenceWorkflowType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -197,6 +199,7 @@ pub(crate) static UPLOAD_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "voice",
         bases: &[],
         fields: &[],
+        declared_values: <UploadStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -320,6 +323,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -467,6 +471,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -545,6 +550,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -690,6 +696,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -757,6 +764,7 @@ pub(crate) static VOICE_WORKFLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -888,6 +896,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

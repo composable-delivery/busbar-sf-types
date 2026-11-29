@@ -55,6 +55,7 @@ pub(crate) static INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IndustriesConnectedService"),
 };
@@ -167,6 +168,7 @@ pub(crate) static TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
+        declared_values: <TelActnDefStepAttrDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -326,6 +328,7 @@ pub(crate) static TELEMETRY_ACTION_DEF_STEP_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TelemetryActionDefStep"),
         settings_member: None,
     };
@@ -446,6 +449,7 @@ pub(crate) static TELEMETRY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TelemetryActionDefinition"),
         settings_member: None,
     };
@@ -649,6 +653,7 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_ATTR_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TelemetryActnDefStepAttr"),
         settings_member: None,
     };
@@ -723,6 +728,7 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR: crate::descripto
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
+        declared_values: <TelemetryActnDefStepAttrType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -791,6 +797,7 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_OP_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
+        declared_values: <TelemetryActnDefStepOpType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -890,6 +897,7 @@ pub(crate) static TELEMETRY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TelemetryDefinition"),
         settings_member: None,
     };
@@ -1023,6 +1031,7 @@ pub(crate) static TELEMETRY_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TelemetryDefinitionVersion"),
         settings_member: None,
     };

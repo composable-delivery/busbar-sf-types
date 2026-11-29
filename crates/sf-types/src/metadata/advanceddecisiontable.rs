@@ -121,6 +121,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -175,6 +176,7 @@ pub(crate) static BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -291,6 +293,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -468,6 +471,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BatchProcessJobDefinition"),
         settings_member: None,
     };
@@ -559,6 +563,7 @@ pub(crate) static DT_PARAMETER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DTParameterDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -633,6 +638,7 @@ pub(crate) static DT_ROW_LEVEL_OVERRIDE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DTRowLevelOverrideType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -748,6 +754,7 @@ pub(crate) static DT_SOURCE_CRITERIA_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DTSourceCriteriaOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -826,6 +833,7 @@ pub(crate) static DT_SOURCE_CRITERIA_VALUE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DTSourceCriteriaValueType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -897,6 +905,7 @@ pub(crate) static DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DataSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -964,6 +973,7 @@ pub(crate) static DECISION_MATRIX_COLUMN_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionMatrixColumnType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1055,6 +1065,7 @@ pub(crate) static DECISION_MATRIX_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionMatrixDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1133,6 +1144,7 @@ pub(crate) static DECISION_MATRIX_DEF_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionMatrixDefStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1263,6 +1275,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DecisionMatrixDefinition"),
         settings_member: None,
     };
@@ -1427,6 +1440,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DecisionMatrixDefinitionVersion"),
         settings_member: None,
     };
@@ -1530,6 +1544,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1598,6 +1613,7 @@ pub(crate) static DECISION_MATRIX_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionMatrixType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2086,6 +2102,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DecisionTable"),
         settings_member: None,
     };
@@ -2168,6 +2185,7 @@ pub(crate) static DECISION_TABLE_COLLECT_OPERATOR_DESCRIPTOR: crate::descriptor:
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableCollectOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2239,6 +2257,7 @@ pub(crate) static DECISION_TABLE_CONDITION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableConditionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2318,6 +2337,7 @@ pub(crate) static DECISION_TABLE_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2436,6 +2456,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DecisionTableDatasetLink"),
         settings_member: None,
     };
@@ -2513,6 +2534,7 @@ pub(crate) static DECISION_TABLE_DOWNLOAD_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableDownloadStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2590,6 +2612,7 @@ pub(crate) static DECISION_TABLE_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableExecutionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2751,6 +2774,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2842,6 +2866,7 @@ pub(crate) static DECISION_TABLE_HIT_POLICY_DESCRIPTOR: crate::descriptor::TypeD
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableHitPolicy as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2957,6 +2982,7 @@ pub(crate) static DECISION_TABLE_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3165,6 +3191,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3236,6 +3263,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableParameterType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3319,6 +3347,7 @@ pub(crate) static DECISION_TABLE_REFRESH_STATUS_DESCRIPTOR: crate::descriptor::T
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableRefreshStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3402,6 +3431,7 @@ pub(crate) static DECISION_TABLE_SORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableSortType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3477,6 +3507,7 @@ pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3552,6 +3583,7 @@ pub(crate) static DECISION_TABLE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3639,6 +3671,7 @@ pub(crate) static DECISION_TABLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3717,6 +3750,7 @@ pub(crate) static DECISION_TABLE_UPLOAD_STATUS_DESCRIPTOR: crate::descriptor::Ty
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <DecisionTableUploadStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3772,6 +3806,7 @@ pub(crate) static DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4006,6 +4041,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
             ),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("ExpressionSetDefinition"),
     settings_member: None,
 };
@@ -4080,6 +4116,7 @@ pub(crate) static EXPS_SET_EXECUTION_MODE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetExecutionMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4148,6 +4185,7 @@ pub(crate) static EXPS_SET_EXECUTION_SCALE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetExecutionScale as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4219,6 +4257,7 @@ pub(crate) static EXPS_SET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4361,6 +4400,7 @@ pub(crate) static EXPS_SET_USAGE_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetUsageSubtype as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4429,6 +4469,7 @@ pub(crate) static RESOURCE_INITIALIZATION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "advanceddecisiontable",
         bases: &[],
         fields: &[],
+        declared_values: <ResourceInitializationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -65,6 +65,7 @@ pub(crate) static CHANNEL_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        declared_values: <ChannelSource as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -139,6 +140,7 @@ pub(crate) static COMPONENT_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        declared_values: <ComponentName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -209,6 +211,7 @@ pub(crate) static PINNED_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        declared_values: <PinnedAction as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -304,6 +307,7 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -478,6 +482,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecordActionDeployment"),
         settings_member: None,
     };
@@ -544,6 +549,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -592,6 +598,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -693,6 +700,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -767,6 +775,7 @@ pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -854,6 +863,7 @@ pub(crate) static RECORD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "recordactions",
         bases: &[],
         fields: &[],
+        declared_values: <RecordActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

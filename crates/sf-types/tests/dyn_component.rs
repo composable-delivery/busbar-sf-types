@@ -128,6 +128,81 @@ fn an_unknown_element_is_ignored_by_parse_component_and_reported_by_the_strict_o
     }
 }
 
+/// The paths and enum names of an undeclared-values refusal.
+fn undeclared_values(error: ParseComponentError) -> Vec<(String, &'static str)> {
+    match error {
+        ParseComponentError::UndeclaredValues(values) => values
+            .iter()
+            .map(|value| (value.path().to_owned(), value.enum_type().rust_name()))
+            .collect(),
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn an_undeclared_enum_value_is_kept_by_parse_component_and_refused_by_the_strict_one() {
+    let xml = apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>");
+    parse_component("ApexClass", &xml).expect("an undeclared value is kept");
+    assert_eq!(
+        undeclared_values(error(parse_component_strict("ApexClass", &xml))),
+        [("ApexClass/status".to_owned(), "ApexCodeUnitStatus")]
+    );
+}
+
+#[test]
+fn the_strict_parser_reports_undeclared_elements_before_undeclared_values() {
+    let xml = apex_class("\n    <notAField>x</notAField>")
+        .replace("<status>Active</status>", "<status>Sleeping</status>");
+    match error(parse_component_strict("ApexClass", &xml)) {
+        ParseComponentError::Undeclared(elements) => {
+            let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
+            assert_eq!(paths, ["ApexClass/notAField"]);
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+/// An optional enum element that is empty is `None` to both parsers, and no value.
+#[test]
+fn the_strict_parser_parses_an_empty_optional_enum_element() {
+    let xml = apex_class("").replace("<status>Active</status>", "<status></status>");
+    let component = parse_component_strict("ApexClass", &xml).expect("an empty status is absent");
+    let class = component
+        .as_any()
+        .downcast_ref::<ApexClass>()
+        .expect("an ApexClass");
+    assert_eq!(class.status, None);
+}
+
+#[test]
+fn the_undeclared_values_message_lists_ten_paths_and_holds_no_text() {
+    let report = |count: usize| {
+        format!(
+            "<Report><columns>{}<field>X</field></columns><format>s3cret</format></Report>",
+            "<aggregateTypes>s3cret</aggregateTypes>".repeat(count)
+        )
+    };
+    let refusal = |count: usize| error(parse_component_strict("Report", &report(count)));
+
+    let one = refusal(0);
+    assert_eq!(
+        one.to_string(),
+        "the document holds enum values the type does not declare, in: Report/format"
+    );
+    assert!(std::error::Error::source(&one).is_none());
+    assert!(!format!("{one:?}").contains("s3cret"), "{one:?}");
+
+    let ten = refusal(9).to_string();
+    assert!(ten.ends_with("Report/columns/aggregateTypes, Report/format"));
+    assert!(!ten.contains("more"), "{ten}");
+
+    let twelve = refusal(11).to_string();
+    assert_eq!(twelve.matches("Report/columns/aggregateTypes").count(), 10);
+    assert!(!twelve.contains("Report/format"), "{twelve}");
+    assert!(twelve.ends_with(" and 2 more"), "{twelve}");
+    assert!(!twelve.contains("s3cret"), "{twelve}");
+}
+
 #[test]
 fn the_strict_parser_parses_a_document_that_declares_only_known_elements() {
     let component = parse_component_strict("ApexClass", &apex_class("")).expect("a valid document");

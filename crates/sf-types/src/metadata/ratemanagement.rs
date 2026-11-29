@@ -114,6 +114,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -227,6 +228,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProcedurePlanDefinition"),
         settings_member: None,
     };
@@ -394,6 +396,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -646,6 +649,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -773,6 +777,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

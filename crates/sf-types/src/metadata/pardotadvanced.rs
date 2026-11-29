@@ -113,6 +113,7 @@ pub(crate) static MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

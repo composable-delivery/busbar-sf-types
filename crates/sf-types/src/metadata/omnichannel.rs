@@ -38,6 +38,7 @@ pub(crate) static PRESENCE_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -67,6 +68,7 @@ pub(crate) static PRESENCE_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -96,6 +98,7 @@ pub(crate) static PRESENCE_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -142,6 +145,7 @@ pub(crate) static PRESENCE_DECLINE_REASON_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PresenceDeclineReason"),
         settings_member: None,
     };
@@ -443,6 +447,7 @@ pub(crate) static PRESENCE_USER_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PresenceUserConfig"),
         settings_member: None,
     };
@@ -535,6 +540,7 @@ pub(crate) static SKILL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Skill"),
         settings_member: None,
     };
@@ -584,6 +590,7 @@ pub(crate) static SKILL_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -612,6 +619,7 @@ pub(crate) static SKILL_PROFILE_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -658,6 +666,7 @@ pub(crate) static SKILL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SkillType"),
         settings_member: None,
     };
@@ -692,6 +701,7 @@ pub(crate) static SKILL_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

@@ -62,6 +62,7 @@ pub(crate) static API_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "packaging",
         bases: &[],
         fields: &[],
+        declared_values: <APIAccessLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -105,6 +106,7 @@ pub(crate) static ATTRIBUTES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -243,6 +245,7 @@ pub(crate) static INSTALL_VALIDATION_STATUS_DESCRIPTOR: crate::descriptor::TypeD
         feature: "packaging",
         bases: &[],
         fields: &[],
+        declared_values: <InstallValidationStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -326,6 +329,7 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("InstalledPackage"),
         settings_member: None,
     };
@@ -474,6 +478,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -536,6 +541,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -636,6 +642,7 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -705,6 +712,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -983,6 +991,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1161,6 +1170,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1254,6 +1264,7 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1486,6 +1497,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1945,6 +1957,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1977,6 +1990,7 @@ pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_DESCRIPTOR: crate::descriptor:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2006,6 +2020,7 @@ pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_PERCENTAGES_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Untyped,
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2246,6 +2261,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2353,6 +2369,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2399,6 +2416,7 @@ pub(crate) static PACKAGE_ANCESTRY_NODE_DATA_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2454,6 +2472,7 @@ pub(crate) static PACKAGE_ANCESTRY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2603,6 +2622,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2706,6 +2726,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2789,6 +2810,7 @@ pub(crate) static PACKAGE_ID_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "packaging",
         bases: &[],
         fields: &[],
+        declared_values: <PackageIdType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2943,6 +2965,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3019,6 +3042,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_APEX_COMPILE_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackageInstallCreateRequestApexCompileType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3091,6 +3116,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_NAME_CONFLICT_RESOLUTION_DESCRI
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackageInstallCreateRequestNameConflictResolution as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3162,6 +3189,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_SECURITY_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackageInstallCreateRequestSecurityType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3233,6 +3262,8 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_UPGRADE_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackageInstallCreateRequestUpgradeType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3307,6 +3338,7 @@ pub(crate) static PACKAGE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3902,6 +3934,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3974,6 +4007,8 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_NAME_CONFLICT_RESOLUTION_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackageInstallRequestNameConflictResolution as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -4045,6 +4080,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_SECURITY_TYPE_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values: <PackageInstallRequestSecurityType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -4119,6 +4155,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "packaging",
         bases: &[],
         fields: &[],
+        declared_values: <PackageInstallRequestStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4170,6 +4207,7 @@ pub(crate) static PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4202,6 +4240,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_ABORT_QUERY_OPTIONS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4235,6 +4274,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_JOB_COUNT_BY_STATUS_RESULT_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4314,6 +4354,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4405,6 +4446,8 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_STATUS_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackagePushRequestListQueryOptionsStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -4537,6 +4580,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4590,6 +4634,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4666,6 +4711,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4699,6 +4745,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_QUERY_OPTIONS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4822,6 +4869,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4895,6 +4943,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4935,6 +4984,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_METADATA_PA
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4988,6 +5038,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -5051,6 +5102,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_RESULT_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5123,6 +5175,7 @@ pub(crate) static PACKAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "packaging",
         bases: &[],
         fields: &[],
+        declared_values: <PackageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5166,6 +5219,7 @@ pub(crate) static PACKAGE_TYPE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5274,6 +5328,7 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5507,6 +5562,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5573,6 +5629,7 @@ pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5660,6 +5717,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5900,6 +5958,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Untyped,
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6088,6 +6147,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6121,6 +6181,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6215,6 +6276,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6294,6 +6356,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6376,6 +6439,8 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_STATUS_DESCRIPTOR
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackageVersionCreateRequestQueryOptionsStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -6601,6 +6666,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -6688,6 +6754,7 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6764,6 +6831,8 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_EDGE_DIRECTION_DESCRIPTOR:
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <PackageVersionDependencyOptionsEdgeDirection as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -6915,6 +6984,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7286,6 +7356,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7319,6 +7390,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_CODE_COVERAGE_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -7373,6 +7445,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_PACKAGE_2_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -7417,6 +7490,7 @@ pub(crate) static PACKAGE_VERSION_METADATA_DOWNLOAD_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -7472,6 +7546,7 @@ pub(crate) static PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7579,6 +7654,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -7672,6 +7748,7 @@ pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7764,6 +7841,7 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7841,6 +7919,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7873,6 +7952,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITE_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -7908,6 +7988,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITES_DESCRIPTOR:
             &SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITE_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -7943,6 +8024,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_DESCRIPTOR: crate::descriptor:
                 &SUBSCRIBER_PACKAGE_DEPENDENCIES_IDS_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7976,6 +8058,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_IDS_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -8052,6 +8135,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -8085,6 +8169,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERROR_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8120,6 +8205,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERRORS_DESCRIPTOR: crate::descripto
                 &SUBSCRIBER_PACKAGE_INSTALL_ERROR_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8168,6 +8254,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8203,6 +8290,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPINGS_DESCRIPTOR:
             &SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -8251,6 +8339,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILES_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8295,6 +8384,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -8330,6 +8420,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTINGS_DESCRIPTOR:
             &SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -8374,6 +8465,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_SOURCE_PROFILE_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9046,6 +9138,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9101,6 +9194,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9210,6 +9304,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -9292,6 +9387,8 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_STATUS_DESCRIPTOR
     feature: "packaging",
     bases: &[],
     fields: &[],
+    declared_values:
+        <SubscriberPackageVersionUninstallRequestStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };

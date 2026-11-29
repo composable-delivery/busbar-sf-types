@@ -250,6 +250,7 @@ pub(crate) static PICKLIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -299,6 +300,7 @@ pub(crate) static RECORD_TYPE_PICKLIST_VALUE_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

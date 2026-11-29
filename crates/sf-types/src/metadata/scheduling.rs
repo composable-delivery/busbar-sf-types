@@ -68,6 +68,7 @@ pub(crate) static ASC_AUTOMATIC_MODE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <AscAutomaticMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -138,6 +139,7 @@ pub(crate) static BG_GEO_LOCATION_ACCURACY_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <BgGeoLocationAccuracy as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -229,6 +231,7 @@ pub(crate) static DAYS_OF_WEEK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <DaysOfWeek as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -296,6 +299,7 @@ pub(crate) static DESTINATION_TYPE_FOR_METADATA_DESCRIPTOR: crate::descriptor::T
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <DestinationTypeForMetadata as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1043,6 +1047,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FieldServiceMobileConfig"),
         settings_member: None,
     };
@@ -1091,6 +1096,7 @@ pub(crate) static FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1161,6 +1167,7 @@ pub(crate) static GEO_LOCATION_ACCURACY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <GeoLocationAccuracy as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1252,6 +1259,7 @@ pub(crate) static OBJECTIVE_PARAMETER_KEY_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <ObjectiveParameterKey as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1323,6 +1331,7 @@ pub(crate) static SCHEDULING_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <SchedulingCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1432,6 +1441,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SchedulingObjective"),
         settings_member: None,
     };
@@ -1481,6 +1491,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1560,6 +1571,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <SchedulingObjectiveType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1755,6 +1767,7 @@ pub(crate) static SCHEDULING_PARAMETER_KEY_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <SchedulingParameterKey as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1889,6 +1902,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1951,6 +1965,7 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2015,6 +2030,7 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2125,6 +2141,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SchedulingRule"),
         settings_member: None,
     };
@@ -2174,6 +2191,7 @@ pub(crate) static SCHEDULING_RULE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2277,6 +2295,7 @@ pub(crate) static SCHEDULING_RULE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <SchedulingRuleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2456,6 +2475,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Territory2"),
         settings_member: None,
     };
@@ -2505,6 +2525,7 @@ pub(crate) static TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2607,6 +2628,7 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Territory2Model"),
         settings_member: None,
     };
@@ -2706,6 +2728,7 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Territory2Rule"),
         settings_member: None,
     };
@@ -2755,6 +2778,7 @@ pub(crate) static TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2810,6 +2834,7 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2880,6 +2905,7 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Territory2Type"),
         settings_member: None,
     };
@@ -2966,6 +2992,7 @@ pub(crate) static TIME_INTERVAL_SETUP_FOR_METADATA_DESCRIPTOR: crate::descriptor
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <TimeIntervalSetupForMetadata as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3044,6 +3071,7 @@ pub(crate) static TIME_SHEET_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "scheduling",
         bases: &[],
         fields: &[],
+        declared_values: <TimeSheetFrequency as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3186,6 +3214,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("TimeSheetTemplate"),
         settings_member: None,
     };
@@ -3224,6 +3253,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

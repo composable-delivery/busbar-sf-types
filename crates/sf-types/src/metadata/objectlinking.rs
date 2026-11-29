@@ -62,6 +62,7 @@ pub(crate) static ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR: crate::descriptor::Type
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        declared_values: <ActionForNoRecordFound as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -130,6 +131,7 @@ pub(crate) static ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR: crate::descriptor::
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        declared_values: <ActionForSingleRecordFound as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -268,6 +270,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ChannelObjectLinkingRule"),
         settings_member: None,
     };
@@ -352,6 +355,7 @@ pub(crate) static CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        declared_values: <ChannelType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -416,6 +420,7 @@ pub(crate) static OBJECT_TO_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "objectlinking",
         bases: &[],
         fields: &[],
+        declared_values: <ObjectToLink as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

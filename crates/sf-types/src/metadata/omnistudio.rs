@@ -68,6 +68,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -138,6 +139,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -169,6 +171,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR: crate::descriptor
                 &COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -215,6 +218,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -280,6 +284,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR:
     feature: "omnistudio",
     bases: &[],
     fields: &[],
+    declared_values: <ComponentInstancePropertyTypeEnum as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -354,6 +359,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -397,6 +403,7 @@ pub(crate) static FIELD_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -562,6 +569,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FlexiPage"),
         settings_member: None,
     };
@@ -633,6 +641,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -676,6 +685,7 @@ pub(crate) static FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -720,6 +730,7 @@ pub(crate) static FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -797,6 +808,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -841,6 +853,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -975,6 +988,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1045,6 +1059,7 @@ pub(crate) static FLEXI_PAGE_REGION_MODE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        declared_values: <FlexiPageRegionMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1116,6 +1131,7 @@ pub(crate) static FLEXI_PAGE_REGION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        declared_values: <FlexiPageRegionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1160,6 +1176,7 @@ pub(crate) static FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1403,6 +1420,7 @@ pub(crate) static FLEXI_PAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        declared_values: <FlexiPageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1467,6 +1485,7 @@ pub(crate) static FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR: crate::descriptor
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        declared_values: <FlexipageEventSourceTypeEnum as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1554,6 +1573,7 @@ pub(crate) static FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR: crate::descriptor
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        declared_values: <FlexipageEventTargetTypeEnum as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1606,6 +1626,7 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1673,6 +1694,7 @@ pub(crate) static OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        declared_values: <OmniAnalyticsComponentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1808,6 +1830,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1930,6 +1953,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2004,6 +2028,7 @@ pub(crate) static REGION_FLAG_STATUS_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "omnistudio",
         bases: &[],
         fields: &[],
+        declared_values: <RegionFlagStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

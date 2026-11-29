@@ -86,6 +86,7 @@ pub(crate) static EMPLOYEE_DATA_SYNC_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -185,6 +186,7 @@ pub(crate) static EMPLOYEE_DATA_SYNC_PROFILE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EmployeeDataSyncProfile"),
         settings_member: None,
     };

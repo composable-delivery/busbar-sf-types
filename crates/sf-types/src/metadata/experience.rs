@@ -77,6 +77,7 @@ pub(crate) static BRANDING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BrandingSet"),
         settings_member: None,
     };
@@ -130,6 +131,7 @@ pub(crate) static BRANDING_SET_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -172,6 +174,7 @@ pub(crate) static CHATTER_ANSWERS_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -428,6 +431,7 @@ pub(crate) static COMMUNITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Community"),
         settings_member: None,
     };
@@ -1122,6 +1126,7 @@ pub(crate) static CUSTOM_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomSite"),
         settings_member: None,
     };
@@ -1195,6 +1200,7 @@ pub(crate) static EXPERIENCE_CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExperienceContainer"),
         settings_member: None,
     };
@@ -1295,6 +1301,7 @@ pub(crate) static EXPERIENCE_CONTAINER_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "experience",
         bases: &[],
         fields: &[],
+        declared_values: <ExperienceContainerType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1367,6 +1374,7 @@ pub(crate) static EXPERIENCE_PROPERTY_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor:
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExperiencePropertyTypeBundle"),
         settings_member: None,
     };
@@ -1422,6 +1430,7 @@ pub(crate) static EXPERIENCE_PROPERTY_TYPE_BUNDLE_RESOURCE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1464,6 +1473,7 @@ pub(crate) static IDEA_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1766,6 +1776,7 @@ pub(crate) static NETWORK_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("NetworkBranding"),
         settings_member: None,
     };
@@ -1820,6 +1831,7 @@ pub(crate) static REPUTATION_LEVELS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1894,6 +1906,7 @@ pub(crate) static SITE_CLICKJACK_PROTECTION_LEVEL_DESCRIPTOR: crate::descriptor:
         feature: "experience",
         bases: &[],
         fields: &[],
+        declared_values: <SiteClickjackProtectionLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1962,6 +1975,7 @@ pub(crate) static SITE_DOT_COM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SiteDotCom"),
         settings_member: None,
     };
@@ -2001,6 +2015,7 @@ pub(crate) static SITE_IFRAME_WHITE_LIST_URL_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2069,6 +2084,7 @@ pub(crate) static SITE_REDIRECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "experience",
         bases: &[],
         fields: &[],
+        declared_values: <SiteRedirect as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2155,6 +2171,7 @@ pub(crate) static SITE_REDIRECT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2214,6 +2231,7 @@ pub(crate) static SITE_WEB_ADDRESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

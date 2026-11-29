@@ -65,6 +65,7 @@ pub(crate) static AGENTIC_CONTEXT_DECORATOR_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <AgenticContextDecoratorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -189,6 +190,7 @@ pub(crate) static AGENTIC_CTXT_DECOR_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -263,6 +265,7 @@ pub(crate) static AGENTIC_CTXT_DECOR_DEFINITION_STATUS_DESCRIPTOR:
     feature: "benefitmanagement",
     bases: &[],
     fields: &[],
+    declared_values: <AgenticCtxtDecorDefinitionStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -332,6 +335,7 @@ pub(crate) static APPLICATION_OBJECT_NAME_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ApplicationObjectName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -400,6 +404,7 @@ pub(crate) static APPLICATION_RECORD_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApplicationRecordTypeConfig"),
         settings_member: None,
     };
@@ -490,6 +495,7 @@ pub(crate) static APPLICATION_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ApplicationUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -577,6 +583,7 @@ pub(crate) static CONFIG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ConfigGroup as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -675,6 +682,7 @@ pub(crate) static CONFIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ConfigType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -751,6 +759,7 @@ pub(crate) static DOCUMENT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DocumentCategory"),
         settings_member: None,
     };
@@ -840,6 +849,7 @@ pub(crate) static DOCUMENT_CATEGORY_DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DocumentCategoryDocumentType"),
         settings_member: None,
     };
@@ -914,6 +924,7 @@ pub(crate) static DOCUMENT_GENERATION_MECHANISM_DESCRIPTOR: crate::descriptor::T
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <DocumentGenerationMechanism as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1103,6 +1114,7 @@ pub(crate) static DOCUMENT_GENERATION_SETTING_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DocumentGenerationSetting"),
         settings_member: None,
     };
@@ -1656,6 +1668,7 @@ pub(crate) static DOCUMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DocumentTemplate"),
         settings_member: None,
     };
@@ -1737,6 +1750,7 @@ pub(crate) static DOCUMENT_TEMPLATE_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <DocumentTemplateStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1808,6 +1822,7 @@ pub(crate) static DOCUMENT_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <DocumentTemplateType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1873,6 +1888,7 @@ pub(crate) static DOCUMENT_TEMPLATE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <DocumentTemplateUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1992,6 +2008,7 @@ pub(crate) static E_SIGNATURE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ESignatureConfig"),
         settings_member: None,
     };
@@ -2184,6 +2201,7 @@ pub(crate) static E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ESignatureEnvelopeConfig"),
         settings_member: None,
     };
@@ -2258,6 +2276,7 @@ pub(crate) static GENERATION_MECHANISM_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <GenerationMechanism as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2325,6 +2344,7 @@ pub(crate) static PREVIEW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <PreviewType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2460,6 +2480,7 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2538,6 +2559,7 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_ITEM_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2567,6 +2589,7 @@ pub(crate) static SELF_SVC_PORTAL_TOPIC_PROFILE_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2642,6 +2665,7 @@ pub(crate) static TARGET_TOKEN_ITEM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <TargetTokenItemObject as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2716,6 +2740,7 @@ pub(crate) static TARGET_TOKEN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <TargetTokenObject as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2787,6 +2812,7 @@ pub(crate) static TOKEN_MAPPING_METHOD_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <TokenMappingMethodType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2855,6 +2881,7 @@ pub(crate) static TOKEN_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <TokenMappingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2919,6 +2946,7 @@ pub(crate) static VENDOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "benefitmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <Vendor as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

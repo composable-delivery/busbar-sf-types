@@ -85,6 +85,7 @@ pub(crate) static API_INSTANCE_ACCESS_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <APIInstanceAccessStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -156,6 +157,7 @@ pub(crate) static API_INSTANCE_APPROVAL_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <APIInstanceApprovalType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -224,6 +226,7 @@ pub(crate) static API_INSTANCE_ENDPOINT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <APIInstanceEndpointType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -295,6 +298,7 @@ pub(crate) static API_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <APIType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -407,6 +411,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApiNamedQuery"),
         settings_member: None,
     };
@@ -467,6 +472,7 @@ pub(crate) static API_NAMED_QUERY_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -562,6 +568,7 @@ pub(crate) static AUTHENTICATION_PROTOCOL_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <AuthenticationProtocol as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -630,6 +637,7 @@ pub(crate) static CALLOUT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <CalloutStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -753,6 +761,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CatalogedApi"),
         settings_member: None,
     };
@@ -836,6 +845,7 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("CatalogedApiArtifactVersionInfo"),
     settings_member: None,
 };
@@ -960,6 +970,7 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1058,6 +1069,7 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CatalogedApiVersion"),
         settings_member: None,
     };
@@ -1366,6 +1378,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ConnectedApp"),
         settings_member: None,
     };
@@ -1415,6 +1428,7 @@ pub(crate) static CONNECTED_APP_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1520,6 +1534,7 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1579,6 +1594,7 @@ pub(crate) static CONNECTED_APP_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1774,6 +1790,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1993,6 +2010,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ACCESS_SCOPE_DESCRIPTOR: crate::descriptor
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <ConnectedAppOauthAccessScope as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2068,6 +2086,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2493,6 +2512,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2592,6 +2612,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2667,6 +2688,7 @@ pub(crate) static CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2857,6 +2879,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2923,6 +2946,7 @@ pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3154,6 +3178,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CspTrustedSite"),
         settings_member: None,
     };
@@ -3246,6 +3271,7 @@ pub(crate) static CSP_TRUSTED_SITE_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <CspTrustedSiteContext as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3321,6 +3347,7 @@ pub(crate) static CUSTOM_HTTP_HEADER_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3391,6 +3418,7 @@ pub(crate) static DEVICE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <DeviceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3419,6 +3447,7 @@ pub(crate) static ENRICHED_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3492,6 +3521,7 @@ pub(crate) static EVENT_RELAY_ADMIN_STATE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <EventRelayAdminState as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3607,6 +3637,7 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EventRelayConfig"),
         settings_member: None,
     };
@@ -3695,6 +3726,7 @@ pub(crate) static EVENT_RELAY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <EventRelayUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3778,6 +3810,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalCredential"),
         settings_member: None,
     };
@@ -3934,6 +3967,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAM_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalCredentialParamType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4082,6 +4116,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4364,6 +4399,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalDataSource"),
         settings_member: None,
     };
@@ -4640,6 +4676,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4715,6 +4752,7 @@ pub(crate) static EXTERNAL_PRINCIPAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalPrincipalType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4759,6 +4797,7 @@ pub(crate) static EXTERNAL_SERVICE_OPERATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5074,6 +5113,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalServiceRegistration"),
         settings_member: None,
     };
@@ -5223,6 +5263,8 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR:
     feature: "integration",
     bases: &[],
     fields: &[],
+    declared_values:
+        <ExternalServiceRegistrationProviderType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -5686,6 +5728,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("NamedCredential"),
         settings_member: None,
     };
@@ -5814,6 +5857,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAM_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <NamedCredentialParamType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6011,6 +6055,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6086,6 +6131,7 @@ pub(crate) static NAMED_CREDENTIAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <NamedCredentialType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6159,6 +6205,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PlatformEventChannel"),
         settings_member: None,
     };
@@ -6239,6 +6286,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_EVENT_TYPE_DESCRIPTOR: crate::descripto
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformEventChannelEventType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6322,6 +6370,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PlatformEventChannelMember"),
         settings_member: None,
     };
@@ -6396,6 +6445,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformEventChannelType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6479,6 +6529,7 @@ pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RemoteSiteSetting"),
         settings_member: None,
     };
@@ -6555,6 +6606,7 @@ pub(crate) static SAML_ENCRYPTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <SamlEncryptionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6622,6 +6674,7 @@ pub(crate) static SAML_IDP_SLO_BINDING_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <SamlIdpSLOBinding as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6696,6 +6749,7 @@ pub(crate) static SAML_NAME_ID_FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <SamlNameIdFormatType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6764,6 +6818,7 @@ pub(crate) static SAML_SIGNING_ALGO_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <SamlSigningAlgoType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6851,6 +6906,7 @@ pub(crate) static SAML_SUBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "integration",
         bases: &[],
         fields: &[],
+        declared_values: <SamlSubjectType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

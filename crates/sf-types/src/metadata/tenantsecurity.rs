@@ -65,6 +65,7 @@ pub(crate) static PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        declared_values: <PlaybookDefVersionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -136,6 +137,7 @@ pub(crate) static STEP_DEF_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        declared_values: <StepDefActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -200,6 +202,7 @@ pub(crate) static STEP_DEF_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        declared_values: <StepDefType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -271,6 +274,7 @@ pub(crate) static STEP_STANDARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "tenantsecurity",
         bases: &[],
         fields: &[],
+        declared_values: <StepStandardActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -328,6 +332,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -420,6 +425,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -512,6 +518,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -575,6 +582,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -754,6 +762,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

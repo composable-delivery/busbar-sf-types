@@ -45,6 +45,7 @@ pub(crate) static MEDIA_AD_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MediaAdSales"),
     };
@@ -123,6 +124,7 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MediaAgent"),
     };

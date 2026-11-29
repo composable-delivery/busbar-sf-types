@@ -119,6 +119,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -162,6 +163,7 @@ pub(crate) static BUNDLE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -235,6 +237,7 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -275,6 +278,7 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -337,6 +341,7 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -377,6 +382,7 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -518,6 +524,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -636,6 +643,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -676,6 +684,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_POLLING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Untyped,
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -739,6 +748,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -843,6 +853,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -887,6 +898,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -983,6 +995,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };

@@ -97,6 +97,7 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("GatewayProviderPaymentMethodType"),
     settings_member: None,
 };
@@ -181,6 +182,7 @@ pub(crate) static GATEWAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "commerce",
         bases: &[],
         fields: &[],
+        declared_values: <GatewayType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -248,6 +250,7 @@ pub(crate) static IDEMPOTENCY_SUPPORT_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "commerce",
         bases: &[],
         fields: &[],
+        declared_values: <IdempotencySupportStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -347,6 +350,7 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PaymentGatewayProvider"),
         settings_member: None,
     };
@@ -399,6 +403,7 @@ pub(crate) static PRODUCT_FAMILY_USAGE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -469,6 +474,7 @@ pub(crate) static PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "commerce",
         bases: &[],
         fields: &[],
+        declared_values: <ProductFamilyUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

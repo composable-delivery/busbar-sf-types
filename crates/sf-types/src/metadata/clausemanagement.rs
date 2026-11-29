@@ -82,6 +82,7 @@ pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ClauseCatgConfiguration"),
         settings_member: None,
     };
@@ -156,6 +157,7 @@ pub(crate) static CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "clausemanagement",
         bases: &[],
         fields: &[],
+        declared_values: <ClmCategoryUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

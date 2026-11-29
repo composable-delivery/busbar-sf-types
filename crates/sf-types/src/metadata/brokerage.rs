@@ -285,6 +285,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesPricing"),
     };
@@ -364,6 +365,7 @@ pub(crate) static INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

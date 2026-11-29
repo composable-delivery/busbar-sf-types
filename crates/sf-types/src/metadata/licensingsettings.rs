@@ -61,6 +61,7 @@ pub(crate) static LICENSING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Licensing"),
     };

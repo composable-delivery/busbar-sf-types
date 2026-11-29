@@ -193,6 +193,7 @@ pub(crate) static EXTENSION_POINT_NAME_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "highscaleorders",
         bases: &[],
         fields: &[],
+        declared_values: <ExtensionPointName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -275,6 +276,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ProductAttributeSet"),
         settings_member: None,
     };
@@ -339,6 +341,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -507,6 +510,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RegisteredExternalService"),
         settings_member: None,
     };
@@ -600,6 +604,7 @@ pub(crate) static REGISTRY_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "highscaleorders",
         bases: &[],
         fields: &[],
+        declared_values: <RegistryProviderType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -121,6 +121,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ActionLauncherItemDef"),
         settings_member: None,
     };
@@ -198,6 +199,7 @@ pub(crate) static ACTION_LINK_EXECUTIONS_ALLOWED_DESCRIPTOR: crate::descriptor::
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <ActionLinkExecutionsAllowed as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -302,6 +304,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ActionLinkGroupTemplate"),
         settings_member: None,
     };
@@ -395,6 +398,7 @@ pub(crate) static ACTION_LINK_HTTP_METHOD_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <ActionLinkHttpMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -551,6 +555,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -624,6 +629,7 @@ pub(crate) static ACTION_LINK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <ActionLinkType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -710,6 +716,7 @@ pub(crate) static ACTION_LINK_USER_VISIBILITY_DESCRIPTOR: crate::descriptor::Typ
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <ActionLinkUserVisibility as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -784,6 +791,7 @@ pub(crate) static ACTION_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <ActionSubtype as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -842,6 +850,7 @@ pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -912,6 +921,7 @@ pub(crate) static ITEM_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <ItemActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -979,6 +989,7 @@ pub(crate) static ITEM_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <ItemCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1046,6 +1057,7 @@ pub(crate) static PLATFORM_ACTION_GROUP_CATEGORY_DESCRIPTOR: crate::descriptor::
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformActionGroupCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1411,6 +1423,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("QuickAction"),
         settings_member: None,
     };
@@ -1659,6 +1672,7 @@ pub(crate) static QUICK_ACTION_LABEL_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <QuickActionLabel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1702,6 +1716,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1732,6 +1747,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 &QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1797,6 +1813,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1868,6 +1885,7 @@ pub(crate) static QUICK_ACTION_MODAL_SIZE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <QuickActionModalSize as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1916,6 +1934,7 @@ pub(crate) static QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2039,6 +2058,7 @@ pub(crate) static QUICK_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "quickactions",
         bases: &[],
         fields: &[],
+        declared_values: <QuickActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

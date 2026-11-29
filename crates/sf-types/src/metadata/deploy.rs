@@ -131,6 +131,7 @@ pub(crate) static DEPLOY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -213,6 +214,7 @@ pub(crate) static TEST_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "deploy",
         bases: &[],
         fields: &[],
+        declared_values: <TestLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

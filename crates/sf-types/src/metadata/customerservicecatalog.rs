@@ -62,6 +62,7 @@ pub(crate) static CRITERIA_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "customerservicecatalog",
         bases: &[],
         fields: &[],
+        declared_values: <CriteriaRelationshipType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -165,6 +166,7 @@ pub(crate) static CRITERION_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "customerservicecatalog",
         bases: &[],
         fields: &[],
+        declared_values: <CriterionOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -252,6 +254,7 @@ pub(crate) static PROPERTY_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "customerservicecatalog",
         bases: &[],
         fields: &[],
+        declared_values: <PropertyDisplayType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -370,6 +373,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SvcCatalogCategory"),
         settings_member: None,
     };
@@ -439,6 +443,7 @@ pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -538,6 +543,7 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SvcCatalogFilterCriteria"),
         settings_member: None,
     };
@@ -696,6 +702,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -802,6 +809,7 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SvcCatalogFulfillmentFlow"),
         settings_member: None,
     };

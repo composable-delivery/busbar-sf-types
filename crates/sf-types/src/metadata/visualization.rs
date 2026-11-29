@@ -62,6 +62,7 @@ pub(crate) static ECLAIR_GEO_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EclairGeoData"),
         settings_member: None,
     };
@@ -219,6 +220,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

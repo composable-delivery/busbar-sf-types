@@ -73,6 +73,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExpressionSetObjectAlias"),
         settings_member: None,
     };
@@ -153,6 +154,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -221,6 +223,7 @@ pub(crate) static EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "businessrulesengine",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetObjectDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

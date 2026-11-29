@@ -41,6 +41,7 @@ pub(crate) static LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("LaborCostOptimCrewMgmt"),
 };
@@ -209,6 +210,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("LaborCostOptimization"),
     };

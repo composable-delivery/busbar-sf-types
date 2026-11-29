@@ -68,6 +68,7 @@ pub(crate) static ASYNC_REQUEST_STATE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <AsyncRequestState as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -149,6 +150,7 @@ pub(crate) static ASYNC_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -192,6 +194,7 @@ pub(crate) static CANCEL_DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -341,6 +344,7 @@ pub(crate) static CODE_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -406,6 +410,7 @@ pub(crate) static CODE_COVERAGE_WARNING_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -473,6 +478,7 @@ pub(crate) static CODE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -527,6 +533,7 @@ pub(crate) static DELETE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -600,6 +607,7 @@ pub(crate) static DEPLOY_DETAILS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -654,6 +662,7 @@ pub(crate) static DEPLOY_EXTENSION_RESULT_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -728,6 +737,7 @@ pub(crate) static DEPLOY_EXTENSION_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <DeployExtensionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -908,6 +918,7 @@ pub(crate) static DEPLOY_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -951,6 +962,7 @@ pub(crate) static DEPLOY_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1021,6 +1033,7 @@ pub(crate) static DEPLOY_PROBLEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <DeployProblemType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1395,6 +1408,7 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Long),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1493,6 +1507,7 @@ pub(crate) static DEPLOY_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <DeployStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1580,6 +1595,7 @@ pub(crate) static DESCRIBE_METADATA_OBJECT_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1646,6 +1662,7 @@ pub(crate) static DESCRIBE_METADATA_RESULT_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1738,6 +1755,7 @@ pub(crate) static DESCRIBE_VALUE_TYPE_RESULT_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1804,6 +1822,7 @@ pub(crate) static ERROR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7830,6 +7849,7 @@ pub(crate) static EXTENDED_ERROR_CODE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <ExtendedErrorCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7860,6 +7880,7 @@ pub(crate) static EXTENDED_ERROR_DETAILS_DESCRIPTOR: crate::descriptor::TypeDesc
                 &EXTENDED_ERROR_CODE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8023,6 +8044,7 @@ pub(crate) static FILE_PROPERTIES_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8121,6 +8143,7 @@ pub(crate) static FLOW_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8190,6 +8213,7 @@ pub(crate) static FLOW_COVERAGE_WARNING_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8249,6 +8273,7 @@ pub(crate) static LIST_METADATA_QUERY_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8359,6 +8384,7 @@ pub(crate) static LOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <LogCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -8446,6 +8472,7 @@ pub(crate) static LOG_CATEGORY_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <LogCategoryLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -8489,6 +8516,7 @@ pub(crate) static LOG_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8583,6 +8611,7 @@ pub(crate) static MANAGEABLE_STATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <ManageableState as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -8659,6 +8688,7 @@ pub(crate) static PICKLIST_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8689,6 +8719,7 @@ pub(crate) static READ_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &crate::common::METADATA_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8732,6 +8763,7 @@ pub(crate) static RETRIEVE_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8830,6 +8862,7 @@ pub(crate) static RETRIEVE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -8959,6 +8992,7 @@ pub(crate) static RETRIEVE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9032,6 +9066,7 @@ pub(crate) static RETRIEVE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <RetrieveStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9198,6 +9233,7 @@ pub(crate) static RUN_TEST_FAILURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9312,6 +9348,7 @@ pub(crate) static RUN_TEST_SUCCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9446,6 +9483,7 @@ pub(crate) static RUN_TESTS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9500,6 +9538,7 @@ pub(crate) static SAVE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12342,6 +12381,7 @@ pub(crate) static STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "metadata_api",
         bases: &[],
         fields: &[],
+        declared_values: <StatusCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -12407,6 +12447,7 @@ pub(crate) static UPSERT_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -12525,6 +12566,7 @@ pub(crate) static VALUE_TYPE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

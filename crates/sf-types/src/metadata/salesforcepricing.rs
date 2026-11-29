@@ -129,6 +129,7 @@ pub(crate) static PRICING_ACTION_PARAMETERS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PricingActionParameters"),
         settings_member: None,
     };
@@ -250,6 +251,7 @@ pub(crate) static PRICING_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "salesforcepricing",
         bases: &[],
         fields: &[],
+        declared_values: <PricingElementType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -359,6 +361,7 @@ pub(crate) static PRICING_PROCEDURE_OUTPUT_MAP_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -528,6 +531,7 @@ pub(crate) static PRICING_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PricingRecipe"),
         settings_member: None,
     };
@@ -657,6 +661,7 @@ pub(crate) static PRICING_RECIPE_TABLE_MAPPING_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -763,6 +768,7 @@ pub(crate) static PROCEDURE_OUTPUT_RESOLUTION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

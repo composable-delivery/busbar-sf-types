@@ -51,6 +51,7 @@ pub(crate) static BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BldgEnrgyIntensityCnfg"),
         settings_member: None,
     };
@@ -126,6 +127,7 @@ pub(crate) static BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        declared_values: <BuildingEnergyIntensityType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -251,6 +253,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FuelType"),
         settings_member: None,
     };
@@ -344,6 +347,7 @@ pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("FuelTypeSustnUom"),
         settings_member: None,
     };
@@ -417,6 +421,7 @@ pub(crate) static STATIONARY_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        declared_values: <StationaryAssetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -474,6 +479,7 @@ pub(crate) static STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("StnryAssetEnvSrcCnfg"),
         settings_member: None,
     };
@@ -632,6 +638,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SustainabilityUom"),
         settings_member: None,
     };
@@ -765,6 +772,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SustnUomConversion"),
         settings_member: None,
     };
@@ -844,6 +852,7 @@ pub(crate) static UNIT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        declared_values: <UnitType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -900,6 +909,7 @@ pub(crate) static VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("VehicleAssetEmssnSrcCnfg"),
         settings_member: None,
     };
@@ -974,6 +984,7 @@ pub(crate) static VEHICLE_ASSET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "materialityassessment",
         bases: &[],
         fields: &[],
+        declared_values: <VehicleAssetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

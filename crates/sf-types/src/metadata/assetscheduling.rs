@@ -73,6 +73,7 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AppointmentAssignmentPolicy"),
         settings_member: None,
     };
@@ -313,6 +314,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AppointmentSchedulingPolicy"),
         settings_member: None,
     };
@@ -384,6 +386,7 @@ pub(crate) static ASSIGNMENT_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "assetscheduling",
         bases: &[],
         fields: &[],
+        declared_values: <AssignmentPolicyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -455,6 +458,7 @@ pub(crate) static POLICY_APPLICABLE_DURATION_DESCRIPTOR: crate::descriptor::Type
         feature: "assetscheduling",
         bases: &[],
         fields: &[],
+        declared_values: <PolicyApplicableDuration as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -523,6 +527,7 @@ pub(crate) static UTILIZATION_FACTOR_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "assetscheduling",
         bases: &[],
         fields: &[],
+        declared_values: <UtilizationFactor as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

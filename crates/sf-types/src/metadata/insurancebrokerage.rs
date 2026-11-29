@@ -84,6 +84,7 @@ pub(crate) static CMSN_STMT_LINE_ITEM_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -177,6 +178,7 @@ pub(crate) static CMSN_STMT_LINE_ITEM_TYP_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -318,6 +320,7 @@ pub(crate) static COMMISSION_STATEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -391,6 +394,7 @@ pub(crate) static INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesUsage"),
     };
@@ -470,6 +474,7 @@ pub(crate) static INS_PLCY_LINE_OF_BUS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -582,6 +587,7 @@ pub(crate) static INS_POLICY_MANAGEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -656,6 +662,7 @@ pub(crate) static INS_RATE_PLAN_CMSN_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -727,6 +734,7 @@ pub(crate) static INS_RATE_PLAN_CMSN_CONFIG_CALC_TYPE_DESCRIPTOR:
     feature: "insurancebrokerage",
     bases: &[],
     fields: &[],
+    declared_values: <InsRatePlanCmsnConfigCalcType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -806,6 +814,7 @@ pub(crate) static INS_RATE_PLAN_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

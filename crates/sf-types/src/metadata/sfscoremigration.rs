@@ -62,6 +62,7 @@ pub(crate) static DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR: crate::descriptor::TypeD
         feature: "sfscoremigration",
         bases: &[],
         fields: &[],
+        declared_values: <DistanceMeasurementUnit as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -133,6 +134,7 @@ pub(crate) static SCHEDULING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "sfscoremigration",
         bases: &[],
         fields: &[],
+        declared_values: <SchedulingMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -311,6 +313,7 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

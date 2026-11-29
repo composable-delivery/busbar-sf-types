@@ -132,6 +132,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

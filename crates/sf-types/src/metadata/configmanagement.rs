@@ -75,6 +75,7 @@ pub(crate) static CI_ATTRIBUTE_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CIAttributeDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -170,6 +171,7 @@ pub(crate) static CNFG_COMPLIANCE_COND_OPERATOR_DESCRIPTOR: crate::descriptor::T
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgComplianceCondOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -241,6 +243,7 @@ pub(crate) static CNFG_COMPLIANCE_COND_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgComplianceCondType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -312,6 +315,7 @@ pub(crate) static CNFG_COMPLIANCE_RULE_LOGIC_DESCRIPTOR: crate::descriptor::Type
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgComplianceRuleLogic as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -380,6 +384,7 @@ pub(crate) static CNFG_COMPLIANCE_RULE_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgComplianceRuleStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -600,6 +605,7 @@ pub(crate) static CNFG_ITEM_ATTR_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemAttrDef"),
         settings_member: None,
     };
@@ -673,6 +679,7 @@ pub(crate) static CNFG_ITEM_ATTR_DEF_MATCHING_TYPE_DESCRIPTOR: crate::descriptor
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgItemAttrDefMatchingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -741,6 +748,7 @@ pub(crate) static CNFG_ITEM_ATTR_PCKLST_VAL_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemAttrPcklstValDef"),
         settings_member: None,
     };
@@ -804,6 +812,7 @@ pub(crate) static CNFG_ITEM_ATTR_PICKLIST_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemAttrPicklistDef"),
         settings_member: None,
     };
@@ -878,6 +887,7 @@ pub(crate) static CNFG_ITEM_ATTR_SET_ATTR_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemAttrSetAttr"),
         settings_member: None,
     };
@@ -952,6 +962,7 @@ pub(crate) static CNFG_ITEM_ATTR_SET_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemAttrSetDef"),
         settings_member: None,
     };
@@ -1075,6 +1086,7 @@ pub(crate) static CNFG_ITEM_SOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemSourceDefinition"),
         settings_member: None,
     };
@@ -1256,6 +1268,7 @@ pub(crate) static CNFG_ITEM_TYPE_ATTR_REL_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemTypeAttrRelDef"),
         settings_member: None,
     };
@@ -1409,6 +1422,7 @@ pub(crate) static CNFG_ITEM_TYPE_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemTypeDef"),
         settings_member: None,
     };
@@ -1502,6 +1516,7 @@ pub(crate) static CNFG_ITEM_TYPE_IDENT_FIELD_MAP_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemTypeIdentFieldMap"),
         settings_member: None,
     };
@@ -1590,6 +1605,7 @@ pub(crate) static CNFG_ITEM_TYPE_IDENT_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemTypeIdentRule"),
         settings_member: None,
     };
@@ -1679,6 +1695,7 @@ pub(crate) static CNFG_ITEM_TYPE_RELATION_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgItemTypeRelationDef"),
         settings_member: None,
     };
@@ -1757,6 +1774,7 @@ pub(crate) static CNFG_ITM_AST_SYNC_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1831,6 +1849,7 @@ pub(crate) static CNFG_ITM_OBJ_SOURCE_OF_TRUTH_TYPE_DESCRIPTOR: crate::descripto
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgItmObjSourceOfTruthType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1896,6 +1915,7 @@ pub(crate) static CNFG_ITM_SYNC_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgItmSyncObjectType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1987,6 +2007,7 @@ pub(crate) static CNFG_ITM_TYP_ATTR_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2172,6 +2193,7 @@ pub(crate) static CNFG_ITM_TYP_CMPL_COND_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2343,6 +2365,7 @@ pub(crate) static CNFG_ITM_TYP_CMPL_CRIT_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2421,6 +2444,7 @@ pub(crate) static CNFG_ITM_TYP_DEF_CMPL_CRIT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2533,6 +2557,7 @@ pub(crate) static CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2618,6 +2643,7 @@ pub(crate) static CNFG_MGMT_ASSET_STS_QUAL_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2722,6 +2748,7 @@ pub(crate) static CNFG_MGMT_DATA_BNDL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2822,6 +2849,7 @@ pub(crate) static CNFG_MGMT_DATA_BNDL_NON_BASE_TYPE_DESCRIPTOR: crate::descripto
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgMgmtDataBndlNonBaseType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2890,6 +2918,7 @@ pub(crate) static CNFG_MGMT_DATA_BNDL_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgMgmtDataBndlType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2989,6 +3018,7 @@ pub(crate) static CNFG_MGMT_ITEM_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3083,6 +3113,7 @@ pub(crate) static CNFG_MGMT_ITEM_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3231,6 +3262,7 @@ pub(crate) static CNFG_MGMT_RCN_RULE_SUGG_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3347,6 +3379,7 @@ pub(crate) static CNFG_MGMT_RELATION_TYPE_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CnfgMgmtRelationTypeDef"),
         settings_member: None,
     };
@@ -3478,6 +3511,7 @@ pub(crate) static CNFG_MGMT_SVC_MAP_LYOT_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3552,6 +3586,7 @@ pub(crate) static CNFG_USAGE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <CnfgUsageStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3619,6 +3654,7 @@ pub(crate) static IDENTIFICATION_RULE_ATTRIBUTE_PURPOSE_DESCRIPTOR:
     feature: "configmanagement",
     bases: &[],
     fields: &[],
+    declared_values: <IdentificationRuleAttributePurpose as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3690,6 +3726,7 @@ pub(crate) static QUALIFIER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <QualifierType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3839,6 +3876,7 @@ pub(crate) static QUALIFIER_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "configmanagement",
         bases: &[],
         fields: &[],
+        declared_values: <QualifierValue as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -107,6 +107,7 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -249,6 +250,7 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -323,6 +325,7 @@ pub(crate) static INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        declared_values: <IntegrationDataObjectType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -388,6 +391,7 @@ pub(crate) static INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        declared_values: <IntegrationDataProcessorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -456,6 +460,7 @@ pub(crate) static INTEGRATION_DATA_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        declared_values: <IntegrationDataStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -500,6 +505,7 @@ pub(crate) static MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -568,6 +574,7 @@ pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -692,6 +699,7 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MeetingPlaybookDefinition"),
         settings_member: None,
     };
@@ -821,6 +829,7 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR: crate::descriptor
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        declared_values: <MeetingPlaybookStageTextType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -892,6 +901,7 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
+        declared_values: <MeetingPlaybookStageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1026,6 +1036,7 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

@@ -46,7 +46,9 @@
 mod parser;
 
 use crate::component::MetadataType;
-use crate::descriptor::{undeclared_elements, Described, TypeDescriptor, UndeclaredElement};
+use crate::descriptor::{
+    undeclared, Described, TypeDescriptor, UndeclaredElement, UndeclaredValue,
+};
 use crate::document::{check_root, Document, Limits, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use std::any::Any;
@@ -153,14 +155,17 @@ impl<T: MetadataType + fmt::Debug> DynComponent for T {
     }
 }
 
-/// How many paths the message of [`ParseComponentError::Undeclared`] lists.
+/// How many paths the messages of [`ParseComponentError::Undeclared`] and
+/// [`ParseComponentError::UndeclaredValues`] list.
 const UNDECLARED_DISPLAYED: usize = 10;
 
 /// The reason a document was not parsed into the component type named for it.
 ///
 /// A message is fixed text or element paths: the message of [`Xml`](Self::Xml) does not repeat
 /// the [`XmlError`], which is reachable through [`source`](std::error::Error::source), and the
-/// message of [`Undeclared`](Self::Undeclared) lists at most the first 10 paths.
+/// messages of [`Undeclared`](Self::Undeclared) and
+/// [`UndeclaredValues`](Self::UndeclaredValues) list at most the first 10 paths. No message
+/// holds the text of an element.
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum ParseComponentError {
@@ -174,6 +179,28 @@ pub enum ParseComponentError {
     /// The document holds elements the type does not declare. Only
     /// [`parse_component_strict`] returns it.
     Undeclared(Vec<UndeclaredElement>),
+    /// The document declares nothing the type lacks, and holds elements whose text is not a
+    /// value the enum of their field declares. Only [`parse_component_strict`] returns it.
+    UndeclaredValues(Vec<UndeclaredValue>),
+}
+
+/// Writes the first [`UNDECLARED_DISPLAYED`] of `paths`, separated by commas, and how many
+/// more there are.
+fn write_paths<'a>(
+    f: &mut fmt::Formatter<'_>,
+    paths: impl ExactSizeIterator<Item = &'a str>,
+) -> fmt::Result {
+    let more = paths.len().saturating_sub(UNDECLARED_DISPLAYED);
+    for (index, path) in paths.take(UNDECLARED_DISPLAYED).enumerate() {
+        if index > 0 {
+            f.write_str(", ")?;
+        }
+        f.write_str(path)?;
+    }
+    if more > 0 {
+        write!(f, " and {more} more")?;
+    }
+    Ok(())
 }
 
 impl fmt::Display for ParseComponentError {
@@ -185,16 +212,11 @@ impl fmt::Display for ParseComponentError {
             Self::Xml(_) => f.write_str("the document is not valid for the type"),
             Self::Undeclared(elements) => {
                 f.write_str("the document holds elements the type does not declare: ")?;
-                for (index, element) in elements.iter().take(UNDECLARED_DISPLAYED).enumerate() {
-                    if index > 0 {
-                        f.write_str(", ")?;
-                    }
-                    f.write_str(element.path())?;
-                }
-                if elements.len() > UNDECLARED_DISPLAYED {
-                    write!(f, " and {} more", elements.len() - UNDECLARED_DISPLAYED)?;
-                }
-                Ok(())
+                write_paths(f, elements.iter().map(UndeclaredElement::path))
+            }
+            Self::UndeclaredValues(values) => {
+                f.write_str("the document holds enum values the type does not declare, in: ")?;
+                write_paths(f, values.iter().map(UndeclaredValue::path))
             }
         }
     }
@@ -204,7 +226,7 @@ impl std::error::Error for ParseComponentError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Xml(error) => Some(error),
-            Self::UnknownType { .. } | Self::Undeclared(_) => None,
+            Self::UnknownType { .. } | Self::Undeclared(_) | Self::UndeclaredValues(_) => None,
         }
     }
 }
@@ -269,26 +291,41 @@ pub fn read_component(
 }
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
-/// `type_name`, after checking that the document declares nothing the type lacks.
+/// `type_name`, after checking that the document holds no element and no enum value that the
+/// type does not declare.
 ///
-/// The check is [`undeclared_elements`] with the type's descriptor, which scans the whole text
-/// once under [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the document is
-/// deserialized only when the check finds nothing. A document whose root element has another
-/// name is reported as undeclared.
+/// The check is [`undeclared_elements`] and [`undeclared_values`] with the type's descriptor,
+/// made in one scan of the whole text under
+/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the document is deserialized only
+/// when the check finds nothing. A document whose root element has another name is reported
+/// as undeclared.
+///
+/// Elements are reported before values: a document that holds both is refused with
+/// [`ParseComponentError::Undeclared`], which lists the elements alone, and
+/// [`ParseComponentError::UndeclaredValues`] is returned only for a document that holds no
+/// undeclared element. [`undeclared_values`] gives the values of either document.
 ///
 /// # Errors
 ///
 /// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
 /// [`ParseComponentError::Undeclared`] when the document holds an element the type does not
-/// declare, and [`ParseComponentError::Xml`] when the document is not valid for the type.
+/// declare, [`ParseComponentError::UndeclaredValues`] when it holds no such element and holds
+/// an element whose text is not a value the enum of its field declares, and
+/// [`ParseComponentError::Xml`] when the document is not valid for the type.
+///
+/// [`undeclared_elements`]: crate::descriptor::undeclared_elements
+/// [`undeclared_values`]: crate::descriptor::undeclared_values
 pub fn parse_component_strict(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
     let (parser, descriptor) = lookup(type_name)?;
-    let undeclared = undeclared_elements(descriptor, xml)?;
-    if !undeclared.is_empty() {
-        return Err(ParseComponentError::Undeclared(undeclared));
+    let found = undeclared(descriptor, xml)?;
+    if !found.elements.is_empty() {
+        return Err(ParseComponentError::Undeclared(found.elements));
+    }
+    if !found.values.is_empty() {
+        return Err(ParseComponentError::UndeclaredValues(found.values));
     }
     Ok((parser.parse)(xml, &Limits::DEFAULT)?)
 }

@@ -51,6 +51,7 @@ pub(crate) static COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -114,6 +115,7 @@ pub(crate) static REFERRAL_MARKETING_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -171,6 +173,7 @@ pub(crate) static REFERRAL_MARKETING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ReferralMarketing"),
     };

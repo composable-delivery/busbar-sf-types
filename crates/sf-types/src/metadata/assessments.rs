@@ -89,6 +89,7 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("AssessmentConfiguration"),
         settings_member: None,
     };
@@ -160,6 +161,7 @@ pub(crate) static ASSESSMENT_CONFIGURATION_OPTION_DESCRIPTOR: crate::descriptor:
         feature: "assessments",
         bases: &[],
         fields: &[],
+        declared_values: <AssessmentConfigurationOption as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -225,6 +227,7 @@ pub(crate) static ASSESSMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "assessments",
         bases: &[],
         fields: &[],
+        declared_values: <AssessmentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

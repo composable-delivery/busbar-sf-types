@@ -153,6 +153,7 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MobSecurityCertPinConfig"),
         settings_member: None,
     };
@@ -268,6 +269,7 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -481,6 +483,7 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MobileApplicationDetail"),
         settings_member: None,
     };
@@ -575,6 +578,7 @@ pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MobileSecurityAssignment"),
         settings_member: None,
     };
@@ -649,6 +653,7 @@ pub(crate) static MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
+        declared_values: <MobileSecurityCertPinType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -717,6 +722,7 @@ pub(crate) static MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR: crate::descriptor:
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
+        declared_values: <MobileSecurityMobilePlatform as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -880,6 +886,7 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("MobileSecurityPolicy"),
         settings_member: None,
     };
@@ -957,6 +964,7 @@ pub(crate) static MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR:
     feature: "mobilesecurity",
     bases: &[],
     fields: &[],
+    declared_values: <MobileSecurityPolicyRuleValueType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1031,6 +1039,7 @@ pub(crate) static MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR:
     feature: "mobilesecurity",
     bases: &[],
     fields: &[],
+    declared_values: <MobileSecurityPolicySeverityLevel as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1234,6 +1243,7 @@ pub(crate) static MOBILE_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
+        declared_values: <MobileSecurityPolicyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

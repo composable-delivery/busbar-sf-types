@@ -65,6 +65,7 @@ pub(crate) static CLIENT_AUTH_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        declared_values: <ClientAuthMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -132,6 +133,7 @@ pub(crate) static CONSENT_OWNER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        declared_values: <ConsentOwner as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -523,6 +525,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ConversationChannelDefinition"),
         settings_member: None,
     };
@@ -1078,6 +1081,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ConversationVendorInfo"),
         settings_member: None,
     };
@@ -1163,6 +1167,7 @@ pub(crate) static CONVERSATION_VENDOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationVendorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1231,6 +1236,7 @@ pub(crate) static CUSTOM_CHANNEL_CONNECTED_APP_TYPE_DESCRIPTOR: crate::descripto
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        declared_values: <CustomChannelConnectedAppType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1298,6 +1304,7 @@ pub(crate) static LIVE_MESSAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("LiveMessage"),
     };
@@ -1377,6 +1384,7 @@ pub(crate) static ROUTING_OWNER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        declared_values: <RoutingOwner as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1444,6 +1452,7 @@ pub(crate) static SERVER_AUTH_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "agentforceforpartnersonwhatsapp",
         bases: &[],
         fields: &[],
+        declared_values: <ServerAuthMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

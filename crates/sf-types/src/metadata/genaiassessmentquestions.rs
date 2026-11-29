@@ -172,6 +172,7 @@ pub(crate) static CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CareBenefitVerifySettings"),
         settings_member: None,
     };
@@ -267,6 +268,7 @@ pub(crate) static CARE_LIMIT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CareLimitType"),
         settings_member: None,
     };
@@ -346,6 +348,7 @@ pub(crate) static CARE_LIMIT_TYPE_METRIC_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        declared_values: <CareLimitTypeMetricType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -439,6 +442,7 @@ pub(crate) static CARE_PROVIDER_AFFL_ROLE_CONFIG_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CareProviderAfflRoleConfig"),
         settings_member: None,
     };
@@ -510,6 +514,7 @@ pub(crate) static CARE_PROVIDER_AFFL_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        declared_values: <CareProviderAfflType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -629,6 +634,7 @@ pub(crate) static CARE_PROVIDER_SEARCH_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CareProviderSearchConfig"),
         settings_member: None,
     };
@@ -769,6 +775,7 @@ pub(crate) static CARE_SYSTEM_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CareSystemFieldMapping"),
         settings_member: None,
     };
@@ -855,6 +862,7 @@ pub(crate) static EXTERNAL_STORAGE_PRVD_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExternalStoragePrvdConfig"),
         settings_member: None,
     };
@@ -912,6 +920,7 @@ pub(crate) static INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesLsCommercial"),
     };
@@ -997,6 +1006,7 @@ pub(crate) static OBJECT_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        declared_values: <ObjectRelationshipType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1066,6 +1076,7 @@ pub(crate) static PROVIDER_SEARCH_OBJECT_MAPPING_DESCRIPTOR: crate::descriptor::
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        declared_values: <ProviderSearchObjectMapping as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1201,6 +1212,7 @@ pub(crate) static SCORE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ScoreCategory"),
         settings_member: None,
     };
@@ -1272,6 +1284,7 @@ pub(crate) static SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1352,6 +1365,7 @@ pub(crate) static SCORE_RANGE_CLASSIFICATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1435,6 +1449,7 @@ pub(crate) static SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "genaiassessmentquestions",
         bases: &[],
         fields: &[],
+        declared_values: <SourceSystemFieldRole as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1631,6 +1646,7 @@ pub(crate) static UI_OBJECT_RELATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("UIObjectRelationConfig"),
         settings_member: None,
     };
@@ -1690,6 +1706,7 @@ pub(crate) static UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

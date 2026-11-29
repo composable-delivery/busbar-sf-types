@@ -62,6 +62,7 @@ pub(crate) static ACTION_LOG_SCHEMA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <ActionLogSchemaType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -127,6 +128,7 @@ pub(crate) static APP_DOMAIN_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <AppDomainUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -199,6 +201,7 @@ pub(crate) static APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ApplicationSubtypeDefinition"),
         settings_member: None,
     };
@@ -296,6 +299,7 @@ pub(crate) static ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <AttrDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -367,6 +371,7 @@ pub(crate) static BUSINESS_PROCESS_TYPE_DEFINITION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BusinessProcessTypeDefinition"),
         settings_member: None,
     };
@@ -444,6 +449,7 @@ pub(crate) static DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <DefinitionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -550,6 +556,7 @@ pub(crate) static EAS_APP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <EASAppType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -620,6 +627,7 @@ pub(crate) static EVALUATION_RESULT_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <EvaluationResult as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -735,6 +743,7 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExplainabilityActionDefinition"),
         settings_member: None,
     };
@@ -859,6 +868,7 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExplainabilityActionVersion"),
         settings_member: None,
     };
@@ -971,6 +981,7 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExplainabilityMsgTemplate"),
         settings_member: None,
     };
@@ -1049,6 +1060,7 @@ pub(crate) static EXPRESSION_SET_MESSAGE_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ExpressionSetMessageToken"),
         settings_member: None,
     };
@@ -1162,6 +1174,7 @@ pub(crate) static EXPRESSION_SET_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <ExpressionSetStepType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1231,6 +1244,7 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IdentityVerificationProcDef"),
         settings_member: None,
     };
@@ -1305,6 +1319,7 @@ pub(crate) static IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR:
     feature: "b2cloyaltymanagementplus",
     bases: &[],
     fields: &[],
+    declared_values: <IdentityVerificationSearchLayoutType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1503,6 +1518,7 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1778,6 +1794,7 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IntegrationProviderDef"),
         settings_member: None,
     };
@@ -1932,6 +1949,7 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ServiceProcess"),
         settings_member: None,
     };
@@ -2160,6 +2178,7 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2220,6 +2239,7 @@ pub(crate) static SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2273,6 +2293,7 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2372,6 +2393,7 @@ pub(crate) static SERVICE_PROCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ServiceProcess"),
     };
@@ -2570,6 +2592,7 @@ pub(crate) static SVC_CATALOG_ITEM_ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <SvcCatalogItemAttrDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2649,6 +2672,7 @@ pub(crate) static SVC_CATALOG_ITEM_DEPENDENCY_TYPE_DESCRIPTOR: crate::descriptor
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <SvcCatalogItemDependencyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2728,6 +2752,7 @@ pub(crate) static SVC_CATALOG_ITEM_USAGE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <SvcCatalogItemUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2796,6 +2821,7 @@ pub(crate) static SVC_CTLG_ITEM_ATTR_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descripto
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <SvcCtlgItemAttrAttributeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2875,6 +2901,7 @@ pub(crate) static SVC_CTLG_ITEM_DPND_PROC_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "b2cloyaltymanagementplus",
         bases: &[],
         fields: &[],
+        declared_values: <SvcCtlgItemDpndProcType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -157,6 +157,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -234,6 +235,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR: crate::descriptor
         feature: "industries",
         bases: &[],
         fields: &[],
+        declared_values: <HealthInsDataSyncDefnStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -305,6 +307,7 @@ pub(crate) static HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "industries",
         bases: &[],
         fields: &[],
+        declared_values: <HealthInsExecutionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -373,6 +376,7 @@ pub(crate) static HEALTH_INS_SYNC_MODE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "industries",
         bases: &[],
         fields: &[],
+        declared_values: <HealthInsSyncMode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

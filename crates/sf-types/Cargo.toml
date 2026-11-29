@@ -92,6 +92,10 @@ name = "undeclared_elements"
 required-features = ["full"]
 
 [[test]]
+name = "undeclared_values"
+required-features = ["full"]
+
+[[test]]
 name = "dyn_component"
 required-features = ["full", "dyn-component"]
 

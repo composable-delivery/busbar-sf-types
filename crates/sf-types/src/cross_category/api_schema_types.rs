@@ -34501,6 +34501,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             ),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };

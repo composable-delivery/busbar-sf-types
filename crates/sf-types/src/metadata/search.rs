@@ -281,6 +281,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SearchCriteriaConfiguration"),
         settings_member: None,
     };
@@ -356,6 +357,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_CONFIGURATION_TYPE_DESCRIPTOR:
     feature: "search",
     bases: &[],
     fields: &[],
+    declared_values:
+        <SearchCriteriaConfigurationConfigurationType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -424,6 +427,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_FILTER_TYPE_DESCRIPTOR:
     feature: "search",
     bases: &[],
     fields: &[],
+    declared_values:
+        <SearchCriteriaConfigurationFilterType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -496,6 +501,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_RESULT_DISPLAY_FORMAT_DESCRIPTOR
     feature: "search",
     bases: &[],
     fields: &[],
+    declared_values:
+        <SearchCriteriaConfigurationResultDisplayFormat as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -597,6 +604,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SearchCustomization"),
         settings_member: None,
     };
@@ -642,6 +650,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_EXPLICIT_FILTER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -682,6 +691,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -760,6 +770,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -815,6 +826,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -863,6 +875,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_VALUE_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -928,6 +941,7 @@ pub(crate) static SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -996,6 +1010,7 @@ pub(crate) static SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SearchOrgWideObjectConfig"),
         settings_member: None,
     };
@@ -1143,6 +1158,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1217,6 +1233,7 @@ pub(crate) static SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR: crate::descriptor::Type
         feature: "search",
         bases: &[],
         fields: &[],
+        declared_values: <SearchResultActionScope as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1289,6 +1306,7 @@ pub(crate) static SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "search",
         bases: &[],
         fields: &[],
+        declared_values: <SearchResultActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1364,6 +1382,7 @@ pub(crate) static SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR: crate::descriptor:
         feature: "search",
         bases: &[],
         fields: &[],
+        declared_values: <SearchResultActionVisibility as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1572,6 +1591,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SearchableObjDataSyncInfo"),
         settings_member: None,
     };
@@ -1651,6 +1671,7 @@ pub(crate) static SYNONYM_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("SynonymDictionary"),
         settings_member: None,
     };

@@ -38,6 +38,7 @@ pub(crate) static IF_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -92,6 +93,7 @@ pub(crate) static MAP_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -194,6 +196,7 @@ pub(crate) static RECOMMENDATION_CONDITION_OPERATOR_DESCRIPTOR: crate::descripto
         feature: "nba",
         bases: &[],
         fields: &[],
+        declared_values: <RecommendationConditionOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -238,6 +241,7 @@ pub(crate) static RECOMMENDATION_CONDITION_VALUE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -319,6 +323,7 @@ pub(crate) static RECOMMENDATION_CONDITION_VALUE_TYPE_DESCRIPTOR:
     feature: "nba",
     bases: &[],
     fields: &[],
+    declared_values: <RecommendationConditionValueType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -374,6 +379,7 @@ pub(crate) static RECOMMENDATION_LOAD_CONDITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -591,6 +597,7 @@ pub(crate) static RECOMMENDATION_STRATEGY_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecommendationStrategy"),
         settings_member: None,
     };
@@ -689,6 +696,7 @@ pub(crate) static STRATEGY_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -732,6 +740,7 @@ pub(crate) static STRATEGY_ACTION_ARG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -887,6 +896,7 @@ pub(crate) static STRATEGY_NODE_AI_LOAD_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -973,6 +983,7 @@ pub(crate) static STRATEGY_NODE_AI_SORT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1043,6 +1054,7 @@ pub(crate) static STRATEGY_NODE_BASE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1128,6 +1140,7 @@ pub(crate) static STRATEGY_NODE_EXCLUSIVE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1225,6 +1238,7 @@ pub(crate) static STRATEGY_NODE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1337,6 +1351,7 @@ pub(crate) static STRATEGY_NODE_IF_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1466,6 +1481,7 @@ pub(crate) static STRATEGY_NODE_INVOCABLE_ACTION_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1510,6 +1526,7 @@ pub(crate) static STRATEGY_NODE_INVOCABLE_ACTION_ARG_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1607,6 +1624,7 @@ pub(crate) static STRATEGY_NODE_MAP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1735,6 +1753,7 @@ pub(crate) static STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1869,6 +1888,7 @@ pub(crate) static STRATEGY_NODE_RECOMMENDATION_LOAD_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1966,6 +1986,7 @@ pub(crate) static STRATEGY_NODE_SORT_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2030,6 +2051,7 @@ pub(crate) static STRATEGY_NODE_SORT_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2116,6 +2138,7 @@ pub(crate) static STRATEGY_NODE_UNION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2201,6 +2224,7 @@ pub(crate) static STRATEGY_NODE_UNION_BASE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2269,6 +2293,7 @@ pub(crate) static STRATEGY_REACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "nba",
         bases: &[],
         fields: &[],
+        declared_values: <StrategyReactionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

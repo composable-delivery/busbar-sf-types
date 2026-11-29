@@ -349,6 +349,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IndustriesManufacturingSettings"),
         settings_member: None,
     };

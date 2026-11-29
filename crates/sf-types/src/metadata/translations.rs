@@ -60,6 +60,7 @@ pub(crate) static AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -104,6 +105,7 @@ pub(crate) static BOT_BLOCK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -148,6 +150,7 @@ pub(crate) static BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -203,6 +206,7 @@ pub(crate) static BOT_DIALOG_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -247,6 +251,7 @@ pub(crate) static BOT_MESSAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -295,6 +300,7 @@ pub(crate) static BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -376,6 +382,7 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -419,6 +426,7 @@ pub(crate) static BOT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -463,6 +471,7 @@ pub(crate) static BOT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -565,6 +574,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -609,6 +619,7 @@ pub(crate) static BOT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -668,6 +679,7 @@ pub(crate) static CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -708,6 +720,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -759,6 +772,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -818,6 +832,7 @@ pub(crate) static CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -862,6 +877,7 @@ pub(crate) static CUSTOM_LABEL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -906,6 +922,7 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_TRANSLATION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -950,6 +967,7 @@ pub(crate) static CUSTOM_TAB_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1020,6 +1038,7 @@ pub(crate) static DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1079,6 +1098,7 @@ pub(crate) static DASHBOARD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1119,6 +1139,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1209,6 +1230,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1253,6 +1275,7 @@ pub(crate) static DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1356,6 +1379,7 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1422,6 +1446,7 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1481,6 +1506,7 @@ pub(crate) static FLOW_CHOICE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1533,6 +1559,7 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_TRANSLATION_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1581,6 +1608,7 @@ pub(crate) static FLOW_COMPLEX_LITERAL_TRANSLATION_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1634,6 +1662,7 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1689,6 +1718,7 @@ pub(crate) static FLOW_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1737,6 +1767,7 @@ pub(crate) static FLOW_FEROV_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1781,6 +1812,7 @@ pub(crate) static FLOW_INPUT_PARAMETER_TRANSLATION_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1814,6 +1846,7 @@ pub(crate) static FLOW_INPUT_VALIDATION_RULE_TRANSLATION_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1858,6 +1891,7 @@ pub(crate) static FLOW_ORCHESTRATION_STAGE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1898,6 +1932,7 @@ pub(crate) static FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1979,6 +2014,7 @@ pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2094,6 +2130,7 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2138,6 +2175,7 @@ pub(crate) static FLOW_STAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2182,6 +2220,7 @@ pub(crate) static FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2303,6 +2342,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2357,6 +2397,7 @@ pub(crate) static GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2423,6 +2464,7 @@ pub(crate) static IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2463,6 +2505,7 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2507,6 +2550,7 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR: crate::descript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2547,6 +2591,7 @@ pub(crate) static PIPELINE_INSP_METRIC_CONFIG_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2600,6 +2645,7 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2670,6 +2716,7 @@ pub(crate) static PROMPT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2857,6 +2904,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2916,6 +2964,7 @@ pub(crate) static RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2986,6 +3035,7 @@ pub(crate) static RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3041,6 +3091,7 @@ pub(crate) static REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3096,6 +3147,7 @@ pub(crate) static REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3140,6 +3192,7 @@ pub(crate) static REPORT_CHART_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3199,6 +3252,7 @@ pub(crate) static REPORT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3242,6 +3296,7 @@ pub(crate) static REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3297,6 +3352,7 @@ pub(crate) static REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3367,6 +3423,7 @@ pub(crate) static REPORT_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3411,6 +3468,7 @@ pub(crate) static SCONTROL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3459,6 +3517,7 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3508,6 +3567,7 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3548,6 +3608,7 @@ pub(crate) static TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3946,6 +4007,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Translations"),
         settings_member: None,
     };

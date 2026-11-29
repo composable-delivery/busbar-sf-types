@@ -65,6 +65,7 @@ pub(crate) static ENABLEMENT_AGGREGATION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "enablement",
         bases: &[],
         fields: &[],
+        declared_values: <EnablementAggregationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -180,6 +181,7 @@ pub(crate) static ENABLEMENT_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::Type
         feature: "enablement",
         bases: &[],
         fields: &[],
+        declared_values: <EnablementFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -274,6 +276,7 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EnablementMeasureDefinition"),
         settings_member: None,
     };
@@ -340,6 +343,7 @@ pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -404,6 +408,7 @@ pub(crate) static ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -525,6 +530,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -664,6 +670,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EnablementProgramDefinition"),
         settings_member: None,
     };
@@ -734,6 +741,7 @@ pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -866,6 +874,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -910,6 +919,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_CMS_CONTENT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -939,6 +949,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_CUSTOM_CONTENT_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1021,6 +1032,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR: crate::descriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1063,6 +1075,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXTERNAL_CONTENT_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1134,6 +1147,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1249,6 +1263,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1294,6 +1309,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1365,6 +1381,7 @@ pub(crate) static ENBL_COMPOSITE_MILESTONE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "enablement",
         bases: &[],
         fields: &[],
+        declared_values: <EnblCompositeMilestoneType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1433,6 +1450,7 @@ pub(crate) static ENBL_PROGRAM_MEASURE_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "enablement",
         bases: &[],
         fields: &[],
+        declared_values: <EnblProgramMeasureStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1512,6 +1530,7 @@ pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("EnblProgramTaskSubCategory"),
         settings_member: None,
     };
@@ -1649,6 +1668,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LearningItemType"),
         settings_member: None,
     };
@@ -1719,6 +1739,7 @@ pub(crate) static PROGRAM_EXT_CONTENT_DEF_PROVIDER_DESCRIPTOR: crate::descriptor
         feature: "enablement",
         bases: &[],
         fields: &[],
+        declared_values: <ProgramExtContentDefProvider as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1787,6 +1808,7 @@ pub(crate) static PROGRAM_TASK_DEF_CATEGORY_DESCRIPTOR: crate::descriptor::TypeD
         feature: "enablement",
         bases: &[],
         fields: &[],
+        declared_values: <ProgramTaskDefCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

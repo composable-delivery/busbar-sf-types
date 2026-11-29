@@ -143,6 +143,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -226,6 +227,7 @@ pub(crate) static EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "invocable",
         bases: &[],
         fields: &[],
+        declared_values: <EmployeeUseCaseMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -297,6 +299,7 @@ pub(crate) static EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "invocable",
         bases: &[],
         fields: &[],
+        declared_values: <EmployeeUseCaseStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -378,6 +381,7 @@ pub(crate) static INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR:
     feature: "invocable",
     bases: &[],
     fields: &[],
+    declared_values: <InvocableActionExtAttributeDataType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -457,6 +461,7 @@ pub(crate) static INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR: crate::descriptor
         feature: "invocable",
         bases: &[],
         fields: &[],
+        declared_values: <InvocableActionExtTargetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -503,6 +508,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("InvocableActionExtension"),
         settings_member: None,
     };
@@ -564,6 +570,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -615,6 +622,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };

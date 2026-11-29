@@ -319,6 +319,32 @@ New, as generated data:
 
 `SettingsType::MEMBER_NAME` has no default, so an implementation outside the crate must state it.
 
+## Breaking: `parse_component_strict` refuses a document that holds an undeclared enum value
+
+A generated enum is open: a read keeps text the enum does not declare in its catch-all variant. That is unchanged for `parse_component`, `read_component`, `Document::read` and `XmlSerializable::from_metadata_xml`. A strict read can now learn of such text.
+
+| Item | Is |
+|---|---|
+| `descriptor::undeclared_values(&TypeDescriptor, &str)` | every element of a document whose field holds a generated enum and whose text is not one of the enum's declared values, in document order, found the way `undeclared_elements` finds elements and under the same limits; at most `UNDECLARED_MAX_REPORTED` are returned |
+| `descriptor::UndeclaredValue` | one such element: `path()`, in the form of `UndeclaredElement::path`, and `enum_type()`, the descriptor of the enum. It does not hold the text, so its `Debug` output does not quote the document |
+| `TypeDescriptor::declared_values()` | the wire text of each value a `TypeKind::Enum` declares, which for a generated enum is its `OpenEnum::DECLARED`; empty for a type of another kind |
+| `TypeDescriptor::with_declared_values` | the same fact for a descriptor built outside the crate |
+| `ParseComponentError::UndeclaredValues(Vec<UndeclaredValue>)` | the refusal of `parse_component_strict`; its message lists at most the first 10 paths and no text |
+
+`parse_component_strict` makes both checks in one scan and reports elements first: a document that holds an undeclared element is refused with `Undeclared` as before, and `UndeclaredValues` is returned only for a document that holds none. `ParseComponentError` is `#[non_exhaustive]`, so the new variant breaks no `match`.
+
+An element is judged by its text as a read sees it: character data and CDATA sections with references resolved, compared exactly and without trimming.
+
+| Text | Reported |
+|---|---|
+| a declared value, including one an `[[enum_value]]` of `sf-typegen/schema/omissions.toml` adds because documents write it, such as `lightningcomponent` of `ActionOverrideType` | no |
+| empty or only whitespace, an empty-element tag and an empty `xsi:nil` element included: a read gives `None` for it in an optional field and refuses it elsewhere | no |
+| anything else, including a declared value with whitespace around it or in another case | yes |
+
+`xsi:nil` is not consulted. An element marked nil that holds text is checked by that text, although a read of an optional field gives `None` for it; such an element is not valid XML Schema.
+
+No document of the test corpora holds an undeclared enum value: the pinned tables of the `corpus` test are unchanged.
+
 ## Corrected: a legacy suffix is recognised, and never given to a new file
 
 The documentation of `RegisteredType::legacy_suffix` said the legacy suffix is written in place of `suffix` when converting to the metadata format. It is the reverse: a legacy suffix is an older, mistaken suffix by which existing source files of the type are still recognised, and a new file of the type is written with `suffix`. source-deploy-retrieve replaces the legacy suffix by `suffix` when it converts such a file, except that a conversion to the source format that merges into an existing source file keeps that file's name, legacy suffix included. Two types have one, `CustomPageWebLink` (`custompageweblink`, written `weblink`) and the child type `Index` (`indexe`, written `index`). `registry::type_with_suffix` finds a type by either suffix, which its documentation now states. No behaviour changed.

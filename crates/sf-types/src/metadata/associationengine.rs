@@ -73,6 +73,7 @@ pub(crate) static CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ClaimFinancial"),
     };
@@ -161,6 +162,7 @@ pub(crate) static INS_BILLING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -234,6 +236,7 @@ pub(crate) static ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR: crate::descriptor:
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        declared_values: <OnboardingDataObjBusContext as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -302,6 +305,7 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR: crate::descripto
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        declared_values: <OnboardingDataObjGrpCompType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -374,6 +378,7 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR: crate::descript
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        declared_values: <OnboardingDataObjGrpUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -468,6 +473,7 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -536,6 +542,7 @@ pub(crate) static ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR: crate::descript
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        declared_values: <OnboardingDataObjVerGrpStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -671,6 +678,7 @@ pub(crate) static ONBOARDING_DATA_OBJECT_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -700,6 +708,7 @@ pub(crate) static ONBOARDING_DATA_OBJECT_FIELD_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -787,6 +796,7 @@ pub(crate) static ONBOARDING_DATA_OBJECT_GROUP_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OnboardingDataObjectGroup"),
         settings_member: None,
     };
@@ -845,6 +855,7 @@ pub(crate) static ONBRD_DATA_OBJ_GRP_DOC_CATG_MAP_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -951,6 +962,7 @@ pub(crate) static REC_ALRT_DATA_SRC_EXP_SET_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecAlrtDataSrcExpSetDef"),
         settings_member: None,
     };
@@ -1107,6 +1119,7 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecordAggregationDefinition"),
         settings_member: None,
     };
@@ -1182,6 +1195,8 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
+    declared_values:
+        <RecordAggregationDefinitionAggregationType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1253,6 +1268,7 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_STATUS_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
+    declared_values: <RecordAggregationDefinitionStatus as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1328,6 +1344,7 @@ pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR: crate::descripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1399,6 +1416,7 @@ pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
+    declared_values: <RecordAggregationJoinConditionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1501,6 +1519,7 @@ pub(crate) static RECORD_AGGREGATION_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1573,6 +1592,7 @@ pub(crate) static RECORD_ALERT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecordAlertCategory"),
         settings_member: None,
     };
@@ -1679,6 +1699,7 @@ pub(crate) static RECORD_ALERT_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDe
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecordAlertDataSource"),
         settings_member: None,
     };
@@ -1753,6 +1774,7 @@ pub(crate) static RECORD_ALERT_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        declared_values: <RecordAlertDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1856,6 +1878,7 @@ pub(crate) static RECORD_ALERT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RecordAlertTemplate"),
         settings_member: None,
     };
@@ -1930,6 +1953,7 @@ pub(crate) static RECORD_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        declared_values: <RecordSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1997,6 +2021,7 @@ pub(crate) static RELATED_ONBOARDING_DATA_OBJ_ROLE_DESCRIPTOR: crate::descriptor
         feature: "associationengine",
         bases: &[],
         fields: &[],
+        declared_values: <RelatedOnboardingDataObjRole as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2039,6 +2064,7 @@ pub(crate) static RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2096,6 +2122,7 @@ pub(crate) static RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2183,6 +2210,7 @@ pub(crate) static RETRIEVAL_SUMMARY_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RetrievalSummaryDefinition"),
         settings_member: None,
     };

@@ -84,6 +84,7 @@ pub(crate) static INBOUND_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("InboundCertificate"),
         settings_member: None,
     };

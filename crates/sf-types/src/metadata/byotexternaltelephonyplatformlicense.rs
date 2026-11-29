@@ -99,6 +99,7 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CallCenterRoutingMap"),
         settings_member: None,
     };

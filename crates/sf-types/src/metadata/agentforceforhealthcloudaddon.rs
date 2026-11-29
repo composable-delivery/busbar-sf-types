@@ -65,6 +65,7 @@ pub(crate) static DOC_EXTRACT_DEF_FLDR_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        declared_values: <DocExtractDefFldrType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -152,6 +153,7 @@ pub(crate) static DOC_EXTRACT_REQ_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        declared_values: <DocExtractReqStepType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -320,6 +322,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -394,6 +397,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        declared_values: <DocumentExtractionDefStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -452,6 +456,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_STEP_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -520,6 +525,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "agentforceforhealthcloudaddon",
         bases: &[],
         fields: &[],
+        declared_values: <DocumentExtractionDefType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -638,6 +644,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -712,6 +719,7 @@ pub(crate) static DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -827,6 +835,7 @@ pub(crate) static EINSTEIN_AI_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinAI"),
     };
@@ -1112,6 +1121,7 @@ pub(crate) static EINSTEIN_GPT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinGpt"),
     };

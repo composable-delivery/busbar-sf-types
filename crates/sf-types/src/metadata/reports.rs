@@ -68,6 +68,7 @@ pub(crate) static CHART_AXIS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartAxis as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -138,6 +139,7 @@ pub(crate) static CHART_BACKGROUND_DIRECTION_DESCRIPTOR: crate::descriptor::Type
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartBackgroundDirection as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -273,6 +275,7 @@ pub(crate) static CHART_COLOR_PALETTES_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartColorPalettes as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -343,6 +346,7 @@ pub(crate) static CHART_LEGEND_POSITION_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartLegendPosition as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -411,6 +415,7 @@ pub(crate) static CHART_POSITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartPosition as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -478,6 +483,7 @@ pub(crate) static CHART_RANGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartRangeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -542,6 +548,7 @@ pub(crate) static CHART_SUMMARY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -609,6 +616,7 @@ pub(crate) static CHART_THEME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartTheme as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -767,6 +775,7 @@ pub(crate) static CHART_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -857,6 +866,7 @@ pub(crate) static CHART_UNITS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ChartUnits as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1233,6 +1243,7 @@ pub(crate) static DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Dashboard"),
         settings_member: None,
     };
@@ -1990,6 +2001,7 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2167,6 +2179,7 @@ pub(crate) static DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2308,6 +2321,7 @@ pub(crate) static DASHBOARD_COMPONENT_CONTENT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2387,6 +2401,7 @@ pub(crate) static DASHBOARD_COMPONENT_FILTER_DESCRIPTOR: crate::descriptor::Type
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <DashboardComponentFilter as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2461,6 +2476,7 @@ pub(crate) static DASHBOARD_COMPONENT_GROUPING_SORT_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2492,6 +2508,7 @@ pub(crate) static DASHBOARD_COMPONENT_GROUPING_SORT_PROPERTIES_DESCRIPTOR:
             &DASHBOARD_COMPONENT_GROUPING_SORT_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -2536,6 +2553,7 @@ pub(crate) static DASHBOARD_COMPONENT_SECTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2607,6 +2625,7 @@ pub(crate) static DASHBOARD_COMPONENT_SIZE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <DashboardComponentSize as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2655,6 +2674,7 @@ pub(crate) static DASHBOARD_COMPONENT_SORT_INFO_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2842,6 +2862,7 @@ pub(crate) static DASHBOARD_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <DashboardComponentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2906,6 +2927,7 @@ pub(crate) static DASHBOARD_DYNAMIC_VALUE_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2950,6 +2972,7 @@ pub(crate) static DASHBOARD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2978,6 +3001,7 @@ pub(crate) static DASHBOARD_FILTER_COLUMN_DESCRIPTOR: crate::descriptor::TypeDes
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3089,6 +3113,7 @@ pub(crate) static DASHBOARD_FILTER_OPERATION_DESCRIPTOR: crate::descriptor::Type
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <DashboardFilterOperation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3133,6 +3158,7 @@ pub(crate) static DASHBOARD_FILTER_OPTION_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3223,6 +3249,7 @@ pub(crate) static DASHBOARD_FLEX_TABLE_COMPONENT_PROPERTIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3323,6 +3350,7 @@ pub(crate) static DASHBOARD_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("DashboardFolder"),
         settings_member: None,
     };
@@ -3397,6 +3425,7 @@ pub(crate) static DASHBOARD_GRID_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3448,6 +3477,7 @@ pub(crate) static DASHBOARD_GRID_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3575,6 +3605,7 @@ pub(crate) static DASHBOARD_TABLE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3646,6 +3677,7 @@ pub(crate) static DASHBOARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <DashboardType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3719,6 +3751,7 @@ pub(crate) static DATA_CATEGORY_FILTER_OPERATION_DESCRIPTOR: crate::descriptor::
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <DataCategoryFilterOperation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3787,6 +3820,7 @@ pub(crate) static OBJECT_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ObjectFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3842,6 +3876,7 @@ pub(crate) static OBJECT_RELATIONSHIP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4409,6 +4444,7 @@ pub(crate) static REPORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Report"),
         settings_member: None,
     };
@@ -4504,6 +4540,7 @@ pub(crate) static REPORT_AGGR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportAggrType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4670,6 +4707,7 @@ pub(crate) static REPORT_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4740,6 +4778,7 @@ pub(crate) static REPORT_AGGREGATE_DATATYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportAggregateDatatype as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4795,6 +4834,7 @@ pub(crate) static REPORT_AGGREGATE_FILTER_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4824,6 +4864,7 @@ pub(crate) static REPORT_AGGREGATE_REFERENCE_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4879,6 +4920,7 @@ pub(crate) static REPORT_BLOCK_INFO_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5002,6 +5044,7 @@ pub(crate) static REPORT_BUCKET_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5060,6 +5103,7 @@ pub(crate) static REPORT_BUCKET_FIELD_SOURCE_VALUE_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5131,6 +5175,7 @@ pub(crate) static REPORT_BUCKET_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportBucketFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5175,6 +5220,7 @@ pub(crate) static REPORT_BUCKET_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5566,6 +5612,7 @@ pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5642,6 +5689,7 @@ pub(crate) static REPORT_CHART_SIZE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportChartSize as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5769,6 +5817,7 @@ pub(crate) static REPORT_COLOR_RANGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5864,6 +5913,7 @@ pub(crate) static REPORT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -5940,6 +5990,7 @@ pub(crate) static REPORT_CROSS_FILTER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6029,6 +6080,7 @@ pub(crate) static REPORT_CUSTOM_DETAIL_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6084,6 +6136,7 @@ pub(crate) static REPORT_DATA_CATEGORY_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6148,6 +6201,7 @@ pub(crate) static REPORT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6245,6 +6299,7 @@ pub(crate) static REPORT_FILTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6344,6 +6399,7 @@ pub(crate) static REPORT_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ReportFolder"),
         settings_member: None,
     };
@@ -6423,6 +6479,7 @@ pub(crate) static REPORT_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportFormat as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6482,6 +6539,7 @@ pub(crate) static REPORT_FORMATTING_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6542,6 +6600,7 @@ pub(crate) static REPORT_FORMATTING_RULE_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6610,6 +6669,7 @@ pub(crate) static REPORT_FORMULA_NULL_TREATMENT_DESCRIPTOR: crate::descriptor::T
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportFormulaNullTreatment as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6732,6 +6792,7 @@ pub(crate) static REPORT_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6790,6 +6851,7 @@ pub(crate) static REPORT_HIERARCHY_SCOPE_BINDING_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6861,6 +6923,7 @@ pub(crate) static REPORT_HIERARCHY_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportHierarchyScopeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6890,6 +6953,7 @@ pub(crate) static REPORT_HISTORICAL_SELECTOR_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6934,6 +6998,7 @@ pub(crate) static REPORT_LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6978,6 +7043,7 @@ pub(crate) static REPORT_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7048,6 +7114,7 @@ pub(crate) static REPORT_SORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportSortType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7113,6 +7180,7 @@ pub(crate) static REPORT_TIME_FRAME_FILTER_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7250,6 +7318,7 @@ pub(crate) static REPORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ReportType"),
         settings_member: None,
     };
@@ -7414,6 +7483,7 @@ pub(crate) static REPORT_TYPE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <ReportTypeCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7483,6 +7553,7 @@ pub(crate) static REPORT_TYPE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -7593,6 +7664,7 @@ pub(crate) static USER_DATE_GRANULARITY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <UserDateGranularity as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7918,6 +7990,7 @@ pub(crate) static USER_DATE_INTERVAL_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "reports",
         bases: &[],
         fields: &[],
+        declared_values: <UserDateInterval as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

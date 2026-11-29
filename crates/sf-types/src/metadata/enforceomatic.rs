@@ -81,6 +81,7 @@ pub(crate) static CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        declared_values: <Category as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -151,6 +152,7 @@ pub(crate) static EFFECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        declared_values: <Effect as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -409,6 +411,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Untyped,
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PolicyRuleDefinition"),
         settings_member: None,
     };
@@ -524,6 +527,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PolicyRuleDefinitionSet"),
         settings_member: None,
     };
@@ -605,6 +609,7 @@ pub(crate) static PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR: crate::descriptor::
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        declared_values: <PrincipalAuthenticationLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -716,6 +721,7 @@ pub(crate) static RESOURCE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        declared_values: <ResourceTransform as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -792,6 +798,7 @@ pub(crate) static RULE_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        declared_values: <RuleConsumer as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -859,6 +866,7 @@ pub(crate) static RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        declared_values: <RulePrincipalScopeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -930,6 +938,7 @@ pub(crate) static RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "enforceomatic",
         bases: &[],
         fields: &[],
+        declared_values: <RuleResourceScopeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

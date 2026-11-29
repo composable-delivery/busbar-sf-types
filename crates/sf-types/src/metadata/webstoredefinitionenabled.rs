@@ -348,6 +348,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WebStoreBundle"),
         settings_member: None,
     };

@@ -117,6 +117,7 @@ pub(crate) static ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -280,6 +281,7 @@ pub(crate) static ODT_ITEM_FILTER_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        declared_values: <ODTItemFilterDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -335,6 +337,7 @@ pub(crate) static OMNI_ASSESSMENT_TASK_METADATA_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1050,6 +1053,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniDataTransform"),
         settings_member: None,
     };
@@ -1129,6 +1133,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        declared_values: <OmniDataTransformInputType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1742,6 +1747,7 @@ pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2251,6 +2257,7 @@ pub(crate) static OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniIntegrationProcedure"),
         settings_member: None,
     };
@@ -2533,6 +2540,7 @@ pub(crate) static OMNI_PROCESS_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2597,6 +2605,7 @@ pub(crate) static OMNI_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        declared_values: <OmniProcessType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3096,6 +3105,7 @@ pub(crate) static OMNI_SCRIPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniScript"),
         settings_member: None,
     };
@@ -3334,6 +3344,7 @@ pub(crate) static OMNI_UI_CARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OmniUiCard"),
         settings_member: None,
     };
@@ -3407,6 +3418,7 @@ pub(crate) static OMNI_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "omnistudioorgperm",
         bases: &[],
         fields: &[],
+        declared_values: <OmniUiCardType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

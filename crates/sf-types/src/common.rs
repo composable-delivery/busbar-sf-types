@@ -62,6 +62,7 @@ pub(crate) static ACCESS_METHOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <AccessMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -168,6 +169,7 @@ pub(crate) static ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -258,6 +260,7 @@ pub(crate) static ACTION_OVERRIDE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ActionOverrideType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -331,6 +334,7 @@ pub(crate) static ADV_ACCT_FCST_AGGREGATION_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <AdvAcctFcstAggregationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -403,6 +407,7 @@ pub(crate) static ADV_ACCT_FCST_COMPUTATION_METHOD_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <AdvAcctFcstComputationMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -471,6 +476,7 @@ pub(crate) static ADV_ACCT_FCST_MEASURE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <AdvAcctFcstMeasureType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -585,6 +591,7 @@ pub(crate) static ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -680,6 +687,7 @@ pub(crate) static ADV_ACCT_FRCST_DISPLAY_GROUP_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -745,6 +753,7 @@ pub(crate) static ADV_ACCT_FRCST_DISPLAY_GROUP_TYPE_DESCRIPTOR: crate::descripto
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <AdvAcctFrcstDisplayGroupType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -802,6 +811,7 @@ pub(crate) static ADV_ACCT_FRCST_DPLY_GROUP_ITEM_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -925,6 +935,7 @@ pub(crate) static APPLICATION_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ApplicationSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1069,6 +1080,7 @@ pub(crate) static BOT_DIALOG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1132,6 +1144,7 @@ pub(crate) static BOT_INVOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1232,6 +1245,7 @@ pub(crate) static BOT_INVOCATION_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1303,6 +1317,7 @@ pub(crate) static BOT_INVOCATION_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotInvocationMappingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1351,6 +1366,7 @@ pub(crate) static BOT_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1394,6 +1410,7 @@ pub(crate) static BOT_NAVIGATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1472,6 +1489,7 @@ pub(crate) static BOT_NAVIGATION_LINK_DESCRIPTOR: crate::descriptor::TypeDescrip
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1542,6 +1560,7 @@ pub(crate) static BOT_NAVIGATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotNavigationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1589,6 +1608,7 @@ pub(crate) static BOT_QUICK_REPLY_OPTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1657,6 +1677,7 @@ pub(crate) static BOT_QUICK_REPLY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotQuickReplyType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1869,6 +1890,7 @@ pub(crate) static BOT_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1938,6 +1960,7 @@ pub(crate) static BOT_STEP_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2032,6 +2055,7 @@ pub(crate) static BOT_STEP_CONDITION_OPERATOR_TYPE_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotStepConditionOperatorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2135,6 +2159,7 @@ pub(crate) static BOT_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotStepType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2213,6 +2238,7 @@ pub(crate) static BOT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2318,6 +2344,7 @@ pub(crate) static BOT_VARIABLE_OPERAND_DESCRIPTOR: crate::descriptor::TypeDescri
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2607,6 +2634,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2690,6 +2718,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotVariableOperationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2758,6 +2787,7 @@ pub(crate) static BOT_WIDGET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <BotWidgetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2825,6 +2855,7 @@ pub(crate) static CALCULATED_INSIGHT_CREATION_TYPE_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <CalculatedInsightCreationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2936,6 +2967,7 @@ pub(crate) static CANVAS_LOCATION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <CanvasLocationOptions as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3007,6 +3039,7 @@ pub(crate) static CANVAS_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <CanvasOptions as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3118,6 +3151,7 @@ pub(crate) static CONVERSATION_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3169,6 +3203,7 @@ pub(crate) static CONVERSATION_CONTEXT_VARIABLE_MAPPING_DESCRIPTOR:
             )),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3257,6 +3292,7 @@ pub(crate) static CONVERSATION_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3329,6 +3365,8 @@ pub(crate) static CONVERSATION_DEFINITION_LOGICAL_OPERATOR_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    declared_values:
+        <ConversationDefinitionLogicalOperatorType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3387,6 +3425,7 @@ pub(crate) static CONVERSATION_DEFINITION_RICH_MESSAGE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3416,6 +3455,7 @@ pub(crate) static CONVERSATION_DEFINITION_STEP_GOAL_MAPPING_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3519,6 +3559,7 @@ pub(crate) static CONVERSATION_INVOCABLE_TARGET_TYPE_DESCRIPTOR: crate::descript
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationInvocableTargetType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3587,6 +3628,7 @@ pub(crate) static CONVERSATION_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationMappingType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3655,6 +3697,7 @@ pub(crate) static CONVERSATION_MESSAGE_EXECUTION_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationMessageExecutionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3807,6 +3850,7 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3898,6 +3942,7 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_CONDITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -3927,6 +3972,7 @@ pub(crate) static CONVERSATION_RECORD_LOOKUP_FIELD_DESCRIPTOR: crate::descriptor
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -3971,6 +4017,7 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4024,6 +4071,7 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -4089,6 +4137,7 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_PARAM_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationSystemMessageParamType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -4157,6 +4206,7 @@ pub(crate) static CONVERSATION_SYSTEM_MESSAGE_TYPE_DESCRIPTOR: crate::descriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationSystemMessageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4290,6 +4340,7 @@ pub(crate) static CONVERSATION_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -4355,6 +4406,7 @@ pub(crate) static CONVERSATION_VARIABLE_COLLECTION_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationVariableCollectionType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -4454,6 +4506,8 @@ pub(crate) static CONVERSATION_VARIABLE_OPERAND_SOURCE_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    declared_values:
+        <ConversationVariableOperandSourceType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -4529,6 +4583,7 @@ pub(crate) static CONVERSATION_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ConversationVariableType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4597,6 +4652,7 @@ pub(crate) static CONVERSATION_VARIABLE_VISIBILITY_TYPE_DESCRIPTOR:
     feature: "common",
     bases: &[],
     fields: &[],
+    declared_values: <ConversationVariableVisibilityType as crate::open_enum::OpenEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -5381,6 +5437,7 @@ pub(crate) static COUNTRY_ISO_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <CountryIsoCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6123,6 +6180,7 @@ pub(crate) static CURRENCY_ISO_CODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <CurrencyIsoCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6201,6 +6259,7 @@ pub(crate) static DATA_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <DataConnectionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6328,6 +6387,7 @@ pub(crate) static DATA_CONNECTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <DataConnectorType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6482,6 +6542,7 @@ pub(crate) static DEFINITION_CREATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <DefinitionCreationType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6550,6 +6611,7 @@ pub(crate) static DEVICE_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <DevicePlatformType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6618,6 +6680,7 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_LABEL_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6677,6 +6740,7 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -6768,6 +6832,7 @@ pub(crate) static EMBEDDED_SERVICE_FEATURE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceFeature as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9715,6 +9780,7 @@ pub(crate) static EMBEDDED_SERVICE_LABEL_KEY_DESCRIPTOR: crate::descriptor::Type
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceLabelKey as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9759,6 +9825,7 @@ pub(crate) static EMBEDDED_SERVICE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -9827,6 +9894,7 @@ pub(crate) static EMBEDDED_SERVICE_RESOURCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <EmbeddedServiceResourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9930,6 +9998,7 @@ pub(crate) static ENCODING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <Encoding as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10004,6 +10073,7 @@ pub(crate) static ENFORCEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <EnforcementType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10134,6 +10204,7 @@ pub(crate) static EXPS_SET_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10264,6 +10335,7 @@ pub(crate) static EXPS_SET_INTERFACE_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetInterfaceSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10419,6 +10491,7 @@ pub(crate) static EXPS_SET_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ExpsSetProcessType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10598,6 +10671,7 @@ pub(crate) static FEED_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FeedItemType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10667,6 +10741,7 @@ pub(crate) static FILTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -10777,6 +10852,7 @@ pub(crate) static FILTER_OPERATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FilterOperation as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10883,6 +10959,7 @@ pub(crate) static FILTER_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FilterScope as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10989,6 +11066,7 @@ pub(crate) static FLOW_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FlowDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11255,6 +11333,7 @@ pub(crate) static FLOW_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FlowProcessType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11328,6 +11407,7 @@ pub(crate) static FOLDER_ACCESS_TYPES_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FolderAccessTypes as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11382,6 +11462,7 @@ pub(crate) static FOLDER_SHARE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -11452,6 +11533,7 @@ pub(crate) static FOLDER_SHARE_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeD
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FolderShareAccessLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11583,6 +11665,7 @@ pub(crate) static FOLDER_SHARED_TO_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FolderSharedToType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11670,6 +11753,7 @@ pub(crate) static FORECAST_CATEGORIES_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ForecastCategories as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11740,6 +11824,7 @@ pub(crate) static FORM_FACTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <FormFactor as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11810,6 +11895,7 @@ pub(crate) static GEN_AI_BOT_TONE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <GenAiBotToneType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -19882,6 +19968,7 @@ pub(crate) static INVOCABLE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <InvocableActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -20638,6 +20725,7 @@ pub(crate) static LANGUAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <Language as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -20716,6 +20804,7 @@ pub(crate) static LAYOUT_SECTION_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <LayoutSectionStyle as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -20878,6 +20967,7 @@ pub(crate) static MESSAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <MessageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -20906,6 +20996,7 @@ pub(crate) static METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -20934,6 +21025,7 @@ pub(crate) static METADATA_AI_DESCRIPTOR_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -20969,6 +21061,7 @@ pub(crate) static METADATA_ENRICHMENTS_DESCRIPTOR: crate::descriptor::TypeDescri
                 &METADATA_AI_DESCRIPTOR_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -21012,6 +21105,7 @@ pub(crate) static METADATA_WITH_CONTENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -21067,6 +21161,7 @@ pub(crate) static OBJECT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -21110,6 +21205,7 @@ pub(crate) static OBJECT_MAPPING_FIELD_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -21846,6 +21942,7 @@ pub(crate) static OMNI_SCRIPT_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor:
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -21914,6 +22011,7 @@ pub(crate) static ORDER_LIFE_CYCLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <OrderLifeCycleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -21988,6 +22086,7 @@ pub(crate) static PERIOD_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <PeriodTypes as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -22046,6 +22145,7 @@ pub(crate) static PLATFORM_ACTION_LIST_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -22184,6 +22284,7 @@ pub(crate) static PLATFORM_ACTION_LIST_CONTEXT_DESCRIPTOR: crate::descriptor::Ty
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformActionListContext as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -22248,6 +22349,7 @@ pub(crate) static PLATFORM_ACTION_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -22335,6 +22437,7 @@ pub(crate) static PLATFORM_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <PlatformActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -22402,6 +22505,7 @@ pub(crate) static PRICING_STRATEGY_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <PricingStrategy as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -22472,6 +22576,7 @@ pub(crate) static PRODUCT_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ProductGrouping as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -22563,6 +22668,7 @@ pub(crate) static PROFILE_ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -22708,6 +22814,7 @@ pub(crate) static PROFILE_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -22776,6 +22883,7 @@ pub(crate) static PUBLIC_FOLDER_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <PublicFolderAccess as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -22806,6 +22914,7 @@ pub(crate) static QUICK_ACTION_LIST_DESCRIPTOR: crate::descriptor::TypeDescripto
                 &QUICK_ACTION_LIST_ITEM_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -22834,6 +22943,7 @@ pub(crate) static QUICK_ACTION_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -22922,6 +23032,7 @@ pub(crate) static REPORT_SUMMARY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <ReportSummaryType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -23041,6 +23152,7 @@ pub(crate) static ROLE_OR_TERRITORY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -23111,6 +23223,7 @@ pub(crate) static SAML_INITIATION_METHOD_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <SamlInitiationMethod as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -23182,6 +23295,7 @@ pub(crate) static SESSION_SECURITY_LEVEL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <SessionSecurityLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -23473,6 +23587,7 @@ pub(crate) static SHARED_TO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -23551,6 +23666,7 @@ pub(crate) static SITE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <SiteType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -23618,6 +23734,7 @@ pub(crate) static SORT_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <SortOrder as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -23665,6 +23782,7 @@ pub(crate) static SYNONYM_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -23735,6 +23853,7 @@ pub(crate) static TAX_LOCALE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <TaxLocaleType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -23805,6 +23924,7 @@ pub(crate) static UI_BEHAVIOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <UiBehavior as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -23863,6 +23983,7 @@ pub(crate) static UI_FORMULA_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -23910,6 +24031,7 @@ pub(crate) static UI_FORMULA_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -23977,6 +24099,7 @@ pub(crate) static USAGE_TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <UsageTag as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -24044,6 +24167,7 @@ pub(crate) static WEB_LINK_AVAILABILITY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <WebLinkAvailability as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -24115,6 +24239,7 @@ pub(crate) static WEB_LINK_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <WebLinkDisplayType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -24186,6 +24311,7 @@ pub(crate) static WEB_LINK_POSITION_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <WebLinkPosition as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -24262,6 +24388,7 @@ pub(crate) static WEB_LINK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <WebLinkType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -24344,6 +24471,7 @@ pub(crate) static WEB_LINK_WINDOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <WebLinkWindowType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -24414,6 +24542,7 @@ pub(crate) static WEB_STORE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <WebStoreType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -24442,6 +24571,7 @@ pub(crate) static WORKFLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -24485,6 +24615,7 @@ pub(crate) static WORKFLOW_ACTION_REFERENCE_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -24584,6 +24715,7 @@ pub(crate) static WORKFLOW_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "common",
         bases: &[],
         fields: &[],
+        declared_values: <WorkflowActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

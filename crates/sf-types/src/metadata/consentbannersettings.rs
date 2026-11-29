@@ -171,6 +171,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -400,6 +401,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ActionableListDefinition"),
         settings_member: None,
     };
@@ -483,6 +485,7 @@ pub(crate) static ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        declared_values: <ActionableListKPIAggType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -551,6 +554,7 @@ pub(crate) static ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        declared_values: <ActionableListKPIStType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -595,6 +599,7 @@ pub(crate) static ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -678,6 +683,7 @@ pub(crate) static ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        declared_values: <ActionableListSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -750,6 +756,7 @@ pub(crate) static ACTIONABLE_LIST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        declared_values: <ActionableListType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -869,6 +876,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ActnblListKeyPrfmIndDef"),
         settings_member: None,
     };
@@ -946,6 +954,7 @@ pub(crate) static DATASET_COLUMN_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        declared_values: <DatasetColumnDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1044,6 +1053,7 @@ pub(crate) static DATATABLE_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
+        declared_values: <DatatableDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

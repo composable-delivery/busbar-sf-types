@@ -125,6 +125,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("WorkforceEngagement"),
     };

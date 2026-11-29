@@ -5514,6 +5514,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             ),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };

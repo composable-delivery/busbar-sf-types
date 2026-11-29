@@ -189,6 +189,7 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesAutomotive"),
     };

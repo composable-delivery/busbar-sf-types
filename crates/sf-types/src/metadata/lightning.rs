@@ -25,6 +25,7 @@ pub(crate) static ALLOWED_DOMAINS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 &DOMAIN_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -53,6 +54,7 @@ pub(crate) static COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -83,6 +85,7 @@ pub(crate) static COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 &COMPONENT_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -111,6 +114,7 @@ pub(crate) static DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -222,6 +226,7 @@ pub(crate) static LIGHTNING_BOLT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LightningBolt"),
         settings_member: None,
     };
@@ -346,6 +351,7 @@ pub(crate) static LIGHTNING_BOLT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "lightning",
         bases: &[],
         fields: &[],
+        declared_values: <LightningBoltCategory as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -403,6 +409,7 @@ pub(crate) static LIGHTNING_BOLT_FEATURES_DESCRIPTOR: crate::descriptor::TypeDes
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -445,6 +452,7 @@ pub(crate) static LIGHTNING_BOLT_IMAGES_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -489,6 +497,7 @@ pub(crate) static LIGHTNING_BOLT_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -607,6 +616,7 @@ pub(crate) static LIGHTNING_OUT_APP_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LightningOutApp"),
         settings_member: None,
     };
@@ -680,6 +690,7 @@ pub(crate) static LIGHTNING_OUT_APP_RUNTIME_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "lightning",
         bases: &[],
         fields: &[],
+        declared_values: <LightningOutAppRuntimeType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -752,6 +763,7 @@ pub(crate) static LIGHTNING_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("LightningTypeBundle"),
         settings_member: None,
     };
@@ -824,6 +836,7 @@ pub(crate) static LIGHTNING_TYPE_BUNDLE_RESOURCE_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

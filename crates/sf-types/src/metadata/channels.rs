@@ -93,6 +93,7 @@ pub(crate) static AGGREGATOR_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <AggregatorName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -207,6 +208,7 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ChannelLayout"),
         settings_member: None,
     };
@@ -241,6 +243,7 @@ pub(crate) static CHANNEL_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -311,6 +314,7 @@ pub(crate) static CLI_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CliStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -384,6 +388,7 @@ pub(crate) static CODE_ACQUISITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CodeAcquisitionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -452,6 +457,7 @@ pub(crate) static CODE_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CodeFeature as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -522,6 +528,7 @@ pub(crate) static CODE_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CodeProvider as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -624,6 +631,7 @@ pub(crate) static CODE_PROVISIONING_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CodeProvisioningStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -739,6 +747,7 @@ pub(crate) static CODE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CodeStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -829,6 +838,7 @@ pub(crate) static CODE_SUB_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CodeSubType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -985,6 +995,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1608,6 +1619,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1685,6 +1697,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <CommunicationChannelLineType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1764,6 +1777,7 @@ pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1861,6 +1875,7 @@ pub(crate) static REGULATORY_STATUS_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <RegulatoryStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2503,6 +2518,7 @@ pub(crate) static SOURCE_COUNTRY_CODE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "channels",
         bases: &[],
         fields: &[],
+        declared_values: <SourceCountryCode as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

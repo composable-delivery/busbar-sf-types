@@ -78,6 +78,7 @@ pub(crate) static CUSTOM_FIELD_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -154,6 +155,7 @@ pub(crate) static CUSTOM_FIELD_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "b2ccommercegmv",
         bases: &[],
         fields: &[],
+        declared_values: <CustomFieldDisplayType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -653,6 +655,7 @@ pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("WebStoreTemplate"),
         settings_member: None,
     };

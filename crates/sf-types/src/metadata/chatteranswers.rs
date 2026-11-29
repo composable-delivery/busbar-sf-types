@@ -215,6 +215,7 @@ pub(crate) static CHATTER_ANSWERS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ChatterAnswers"),
     };

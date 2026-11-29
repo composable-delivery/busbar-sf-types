@@ -131,6 +131,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -236,6 +237,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -287,6 +289,7 @@ pub(crate) static CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeD
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -454,6 +457,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -511,6 +515,7 @@ pub(crate) static FEED_LAYOUT_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -610,6 +615,7 @@ pub(crate) static FEED_LAYOUT_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "layouts",
         bases: &[],
         fields: &[],
+        declared_values: <FeedLayoutComponentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -674,6 +680,7 @@ pub(crate) static FEED_LAYOUT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -744,6 +751,7 @@ pub(crate) static FEED_LAYOUT_FILTER_POSITION_DESCRIPTOR: crate::descriptor::Typ
         feature: "layouts",
         bases: &[],
         fields: &[],
+        declared_values: <FeedLayoutFilterPosition as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -815,6 +823,7 @@ pub(crate) static FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "layouts",
         bases: &[],
         fields: &[],
+        declared_values: <FeedLayoutFilterType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1182,6 +1191,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Layout"),
         settings_member: None,
     };
@@ -1231,6 +1241,7 @@ pub(crate) static LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1298,6 +1309,7 @@ pub(crate) static LAYOUT_HEADER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "layouts",
         bases: &[],
         fields: &[],
+        declared_values: <LayoutHeader as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1508,6 +1520,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1610,6 +1623,7 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1653,6 +1667,7 @@ pub(crate) static MINI_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1683,6 +1698,7 @@ pub(crate) static PRIMARY_TAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDesc
                 &CONTAINER_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1714,6 +1730,7 @@ pub(crate) static RELATED_CONTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 &RELATED_CONTENT_ITEM_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1744,6 +1761,7 @@ pub(crate) static RELATED_CONTENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 &LAYOUT_ITEM_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1787,6 +1805,7 @@ pub(crate) static RELATED_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1890,6 +1909,7 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2028,6 +2048,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2099,6 +2120,7 @@ pub(crate) static REPORT_CHART_COMPONENT_SIZE_DESCRIPTOR: crate::descriptor::Typ
         feature: "layouts",
         bases: &[],
         fields: &[],
+        declared_values: <ReportChartComponentSize as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2261,6 +2283,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2291,6 +2314,7 @@ pub(crate) static SUBTAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescripto
                 &CONTAINER_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2382,6 +2406,7 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2466,6 +2491,7 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2568,6 +2594,7 @@ pub(crate) static SUMMARY_LAYOUT_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "layouts",
         bases: &[],
         fields: &[],
+        declared_values: <SummaryLayoutStyle as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

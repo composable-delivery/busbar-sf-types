@@ -68,6 +68,7 @@ pub(crate) static CONTEXT_ATTR_HYDRATION_DETAIL_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -274,6 +275,7 @@ pub(crate) static CONTEXT_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -380,6 +382,7 @@ pub(crate) static CONTEXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        declared_values: <ContextAttributeDataType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -454,6 +457,7 @@ pub(crate) static CONTEXT_ATTRIBUTE_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        declared_values: <ContextAttributeFieldType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -547,6 +551,7 @@ pub(crate) static CONTEXT_ATTRIBUTE_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -802,6 +807,7 @@ pub(crate) static CONTEXT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("ContextDefinition"),
         settings_member: None,
     };
@@ -896,6 +902,7 @@ pub(crate) static CONTEXT_DEFINITION_FILTER_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -944,6 +951,7 @@ pub(crate) static CONTEXT_DEFINITION_REFERENCE_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1003,6 +1011,7 @@ pub(crate) static CONTEXT_DEFINITION_TFRM_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1162,6 +1171,7 @@ pub(crate) static CONTEXT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1271,6 +1281,7 @@ pub(crate) static CONTEXT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1373,6 +1384,7 @@ pub(crate) static CONTEXT_MAPPING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1458,6 +1470,7 @@ pub(crate) static CONTEXT_MAPPING_CONFIG_USAGE_TYPE_DESCRIPTOR: crate::descripto
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        declared_values: <ContextMappingConfigUsageType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1489,6 +1502,7 @@ pub(crate) static CONTEXT_MAPPING_INTENT_DESCRIPTOR: crate::descriptor::TypeDesc
                 &CONTEXT_MAPPING_INTENT_TYPE_DESCRIPTOR,
             )),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1564,6 +1578,7 @@ pub(crate) static CONTEXT_MAPPING_INTENT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        declared_values: <ContextMappingIntentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1719,6 +1734,7 @@ pub(crate) static CONTEXT_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1762,6 +1778,7 @@ pub(crate) static CONTEXT_NODE_ATTR_DICTIONARY_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1885,6 +1902,7 @@ pub(crate) static CONTEXT_NODE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1932,6 +1950,7 @@ pub(crate) static CONTEXT_TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1996,6 +2015,7 @@ pub(crate) static CONTEXT_TFRM_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        declared_values: <ContextTfrmSourceType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2044,6 +2064,7 @@ pub(crate) static CTX_ATTR_HYDRATION_CTX_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2161,6 +2182,7 @@ pub(crate) static INS_POLICY_LIFECYCLE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2262,6 +2284,7 @@ pub(crate) static INS_POLICY_LIFECYCLE_PROCESS_DESCRIPTOR: crate::descriptor::Ty
         feature: "contextservice",
         bases: &[],
         fields: &[],
+        declared_values: <InsPolicyLifecycleProcess as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

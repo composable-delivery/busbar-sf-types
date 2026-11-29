@@ -82,6 +82,7 @@ pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CustomFeedFilter"),
         settings_member: None,
     };
@@ -151,6 +152,7 @@ pub(crate) static FEED_FILTER_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -219,6 +221,7 @@ pub(crate) static FEED_ITEM_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "feed",
         bases: &[],
         fields: &[],
+        declared_values: <FeedItemVisibility as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -306,6 +309,7 @@ pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("PostTemplate"),
         settings_member: None,
     };

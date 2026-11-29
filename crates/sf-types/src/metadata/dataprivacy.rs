@@ -340,6 +340,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -395,6 +396,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -482,6 +484,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR: crate::descripto
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <ConsentPrefCstmzFormItemType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -511,6 +514,7 @@ pub(crate) static CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         }],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -555,6 +559,7 @@ pub(crate) static CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR: crate::descriptor::Ty
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -674,6 +679,7 @@ pub(crate) static CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <ConsentPrefFormCmpntType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -788,6 +794,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -969,6 +976,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1047,6 +1055,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1118,6 +1127,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <ConsentPreferenceFormType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1266,6 +1276,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1371,6 +1382,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1431,6 +1443,7 @@ pub(crate) static CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1462,6 +1475,7 @@ pub(crate) static CONSENT_TEMPLATE_CONTACT_POINT_FILTER_DESCRIPTOR:
             &CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR,
         )),
     }],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1506,6 +1520,7 @@ pub(crate) static CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1571,6 +1586,7 @@ pub(crate) static CONSENT_TEMPLATE_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <ConsentTemplateFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1611,6 +1627,7 @@ pub(crate) static CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         },
     ],
+    declared_values: &[],
     registry_type_name: None,
     settings_member: None,
 };
@@ -1694,6 +1711,7 @@ pub(crate) static CONSENT_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <ConsentTemplateType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1765,6 +1783,7 @@ pub(crate) static CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <ContactPointEntityType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1856,6 +1875,7 @@ pub(crate) static CONTACT_POINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <ContactPointType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1927,6 +1947,7 @@ pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2006,6 +2027,7 @@ pub(crate) static FORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <FormInputType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2073,6 +2095,7 @@ pub(crate) static PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <PrefCenterFormEffectiveType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2147,6 +2170,7 @@ pub(crate) static PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR: crate::descriptor:
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <PrefCenterFormEffectiveUnit as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2226,6 +2250,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2299,6 +2324,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <PrivacyOrgConfigType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2389,6 +2415,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2489,6 +2516,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -2563,6 +2591,7 @@ pub(crate) static UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <UnsubscribeActionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2634,6 +2663,7 @@ pub(crate) static UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
+        declared_values: <UnsubscribeInputType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

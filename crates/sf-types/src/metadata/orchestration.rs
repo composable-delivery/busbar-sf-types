@@ -62,6 +62,7 @@ pub(crate) static ORCHESTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("Orchestration"),
         settings_member: None,
     };
@@ -216,6 +217,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OrchestrationContext"),
         settings_member: None,
     };
@@ -266,6 +268,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DATASET_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -332,6 +335,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR: crate::descriptor::Typ
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };

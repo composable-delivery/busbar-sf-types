@@ -73,6 +73,7 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("BlacklistedConsumer"),
         settings_member: None,
     };
@@ -124,6 +125,7 @@ pub(crate) static CORS_WHITELIST_ORIGIN_DESCRIPTOR: crate::descriptor::TypeDescr
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("CorsWhitelistOrigin"),
         settings_member: None,
     };
@@ -225,6 +227,7 @@ pub(crate) static EXTERNAL_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalConnectionStatus as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -293,6 +296,7 @@ pub(crate) static EXTERNAL_CONNECTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        declared_values: <ExternalConnectionType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -358,6 +362,7 @@ pub(crate) static IP_ADDRESS_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        declared_values: <IPAddressFeature as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -478,6 +483,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("IPAddressRange"),
         settings_member: None,
     };
@@ -551,6 +557,7 @@ pub(crate) static IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        declared_values: <IPAddressUsageScope as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -622,6 +629,7 @@ pub(crate) static INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Type
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        declared_values: <InboundConnPropertyName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -666,6 +674,7 @@ pub(crate) static INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::T
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -767,6 +776,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("InboundNetworkConnection"),
         settings_member: None,
     };
@@ -930,6 +940,7 @@ pub(crate) static OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Typ
         feature: "networksecurity",
         bases: &[],
         fields: &[],
+        declared_values: <OutboundConnPropertyName as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -974,6 +985,7 @@ pub(crate) static OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -1079,6 +1091,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("OutboundNetworkConnection"),
         settings_member: None,
     };
@@ -1131,6 +1144,7 @@ pub(crate) static REDIRECT_WHITELIST_URL_DESCRIPTOR: crate::descriptor::TypeDesc
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: Some("RedirectWhitelistUrl"),
         settings_member: None,
     };

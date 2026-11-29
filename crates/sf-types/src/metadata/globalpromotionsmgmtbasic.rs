@@ -111,6 +111,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
         },
     ],
+    declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("IndustriesUnifiedPromotions"),
 };

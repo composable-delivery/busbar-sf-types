@@ -97,6 +97,7 @@ pub(crate) static FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        declared_values: <FinancialAppComponentType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -162,6 +163,7 @@ pub(crate) static FINANCIAL_APP_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        declared_values: <FinancialAppDomain as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -226,6 +228,7 @@ pub(crate) static FINANCIAL_APP_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        declared_values: <FinancialAppPlatformType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -294,6 +297,7 @@ pub(crate) static FINANCIAL_APP_TAB_LEVEL_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        declared_values: <FinancialAppTabLevel as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -377,6 +381,7 @@ pub(crate) static FINANCIAL_APP_TAB_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "financialservices",
         bases: &[],
         fields: &[],
+        declared_values: <FinancialAppTabType as crate::open_enum::OpenEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -487,6 +492,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -577,6 +583,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 )),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -655,6 +662,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -743,6 +751,7 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
@@ -821,6 +830,7 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 ),
             },
         ],
+        declared_values: &[],
         registry_type_name: None,
         settings_member: None,
     };
