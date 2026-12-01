@@ -226,7 +226,7 @@ fn the_undeclared_values_message_lists_ten_paths_and_holds_no_text() {
     let one = refusal(0);
     assert_eq!(
         one.to_string(),
-        "the document holds enum values the type does not declare, in: Report/format"
+        "the document holds enum values the type does not declare at 68.0: Report/format"
     );
     assert!(std::error::Error::source(&one).is_none());
     assert!(!format!("{one:?}").contains("s3cret"), "{one:?}");
@@ -335,6 +335,11 @@ fn the_undeclared_message_lists_ten_paths_and_counts_the_rest() {
         ))
         .to_string()
     };
+
+    assert_eq!(
+        message(1),
+        "the document holds elements the type does not declare at 68.0: ApexClass/e0"
+    );
 
     let ten = message(10);
     assert!(ten.contains("ApexClass/e9"), "{ten}");

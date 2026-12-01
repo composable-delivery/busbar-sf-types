@@ -31,7 +31,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -41,7 +41,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_field",
@@ -51,7 +51,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_field",
@@ -61,14 +61,16 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccessMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCESS_MAPPING_DESCRIPTOR;
@@ -101,7 +103,7 @@ pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_access_level",
@@ -111,7 +113,7 @@ pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_access_level",
@@ -121,14 +123,16 @@ pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountSharingRuleSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -194,8 +198,10 @@ pub(crate) static CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <CategoryGroupVisibility as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CategoryGroupVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -255,7 +261,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_group",
@@ -265,7 +271,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -275,7 +281,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_published",
@@ -285,7 +291,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -295,7 +301,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "licensed_custom_permissions",
@@ -305,7 +311,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "licensing_authority",
@@ -315,7 +321,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "licensing_authority_provider",
@@ -325,7 +331,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min_platform_version",
@@ -333,7 +339,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "origin",
@@ -343,7 +349,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "revision",
@@ -351,7 +357,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trial_license_duration",
@@ -359,7 +365,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trial_license_quantity",
@@ -367,14 +373,16 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LicenseDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LicenseDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LICENSE_DEFINITION_DESCRIPTOR;
@@ -411,7 +419,7 @@ pub(crate) static LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "license_definition",
@@ -421,14 +429,16 @@ pub(crate) static LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LicensedCustomPermissions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -483,7 +493,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_type",
@@ -493,7 +503,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOGIN_FLOW_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "friendly_name",
@@ -503,7 +513,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ui_login_flow_type",
@@ -513,7 +523,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &UI_LOGIN_FLOW_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_lightning_runtime",
@@ -523,7 +533,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vf_flow_page",
@@ -533,7 +543,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vf_flow_page_title",
@@ -543,14 +553,16 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LoginFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOGIN_FLOW_DESCRIPTOR;
@@ -609,8 +621,10 @@ pub(crate) static LOGIN_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <LoginFlowType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LoginFlowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOGIN_FLOW_TYPE_DESCRIPTOR;
@@ -698,7 +712,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_accesses",
@@ -708,7 +722,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_visibilities",
@@ -718,7 +732,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "class_accesses",
@@ -728,7 +742,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_metadata_type_accesses",
@@ -738,7 +752,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -748,7 +762,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_setting_accesses",
@@ -758,7 +772,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -768,7 +782,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_routing_address_accesses",
@@ -778,7 +792,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -788,7 +802,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_credential_principal_accesses",
@@ -798,7 +812,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_source_accesses",
@@ -808,7 +822,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_permissions",
@@ -818,7 +832,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_accesses",
@@ -828,7 +842,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_computing_summary_def_accesses",
@@ -838,7 +852,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_activation_required",
@@ -848,7 +862,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -858,7 +872,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "license",
@@ -868,7 +882,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_permissions",
@@ -878,7 +892,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_accesses",
@@ -888,7 +902,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_visibilities",
@@ -898,7 +912,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_presence_status_accesses",
@@ -908,7 +922,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_settings",
@@ -918,7 +932,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_TAB_SETTING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_permissions",
@@ -928,14 +942,16 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_USER_PERMISSION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MutingPermissionSet"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MutingPermissionSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1037,7 +1053,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_accesses",
@@ -1047,7 +1063,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_visibilities",
@@ -1057,7 +1073,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "class_accesses",
@@ -1067,7 +1083,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_metadata_type_accesses",
@@ -1077,7 +1093,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -1087,7 +1103,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_setting_accesses",
@@ -1097,7 +1113,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1107,7 +1123,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_routing_address_accesses",
@@ -1117,7 +1133,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -1127,7 +1143,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_credential_principal_accesses",
@@ -1137,7 +1153,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_source_accesses",
@@ -1147,7 +1163,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_permissions",
@@ -1157,7 +1173,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_accesses",
@@ -1167,7 +1183,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_computing_summary_def_accesses",
@@ -1177,7 +1193,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_activation_required",
@@ -1187,7 +1203,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1197,7 +1213,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "license",
@@ -1207,7 +1223,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_permissions",
@@ -1217,7 +1233,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_accesses",
@@ -1227,7 +1243,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_visibilities",
@@ -1237,7 +1253,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_presence_status_accesses",
@@ -1247,7 +1263,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_settings",
@@ -1257,7 +1273,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_TAB_SETTING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_permissions",
@@ -1267,14 +1283,16 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_USER_PERMISSION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PermissionSet"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PERMISSION_SET_DESCRIPTOR;
@@ -1311,7 +1329,7 @@ pub(crate) static PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -1321,14 +1339,16 @@ pub(crate) static PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetAgentAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1360,7 +1380,7 @@ pub(crate) static PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -1370,14 +1390,16 @@ pub(crate) static PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetApexClassAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1409,7 +1431,7 @@ pub(crate) static PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -1419,14 +1441,16 @@ pub(crate) static PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetApexPageAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1456,7 +1480,7 @@ pub(crate) static PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visible",
@@ -1464,14 +1488,16 @@ pub(crate) static PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetApplicationVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1501,7 +1527,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1509,14 +1535,16 @@ pub(crate) static PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetCustomMetadataTypeAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1548,7 +1576,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1558,14 +1586,16 @@ pub(crate) static PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetCustomPermissions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1595,7 +1625,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1603,14 +1633,16 @@ pub(crate) static PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetCustomSettingAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1640,7 +1672,7 @@ pub(crate) static PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1648,14 +1680,16 @@ pub(crate) static PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetEmailRoutingAddressAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1685,7 +1719,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_credential_principal",
@@ -1693,14 +1727,16 @@ pub(crate) static PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetExternalCredentialPrincipalAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1730,7 +1766,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_source",
@@ -1738,14 +1774,16 @@ pub(crate) static PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetExternalDataSourceAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1784,7 +1822,7 @@ pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -1794,7 +1832,7 @@ pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "readable",
@@ -1804,14 +1842,16 @@ pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetFieldPermissions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1843,7 +1883,7 @@ pub(crate) static PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -1853,14 +1893,16 @@ pub(crate) static PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetFlowAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1890,7 +1932,7 @@ pub(crate) static PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enabled",
@@ -1898,14 +1940,16 @@ pub(crate) static PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetGenComputingSummaryDefAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1964,7 +2008,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1974,7 +2018,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -1984,7 +2028,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_activation_required",
@@ -1994,7 +2038,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2004,7 +2048,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "muting_permission_sets",
@@ -2014,7 +2058,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "permission_sets",
@@ -2024,7 +2068,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -2034,14 +2078,16 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PermissionSetGroup"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PERMISSION_SET_GROUP_DESCRIPTOR;
@@ -2096,7 +2142,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_access",
@@ -2106,7 +2152,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PSLD_COMPONENT_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_objects",
@@ -2116,7 +2162,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -2126,7 +2172,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_trial_length_in_days",
@@ -2134,7 +2180,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_trial_license_count",
@@ -2142,7 +2188,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2152,7 +2198,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_license_restrictions",
@@ -2162,14 +2208,16 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PermissionSetLicenseDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetLicenseDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2231,7 +2279,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "allow_delete",
@@ -2239,7 +2287,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "allow_read",
@@ -2247,7 +2295,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "allow_update",
@@ -2255,7 +2303,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2263,14 +2311,16 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetLicenseDefinitionCustomObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2297,13 +2347,15 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-        versions: crate::SUPPORTED_API_VERSIONS,
+        versions: None,
     }],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetLicenseDefinitionCustomPermission {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2352,7 +2404,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_delete",
@@ -2362,7 +2414,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_edit",
@@ -2372,7 +2424,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_read",
@@ -2382,7 +2434,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "modify_all_records",
@@ -2392,7 +2444,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -2402,7 +2454,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "view_all_fields",
@@ -2412,7 +2464,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "view_all_records",
@@ -2422,14 +2474,16 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetObjectPermissions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2459,7 +2513,7 @@ pub(crate) static PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visible",
@@ -2467,14 +2521,16 @@ pub(crate) static PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetRecordTypeVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2504,7 +2560,7 @@ pub(crate) static PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_presence_status",
@@ -2512,14 +2568,16 @@ pub(crate) static PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PermissionSetServicePresenceStatusAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2551,7 +2609,7 @@ pub(crate) static PERMISSION_SET_TAB_SETTING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -2561,14 +2619,16 @@ pub(crate) static PERMISSION_SET_TAB_SETTING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_TAB_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetTabSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2635,8 +2695,10 @@ pub(crate) static PERMISSION_SET_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::T
             <PermissionSetTabVisibility as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetTabVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2668,7 +2730,7 @@ pub(crate) static PERMISSION_SET_USER_PERMISSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2678,14 +2740,16 @@ pub(crate) static PERMISSION_SET_USER_PERMISSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PermissionSetUserPermission {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2784,7 +2848,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_accesses",
@@ -2794,7 +2858,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_AGENT_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_visibilities",
@@ -2804,7 +2868,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category_group_visibilities",
@@ -2814,7 +2878,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "class_accesses",
@@ -2824,7 +2888,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom",
@@ -2834,7 +2898,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_metadata_type_accesses",
@@ -2844,7 +2908,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -2854,7 +2918,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_setting_accesses",
@@ -2864,7 +2928,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2874,7 +2938,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_source_accesses",
@@ -2884,7 +2948,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_permissions",
@@ -2894,7 +2958,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_accesses",
@@ -2904,7 +2968,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_FLOW_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_computing_summary_def_accesses",
@@ -2914,7 +2978,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_assignments",
@@ -2924,7 +2988,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "login_flows",
@@ -2934,7 +2998,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOGIN_FLOW_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "login_hours",
@@ -2944,7 +3008,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_LOGIN_HOURS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "login_ip_ranges",
@@ -2954,7 +3018,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_LOGIN_IP_RANGE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_permissions",
@@ -2964,7 +3028,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PROFILE_OBJECT_PERMISSIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_accesses",
@@ -2974,7 +3038,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile_action_overrides",
@@ -2984,7 +3048,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PROFILE_ACTION_OVERRIDE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_visibilities",
@@ -2994,7 +3058,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_presence_status_accesses",
@@ -3004,7 +3068,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_visibilities",
@@ -3014,7 +3078,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_TAB_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_license",
@@ -3024,7 +3088,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_permissions",
@@ -3034,14 +3098,16 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROFILE_USER_PERMISSION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Profile"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for Profile {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROFILE_DESCRIPTOR;
@@ -3078,7 +3144,7 @@ pub(crate) static PROFILE_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -3088,14 +3154,16 @@ pub(crate) static PROFILE_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileAgentAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROFILE_AGENT_ACCESS_DESCRIPTOR;
@@ -3126,7 +3194,7 @@ pub(crate) static PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -3136,14 +3204,16 @@ pub(crate) static PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileApexClassAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3175,7 +3245,7 @@ pub(crate) static PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -3185,14 +3255,16 @@ pub(crate) static PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileApexPageAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3222,7 +3294,7 @@ pub(crate) static PROFILE_API_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_user_licenses",
@@ -3232,14 +3304,16 @@ pub(crate) static PROFILE_API_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileApiOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROFILE_API_OPTIONS_DESCRIPTOR;
@@ -3272,7 +3346,7 @@ pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default",
@@ -3282,7 +3356,7 @@ pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visible",
@@ -3292,14 +3366,16 @@ pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileApplicationVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3333,7 +3409,7 @@ pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_category_group",
@@ -3343,7 +3419,7 @@ pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -3353,14 +3429,16 @@ pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CATEGORY_GROUP_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileCategoryGroupVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3390,7 +3468,7 @@ pub(crate) static PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -3398,14 +3476,16 @@ pub(crate) static PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for ProfileCustomMetadataTypeAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3437,7 +3517,7 @@ pub(crate) static PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3447,14 +3527,16 @@ pub(crate) static PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileCustomPermissions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3486,7 +3568,7 @@ pub(crate) static PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3496,14 +3578,16 @@ pub(crate) static PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileCustomSettingAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3533,7 +3617,7 @@ pub(crate) static PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_source",
@@ -3541,14 +3625,16 @@ pub(crate) static PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for ProfileExternalDataSourceAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3594,7 +3680,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -3604,7 +3690,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "readable",
@@ -3614,7 +3700,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hidden",
@@ -3624,14 +3710,16 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileFieldLevelSecurity {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3663,7 +3751,7 @@ pub(crate) static PROFILE_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -3673,14 +3761,16 @@ pub(crate) static PROFILE_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileFlowAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROFILE_FLOW_ACCESS_DESCRIPTOR;
@@ -3709,7 +3799,7 @@ pub(crate) static PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enabled",
@@ -3717,14 +3807,16 @@ pub(crate) static PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for ProfileGenComputingSummaryDefAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3760,7 +3852,7 @@ pub(crate) static PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -3770,14 +3862,16 @@ pub(crate) static PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileLayoutAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3877,7 +3971,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "friday_start",
@@ -3887,7 +3981,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "monday_end",
@@ -3897,7 +3991,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "monday_start",
@@ -3907,7 +4001,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saturday_end",
@@ -3917,7 +4011,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saturday_start",
@@ -3927,7 +4021,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sunday_end",
@@ -3937,7 +4031,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sunday_start",
@@ -3947,7 +4041,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "thursday_end",
@@ -3957,7 +4051,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "thursday_start",
@@ -3967,7 +4061,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tuesday_end",
@@ -3977,7 +4071,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tuesday_start",
@@ -3987,7 +4081,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wednesday_end",
@@ -3997,7 +4091,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wednesday_start",
@@ -4007,14 +4101,16 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileLoginHours {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROFILE_LOGIN_HOURS_DESCRIPTOR;
@@ -4051,7 +4147,7 @@ pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_address",
@@ -4061,7 +4157,7 @@ pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_address",
@@ -4071,14 +4167,16 @@ pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileLoginIpRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4154,7 +4252,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forgot_password_redirect",
@@ -4164,7 +4262,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_disabled",
@@ -4174,7 +4272,10 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lockout_interval",
@@ -4182,7 +4283,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_login_attempts",
@@ -4190,7 +4291,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_password_length",
@@ -4198,7 +4299,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_password_lifetime",
@@ -4208,7 +4309,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "obscure",
@@ -4218,7 +4319,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_complexity",
@@ -4226,7 +4327,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_expiration",
@@ -4234,7 +4335,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_history",
@@ -4242,7 +4343,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_question",
@@ -4250,7 +4351,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
@@ -4260,14 +4361,16 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ProfilePasswordPolicy"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfilePasswordPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4314,7 +4417,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "person_account_default",
@@ -4324,7 +4427,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -4334,7 +4437,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visible",
@@ -4344,14 +4447,16 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileRecordTypeVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4381,7 +4486,7 @@ pub(crate) static PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_presence_status",
@@ -4389,14 +4494,16 @@ pub(crate) static PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for ProfileServicePresenceStatusAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4447,7 +4554,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_community_user_identity_verif",
@@ -4457,7 +4564,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "force_logout",
@@ -4467,7 +4574,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
@@ -4477,7 +4584,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "required_session_level",
@@ -4487,7 +4594,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SESSION_SECURITY_LEVEL_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_persistence",
@@ -4497,7 +4604,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_timeout",
@@ -4505,7 +4612,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_timeout_warning",
@@ -4515,14 +4622,16 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ProfileSessionSetting"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileSessionSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4560,7 +4669,7 @@ pub(crate) static PROFILE_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -4570,14 +4679,16 @@ pub(crate) static PROFILE_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TAB_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileTabVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4609,7 +4720,7 @@ pub(crate) static PROFILE_USER_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4619,14 +4730,16 @@ pub(crate) static PROFILE_USER_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ProfileUserPermission {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4689,8 +4802,10 @@ pub(crate) static PSLD_COMPONENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <PsldComponentAccess as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PsldComponentAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4752,7 +4867,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -4762,7 +4877,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataspace_scope",
@@ -4772,7 +4887,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4782,7 +4897,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enforcement_type",
@@ -4792,7 +4907,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::ENFORCEMENT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4802,7 +4917,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_filter",
@@ -4812,7 +4927,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_entity",
@@ -4822,7 +4937,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_criteria",
@@ -4832,7 +4947,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -4840,14 +4955,16 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("RestrictionRule"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RestrictionRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RESTRICTION_RULE_DESCRIPTOR;
@@ -4923,7 +5040,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "case_access_level",
@@ -4933,7 +5050,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_access_level",
@@ -4943,7 +5060,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4953,7 +5070,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "may_forecast_manager_share",
@@ -4963,7 +5080,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4973,7 +5090,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_access_level",
@@ -4983,7 +5100,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_role",
@@ -4993,14 +5110,16 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Role"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for Role {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ROLE_DESCRIPTOR;
@@ -5055,7 +5174,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5065,7 +5184,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5075,7 +5194,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5085,7 +5204,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5095,7 +5214,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5105,14 +5224,16 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SharingBaseRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARING_BASE_RULE_DESCRIPTOR;
@@ -5171,7 +5292,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5181,7 +5302,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5191,7 +5312,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5201,7 +5322,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5211,7 +5332,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5221,7 +5342,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "boolean_filter",
@@ -5231,7 +5352,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_items",
@@ -5241,7 +5362,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_records_owned_by_all",
@@ -5251,14 +5372,16 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SharingCriteriaRule"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SharingCriteriaRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5324,7 +5447,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5334,7 +5457,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5344,7 +5467,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5354,7 +5477,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5364,7 +5487,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5374,7 +5497,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "boolean_filter",
@@ -5384,7 +5507,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_items",
@@ -5394,7 +5517,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_hvu_owned_records",
@@ -5404,14 +5527,16 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SharingGuestRule"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SharingGuestRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARING_GUEST_RULE_DESCRIPTOR;
@@ -5468,7 +5593,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5478,7 +5603,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5488,7 +5613,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5498,7 +5623,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5508,7 +5633,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5518,7 +5643,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_from",
@@ -5528,14 +5653,16 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SharingOwnerRule"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SharingOwnerRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARING_OWNER_RULE_DESCRIPTOR;
@@ -5580,7 +5707,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_criteria_rules",
@@ -5590,7 +5717,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SHARING_CRITERIA_RULE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_guest_rules",
@@ -5600,7 +5727,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SHARING_GUEST_RULE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_owner_rules",
@@ -5610,7 +5737,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SHARING_OWNER_RULE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_territory_rules",
@@ -5620,14 +5747,16 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SHARING_TERRITORY_RULE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SharingRules"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SharingRules {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARING_RULES_DESCRIPTOR;
@@ -5682,7 +5811,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_mappings",
@@ -5692,7 +5821,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCESS_MAPPING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5702,7 +5831,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -5712,7 +5841,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5722,7 +5851,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profiles",
@@ -5732,14 +5861,16 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SharingSet"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SharingSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARING_SET_DESCRIPTOR;
@@ -5796,7 +5927,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5806,7 +5937,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5816,7 +5947,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5826,7 +5957,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5836,7 +5967,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5846,7 +5977,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_from",
@@ -5856,14 +5987,16 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SharingTerritoryRule"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SharingTerritoryRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5935,8 +6068,10 @@ pub(crate) static TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <TabVisibility as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for TabVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TAB_VISIBILITY_DESCRIPTOR;
@@ -5998,8 +6133,10 @@ pub(crate) static UI_LOGIN_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <UiLoginFlowType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for UiLoginFlowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_LOGIN_FLOW_TYPE_DESCRIPTOR;

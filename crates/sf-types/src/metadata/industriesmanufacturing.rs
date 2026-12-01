@@ -41,7 +41,7 @@ pub(crate) static CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_design_registration",
@@ -51,7 +51,7 @@ pub(crate) static CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_price_protection",
@@ -61,14 +61,16 @@ pub(crate) static CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("ChannelRevMgmt"),
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ChannelRevMgmtSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

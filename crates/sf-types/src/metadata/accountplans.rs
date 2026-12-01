@@ -29,7 +29,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation",
@@ -39,7 +39,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -49,14 +49,16 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountPlanObjMeasCalcCond {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -112,7 +114,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -122,7 +124,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -132,7 +134,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -142,7 +144,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -152,7 +154,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rollup_type",
@@ -162,7 +164,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -172,7 +174,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field",
@@ -182,7 +184,7 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -192,14 +194,16 @@ pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AccountPlanObjMeasCalcDef"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountPlanObjMeasCalcDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -244,7 +248,7 @@ pub(crate) static ACCOUNT_PLAN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_account_plan",
@@ -254,14 +258,16 @@ pub(crate) static ACCOUNT_PLAN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("AccountPlan"),
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountPlanSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

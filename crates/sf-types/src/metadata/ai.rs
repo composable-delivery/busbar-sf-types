@@ -39,7 +39,7 @@ pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -49,7 +49,7 @@ pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -59,7 +59,7 @@ pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -69,7 +69,7 @@ pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_APPLICATION_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -79,14 +79,16 @@ pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_APPLICATION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AIApplication"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIApplication {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_APPLICATION_DESCRIPTOR;
@@ -160,7 +162,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_application_developer_name",
@@ -170,7 +172,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_id",
@@ -180,7 +182,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -190,7 +192,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "insight_reason_enabled",
@@ -200,7 +202,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -210,7 +212,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rank",
@@ -218,7 +220,7 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scoring_mode",
@@ -228,14 +230,16 @@ pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SCORING_MODE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AIApplicationConfig"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIApplicationConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -310,8 +314,10 @@ pub(crate) static AI_APPLICATION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <AIApplicationStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIApplicationStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -374,8 +380,10 @@ pub(crate) static AI_APPLICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <AIApplicationType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIApplicationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_APPLICATION_TYPE_DESCRIPTOR;
@@ -437,7 +445,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "batch_input_source_information",
@@ -447,7 +455,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "batch_input_source_type",
@@ -457,7 +465,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_INPUT_SOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "class_name",
@@ -467,7 +475,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -477,7 +485,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extractor_type",
@@ -487,7 +495,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTRACTOR_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feature_input_type",
@@ -497,7 +505,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEATURE_INPUT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_context",
@@ -507,7 +515,7 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -517,14 +525,16 @@ pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIFeatureExtractor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FEATURE_EXTRACTOR_DESCRIPTOR;
@@ -669,8 +679,10 @@ pub(crate) static AI_FILTER_OPERATION_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <AIFilterOperation as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIFilterOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FILTER_OPERATION_DESCRIPTOR;
@@ -759,8 +771,10 @@ pub(crate) static AI_FILTER_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <AIFilterUnit as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIFilterUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FILTER_UNIT_DESCRIPTOR;
@@ -788,13 +802,15 @@ pub(crate) static AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR:
         presence: crate::descriptor::Presence::Optional,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        versions: None,
     }],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for AIGeneratedDescriptionEnrichment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -902,8 +918,10 @@ pub(crate) static AI_PREDICTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <AIPredictionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIPredictionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_PREDICTION_TYPE_DESCRIPTOR;
@@ -968,8 +986,10 @@ pub(crate) static AI_SCORING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <AIScoringMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIScoringMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SCORING_MODE_DESCRIPTOR;
@@ -1017,7 +1037,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_scoring_model_definition",
@@ -1027,7 +1047,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_scoring_steps",
@@ -1037,7 +1057,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SCORING_STEP_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1047,7 +1067,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1057,7 +1077,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "model_mode",
@@ -1067,7 +1087,7 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SCORING_MODEL_DEF_VERSION_MODE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1077,14 +1097,16 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SCORING_MODEL_VERSION_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AIScoringModelDefVersion"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIScoringModelDefVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1157,8 +1179,10 @@ pub(crate) static AI_SCORING_MODEL_DEF_VERSION_MODE_DESCRIPTOR: crate::descripto
             <AIScoringModelDefVersionMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIScoringModelDefVersionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1202,7 +1226,7 @@ pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_model_config",
@@ -1212,7 +1236,7 @@ pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_scoring_model_def_versions",
@@ -1222,7 +1246,7 @@ pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1232,7 +1256,7 @@ pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1242,14 +1266,16 @@ pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AIScoringModelDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIScoringModelDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1346,8 +1372,10 @@ pub(crate) static AI_SCORING_MODEL_VERSION_STATUS_DESCRIPTOR: crate::descriptor:
             <AIScoringModelVersionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIScoringModelVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1383,7 +1411,7 @@ pub(crate) static AI_SCORING_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_detail",
@@ -1393,14 +1421,16 @@ pub(crate) static AI_SCORING_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIScoringStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SCORING_STEP_DESCRIPTOR;
@@ -1536,7 +1566,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_usecase_field_mappings",
@@ -1546,7 +1576,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_USECASE_FIELD_MAPPING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_usecase_models",
@@ -1556,7 +1586,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_USECASE_MODEL_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "creator_type",
@@ -1566,7 +1596,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CREATOR_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1576,7 +1606,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "maximum_insight_count",
@@ -1584,7 +1614,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "maximum_recommendation_count",
@@ -1592,7 +1622,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "maximum_suggestion_count",
@@ -1600,7 +1630,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_response_object",
@@ -1610,7 +1640,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recommendation_response_object",
@@ -1620,7 +1650,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recommendation_source",
@@ -1630,7 +1660,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RCMD_SOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_response_object",
@@ -1640,7 +1670,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_save_features",
@@ -1650,7 +1680,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_save_insights",
@@ -1660,7 +1690,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_save_recommendation",
@@ -1670,7 +1700,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_save_request_response",
@@ -1680,7 +1710,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_save_score",
@@ -1690,7 +1720,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_save_suggestions",
@@ -1700,7 +1730,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "suggestion_impact_minimum_pct",
@@ -1708,7 +1738,7 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usecase_name",
@@ -1718,14 +1748,16 @@ pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AIUsecaseDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIUsecaseDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1796,7 +1828,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_prediction_label",
@@ -1806,7 +1838,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1816,7 +1848,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "join_field_information",
@@ -1826,7 +1858,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapped_field_name",
@@ -1836,7 +1868,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapped_field_type",
@@ -1846,7 +1878,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MAPPED_FIELD_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1856,7 +1888,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response_field_name",
@@ -1866,7 +1898,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response_object",
@@ -1876,7 +1908,7 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -1884,14 +1916,16 @@ pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIUsecaseFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1941,7 +1975,7 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_FEATURE_EXTRACTOR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "are_predct_gen_in_real_time",
@@ -1951,7 +1985,7 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_feature_extractor",
@@ -1961,7 +1995,7 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_FEATURE_EXTRACTOR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1971,7 +2005,7 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1981,7 +2015,7 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prediction_definition",
@@ -1991,7 +2025,7 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prediction_platform",
@@ -2001,14 +2035,16 @@ pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PREDICTION_PLATFORM_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIUsecaseModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_USECASE_MODEL_DESCRIPTOR;
@@ -2101,8 +2137,10 @@ pub(crate) static AI_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <AIValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_VALUE_TYPE_DESCRIPTOR;
@@ -2211,8 +2249,10 @@ pub(crate) static AI_WORKSHEET_COLUMN_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <AIWorksheetColumnType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIWorksheetColumnType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2295,7 +2335,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category",
@@ -2305,7 +2345,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_WORKSHEET_TEMPLATE_CATEGORY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "columns",
@@ -2315,7 +2355,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2325,7 +2365,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -2335,7 +2375,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2345,7 +2385,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -2355,7 +2395,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_WORKSHEET_TEMPLATE_SOURCE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_state",
@@ -2365,7 +2405,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "update_mode",
@@ -2375,7 +2415,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &UPDATE_MODE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_count",
@@ -2383,14 +2423,16 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Long),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIWorksheetTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2466,8 +2508,10 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_CATEGORY_DESCRIPTOR: crate::descriptor::
             <AIWorksheetTemplateCategory as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIWorksheetTemplateCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2506,7 +2550,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "config",
@@ -2516,7 +2560,7 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2526,14 +2570,16 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_WORKSHEET_COLUMN_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIWorksheetTemplateColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2597,8 +2643,10 @@ pub(crate) static AI_WORKSHEET_TEMPLATE_SOURCE_DESCRIPTOR: crate::descriptor::Ty
             <AIWorksheetTemplateSource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AIWorksheetTemplateSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2661,8 +2709,10 @@ pub(crate) static AGENT_BILLING_MODE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <AgentBillingMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AgentBillingMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_BILLING_MODE_DESCRIPTOR;
@@ -2706,7 +2756,7 @@ pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent",
@@ -2716,7 +2766,7 @@ pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_type",
@@ -2726,7 +2776,7 @@ pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle",
@@ -2736,7 +2786,7 @@ pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_public",
@@ -2746,14 +2796,16 @@ pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiAgentBundleAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2831,7 +2883,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_dsl_enabled",
@@ -2841,7 +2893,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_description",
@@ -2851,7 +2903,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_type",
@@ -2861,7 +2913,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_user",
@@ -2871,7 +2923,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_variables",
@@ -2881,7 +2933,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_CONTEXT_VARIABLE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "log_private_conversation_data",
@@ -2891,7 +2943,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rich_content_enabled",
@@ -2901,7 +2953,7 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2911,14 +2963,19 @@ pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AiAgentDefinition"),
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(68),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiAgentDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_AGENT_DEFINITION_DESCRIPTOR;
@@ -2957,7 +3014,7 @@ pub(crate) static AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &AI_AGENT_RECORD_ACCESS_LEVEL_DESCRIPTOR,
             )),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field",
@@ -2965,7 +3022,7 @@ pub(crate) static AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object",
@@ -2973,14 +3030,16 @@ pub(crate) static AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for AiAgentDefinitionFieldLevelRecordAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3046,7 +3105,7 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_mappings",
@@ -3056,7 +3115,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_template",
@@ -3066,7 +3128,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capabilities",
@@ -3076,7 +3141,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3086,7 +3154,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_functions",
@@ -3096,7 +3167,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_plugins",
@@ -3106,7 +3180,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -3116,7 +3193,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "planner_surfaces",
@@ -3126,7 +3206,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PLANNER_SURFACE_DEF_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "planner_type",
@@ -3136,7 +3219,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLANNER_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_expression_assignments",
@@ -3146,7 +3232,10 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_expressions",
@@ -3156,14 +3245,19 @@ pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiAgentDefinitionPlanner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3372,7 +3466,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_agent_field_level_record_accesses",
@@ -3382,7 +3476,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "article_answers_gpt_enabled",
@@ -3392,7 +3486,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "billing_mode",
@@ -3402,7 +3496,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AGENT_BILLING_MODE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_dialogs",
@@ -3412,7 +3506,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_DIALOG_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "citations_enabled",
@@ -3422,7 +3516,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "company",
@@ -3432,7 +3526,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_variables",
@@ -3442,7 +3536,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_VARIABLE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "copilot_primary_language",
@@ -3452,7 +3546,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::LANGUAGE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "copilot_secondary_languages",
@@ -3462,7 +3556,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_dialog",
@@ -3472,7 +3566,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_message",
@@ -3482,7 +3576,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "escalation_message",
@@ -3492,7 +3586,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_planner_name",
@@ -3502,7 +3596,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_script_compatible_agent",
@@ -3512,7 +3606,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "knowledge_action_enabled",
@@ -3522,7 +3616,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "knowledge_fallback_enabled",
@@ -3532,7 +3626,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "main_menu_dialog",
@@ -3542,7 +3636,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "planner",
@@ -3552,7 +3646,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role",
@@ -3562,7 +3656,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "small_talk_enabled",
@@ -3572,7 +3666,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "static_prompts_enabled",
@@ -3582,7 +3676,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -3592,7 +3686,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_STATUS_CODE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stop_rec_prompts",
@@ -3602,7 +3696,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "surfaces_enabled",
@@ -3612,7 +3706,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tone_type",
@@ -3622,7 +3716,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::GEN_AI_BOT_TONE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -3630,7 +3724,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "welcome_message",
@@ -3640,7 +3734,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -3650,7 +3744,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_ai_agent_definition",
@@ -3660,7 +3754,7 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -3668,14 +3762,19 @@ pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AiAgentDefinitionVersion"),
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(68),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiAgentDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3741,8 +3840,10 @@ pub(crate) static AI_AGENT_RECORD_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <AiAgentRecordAccessLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiAgentRecordAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3790,7 +3891,7 @@ pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle_type",
@@ -3800,7 +3901,7 @@ pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target",
@@ -3810,7 +3911,7 @@ pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_description",
@@ -3820,7 +3921,7 @@ pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_tag",
@@ -3830,14 +3931,16 @@ pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AiAuthoringBundle"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiAuthoringBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_AUTHORING_BUNDLE_DESCRIPTOR;
@@ -3882,7 +3985,7 @@ pub(crate) static AI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3892,7 +3995,7 @@ pub(crate) static AI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3902,14 +4005,16 @@ pub(crate) static AI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_BUNDLE_DESCRIPTOR;
@@ -3952,7 +4057,7 @@ pub(crate) static AI_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3962,14 +4067,16 @@ pub(crate) static AI_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiBundleVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_BUNDLE_VERSION_DESCRIPTOR;
@@ -4012,7 +4119,7 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "variable_value",
@@ -4020,14 +4127,16 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for AiEvalCopilotTestCaseCntxtVar {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4066,7 +4175,7 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message",
@@ -4076,7 +4185,7 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role",
@@ -4086,7 +4195,7 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "topic",
@@ -4096,14 +4205,16 @@ pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiEvalCopilotTestCaseConv {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4145,7 +4256,7 @@ pub(crate) static AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR,
             )),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_history",
@@ -4155,7 +4266,7 @@ pub(crate) static AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR,
             )),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "utterance",
@@ -4163,14 +4274,16 @@ pub(crate) static AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for AiEvaluationAgentTestCaseInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4230,7 +4343,7 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4240,7 +4353,7 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4250,7 +4363,7 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subject_name",
@@ -4260,7 +4373,7 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subject_type",
@@ -4270,7 +4383,7 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subject_version",
@@ -4280,7 +4393,7 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "test_case",
@@ -4290,14 +4403,16 @@ pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_EVALUATION_TEST_CASE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AiEvaluationDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiEvaluationDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4343,7 +4458,7 @@ pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4353,7 +4468,7 @@ pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4363,7 +4478,7 @@ pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter",
@@ -4373,14 +4488,16 @@ pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiEvaluationExpectation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4423,7 +4540,7 @@ pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_EVALUATION_EXPECTATION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inputs",
@@ -4433,7 +4550,7 @@ pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number",
@@ -4441,14 +4558,16 @@ pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiEvaluationTestCase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4482,7 +4601,7 @@ pub(crate) static AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4492,7 +4611,7 @@ pub(crate) static AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -4502,14 +4621,16 @@ pub(crate) static AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiEvaluationTestCaseCritParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4547,7 +4668,7 @@ pub(crate) static AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_route_name",
@@ -4557,7 +4678,7 @@ pub(crate) static AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_route_type",
@@ -4567,14 +4688,16 @@ pub(crate) static AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OUTBOUND_ROUTE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiPlannerSurfOtbdRouteDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4622,7 +4745,7 @@ pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "call_recording_allowed",
@@ -4632,7 +4755,7 @@ pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_route_configs",
@@ -4642,7 +4765,7 @@ pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "surface",
@@ -4652,7 +4775,7 @@ pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "surface_type",
@@ -4662,14 +4785,16 @@ pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SURFACE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiPlannerSurfaceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4720,7 +4845,7 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context",
@@ -4730,7 +4855,7 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -4740,7 +4865,7 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_url",
@@ -4750,7 +4875,7 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4760,7 +4885,7 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "replica_key",
@@ -4770,14 +4895,16 @@ pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AVATAR_REPLICA_KEY_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiPlannerVoiceAvatarDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4958,7 +5085,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "additional_configs",
@@ -4968,7 +5095,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -4978,7 +5105,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inbound_filler_words_bool",
@@ -4988,7 +5115,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inbound_keywords",
@@ -4998,7 +5125,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inbound_model",
@@ -5008,7 +5135,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5018,7 +5145,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language_code",
@@ -5028,7 +5155,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_filler_sentences",
@@ -5038,7 +5165,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_model",
@@ -5048,7 +5175,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_similarity",
@@ -5058,7 +5185,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_speed_num",
@@ -5068,7 +5195,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_stability",
@@ -5078,7 +5205,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_style_exaggeration",
@@ -5088,7 +5215,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_voice",
@@ -5098,7 +5225,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pronunciation_dict",
@@ -5108,7 +5235,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_avatar_def",
@@ -5118,7 +5245,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_identifier",
@@ -5128,7 +5255,7 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_language_config",
@@ -5138,10 +5265,10 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_language_runtime_info",
@@ -5151,17 +5278,19 @@ pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiPlannerVoiceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_PLANNER_VOICE_DEF_DESCRIPTOR;
@@ -5202,7 +5331,7 @@ pub(crate) static AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -5212,7 +5341,7 @@ pub(crate) static AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -5222,7 +5351,7 @@ pub(crate) static AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "utterance",
@@ -5232,14 +5361,16 @@ pub(crate) static AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiPluginUtteranceDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5294,7 +5425,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5304,7 +5435,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input",
@@ -5314,7 +5445,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "instructions",
@@ -5324,7 +5455,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "invocation_target",
@@ -5334,7 +5465,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "invocation_target_type",
@@ -5344,7 +5475,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RESPONSE_FORMAT_INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -5354,7 +5485,7 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -5364,14 +5495,16 @@ pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AiResponseFormat"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiResponseFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_RESPONSE_FORMAT_DESCRIPTOR;
@@ -5412,7 +5545,7 @@ pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "instruction",
@@ -5422,7 +5555,7 @@ pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -5430,14 +5563,16 @@ pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiResponseFormatIstr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5487,7 +5622,7 @@ pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5497,7 +5632,7 @@ pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5507,7 +5642,7 @@ pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scorer_type",
@@ -5517,14 +5652,16 @@ pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiScorer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SCORER_DESCRIPTOR;
@@ -5569,7 +5706,7 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5579,7 +5716,7 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inputs",
@@ -5589,10 +5726,10 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SURFACE_INPUT_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "instructions",
@@ -5602,7 +5739,7 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SURFACE_INSTRUCTION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -5612,7 +5749,7 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response_formats",
@@ -5622,7 +5759,7 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -5632,7 +5769,7 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "surface_type",
@@ -5642,14 +5779,16 @@ pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SURFACE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AiSurface"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiSurface {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SURFACE_DESCRIPTOR;
@@ -5696,7 +5835,7 @@ pub(crate) static AI_SURFACE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -5706,7 +5845,7 @@ pub(crate) static AI_SURFACE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value",
@@ -5716,7 +5855,7 @@ pub(crate) static AI_SURFACE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5726,14 +5865,16 @@ pub(crate) static AI_SURFACE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiSurfaceInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_SURFACE_INPUT_DESCRIPTOR;
@@ -5774,7 +5915,7 @@ pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "instruction",
@@ -5784,7 +5925,7 @@ pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -5792,14 +5933,16 @@ pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiSurfaceInstruction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5837,7 +5980,7 @@ pub(crate) static AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response_format",
@@ -5847,14 +5990,16 @@ pub(crate) static AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiSurfaceResponseFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5893,7 +6038,7 @@ pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_TEST_CASE_INPUT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number",
@@ -5901,7 +6046,7 @@ pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scorer",
@@ -5911,14 +6056,16 @@ pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_SCORER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiTestCase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_TEST_CASE_DESCRIPTOR;
@@ -5957,7 +6104,7 @@ pub(crate) static AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variable_value",
@@ -5967,14 +6114,16 @@ pub(crate) static AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiTestCaseContextVar {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6013,7 +6162,7 @@ pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message",
@@ -6023,7 +6172,7 @@ pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role",
@@ -6033,7 +6182,7 @@ pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "topic",
@@ -6043,14 +6192,16 @@ pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiTestCaseConvHistory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6098,7 +6249,7 @@ pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_history",
@@ -6108,7 +6259,7 @@ pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_input",
@@ -6118,7 +6269,10 @@ pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "utterance",
@@ -6128,14 +6282,16 @@ pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiTestCaseInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_TEST_CASE_INPUT_DESCRIPTOR;
@@ -6170,7 +6326,7 @@ pub(crate) static AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -6180,14 +6336,16 @@ pub(crate) static AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiTestCasePromptInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6247,7 +6405,7 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -6257,7 +6415,7 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6267,7 +6425,7 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subject_name",
@@ -6277,7 +6435,7 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subject_type",
@@ -6287,7 +6445,7 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subject_version",
@@ -6297,7 +6455,7 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "test_case",
@@ -6307,14 +6465,16 @@ pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_TEST_CASE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AiTestingDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AiTestingDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6389,8 +6549,10 @@ pub(crate) static API_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ApiSource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ApiSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_SOURCE_DESCRIPTOR;
@@ -6459,8 +6621,10 @@ pub(crate) static ATTRIBUTE_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <AttributeMappingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AttributeMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6530,8 +6694,10 @@ pub(crate) static ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <AttributeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AttributeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ATTRIBUTE_TYPE_DESCRIPTOR;
@@ -6596,8 +6762,10 @@ pub(crate) static AVATAR_REPLICA_KEY_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <AvatarReplicaKeyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AvatarReplicaKeyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6660,8 +6828,10 @@ pub(crate) static BATCH_INPUT_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <BatchInputSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchInputSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6724,8 +6894,10 @@ pub(crate) static BOT_STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <BotStatusCode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BotStatusCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STATUS_CODE_DESCRIPTOR;
@@ -6766,7 +6938,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "constraint_opt_def_ai_model",
@@ -6776,7 +6948,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "constraint_opt_def_data_obj",
@@ -6786,7 +6958,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -6796,7 +6968,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "optimization_label",
@@ -6806,7 +6978,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "solver_type",
@@ -6816,14 +6988,19 @@ pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(68),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ConstraintOptDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONSTRAINT_OPT_DEF_DESCRIPTOR;
@@ -6855,13 +7032,15 @@ pub(crate) static CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR: crate::descriptor::Typ
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ConstraintOptDefAiModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6893,7 +7072,7 @@ pub(crate) static CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -6903,14 +7082,19 @@ pub(crate) static CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(68),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ConstraintOptDefDataObj {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6973,8 +7157,10 @@ pub(crate) static CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <ConstraintOptIOType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ConstraintOptIOType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7034,8 +7220,10 @@ pub(crate) static CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <ConstraintOptSolverType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ConstraintOptSolverType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7098,8 +7286,10 @@ pub(crate) static CREATOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CreatorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CreatorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CREATOR_TYPE_DESCRIPTOR;
@@ -7161,8 +7351,10 @@ pub(crate) static EXPRESSION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <ExpressionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPRESSION_TYPE_DESCRIPTOR;
@@ -7227,8 +7419,10 @@ pub(crate) static EXTRACTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ExtractorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ExtractorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTRACTOR_TYPE_DESCRIPTOR;
@@ -7301,8 +7495,10 @@ pub(crate) static FEATURE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <FeatureInputType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for FeatureInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEATURE_INPUT_TYPE_DESCRIPTOR;
@@ -7367,8 +7563,10 @@ pub(crate) static GEN_AI_AGENT_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <GenAiAgentVariableType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiAgentVariableType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7454,7 +7652,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7464,7 +7662,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -7474,7 +7672,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "invocation_target",
@@ -7484,7 +7682,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "invocation_target_type",
@@ -7494,7 +7692,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLANNER_FUNCTION_INVOCABLE_TARGET_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_confirmation_required",
@@ -7504,7 +7702,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_include_in_progress_indicator",
@@ -7514,7 +7712,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -7524,7 +7722,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_developer_name",
@@ -7534,7 +7732,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapping_attributes",
@@ -7544,7 +7742,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_ATTR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -7554,7 +7752,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "progress_indicator_message",
@@ -7564,7 +7762,7 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -7574,14 +7772,16 @@ pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("GenAiFunction"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_FUNCTION_DESCRIPTOR;
@@ -7645,7 +7845,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_escalate",
@@ -7655,7 +7855,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7665,7 +7865,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_functions",
@@ -7675,7 +7875,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_plugin_instructions",
@@ -7685,7 +7885,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -7695,7 +7895,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_developer_name",
@@ -7705,7 +7905,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -7715,7 +7915,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7725,7 +7925,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "plugin_type",
@@ -7735,7 +7935,7 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLUGIN_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scope",
@@ -7745,14 +7945,16 @@ pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiLocalPlugin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_LOCAL_PLUGIN_DESCRIPTOR;
@@ -7793,7 +7995,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -7803,7 +8005,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7813,7 +8015,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_name",
@@ -7823,7 +8025,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_type",
@@ -7833,14 +8035,16 @@ pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLANNER_ATTR_MAPPING_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlannerAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_PLANNER_ATTR_DESCRIPTOR;
@@ -7885,7 +8089,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_type",
@@ -7895,7 +8099,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ATTRIBUTE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "constant_value",
@@ -7905,7 +8109,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapping_target_name",
@@ -7915,7 +8119,7 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapping_type",
@@ -7925,14 +8129,16 @@ pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ATTRIBUTE_MAPPING_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlannerAttrMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8070,7 +8276,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_graph",
@@ -8080,7 +8286,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_graph_ref",
@@ -8090,7 +8296,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_script",
@@ -8100,7 +8306,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_mappings",
@@ -8110,7 +8316,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_template",
@@ -8120,7 +8326,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capabilities",
@@ -8130,7 +8336,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -8140,7 +8346,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_functions",
@@ -8150,7 +8356,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_plugins",
@@ -8160,7 +8366,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_action_links",
@@ -8170,7 +8376,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_topic_links",
@@ -8180,7 +8386,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_topics",
@@ -8190,7 +8396,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLUGIN_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -8200,7 +8406,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "planner_actions",
@@ -8210,7 +8416,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_FUNCTION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "planner_surfaces",
@@ -8220,7 +8426,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PLANNER_SURFACE_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "planner_type",
@@ -8230,7 +8436,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLANNER_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_expression_assignments",
@@ -8240,7 +8446,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_expressions",
@@ -8250,7 +8456,7 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_definition",
@@ -8260,14 +8466,16 @@ pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PLANNER_VOICE_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("GenAiPlannerBundle"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlannerBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8319,7 +8527,7 @@ pub(crate) static GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_LOCAL_PLUGIN_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_function_name",
@@ -8329,7 +8537,7 @@ pub(crate) static GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_plugin_name",
@@ -8339,14 +8547,16 @@ pub(crate) static GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlannerFunctionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8380,7 +8590,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_name",
@@ -8390,7 +8600,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_type",
@@ -8400,14 +8610,16 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlannerRuleExprAsgn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8447,7 +8659,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "left_operand_type",
@@ -8457,7 +8669,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_AGENT_VARIABLE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -8467,7 +8679,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "right_operand_value",
@@ -8477,14 +8689,16 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlannerRuleExprCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8531,7 +8745,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression",
@@ -8541,7 +8755,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_label",
@@ -8551,7 +8765,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_name",
@@ -8561,7 +8775,7 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_type",
@@ -8571,14 +8785,16 @@ pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlannerRuleExprDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8655,7 +8871,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_plugin_utterances",
@@ -8665,7 +8881,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_escalate",
@@ -8675,7 +8891,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -8685,7 +8901,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -8695,7 +8911,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_functions",
@@ -8705,7 +8921,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_ai_plugin_instructions",
@@ -8715,7 +8931,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -8725,7 +8941,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_action_links",
@@ -8735,7 +8951,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_actions",
@@ -8745,7 +8961,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_AI_FUNCTION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "local_developer_name",
@@ -8755,7 +8971,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -8765,7 +8981,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "plugin_type",
@@ -8775,7 +8991,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLUGIN_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scope",
@@ -8785,7 +9001,7 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -8795,14 +9011,16 @@ pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("GenAiPlugin"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPlugin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_AI_PLUGIN_DESCRIPTOR;
@@ -8834,13 +9052,15 @@ pub(crate) static GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::Type
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPluginFunctionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8878,7 +9098,7 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -8888,7 +9108,7 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -8898,7 +9118,7 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -8908,7 +9128,7 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -8916,14 +9136,16 @@ pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GenAiPluginInstructionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8987,7 +9209,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -8997,7 +9219,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entity_developer_name",
@@ -9007,7 +9229,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "excluded_fields",
@@ -9017,7 +9239,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "included_fields",
@@ -9027,7 +9249,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "join_fields",
@@ -9037,7 +9259,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_definition_dev_name",
@@ -9047,7 +9269,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scoring_filter",
@@ -9057,7 +9279,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "segment_filter",
@@ -9067,7 +9289,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "training_filter",
@@ -9077,7 +9299,7 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -9087,14 +9309,16 @@ pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_DATA_DEFINITION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MLDataDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLDataDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_DATA_DEFINITION_DESCRIPTOR;
@@ -9177,8 +9401,10 @@ pub(crate) static ML_DATA_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <MLDataDefinitionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLDataDefinitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9225,7 +9451,7 @@ pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -9235,7 +9461,7 @@ pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_field",
@@ -9245,7 +9471,7 @@ pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "relation_type",
@@ -9255,7 +9481,7 @@ pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_RELATION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -9265,14 +9491,16 @@ pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FIELD_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_FIELD_DESCRIPTOR;
@@ -9385,8 +9613,10 @@ pub(crate) static ML_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <MLFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_FIELD_TYPE_DESCRIPTOR;
@@ -9472,7 +9702,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lh_filter",
@@ -9482,7 +9712,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lh_prediction_field",
@@ -9492,7 +9722,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lh_type",
@@ -9502,7 +9732,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_VALUE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lh_unit",
@@ -9512,7 +9742,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_FILTER_UNIT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lh_value",
@@ -9522,7 +9752,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation",
@@ -9532,7 +9762,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_FILTER_OPERATION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rh_filter",
@@ -9542,7 +9772,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rh_prediction_field",
@@ -9552,7 +9782,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rh_type",
@@ -9562,7 +9792,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_VALUE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rh_unit",
@@ -9572,7 +9802,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_FILTER_UNIT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rh_value",
@@ -9582,7 +9812,7 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -9590,14 +9820,16 @@ pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_FILTER_DESCRIPTOR;
@@ -9679,7 +9911,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_application_developer_name",
@@ -9689,7 +9921,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -9699,7 +9931,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -9709,7 +9941,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -9719,7 +9951,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "negative_expression",
@@ -9729,7 +9961,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "positive_expression",
@@ -9739,7 +9971,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prediction_field",
@@ -9749,7 +9981,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "priority",
@@ -9757,7 +9989,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pushback_field",
@@ -9767,7 +9999,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -9777,7 +10009,7 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_PREDICTION_DEFINITION_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -9787,14 +10019,16 @@ pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_PREDICTION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MLPredictionDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLPredictionDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9867,8 +10101,10 @@ pub(crate) static ML_PREDICTION_DEFINITION_STATUS_DESCRIPTOR: crate::descriptor:
             <MLPredictionDefinitionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLPredictionDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9938,7 +10174,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_application_developer_name",
@@ -9948,7 +10184,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -9958,7 +10194,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -9968,7 +10204,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_id",
@@ -9978,7 +10214,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "interaction_date_time_field",
@@ -9988,7 +10224,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -9998,7 +10234,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "negative_expression",
@@ -10008,7 +10244,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "positive_expression",
@@ -10018,7 +10254,7 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -10028,14 +10264,16 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_RECOMMENDATION_DEFINITION_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MLRecommendationDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLRecommendationDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10108,8 +10346,10 @@ pub(crate) static ML_RECOMMENDATION_DEFINITION_STATUS_DESCRIPTOR:
         <MLRecommendationDefinitionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for MLRecommendationDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10178,8 +10418,10 @@ pub(crate) static ML_RELATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <MLRelationType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MLRelationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_RELATION_TYPE_DESCRIPTOR;
@@ -10268,8 +10510,10 @@ pub(crate) static MAPPED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         declared_values: <MappedFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MappedFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAPPED_FIELD_TYPE_DESCRIPTOR;
@@ -10310,7 +10554,7 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -10320,7 +10564,7 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -10330,7 +10574,7 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompts",
@@ -10340,7 +10584,7 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resources",
@@ -10350,7 +10594,7 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tools",
@@ -10360,14 +10604,16 @@ pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("McpServerDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for McpServerDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10417,7 +10663,7 @@ pub(crate) static MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_name",
@@ -10427,7 +10673,7 @@ pub(crate) static MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_template_name",
@@ -10437,7 +10683,7 @@ pub(crate) static MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_title",
@@ -10447,14 +10693,16 @@ pub(crate) static MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for McpServerPromptDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10498,7 +10746,7 @@ pub(crate) static MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_name",
@@ -10508,7 +10756,7 @@ pub(crate) static MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_title",
@@ -10518,7 +10766,7 @@ pub(crate) static MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_uri",
@@ -10528,14 +10776,19 @@ pub(crate) static MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(67),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for McpServerResourceDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10569,7 +10822,7 @@ pub(crate) static MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_source",
@@ -10579,7 +10832,7 @@ pub(crate) static MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &API_SOURCE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation",
@@ -10589,14 +10842,16 @@ pub(crate) static MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for McpServerToolApiDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10681,7 +10936,7 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description_override",
@@ -10691,7 +10946,7 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destructive",
@@ -10701,7 +10956,10 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "idempotent",
@@ -10711,7 +10969,10 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "open_world",
@@ -10721,7 +10982,10 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "read_only",
@@ -10731,7 +10995,10 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "return_direct",
@@ -10741,7 +11008,10 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tool_name",
@@ -10751,7 +11021,7 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tool_title",
@@ -10761,7 +11031,7 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ui_resource",
@@ -10771,14 +11041,19 @@ pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for McpServerToolDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10864,8 +11139,10 @@ pub(crate) static ML_INFERENCE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <MlInferenceFormat as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlInferenceFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INFERENCE_FORMAT_DESCRIPTOR;
@@ -10929,7 +11206,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "deploy_status",
@@ -10939,7 +11216,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_MODEL_DEPLOY_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "endpoints",
@@ -10949,7 +11226,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_MODEL_ENDPOINT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_system_registry",
@@ -10959,7 +11236,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "foundational_model_name",
@@ -10969,7 +11246,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -10979,7 +11256,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_features",
@@ -10989,7 +11266,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_MODEL_OUTPUT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "registered_model_api_name",
@@ -10999,7 +11276,7 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -11009,14 +11286,16 @@ pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_MODEL_CONNECTOR_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelConnection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_CONNECTION_DESCRIPTOR;
@@ -11119,8 +11398,10 @@ pub(crate) static ML_MODEL_CONNECTOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <MlModelConnectorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelConnectorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11193,8 +11474,10 @@ pub(crate) static ML_MODEL_DEPLOY_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <MlModelDeployStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelDeployStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11249,7 +11532,7 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -11259,7 +11542,7 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -11269,7 +11552,7 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_schema",
@@ -11279,7 +11562,7 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outputs",
@@ -11289,7 +11572,7 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -11299,7 +11582,7 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_MODEL_ENDPOINT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url",
@@ -11309,14 +11592,16 @@ pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelEndpoint {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_ENDPOINT_DESCRIPTOR;
@@ -11378,8 +11663,10 @@ pub(crate) static ML_MODEL_ENDPOINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <MlModelEndpointType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelEndpointType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11413,7 +11700,7 @@ pub(crate) static ML_MODEL_OUTPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -11423,7 +11710,7 @@ pub(crate) static ML_MODEL_OUTPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -11433,14 +11720,16 @@ pub(crate) static ML_MODEL_OUTPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelOutput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_OUTPUT_DESCRIPTOR;
@@ -11477,7 +11766,7 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -11487,7 +11776,7 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -11497,7 +11786,7 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_feature",
@@ -11507,7 +11796,7 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "position",
@@ -11515,14 +11804,16 @@ pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelOutputEndpoint {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11584,7 +11875,7 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format",
@@ -11594,7 +11885,7 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_INFERENCE_FORMAT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_multi_row_prediction",
@@ -11604,7 +11895,7 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -11614,7 +11905,7 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "multi_row_prediction_key",
@@ -11624,7 +11915,7 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "multi_row_result_key",
@@ -11634,7 +11925,7 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema",
@@ -11644,14 +11935,16 @@ pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MlModelSchema {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_MODEL_SCHEMA_DESCRIPTOR;
@@ -11716,8 +12009,10 @@ pub(crate) static OUTBOUND_ROUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <OutboundRouteType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for OutboundRouteType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OUTBOUND_ROUTE_TYPE_DESCRIPTOR;
@@ -11779,8 +12074,10 @@ pub(crate) static PLANNER_ATTR_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <PlannerAttrMappingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PlannerAttrMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11931,8 +12228,10 @@ pub(crate) static PLANNER_FUNCTION_INVOCABLE_TARGET_TYPE_DESCRIPTOR:
         <PlannerFunctionInvocableTargetType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PlannerFunctionInvocableTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12026,8 +12325,10 @@ pub(crate) static PLANNER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <PlannerType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PlannerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLANNER_TYPE_DESCRIPTOR;
@@ -12089,8 +12390,10 @@ pub(crate) static PLUGIN_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <PluginType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PluginType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLUGIN_TYPE_DESCRIPTOR;
@@ -12163,8 +12466,10 @@ pub(crate) static PREDICTION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <PredictionPlatform as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PredictionPlatform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PREDICTION_PLATFORM_DESCRIPTOR;
@@ -12199,7 +12504,7 @@ pub(crate) static PROMPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -12209,7 +12514,7 @@ pub(crate) static PROMPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_versions",
@@ -12219,14 +12524,16 @@ pub(crate) static PROMPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_VERSION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Prompt"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for Prompt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_DESCRIPTOR;
@@ -12325,8 +12632,10 @@ pub(crate) static PROMPT_DISPLAY_POSITION_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <PromptDisplayPosition as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptDisplayPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12392,8 +12701,10 @@ pub(crate) static PROMPT_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <PromptDisplayType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptDisplayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_DISPLAY_TYPE_DESCRIPTOR;
@@ -12499,8 +12810,10 @@ pub(crate) static PROMPT_ELEMENT_RELATIVE_POSITION_DESCRIPTOR: crate::descriptor
             <PromptElementRelativePosition as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptElementRelativePosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12563,8 +12876,10 @@ pub(crate) static PROMPT_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescripto
         declared_values: <PromptExperience as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptExperience {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_EXPERIENCE_DESCRIPTOR;
@@ -12632,8 +12947,10 @@ pub(crate) static PROMPT_IMAGE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <PromptImageLocation as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptImageLocation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12702,8 +13019,10 @@ pub(crate) static PROMPT_THEME_COLOR_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <PromptThemeColor as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptThemeColor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_THEME_COLOR_DESCRIPTOR;
@@ -12765,8 +13084,10 @@ pub(crate) static PROMPT_THEME_SATURATION_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <PromptThemeSaturation as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptThemeSaturation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12829,8 +13150,10 @@ pub(crate) static PROMPT_USER_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <PromptUserAccess as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptUserAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_USER_ACCESS_DESCRIPTOR;
@@ -12892,8 +13215,10 @@ pub(crate) static PROMPT_USER_PROFILE_ACCESS_DESCRIPTOR: crate::descriptor::Type
         declared_values: <PromptUserProfileAccess as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptUserProfileAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13169,7 +13494,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_button_link",
@@ -13179,7 +13504,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "body",
@@ -13189,7 +13514,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_application",
@@ -13199,7 +13524,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "delay_days",
@@ -13207,7 +13532,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -13217,7 +13542,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dismiss_button_label",
@@ -13227,7 +13552,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_position",
@@ -13237,7 +13562,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_DISPLAY_POSITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_type",
@@ -13247,7 +13572,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_DISPLAY_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_relative_position",
@@ -13257,7 +13582,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_ELEMENT_RELATIVE_POSITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -13267,7 +13592,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "experience",
@@ -13277,7 +13602,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_EXPERIENCE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "experience_context",
@@ -13287,7 +13612,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "header",
@@ -13297,7 +13622,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -13307,7 +13632,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image",
@@ -13317,7 +13642,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_alt_text",
@@ -13327,7 +13652,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_link",
@@ -13337,7 +13662,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_location",
@@ -13347,7 +13672,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_IMAGE_LOCATION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "index_with_is_published",
@@ -13357,7 +13682,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "index_without_is_published",
@@ -13367,7 +13692,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_published",
@@ -13377,7 +13702,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -13387,7 +13712,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "published_by_user",
@@ -13397,7 +13722,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "published_date",
@@ -13407,7 +13732,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_element_context",
@@ -13417,7 +13742,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_display_action_button",
@@ -13427,7 +13752,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_ignore_global_delay",
@@ -13437,7 +13762,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -13447,7 +13772,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_number",
@@ -13455,7 +13780,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_app_developer_name",
@@ -13465,7 +13790,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_app_namespace_prefix",
@@ -13475,7 +13800,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_page_key_1",
@@ -13485,7 +13810,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_page_key_2",
@@ -13495,7 +13820,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_page_key_3",
@@ -13505,7 +13830,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_page_key_4",
@@ -13515,7 +13840,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_page_type",
@@ -13525,7 +13850,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_record_type",
@@ -13535,7 +13860,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "theme_color",
@@ -13545,7 +13870,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_THEME_COLOR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "theme_saturation",
@@ -13555,7 +13880,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_THEME_SATURATION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "times_to_display",
@@ -13563,7 +13888,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -13573,7 +13898,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ui_formula_rule",
@@ -13583,7 +13908,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_access",
@@ -13593,7 +13918,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_USER_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_profile_access",
@@ -13603,7 +13928,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_USER_PROFILE_ACCESS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -13611,7 +13936,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "video_link",
@@ -13621,14 +13946,16 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PromptVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_VERSION_DESCRIPTOR;
@@ -13690,8 +14017,10 @@ pub(crate) static RCMD_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <RcmdSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RcmdSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RCMD_SOURCE_TYPE_DESCRIPTOR;
@@ -13765,8 +14094,10 @@ pub(crate) static RESPONSE_FORMAT_INVOCABLE_ACTION_TYPE_DESCRIPTOR:
         <ResponseFormatInvocableActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for ResponseFormatInvocableActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13876,8 +14207,10 @@ pub(crate) static SURFACE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <SurfaceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SurfaceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SURFACE_TYPE_DESCRIPTOR;
@@ -13939,8 +14272,10 @@ pub(crate) static UPDATE_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <UpdateMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for UpdateMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UPDATE_MODE_DESCRIPTOR;

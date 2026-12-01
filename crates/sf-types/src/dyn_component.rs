@@ -164,16 +164,20 @@ const UNDECLARED_DISPLAYED: usize = 10;
 ///
 /// A message is fixed text, element paths or API versions: the message of [`Xml`](Self::Xml)
 /// does not repeat the [`XmlError`], which is reachable through
-/// [`source`](std::error::Error::source), the messages of [`Undeclared`](Self::Undeclared) and
-/// [`UndeclaredValues`](Self::UndeclaredValues) list at most the first 10 paths, and the
-/// message of [`UnsupportedApiVersion`](Self::UnsupportedApiVersion) is that of its
+/// [`source`](std::error::Error::source), and the message of
+/// [`UnsupportedApiVersion`](Self::UnsupportedApiVersion) is that of its
 /// [`UnsupportedApiVersionError`]. No message and no [`Debug`] output holds the text of an
 /// element; [`UndeclaredValue::text`] returns the text of an undeclared value.
 ///
 /// The messages of [`Undeclared`](Self::Undeclared) and
-/// [`UndeclaredValues`](Self::UndeclaredValues) do not say which API versions declare what
-/// they list: [`UndeclaredElement::declared_in`] and [`UndeclaredValue::declared_in`] return
-/// them, for the caller to compose its own text.
+/// [`UndeclaredValues`](Self::UndeclaredValues) name the API version the document was checked
+/// as and list at most the first 10 of what was found, each as an [`UndeclaredElement`] or an
+/// [`UndeclaredValue`] is displayed: the path, and the versions that are known to declare it
+/// when there are any.
+///
+/// ```text
+/// the document holds elements the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)
+/// ```
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum ParseComponentError {
@@ -197,19 +201,24 @@ pub enum ParseComponentError {
     UnsupportedApiVersion(UnsupportedApiVersionError),
 }
 
-/// Writes the first [`UNDECLARED_DISPLAYED`] of `paths`, separated by commas, and how many
-/// more there are.
-fn write_paths<'a>(
+/// Writes ` at <version>: `, the version `found` was checked as, then the first
+/// [`UNDECLARED_DISPLAYED`] of `found`, separated by commas, and how many more there are.
+fn write_found<T: fmt::Display>(
     f: &mut fmt::Formatter<'_>,
-    paths: impl ExactSizeIterator<Item = &'a str>,
+    found: &[T],
+    version: impl Fn(&T) -> ApiVersion,
 ) -> fmt::Result {
-    let more = paths.len().saturating_sub(UNDECLARED_DISPLAYED);
-    for (index, path) in paths.take(UNDECLARED_DISPLAYED).enumerate() {
+    if let Some(first) = found.first() {
+        write!(f, " at {}", version(first))?;
+    }
+    f.write_str(": ")?;
+    for (index, item) in found.iter().take(UNDECLARED_DISPLAYED).enumerate() {
         if index > 0 {
             f.write_str(", ")?;
         }
-        f.write_str(path)?;
+        item.fmt(f)?;
     }
+    let more = found.len().saturating_sub(UNDECLARED_DISPLAYED);
     if more > 0 {
         write!(f, " and {more} more")?;
     }
@@ -224,12 +233,12 @@ impl fmt::Display for ParseComponentError {
             }
             Self::Xml(_) => f.write_str("the document is not valid for the type"),
             Self::Undeclared(elements) => {
-                f.write_str("the document holds elements the type does not declare: ")?;
-                write_paths(f, elements.iter().map(UndeclaredElement::path))
+                f.write_str("the document holds elements the type does not declare")?;
+                write_found(f, elements, UndeclaredElement::version)
             }
             Self::UndeclaredValues(values) => {
-                f.write_str("the document holds enum values the type does not declare, in: ")?;
-                write_paths(f, values.iter().map(UndeclaredValue::path))
+                f.write_str("the document holds enum values the type does not declare")?;
+                write_found(f, values, UndeclaredValue::version)
             }
             Self::UnsupportedApiVersion(error) => error.fmt(f),
         }
@@ -323,7 +332,12 @@ pub fn read_component(
 /// and `version`, made in one scan of the whole text under
 /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the document is deserialized only
 /// when the check finds nothing. A document whose root element has another name, or whose
-/// type is not declared at `version`, is reported as undeclared.
+/// type an org is known not to declare at `version`, is reported as undeclared.
+///
+/// The check is against the types of the last supported version, less what an org is known
+/// not to declare at `version`. A type, a field or a value whose history is not known is
+/// accepted at every supported version, and an element or a value that an org declared only
+/// at earlier versions is refused at every version, because the types do not hold it.
 ///
 /// Elements are reported before values: a document that holds both is refused with
 /// [`ParseComponentError::Undeclared`], which lists the elements alone, and

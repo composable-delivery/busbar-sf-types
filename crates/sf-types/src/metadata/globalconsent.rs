@@ -65,8 +65,10 @@ pub(crate) static EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <ExtendedAttributeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ExtendedAttributeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -139,8 +141,10 @@ pub(crate) static EXTENDED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <ExtendedFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ExtendedFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENDED_FIELD_TYPE_DESCRIPTOR;
@@ -203,8 +207,10 @@ pub(crate) static GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR: crate::descriptor::
             <GlblConsentMgmtConsentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GlblConsentMgmtConsentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -257,7 +263,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -267,7 +273,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -277,7 +283,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "key_attributes",
@@ -287,7 +293,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -297,14 +303,16 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GlobalConsentDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -364,7 +372,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_type",
@@ -374,7 +382,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_type",
@@ -384,7 +392,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTENDED_FIELD_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -394,7 +402,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "picklist_values",
@@ -404,14 +412,16 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GlobalConsentExtendedAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -461,7 +471,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consent_type",
@@ -471,7 +481,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -481,7 +491,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -491,7 +501,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout",
@@ -501,14 +511,16 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GlobalConsentManagementLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -562,7 +574,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consent_type",
@@ -572,7 +584,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -582,7 +594,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -592,14 +604,16 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GlobalConsentPurpose {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -646,7 +660,7 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -656,7 +670,7 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -666,14 +680,16 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for GlobalConsentStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

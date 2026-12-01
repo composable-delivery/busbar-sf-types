@@ -89,8 +89,10 @@ pub(crate) static AGGREGATOR_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <AggregatorName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AggregatorName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGGREGATOR_NAME_DESCRIPTOR;
@@ -147,7 +149,7 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_exclude_field_labels",
@@ -157,7 +159,7 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_exclude_files",
@@ -167,7 +169,7 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled_channels",
@@ -177,7 +179,7 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -187,7 +189,7 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_items",
@@ -197,7 +199,7 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CHANNEL_LAYOUT_ITEM_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -207,14 +209,16 @@ pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ChannelLayout"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ChannelLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_LAYOUT_DESCRIPTOR;
@@ -246,13 +250,15 @@ pub(crate) static CHANNEL_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ChannelLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_LAYOUT_ITEM_DESCRIPTOR;
@@ -317,8 +323,10 @@ pub(crate) static CLI_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CliStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CliStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CLI_STATUS_DESCRIPTOR;
@@ -386,8 +394,10 @@ pub(crate) static CODE_ACQUISITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <CodeAcquisitionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CodeAcquisitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -450,8 +460,10 @@ pub(crate) static CODE_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CodeFeature as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CodeFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_FEATURE_DESCRIPTOR;
@@ -516,8 +528,10 @@ pub(crate) static CODE_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CodeProvider as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CodeProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_PROVIDER_DESCRIPTOR;
@@ -614,8 +628,10 @@ pub(crate) static CODE_PROVISIONING_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <CodeProvisioningStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CodeProvisioningStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -725,8 +741,10 @@ pub(crate) static CODE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CodeStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CodeStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_STATUS_DESCRIPTOR;
@@ -811,8 +829,10 @@ pub(crate) static CODE_SUB_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CodeSubType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CodeSubType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_SUB_TYPE_DESCRIPTOR;
@@ -875,7 +895,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "blockout_end_time",
@@ -885,7 +905,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "blockout_name",
@@ -895,7 +915,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "blockout_start_time",
@@ -905,7 +925,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "communication_subscription",
@@ -915,7 +935,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "engagement_channel_type",
@@ -925,7 +945,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -935,7 +955,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -945,7 +965,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message_purpose",
@@ -955,7 +975,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_zone_sid_key",
@@ -965,7 +985,7 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "timezone_calculation_method",
@@ -975,14 +995,19 @@ pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(68),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CommBlockOutTime {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMM_BLOCK_OUT_TIME_DESCRIPTOR;
@@ -1253,7 +1278,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregator_name",
@@ -1263,7 +1288,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AGGREGATOR_NAME_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "brand_name",
@@ -1273,7 +1298,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "campaign_name",
@@ -1283,7 +1308,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cli_status",
@@ -1293,7 +1318,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CLI_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code",
@@ -1303,7 +1328,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_acquisition_type",
@@ -1313,7 +1338,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CODE_ACQUISITION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_feature",
@@ -1323,7 +1348,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CODE_FEATURE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_order_number",
@@ -1333,7 +1358,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_prefix",
@@ -1343,7 +1368,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_provider",
@@ -1353,7 +1378,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CODE_PROVIDER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_provisioning_status",
@@ -1363,7 +1388,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CODE_PROVISIONING_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_status",
@@ -1373,7 +1398,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CODE_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_sub_type",
@@ -1383,7 +1408,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CODE_SUB_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "communication_channel_line_type",
@@ -1393,7 +1418,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMMUNICATION_CHANNEL_LINE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "country",
@@ -1403,7 +1428,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_campaign_identifier",
@@ -1413,7 +1438,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_code_identifier",
@@ -1423,7 +1448,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -1433,7 +1458,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inbound_call_direction",
@@ -1443,7 +1468,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_channel_creation_launch_point",
@@ -1453,7 +1478,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_cli_masking_enabled",
@@ -1463,7 +1488,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default_for_outbound",
@@ -1473,7 +1498,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_externally_procured",
@@ -1483,7 +1508,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_migration_complete",
@@ -1493,7 +1518,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_sync_global_data_store",
@@ -1503,7 +1528,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1513,7 +1538,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notes",
@@ -1523,7 +1548,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_call_direction",
@@ -1533,7 +1558,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform",
@@ -1543,7 +1568,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_sub_tenant_identifier",
@@ -1553,7 +1578,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_tenant_identifier",
@@ -1563,7 +1588,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pstn_voice_enabled",
@@ -1573,7 +1598,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "regulatory_status",
@@ -1583,7 +1608,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REGULATORY_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sms_enabled",
@@ -1593,7 +1618,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_country_code",
@@ -1603,7 +1628,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SOURCE_COUNTRY_CODE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vendor_retry",
@@ -1611,7 +1636,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_edge_location",
@@ -1621,7 +1646,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "whatsapp_messaging_enabled",
@@ -1631,7 +1656,7 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "whatsapp_voice_enabled",
@@ -1641,14 +1666,16 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CommunicationChannelLine {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1721,8 +1748,10 @@ pub(crate) static COMMUNICATION_CHANNEL_LINE_TYPE_DESCRIPTOR: crate::descriptor:
             <CommunicationChannelLineType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CommunicationChannelLineType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1762,7 +1791,7 @@ pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "engagement_channel_type",
@@ -1772,7 +1801,7 @@ pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_setting_enabled",
@@ -1782,7 +1811,7 @@ pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1792,7 +1821,7 @@ pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setting_key",
@@ -1802,14 +1831,19 @@ pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(68),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for EngmtChannelTypeConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1901,8 +1935,10 @@ pub(crate) static REGULATORY_STATUS_DESCRIPTOR: crate::descriptor::TypeDescripto
         declared_values: <RegulatoryStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RegulatoryStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGULATORY_STATUS_DESCRIPTOR;
@@ -2539,8 +2575,10 @@ pub(crate) static SOURCE_COUNTRY_CODE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <SourceCountryCode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SourceCountryCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SOURCE_COUNTRY_CODE_DESCRIPTOR;

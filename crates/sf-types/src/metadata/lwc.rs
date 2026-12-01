@@ -68,8 +68,10 @@ pub(crate) static AURA_BUNDLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <AuraBundleType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AuraBundleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AURA_BUNDLE_TYPE_DESCRIPTOR;
@@ -100,7 +102,7 @@ pub(crate) static AURA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -110,14 +112,16 @@ pub(crate) static AURA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AuraDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AURA_DEFINITION_DESCRIPTOR;
@@ -239,7 +243,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "svg_content",
@@ -249,7 +253,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_version",
@@ -259,7 +263,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aura_definitions",
@@ -269,7 +273,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AURA_DEFINITIONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "controller_content",
@@ -279,7 +283,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -289,7 +293,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "design_content",
@@ -299,7 +303,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "documentation_content",
@@ -309,7 +313,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "helper_content",
@@ -319,7 +323,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "markup",
@@ -329,7 +333,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "model_content",
@@ -339,7 +343,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_versions",
@@ -349,7 +353,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::packaging::packages::PACKAGE_VERSION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "renderer_content",
@@ -359,7 +363,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style_content",
@@ -369,7 +373,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "testsuite_content",
@@ -379,7 +383,7 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -389,14 +393,16 @@ pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AURA_BUNDLE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AuraDefinitionBundle"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AuraDefinitionBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -431,13 +437,15 @@ pub(crate) static AURA_DEFINITIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &AURA_DEFINITION_DESCRIPTOR,
             )),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AuraDefinitions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AURA_DEFINITIONS_DESCRIPTOR;
@@ -463,13 +471,15 @@ pub(crate) static CAPABILITIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for Capabilities {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPABILITIES_DESCRIPTOR;
@@ -568,7 +578,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai",
@@ -578,7 +588,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_version",
@@ -588,7 +598,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capabilities",
@@ -598,7 +608,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CAPABILITIES_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -608,7 +618,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_explicit_import",
@@ -618,7 +628,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_exposed",
@@ -628,7 +638,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lwc_resources",
@@ -638,7 +648,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LWC_RESOURCES_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -648,7 +658,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "runtime_namespace",
@@ -658,7 +668,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_configs",
@@ -668,7 +678,7 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TARGET_CONFIGS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "targets",
@@ -678,14 +688,16 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TARGETS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LightningComponentBundle"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LightningComponentBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -753,7 +765,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_branding_set",
@@ -763,7 +775,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -773,7 +785,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "design_system_version",
@@ -783,7 +795,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_dark_mode_enabled",
@@ -793,7 +805,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -803,7 +815,7 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_override_loading_image",
@@ -813,14 +825,16 @@ pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LightningExperienceTheme"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LightningExperienceTheme {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -875,7 +889,7 @@ pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -885,7 +899,7 @@ pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_exposed",
@@ -895,7 +909,7 @@ pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_message_fields",
@@ -905,7 +919,7 @@ pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIGHTNING_MESSAGE_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -915,14 +929,16 @@ pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LightningMessageChannel"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LightningMessageChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -964,7 +980,7 @@ pub(crate) static LIGHTNING_MESSAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -974,14 +990,16 @@ pub(crate) static LIGHTNING_MESSAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LightningMessageField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1045,7 +1063,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collaboration_group",
@@ -1055,7 +1073,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_question",
@@ -1065,7 +1083,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_form_days_frequency",
@@ -1073,7 +1091,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_custom",
@@ -1083,7 +1101,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1093,7 +1111,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_delay_time",
@@ -1101,7 +1119,7 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "send_feedback_to_salesforce",
@@ -1111,14 +1129,16 @@ pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LightningOnboardingConfig"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LightningOnboardingConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1156,7 +1176,7 @@ pub(crate) static LWC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -1166,14 +1186,16 @@ pub(crate) static LWC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LwcResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LWC_RESOURCE_DESCRIPTOR;
@@ -1201,13 +1223,15 @@ pub(crate) static LWC_RESOURCES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &LWC_RESOURCE_DESCRIPTOR,
             )),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LwcResources {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LWC_RESOURCES_DESCRIPTOR;
@@ -1247,7 +1271,7 @@ pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -1257,7 +1281,7 @@ pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "objects",
@@ -1267,7 +1291,7 @@ pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TARGET_CONFIG_OBJECTS_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property",
@@ -1277,14 +1301,16 @@ pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TARGET_CONFIG_PROPERTY_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for TargetConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_CONFIG_DESCRIPTOR;
@@ -1310,13 +1336,15 @@ pub(crate) static TARGET_CONFIG_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescr
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for TargetConfigObjects {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1367,7 +1395,7 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default",
@@ -1377,7 +1405,7 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1387,7 +1415,7 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1397,7 +1425,7 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min",
@@ -1407,7 +1435,7 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1417,7 +1445,7 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1427,14 +1455,16 @@ pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for TargetConfigProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1463,13 +1493,15 @@ pub(crate) static TARGET_CONFIGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &TARGET_CONFIG_DESCRIPTOR,
             )),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for TargetConfigs {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGET_CONFIGS_DESCRIPTOR;
@@ -1495,13 +1527,15 @@ pub(crate) static TARGETS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for Targets {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TARGETS_DESCRIPTOR;

@@ -311,18 +311,25 @@ impl DeclarationSources {
         self.omissions.as_ref()
     }
 
-    /// The same set, with the API versions each Metadata API type, field and enum value is
-    /// declared in.
+    /// The same set, with the Metadata API types, fields and enum values that an org shows
+    /// absent at some API versions.
     ///
-    /// The generated crate's `SUPPORTED_API_VERSIONS` are the history's covered versions, and
-    /// each generated descriptor states the versions the history gives for the Salesforce name
-    /// of its type: [`ApiVersionHistory::type_versions`] for the type,
-    /// [`ApiVersionHistory::field_versions`] for each field by its wire name and
-    /// [`ApiVersionHistory::value_versions`] for each value of an enum. A type that Salesforce
-    /// does not name has the last covered version alone.
+    /// The generated crate's `SUPPORTED_API_VERSIONS` are the history's covered versions. The
+    /// descriptor of a metadata component, a settings type, a metadata base, a nested value or
+    /// an enum that Salesforce names states what the history has under that name:
+    ///
+    /// | Descriptor | States |
+    /// |---|---|
+    /// | a struct | [`ApiVersionHistory::type_versions`] |
+    /// | a field that is not an XML attribute | [`ApiVersionHistory::field_versions`] of its wire name |
+    /// | an enum | no versions of its own, and [`ApiVersionHistory::value_versions`] for each declared value that has a range |
+    /// | a struct | [`ApiVersionHistory::former_fields`], less the fields the struct has, as its former fields |
+    /// | an enum | [`ApiVersionHistory::former_values`], less the values the enum declares, as its former values |
+    ///
+    /// Everything else states no versions.
     ///
     /// Without a history, `SUPPORTED_API_VERSIONS` is the one version the types are generated
-    /// for, and every descriptor states it.
+    /// for, and no descriptor states versions.
     ///
     /// # Errors
     ///

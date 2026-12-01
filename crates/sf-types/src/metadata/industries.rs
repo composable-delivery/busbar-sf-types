@@ -71,7 +71,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "batch_size",
@@ -79,7 +79,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "change_detection_field",
@@ -89,7 +89,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_process_reference",
@@ -99,7 +99,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_process_type",
@@ -109,7 +109,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -119,7 +119,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_retry_attempts",
@@ -127,7 +127,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_delay_seconds",
@@ -135,7 +135,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_api_name",
@@ -145,7 +145,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -155,7 +155,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sync_mode",
@@ -165,14 +165,19 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &HEALTH_INS_SYNC_MODE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: Some(crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(68),
+            crate::descriptor::ApiVersion::new(68),
+        )),
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for HealthInsDataSyncDefn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -245,8 +250,10 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR: crate::descriptor
             <HealthInsDataSyncDefnStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for HealthInsDataSyncDefnStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -312,8 +319,10 @@ pub(crate) static HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <HealthInsExecutionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for HealthInsExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -376,8 +385,10 @@ pub(crate) static HEALTH_INS_SYNC_MODE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <HealthInsSyncMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for HealthInsSyncMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &HEALTH_INS_SYNC_MODE_DESCRIPTOR;

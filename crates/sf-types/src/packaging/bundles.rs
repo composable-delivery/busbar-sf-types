@@ -45,7 +45,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -55,7 +55,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -65,7 +65,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deleted",
@@ -75,7 +75,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -85,7 +85,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -95,7 +95,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -105,7 +105,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_by_id",
@@ -115,7 +115,7 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_modstamp",
@@ -125,14 +125,16 @@ pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for Bundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BUNDLE_DESCRIPTOR;
@@ -163,7 +165,7 @@ pub(crate) static BUNDLE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -173,14 +175,16 @@ pub(crate) static BUNDLE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BundleCreateOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -216,7 +220,7 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project",
@@ -224,7 +228,7 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_bundle_version",
@@ -234,7 +238,7 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "development_organization",
@@ -244,7 +248,7 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "polling",
@@ -254,14 +258,16 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUNDLE_INSTALL_OPTIONS_POLLING_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BundleInstallOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -291,7 +297,7 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -299,14 +305,16 @@ pub(crate) static BUNDLE_INSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BundleInstallOptionsPolling {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -340,7 +348,7 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project",
@@ -348,7 +356,7 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_bundle_version",
@@ -358,7 +366,7 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "polling",
@@ -368,14 +376,16 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUNDLE_UNINSTALL_OPTIONS_POLLING_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BundleUninstallOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -405,7 +415,7 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -413,14 +423,16 @@ pub(crate) static BUNDLE_UNINSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BundleUninstallOptionsPolling {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -470,7 +482,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_bundle",
@@ -480,7 +492,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUNDLE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_name",
@@ -490,7 +502,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -500,7 +512,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -510,7 +522,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ancestor",
@@ -518,7 +530,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_released",
@@ -528,7 +540,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -538,7 +550,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -548,7 +560,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -558,7 +570,7 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_by_id",
@@ -568,14 +580,16 @@ pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BundleVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BUNDLE_VERSION_DESCRIPTOR;
@@ -622,7 +636,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project",
@@ -630,7 +644,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_bundle",
@@ -640,7 +654,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -650,7 +664,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -660,7 +674,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ancestor",
@@ -668,7 +682,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle_version_components_path",
@@ -678,7 +692,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -688,7 +702,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "polling",
@@ -698,14 +712,16 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUNDLE_VERSION_CREATE_OPTIONS_POLLING_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BundleVersionCreateOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -735,7 +751,7 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_POLLING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "frequency",
@@ -743,14 +759,16 @@ pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_POLLING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for BundleVersionCreateOptionsPolling {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -792,7 +810,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "installed_pkg_bundle_version_id",
@@ -802,7 +820,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_error",
@@ -812,14 +830,16 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PkgBundleVerUninstallReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -871,7 +891,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "installed_pkg_bundle_version_id",
@@ -879,7 +899,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "validation_error",
@@ -887,7 +907,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "id",
@@ -895,7 +915,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "uninstall_status",
@@ -903,7 +923,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -911,7 +931,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by_id",
@@ -919,7 +939,7 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error",
@@ -927,14 +947,16 @@ pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PkgBundleVerUninstallReqResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -966,7 +988,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "development_organization",
@@ -976,14 +998,16 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PkgBundleVersionInstallReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1027,7 +1051,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "development_organization",
@@ -1035,7 +1059,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "id",
@@ -1043,7 +1067,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "install_status",
@@ -1051,7 +1075,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "validation_error",
@@ -1059,7 +1083,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -1067,7 +1091,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by_id",
@@ -1075,7 +1099,7 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error",
@@ -1083,14 +1107,16 @@ pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PkgBundleVersionInstallReqResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

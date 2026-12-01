@@ -7,7 +7,7 @@ use std::str::FromStr;
 /// A Salesforce API version, such as `68.0`.
 ///
 /// It is the version's major number. It is written, and serialized, as the number followed by
-/// `.0`, and read from exactly that form.
+/// `.0`, and read from exactly the text it is written as: `068.0` is refused.
 ///
 /// # Examples
 ///
@@ -49,9 +49,10 @@ impl FromStr for ApiVersion {
 
     fn from_str(text: &str) -> Result<Self, Self::Err> {
         text.strip_suffix(".0")
-            .filter(|major| !major.is_empty() && major.bytes().all(|byte| byte.is_ascii_digit()))
             .and_then(|major| major.parse().ok())
             .map(Self)
+            // Only the spelling the version is written as: no sign and no leading zero.
+            .filter(|version| version.to_string() == text)
             .ok_or_else(|| ParseApiVersionError {
                 text: text.to_owned(),
             })
@@ -72,8 +73,8 @@ impl TryFrom<String> for ApiVersion {
     }
 }
 
-/// The error of reading an [`ApiVersion`] from text that is not digits followed by `.0`, or
-/// whose number does not fit.
+/// The error of reading an [`ApiVersion`] from text that is not what a version is written as:
+/// a number of at most 65535, without a sign or a leading zero, followed by `.0`.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[error("`{text}` is not an API version of the form `68.0`")]
 pub struct ParseApiVersionError {
@@ -129,7 +130,7 @@ mod tests {
     fn a_version_is_read_from_digits_and_point_zero_only() {
         assert_eq!("66.0".parse(), Ok(ApiVersion::new(66)));
         for text in [
-            "", ".0", "66", "66.1", "66.00", "v66.0", " 66.0", "+66.0", "99999.0",
+            "", ".0", "66", "66.1", "66.00", "v66.0", " 66.0", "+66.0", "066.0", "00.0", "99999.0",
         ] {
             assert_eq!(
                 text.parse::<ApiVersion>(),

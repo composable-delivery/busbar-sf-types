@@ -1,10 +1,27 @@
 //! [`TypeDescriptor`] and [`TypeKind`].
 
-use super::{FieldDescriptor, TypeRef, VersionRange};
+use super::member_versions::{find, holds, same};
+use super::{FieldDescriptor, MemberVersions, TypeRef, VersionRange};
 use serde::Serialize;
 
+/// Returns whether no member of `former` is named as a field of `fields` is, in a `const`.
+const fn none_is_a_field(former: &[MemberVersions], fields: &[FieldDescriptor]) -> bool {
+    let mut former_index = 0;
+    while former_index < former.len() {
+        let mut field_index = 0;
+        while field_index < fields.len() {
+            if same(former[former_index].name(), fields[field_index].wire_name()) {
+                return false;
+            }
+            field_index += 1;
+        }
+        former_index += 1;
+    }
+    true
+}
+
 /// The description of one generated type: its names, kind, module, feature, bases, fields and
-/// the API versions that declare it.
+/// what is known of the API versions that declare it and its members.
 ///
 /// A descriptor is reached from the type through [`Described::DESCRIPTOR`](super::Described)
 /// or from a Salesforce name through [`Catalog::types_named`](super::Catalog::types_named).
@@ -29,20 +46,21 @@ pub struct TypeDescriptor {
     pub(crate) declared_values: &'static [&'static str],
     pub(crate) registry_type_name: Option<&'static str>,
     pub(crate) settings_member: Option<&'static str>,
-    pub(crate) versions: VersionRange,
-    /// The versions of each declared value, in the order of `declared_values`; empty when every
-    /// declared value has the versions of the type.
-    pub(crate) declared_value_versions: &'static [VersionRange],
+    pub(crate) versions: Option<VersionRange>,
+    pub(crate) versioned_values: &'static [MemberVersions],
+    pub(crate) former_fields: &'static [MemberVersions],
+    pub(crate) former_values: &'static [MemberVersions],
 }
 
 /// Builds a descriptor in a `const` or `static`.
 ///
 /// [`new`](Self::new) takes the facts every type has; [`bases`](Self::bases),
-/// [`fields`](Self::fields) and [`declared_values`](Self::declared_values) start empty,
-/// [`registry_type_name`](Self::registry_type_name) and
-/// [`settings_member`](Self::settings_member) start as `None`,
-/// [`versions`](Self::versions) starts as the last of the
-/// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) alone, and each has a `with_`.
+/// [`fields`](Self::fields), [`declared_values`](Self::declared_values),
+/// [`versioned_values`](Self::versioned_values), [`former_fields`](Self::former_fields) and
+/// [`former_values`](Self::former_values) start empty,
+/// [`registry_type_name`](Self::registry_type_name),
+/// [`settings_member`](Self::settings_member) and [`versions`](Self::versions) start as
+/// `None`, and each has a `with_`.
 ///
 /// # Examples
 ///
@@ -102,35 +120,18 @@ impl TypeDescriptor {
             declared_values: &[],
             registry_type_name: None,
             settings_member: None,
-            versions: VersionRange::LATEST_ONLY,
-            declared_value_versions: &[],
+            versions: None,
+            versioned_values: &[],
+            former_fields: &[],
+            former_values: &[],
         }
     }
 
-    /// Sets [`versions`](Self::versions).
+    /// Sets [`versions`](Self::versions) to `versions`.
     #[must_use]
     pub const fn with_versions(self, versions: VersionRange) -> Self {
-        Self { versions, ..self }
-    }
-
-    /// Sets the versions of each declared value, in the order of
-    /// [`declared_values`](Self::declared_values), which
-    /// [`declared_value_versions`](Self::declared_value_versions) returns. Without it, every
-    /// declared value has the [`versions`](Self::versions) of the type.
-    ///
-    /// # Panics
-    ///
-    /// Panics when `versions` does not have one range for each of the
-    /// [`declared_values`](Self::declared_values), which are set first. For a descriptor built
-    /// in a `const` or a `static`, that is a compile error.
-    #[must_use]
-    pub const fn with_declared_value_versions(self, versions: &'static [VersionRange]) -> Self {
-        assert!(
-            versions.len() == self.declared_values.len(),
-            "each declared value has one version range"
-        );
         Self {
-            declared_value_versions: versions,
+            versions: Some(versions),
             ..self
         }
     }
@@ -142,16 +143,103 @@ impl TypeDescriptor {
     }
 
     /// Sets [`fields`](Self::fields).
+    ///
+    /// # Panics
+    ///
+    /// Panics when one of the [`former_fields`](Self::former_fields), set before, names a
+    /// field of `fields`. For a descriptor built in a `const` or a `static`, that is a compile
+    /// error.
     #[must_use]
     pub const fn with_fields(self, fields: &'static [FieldDescriptor]) -> Self {
+        assert!(
+            none_is_a_field(self.former_fields, fields),
+            "a former field is not a field of the type"
+        );
         Self { fields, ..self }
     }
 
     /// Sets [`declared_values`](Self::declared_values).
+    ///
+    /// # Panics
+    ///
+    /// Panics when [`versioned_values`](Self::versioned_values) or
+    /// [`former_values`](Self::former_values) are already set: both are checked against the
+    /// declared values, which are set first. For a descriptor built in a `const` or a
+    /// `static`, that is a compile error.
     #[must_use]
     pub const fn with_declared_values(self, declared_values: &'static [&'static str]) -> Self {
+        assert!(
+            self.versioned_values.is_empty() && self.former_values.is_empty(),
+            "the declared values are set before the values with a range and the former values"
+        );
         Self {
             declared_values,
+            ..self
+        }
+    }
+
+    /// Sets [`versioned_values`](Self::versioned_values): the declared values that have a
+    /// range, each named by its wire text. A declared value that `values` does not name has
+    /// no range.
+    ///
+    /// # Panics
+    ///
+    /// Panics when `values` names a text that is not one of the
+    /// [`declared_values`](Self::declared_values), which are set first. For a descriptor built
+    /// in a `const` or a `static`, that is a compile error.
+    #[must_use]
+    pub const fn with_versioned_values(self, values: &'static [MemberVersions]) -> Self {
+        let mut index = 0;
+        while index < values.len() {
+            assert!(
+                holds(self.declared_values, values[index].name()),
+                "a value with a range is one of the declared values"
+            );
+            index += 1;
+        }
+        Self {
+            versioned_values: values,
+            ..self
+        }
+    }
+
+    /// Sets [`former_fields`](Self::former_fields).
+    ///
+    /// # Panics
+    ///
+    /// Panics when `fields` names one of the [`fields`](Self::fields). For a descriptor built
+    /// in a `const` or a `static`, that is a compile error.
+    #[must_use]
+    pub const fn with_former_fields(self, fields: &'static [MemberVersions]) -> Self {
+        assert!(
+            none_is_a_field(fields, self.fields),
+            "a former field is not a field of the type"
+        );
+        Self {
+            former_fields: fields,
+            ..self
+        }
+    }
+
+    /// Sets [`former_values`](Self::former_values).
+    ///
+    /// # Panics
+    ///
+    /// Panics when `values` names one of the [`declared_values`](Self::declared_values),
+    /// which are set first. For a descriptor built in a `const` or a `static`, that is a
+    /// compile error.
+    #[must_use]
+    pub const fn with_former_values(self, values: &'static [MemberVersions]) -> Self {
+        let mut index = 0;
+        while index < values.len() {
+            assert!(
+                !holds(self.declared_values, values[index].name()),
+                "a former value is not one of the declared values"
+            );
+            index += 1;
+        }
+        Self {
+            former_values: values,
             ..self
         }
     }
@@ -273,16 +361,22 @@ impl TypeDescriptor {
         self.declared_values
     }
 
-    /// Returns the API versions in which Salesforce declares the type.
+    /// Returns the API versions in which an org is known to declare the type, or `None` when
+    /// the type's history is not known.
     ///
     /// | Type | Versions |
     /// |---|---|
-    /// | a Metadata API type or enum whose history the generator has | the versions, among the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS), in which an org declares it |
-    /// | any other generated type, such as the request and reply types of an API | the last supported version alone |
-    /// | a type described with [`new`](Self::new) | the last supported version alone, unless [`with_versions`](Self::with_versions) sets them |
+    /// | a Metadata API type that an org's replies show absent at one of the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) | the supported versions at which they do not |
+    /// | any other generated type: most Metadata API types, every enum, and the request and reply types of every API | `None` |
+    /// | a type described with [`new`](Self::new) | `None`, unless [`with_versions`](Self::with_versions) sets them |
     ///
-    /// The generator has the history of a type when an org's `describeValueType` replies list
-    /// its fields, or its values, at one of the supported versions.
+    /// The replies show a type absent at a version when `describeMetadata` lists it at another
+    /// version and not at that one, or when `describeValueType` lists its fields at another
+    /// version and not at that one. A type that the replies show only as the type of a field
+    /// has no range: the field has one. The replies are not a complete list of what an org
+    /// declares, so `None` does not say that every version declares the type.
+    /// [`undeclared_elements`](super::undeclared_elements) refuses a type at a version only
+    /// when its range is `Some` and does not contain the version.
     ///
     /// # Examples
     ///
@@ -290,42 +384,74 @@ impl TypeDescriptor {
     /// # #[cfg(feature = "apex")] {
     /// use busbar_sf_types::descriptor::Described;
     /// use busbar_sf_types::metadata::apex::ApexClass;
-    /// use busbar_sf_types::SUPPORTED_API_VERSIONS;
     ///
-    /// assert_eq!(ApexClass::DESCRIPTOR.versions(), SUPPORTED_API_VERSIONS);
+    /// assert_eq!(ApexClass::DESCRIPTOR.versions(), None);
     /// # }
     /// ```
     #[must_use]
-    pub const fn versions(&self) -> VersionRange {
+    pub const fn versions(&self) -> Option<VersionRange> {
         self.versions
     }
 
-    /// Returns the API versions in which Salesforce declares each of the
-    /// [`declared_values`](Self::declared_values), in the same order; empty for a type that
-    /// declares no value.
+    /// Returns the [`declared_values`](Self::declared_values) that have a range, each with
+    /// the API versions in which an org is known to declare it, in declaration order; empty
+    /// when no declared value has one.
     ///
-    /// A value's versions are found as the type's [`versions`](Self::versions) are.
-    pub fn declared_value_versions(&self) -> impl ExactSizeIterator<Item = VersionRange> {
-        let (versions, declared_values) = (self.versions, self.declared_value_versions);
-        (0..self.declared_values.len())
-            .map(move |index| declared_values.get(index).copied().unwrap_or(versions))
+    /// A value has a range when an org's `describeValueType` replies list values for the enum
+    /// at one of the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) without it and
+    /// list it at another: the range is the supported versions at which they do not show it
+    /// absent.
+    #[must_use]
+    pub const fn versioned_values(&self) -> &'static [MemberVersions] {
+        self.versioned_values
     }
 
-    /// Returns the API versions in which Salesforce declares the value whose wire text is
-    /// `value`, or `None` when it is not one of the
-    /// [`declared_values`](Self::declared_values).
+    /// Returns the API versions in which an org is known to declare the value whose wire text
+    /// is `value`, or `None` when the value's history is not known or `value` is not one of
+    /// the [`declared_values`](Self::declared_values).
+    ///
+    /// It is the range that [`versioned_values`](Self::versioned_values) gives the value.
+    /// [`undeclared_values`](super::undeclared_values) refuses a declared value at a version
+    /// only when its range is `Some` and does not contain the version.
     #[must_use]
     pub fn value_versions(&self, value: &str) -> Option<VersionRange> {
-        let index = self
-            .declared_values
-            .iter()
-            .position(|declared| *declared == value)?;
-        Some(
-            self.declared_value_versions
-                .get(index)
-                .copied()
-                .unwrap_or(self.versions),
-        )
+        find(self.versioned_values, value)
+    }
+
+    /// Returns the fields that an org declared in the type at earlier
+    /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) and does not declare at the
+    /// last, each with the versions that are known to declare it; empty when none is known.
+    ///
+    /// None of them is one of the [`fields`](Self::fields): the Rust type cannot hold it.
+    /// [`undeclared_elements`](super::undeclared_elements) reports an element named for one at
+    /// every version, with these versions as its
+    /// [`declared_in`](super::UndeclaredElement::declared_in).
+    #[must_use]
+    pub const fn former_fields(&self) -> &'static [MemberVersions] {
+        self.former_fields
+    }
+
+    /// Returns the values that an org declared for the enum at earlier
+    /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) and does not declare at the
+    /// last, each with the versions that are known to declare it; empty when none is known.
+    ///
+    /// None of them is one of the [`declared_values`](Self::declared_values): a read refuses
+    /// it. [`undeclared_values`](super::undeclared_values) reports an element that holds one
+    /// at every version, with these versions as its
+    /// [`declared_in`](super::UndeclaredValue::declared_in).
+    #[must_use]
+    pub const fn former_values(&self) -> &'static [MemberVersions] {
+        self.former_values
+    }
+
+    /// The versions of the former field named `wire_name`.
+    pub(super) fn former_field(&self, wire_name: &str) -> Option<VersionRange> {
+        find(self.former_fields, wire_name)
+    }
+
+    /// The versions of the former value whose wire text is `value`.
+    pub(super) fn former_value(&self, value: &str) -> Option<VersionRange> {
+        find(self.former_values, value)
     }
 
     /// Returns the name of the type of the source-deploy-retrieve registry whose entry

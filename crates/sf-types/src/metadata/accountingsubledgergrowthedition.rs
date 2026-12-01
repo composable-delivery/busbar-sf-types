@@ -69,7 +69,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accounting_model_config",
@@ -79,7 +79,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_for_allocation_type",
@@ -89,7 +89,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_for_payment_type",
@@ -99,7 +99,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_for_transaction_type",
@@ -109,7 +109,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -119,7 +119,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapping_behavior",
@@ -129,7 +129,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MAPPING_BEHAVIOR_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -139,7 +139,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field",
@@ -149,7 +149,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field",
@@ -159,14 +159,16 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AccountingFieldMapping"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountingFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -274,7 +276,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accounting_type",
@@ -284,7 +286,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCOUNTING_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_accrual_account_code",
@@ -294,7 +296,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_write_off_account_code",
@@ -304,7 +306,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "earliest_created_date",
@@ -314,7 +316,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_cash_flow_grouping",
@@ -324,7 +326,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "finance_book",
@@ -334,7 +336,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "internal_mapping_details",
@@ -344,7 +346,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -354,7 +356,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_grouped_by_fund_account",
@@ -364,7 +366,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_used",
@@ -374,7 +376,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "job_filter_criteria",
@@ -384,7 +386,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -394,7 +396,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paid_cash_flow_grouping",
@@ -404,7 +406,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PAID_CASH_FLOW_GROUPING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_filter",
@@ -414,7 +416,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_order",
@@ -422,14 +424,16 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AccountingModelConfig"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountingModelConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -509,7 +513,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_accounting_subledger",
@@ -519,7 +523,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_asl_data_cloud",
@@ -529,7 +533,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_finance_period",
@@ -539,7 +543,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_payment_method_adjust",
@@ -549,7 +553,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_scheduled_job",
@@ -559,7 +563,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_skip_reversal_logic",
@@ -569,14 +573,16 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Accounting"),
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCOUNTING_SETTINGS_DESCRIPTOR;
@@ -649,8 +655,10 @@ pub(crate) static ACCOUNTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <AccountingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AccountingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCOUNTING_TYPE_DESCRIPTOR;
@@ -673,8 +681,10 @@ pub(crate) static BATCH_CALC_JOB_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for BatchCalcJobAbstractMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -712,7 +722,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activity_type",
@@ -722,7 +732,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_ACTIVITY_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -732,7 +742,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -742,14 +752,16 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobActivity {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -835,8 +847,10 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_TYPE_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <BatchCalcJobActivityType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobActivityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -882,7 +896,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -892,7 +906,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_by",
@@ -902,7 +916,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -912,7 +926,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -922,7 +936,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -932,14 +946,16 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobAggregate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -973,7 +989,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "alias",
@@ -983,7 +999,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -993,14 +1009,16 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobAggregateField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1090,8 +1108,10 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR: crate::descripto
             <BatchCalcJobAggregateFunction as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobAggregateFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1144,7 +1164,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1154,7 +1174,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1164,7 +1184,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_object_relationships",
@@ -1174,7 +1194,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_sequence",
@@ -1182,14 +1202,16 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobAtomicWriteback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1243,7 +1265,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "child_writeback_object_name",
@@ -1251,7 +1273,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parent_writeback_object_field",
@@ -1259,7 +1281,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parent_writeback_object_name",
@@ -1267,7 +1289,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "relationship_name",
@@ -1275,7 +1297,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_number",
@@ -1283,14 +1305,16 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for BatchCalcJobAtomicWritebackRelationship {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1366,8 +1390,10 @@ pub(crate) static BATCH_CALC_JOB_CSV_DELIMITER_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <BatchCalcJobCSVDelimiter as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobCSVDelimiter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1419,7 +1445,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extension_name",
@@ -1429,7 +1455,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extension_namespace",
@@ -1439,7 +1465,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1449,7 +1475,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1459,7 +1485,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -1469,7 +1495,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sources",
@@ -1479,14 +1505,16 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobCustomNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1516,7 +1544,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -1524,14 +1552,16 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for BatchCalcJobCustomNodeParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1613,8 +1643,10 @@ pub(crate) static BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <BatchCalcJobDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1695,7 +1727,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_CSV_DELIMITER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1705,7 +1737,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -1715,7 +1747,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_identifier",
@@ -1725,7 +1757,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_path",
@@ -1735,7 +1767,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_source",
@@ -1745,7 +1777,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FILE_SOURCE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1755,7 +1787,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1765,7 +1797,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_data_source",
@@ -1775,10 +1807,10 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -1788,7 +1820,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subtype",
@@ -1798,10 +1830,10 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1811,14 +1843,16 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobDatasource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1864,7 +1898,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -1874,7 +1908,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_primary_key",
@@ -1884,7 +1918,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1894,14 +1928,16 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobDatasourceField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1992,8 +2028,10 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor::
             <BatchCalcJobDatasourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobDatasourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2056,8 +2094,10 @@ pub(crate) static BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <BatchCalcJobDefRunMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobDefRunMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2120,8 +2160,10 @@ pub(crate) static BATCH_CALC_JOB_DEF_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <BatchCalcJobDefType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobDefType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2302,7 +2344,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activities",
@@ -2312,7 +2354,10 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregates",
@@ -2322,7 +2367,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_version",
@@ -2332,7 +2377,10 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appends",
@@ -2342,7 +2390,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_UNION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "atomic_writebacks",
@@ -2352,7 +2400,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "currency_conversion",
@@ -2362,10 +2410,10 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CURRENCY_CONVERSION_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_nodes",
@@ -2375,7 +2423,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_space_api_name",
@@ -2385,7 +2433,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "datasources",
@@ -2395,7 +2443,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "definition_run_mode",
@@ -2405,7 +2453,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "definition_type",
@@ -2415,7 +2463,10 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_DEF_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2425,7 +2476,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_gen_all_failed_records",
@@ -2435,7 +2486,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_platform_object_type",
@@ -2445,7 +2496,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_platform_type",
@@ -2455,7 +2506,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXECUTION_PLATFORM_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -2465,7 +2516,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecasts",
@@ -2475,7 +2526,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FORECAST_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_paths",
@@ -2485,7 +2536,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_template",
@@ -2495,7 +2546,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "joins",
@@ -2505,7 +2556,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2515,7 +2566,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -2525,7 +2576,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_PARAMETER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -2535,7 +2586,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_PROCESS_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -2545,7 +2596,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "steps",
@@ -2555,7 +2606,10 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_STEP_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: Some(crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(68),
+                    crate::descriptor::ApiVersion::new(68),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_currency_iso_code",
@@ -2565,10 +2619,10 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CURRENCY_ISO_CODE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transforms",
@@ -2578,7 +2632,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writebacks",
@@ -2588,14 +2642,16 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("BatchCalcJobDefinition"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2664,8 +2720,10 @@ pub(crate) static BATCH_CALC_JOB_FILE_SOURCE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <BatchCalcJobFileSource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFileSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2728,7 +2786,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2738,7 +2796,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_condition",
@@ -2748,7 +2806,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_parameter_name",
@@ -2758,7 +2816,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_dynamic_filter",
@@ -2768,7 +2826,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2778,7 +2836,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2788,7 +2846,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -2798,14 +2856,16 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2847,7 +2907,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -2857,7 +2917,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FILTER_OPERATOR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -2865,7 +2925,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -2875,7 +2935,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2885,14 +2945,16 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3007,8 +3069,10 @@ pub(crate) static BATCH_CALC_JOB_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::
             <BatchCalcJobFilterOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3103,7 +3167,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_fields",
@@ -3113,7 +3177,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_name",
@@ -3123,7 +3187,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3133,7 +3197,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_model_type",
@@ -3143,7 +3207,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_period_count",
@@ -3151,7 +3215,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_period_type",
@@ -3161,7 +3225,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_fields",
@@ -3171,7 +3235,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3181,7 +3245,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3191,7 +3255,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "period_start_date_name",
@@ -3201,7 +3265,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "seasonality",
@@ -3211,7 +3275,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_exclude_last_period",
@@ -3221,7 +3285,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -3231,14 +3295,16 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobForecast {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3305,8 +3371,10 @@ pub(crate) static BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR: crate::descriptor::T
             <BatchCalcJobFrcstAccuracy as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstAccuracy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3338,7 +3406,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_by",
@@ -3348,14 +3416,16 @@ pub(crate) static BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstGrpFld {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3421,8 +3491,10 @@ pub(crate) static BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR: crate::descriptor::Type
         declared_values: <BatchCalcJobFrcstModel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3517,8 +3589,10 @@ pub(crate) static BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR: crate::descriptor
             <BatchCalcJobFrcstPeriodType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstPeriodType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3677,8 +3751,10 @@ pub(crate) static BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR: crate::descriptor
             <BatchCalcJobFrcstSeasonality as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobFrcstSeasonality {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3742,8 +3818,10 @@ pub(crate) static BATCH_CALC_JOB_HIER_PATH_AGGR_FUNC_DESCRIPTOR: crate::descript
             <BatchCalcJobHierPathAggrFunc as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobHierPathAggrFunc {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3817,7 +3895,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3827,7 +3905,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_field_name",
@@ -3837,7 +3915,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_aggregation_required",
@@ -3847,7 +3925,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_self_field_value_included",
@@ -3857,7 +3935,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3867,7 +3945,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3877,7 +3955,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_field_name",
@@ -3887,7 +3965,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rollup_percentage_field_name",
@@ -3897,7 +3975,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "self_field_name",
@@ -3907,7 +3985,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -3917,14 +3995,16 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobHierarchyPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3967,7 +4047,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aggregate_function",
@@ -3977,7 +4057,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &BATCH_CALC_JOB_HIER_PATH_AGGR_FUNC_DESCRIPTOR,
             )),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aggregation_field_name",
@@ -3985,7 +4065,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "should_exclude_parent_value",
@@ -3993,14 +4073,19 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: Some(crate::descriptor::VersionRange::new(
+                crate::descriptor::ApiVersion::new(68),
+                crate::descriptor::ApiVersion::new(68),
+            )),
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for BatchCalcJobHierarchyPathAggregateField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4032,7 +4117,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_source_field_name",
@@ -4042,14 +4127,16 @@ pub(crate) static BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobJoinKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4083,7 +4170,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -4093,7 +4180,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -4103,14 +4190,16 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobJoinResultField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4142,7 +4231,7 @@ pub(crate) static BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order_type",
@@ -4152,14 +4241,16 @@ pub(crate) static BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobOrderByField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4222,8 +4313,10 @@ pub(crate) static BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <BatchCalcJobOrderType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobOrderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4273,7 +4366,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_PARAMETER_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value",
@@ -4283,7 +4376,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4293,7 +4386,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_multi_value",
@@ -4303,7 +4396,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4313,7 +4406,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4323,14 +4416,16 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4421,8 +4516,10 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DATA_TYPE_DESCRIPTOR: crate::descript
             <BatchCalcJobParameterDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobParameterDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4479,7 +4576,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -4489,7 +4586,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_look_up_multiple_values",
@@ -4499,10 +4596,10 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "join_keys",
@@ -4512,7 +4609,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4522,7 +4619,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4532,7 +4629,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_source_name",
@@ -4542,7 +4639,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_source_name",
@@ -4552,7 +4649,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -4562,14 +4659,16 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_SOURCE_JOIN_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobSourceJoin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4643,8 +4742,10 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_TYPE_DESCRIPTOR: crate::descriptor:
             <BatchCalcJobSourceJoinType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobSourceJoinType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4686,7 +4787,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4696,7 +4797,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_nodes",
@@ -4706,7 +4807,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sources",
@@ -4716,14 +4817,16 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BATCH_CALC_JOB_STEP_DESCRIPTOR;
@@ -4759,7 +4862,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -4767,14 +4870,16 @@ pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobStepProcNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4834,11 +4939,10 @@ pub(crate) static BATCH_CALC_JOB_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <BatchCalcJobSubtype as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        ),
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4902,7 +5006,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dropped_fields",
@@ -4912,7 +5016,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_fields",
@@ -4922,7 +5026,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4932,7 +5036,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4942,7 +5046,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order_by",
@@ -4952,7 +5056,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "partition_by",
@@ -4962,7 +5066,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -4972,7 +5076,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transformation_type",
@@ -4982,14 +5086,16 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_TRANSFORM_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5042,7 +5148,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_type",
@@ -5052,7 +5158,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR,
             )),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "decimal_places",
@@ -5060,7 +5166,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "display_order",
@@ -5068,7 +5174,10 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: Some(crate::descriptor::VersionRange::new(
+                crate::descriptor::ApiVersion::new(68),
+                crate::descriptor::ApiVersion::new(68),
+            )),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "expression",
@@ -5076,7 +5185,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "length",
@@ -5084,14 +5193,16 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for BatchCalcJobTransformAddedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5118,13 +5229,15 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-        versions: crate::SUPPORTED_API_VERSIONS,
+        versions: None,
     }],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for BatchCalcJobTransformDroppedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5191,8 +5304,10 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_TYPE_DESCRIPTOR: crate::descriptor::T
             <BatchCalcJobTransformType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobTransformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5241,7 +5356,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_disjointed_schema",
@@ -5251,7 +5366,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5261,7 +5376,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5271,7 +5386,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sources",
@@ -5281,14 +5396,16 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobUnion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BATCH_CALC_JOB_UNION_DESCRIPTOR;
@@ -5354,11 +5471,10 @@ pub(crate) static BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR: crate::descript
             <BatchCalcJobWbJsonStructType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        ),
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobWbJsonStructType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5425,11 +5541,10 @@ pub(crate) static BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR: crate::descript
             <BatchCalcJobWbTargetObjCateg as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        ),
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobWbTargetObjCateg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5508,8 +5623,10 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR: crate::descripto
             <BatchCalcJobWritebackKeyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackKeyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5578,7 +5695,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_autogenerated",
@@ -5588,7 +5705,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_name",
@@ -5598,7 +5715,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "relationship_name",
@@ -5608,7 +5725,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "runtime_parameter",
@@ -5618,7 +5735,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -5628,7 +5745,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field_name",
@@ -5638,14 +5755,16 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5800,7 +5919,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5810,7 +5929,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_id_field_name",
@@ -5820,7 +5939,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -5830,7 +5949,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_condition",
@@ -5840,7 +5959,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "folder_name",
@@ -5850,7 +5969,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_by",
@@ -5860,7 +5979,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_changed_row",
@@ -5870,7 +5989,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_existing_dataset",
@@ -5880,7 +5999,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "json_structure_type",
@@ -5890,10 +6009,10 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5903,7 +6022,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5913,7 +6032,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation_type",
@@ -5923,7 +6042,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_inheritance_object_name",
@@ -5933,7 +6052,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_create_target_object",
@@ -5943,7 +6062,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_mng_row_lock_for_grouped_rec",
@@ -5953,7 +6072,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -5963,7 +6082,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "storage_type",
@@ -5973,7 +6092,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_category",
@@ -5983,10 +6102,10 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::new(
+                versions: Some(crate::descriptor::VersionRange::new(
                     crate::descriptor::ApiVersion::new(67),
                     crate::descriptor::ApiVersion::new(68),
-                ),
+                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_name",
@@ -5996,7 +6115,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_record_max_limit",
@@ -6004,7 +6123,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_sequence",
@@ -6012,7 +6131,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_user",
@@ -6022,14 +6141,16 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6102,8 +6223,10 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <BatchCalcJobWritebackOpn as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackOpn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6186,8 +6309,10 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR: crate::descriptor::T
             <BatchCalcJobWritebackType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcJobWritebackType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6491,8 +6616,10 @@ pub(crate) static BATCH_CALC_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <BatchCalcProcessType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchCalcProcessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6555,8 +6682,10 @@ pub(crate) static BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <BatchJobDefinitionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BatchJobDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6590,7 +6719,7 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_result_label",
@@ -6600,7 +6729,7 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -6610,14 +6739,16 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for BtchCalcJobFrcstAggrFld {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6683,11 +6814,10 @@ pub(crate) static CURRENCY_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <CurrencyConversion as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        ),
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for CurrencyConversion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CURRENCY_CONVERSION_DESCRIPTOR;
@@ -6708,8 +6838,10 @@ pub(crate) static DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for DpeToRecipeTranslateAbstractMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6784,8 +6916,10 @@ pub(crate) static EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::
             <ExecutionPlatformObjectType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ExecutionPlatformObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6851,8 +6985,10 @@ pub(crate) static EXECUTION_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <ExecutionPlatformType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ExecutionPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6915,8 +7051,10 @@ pub(crate) static EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <ExpectedCashFlowGrouping as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ExpectedCashFlowGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6979,8 +7117,10 @@ pub(crate) static MAPPING_BEHAVIOR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <MappingBehaviorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for MappingBehaviorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7043,8 +7183,10 @@ pub(crate) static PAID_CASH_FLOW_GROUPING_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <PaidCashFlowGrouping as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for PaidCashFlowGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

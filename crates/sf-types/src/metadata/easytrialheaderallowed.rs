@@ -42,7 +42,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -52,7 +52,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_name",
@@ -62,7 +62,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_id",
@@ -72,7 +72,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_name",
@@ -82,7 +82,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_global",
@@ -92,14 +92,16 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("IntegArtifactDef"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for IntegArtifactDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INTEG_ARTIFACT_DEF_DESCRIPTOR;
@@ -141,7 +143,7 @@ pub(crate) static PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "paynow_starter_upgrade_enabled",
@@ -149,14 +151,16 @@ pub(crate) static PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("PaynowStarterUpgradeEnabled"),
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for PaynowStarterUpgradeEnabledSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

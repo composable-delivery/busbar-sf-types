@@ -2,14 +2,16 @@
 //!
 //! A metadata package states an API version, and the org reads the package's documents as that
 //! version. The generated crate holds one set of types, those of the latest version, and
-//! records for each type, field and enum value the range of versions that declare it. The
-//! ranges come from what an org answers to `describeMetadata` and `describeValueType` at each
-//! version. The flow:
+//! records a range of versions for each type, field and enum value that an org shows absent at
+//! an earlier version. The evidence is what an org answers to `describeMetadata` and
+//! `describeValueType` at each version. Those replies show differences between versions and
+//! are not a complete list of declarations, so what no reply shows absent has no range. The
+//! flow:
 //!
 //! | Step | Item | Result |
 //! |---|---|---|
-//! | 1. read the replies of each version | [`DescribedVersion`] | the types that exist, the fields of each described type, the values of each enum |
-//! | 2. distill the versions | [`ApiVersionHistory`] | the [`VersionRange`] of each type, field and value that is not declared in every version |
+//! | 1. read the replies of each version | [`DescribedVersion`] | the types listed, the fields of each described type, the values listed for each enum |
+//! | 2. distill the versions | [`ApiVersionHistory`] | the [`VersionRange`] of each type, field and value that a version shows absent |
 //! | 3. write | [`ApiVersionsCommand`] | the JSON of [`ApiVersionHistory`] |
 //!
 //! The file holds names and versions: no reply text, host name or org id. Reading it is strict:

@@ -5,8 +5,17 @@
 //! Each category of types is a module behind a Cargo feature; `full` enables them all. Every type implements [`Described`](descriptor::Described), and [`catalog`](descriptor::catalog) lists the enabled types, modules and features. Metadata components implement [`MetadataType`](component::MetadataType).
 /// The Salesforce API version these types were generated for.
 pub const API_VERSION: &str = "68.0";
-/// The API versions whose declarations these types hold: a document can be checked as
-/// any of them. The last is [`API_VERSION`].
+/// The API versions a document can be checked as. The last is [`API_VERSION`], the one
+/// version whose declarations these types are.
+///
+/// A check as an earlier version, by
+/// [`undeclared_elements`](descriptor::undeclared_elements),
+/// [`undeclared_values`](descriptor::undeclared_values) or `parse_component_strict`,
+/// accepts what these types declare, less what an org is known not to declare at that
+/// version: a type, a field or an enum value whose descriptor states a range of versions
+/// without it. Most descriptors state no range, because the history is not known, and
+/// what they describe is accepted at every supported version. What an org declared
+/// only at earlier versions is not in these types, and is refused at every version.
 pub const SUPPORTED_API_VERSIONS: descriptor::VersionRange = descriptor::VersionRange::new(
     descriptor::ApiVersion::new(66),
     descriptor::ApiVersion::new(68),

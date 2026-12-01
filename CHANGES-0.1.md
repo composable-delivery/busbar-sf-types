@@ -349,31 +349,53 @@ No document of the test corpora holds an undeclared enum value: the pinned table
 
 ## Breaking: the strict checks take the API version of the document's package
 
-A package states an API version in its `package.xml`, and the org reads the package's documents as that version. The crate holds one set of types, those of the latest version, and each type, field and enum value states the versions that declare it. The strict checks take the package's version and refuse what that version does not declare.
+A package states an API version in its `package.xml`, and the org reads the package's documents as that version. The crate holds one set of types, those of the latest version. The strict checks take the package's version and refuse, besides what the types do not declare, what an org is known not to declare at that version.
+
+A type, a field or an enum value is refused at an earlier version only on evidence that an org does not declare it there. Its descriptor then states a range of versions. Every other descriptor states `None`: the history is not known, and the type, field or value is checked exactly as at the latest version. The check at a version is therefore the latest types less what an org shows absent at that version. It is not the declarations of that version: what an org declared only at earlier versions is not in the types and is refused at every version.
 
 | Item | Is |
 |---|---|
-| `descriptor::ApiVersion` | an API version: `Copy` and `Ord`, `ApiVersion::new(68)` in a `const`, written and read as `68.0`, in serde too |
+| `descriptor::ApiVersion` | an API version: `Copy` and `Ord`, `ApiVersion::new(68)` in a `const`, written as `68.0` and read from exactly that spelling (`068.0` is refused), in serde too |
+| `descriptor::ParseApiVersionError` | the refusal of text that is not a version; `text()` returns the text, and the message shows it |
 | `descriptor::VersionRange` | the versions from `since()` to `until()`, both included, with `contains(ApiVersion)`; written as `66.0 to 68.0`, or `68.0` for one version |
-| `SUPPORTED_API_VERSIONS` | the versions whose declarations the types hold, `66.0 to 68.0`; the last is `API_VERSION` |
-| `TypeDescriptor::versions()`, `FieldDescriptor::versions()` | the versions that declare the type or the field |
-| `TypeDescriptor::declared_value_versions()`, `value_versions(&str)` | the versions that declare each value of an enum, in the order of `declared_values()`, and those of one value |
-| `with_versions`, `with_declared_value_versions` | the same facts for a descriptor built outside the crate |
+| `descriptor::MemberVersions` | the wire name of a field or the wire text of an enum value, `name()`, with a range, `versions()` |
+| `SUPPORTED_API_VERSIONS` | the versions a document can be checked as, `66.0 to 68.0`; the last is `API_VERSION`, the one version whose declarations the types are |
+| `TypeDescriptor::versions()`, `FieldDescriptor::versions()` | `Some` range for a type or a field that an org shows absent at a supported version, `None` when its history is not known |
+| `TypeDescriptor::versioned_values()`, `value_versions(&str)` | the declared values of an enum that have a range, and the range of one value, `None` when its history is not known |
+| `TypeDescriptor::former_fields()`, `former_values()` | the fields and the enum values that an org declared at earlier supported versions and not at the latest, which the type does not hold, each with the versions known to declare it |
+| `with_versions`, `with_versioned_values`, `with_former_fields`, `with_former_values` | the same facts for a descriptor built outside the crate; a value with a range is named by its text and must be a declared value, and a former member must not be a member, or the builder panics, which in a `const` is a compile error |
 | `undeclared_elements(&TypeDescriptor, ApiVersion, &str)`, `undeclared_values(&TypeDescriptor, ApiVersion, &str)`, `parse_component_strict(&str, ApiVersion, &str)` | the checks, as that version |
-| `UndeclaredElement::declared_in()`, `UndeclaredValue::declared_in()` | the versions that do declare what was reported, or `None` when the type does not declare it at all |
+| `UndeclaredElement::version()`, `UndeclaredValue::version()` | the version the document was checked as |
+| `UndeclaredElement::declared_in()`, `UndeclaredValue::declared_in()` | the versions known to declare what was reported, or `None` when none is known |
+| `Display` of `UndeclaredElement` and `UndeclaredValue` | the path, then `(declared in 68.0)` when versions are known; never the text of a value |
 | `XmlError::UnsupportedApiVersion`, `ParseComponentError::UnsupportedApiVersion` | the refusal of a version outside `SUPPORTED_API_VERSIONS`; its `UnsupportedApiVersionError` names the version and the supported versions |
 
-What states which versions:
+What is refused at a version `V`:
 
-| Type | Versions of the type | Versions of a field or a value |
+| In the document | Refused when | `declared_in()` |
 |---|---|---|
-| a Metadata API type or enum that an org's `describeValueType` replies describe at a supported version | the versions in which the org has it | the versions in which the replies list it; every supported version for one that no reply lists |
-| any other generated type, the request and reply types of an API included | the latest version alone | the latest version alone |
-| a type built with `TypeDescriptor::new` | the latest version alone, unless set | the latest version alone, unless set |
+| the root, named for the type | the type's range is `Some` and does not contain `V` | the type's range |
+| an element named for a field | the field's range is `Some` and does not contain `V` | the field's range |
+| an element whose field holds a generated type: the subtype its `xsi:type` names, or the field's type | that type's range is `Some` and does not contain `V` | that type's range |
+| an element named for a former field | at every version | the former field's range |
+| the text of an enum element, a declared value | the value's range is `Some` and does not contain `V` | the value's range |
+| the text of an enum element, a former value | at every version | the former value's range |
+| an element or a text the type does not declare | at every version, as before | `None` |
 
-An element is reported at a version when its field is not declared there, when it is the root and its type is not declared there, or when its `xsi:type` names a subtype that is not declared there. The messages of `ParseComponentError` list paths as before and no versions; a caller composes its own text from `declared_in()`.
+A range that is `None` never refuses. The messages of `ParseComponentError::Undeclared` and `UndeclaredValues` name the version checked and, for each path, the versions known to declare it: `the document holds elements the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)`.
 
-A check as the latest version reports what it reported before. The history is `sf-typegen/schema/api-versions.json`, which the command `api_versions` of `sf-typegen` distills from saved `describeMetadata` and `describeValueType` replies. A type that those replies do not describe states the latest version alone, so a document of that type, or an element of it, is refused at an earlier version.
+The evidence is `sf-typegen/schema/api-versions.json`, which the command `api_versions` of `sf-typegen` distills from saved `describeMetadata` and `describeValueType` replies of one org at 66.0, 67.0 and 68.0. Those replies show differences between versions and are not a complete list of declarations, so the file holds only what a reply shows absent:
+
+| Item | Shown absent at a version when |
+|---|---|
+| a type that `describeMetadata` lists at a version | that version does not list it |
+| a type that `describeMetadata` lists, or that no field of a reply has as its type | its `describeValueType` reply at that version has at most one field, or there is none, and its reply at another version has more |
+| a field | the replies of that version list the fields of its type without it, and those of another version list it |
+| an enum value | a field of that version lists values for its enum without it, and another version lists it |
+
+A reply with at most one field is what an org answers for a type it does not have, and nothing of it is read. A type that a reply names without listing its fields shows none of its fields absent. The file holds 80 types and 213 fields, 4 of them former fields, and no enum value: no version that lists values for an enum lacks a value that another version lists. The request and reply types of the APIs, the Tooling API records and every type that Salesforce does not name state `None`.
+
+Generation fails when the last version of the file is not `API_VERSION`.
 
 ## Corrected: a legacy suffix is recognised, and never given to a new file
 

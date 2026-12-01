@@ -2,7 +2,8 @@
 
 use super::described::{DescribeReadError, DescribedVersion};
 use super::history::{ApiVersionHistory, DistillError};
-use super::ApiVersion;
+use super::{ApiVersion, VersionRange};
+use std::collections::BTreeMap;
 use std::fmt;
 use std::path::PathBuf;
 
@@ -139,7 +140,8 @@ impl ApiVersionsCommand {
 /// What [`ApiVersionsCommand::run`] wrote.
 ///
 /// Its [`Display`](fmt::Display) is the text the command prints: the path of the file written,
-/// the covered versions and the count of each section.
+/// the covered versions, the count of each section, and how many fields and enum values have a
+/// range that ends before the last covered version.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ApiVersionsSummary {
     /// The history file that was written.
@@ -152,27 +154,34 @@ impl fmt::Display for ApiVersionsSummary {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let history = &self.history;
         let covered = history.covered();
-        let values: usize = history
+        let members = |owners: &BTreeMap<String, BTreeMap<String, VersionRange>>| -> usize {
+            owners.values().map(BTreeMap::len).sum()
+        };
+        let former_fields: usize = history
+            .fields
+            .keys()
+            .map(|owner| history.former_fields(owner).count())
+            .sum();
+        let former_values: usize = history
             .enum_values
-            .values()
-            .map(|values| values.len())
+            .keys()
+            .map(|owner| history.former_values(owner).count())
             .sum();
         writeln!(f, "wrote {}", self.out.display())?;
         writeln!(f, "versions: {} to {}", covered.since, covered.until)?;
-        writeln!(f, "known types and enums: {}", history.known_types.len())?;
-        writeln!(f, "types not in every version: {}", history.types.len())?;
-        writeln!(f, "fields not in every version: {}", history.fields.len())?;
-        writeln!(f, "enum values not in every version: {values}")?;
+        writeln!(f, "types absent at a version: {}", history.types.len())?;
         writeln!(
             f,
-            "fields absent from the latest version: {}",
-            history.fields_absent_from_latest.len()
+            "fields absent at a version: {}",
+            members(&history.fields)
         )?;
         writeln!(
             f,
-            "types reached and never described: {}",
-            history.reached_not_described.len()
-        )
+            "enum values absent at a version: {}",
+            members(&history.enum_values)
+        )?;
+        writeln!(f, "fields absent at the last version: {former_fields}")?;
+        writeln!(f, "enum values absent at the last version: {former_values}")
     }
 }
 
@@ -341,8 +350,8 @@ mod tests {
     fn every_version_directory_is_distilled_into_the_file() {
         let dir = tempfile::tempdir().expect("a directory");
         let raw = dir.path().join("raw");
-        write_version(&raw, "67.0", &["fullName"]);
-        write_version(&raw, "68.0", &["fullName", "size"]);
+        write_version(&raw, "67.0", &["fullName", "label"]);
+        write_version(&raw, "68.0", &["fullName", "label", "size"]);
         std::fs::write(raw.join("notes.txt"), "ignored").expect("a file");
         let out = dir.path().join("schema").join("api-versions.json");
         let command = ApiVersionsCommand {
@@ -357,11 +366,18 @@ mod tests {
         assert_eq!(history, summary.history);
         assert_eq!(history.source, "An org");
         assert_eq!(history.versions, [ApiVersion::new(67), ApiVersion::new(68)]);
-        assert_eq!(history.fields.keys().collect::<Vec<_>>(), ["Widget.size"]);
+        assert_eq!(
+            history.field_versions("Widget", "size"),
+            Some(VersionRange::only(ApiVersion::new(68)))
+        );
         let printed = summary.to_string();
         assert!(printed.contains("versions: 67.0 to 68.0"), "{printed}");
         assert!(
-            printed.contains("fields not in every version: 1"),
+            printed.contains("fields absent at a version: 1"),
+            "{printed}"
+        );
+        assert!(
+            printed.contains("fields absent at the last version: 0"),
             "{printed}"
         );
     }
@@ -369,7 +385,7 @@ mod tests {
     #[test]
     fn a_directory_that_is_not_named_for_a_version_is_refused() {
         let dir = tempfile::tempdir().expect("a directory");
-        write_version(dir.path(), "68.0", &["fullName"]);
+        write_version(dir.path(), "68.0", &["fullName", "label"]);
         std::fs::create_dir(dir.path().join("latest")).expect("a directory");
         let command = ApiVersionsCommand {
             describe: dir.path().to_owned(),

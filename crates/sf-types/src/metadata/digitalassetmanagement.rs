@@ -33,7 +33,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -43,7 +43,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -53,7 +53,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -63,14 +63,16 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("DgtAssetMgmtProvider"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for DgtAssetMgmtProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -120,7 +122,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dgt_asset_mgmt_provider",
@@ -130,7 +132,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_component_bundle",
@@ -140,7 +142,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -150,7 +152,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -160,14 +162,16 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("DgtAssetMgmtPrvdLghtCpnt"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for DgtAssetMgmtPrvdLghtCpnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -237,8 +241,10 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR: crate::descript
             <DgtAssetMgmtPrvdLghtCpntType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for DgtAssetMgmtPrvdLghtCpntType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

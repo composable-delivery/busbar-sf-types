@@ -32,7 +32,7 @@ pub(crate) static UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_deal_intelligence",
@@ -40,14 +40,16 @@ pub(crate) static UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: crate::descriptor::VersionRange::LATEST_ONLY,
+            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("UnifiedSalesIntelligence"),
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for UnifiedSalesIntelligenceSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

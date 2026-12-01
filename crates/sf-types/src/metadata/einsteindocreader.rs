@@ -59,8 +59,10 @@ pub(crate) static VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR:
         <VirtualVisitComprehendServiceType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for VirtualVisitComprehendServiceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -176,7 +178,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "comprehend_service_type",
@@ -186,7 +188,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "experience_cloud_site_url",
@@ -196,7 +198,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_msg_service_identifier",
@@ -206,7 +208,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_role_identifier",
@@ -216,7 +218,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_user_identifier",
@@ -226,7 +228,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -236,7 +238,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -246,7 +248,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_region",
@@ -256,7 +258,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential",
@@ -266,7 +268,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "storage_bucket_name",
@@ -276,7 +278,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -286,7 +288,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &VIRTUAL_VISIT_USAGE_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "video_call_appt_type_value",
@@ -296,7 +298,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "video_control_region",
@@ -306,7 +308,7 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visit_region",
@@ -316,14 +318,16 @@ pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &VIRTUAL_VISIT_VISIT_REGION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("VirtualVisitConfig"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for VirtualVisitConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VIRTUAL_VISIT_CONFIG_DESCRIPTOR;
@@ -406,8 +410,10 @@ pub(crate) static VIRTUAL_VISIT_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <VirtualVisitUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for VirtualVisitUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -549,8 +555,10 @@ pub(crate) static VIRTUAL_VISIT_VISIT_REGION_DESCRIPTOR: crate::descriptor::Type
         declared_values: <VirtualVisitVisitRegion as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for VirtualVisitVisitRegion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -67,8 +67,10 @@ pub(crate) static SUPPORTED_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
         declared_values: <SupportedChannel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SupportedChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUPPORTED_CHANNEL_DESCRIPTOR;
@@ -116,7 +118,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -126,7 +128,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -136,7 +138,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -146,7 +148,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_component_def",
@@ -156,7 +158,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supported_channel",
@@ -166,7 +168,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUPPORTED_CHANNEL_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_name",
@@ -176,14 +178,16 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("UiPreviewMessageTabDef"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for UiPreviewMessageTabDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

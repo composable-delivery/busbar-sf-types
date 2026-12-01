@@ -58,8 +58,10 @@ pub(crate) static ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR: crate::descriptor::Type
         declared_values: <ActionForNoRecordFound as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ActionForNoRecordFound {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -123,8 +125,10 @@ pub(crate) static ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR: crate::descriptor::
             <ActionForSingleRecordFound as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ActionForSingleRecordFound {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -178,7 +182,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_for_no_record_found",
@@ -188,7 +192,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_for_single_record_found",
@@ -198,7 +202,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_type",
@@ -208,7 +212,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CHANNEL_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -218,7 +222,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_linked_record_opened_as_sub_tab",
@@ -228,7 +232,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_rule_active",
@@ -238,7 +242,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -248,7 +252,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_to_link",
@@ -258,7 +262,7 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OBJECT_TO_LINK_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_name",
@@ -268,14 +272,16 @@ pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ChannelObjectLinkingRule"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ChannelObjectLinkingRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -354,8 +360,10 @@ pub(crate) static CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ChannelType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_TYPE_DESCRIPTOR;
@@ -414,8 +422,10 @@ pub(crate) static OBJECT_TO_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ObjectToLink as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ObjectToLink {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_TO_LINK_DESCRIPTOR;

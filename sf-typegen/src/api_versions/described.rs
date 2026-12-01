@@ -1,4 +1,4 @@
-//! [`DescribedVersion`]: what an org's describe replies declare at one API version.
+//! [`DescribedVersion`]: what an org's describe replies show at one API version.
 
 use super::ApiVersion;
 use crate::schema_additions::XSD_SCALARS;
@@ -13,8 +13,11 @@ const DESCRIBE_METADATA_FILE: &str = "describe-metadata.xml";
 /// The directory of a version directory that holds one `describeValueType` reply per type.
 const TYPES_DIR: &str = "types";
 
-/// The types, fields and enum values that the describe replies of one org declare at one API
-/// version.
+/// The `soapType` spellings of a scalar that are not names of [`XSD_SCALARS`].
+const DESCRIBE_SCALARS: &[&str] = &["Boolean", "Calendar", "Double", "Integer", "String"];
+
+/// What the describe replies of one org show at one API version: the types it lists, the types
+/// whose fields it lists, and the values it lists for enums.
 ///
 /// It is built from the `describeMetadata` reply ([`new`](Self::new)) and then one
 /// `describeValueType` reply per type ([`add_value_type`](Self::add_value_type));
@@ -22,17 +25,23 @@ const TYPES_DIR: &str = "types";
 /// the fields of the type asked for, and under each field the fields of the type its
 /// `soapType` names, to a depth the org chooses.
 ///
+/// The replies are not a complete list of what the org declares. A reply with at most one
+/// field is what the org answers for a type it does not have at the version, and nothing of
+/// such a reply is recorded:
+///
 /// | What the replies hold | What is recorded |
 /// |---|---|
-/// | an `xmlName` or a `childXmlNames` of `describeMetadata` | the type is listed |
-/// | the reply for a type that is listed, or that has more than one field | the type is described, with those fields |
-/// | the reply for a type that is not listed and has at most one field | nothing: the org answers so for a type it does not have |
-/// | a field with fields under it | the type its `soapType` names is described, with those fields |
-/// | a field with `picklistValues`, no field under it, and a `soapType` that is not a scalar | the enum its `soapType` names, with those values |
-/// | a field with `picklistValues` whose `soapType` is `string` or another scalar | nothing: the values are not an enum's |
-/// | any field whose `soapType` is not a scalar | the type its `soapType` names is reached |
+/// | an `xmlName` or a `childXmlNames` of `describeMetadata` | the type is [listed](Self::lists) |
+/// | the reply for a type, with at most one field | nothing, of the reply or of anything under its field |
+/// | the reply for a type, with more than one field | the type [has a reply](Self::has_reply), and is [described](Self::fields_of) with those fields |
+/// | a field with fields under it, whose `soapType` is not a scalar | the type its `soapType` names is described, with those fields |
+/// | a field with no field under it, whose `soapType` is not a scalar | the type its `soapType` names is [reached](Self::reaches), and not described |
+/// | a field with `picklistValues` and no field under it, whose `soapType` is not a scalar | the enum its `soapType` names has those [values](Self::values_of) |
+/// | a field whose `soapType` is a scalar | nothing about a type or an enum |
 ///
-/// A scalar is a name of [`XSD_SCALARS`] or `String`.
+/// A type described at several places has the fields of all of them, and an enum whose values
+/// several fields list has the values of all of them. A scalar is a name of [`XSD_SCALARS`],
+/// or `Boolean`, `Calendar`, `Double`, `Integer` or `String`.
 ///
 /// # Examples
 ///
@@ -49,7 +58,7 @@ const TYPES_DIR: &str = "types";
 /// let mut described = DescribedVersion::new(ApiVersion::new(68), listed)?;
 /// described.add_value_type("Widget", reply)?;
 ///
-/// assert!(described.fields_of("Widget").is_some_and(|fields| fields.contains_key("kind")));
+/// assert!(described.fields_of("Widget").is_some_and(|fields| fields.contains("kind")));
 /// assert!(described.values_of("WidgetKind").is_some_and(|values| values.contains("Round")));
 /// # Ok::<(), sf_typegen::api_versions::DescribeReadError>(())
 /// ```
@@ -57,10 +66,34 @@ const TYPES_DIR: &str = "types";
 pub struct DescribedVersion {
     version: ApiVersion,
     listed: BTreeSet<String>,
-    /// Each described type, with the `soapType` of each of its fields by field name.
-    fields: BTreeMap<String, BTreeMap<String, String>>,
+    /// The types whose own reply has more than one field.
+    replied: BTreeSet<String>,
+    shown: Shown,
+}
+
+/// What `describeValueType` replies show: of one reply while it is read, and of every accepted
+/// reply of a version.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct Shown {
+    /// The names of the fields of each described type.
+    fields: BTreeMap<String, BTreeSet<String>>,
+    /// The values of each enum that a field lists values for.
     enum_values: BTreeMap<String, BTreeSet<String>>,
+    /// The types and enums that a field's `soapType` names.
     reached: BTreeSet<String>,
+}
+
+impl Shown {
+    /// Adds everything `other` shows.
+    fn merge(&mut self, other: Self) {
+        for (name, fields) in other.fields {
+            self.fields.entry(name).or_default().extend(fields);
+        }
+        for (name, values) in other.enum_values {
+            self.enum_values.entry(name).or_default().extend(values);
+        }
+        self.reached.extend(other.reached);
+    }
 }
 
 impl DescribedVersion {
@@ -94,38 +127,42 @@ impl DescribedVersion {
         Ok(Self {
             version,
             listed,
-            fields: BTreeMap::new(),
-            enum_values: BTreeMap::new(),
-            reached: BTreeSet::new(),
+            replied: BTreeSet::new(),
+            shown: Shown::default(),
         })
     }
 
     /// Reads `reply`, the `describeValueType` reply for the type `type_name`, and records what
-    /// it declares.
+    /// it shows when it has more than one field.
+    ///
+    /// What the reply shows is held apart until the whole reply is read, so a reply with at
+    /// most one field adds nothing.
     ///
     /// # Errors
     ///
     /// Returns [`DescribeReadError::Xml`] when the text is not well-formed XML, and
-    /// [`DescribeReadError::Field`] when a field lacks its `name` or its `soapType`.
+    /// [`DescribeReadError::Field`] when a field lacks its `name` or its `soapType`. Nothing
+    /// is recorded then.
     pub fn add_value_type(
         &mut self,
         type_name: &str,
         reply: &str,
     ) -> Result<(), DescribeReadError> {
-        let mut reader = ValueTypeReader {
-            described: self,
-            open: Vec::new(),
-            top_level: Vec::new(),
-            text: None,
-            picklist_depth: 0,
-        };
+        let mut reader = ValueTypeReader::default();
         read_events(reply, |event| reader.event(&event))?;
-        let top_level = reader.top_level;
-        if self.listed.contains(type_name) || top_level.len() > 1 {
-            self.fields
+        let ValueTypeReader {
+            top_level,
+            mut shown,
+            ..
+        } = reader;
+        if top_level.len() > 1 {
+            shown
+                .fields
                 .entry(type_name.to_owned())
                 .or_default()
                 .extend(top_level);
+            self.shown.merge(shown);
+            self.replied.insert(type_name.to_owned());
         }
         Ok(())
     }
@@ -182,48 +219,62 @@ impl DescribedVersion {
         self.version
     }
 
-    /// Returns whether the type or enum `name` exists at the version: it is listed, described,
-    /// an enum with values, or reached.
+    /// Returns whether the `describeMetadata` reply lists the type `name`.
     #[must_use]
-    pub fn exists(&self, name: &str) -> bool {
+    pub fn lists(&self, name: &str) -> bool {
         self.listed.contains(name)
-            || self.fields.contains_key(name)
-            || self.enum_values.contains_key(name)
-            || self.reached.contains(name)
     }
 
-    /// Returns the fields of the type `name` when it is described, each field's `soapType` by
-    /// the field's name.
+    /// Returns whether the reply for the type `name` itself has more than one field.
     #[must_use]
-    pub fn fields_of(&self, name: &str) -> Option<&BTreeMap<String, String>> {
-        self.fields.get(name)
+    pub fn has_reply(&self, name: &str) -> bool {
+        self.replied.contains(name)
     }
 
-    /// Returns the values of the enum `name` when a field lists them.
+    /// Returns whether a field of a recorded reply has `name` as its `soapType`.
+    #[must_use]
+    pub fn reaches(&self, name: &str) -> bool {
+        self.shown.reached.contains(name)
+    }
+
+    /// Returns the names of the fields of the type `name` when it is described: every field
+    /// that its own reply, or a field of its type with fields under it, lists.
+    #[must_use]
+    pub fn fields_of(&self, name: &str) -> Option<&BTreeSet<String>> {
+        self.shown.fields.get(name)
+    }
+
+    /// Returns the values of the enum `name` when a field lists values for it: every value
+    /// that such a field lists. The set is not empty.
     #[must_use]
     pub fn values_of(&self, name: &str) -> Option<&BTreeSet<String>> {
-        self.enum_values.get(name)
+        self.shown.enum_values.get(name)
+    }
+
+    /// Returns the names of the listed types.
+    pub fn listed_types(&self) -> impl Iterator<Item = &str> {
+        self.listed.iter().map(String::as_str)
+    }
+
+    /// Returns the names of the types whose own reply has more than one field.
+    pub fn replied_types(&self) -> impl Iterator<Item = &str> {
+        self.replied.iter().map(String::as_str)
     }
 
     /// Returns the names of the described types.
     pub fn described_types(&self) -> impl Iterator<Item = &str> {
-        self.fields.keys().map(String::as_str)
+        self.shown.fields.keys().map(String::as_str)
     }
 
-    /// Returns the names of the enums that have values.
+    /// Returns the names of the enums that a field lists values for.
     pub fn enums(&self) -> impl Iterator<Item = &str> {
-        self.enum_values.keys().map(String::as_str)
-    }
-
-    /// Returns the names of the types that a field's `soapType` names.
-    pub fn reached_types(&self) -> impl Iterator<Item = &str> {
-        self.reached.iter().map(String::as_str)
+        self.shown.enum_values.keys().map(String::as_str)
     }
 }
 
 /// Whether `soap_type` is a scalar and not the name of a type or an enum.
 fn is_scalar(soap_type: &str) -> bool {
-    soap_type == "String" || XSD_SCALARS.contains(&soap_type)
+    DESCRIBE_SCALARS.contains(&soap_type) || XSD_SCALARS.contains(&soap_type)
 }
 
 /// One open `valueTypeFields` or `fields` element.
@@ -232,8 +283,8 @@ struct OpenField {
     name: Option<String>,
     soap_type: Option<String>,
     picklist_values: Vec<String>,
-    /// The name and `soapType` of each field under this one.
-    fields: Vec<(String, String)>,
+    /// The name of each field under this one.
+    fields: Vec<String>,
 }
 
 /// Which member of a field the text being read is.
@@ -243,19 +294,21 @@ enum Member {
     PicklistValue,
 }
 
-/// Follows the events of one `describeValueType` reply.
-struct ValueTypeReader<'d> {
-    described: &'d mut DescribedVersion,
+/// Follows the events of one `describeValueType` reply and holds what the reply shows.
+#[derive(Default)]
+struct ValueTypeReader {
     open: Vec<OpenField>,
-    /// The name and `soapType` of each field of the type the reply is for.
-    top_level: Vec<(String, String)>,
+    /// The name of each field of the type the reply is for.
+    top_level: Vec<String>,
+    /// What the fields of the reply show about other types and enums.
+    shown: Shown,
     /// The member being read and its text so far.
     text: Option<(Member, String)>,
     /// How many `picklistValues` elements are open.
     picklist_depth: usize,
 }
 
-impl ValueTypeReader<'_> {
+impl ValueTypeReader {
     fn event(&mut self, event: &Event<'_>) -> Result<(), DescribeReadError> {
         match event {
             Event::Start(start) => {
@@ -316,25 +369,24 @@ impl ValueTypeReader<'_> {
         let name = field.name.ok_or_else(|| missing("name"))?;
         let soap_type = field.soap_type.ok_or_else(|| missing("soapType"))?;
         if !is_scalar(&soap_type) {
-            let described = &mut *self.described;
-            described.reached.insert(soap_type.clone());
+            self.shown.reached.insert(soap_type.clone());
             if !field.fields.is_empty() {
-                described
+                self.shown
                     .fields
-                    .entry(soap_type.clone())
+                    .entry(soap_type)
                     .or_default()
                     .extend(field.fields);
             } else if !field.picklist_values.is_empty() {
-                described
+                self.shown
                     .enum_values
-                    .entry(soap_type.clone())
+                    .entry(soap_type)
                     .or_default()
                     .extend(field.picklist_values);
             }
         }
         match self.open.last_mut() {
-            Some(parent) => parent.fields.push((name, soap_type)),
-            None => self.top_level.push((name, soap_type)),
+            Some(parent) => parent.fields.push(name),
+            None => self.top_level.push(name),
         }
         Ok(())
     }
@@ -464,45 +516,63 @@ mod tests {
         names.collect()
     }
 
+    fn set(set: Option<&BTreeSet<String>>) -> Vec<&str> {
+        set.into_iter().flatten().map(String::as_str).collect()
+    }
+
     #[test]
     fn the_listed_types_are_the_xml_names_and_the_child_names() {
         let described = described(&[]);
-        for name in ["Widget", "WidgetPart", "Settings"] {
-            assert!(described.exists(name), "{name}");
-        }
-        assert!(!described.exists("Gadget"));
+        assert_eq!(
+            names(described.listed_types()),
+            ["Settings", "Widget", "WidgetPart"]
+        );
+        assert!(described.lists("WidgetPart") && !described.lists("Gadget"));
         assert!(described.fields_of("Widget").is_none());
+        assert!(!described.has_reply("Widget"));
     }
 
     #[test]
-    fn a_reply_with_more_than_one_field_describes_a_type_that_is_not_listed() {
+    fn a_reply_with_more_than_one_field_describes_its_type() {
         let reply = top("fullName", "string", "") + &top("size", "int", "");
         let described = described(&[("Gadget", reply)]);
-        let fields = described.fields_of("Gadget").expect("described");
-        assert_eq!(fields.get("size").map(String::as_str), Some("int"));
-        assert_eq!(fields.len(), 2);
+        assert!(described.has_reply("Gadget"));
+        assert_eq!(names(described.replied_types()), ["Gadget"]);
+        assert_eq!(set(described.fields_of("Gadget")), ["fullName", "size"]);
     }
 
     #[test]
-    fn a_reply_with_at_most_one_field_for_a_type_that_is_not_listed_records_nothing() {
+    fn a_reply_with_at_most_one_field_records_nothing_listed_or_not() {
+        let part = field("label", "string", "");
         let described = described(&[
             ("Gadget", top("fullName", "string", "")),
             ("Gizmo", String::new()),
+            ("Widget", top("fullName", "string", "")),
+            // The one field of the stub has fields and values under it.
+            ("Settings", top("part", "WidgetPart", &part)),
+            ("Sprocket", top("kind", "WidgetKind", &picklist(&["Round"]))),
         ]);
-        for name in ["Gadget", "Gizmo"] {
-            assert!(!described.exists(name), "{name}");
-            assert!(described.fields_of(name).is_none(), "{name}");
-        }
+        assert_eq!(names(described.replied_types()), [""; 0]);
+        assert_eq!(names(described.described_types()), [""; 0]);
+        assert_eq!(names(described.enums()), [""; 0]);
+        assert!(!described.reaches("WidgetPart") && !described.reaches("WidgetKind"));
     }
 
     #[test]
-    fn a_reply_with_at_most_one_field_describes_a_listed_type() {
-        let described = described(&[
-            ("Widget", top("fullName", "string", "")),
-            ("Settings", String::new()),
-        ]);
-        assert_eq!(described.fields_of("Widget").map(BTreeMap::len), Some(1));
-        assert_eq!(described.fields_of("Settings").map(BTreeMap::len), Some(0));
+    fn a_reply_that_is_refused_records_nothing() {
+        let mut described = DescribedVersion::new(ApiVersion::new(68), LISTED).expect("listed");
+        let reply = top("part", "WidgetPart", &field("label", "string", ""))
+            + &top("size", "int", "")
+            + "<valueTypeFields><name>broken</name></valueTypeFields>";
+        let error = described
+            .add_value_type("Widget", &format!("<result>{reply}</result>"))
+            .expect_err("no soapType");
+        assert!(
+            matches!(error, DescribeReadError::Field { member: "soapType" }),
+            "{error}"
+        );
+        assert_eq!(names(described.described_types()), [""; 0]);
+        assert!(!described.reaches("WidgetPart"));
     }
 
     #[test]
@@ -515,20 +585,18 @@ mod tests {
             names(described.described_types()),
             ["Widget", "WidgetPart", "WidgetSlot"]
         );
-        let slot = described.fields_of("WidgetSlot").expect("described");
-        assert_eq!(slot.get("part").map(String::as_str), Some("WidgetPart"));
-        assert!(described
-            .fields_of("WidgetPart")
-            .is_some_and(|fields| fields.contains_key("label")));
+        assert_eq!(set(described.fields_of("WidgetSlot")), ["part"]);
+        assert_eq!(set(described.fields_of("WidgetPart")), ["label"]);
+        assert!(!described.has_reply("WidgetSlot"));
     }
 
     #[test]
     fn the_fields_of_a_type_are_united_over_every_place_it_is_described() {
         let reply = top("first", "WidgetPart", &field("a", "string", ""))
             + &top("second", "WidgetPart", &field("b", "string", ""));
-        let described = described(&[("Widget", reply)]);
-        let part = described.fields_of("WidgetPart").expect("described");
-        assert_eq!(names(part.keys().map(String::as_str)), ["a", "b"]);
+        let own = top("c", "string", "") + &top("d", "string", "");
+        let described = described(&[("Widget", reply), ("WidgetPart", own)]);
+        assert_eq!(set(described.fields_of("WidgetPart")), ["a", "b", "c", "d"]);
     }
 
     #[test]
@@ -538,30 +606,52 @@ mod tests {
                 "kind",
                 "WidgetKind",
                 &picklist(&["Round", "Square &amp; Flat"]),
-            );
+            )
+            + &top("other", "WidgetKind", &picklist(&["Oval"]));
         let described = described(&[("Widget", reply)]);
-        let values = described.values_of("WidgetKind").expect("an enum");
         assert_eq!(
-            names(values.iter().map(String::as_str)),
-            ["Round", "Square & Flat"]
+            set(described.values_of("WidgetKind")),
+            ["Oval", "Round", "Square & Flat"]
         );
         assert!(described.fields_of("WidgetKind").is_none());
     }
 
     #[test]
-    fn the_values_of_a_string_field_are_not_an_enum() {
+    fn an_enum_field_that_lists_no_value_records_no_values() {
+        let reply = top("fullName", "string", "") + &top("kind", "WidgetKind", "");
+        let described = described(&[("Widget", reply)]);
+        assert!(described.values_of("WidgetKind").is_none());
+        assert!(described.reaches("WidgetKind"));
+    }
+
+    #[test]
+    fn the_values_of_a_scalar_field_are_not_an_enum() {
         let reply = top("access", "string", &picklist(&["Get", "Post"]))
             + &top("other", "String", &picklist(&["A"]));
         let described = described(&[("Widget", reply)]);
         assert_eq!(names(described.enums()), [""; 0]);
-        assert!(!described.exists("string"));
-        assert!(!described.exists("String"));
+    }
+
+    #[test]
+    fn a_scalar_spelling_is_not_a_type() {
+        let inner = field("a", "string", "");
+        let reply: String = DESCRIBE_SCALARS
+            .iter()
+            .chain(XSD_SCALARS)
+            .map(|scalar| top(&format!("f{scalar}"), scalar, &inner))
+            .collect();
+        let described = described(&[("Widget", reply)]);
+        assert_eq!(names(described.described_types()), ["Widget"]);
+        for scalar in ["Boolean", "Double", "Integer", "Calendar", "String", "int"] {
+            assert!(!described.reaches(scalar), "{scalar}");
+        }
     }
 
     #[test]
     fn a_field_with_values_and_fields_names_a_described_type_and_no_enum() {
         let inner = picklist(&["A"]) + &field("a", "string", "");
-        let described = described(&[("Widget", top("records", "WidgetRecords", &inner))]);
+        let reply = top("fullName", "string", "") + &top("records", "WidgetRecords", &inner);
+        let described = described(&[("Widget", reply)]);
         assert!(described.fields_of("WidgetRecords").is_some());
         assert!(described.values_of("WidgetRecords").is_none());
     }
@@ -570,24 +660,8 @@ mod tests {
     fn a_type_named_by_a_field_with_nothing_under_it_is_reached_and_not_described() {
         let reply = top("fullName", "string", "") + &top("deep", "WidgetDeep", "");
         let described = described(&[("Widget", reply)]);
-        assert!(described.exists("WidgetDeep"));
+        assert!(described.reaches("WidgetDeep"));
         assert!(described.fields_of("WidgetDeep").is_none());
-        assert_eq!(names(described.reached_types()), ["WidgetDeep"]);
-    }
-
-    #[test]
-    fn a_field_without_a_soap_type_is_refused() {
-        let mut described = DescribedVersion::new(ApiVersion::new(68), LISTED).expect("listed");
-        let error = described
-            .add_value_type(
-                "Widget",
-                "<result><valueTypeFields><name>a</name></valueTypeFields></result>",
-            )
-            .expect_err("no soapType");
-        assert!(
-            matches!(error, DescribeReadError::Field { member: "soapType" }),
-            "{error}"
-        );
     }
 
     #[test]
@@ -596,7 +670,11 @@ mod tests {
         let types = dir.path().join(TYPES_DIR);
         std::fs::create_dir(&types).expect("types");
         std::fs::write(dir.path().join(DESCRIBE_METADATA_FILE), LISTED).expect("listed");
-        let reply = format!("<result>{}</result>", top("fullName", "string", ""));
+        let reply = format!(
+            "<result>{}{}</result>",
+            top("fullName", "string", ""),
+            top("size", "int", "")
+        );
         std::fs::write(types.join("Widget.xml"), reply).expect("a reply");
         std::fs::write(types.join("notes.txt"), "not a reply").expect("a file");
 

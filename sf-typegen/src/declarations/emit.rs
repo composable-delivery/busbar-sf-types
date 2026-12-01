@@ -821,7 +821,7 @@ impl<'m> Emitter<'m> {
                 }
                 Target::Untyped(..) => quote! { Untyped },
             };
-            let versions = self.version_range(self.versions.of_field(t, f));
+            let versions = optional_range(self.versions.of_field(t, f));
             quote! {
                 crate::descriptor::FieldDescriptor {
                     rust_name: #rust,
@@ -833,25 +833,18 @@ impl<'m> Emitter<'m> {
                 }
             }
         });
-        let type_versions = self.versions.of_type(t);
-        let versions = self.version_range(type_versions);
-        // The versions of an enum's values are written only when one differs from the enum's.
-        let value_versions: Vec<VersionRange> = match &t.body {
+        let versions = optional_range(self.versions.of_type(t));
+        // The declared values that have a range, in declaration order.
+        let versioned_values: Vec<(&str, VersionRange)> = match &t.body {
             Body::Enum(variants) => variants
                 .iter()
-                .map(|(_, wire)| self.versions.of_value(t, wire))
+                .filter_map(|(_, wire)| Some((wire.as_str(), self.versions.of_value(t, wire)?)))
                 .collect(),
             Body::Struct(_) => Vec::new(),
         };
-        let declared_value_versions = if value_versions.iter().all(|range| *range == type_versions)
-        {
-            quote! { &[] }
-        } else {
-            let ranges = value_versions
-                .iter()
-                .map(|range| self.version_range(*range));
-            quote! { &[#(#ranges),*] }
-        };
+        let versioned_values = member_versions(&versioned_values);
+        let former_fields = member_versions(&self.versions.former_fields(t));
+        let former_values = member_versions(&self.versions.former_values(t));
         let optional = |name: Option<&str>| match name {
             Some(name) => quote! { Some(#name) },
             None => quote! { None },
@@ -883,29 +876,12 @@ impl<'m> Emitter<'m> {
                 registry_type_name: #registry_type_name,
                 settings_member: #settings_member,
                 versions: #versions,
-                declared_value_versions: #declared_value_versions,
+                versioned_values: #versioned_values,
+                former_fields: #former_fields,
+                former_values: #former_values,
             };
             impl crate::descriptor::Described for #name {
                 const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &#static_name;
-            }
-        }
-    }
-
-    /// The expression of `range` in a generated descriptor: the crate's constant for every
-    /// supported version or for the last one alone, or the range written out.
-    fn version_range(&self, range: VersionRange) -> TokenStream {
-        let supported = self.versions.supported();
-        if range == supported {
-            quote! { crate::SUPPORTED_API_VERSIONS }
-        } else if range == VersionRange::only(supported.until) {
-            quote! { crate::descriptor::VersionRange::LATEST_ONLY }
-        } else {
-            let (since, until) = (major(range.since), major(range.until));
-            quote! {
-                crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(#since),
-                    crate::descriptor::ApiVersion::new(#until),
-                )
             }
         }
     }
@@ -1224,8 +1200,17 @@ fn lib_rs(
         #![doc = " Each category of types is a module behind a Cargo feature; `full` enables them all. Every type implements [`Described`](descriptor::Described), and [`catalog`](descriptor::catalog) lists the enabled types, modules and features. Metadata components implement [`MetadataType`](component::MetadataType)."]
         /// The Salesforce API version these types were generated for.
         pub const API_VERSION: &str = #api_version;
-        /// The API versions whose declarations these types hold: a document can be checked as
-        /// any of them. The last is [`API_VERSION`].
+        /// The API versions a document can be checked as. The last is [`API_VERSION`], the one
+        /// version whose declarations these types are.
+        ///
+        /// A check as an earlier version, by
+        /// [`undeclared_elements`](descriptor::undeclared_elements),
+        /// [`undeclared_values`](descriptor::undeclared_values) or `parse_component_strict`,
+        /// accepts what these types declare, less what an org is known not to declare at that
+        /// version: a type, a field or an enum value whose descriptor states a range of versions
+        /// without it. Most descriptors state no range, because the history is not known, and
+        /// what they describe is accepted at every supported version. What an org declared
+        /// only at earlier versions is not in these types, and is refused at every version.
         pub const SUPPORTED_API_VERSIONS: descriptor::VersionRange = descriptor::VersionRange::new(
             descriptor::ApiVersion::new(#since),
             descriptor::ApiVersion::new(#until),
@@ -1245,6 +1230,38 @@ fn lib_rs(
 /// The major number of `version`, as the argument of the generated crate's `ApiVersion::new`.
 fn major(version: ApiVersion) -> Literal {
     Literal::u16_unsuffixed(version.major())
+}
+
+/// The expression of `range` in a generated descriptor.
+fn version_range(range: VersionRange) -> TokenStream {
+    let (since, until) = (major(range.since), major(range.until));
+    quote! {
+        crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(#since),
+            crate::descriptor::ApiVersion::new(#until),
+        )
+    }
+}
+
+/// The expression of the `versions` of a generated descriptor: `None` for what has no range.
+fn optional_range(range: Option<VersionRange>) -> TokenStream {
+    match range {
+        Some(range) => {
+            let range = version_range(range);
+            quote! { Some(#range) }
+        }
+        None => quote! { None },
+    }
+}
+
+/// The expression of a list of members, each a wire name with its range, in a generated
+/// descriptor.
+fn member_versions(members: &[(&str, VersionRange)]) -> TokenStream {
+    let members = members.iter().map(|(name, range)| {
+        let range = version_range(*range);
+        quote! { crate::descriptor::MemberVersions::new(#name, #range) }
+    });
+    quote! { &[#(#members),*] }
 }
 
 fn kind_variant(kind: TypeKind) -> &'static str {

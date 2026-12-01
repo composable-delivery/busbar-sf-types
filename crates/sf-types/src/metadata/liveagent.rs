@@ -27,7 +27,7 @@ pub(crate) static AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "users",
@@ -37,14 +37,16 @@ pub(crate) static AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AgentConfigAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -71,13 +73,15 @@ pub(crate) static AGENT_CONFIG_BUTTONS_DESCRIPTOR: crate::descriptor::TypeDescri
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AgentConfigButtons {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_CONFIG_BUTTONS_DESCRIPTOR;
@@ -103,13 +107,15 @@ pub(crate) static AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR: crate::descriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AgentConfigProfileAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -136,13 +142,15 @@ pub(crate) static AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::TypeDescrip
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AgentConfigSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_CONFIG_SKILLS_DESCRIPTOR;
@@ -168,13 +176,15 @@ pub(crate) static AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::T
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for AgentConfigUserAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -240,8 +250,10 @@ pub(crate) static EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <EmbeddedServiceFontSize as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceFontSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -349,7 +361,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "avatar_img",
@@ -359,7 +371,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_config",
@@ -369,7 +381,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_quick_actions",
@@ -379,7 +391,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -389,7 +401,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "font_size",
@@ -399,7 +411,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_offline_case_enabled",
@@ -409,7 +421,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_queue_position_enabled",
@@ -419,7 +431,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "live_agent_chat_url",
@@ -429,7 +441,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "live_agent_content_url",
@@ -439,7 +451,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "live_chat_button",
@@ -449,7 +461,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "live_chat_deployment",
@@ -459,7 +471,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -469,7 +481,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offline_case_background_img",
@@ -479,7 +491,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prechat_background_img",
@@ -489,7 +501,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prechat_enabled",
@@ -499,7 +511,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prechat_json",
@@ -509,7 +521,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scenario",
@@ -519,7 +531,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "small_company_logo_img",
@@ -529,7 +541,7 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "waiting_state_background_img",
@@ -539,14 +551,16 @@ pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("EmbeddedServiceLiveAgent"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceLiveAgent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -593,7 +607,7 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order",
@@ -601,7 +615,7 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_definition",
@@ -611,7 +625,7 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_type",
@@ -621,14 +635,16 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceQuickAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -692,8 +708,10 @@ pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR: crate::descript
             <EmbeddedServiceQuickActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceQuickActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -759,8 +777,10 @@ pub(crate) static EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <EmbeddedServiceScenario as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceScenario {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -982,7 +1002,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignments",
@@ -992,7 +1012,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auto_greeting",
@@ -1002,7 +1022,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity",
@@ -1010,7 +1030,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "critical_wait_time",
@@ -1018,7 +1038,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_agent_name",
@@ -1028,7 +1048,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "disable_transfer_conference_greeting",
@@ -1038,7 +1058,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_agent_file_transfer",
@@ -1048,7 +1068,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_agent_sneak_peek",
@@ -1058,7 +1078,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_assistance_flag",
@@ -1068,7 +1088,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_auto_away_on_decline",
@@ -1078,7 +1098,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_auto_away_on_push_timeout",
@@ -1088,7 +1108,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_chat_conferencing",
@@ -1098,7 +1118,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_chat_monitoring",
@@ -1108,7 +1128,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_chat_transfer_to_agent",
@@ -1118,7 +1138,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_chat_transfer_to_button",
@@ -1128,7 +1148,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_chat_transfer_to_skill",
@@ -1138,7 +1158,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_logout_sound",
@@ -1148,7 +1168,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_notifications",
@@ -1158,7 +1178,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_request_sound",
@@ -1168,7 +1188,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_sneak_peek",
@@ -1178,7 +1198,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_visitor_blocking",
@@ -1188,7 +1208,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_whisper_message",
@@ -1198,7 +1218,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1208,7 +1228,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supervisor_default_agent_status_filter",
@@ -1218,7 +1238,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supervisor_default_button_filter",
@@ -1228,7 +1248,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supervisor_default_skill_filter",
@@ -1238,7 +1258,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supervisor_skills",
@@ -1248,7 +1268,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transferable_buttons",
@@ -1258,7 +1278,7 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AGENT_CONFIG_BUTTONS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transferable_skills",
@@ -1268,14 +1288,16 @@ pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AGENT_CONFIG_SKILLS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LiveChatAgentConfig"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatAgentConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1520,7 +1542,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "animation",
@@ -1530,7 +1552,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auto_greeting",
@@ -1540,7 +1562,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "chasitor_idle_timeout",
@@ -1548,7 +1570,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "chasitor_idle_timeout_warning",
@@ -1556,7 +1578,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "chat_page",
@@ -1566,7 +1588,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_agent_name",
@@ -1576,7 +1598,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "deployments",
@@ -1586,7 +1608,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_queue",
@@ -1596,7 +1618,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "invite_end_position",
@@ -1606,7 +1628,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "invite_image",
@@ -1616,7 +1638,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "invite_start_position",
@@ -1626,7 +1648,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1636,7 +1658,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1646,7 +1668,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_of_rerouting_attempts",
@@ -1654,7 +1676,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offline_image",
@@ -1664,7 +1686,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "online_image",
@@ -1674,7 +1696,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_custom_routing_is_enabled",
@@ -1684,7 +1706,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_has_chasitor_idle_timeout",
@@ -1694,7 +1716,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_has_invite_after_accept",
@@ -1704,7 +1726,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_has_invite_after_reject",
@@ -1714,7 +1736,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_has_reroute_declined_request",
@@ -1724,7 +1746,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_is_auto_accept",
@@ -1734,7 +1756,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_is_invite_auto_remove",
@@ -1744,7 +1766,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "overall_queue_length",
@@ -1752,7 +1774,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "per_agent_queue_length",
@@ -1760,7 +1782,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "post_chat_page",
@@ -1770,7 +1792,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "post_chat_url",
@@ -1780,7 +1802,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pre_chat_form_page",
@@ -1790,7 +1812,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pre_chat_form_url",
@@ -1800,7 +1822,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "push_time_out",
@@ -1808,7 +1830,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_type",
@@ -1818,7 +1840,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "site",
@@ -1828,7 +1850,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skills",
@@ -1838,7 +1860,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_to_remove_invite",
@@ -1846,7 +1868,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1856,7 +1878,7 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "window_language",
@@ -1866,14 +1888,16 @@ pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::LANGUAGE_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LiveChatButton"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatButton {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIVE_CHAT_BUTTON_DESCRIPTOR;
@@ -1905,13 +1929,15 @@ pub(crate) static LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR: crate::descriptor::Ty
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatButtonDeployments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2006,8 +2032,10 @@ pub(crate) static LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR:
         <LiveChatButtonInviteEndPosition as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for LiveChatButtonInviteEndPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2130,8 +2158,10 @@ pub(crate) static LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR:
         <LiveChatButtonInviteStartPosition as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: crate::descriptor::VersionRange::LATEST_ONLY,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for LiveChatButtonInviteStartPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2201,8 +2231,10 @@ pub(crate) static LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR: crate::descriptor::T
             <LiveChatButtonPresentation as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatButtonPresentation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2269,8 +2301,10 @@ pub(crate) static LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR: crate::descriptor::T
             <LiveChatButtonRoutingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatButtonRoutingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2297,13 +2331,15 @@ pub(crate) static LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR: crate::descriptor::TypeDes
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatButtonSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2366,8 +2402,10 @@ pub(crate) static LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <LiveChatButtonType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatButtonType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2458,7 +2496,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branding_image",
@@ -2468,7 +2506,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_timeout_duration",
@@ -2476,7 +2514,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_warning_duration",
@@ -2484,7 +2522,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_queue_position",
@@ -2494,7 +2532,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "domain_white_list",
@@ -2504,7 +2542,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_prechat_api",
@@ -2514,7 +2552,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_transcript_save",
@@ -2524,7 +2562,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2534,7 +2572,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_branding_image",
@@ -2544,7 +2582,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "site",
@@ -2554,7 +2592,7 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "window_title",
@@ -2564,14 +2602,16 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LiveChatDeployment"),
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for LiveChatDeployment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIVE_CHAT_DEPLOYMENT_DESCRIPTOR;
@@ -2603,13 +2643,15 @@ pub(crate) static LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::List,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-        versions: crate::SUPPORTED_API_VERSIONS,
+        versions: None,
     }],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: crate::SUPPORTED_API_VERSIONS,
-    declared_value_versions: &[],
+    versions: None,
+    versioned_values: &[],
+    former_fields: &[],
+    former_values: &[],
 };
 impl crate::descriptor::Described for LiveChatDeploymentDomainWhitelist {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2636,13 +2678,15 @@ pub(crate) static SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: crate::SUPPORTED_API_VERSIONS,
+            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SupervisorAgentConfigSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2709,8 +2753,10 @@ pub(crate) static SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR: crate::descriptor::
             <SupervisorAgentStatusFilter as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for SupervisorAgentStatusFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

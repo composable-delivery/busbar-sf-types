@@ -15,11 +15,11 @@ use thiserror::Error;
 /// | Form | Text |
 /// |---|---|
 /// | [`Display`](fmt::Display) | the major number and `.0`, such as `68.0` |
-/// | [`FromStr`] | exactly that form: ASCII digits and `.0` |
+/// | [`FromStr`] | exactly the text `Display` writes: `68.0`, and not `068.0`, `+68.0` or `68` |
 /// | serde | that text, as a string |
 ///
-/// There is no default version. The versions that the generated types hold the declarations
-/// of are [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS).
+/// There is no default version. The versions a document can be checked as are
+/// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS).
 ///
 /// # Examples
 ///
@@ -61,10 +61,13 @@ impl FromStr for ApiVersion {
 
     fn from_str(text: &str) -> Result<Self, Self::Err> {
         text.strip_suffix(".0")
-            .filter(|major| !major.is_empty() && major.bytes().all(|byte| byte.is_ascii_digit()))
             .and_then(|major| major.parse().ok())
             .map(Self)
-            .ok_or(ParseApiVersionError)
+            // Only the spelling `Display` writes: no sign and no leading zero.
+            .filter(|version| version.to_string() == text)
+            .ok_or_else(|| ParseApiVersionError {
+                text: text.to_owned(),
+            })
     }
 }
 
@@ -100,13 +103,37 @@ impl schemars::JsonSchema for ApiVersion {
     }
 }
 
-/// The error of reading an [`ApiVersion`] from text that is not ASCII digits followed by `.0`,
-/// or whose number is above 65535.
+/// The error of reading an [`ApiVersion`] from text that is not what
+/// [`Display`](fmt::Display) writes for a version: a number of at most 65535, in ASCII digits
+/// with no sign and no leading zero, followed by `.0`.
 ///
-/// The message does not repeat the text.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Error)]
-#[error("an API version is digits followed by `.0`, such as `68.0`")]
-pub struct ParseApiVersionError;
+/// It holds the text that was refused, and its message shows it.
+///
+/// # Examples
+///
+/// ```
+/// use busbar_sf_types::descriptor::ApiVersion;
+///
+/// let error = "068.0".parse::<ApiVersion>().expect_err("a leading zero");
+/// assert_eq!(error.text(), "068.0");
+/// assert_eq!(
+///     error.to_string(),
+///     "`068.0` is not an API version, which is written as `68.0` is"
+/// );
+/// ```
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Error)]
+#[error("`{text}` is not an API version, which is written as `68.0` is")]
+pub struct ParseApiVersionError {
+    text: String,
+}
+
+impl ParseApiVersionError {
+    /// Returns the text that was refused.
+    #[must_use]
+    pub fn text(&self) -> &str {
+        &self.text
+    }
+}
 
 /// The error of checking a document as an [`ApiVersion`] that is outside
 /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS).

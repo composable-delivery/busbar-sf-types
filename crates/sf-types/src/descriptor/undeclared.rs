@@ -10,18 +10,58 @@ use crate::document::{scan, Limits, Sink, Token};
 use crate::traits::XmlError;
 use quick_xml::escape::unescape;
 use quick_xml::events::BytesStart;
+use std::fmt;
 
 /// One element of a document that the type it was checked against does not declare at the API
 /// version it was checked as.
 ///
-/// [`undeclared_elements`] returns one for each such element, in document order.
+/// [`undeclared_elements`] returns one for each such element, in document order. Its
+/// [`Display`](fmt::Display) is the path, followed by the versions that declare the element
+/// when any is known:
+///
+/// | [`declared_in`](Self::declared_in) | Text |
+/// |---|---|
+/// | `None` | `CustomObject/notAField` |
+/// | versions without the [`version`](Self::version) checked | `ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)` |
+/// | versions with it, which is so only for a [former field](TypeDescriptor::former_fields) | the path and `(declared in 66.0 to 67.0, which the types of 68.0 do not hold)`, where `68.0` is [`API_VERSION`](crate::API_VERSION) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct UndeclaredElement {
     path: String,
+    version: ApiVersion,
     declared_in: Option<VersionRange>,
 }
 
+impl fmt::Display for UndeclaredElement {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.path)?;
+        write_declared_in(f, self.declared_in, self.version)
+    }
+}
+
+/// Writes ` (declared in ...)` for what is reported at `version` with `declared_in`.
+fn write_declared_in(
+    f: &mut fmt::Formatter<'_>,
+    declared_in: Option<VersionRange>,
+    version: ApiVersion,
+) -> fmt::Result {
+    match declared_in {
+        None => Ok(()),
+        Some(versions) if versions.contains(version) => write!(
+            f,
+            " (declared in {versions}, which the types of {} do not hold)",
+            crate::API_VERSION
+        ),
+        Some(versions) => write!(f, " (declared in {versions})"),
+    }
+}
+
 impl UndeclaredElement {
+    /// Returns the API version the document was checked as.
+    #[must_use]
+    pub fn version(&self) -> ApiVersion {
+        self.version
+    }
+
     /// Returns the element names from the root to the element, joined by `/`, such as
     /// `CustomObject/fields/notAField`.
     ///
@@ -31,14 +71,15 @@ impl UndeclaredElement {
         &self.path
     }
 
-    /// Returns the API versions that declare the element, none of which is the version the
-    /// document was checked as; `None` when the type does not declare the element at all.
+    /// Returns the API versions that are known to declare the element; `None` when no version
+    /// is known to.
     ///
     /// | Element | Versions |
     /// |---|---|
-    /// | a child that is a field of its parent's type | the field's [`versions`](FieldDescriptor::versions) |
-    /// | the root, named for the type | the type's [`versions`](TypeDescriptor::versions) |
-    /// | an element whose `xsi:type` names a subtype of its field's type | the subtype's [`versions`](TypeDescriptor::versions) |
+    /// | a child that is a field of its parent's type, whose range does not contain the version checked | the field's [`versions`](FieldDescriptor::versions) |
+    /// | a child that is a field of its parent's type, and that holds a type whose range does not contain the version checked | that type's [`versions`](TypeDescriptor::versions) |
+    /// | the root, named for the type, whose range does not contain the version checked | the type's [`versions`](TypeDescriptor::versions) |
+    /// | a child named for one of the [`former_fields`](TypeDescriptor::former_fields) of its parent's type | the former field's versions, which can contain the version checked |
     /// | any other element | `None` |
     #[must_use]
     pub fn declared_in(&self) -> Option<VersionRange> {
@@ -53,27 +94,44 @@ impl UndeclaredElement {
 /// the value is, which enum it was checked against and the text that was read.
 /// [`path`](Self::path) and [`enum_type`](Self::enum_type) name nothing of the document but
 /// its element names; [`text`](Self::text) is text of the document, for a caller that may
-/// quote it. The [`Debug`](std::fmt::Debug) output shows the path, the enum's name and the
-/// versions that declare the value, and not the text.
+/// quote it. The [`Debug`](std::fmt::Debug) output shows the path, the enum's name, the
+/// version checked and the versions that declare the value, and not the text. The
+/// [`Display`](fmt::Display) is the path and the versions, in the form of
+/// [`UndeclaredElement`]'s, and not the text.
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct UndeclaredValue {
     path: String,
     enum_type: TypeRef,
     text: String,
+    version: ApiVersion,
     declared_in: Option<VersionRange>,
 }
 
-impl std::fmt::Debug for UndeclaredValue {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl fmt::Debug for UndeclaredValue {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("UndeclaredValue")
             .field("path", &self.path)
             .field("enum_type", &self.enum_type().rust_name())
+            .field("version", &self.version)
             .field("declared_in", &self.declared_in)
             .finish_non_exhaustive()
     }
 }
 
+impl fmt::Display for UndeclaredValue {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.path)?;
+        write_declared_in(f, self.declared_in, self.version)
+    }
+}
+
 impl UndeclaredValue {
+    /// Returns the API version the document was checked as.
+    #[must_use]
+    pub fn version(&self) -> ApiVersion {
+        self.version
+    }
+
     /// Returns the element names from the root to the element that holds the value, joined by
     /// `/`, such as `CustomObject/fields/type`.
     ///
@@ -102,25 +160,30 @@ impl UndeclaredValue {
         &self.text
     }
 
-    /// Returns the API versions in which the enum declares the text, none of which is the
-    /// version the document was checked as; `None` when the text is not one of the enum's
-    /// [`declared_values`](TypeDescriptor::declared_values).
+    /// Returns the API versions that are known to declare the text for the enum; `None` when
+    /// no version is known to.
+    ///
+    /// | Text | Versions |
+    /// |---|---|
+    /// | one of the enum's [`declared_values`](TypeDescriptor::declared_values), whose range does not contain the version checked | the value's [versions](TypeDescriptor::value_versions) |
+    /// | one of the enum's [`former_values`](TypeDescriptor::former_values) | the former value's versions, which can contain the version checked |
+    /// | any other text | `None` |
     #[must_use]
     pub fn declared_in(&self) -> Option<VersionRange> {
         self.declared_in
     }
 }
 
-/// What a check of one element or one value gives: `T` when the type declares it at the
-/// version the document is checked as, and otherwise the `declared_in` of what is reported.
+/// What a check of one element or one value gives: `T` when it is accepted at the version the
+/// document is checked as, and otherwise the `declared_in` of what is reported.
 type Checked<T> = Result<T, Option<VersionRange>>;
 
-/// Checks that `version` is one of `versions`, which declare an element or a value.
-fn at_version(versions: VersionRange, version: ApiVersion) -> Checked<()> {
-    if versions.contains(version) {
-        Ok(())
-    } else {
-        Err(Some(versions))
+/// Accepts what states `versions` at `version`: a range that is not known, or one that
+/// contains the version.
+fn at_version(versions: Option<VersionRange>, version: ApiVersion) -> Checked<()> {
+    match versions {
+        Some(versions) if !versions.contains(version) => Err(Some(versions)),
+        Some(_) | None => Ok(()),
     }
 }
 
@@ -178,12 +241,25 @@ pub(crate) struct Undeclared {
 /// `version` is the version the document's package states, as its `package.xml` does; the org
 /// reads the document as that version.
 ///
-/// | Element | Declared when | [`declared_in`](UndeclaredElement::declared_in) when reported |
+/// The types are those of the last supported version, and the history of most of them is not
+/// known. What is declared at `version` is therefore what the types declare, less what an org
+/// is known not to declare at `version`: a type or a field whose
+/// [`versions`](TypeDescriptor::versions) are a range that does not contain `version`. A
+/// type or a field whose versions are `None` is checked as at the last version. This is not
+/// the declarations of `version`: a field that the org declared at `version` and that the
+/// types do not hold is reported at every version, because the Rust type cannot hold it.
+///
+/// | Element | Reported when | [`declared_in`](UndeclaredElement::declared_in) |
 /// |---|---|---|
-/// | the root | it is named [`descriptor.salesforce_name()`](TypeDescriptor::salesforce_name) and the type's [`versions`](TypeDescriptor::versions) contain `version` | the type's versions when the name is the type's, else `None` |
-/// | a child of an element typed by a struct | the struct has a [`field`](TypeDescriptor::field) of that name, the fields merged in from the bases included, and the field's [`versions`](FieldDescriptor::versions) contain `version` | the field's versions when the struct has the field, else `None` |
-/// | an element whose `xsi:type` names a type of the [`catalog`] that [`extends`](TypeDescriptor::extends) its field's type | that type's [`versions`](TypeDescriptor::versions) contain `version` | that type's versions |
-/// | a child of an element that holds an enum or a scalar | never | `None` |
+/// | the root | it is not named [`descriptor.salesforce_name()`](TypeDescriptor::salesforce_name) | `None` |
+/// | the root, named for the type | the type's [`versions`](TypeDescriptor::versions) are a range without `version` | the type's versions |
+/// | a child of an element typed by a struct, named for a [`field`](TypeDescriptor::field) of the struct, the fields merged in from the bases included | the field's [`versions`](FieldDescriptor::versions) are a range without `version` | the field's versions |
+/// | such a child, whose field is not a [map](Multiplicity::Map) and holds a generated type: the type its `xsi:type` names when that is a type of the [`catalog`] that [`extends`](TypeDescriptor::extends) the field's type, and the field's type otherwise | that type's [`versions`](TypeDescriptor::versions) are a range without `version` | that type's versions |
+/// | a child of an element typed by a struct, named for one of the struct's [`former_fields`](TypeDescriptor::former_fields) | always | the former field's versions |
+/// | a child of an element typed by a struct, of any other name | always | `None` |
+/// | a child of an element that holds an enum or a scalar | always | `None` |
+///
+/// An element is judged whether it has content or is an empty-element tag.
 ///
 /// The document is read, not deserialized: serde, as [`XmlSerializable::from_metadata_xml`]
 /// uses it, ignores an element the Rust type has no field for, and this function reports
@@ -268,10 +344,17 @@ pub fn undeclared_elements(
 ///
 /// | Text of the element | Reported | [`declared_in`](UndeclaredValue::declared_in) |
 /// |---|---|---|
-/// | one of the enum's [`declared_values`](TypeDescriptor::declared_values), exactly, whose [versions](TypeDescriptor::value_versions) contain `version` | no | |
-/// | one of the enum's declared values, exactly, whose versions do not contain `version` | yes | the value's versions |
+/// | one of the enum's [`declared_values`](TypeDescriptor::declared_values), exactly, whose [versions](TypeDescriptor::value_versions) are `None` or contain `version` | no | |
+/// | one of the enum's declared values, exactly, whose versions are a range without `version` | yes | the value's versions |
+/// | one of the enum's [`former_values`](TypeDescriptor::former_values), exactly | yes | the former value's versions |
 /// | empty or only whitespace, including an empty-element tag | no | |
 /// | any other text, including a declared value with whitespace around it | yes | `None` |
+///
+/// As for [`undeclared_elements`], what is declared at `version` is what the enum declares at
+/// the last supported version, less the values an org is known not to declare at `version`. A
+/// value whose history is not known is accepted at every supported version, and a former
+/// value is reported at every version, the versions that declared it included, because the
+/// Rust enum cannot hold it.
 ///
 /// This is what a typed read does with the same text: a declared value is matched exactly and
 /// without trimming, so a value the enum was given because documents write it, such as one in
@@ -390,7 +473,11 @@ impl Checker {
             path.push_str(name);
             record(
                 &mut self.found.elements,
-                UndeclaredElement { path, declared_in },
+                UndeclaredElement {
+                    path,
+                    version: self.version,
+                    declared_in,
+                },
             );
             Scope::Unchecked
         });
@@ -422,6 +509,7 @@ impl Checker {
                         path: self.path.join("/"),
                         enum_type: TypeRef::new(enum_type),
                         text: self.text.clone(),
+                        version: self.version,
                         declared_in,
                     },
                 );
@@ -450,16 +538,20 @@ impl Sink for Checker {
     }
 }
 
-/// Checks that a typed read of `text` as `enum_type` gives a variant that the enum declares at
-/// `version`, or gives no value because the text is blank.
+/// Checks that a typed read of `text` as `enum_type` gives a variant that the enum is not known
+/// to lack at `version`, or gives no value because the text is blank.
 ///
 /// It decides as the reader of a generated enum does: the declared values are compared exactly
 /// first, and only then is text that is empty or whitespace taken for no value.
 fn value_or_blank(enum_type: &TypeDescriptor, text: &str, version: ApiVersion) -> Checked<()> {
-    match enum_type.value_versions(text) {
-        Some(versions) => at_version(versions, version),
-        None if text.trim().is_empty() => Ok(()),
-        None => Err(None),
+    if enum_type.declared_values().contains(&text) {
+        at_version(enum_type.value_versions(text), version)
+    } else if let Some(former) = enum_type.former_value(text) {
+        Err(Some(former))
+    } else if text.trim().is_empty() {
+        Ok(())
+    } else {
+        Err(None)
     }
 }
 
@@ -501,7 +593,7 @@ fn child_scope(
         Scope::Unchecked => Ok(Ok(Scope::Unchecked)),
         Scope::Value(_) | Scope::NoChildren => Ok(Err(None)),
         Scope::Fields(owner) => match owner.field(name) {
-            None => Ok(Err(None)),
+            None => Ok(Err(owner.former_field(name))),
             Some(field) => field_scope(field, start, version),
         },
     }
@@ -519,27 +611,22 @@ fn field_scope(
     if field.multiplicity() == Multiplicity::Map {
         return Ok(Ok(Scope::Unchecked));
     }
-    let scope = match field.target() {
-        FieldTarget::Untyped => Scope::Unchecked,
-        FieldTarget::Scalar(_) => Scope::NoChildren,
+    // The type the element holds, and the scope of an element that holds it.
+    let (held, scope): (
+        &'static TypeDescriptor,
+        fn(&'static TypeDescriptor) -> Scope,
+    ) = match field.target() {
+        FieldTarget::Untyped => return Ok(Ok(Scope::Unchecked)),
+        FieldTarget::Scalar(_) => return Ok(Ok(Scope::NoChildren)),
+        FieldTarget::Type(target) if target.get().kind() == TypeKind::Enum => {
+            (target.get(), Scope::Value)
+        }
         FieldTarget::Type(target) => {
             let declared = target.get();
-            if declared.kind() == TypeKind::Enum {
-                Scope::Value(declared)
-            } else {
-                match subtype(declared, start)? {
-                    Some(named) => {
-                        if let Err(declared_in) = at_version(named.versions(), version) {
-                            return Ok(Err(declared_in));
-                        }
-                        Scope::Fields(named)
-                    }
-                    None => Scope::Fields(declared),
-                }
-            }
+            (subtype(declared, start)?.unwrap_or(declared), Scope::Fields)
         }
     };
-    Ok(Ok(scope))
+    Ok(at_version(held.versions(), version).map(|()| scope(held)))
 }
 
 /// Returns the type the element's `xsi:type` attribute names, when the catalog holds a type

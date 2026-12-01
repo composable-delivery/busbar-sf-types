@@ -16,15 +16,14 @@ pub struct FieldDescriptor {
     pub(crate) presence: Presence,
     pub(crate) multiplicity: Multiplicity,
     pub(crate) target: FieldTarget,
-    pub(crate) versions: VersionRange,
+    pub(crate) versions: Option<VersionRange>,
 }
 
 /// Builds a field descriptor in a `const` or `static`, as
 /// [`TypeDescriptor::new`](super::TypeDescriptor::new) shows.
 impl FieldDescriptor {
     /// Returns the descriptor of the field `rust_name`, written as `wire_name`, with its
-    /// presence, multiplicity and target. Its [`versions`](Self::versions) are the last of the
-    /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) alone;
+    /// presence, multiplicity and target. Its [`versions`](Self::versions) are `None`;
     /// [`with_versions`](Self::with_versions) sets them.
     #[must_use]
     pub const fn new(
@@ -40,14 +39,17 @@ impl FieldDescriptor {
             presence,
             multiplicity,
             target,
-            versions: VersionRange::LATEST_ONLY,
+            versions: None,
         }
     }
 
-    /// Sets [`versions`](Self::versions).
+    /// Sets [`versions`](Self::versions) to `versions`.
     #[must_use]
     pub const fn with_versions(self, versions: VersionRange) -> Self {
-        Self { versions, ..self }
+        Self {
+            versions: Some(versions),
+            ..self
+        }
     }
 }
 
@@ -103,17 +105,34 @@ impl FieldDescriptor {
         self.target
     }
 
-    /// Returns the API versions in which Salesforce declares the field in its type.
+    /// Returns the API versions in which an org is known to declare the field in its type, or
+    /// `None` when the field's history is not known.
     ///
     /// | Field | Versions |
     /// |---|---|
-    /// | a field of a type whose history the generator has, that an org's replies list at some of the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) | those versions |
-    /// | a field of such a type that no reply lists | every supported version |
-    /// | a field of any other type | the last supported version alone |
+    /// | a field that an org's `describeValueType` replies show absent from its type at one of the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) | the supported versions at which they do not |
+    /// | any other generated field | `None` |
+    /// | a field described with [`new`](Self::new) | `None`, unless [`with_versions`](Self::with_versions) sets them |
     ///
-    /// [`TypeDescriptor::versions`] says which types the generator has the history of.
+    /// The replies show a field absent at a version when they list the fields of its type at
+    /// that version without it and list it at another version. They are not a complete list
+    /// of what an org declares, so `None` does not say that every version declares the field.
+    /// [`undeclared_elements`](super::undeclared_elements) refuses a field at a version only
+    /// when its range is `Some` and does not contain the version.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # #[cfg(feature = "apex")] {
+    /// use busbar_sf_types::descriptor::Described;
+    /// use busbar_sf_types::metadata::apex::ApexClass;
+    ///
+    /// let status = ApexClass::DESCRIPTOR.field("status").expect("declared");
+    /// assert_eq!(status.versions(), None);
+    /// # }
+    /// ```
     #[must_use]
-    pub const fn versions(&self) -> VersionRange {
+    pub const fn versions(&self) -> Option<VersionRange> {
         self.versions
     }
 

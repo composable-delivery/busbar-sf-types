@@ -61,8 +61,10 @@ pub(crate) static OBJECT_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <ObjectAccessLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for ObjectAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_ACCESS_LEVEL_DESCRIPTOR;
@@ -127,8 +129,10 @@ pub(crate) static RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <RRADJctObjFilterLogic as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RRADJctObjFilterLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -194,8 +198,10 @@ pub(crate) static RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <RRADSourceObjFilterLogic as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RRADSourceObjFilterLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -261,8 +267,10 @@ pub(crate) static RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <RRADTargetObjFilterLogic as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RRADTargetObjFilterLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -328,8 +336,10 @@ pub(crate) static RRAF_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <RRAFObjectType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RRAFObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RRAF_OBJECT_TYPE_DESCRIPTOR;
@@ -434,8 +444,10 @@ pub(crate) static RRAF_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <RRAFOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RRAFOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RRAF_OPERATOR_DESCRIPTOR;
@@ -543,7 +555,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -553,7 +565,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -563,7 +575,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jct_object_cstm_filter_exps",
@@ -573,7 +585,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jct_object_filter_logic",
@@ -583,7 +595,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "junction_object",
@@ -593,7 +605,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -603,7 +615,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_record_access_fltr",
@@ -613,7 +625,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_record_access_map",
@@ -623,7 +635,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_RECORD_ACCESS_MAP_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "share_to",
@@ -633,7 +645,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object",
@@ -643,7 +655,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_cstm_filter_exps",
@@ -653,7 +665,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_filter_logic",
@@ -663,7 +675,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -673,7 +685,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -683,7 +695,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_cstm_filter_exps",
@@ -693,7 +705,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_filter_logic",
@@ -703,14 +715,16 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 )),
-                versions: crate::SUPPORTED_API_VERSIONS,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RelatedRecordAccessDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -783,8 +797,10 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR: crate::descript
             <RelatedRecordAccessDefShareTo as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RelatedRecordAccessDefShareTo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -851,8 +867,10 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR: crate::descriptor
             <RelatedRecordAccessDefStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: crate::SUPPORTED_API_VERSIONS,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RelatedRecordAccessDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -890,7 +908,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -900,7 +918,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RRAF_OBJECT_TYPE_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -910,7 +928,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RRAF_OPERATOR_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -918,7 +936,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -928,14 +946,16 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RelatedRecordAccessFltr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -979,7 +999,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OBJECT_ACCESS_LEVEL_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_obj_participant_role",
@@ -989,7 +1009,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_obj_access_level",
@@ -999,7 +1019,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OBJECT_ACCESS_LEVEL_DESCRIPTOR,
                 )),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_obj_participant_role",
@@ -1009,14 +1029,16 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: crate::descriptor::VersionRange::LATEST_ONLY,
+                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: crate::descriptor::VersionRange::LATEST_ONLY,
-        declared_value_versions: &[],
+        versions: None,
+        versioned_values: &[],
+        former_fields: &[],
+        former_values: &[],
     };
 impl crate::descriptor::Described for RelatedRecordAccessMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

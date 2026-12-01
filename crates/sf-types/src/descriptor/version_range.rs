@@ -7,9 +7,10 @@ use std::fmt;
 /// The API versions from [`since`](Self::since) to [`until`](Self::until), both included.
 ///
 /// A [`TypeDescriptor`](super::TypeDescriptor), a [`FieldDescriptor`](super::FieldDescriptor)
-/// and each declared value of an enum has one: the versions in which Salesforce declares the
-/// type, the field or the value. It prints as `66.0 to 68.0`, or as `68.0` when it holds one
-/// version.
+/// or a value of an enum has one when an org is known not to declare it at one of the
+/// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS): the supported versions at which
+/// the org is not known to lack the type, the field or the value. It prints as `66.0 to 68.0`,
+/// or as `68.0` when it holds one version.
 ///
 /// # Examples
 ///
@@ -30,10 +31,6 @@ pub struct VersionRange {
 }
 
 impl VersionRange {
-    /// The last of the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) alone: the
-    /// versions of a type, a field or a value whose history in earlier versions is not known.
-    pub(crate) const LATEST_ONLY: Self = Self::only(crate::SUPPORTED_API_VERSIONS.until());
-
     /// Returns the versions from `since` to `until`, both included.
     ///
     /// # Panics
