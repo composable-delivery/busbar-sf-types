@@ -165,7 +165,8 @@ const UNDECLARED_DISPLAYED: usize = 10;
 /// the [`XmlError`], which is reachable through [`source`](std::error::Error::source), and the
 /// messages of [`Undeclared`](Self::Undeclared) and
 /// [`UndeclaredValues`](Self::UndeclaredValues) list at most the first 10 paths. No message
-/// holds the text of an element.
+/// and no [`Debug`] output holds the text of an element; [`UndeclaredValue::text`] returns the
+/// text of an undeclared value.
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum ParseComponentError {

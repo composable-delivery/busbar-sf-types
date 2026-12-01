@@ -150,6 +150,20 @@ fn an_undeclared_enum_value_is_kept_by_parse_component_and_refused_by_the_strict
 }
 
 #[test]
+fn an_undeclared_value_holds_its_text_and_the_message_does_not() {
+    let xml = apex_class("").replace("<status>Active</status>", "<status>Sleep&amp;ing</status>");
+    let error = error(parse_component_strict("ApexClass", &xml));
+    assert!(!error.to_string().contains("Sleep"), "{error}");
+    match error {
+        ParseComponentError::UndeclaredValues(values) => {
+            let texts: Vec<&str> = values.iter().map(|value| value.text()).collect();
+            assert_eq!(texts, ["Sleep&ing"]);
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
 fn the_strict_parser_reports_undeclared_elements_before_undeclared_values() {
     let xml = apex_class("\n    <notAField>x</notAField>")
         .replace("<status>Active</status>", "<status>Sleeping</status>");

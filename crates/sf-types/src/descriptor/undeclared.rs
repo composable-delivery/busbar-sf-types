@@ -31,12 +31,25 @@ impl UndeclaredElement {
 /// One element of a document whose text is not a value that the enum of its field declares.
 ///
 /// [`undeclared_values`] returns one for each such element, in document order. It holds where
-/// the value is and which enum it was checked against, and not the text itself, so it can be
-/// printed and logged when the document is not to be quoted.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+/// the value is, which enum it was checked against and the text that was read.
+/// [`path`](Self::path) and [`enum_type`](Self::enum_type) name nothing of the document but
+/// its element names; [`text`](Self::text) is text of the document, for a caller that may
+/// quote it. The [`Debug`](std::fmt::Debug) output shows the path and the enum's name and
+/// not the text.
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct UndeclaredValue {
     path: String,
     enum_type: TypeRef,
+    text: String,
+}
+
+impl std::fmt::Debug for UndeclaredValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("UndeclaredValue")
+            .field("path", &self.path)
+            .field("enum_type", &self.enum_type().rust_name())
+            .finish_non_exhaustive()
+    }
 }
 
 impl UndeclaredValue {
@@ -58,6 +71,14 @@ impl UndeclaredValue {
     #[must_use]
     pub fn enum_type(&self) -> &'static TypeDescriptor {
         self.enum_type.get()
+    }
+
+    /// Returns the text of the element, which the enum does not declare: its character data
+    /// and CDATA sections, with entity references resolved, as [`undeclared_values`] compared
+    /// it.
+    #[must_use]
+    pub fn text(&self) -> &str {
+        &self.text
     }
 }
 
@@ -339,6 +360,7 @@ impl Checker {
                     UndeclaredValue {
                         path: self.path.join("/"),
                         enum_type: TypeRef::new(enum_type),
+                        text: self.text.clone(),
                     },
                 );
             }
